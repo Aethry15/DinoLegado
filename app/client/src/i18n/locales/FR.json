@@ -3948,7 +3948,8 @@
 			"ksudbs": "Korgon du Sud",
 			"lucet": "Lucette",
 			"vener3": "Le Vénérable",
-			"morg": "Morg"
+			"morg": "Morg",
+			"gang4": "Don Fuego"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -6275,7 +6276,14 @@
 				"broc": "Broc",
 				"oldbot": "Vieux Robot",
 				"soldier": "Soldat de Grizorg",
-				"chen": "Chen"
+				"chen": "Chen",
+				"shady": "Homme Louche",
+				"madameX": "Madame X",
+				"alley": "ruelle déserte",
+				"huachi": "Budy garde",
+				"fuego": "Don Fuego",
+				"dots": "...",
+				"pistache": "Pistache"
 			},
 			"port": {
 				"dialog": {
@@ -6862,6 +6870,416 @@
 				},
 				"choice": {
 					"missions": "Consulter la liste des Missions"
+				}
+			},
+			"filouBase": {
+				"dialog": {
+					"begin": "Pssss.... pssss !!",
+					"bye": "Vous avez eu raison, il ne vaut mieux pas avoir a faire avec ce genre de type...",
+					"listen": "Dis dis dis... tu cherches des bons ? des bons du trésor ?",
+					"yes": "Eh eh (chouette, un client) ... j'en ai quelques uns tu sais ! Regarde, ils ont l'air vrais hein ! Je te les vends pour un bon prix ! Avec des taxes bien entendu... faut bien que je nourrisse mes sept enfants, tu comprends mon gars...",
+					"convert": "Pas de problème, je vois que tu as une autorisation du Roi pour ce genre de pratique. Je ne peux t'échanger que quelques bons, sinon j'aurai trop de scrupules... euh, sinon il n'y en aura pas pour tout le monde.",
+					"convert2": "Désolé mon gars, je garde mes bons pour les maîtres privilégiés.... C'est que, ..., je suis assez demandé figure toi !",
+					"view": ""
+				},
+				"choice": {
+					"listen": "S'approcher de l'homme",
+					"bye": "S'en aller",
+					"yes": "Oui, ca peut m'interesser",
+					"convert": "Je voudrais convertir mon or en bons !",
+					"convert2": "Je voudrais convertir mon or en bons.",
+					"view": "Regarder"
+				}
+			},
+			"n2_mmexStart": {
+				"dialog": {
+					"fueg": "Tu te souviens du complot Ashpouk ?\n\nCe trafic de fausses reliques de la civilisation Ashpouk était mené par une éminescence grise haut placé parmi les notables de la cour...",
+					"exit": "Je ne peux pas te donner de nouvelles de quelqu'un dont tu ne te souviens même pas le nom ! Je pensais que tu étais plus consciencieux maître Dinoz... Tu ne ferais décidement pas un bon agent.",
+					"next": "Tout à fait, Don fuego de la plancha, depuis que tu as déjoué son trafic, il se terre loin à l'abri des regards de ceux de la cour.\n\nNous avons réussi à lui faire quitter. Je sais pourtant de source sûre qu'il mijote un nouveau coup clandestinement.\n\nPourrais-tu enquêter dessus ?",
+					"ko": "Vous partez en laissant Madame X enquêter seule, êtes-vous aussi indifférent à sa demande ?",
+					"ok": "Il vous faut mener l'enquête pour découvrir ce qui se trame dans les bas-fonds du Marché de Dinoville..."
+				},
+				"choice": {
+					"fueg": "Bonjour !",
+					"don1": "Vous voulez bien sûr parler de Don Fuega ?",
+					"don2": "Vous voulez bien sûr parler d'El sinor Dan Fuego ?",
+					"don3": "Vous voulez bien sûr parler de Dun Fuegu ?",
+					"don4": "Vous voulez bien sûr parler de Dou Fuegi ?",
+					"don5": "Vous voulez bien sûr parler de Don Fuoge ?",
+					"don6": "Vous voulez bien sûr parler de Dun Fuigo ?",
+					"don7": "Vous voulez bien sûr parler de Don Fuago ?",
+					"don8": "Vous voulez bien sûr parler de Doi Fuego ?",
+					"don9": "Vous voulez bien sûr parler de Don Fuego ?",
+					"ok": "Bien sûr, je suis toujours à votre service.",
+					"ko": "Hélas, j'ai d'autres préocupations pour le moment."
+				}
+			},
+			"n2_filouTooth": {
+				"dialog": {
+					"ecoute": "Dis dis dis... tu veux acheter une dent du Vénérable ?\n\nJ'ai d'autres trophées de chasse en réserve si ca te tente, je te les fais à moitié prix, et même vu que t'as une bonne tête, je te fais un prix d'ami pour le gros lot !\n\nCa te tente ?",
+					"adios": "Vous avez eu raison, il ne vaut mieux pas avoir à faire avec ce genre de type...",
+					"yes": "Ecoute, je vais pas y passer la nuit, tu peux regarder mais dépêche toi...tiens, regarde moi cette qualité !\n\nAlors, ca t'impressionne hein ? ça coûte que 5000 pièces d'or !",
+					"fo": "Quoi, tu me traîtes d'escroc c'est ça ? Allez, hors de ma vue !",
+					"achat": "Merci bien, tu ne le regretteras pas... gna ha ha ha...",
+					"pardon": "L'homme est déjà parti, vous ne distinguez plus sa silhouette... Vous regardez de nouveau votre acquisition, sur le dos de la dent est écrit \"made in Fosselave\", une vraie dent en toc, vous venez de vous faire refiler une contrefaçon !"
+				},
+				"choice": {
+					"ecoute": "S'approcher tranquillement",
+					"adios": "Non merci, ça ne m'intéresse pas.",
+					"yes": "Et... je peux jeter un coup d'oeil à la marchandise ?",
+					"fo": "Mais...c'est une contrefaçon !",
+					"achat": "Ok, je vous le prends !",
+					"pardon": "Je n'ai pas l'impression que ce soit une vraie dent..."
+				}
+			},
+			"n2_mmexPlan": {
+				"dialog": {
+					"fo": "Génial !",
+					"great": "Pardonne moi de ne pas contenir ma joie, mais je n'avais jamais pu aborder un des dealers de contrefaçon !\n\nNous savons maintenant à coup sûr, qu'un trafic de trophées de chasse a bien lieu dans les rues du marché de Dinoville. Il y a de forte chance pour que notre homme soit de la partie.\n\nPeux-tu te faire escroquer à nouveau pour que l'on puisse remonter la source ?",
+					"plan": "Il faut pourtant marquer un grand coup, dis lui que tu es prêt à acheter une grande quantité de ces produits, mais que tu veux voir directement le producteur pour traiter en personne avec lui !\n\nA ce moment-là, les gardes de Dinoville lui tomberont dessus ! Tu ne crains rien !",
+					"bon": "Vous voilà reparti pour aller vous faire arnaquer... Difficile d'être un maître Dinoz digne de ce nom ces derniers temps !"
+				},
+				"choice": {
+					"fo": "Je viens de me faire avoir en beauté !",
+					"great": "Comment ça, génial ?",
+					"plan": "Euh, ça commence à me coûter cher cette petite affaire...",
+					"bon": "Bon, si vous le dîtes."
+				}
+			},
+			"n2_filouDeal": {
+				"dialog": {
+					"encore": "Revoilà mon meilleur client !\n\nComment allez vous depuis tout ce temps, vous savez que vous avez eu de la chance, un peu plus et vous n'auriez pas eu cette superbe dent ! Tout le monde se l'arrache au marché !",
+					"oue": "Qu'est ce qui vous amêne, vous voulez refaire affaire avec moi ?\n\nJ'ai encore quelques stocks, mais le temps ne fait rien à l'affaire, je te conseille de te dépécher !",
+					"pj": "Pas de problème, voilà, une superbe langue de monstre !",
+					"pig": "Vous n'auriez pas oublié la partie où vous deviez ne pas vous faire avoir ?",
+					"fou": "1 millions de pièces d'or ? Mais vous êtes f...,\n\nje veux dire, oui...! C'est un très bon investissement, vous êtes un vrai connaisseur ! J'imagine qu'il va vous falloir un peu de temps pour vous procurer cet argent ?",
+					"arg": "Vous recevez un avion en papier dans la tête ! Aïe ! vous lisez dessus : \"Vous êtes complétement fou ou quoi ? signé, Madame X\".",
+					"arf": "Très bien, nous pouvons convenir d'un rendez-vous, peut-être un peu plus tard dans la soirée ici-même pour cette petite transaction ?",
+					"lieu": "Je comprends, bien entendu pour ce genre d'opération, il vous faut des garanties...\n\nRetrouvez moi à Dinoville ce soir, je vous introduirais devant l'homme que vous voulez voir.",
+					"deal": "Le plan se déroule comme prévu, le piège est tendu, il ne vous reste plus qu'à rencontrer l'instigateur de ce trafic pour le clore une bonne fois pour toute !"
+				},
+				"choice": {
+					"encore": "S'approcher de nouveau !",
+					"oue": "Je.... n'en doute pas !",
+					"fou": "je veux en prendre pour 1 000 000 de pièces d'or !",
+					"pj": "je veux en prendre pour 1 000 pièces d'or !",
+					"pig": "Merci beaucoup !",
+					"arg": "En fait, je les ai sur moi !",
+					"arf": "Non, je ne les ai pas sur moi !",
+					"lieu": "Je voudrais traiter cette affaire directement avec votre patron.",
+					"deal": "Parfait, je vous retrouverais donc pour conclure ce marché."
+				}
+			},
+			"n2_mmexTrap": {
+				"dialog": {
+					"fo": "Parfait, bien joué maître dinoz !\n\nIl ne te reste plus qu'à attendre ce soir pour retrouver cet homme à Dinoville, il te conduira directement au responsable de ce trafic.\n\nBonne chance, travailler en sous-marin n'est pas une chose facile, mais les forces de sécurité de Dinoville resteront sur le qui-vive jusqu'à la fin !"
+				},
+				"choice": {
+					"fo": "Le piège est tendu !"
+				}
+			},
+			"n2_filouNight": {
+				"dialog": {
+					"begin": "Ha enfin, te voilà, ça fait au moins 1 heure que je t'attends !",
+					"oue": "C'est qu'il y a beaucoup de gardes cette nuit, comme s'ils avaient envie d'arrêter quelqu'un...",
+					"move": "Ha, ha, absolument pas, voyons, je suis un honnête Dinovillien, qu'allez vous donc penser...\n\nTrêve de bla bla inutile. Si vous descendez dans cette ruelle, que vous prenez à droite, puis à gauche, au croisement, vous tournerez sur vous même, puis vous reviendrez à gauche, tout droit, puis à droite, il ne vous restera plus qu'une centaine de mêtres avant de tourner à droite, là vous verrez une maison, tapez 3 fois d'un coup bref et ensuite 2 coups longs.",
+					"on": "Cessez de m'interrompre, où j'en étais\n\n...\n\nha oui, une fois dans la maison, vous ressortez par la fenêtre, puis vous traversez une cour, ensuite vous avancez le long de la rue, vous verrez au bout une entrée vers une taverne souterraine, donnez ce mot de passe au portier :\n\n_(Les chagrins courts des contrebasses de l'hiver guérissent mon estomac d'une langueur enthousiaste.)_\n\nvous pourrez rencontrer celui qu'on appelle *El signor del fuego de la plancha para degustar las tapas* !",
+					"ouf": "Sur ce, je vous laisse chercher l'entrée de son repaire. Bonne chance avec lui, il est très malin !",
+					"go": "La rencontre est imminente, espérons que les forces de l'ordre de Dinoville soient sur le qui-vive !"
+				},
+				"choice": {
+					"oue": "Tu étais bien caché !",
+					"move": "Vous craignez les gardes ?",
+					"on": "Ce sera tout ?",
+					"ouf": "Premier du nom, j'imagine ?",
+					"go": "Merci du coup de main !"
+				}
+			},
+			"n2_knock": {
+				"dialog": {
+					"begin": "Vous avez respecté scrupuleusement les indications de votre \"indic\". Voilà la première étape, la maison...",
+					"fail": "Rien ne se passe, vous vous êtes visiblement trompé de code.",
+					"yes": "La porte s'ouvre, personne à l'intérieur... Vous traversez la maison, sautez par la fenêtre, et vous voilà en face de la dernière ruelle..."
+				},
+				"choice": {
+					"toc1": "Taper 2 fois d'un coup bref et ensuite 1 coups longs.",
+					"toc2": "Taper 3 fois d'un coup bref et ensuite 3 coups longs.",
+					"toc3": "Taper 4 fois d'un coup bref et ensuite 2 coups longs.",
+					"toc4": "Taper 1 fois d'un coup bref et ensuite 2 coups longs.",
+					"yes": "Taper 3 fois d'un coup bref et ensuite 2 coups longs.",
+					"toc6": "Taper 3 fois d'un coup bref et ensuite 1 coups longs."
+				}
+			},
+			"n2_huachiCode": {
+				"dialog": {
+					"begin": "Après avoir tourné en rond pendant 1h, vous vous rendez compte, que vous êtes revenu à votre point de départ... En tournant la tête de quelques degrés, vous apercevez l'entrée de la taverne...",
+					"right": "Le code...",
+					"wrong": "Le garde ne vous regarde même plus, vous ne voyez rien au delà de cette armoire à glace. Peut-être vous êtes-vous trompé en récitant le code ?",
+					"yes": "Vous pouvez entrer, El signor Don Fuego vous attend."
+				},
+				"choice": {
+					"right": "je suis là pour voir Don Fuego.",
+					"code1": "Là où je passe, les dinoz trépassent, et surtout les petits comiques dans ton genre !",
+					"code2": "Les sanglots longs des violons de l'automne blessent mon cerveau d'une hauteur délirante ?",
+					"code3": "Les chialeries interminables des guitare de l'été touchent mes belles jambes ?",
+					"yes": "Les chagrins courts des contrebasses de l'hiver guérissent mon estomac d'une langueur enthousiaste."
+				}
+			},
+			"n2_fuegoMeet": {
+				"dialog": {
+					"begin": "Vous voilà face à face avec Don fuego... C'est donc lui le cerveau derrière toute cette affaire, il ne vous reste plus qu'à lui faire cracher le morceau et faire rappliquer les gardes de Dinoville... Un doute vous assaille cependant... Comment faire pour les prévenir ? Vous n'avez pas envie de dépenser 1 millions de pièces d'or pour de la camelote ! HAAAAAAAAAAAAA....!",
+					"don": "Et bien, est-ce l'effet de me voir en personne qui vous rend aussi nerveux ? Je suis prêt à écouter votre offre, j'espère pour vous que vous n'allez pas me faire perdre mon temps...",
+					"haa": "vous ne savez dire que ça ? j'espère pour vous que vous avez de quoi respecter votre part du marché.",
+					"affaire": "Haha, pour tromper le Roi, je suis allé au plus près de lui, dans son propre royaume, il est certain qu'il ne cherchera pas dans Dinoville.\n\nMais trêve de tergiversation, as-tu de quoi honorer notre contrat ? *As tu 1 000 000 de pièces d'or ?*",
+					"haha": "Tu n'a rien ! Dès que je t'ai vu, j'étais sûr d'avoir affaire à un guignol !\n\nAllez, faîtes moi disparaître cet intrus, il doit travailler pour le compte de Madame X !\n\nHeureusement que j'ai l'oeil et le talent pour ouvrir n'importe quelle serrure, même celle de l'esprit...",
+					"ouch": "Tu as donc plus de ressources que ce que j'aurai pu deviner.",
+					"battle": "Ainsi donc, tu as un livre provenant de la légendaire île Céleste, mais il est vérouillé ?\n\nTu es bien pathétique dis moi...\n\nTrès bien, je veux bien te l'ouvrir, mais je doute qu'un freluquet dans ton genre soit allé sur l'île Céleste... Reviens un peu plus tard en apportant un ingrédient de cet île et je serais peut-être enclin à te croire.",
+					"ok": "Vous voilà parti à la recherche d'un ingrédient qui n'existe que sur Nimbao... Encore un passage chez Broc ? Pitié, tout mais pas ça..."
+				},
+				"choice": {
+					"don": "HAAAAAAAAA !",
+					"haa": "HAAAAAAA !",
+					"affaire": "Vous n'êtiez pas à Fosselave avant ?",
+					"haha": "Haha, bien sûr que non !",
+					"yes": "Haha, bien sûr que oui !",
+					"ouch": "!!!... Vous pourriez jeter un oeil sur un livre ?",
+					"battle": "Lui parler du livre.",
+					"ok": "Très bien."
+				}
+			},
+			"n2_huachiProof": {
+				"dialog": {
+					"begin": "L'objet ?",
+					"don1": "Bien.",
+					"don2": "Bien.",
+					"don3": "Bien.",
+					"rien": "Le garde ne vous regarde plus. Il vous faut un élément provenant de Nimbao si vous voulez avoir les faveurs de Don Fuego...",
+					"bien": "...Vous pouvez entrer, El signor Don Fuego vous attend."
+				},
+				"choice": {
+					"don1": "Donner un bras mécanique.",
+					"don2": "Donner une dent de dorogon.",
+					"don3": "Donner une flauréole.",
+					"rien": "Je n'ai rien.",
+					"bien": "C'est bon ? Le molosse a eu son nonos ?"
+				}
+			},
+			"n2_fuegoFavors": {
+				"dialog": {
+					"begin": "Bien, je vois que l'on ne trouve pas ce genre de chose n'importe où, je suis donc prêt à te croire.\n\nMais tu as peut-être trouvé ça sur le marché... De nos jours, il faut se méfier de tout le monde.\n\nAussi, je te demanderais quelques services en attendant que je t'ouvre ce livre.",
+					"serv": "Tout à fait, j'ai besoin d'un petit coup de main, ou plutôt de coup de pelle par endroit...\n\nRamène moi du sable du port de Prêche, de l'argile des Chutes Mutantes, du sel de lave de Fosselave, et des glaçons des Gorges profondes.",
+					"pelle": "Toujours savoir profiter des opportunités qui s'offre à vous.\n\nC'est la raison pour laquelle je suis aussi puissant...",
+					"why": "A ton avis ? Pour fabriquer des contrefaçons bien sûr, et quoi de mieux que d'utiliser un autre pour faire ce genre de basses besognes ?",
+					"parti": "Il ne vous écoute déjà plus. Il attend ce qu'il a demandé..."
+				},
+				"choice": {
+					"serv": "Des services ?",
+					"pelle": "Vous êtes à la hauteur de votre réputation...",
+					"why": "Pourquoi avez vous besoin de tous ça ?",
+					"parti": "Oui, enfin, vous vivez caché..."
+				}
+			},
+			"n2_fuegoSand": {
+				"dialog": {
+					"begin": "Ramène moi du sable du port de Prêche, de l'argile des Chutes Mutantes, du sel de lave de Fosselave, et des glaçons des Gorges profondes.\n\nIl faut que tu les cherches dans l'ordre et que tu m'amênes tout ensemble, sinon, ma contrefaçon ne sera pas impeccable. Pendant ce temps, je t'ouvrirais ton livre.",
+					"serv": "Il ne vous écoute déjà plus. Il attend ce qu'il a demandé..."
+				},
+				"choice": {
+					"serv": "Je n'ai pas le choix si je veux ouvrir ce livre..."
+				}
+			},
+			"n2_fuegoClay": {
+				"dialog": {
+					"begin": "Ramène moi maintenant de l'argile des Chutes Mutantes.",
+					"serv": "Il ne vous écoute déjà plus. Il attend ce qu'il a demandé..."
+				},
+				"choice": {
+					"serv": "Je n'ai pas le choix si je veux ouvrir ce livre..."
+				}
+			},
+			"n2_fuegoSalt": {
+				"dialog": {
+					"begin": "Ramène moi du sel de lave de Fosselave.",
+					"serv": "Il ne vous écoute déjà plus. Il attend ce qu'il a demandé..."
+				},
+				"choice": {
+					"serv": "Je n'ai pas le choix si je veux ouvrir ce livre..."
+				}
+			},
+			"n2_fuegoIce": {
+				"dialog": {
+					"begin": "Il ne te reste plus qu'à trouver des glaçons des Gorges profondes.",
+					"serv": "Il ne vous écoute déjà plus. Il attend ce qu'il a demandé..."
+				},
+				"choice": {
+					"serv": "Je n'ai pas le choix si je veux ouvrir ce livre..."
+				}
+			},
+			"n2_fuegoBook": {
+				"dialog": {
+					"begin": "Bien, tu as ramené tout ce que je t'avais demandé...\n\nGrâce à toi, mon commerce va durer encore quelques temps, hahaha, je me demandais...\n\nQuel effet ça fait de contribuer au réseau clandestin de trafic de faux pour ouvrir un simple bouquin ?\n\nNous ne sommes pas si différent à ce que je vois... Hahahaha !",
+					"enfin": "Haha, Je ne dévoile pas mes secrets au premier voyou venu ! Ne t'impatiente pas, reviens me voir dans quelques heures, tu auras ton livre ouvert.",
+					"wait": "Vous avez donné votre seul et unique exemplaire du dictionnaire à Don Fuego. Il faut maintenant prendre votre mal en patience..."
+				},
+				"choice": {
+					"enfin": "Terminons en, vous pouvez ouvrir ce livre ?",
+					"wait": "L'attente va être insupportable !"
+				}
+			},
+			"n2_fuegoGone": {
+				"dialog": {
+					"begin": "La taverne semble étrangement calme. Il n'y a pas âme qui vive...",
+					"argh": "Personne ne vous répond, se pourrait il que Don Fuego soit parti avec votre livre ?",
+					"nan": "On ne va pas vous dire le contraire :)"
+				},
+				"choice": {
+					"argh": "Don fuuuuueggooooo ?",
+					"nan": "Mais ? Je me suis fait avoir comme un guignol !"
+				}
+			},
+			"n2_mmexChase": {
+				"dialog": {
+					"rah": "As-tu pu rencontrer Don fuego ? Est-ce lui qui a monté ce trafic d'objets ?",
+					"what": "De quoi parles-tu ? L'as tu rencontré oui ou non ?",
+					"whut": "Qu'as tu appris quand tu étais face à lui ?",
+					"ou": "Tu as appris énormément de choses, comment se fait-il que tu en saches jusqu'à la composition des contrefaçons ?....\n\nEnfin, ce n'est pas important, il faut le retrouver si on veut l'emprisonner !\n\nJe ne sais pas où il a fuit, mais je suppose qu'il a du aller se cacher vers le Grand tout chaud, il connaît les moindres recoins de cet endroit comme sa poche.\n\nIl n'aura aucun mal à disparaître de la circulation si on n'intervient pas tout de suite !",
+					"ici": "Vous voilà parti à la recherche de Don Fuego, l'immonde pourceau qui a osé vous subtiliser votre précieux trophée !"
+				},
+				"choice": {
+					"rah": "snif....",
+					"what": "On s'en moque de son trafic, je veux mon livre !",
+					"whut": "Oui, j'ai pu le rencontrer à mon grand regret...",
+					"ou": "Lui raconter l'histoire des éléments.",
+					"ici": "...Et mon livreuuu ?..."
+				}
+			},
+			"n2_tunnel1": {
+				"dialog": {
+					"begin": "Malgré la lanterne, il fait sombre dans ce tunnel...",
+					"hm": "Pas de réponse..."
+				},
+				"choice": {
+					"hm": "Fuegiiiii ?"
+				}
+			},
+			"n2_tunnel2": {
+				"dialog": {
+					"begin": "Si vous êtiez Don fuego, vous vous cacheriez là, c'est sûr !",
+					"hm": "Toujours pas de réponse..."
+				},
+				"choice": {
+					"hm": "Fuegouuuunou ?"
+				}
+			},
+			"n2_tunnel3": {
+				"dialog": {
+					"begin": "......",
+					"hm": "......"
+				},
+				"choice": {
+					"hm": "....."
+				}
+			},
+			"n2_fuegoCaught": {
+				"dialog": {
+					"begin": "Don fuego sort enfin du tunnel, vous le rattrapez rapidement !",
+					"hm": "Vous m'avez rattrapé ? Vous n'êtes décidemment pas n'importe qui...",
+					"livre": "Il n'y a que ça qui t'intéresse ? Je pensais que tu voulais me remettre aux gardes ?",
+					"first": "Très bien, le voilà, je l'ai ouvert en plus ! Tu pourrais faire un geste et me laisser partir...?",
+					"cool": "Le temps que vous avez pris pour regarder votre précieux livre a suffit à Don fuego pour partir au loin. Ce n'est pas encore cette fois que vous allez lui mettre la main dessus."
+				},
+				"choice": {
+					"hm": "Vous voilà enfin !",
+					"livre": "Rend moi mon livre !",
+					"first": "D'abord mon livre !",
+					"cool": "Ha, enfin mon livre !"
+				}
+			},
+			"n2_mmexEnd": {
+				"dialog": {
+					"rah": "Nous le retrouverons un jour.\n\nUne chose est sûre, son trafic est maintenant terminé, nous pouvons souffler à nouveau.\n\nJe te trouve bien guilleret cependant, tu as trouvé quelque chose d'intéressant ?",
+					"tadoum": "Au moins, tu as trouvé ton bonheur...",
+					"nimb": "Il est temps de se servir de ce dictionnaire fraîchement acquis, si vous alliez jeter un oeil du côté de l'île céleste, histoire d'en apprendre un peu plus sur ces habitants...?"
+				},
+				"choice": {
+					"rah": "Don Fuego s'est encore enfui !",
+					"tadoum": "Rien de particulier, j'ai juste récupéré mon livre !",
+					"nimb": "Bon courage pour attraper Don Fuego !"
+				}
+			},
+			"n2_arrest": {
+				"dialog": {
+					"begin": "Des gardes vous ont remarqué, et se dirigent vers vous.",
+					"hein": "Vous êtes en état d'arrestation pour avoir troublé l'ordre publique en défiant sa seigneurie Morg. Vous allez être conduit immédiatement à la prison de Priranèse, où vous finirez le restant de votre vie.",
+					"move": "Vous êtes conduit sous la force dans les tréfonds de la terrifiante prison... Verrez vous une nouvelle fois la lumière du jour ?"
+				},
+				"choice": {
+					"hein": "Oui ? Que puis-je faire pour vous ?",
+					"move": "Mais, je suis innocent ! (enfin, pas vraiment mais bon...)"
+				}
+			},
+			"n2_cell": {
+				"dialog": {
+					"begin": "Voilà une heure que vous moisissez dans une geôle humide et sombre...",
+					"fiou": "Il ne se passe jamais rien ici...",
+					"pasglop": "Il y a bien des lunes que je suis enfermé, haha, qu'est-ce que je raconte, on ne voit pas la lune d'ici...",
+					"fantom": "Je ne suis pas un fantôme, je ne suis qu'un des nombreux Arboris qui sont allé contre la volonté de Grizorg...",
+					"hope": "Si seulement quelqu'un pouvait nous rendre notre liberté...\n\nLe peuple Dorogon est un peuple sage, je ne le nie pas, et nous avons toujours su cohabiter du temps de mes ancêtres, du moins c'est ce que racontent les anciens encore en vie. Nous n'avons rien contre le fait d'être sous la protection de l'Archidorogon, mais ce Grizorg n'est pas un protecteur, il abuse de son pouvoir et nous fait vivre dans la crainte.\n\nJ'ai fini ici pour avoir dit ce que je pensais...",
+					"fin": "L'Arboris retourne dans l'obscurité, il semble désabusé, et ne prête aucune attention à vos encouragements... Arriverez vous à lui prouver le contraire ? Il faudrait déjà être à l'extérieur de cette cellule..."
+				},
+				"choice": {
+					"fiou": "C'est pas que je m'ennuie, mais il pourrait se passer un truc là ?",
+					"pasglop": "Ha, ça fait longtemps que vous êtes là ?",
+					"fantom": "HAAAA, un fanfan, un fantôme !",
+					"hope": "Il faut changer les choses !",
+					"fin": "Je changerai les choses !"
+				}
+			},
+			"n2_mandraCell": {
+				"dialog": {
+					"begin": "Salut p'tit gars ! Ca fait longtemps qu'on ne s'est pas vu ! On peut savoir ce que tu fais là ?",
+					"qui": "Haha, c'est moi, Mandragore ! Je me baladais dans la prison et sur qui je tombe ?\n\nMon petit maître dinoz qui n'a pas été sage d'après ce que je vois, hahaha !",
+					"tour": "Je suis allé rendre visite à un ami de longue date, il paraît qu'il était dans le coin, j'ai donc décidé de le chercher...\n\nMais dis moi, tu comptes rester ici encore longtemps ? Je ne savais pas que tu aimais les cellules humides à ce point...",
+					"evasion": "A la bonne heure ! _(CRASHHH !)_ Voilà, ta cellule est ouverte. Je peux savoir ce que tu veux faire maintenant ?",
+					"raison": "HAHAHA, tu n'as pas froid aux yeux !\n\nJe dois partir, si tu arrives à sortir seul de cet endroit, je t'emménerai voir quelqu'un.",
+					"et": "C'est malheureux, mais cela ne sert à rien de les faire sortir, ils seraient recapturés immédiatement, et je ne peux m'occuper d'eux pour le moment.\n\nLe temps viendra où ils retrouveront leur liberté.",
+					"wego": "Mandragore ne vous a pas attendu, il disparaît déjà en se frayant un passage à travers les gardes. C'est la panique dans la prison. Il faut maintenant que vous trouviez la sortie, ça ne va pas être une mince affaire !"
+				},
+				"choice": {
+					"qui": "Qui me parle ?",
+					"tour": "Comment êtes vous arrivé ici ?",
+					"evasion": "Je n'ai rien contre retourner à la surface !",
+					"raison": "Aller voir Grizorg !",
+					"et": "Et les autres Arboris prisonniers ?",
+					"wego": "Je reviendrai !"
+				}
+			},
+			"n2_mandraExit": {
+				"dialog": {
+					"begin": "Après avoir traversé en long et en large la prison, vous voyez enfin la sortie. Mandragore vous attend en sirotant un coktail assis sur une montagne de gardes tous assommés...",
+					"temps": "Haha, ne t'en fais pas, je profitais de la vue.\n\nMais tu as mis pas mal de temps, j'ai cru que tu étais retourné en cellule !\n\nEnfin, tu as passé le test, rejoins moi à la porte du niveau supérieur, je vais te présenter un ami.",
+					"viens": "Mandragore est déjà parti, décidemment rien ne l'arrête... Direction, la porte du niveau supérieur."
+				},
+				"choice": {
+					"temps": "Désolé pour l'attente...",
+					"viens": "Très bien."
+				}
+			},
+			"n2_mandraGate": {
+				"dialog": {
+					"begin": "Vous retrouvez Mandragore en compagnie d'un petit dorogon qui flotte à côté de lui. Ils semblent avoir une discussion très animé, les éclats de rire parviennent jusqu'à vos oreilles.",
+					"pistache": "Ha, te voilà...\n\nJe te présente Pistache, un jeune dorogon, et ami proche ! Ne te fie pas à sa taille, il a déjà une bonne cinquantaine d'année derrière lui ! Il va t'aider à accéder au niveau supérieur, dans la ville des Dorogons.",
+					"meet": "Salut, alors comme ça tu viens de la surface, c'est super !\n\nJ'aimerai aller à la surface un jour, mon père m'interdit d'y aller, de toute façon, je ne saurai quoi y faire, mais quand je serai grand, je serai capable d'y aller tout seul, parce que ça à l'air beau d'en haut, et moi je connais l'île par coeur, mais bon c'est pas le sujet.",
+					"oufyou": "Alors comme ça tu veux monter dans la ville des dorogons, tu ne le sais pas mais le seul moyen d'accèder dans la ville est de devenir le servant désigné d'un dorogon, donc sitôt arrivé là-bas, surtout tu ne me quittes pas d'une semelle, sinon tu te feras de nouveau embarquer, et je ne pourrais rien faire pour toi, tu rencontreras sûrement des gardes et ils essaieront sûrement de t'arrêter, mais ne t'inquiête pas, tu pourras les combattre sans éveiller la méfiance des habitants grâce à moi. T'en fais pas, et viens avec moi dans la cité, tu pourras si tu le veux parler avec les habitants, nous autres dorogons parlont tous les languages existants. Oh je suis impatient de voir ce que tu vaux, parce que si Mandragore parle de toi, c'est que tu dois valoir le coup d'oeil !",
+					"ouf": "Ha oui, j'ai oublié de préciser... Il parle beaucoup.\n\nJe te demande de prendre soin de mon ami, après tout, c'est le fils de Grizorg, ce serait dommage pour toi qu'il lui arrive des bricoles... HAHAHAHA...\n\nAllez, je te laisse, j'ai des choses à faire, si tu arrives à rencontrer Grizorg, on se retrouvera...",
+					"enavant": "Vous voilà coincé avec ce petit dorogon, malgré son débit de paroles inutiles, vous avez quand même besoin de lui. Il va falloir vous y faire..."
+				},
+				"choice": {
+					"pistache": "Hum... Bonjour ?",
+					"meet": "Euh, enchanté Pistache ?",
+					"oufyou": "....",
+					"ouf": "......(j'ai mal à la tête)",
+					"enavant": "Bon, ben, en avant alors ?"
 				}
 			}
 		}
@@ -9120,6 +9538,15 @@
 		},
 		"nimbao": {
 			"name": "L'Île de Nimbao"
+		},
+		"nimba2": {
+			"name": "La découverte du Quetzu",
+			"texts": {
+				"dig_sand": "Ton Dinoz a déterré une poignée de sable du Port de Prêche. Maintenant, l'argile des Chutes Mutantes.",
+				"dig_clay": "Ton Dinoz a déterré de l'argile des Chutes Mutantes. Maintenant, le sel de lave de Fosselave.",
+				"dig_salt": "Ton Dinoz a déterré du sel de lave de Fosselave. Il ne manque que la glace des Gorges Profondes.",
+				"dig_ice": "Ton Dinoz a déterré de la glace des Gorges Profondes. Tu as tout ce que Don Fuego a demandé !"
+			}
 		}
 	},
 	"reportModal": {
@@ -9409,7 +9836,8 @@
 			"sneake": "Infiltration relevé",
 			"sneakf": "Infiltration corsé",
 			"sneakg": "Infiltration épicé",
-			"sneakh": "Infiltration de maître"
+			"sneakh": "Infiltration de maître",
+			"sneaki": "Evasion de Priranèse"
 		},
 		"messages": {
 			"sneaka": {
@@ -9458,6 +9886,12 @@
 				"success": "La traversé des bois givrés fut difficile mais vous y êtes parvenu, il ne vous reste plus qu'à escalader le mont sacré.",
 				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
 				"fightWon": "Ces bois portent bien leur nom, si vous ne voulez pas rester congelé, il vaut mieux ne pas rester ici.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneaki": {
+				"success": "Vous avez réussi à vous évader de la terrible prison de Priranèse, vous espérez ne plus avoir à parcourir ce dédale mais de nombreux prisonniers sont encore à l'intérieur.",
+				"fightStart": "Vous vous êtes fait repérer ! Personne n'a jamais tenté de s'échapper de Priranèse, vous allez passer un moment difficile !",
+				"fightWon": "Ces gardes ne poseront plus de problème, il faut continuer votre chemin pour revoir la lumière du jour !",
 				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
 			}
 		}

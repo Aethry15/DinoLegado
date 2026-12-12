@@ -88,6 +88,7 @@ export const monsterIdByKey: Readonly<Record<MonsterKey, MonsterLikeId>> = {
 	gang1: Monster.GANG_1,
 	gang2: Monster.GANG_2,
 	gang3: Monster.GANG_3,
+	gang4: Monster.GANG_4,
 	suspc: Monster.SUSPECT,
 	suspc1: Monster.SUSPECT_1,
 	baraba: Monster.BARABABOR,

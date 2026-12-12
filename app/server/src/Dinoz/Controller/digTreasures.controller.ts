@@ -8,6 +8,19 @@ import { parseCondition } from '@dinorpg/core/models/utils/conditions/parseCondi
 
 const c = (source: string): Condition => parseCondition(source);
 
+/**
+ * nimba2 steps 10 to 13: Don Fuego wants, in this order, sand from the Port, clay from the Mutant Falls,
+ * lava salt from Fosselave and ice from the Deep Gorges (nimbao2.xml, dialogs at steps 9 to 14).
+ */
+const fuegoDig = (id: string, place: PlaceEnum, step: number): DigTreasure => ({
+	id: `fuego_${id}`,
+	place,
+	cond: c(`scenario(nimba2,${step})`),
+	rewards: [
+		{ type: 'scenario', scenarioKey: 'nimba2', progression: step + 1, messageKey: `scenarios.nimba2.texts.dig_${id}` }
+	]
+});
+
 export const digTreasures: DigTreasure[] = [
 	{
 		id: 'basalt',
@@ -50,5 +63,9 @@ export const digTreasures: DigTreasure[] = [
 				quantity: 1
 			}
 		]
-	}
+	},
+	fuegoDig('sand', PlaceEnum.PORT_DE_PRECHE, 10),
+	fuegoDig('clay', PlaceEnum.CHUTES_MUTANTES, 11),
+	fuegoDig('salt', PlaceEnum.FOSSELAVE, 12),
+	fuegoDig('ice', PlaceEnum.GORGES_PROFONDES, 13)
 ];
