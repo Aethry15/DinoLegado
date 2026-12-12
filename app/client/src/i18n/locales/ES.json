@@ -538,7 +538,7 @@
 		"gather": "DinoLegado [ {type} ]",
 		"fight": "DinoLegado [ ¡Combate! ]",
 		"training": "DinoLegado [ C.E.F ]",
-		"fb_tournament": "DinoLegado [ Torneo de Fuerza Bruta ]",
+		"fb_tournament": "DinoLegado [ Torneo de Fuerzabruta ]",
 		"manageDinoz": "DinoLegado [ Gestión de mi Dino ]",
 		"market": "DinoLegado [ Mercado de los Maestros ]",
 		"skillTrees": "DinoLegado [ Árbol de Competencias ]",
@@ -1496,8 +1496,7 @@
 			"notRegistered": "Este Dino no está inscrito en el Torneo de Fuerzabruta.",
 			"wrongPlace": "Tu Dino debe estar en Fuerzabruta para participar en el torneo.",
 			"noOpponent": "Todavía no hay ningún rival disponible para este nivel.",
-			"opponentChanged": "Tu rival ha cambiado. Vuelve a abrir el torneo para continuar.",
-			"unavailableDinoz": "Tu Dino no está disponible para combatir en el torneo."
+			"opponentChanged": "Tu rival ha cambiado. Vuelve a abrir el torneo para continuar."
 		},
 		"notEnoughGold": "No tienes suficiente oro.",
 		"wrongQuantity": "La cantidad solicitada no es válida.",
@@ -1698,7 +1697,7 @@
 		}
 	},
 	"fb_tournament": {
-		"title": "Torneo de Fuerza Bruta",
+		"title": "Tournoi",
 		"disclaimer": "Cada combate del torneo consume una Poción de la Bruja Lola. Si gana, tu Dino avanza hacia el siguiente rival.",
 		"stage": "Fase {stage}",
 		"fight": "Combatir contra {opponent}",
@@ -3721,7 +3720,7 @@
 			"itinerant_shop": "Puedes vender tus ingredientes al Mercader Ambulante.",
 			"reincarnation": "¡Tu Dino puede reencarnarse! Elige si conservas tu destino elemental actual o si sacas uno nuevo al azar.",
 			"change_leader": "Tu Dino puede convertirse en el nuevo líder del grupo.",
-			"fb_tournament": "Acceder al Torneo de Fuerza Bruta.",
+			"fb_tournament": "Acceder al Torneo de Fuerzabruta.",
 			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosselave!",
 			"stop_concen": "Tu Dino puede intentar dejar de concentrarse en cualquier momento.",
 			"enter_portal": "El portal hacia el Mundo oscuro está abierto. Tu Dino ya puede cruzarlo.",
@@ -3769,7 +3768,7 @@
 			"itinerant_shop": "Mercader ambulante",
 			"reincarnation": "Reencarnación",
 			"change_leader": "Convertirse en líder",
-			"fb_tournament": "Torneo de Fuerza Bruta",
+			"fb_tournament": "Tournoi",
 			"CEF": "Centro de Entrenamiento de Fosselave",
 			"stop_concen": "Dejar de concentrarse",
 			"enter_portal": "Entrar en el Portal",
