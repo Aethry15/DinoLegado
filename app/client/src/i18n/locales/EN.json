@@ -9068,7 +9068,14 @@
 		"error": "The route could not be checked. Start again from the last point.",
 		"unavailable": "No infiltration is available here for this Dinoz.",
 		"names": {
-			"sneaka": "First infiltration"
+			"sneaka": "First infiltration",
+			"sneakb": "Basic Infiltration",
+			"sneakc": "Standard Infiltration",
+			"sneakd": "Advanced Infiltration",
+			"sneake": "Repeat Infiltration",
+			"sneakf": "Complex Infiltration",
+			"sneakg": "Tough Infiltration",
+			"sneakh": "Master Infiltration"
 		},
 		"messages": {
 			"sneaka": {
@@ -9076,6 +9083,48 @@
 				"fightStart": "You have been discovered! Travelling around the island is forbidden, and tourists are not permitted. You will be chased from here like a plague-carrier!",
 				"fightWon": "Wow, safe! Really need to be careful here, the guards don't seem to be the sharpest tools in the box, but all the same!!",
 				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again? Nobody knows!"
+			},
+			"sneakb": {
+				"success": "You have successfully evaded the security guards, Bravo ! From now on you will be able to go to the city of Arboris much more easily.",
+				"fightStart": "You have been discovered! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again? Nobody knows!"
+			},
+			"sneakc": {
+				"success": "You have successfully crossed the city, you can now move around much more easily.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakd": {
+				"success": "You approach the edge of the island, where the water from the lake disperses into the atmosphere. From now on you can return here without any problems.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneake": {
+				"success": "Bravo, your infiltration attempt was successful. Now why not make the most of the countryside and do some tourism...",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakf": {
+				"success": "You have found the path leading to the far-off snowy plains. You can now travel around them freely.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "We should press on, it's really cold around here.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakg": {
+				"success": "Bravo, you managed to cross the plains without freezing to death. Now you must cross the frozen forest.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "A glacial wind blows on these plains, best not to hang around here.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakh": {
+				"success": "Crossing the frozen forest was tricky, but you made it, all that remains is to climb the holy mountain.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This forest has earned its name, if you don't want to be a permanent ice sculpture here, you'd best not hang around.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
 			}
 		}
 	}

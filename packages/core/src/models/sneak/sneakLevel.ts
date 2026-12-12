@@ -84,8 +84,10 @@ export function buildSneakMap(data: SneakLevelData): SneakMap {
 	const cells: SneakCell[] = [];
 	const crates: number[] = [];
 	for (let i = 0; i < data.width * data.height; i++) {
-		const ids = [layers.map[i], layers.interaction[i]];
-		if (ids.some(id => block.has(id))) crates.push(i);
+		// Walls can be on any layer (deep water and sky are walls drawn on the background); crates only
+		// on the layers that move.
+		const ids = [layers.background[i], layers.floor[i], layers.map[i], layers.interaction[i]];
+		if ([layers.map[i], layers.interaction[i]].some(id => block.has(id))) crates.push(i);
 		if (ids.some(id => wall.has(id))) cells.push('wall');
 		else if (ids.some(id => small.has(id))) cells.push('small');
 		else cells.push('floor');

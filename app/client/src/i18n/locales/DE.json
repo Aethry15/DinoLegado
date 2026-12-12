@@ -8923,13 +8923,62 @@
 		"error": "Der Weg konnte nicht überprüft werden. Fange am letzten Punkt neu an.",
 		"unavailable": "Für diesen Dinoz gibt es hier keine Infiltrierung.",
 		"names": {
-			"sneaka": "Erste Infiltrierung"
+			"sneaka": "Erste Infiltrierung",
+			"sneakb": "Grundlegende Infiltrierung",
+			"sneakc": "Einfache Infiltrierung",
+			"sneakd": "Fortgeschrittene Infiltrierung",
+			"sneake": "Wiederholte Infiltrierung",
+			"sneakf": "Komplexe Infiltrierung",
+			"sneakg": "Schwierige Infiltrierung",
+			"sneakh": "Meisterhafte Infiltrierung"
 		},
 		"messages": {
 			"sneaka": {
 				"success": "Gut gemacht! Du hast die Wachen ausgetrickst und die Brücke sicher überquert. Du kannst die Brücke von nun an in aller Ruhe überqueren.",
 				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
 				"fightWon": "Gerettet! Doch bleibe auf der Hut, die Wächter hier gehörten nicht grad zu den Besten!!",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakb": {
+				"success": "Bravo, du hast die Wachen erfolgreich umgangen! Von nun an kannst du viel einfacher zur Stadt der Arboris kommen.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Dieser Ort wimmelt nur so von Wächtern! Vielleicht solltest du diesmal lieber die Flucht ergreifen.",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakc": {
+				"success": "Du hast die Stadt erfolgreich durchquert. Von nun kannst du dich einfach herumbewegen.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Dieser Ort wimmelt nur so von Wächtern! Vielleicht solltest du diesmal lieber die Flucht ergreifen.",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakd": {
+				"success": "Du erreichst die Spitze der Insel, wo das Wasser des Flusses in die Atmosphähre übergeht. Von nun an kannst du ohne Probleme hierher zurückkehren.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Dieser Ort wimmelt nur so von Wächtern! Vielleicht solltest du diesmal lieber die Flucht ergreifen.",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneake": {
+				"success": "Bravo, dein Infiltrierungsversuch war erfolgreich! Von nun an kannst du gefahrlos die Landschaft erkunden.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Dieser Ort wimmelt nur so von Wächtern! Vielleicht solltest du diesmal lieber die Flucht ergreifen.",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakf": {
+				"success": "Du hast den Pfad gefunden, der so den schneebedeckten Ebenen führt. Du kannst dich nun frei hier bewegen.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Spute dich! Es wird immer kälter hier.",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakg": {
+				"success": "Bravo, du bist dem Kältetod entkommen und hast die Ebenen durchquert.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Auf diesen Ebenen weht ein eisiger Wind. Du solltest hier besser nicht verweilen.",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakh": {
+				"success": "Es war nicht einfach, den gefrorenen Wald zu durchqueren. Jetzt liegt nur noch der heilige Berg vor dir.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Der Wald trägt seinen Namen zu Recht. Wenn du nicht als ewige Eisskulptur enden willst, solltest du dich hier lieber nicht länger aufhalten.",
 				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
 			}
 		}

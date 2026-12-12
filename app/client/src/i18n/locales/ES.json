@@ -9210,13 +9210,62 @@
 		"error": "No se pudo comprobar el recorrido. Vuelve a empezar desde el último punto.",
 		"unavailable": "No hay ninguna infiltración disponible para este Dino aquí.",
 		"names": {
-			"sneaka": "Primera infiltración"
+			"sneaka": "Primera infiltración",
+			"sneakb": "Infiltración de aprendiz",
+			"sneakc": "Infiltración estándar",
+			"sneakd": "Infiltración avanzada",
+			"sneake": "Infiltración especial",
+			"sneakf": "Infiltración fortificada",
+			"sneakg": "Infiltración clave",
+			"sneakh": "Infiltración maestra"
 		},
 		"messages": {
 			"sneaka": {
 				"success": "¡Has conseguido evitar la seguridad y así atravesar el puente! A partir de ahora puedes atravesar el puente con toda tranquilidad.",
 				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos.",
 				"fightWon": "¡Uf, salvado! Hay que tener cuidado, ¡aunque tampoco parecen muy listos estos guardias!",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneakb": {
+				"success": "Has logrado evitar la seguridad. ¡Enhorabuena! Ya puedes ir con tranquilidad a la ciudad de Arboris.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneakc": {
+				"success": "Has logrado atravesar la ciudad. A partir de ahora podrás desplazarte fácilmente.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneakd": {
+				"success": "Te aproximas al borde de la isla, donde el agua del lago celeste se difuse en la atmósfera. A partir de ahora podrás venir aquí sin problemas.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneake": {
+				"success": "Enhorabuena. Has pasado con éxito esta etapa de Infiltración. Ahora podrás disfrutar del paisaje y hacer un poco de turismo.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneakf": {
+				"success": "Has encontrado el camino que lleva a las planicies lejanas y nevadas. Ya puedes desplazarte por este lugar libremente.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneakg": {
+				"success": "Buen trabajo. Acabas de atravesar las planicies sin congelarte. Ahora tienes que atravesar los bosques, ¡cuidado con la escarcha!",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneakh": {
+				"success": "Ha sido complicado atravesar los bosques pero lo has conseguido. Ya no queda más que el Monte Sagrado.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
+				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
 				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
 			}
 		}

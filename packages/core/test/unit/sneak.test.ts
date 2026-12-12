@@ -144,3 +144,56 @@ describe('Nimbao infiltrations', () => {
 			}
 	});
 });
+
+/** Greedy search towards the right edge, pushing crates when needed (guards ignored). */
+function reachesExit(map: ReturnType<typeof buildSneakMap>): boolean {
+	const key = (s: { x: number; y: number; crates: Set<number> }) =>
+		`${s.x},${s.y}|${[...s.crates].sort((a, b) => a - b).join(',')}`;
+	const start = initialSneakState(map);
+	const seen = new Set([key(start)]);
+	// Buckets by distance to the exit: always expand the state closest to the right edge.
+	const buckets: Array<Array<typeof start>> = [];
+	buckets[map.width - start.x] = [start];
+	let expanded = 0;
+	for (let d = 0; d < buckets.length && expanded < 2_000_000;) {
+		const s = buckets[d]?.pop();
+		if (!s) {
+			d++;
+			continue;
+		}
+		expanded++;
+		if (s.x === map.width - 1) return true;
+		for (const [dx, dy] of [
+			[1, 0],
+			[0, 1],
+			[0, -1],
+			[-1, 0]
+		] as Array<[number, number]>) {
+			const t = { x: s.x, y: s.y, crates: new Set(s.crates) };
+			if (!trySneakStep(map, t, dx, dy)) continue;
+			const k = key(t);
+			if (seen.has(k)) continue;
+			seen.add(k);
+			const nd = map.width - t.x;
+			(buckets[nd] ??= []).push(t);
+			if (nd < d) d = nd;
+		}
+	}
+	return false;
+}
+
+describe('Nimbao infiltrations: every level', () => {
+	for (const sneak of Object.values(sneakList)) {
+		it(`level ${sneak.level.level} (${sneak.key}) can be crossed from its start to the exit`, () => {
+			const map = buildSneakMap(sneak.level);
+			expect(map.cells[tileIndex(map, ...map.start)]).not.toBe('wall');
+			expect(reachesExit(map)).toBe(true);
+		});
+	}
+
+	it('deep water and sky drawn on the background are walls', () => {
+		const map = buildSneakMap(sneakList.sneake.level);
+		// The small lake at the bottom left of level 5.
+		expect(map.cells[tileIndex(map, 25, 14)]).toBe('wall');
+	});
+});
