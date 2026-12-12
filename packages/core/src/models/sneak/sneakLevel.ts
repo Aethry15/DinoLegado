@@ -32,15 +32,24 @@ export interface SneakLevelData {
 	layers: Record<'background' | 'floor' | 'map' | 'interaction' | 'roof', string>;
 }
 
-export type SneakCell = 'floor' | 'small' | 'wall' | 'block';
+/**
+ * `water` is a background tile of the `small` kind with nothing drawn above it in the tilesets of the second
+ * quest (sewer water, the void around the prison): the Dino cannot walk there, but guards see across it.
+ */
+export type SneakCell = 'floor' | 'small' | 'wall' | 'block' | 'water';
 
 /**
  * Editor marks of the original tilesets: pink (125) is where the Dino starts, yellow (133) an invisible
  * wall. They keep their effect on movement but are never drawn.
  */
 export const SNEAK_HIDDEN_TILES: Readonly<Record<string, readonly number[]>> = {
-	'tiles_sneak.png': [125, 133]
+	'tiles_sneak.png': [125, 133],
+	'tiles_sneak_2.png': [37, 45],
+	'tiles_sneak_3.png': [103, 101]
 };
+
+/** Tilesets whose `small` tiles on the bare background are water or void (see `SneakCell`). */
+const SNEAK_BACKGROUND_WATER_TILESETS: ReadonlySet<string> = new Set(['tiles_sneak_2.png', 'tiles_sneak_3.png']);
 
 /** Original tile size of the tilesets, in pixels. */
 export const SNEAK_TILE_SIZE = 40;
@@ -81,6 +90,7 @@ export function buildSneakMap(data: SneakLevelData): SneakMap {
 	const wall = new Set(data.wall);
 	const small = new Set(data.small);
 	const block = new Set(data.block);
+	const backgroundWater = SNEAK_BACKGROUND_WATER_TILESETS.has(data.tileset);
 	const cells: SneakCell[] = [];
 	const crates: number[] = [];
 	for (let i = 0; i < data.width * data.height; i++) {
@@ -88,7 +98,9 @@ export function buildSneakMap(data: SneakLevelData): SneakMap {
 		// on the layers that move.
 		const ids = [layers.background[i], layers.floor[i], layers.map[i], layers.interaction[i]];
 		if ([layers.map[i], layers.interaction[i]].some(id => block.has(id))) crates.push(i);
+		const bare = [layers.floor[i], layers.map[i], layers.interaction[i]].every(id => id < 0);
 		if (ids.some(id => wall.has(id))) cells.push('wall');
+		else if (backgroundWater && bare && small.has(layers.background[i])) cells.push('water');
 		else if (ids.some(id => small.has(id))) cells.push('small');
 		else cells.push('floor');
 	}
@@ -119,7 +131,7 @@ function reachableFromExit(map: SneakMap): Set<number> {
 	const queue: Array<[number, number]> = [];
 	for (let y = 0; y < map.height; y++) {
 		const i = tileIndex(map, map.width - 1, y);
-		if (map.cells[i] !== 'wall') {
+		if (map.cells[i] !== 'wall' && map.cells[i] !== 'water') {
 			seen.add(i);
 			queue.push([map.width - 1, y]);
 		}
@@ -131,7 +143,7 @@ function reachableFromExit(map: SneakMap): Set<number> {
 				ny = y + dy;
 			if (!inside(map, nx, ny)) continue;
 			const i = tileIndex(map, nx, ny);
-			if (seen.has(i) || map.cells[i] === 'wall') continue;
+			if (seen.has(i) || map.cells[i] === 'wall' || map.cells[i] === 'water') continue;
 			seen.add(i);
 			queue.push([nx, ny]);
 		}
@@ -169,7 +181,7 @@ export function trySneakStep(map: SneakMap, state: SneakState, dx: number, dy: n
 		ny = state.y + dy;
 	if (!inside(map, nx, ny)) return false;
 	const i = tileIndex(map, nx, ny);
-	if (map.cells[i] === 'wall') return false;
+	if (map.cells[i] === 'wall' || map.cells[i] === 'water') return false;
 	if (state.crates.has(i)) {
 		const bx = nx + dx,
 			by = ny + dy;

@@ -3954,7 +3954,14 @@
 			"morg": "Morg",
 			"gang4": "Don Fuego",
 			"grizou": "Grizorg",
-			"dorou": "Chef Dorogon"
+			"dorou": "Chef Dorogon",
+			"morg2": "Morg transmuté",
+			"grizor": "Grizorg",
+			"grizo2": "Grizorg transmuté",
+			"grizo3": "Grizorg ultime",
+			"mandra": "Mandragore",
+			"doro2": "Dorogon",
+			"dorolu": "Doroloup"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -6291,9 +6298,12 @@
 				"pistache": "Pistache",
 				"grizorg": "Archidorogon Grizorg",
 				"annaTomie": "Anna Tomie",
+				"menthos": "Sage Menthos",
+				"grizorgName": "Grizorg",
 				"freze": "Freze",
 				"paum": "Paum",
-				"nox": "Nox"
+				"nox": "Nox",
+				"sofia": "Sofia"
 			},
 			"port": {
 				"dialog": {
@@ -7496,6 +7506,106 @@
 					"merci": "Merci pour tout !"
 				}
 			},
+			"n2_observatory": {
+				"dialog": {
+					"begin": "Vous arrivez enfin dans l'Observatoire des Anciens Dorogons. Vous remarquez que Mandragore est en grande conversation avec un vieux Dorogon, Pistache en profite pour venir vous parler...",
+					"pista": "Ha ! te voilà. Nous attendions ton arrivée ! Leur conversation était un peu soporifique, heureusement, maintenant que tu es là, on va pouvoir s'amuser un peu !",
+					"mand": "Tu as raison, l'heure n'est plus à l'attente.\n\nJe te présente Menthos, un des derniers Sages Dorogon que j'ai libéré de la prison de Priranèse, la dernière fois où nous nous sommes rencontrés.\n\nIl t'apprendra tout ce que tu ne sais encore, et nous pourrons ensuite parler de la suite des évènements.",
+					"sage": "Bon soleil à toi, jeune maître Dinoz. Je te remercie d'être venu d'aussi loin pour nous prêter main forte. Poses moi les questions que tu veux.",
+					"ques1": "A la mort de l'Archidorogon, j'ai émis des opinions et posé des questions dérangeantes, je n'aurai probablement pas dû, Grizorg sûrement lassé de mes doutes me fit enfermer au plus profond de Priranèse, cette satané prison que Grizorg commenca à construire le jour même où il obtint le trône de l'Archidorogon.\n\nMais nul doute que cet imposteur le paiera un jour.",
+					"ques2": "Mandragore était l'élève de l'Archidorogon, au même titre que Grizorg.\n\nPeu importe la race, c'est bel et bien le coeur, que l'Archidorogon voulait choisir comme qualité principale pour son successeur.",
+					"manda": "Un beau cadeau empoisonné si tu veux mon avis.\n\nJamais je n'aurai voulu de ce titre là, déjà que j'ai rechigné à prendre le rôle de gardien...\n\nHeureusement, je suis libre maintenant, haha, dire que Bao était content le jour où je lui ai refilé le boulot...",
+					"ques3": "Cet Observatoire sert de bibliothèque pour nous autres Dorogons. Nous notons depuis le début des temps tout ce qu'il se passe à la surface, et ceux depuis la séparation de l'île céleste de la surface.\n\nSavais-tu par exemple que Nimbao n'est autre que le sommet du Grand tout Chaud ? Il fut projeté dans les airs il y a de cela plusieurs milliers d'années, bien avant la chute de l'île de Jazz.\n\nElle flotte grâce à la particularité de la roche qui constitue le sol de Nimbao. Nous avons depuis, une place privilégiée pour regarder les êtres de la surface qui ont su évoluer bon gré mal gré sans notre aide.",
+					"ques4": "A l'aube des temps, nous avons appris à l'homme les rudiments de la vie, le feu et bien d'autres choses. Nous leur avons appris à dresser les dinoz sauvages, à se familiariser avec ces créatures qui depuis vivent en harmonie avec vous.\n\nToute l'histoire est décrite dans les livres de l'Observatoire, malheureusement pour toi, ils sont écrits en langue de Dorogon ancien, et seul les plus sages peuvent désormais les consulter.\n\nJe traduis petit à petit ces livres afin de permettre à la prochaine génération de continuer à transmettre l'histoire de Dinoland.",
+					"ques5": "Beaucoup de Dorogons ont disparu avant de pouvoir répondre à cette question.\n\nL'ancien Archidorogon devait choisir un successeur la nuit même où il nous quitta, certains parlent de maladie, d'autres parlent de vieillesse...\n\nGrizorg m'a emprisonné car je pensais qu'il n'était pas étranger à l'évènement de cette nuit là. Grizorg fut après tout la dernière personne à voir sa majesté encore en vie. Si mes doutes se confirment, alors cette imposture dure depuis de bien trop longues années.",
+					"plan": "Le temps est venu, nous devons nous rendre tous ensemble au palais de Grizorg, et lui faire entendre raison.\n\nJe l'empêcherai de fuir ses responsabilités et nous mettrons un terme à toute cette histoire.",
+					"motive": "Je connais un moyen, il suffit de passer par les égouts de la cité Dorogon, nous pourrons accéder au palais sans forcer le barrage des gardes de Grizorg.",
+					"assaut": "Excellente idée, ils ne suspecteront pas que l'on passe par ce labyrinthe !\n\nRetrouvons nous au palais de Grizorg dans les plus bref délais !",
+					"go": "Je resterai ici, je prierai nos ancêtres Dorogons pour la réussite de votre périple. Bon courage à vous tous.",
+					"ouf": "Pistache n'attend plus que vous pour partir vers la cité Dorogon, allez vous mettre un terme à cette épisode tragique de Nimbao ?"
+				},
+				"choice": {
+					"pista": "Je suis finalement arrivé !",
+					"mand": "Ce n'est pas le temps de s'amuser !",
+					"sage": "S'incliner respectueusement",
+					"ques1": "Pourquoi avez vous été enfermé ?",
+					"ques2": "Mandragore devait-il devenir Archidorogon ?",
+					"ques3": "Il y a beaucoup de livres par ici !",
+					"ques4": "Pouvez vous me raconter l'histoire de Dinoland ?",
+					"ques5": "Que s'est il passé à la mort de l'ancien Archidorogon ?",
+					"plan": "Que faisons nous maintenant ?",
+					"manda": "Qu'en pense Mandragore ?",
+					"motive": "Comment allons nous rentrer dans le palais ?",
+					"assaut": "Comme un passage secret ?",
+					"go": "Merci pour tout, sage Menthos !",
+					"ouf": "Allons y Pistache !"
+				}
+			},
+			"n2_sewerPistache": {
+				"dialog": {
+					"begin": "Nous voilà arrivé, en passant par cet endroit on arrive au pied du pilier qui soutient le palais.\n\nJe connais un moyen d'ouvrir un passage pour rentrer dedans.\n\nSuis moi !",
+					"egout": "Vous traversez la ville en direction du pilier. Pistache n'avait pas menti, une trappe est ouverte et permet d'accéder à l'intérieur de la structure du pilier. Vu la manière dont elle est ouverte, Mandragore a déjà du passer par là... Vous entrez dedans........"
+				},
+				"choice": {
+					"egout": "Je suis juste derrière toi !"
+				}
+			},
+			"n2_morgSummit": {
+				"dialog": {
+					"begin": "Hyahahahaha...! Je savais que tu viendrais par ici, je t'attendais.",
+					"last": "Groupmph, je n'ai pas digéré l'issue de notre dernier combat... Ici se tiendra notre dernier duel, jusqu'à la mort ! EN GARDE !",
+					"garde": "Keuf, keuf, pourquoi me laisses-tu en vie ? Je ne suis plus bon à rien. Je n'ai pas su protéger sa majesté...... Adieu maître Dinoz.",
+					"adieu": "Morg se laisse tomber dans le vide, il disparaît complètement de votre vue, avalé par les nuages environnants... Vous ne le verrez sans doute plus jamais ... Il est temps de se mesurer à Grizorg !"
+				},
+				"choice": {
+					"last": "Cette voix !",
+					"garde": "Je suis prêt !",
+					"adieu": "Attend !"
+				}
+			},
+			"n2_grizorgFinal": {
+				"dialog": {
+					"begin": "Ainsi vous avez trouvé le moyen de revenir malgré mon ordre, je pensais avoir été clair, mon autorité est inconstestable !\n\nNi humains ni dinoz sur Nimbao !\n\nNous allons régler ce problème immédiatement !",
+					"mandra": "Il n'est pas encore arrivé, il va falloir tenir jusqu'à son arrivée !",
+					"battle": "Vous commencez à m'ennuyer, vous allez connaître la vraie puissance d'un Archidorogon, et regretter de vous être dressé contre moi !",
+					"duel2": "Courage ! Je suis là pour te prêter main forte ! A deux, nous aurons plus de chance d'arrêter sa fureur !",
+					"duel3": "Groumph...Grrr... Vous m'importunez... Eurk..."
+				},
+				"choice": {
+					"mandra": "Mais...où est Mandragore ?",
+					"battle": "Je vais faire de mon mieux !",
+					"duel2": "Que se passe t'il ?",
+					"duel3": "Mandragore ! Enfin !"
+				}
+			},
+			"n2_grizorgHurt": {
+				"dialog": {
+					"begin": "Keuf, keuf...\n\nSi vous pensez en avoir fini avec moi, vous rêvez éveillé !\n\nVous serez les premiers et les derniers à contempler ma force véritable !\n\nRAAAAAAHHHHHHH !",
+					"lucet": "Je n'imaginais pas sa puissance aussi grande !\n\nIl nous faut des renforts !\n\n_(Siffffleeeee)_Lucette, j'ai besoin de toi, rejoins nous !",
+					"battu": "Haaa...Haaa....keuf...Bouark... Je m'avoue vaincu... Je n'en peux plus..."
+				},
+				"choice": {
+					"lucet": "Encore une transformation ? NOOON....",
+					"battu": "En avant !"
+				}
+			},
+			"n2_epilogue": {
+				"dialog": {
+					"begin": "Grizorg !\n\nJe suis désolé, mais il fallait mettre un terme à ta folie.\n\nJe regrette que tu te sois perdu dans cette obscurité...",
+					"clair": "Keuf, argh,... arrête ton sentimentalisme, je sais bien que je suis allé trop loin...\n\nJe ne te dirais pas merci, keuf..., mais je suis content que ce soit toi qui ai mis un terme à mon ambition...\n\nToute cette paranoïa à cause de Caushemesh...\n\nJe suis désolé de t'avoir enlevé la place d'Archidorogon...\n\nQuelle erreur...Keuf... Bouarf...",
+					"sayo": "Père....",
+					"sad": "Adieu, mon ami... Puisse tu reposer en paix...",
+					"end": "...........",
+					"pis": "Le règne de Grizorg prend fin aujourd'hui. L'Archidorogon a fini par rendre son dernier souffle."
+				},
+				"choice": {
+					"clair": "...",
+					"sayo": "...",
+					"sad": "...",
+					"end": "...",
+					"pis": "C'est terminé..."
+				}
+			},
 			"n2_freze": {
 				"dialog": {
 					"begin": "Une femme Dorogon vous fait face, elle est très élégante et semble très raffinée. Il va être difficile de l'aborder comme si de rien n'était.",
@@ -7527,6 +7637,12 @@
 					"tx2": "Merci ! (Pauvre Paum, il a un concurrent de taille.)"
 				}
 			},
+			"n2_frezeAfter": {
+				"dialog": {
+					"begin": "Bonjour bel aventurier, comment allez-vous ? Ne trouvez-vous pas que la vie est douce sur notre belle île ?"
+				},
+				"choice": {}
+			},
 			"n2_paum": {
 				"dialog": {
 					"begin": "Un dorogon vous fait face. Bien que plus grand qu'un homme ou un Arboris ordinaire, il semble plus petit que ces congénères. Il semble vouloir vous parler.",
@@ -7550,6 +7666,12 @@
 					"job": "Merci beaucoup !"
 				}
 			},
+			"n2_paumAfter": {
+				"dialog": {
+					"begin": "Quelle joie, depuis la libération des Arboris et de nos frontières, l'exportation des richesses de nos terres rencontre un franc succès. Qu'est-ce qui t'amène par ici Maître Dinoz ?"
+				},
+				"choice": {}
+			},
 			"n2_nox": {
 				"dialog": {
 					"begin": "Un Dorogon imposant vous fait face. Plus grand, plus fort que les autres habitants, il vous toise introspectivement.",
@@ -7564,6 +7686,84 @@
 					"baston": "Je peux essayer de tester votre force !",
 					"bravo": "Merci beaucoup !"
 				}
+			},
+			"n2_noxAfter": {
+				"dialog": {
+					"begin": "Bonjour Maître Dinoz. Je suis le nouveau garde du corps de l'Archidorogon Pistache, même si mon rôle consiste principalement à le protéger de lui même..."
+				},
+				"choice": {}
+			},
+			"n2_mandraVilla": {
+				"dialog": {
+					"begin": "Mandragore est de retour chez lui... Allongé tranquillement dans son transat, il sirote un coktail de sa fabrication...",
+					"forme": "Ca va pas trop mal, j'étais plutôt tranquille avant que tu n'arrives.",
+					"rebirth": "Voilà qui est super ! Tu auras au moins été au top dans une de tes vies.",
+					"rebirth2": "Oui jeune maître. Ne croyais-tu pas tout de même que la perfection d'un Dino s'arrêtait à sa première vie ?\n\nLa perfection et la puissance de nos Dinoz s'acquiert par le travail, mais aussi par l'expérience. Et quoi de mieux que l'expérience de la vie hein?\n\nUn des privilèges à ceux qui ont atteint le niveau ultime, c'est d'avoir l'opportunité de renaître pour revivre une nouvelle vie, plus puissante.\n\nMais ça... c'est pour les vrais bonhommes !\n\n_(Quoi ma belle ? Oui oui, pour les vraies femmes aussi, bien sûr !)_",
+					"rebirth3": "Et bien oui mon cher... Le principe est simple, lorsque ton Dino subit une défaite et en vient à être en état de mort, tu vas non pas le sauver avec une potion, mais bien le laisser retrouver son chemin vers la vie.\n\nCela ressemble à la réincarnation en un sens, mais en beaucoup plus puissant puisqu'une partie de son savoir va être conservé.\n\nMais cela fait longtemps que je ne m'y suis plus intéressé, c'est plus de mon âge ces folies...",
+					"rebirth4": "Je vois que tu n'es peut être pas encore prêt, pourtant c'est bien l'étape nécéssaire pour améliorer le destin de ton Dino.\n\nBon, parler autant me désèche la bouche... Je dois manquer d'habitude. Sur ce, tu m'ennuis.",
+					"rebirth5": "Il est temps de partir, cette histoire de renaissance suscite votre intérêt... qu'est-ce que cela peut bien être ?",
+					"orbe": "L'orbe noire que j'ai trouvé dans les cavernes de Magnétites ?\n\nJe m'en sers de boule de bowling, il est impossible que je m'en sépare.\n\nDe toute façon, que voudrais-tu en faire, tu n'as eu qu'un petit aperçu du niveau des monstres du monde sombre. Le jour où tu te balladeras tranquillement sur les terres de Caushemesh... je te prêterais peut-être l'orbe...\n\nOn fera à ce moment là de belles parties de bowling !",
+					"morceaux": "Tu me demandes comment il peut y avoir des morceaux d'Orbe Sombre qui se baladent dans la nature ?\n\nC'est évident voyons, pour jouer avec une boule de bowling, il faut qu'il y ait des trous dedans...\n\nTu vas avoir du mal à les trouver en revanche, j'ai mis les trois fragments à la poubelle à l'époque...",
+					"caush": "J'y suis allé pas mal de fois, on peut dire que je connais du monde influent là-bas... Mais je ne préfère pas en parler, ça pourrait se retourner contre moi...\n\nEn tous cas, si un jour tu y vas, je pense que tu seras très surpris d'apprendre ce qui s'y passe.\n\nQuoiqu'il en soit, ce n'est absolument pas mon problème, donc si tu le permets, je reprend ma sieste !",
+					"gardien": "Ha, les gardiens...\n\nC'est plutôt vieux comme truc...\n\nL'histoire doit remonter à une centaine d'années, j'étais un petit jeunôt à l'époque... Il y a eu un phénomène qui secoua tout Dinoland.\n\n_(Que ça reste entre nous, mais ça venait de Caushemesh... Je dis ça, je dis rien, hein !)_\n\nCe phénomène un peu particulier a changé à jamais le visage de Caushemesh, mais vu que personne n'a jamais vu son premier visage, ça ne changera pas ta vie...",
+					"sombre": "Exact, à cause de ce phénomène, une sorte de faille s'est ouvert sur un monde parallèle au notre, le monde sombre... On assista à ce moment à une invasion massive de monstres et dinoz sombres ...\n\nEt donc une fois l'invasion stoppée, les différents Rois ainsi que l'Archidorogon nommèrent des gardiens, des personnes capable de surveiller et d'arrêter toute tentative d'invasion dans notre monde.\n\nIl y a encore à l'heure actuelle cinq gardiens qui veillent en permanence sur la sécurité de Dinoland.",
+					"super": "Tu en connaissais même deux !\n\nBao est le gardien actuel de la zone des îles, une belle brêche se trouve là-bas, pas la plus grande, mais suffisamment ouverte pour empêcher le gardien de trop s'éloigner...\n\nLe deuxième gardien était Grizorg, Nimbao n'est pas vraiment concerné par le monde sombre, du coup, l'Archidorogon pouvait tout à fait endosser le rôle.\n\nJe suis sûr que Pistache fera un bon gardien, du moins un gardien qui ne fera rien de dangeureux !",
+					"vous": "Bien avant que Bao ne naisse, on m'a attribué la charge des îles, heureusement, j'ai pu m'en débarrasser grâce à mon disciple qui s'est fait une joie de me reprendre le bébé... héhéhé...",
+					"autre": "Et bien, il existe un gardien à Caushemesh, sûrement le plus puissant d'entre nous, après tout, la faille qu'il y a là-bas est la plus importante... Je ne sais rien des deux derniers gardiens, certains disent qu'un d'eux se serait perdu dans le monde sombre...\n\nHonnêtement, ça me laisse de marbre. Je préfère rester tranquillement chez moi à siroter mon coktail.",
+					"merci": "Ne t'inquiète pas, c'est normal, toute cette histoire avait commencé il y a déjà trop longtemps.\n\nJ'ai d'ailleurs un cadeau pour toi, tu connais déjà Lucette ? Mon dinoz est de la race des Quetzu, une race originaire de Nimbao. J'ai ramené des oeufs que j'ai laissé dans la boutique de Dinoz, si tu montres le trophée que je t'offre, *et avec un peu de patience*, tu pourras en acheter un ! Mais je n'ai pu obtenir que 5 oeufs, donc choisi bien avant de jeter ton dévolu sur l'un d'eux.\n\nAmuse toi bien dans tes aventures, reviens me voir de temps en temps, je pourrai peut-être te donner deux ou trois conseils ! A plus !",
+					"go": "Il est temps de partir pour de nouvelles aventures, quelle sera votre prochaine destination, Caushemesh ? Le monde Sombre ? Seul le temps nous le dira !",
+					"quetza": "Le Quetzu est une race pleine de mystères, tu trouveras facilement ses compétences uniques en feu et eau, mais il possède également une compétence raciale qui pourrait te plaire...\n\nChaque dinoz a un potentiel caché qui lui permet de recourir à une divinité en cas de danger. Les dinoz habitant notre monde ont malheureusement perdu cette faculté, peut-être la retrouveront-ils un jour, mais là n'est pas le sujet.",
+					"comp": "Le Quetzu lui, n'a pas oublié ses ancêtres et peut faire appel à eux en cas de besoin ! Il te faudra trouver cette compétence classique appelée *Invocation* dans un des arbres de compétences que tu dois bien connaître.\n\nUne fois le pacte établi avec le Quetzalcoatl, grand ancêtre du Quetzu, tu pourras envahir la surface du combat d'un orage destructeur.\n\nJe te souhaite bonne chance pour trouver cette compétence !",
+					"trouve": "Il est temps de partir pour de nouvelles aventures, saurez-vous percer tous les mystères du Quetzu ?",
+					"sofia": "Haaaa, si tu savais...\n\nTous les jours, c'est une expérience nouvelle, une aventure au quotidien directement chez soi...\n\nFaut dire, je dois rattraper les 50 années de retard que j'ai accumulé depuis le temps...\n\nMais il y a des bons côtés aussi !",
+					"vie": "Mandrachou !\n\nApporte moi un autre verre s'il te plaît.\n\n...\n\nVITE !",
+					"parti": "Mandragore n'a pas eu le temps de vous répondre, il se dépêche de remplir sa tâche avec application. Laissons ce petit couple vaquer à ses occupations et éloignons nous discrètement."
+				},
+				"choice": {
+					"forme": "Salut, quoi de neuf ?",
+					"rebirth": "Je peux être level 80 !",
+					"orbe": "Vous avez encore l'orbe sombre ?",
+					"caush": "Que savez vous de Caushemesh ?",
+					"gardien": "Que sont les gardiens ?",
+					"merci": "Merci pour tout !",
+					"quetza": "Compétences uniques ?",
+					"sofia": "Alors, la vie maritale ?",
+					"rebirth2": "Une.. de .. mes vies ?",
+					"rebirth3": "Renaître ??",
+					"rebirth4": "Ok... ok...",
+					"rebirth5": "A la prochaine !",
+					"morceaux": "Morceaux de l'Orbe Sombre ?",
+					"sombre": "Le monde sombre ?",
+					"super": "J'en connais un !",
+					"vous": "Vous n'étiez pas gardien ?",
+					"autre": "Et les autres gardiens ?",
+					"go": "A la prochaine !",
+					"comp": "Et le Quetzu ?",
+					"trouve": "Il va falloir que je me retrousse les manches !",
+					"vie": "Comme quoi ?",
+					"parti": "..."
+				}
+			},
+			"n2_menthosObs": {
+				"dialog": {
+					"begin": "Je suis partagé entre mon rôle de conseiller et ma tâche ici, heureusement, je connais le moyen de me déplacer très vite entre le palais et ici. Maintenant que les frontières ont été abollies, se déplacer sur Nimbao est devenu vraiment aisé...",
+					"sage": "Bon soleil à toi, jeune maître Dinoz. Pose moi les questions que tu veux.",
+					"ques3": "Cet Observatoire sert de bibliothèque pour nous autres Dorogons. Nous notons depuis le début des temps tout ce qu'il se passe à la surface, et ceux depuis la séparation de l'île céleste de la surface.\n\nSavais-tu par exemple que Nimbao n'est autre que le sommet du Grand tout Chaud ? Il fut projeté dans les airs il y a de cela plusieurs milliers d'années, bien avant la chute de l'île de Jazz.\n\nElle flotte grâce à la particularité de la roche qui constitue le sol de Nimbao. Nous avons depuis, une place privilégiée pour regarder les êtres de la surface qui ont su évoluer bon gré mal gré sans notre aide.",
+					"ques4": "A l'aube des temps, nous avons appris à l'homme les rudiments de la vie, le feu et bien d'autres choses. Nous leur avons appris à dresser les dinoz sauvages, à se familiariser avec ces créatures qui depuis vivent en harmonie avec vous.\n\nToute l'histoire est décrite dans les livres de l'Observatoire, malheureusement pour toi, ils sont écrits en langue de Dorogon ancien, et seul les plus sages peuvent désormais les consulter.\n\nJe traduis petit à petit ces livres afin de permettre à la prochaine génération de continuer à transmettre l'histoire de Dinoland.",
+					"merc": "Le vieux sage retourne à ses occupations, sa tâche lui tient vraiment à coeur."
+				},
+				"choice": {
+					"sage": "S'incliner respectueusement",
+					"ques3": "Il y a beaucoup de livres par ici !",
+					"ques4": "Pouvez vous me raconter l'histoire de Dinoland ?",
+					"merc": "Merci pour tous ces renseignements."
+				}
+			},
+			"n2_menthosPalace": {
+				"dialog": {
+					"begin": "Mandragore a refusé le poste d'Archidorogon, tu le trouveras chez lui, il me semble qu'il parlait d'une récompense.\n\nJe reste au côté de Maître Pistache, maintenant que le conseil des dorogons a fait de lui l'Archidorogon, il aura besoin de toute notre sagesse pour mener à bien sa mission. J'ai confiance en lui, tout ira bien !"
+				},
+				"choice": {}
 			}
 		}
 	},
@@ -10120,7 +10320,9 @@
 			"sneakf": "Infiltration corsé",
 			"sneakg": "Infiltration épicé",
 			"sneakh": "Infiltration de maître",
-			"sneaki": "Evasion de Priranèse"
+			"sneaki": "Evasion de Priranèse",
+			"sneakj": "Traversé du piliers",
+			"sneakk": "Palais de l'Archidorogon"
 		},
 		"messages": {
 			"sneaka": {
@@ -10176,6 +10378,18 @@
 				"fightStart": "Vous vous êtes fait repérer ! Personne n'a jamais tenté de s'échapper de Priranèse, vous allez passer un moment difficile !",
 				"fightWon": "Ces gardes ne poseront plus de problème, il faut continuer votre chemin pour revoir la lumière du jour !",
 				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakj": {
+				"success": "Vous avez enfin traversé le pilier menant vers le palais de l'Archidorogon, ces égouts étaient plus labyrinthique que prévu !",
+				"fightStart": "Vous vous êtes fait repérer ! Personne ne passe par ici en général, mais la sécurité a été doublé pour éviter que les intrus n'accèdent au palais !",
+				"fightWon": "Ces gardes ne poseront plus de problème, il faut continuer votre chemin pour accéder au chemin vers le palais !",
+				"fightLost": "Vous échouez dans votre traversé du passage menant vers le palais ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakk": {
+				"success": "Vous allez enfin pouvoir rencontrer Grizorg, il est temps de régler cette histoire !",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler dans le palais, vous allez passer un moment difficile !",
+				"fightWon": "Ces gardes ne poseront plus de problème, il faut continuer votre chemin pour accéder jusqu'au trône de Grizorg !",
+				"fightLost": "Grizorg n'est plus qu'à quelques pas, il faut persévérer pour arriver jusqu'à lui ! Courage !"
 			}
 		}
 	}

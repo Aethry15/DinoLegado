@@ -7,11 +7,14 @@ import type { DialogLinkDefinition, DialogPhaseDefinition, DialogPnj } from '../
 import type { DialogEffect } from '../dialogEffect.js';
 
 /**
- * Segunda búsqueda de Nimbao, «El descubrimiento de Quetzu» (escenario `nimba2`), pasos 0 a 43:
+ * Segunda búsqueda de Nimbao, «El descubrimiento de Quetzu» (escenario `nimba2`), pasos 0 a 52:
  * abrir el Diccionario con Don Fuego, el arresto, la prisión de Priranese y la Puerta del nivel superior;
  * después la ciudad Dorogón (puntos de sabiduría de Freze, Paum, Nox y Pistache), Grizorg, el despertar
- * en la clínica o en Dinovilla, el taller de Broc destruido y la Torre de Karinbao (acción de clan «tour»).
- * Freze, Paum y Nox vienen de sus propios XML (freze.xml, paum.xml, nox.xml).
+ * en la clínica o en Dinovilla, el taller de Broc destruido y la Torre de Karinbao (acción de clan «tour»);
+ * por último el observatorio, las alcantarillas del pilar, Morg, el palacio, la caída de Grizorg y el
+ * Trofeo de los Quetzu en la villa de Mandrágora.
+ * Freze, Paum, Nox, Mandrágora y Menthos vienen de sus propios XML (freze.xml, paum.xml, nox.xml,
+ * mandragore.xml, menthos.xml).
  * Motion Twin: DinoRPG/xml/<idioma>/dialogs/nimbao2.xml (WebGamesArchives 8b8e2f20).
  * Textos: npc.nimbao.n2_* generados desde ese XML por qa/prueba-0195-juego/nimbao/generar-textos-nimbao.mjs.
  *
@@ -21,7 +24,9 @@ import type { DialogEffect } from '../dialogEffect.js';
  * - Las 4 excavaciones que pide Don Fuego (pasos 10 a 13) están en digTreasures del servidor.
  * - La fuga de Priranese (paso 24) es la infiltración `sneaki` (nivel 9).
  * - Don Fuego (`serrurier`), Huachi (`bodygard`) y el prisionero Arboris (`pin`) usan sus SWF originales.
- * - Grizorg no tiene retrato en ninguna fuente disponible: usa `img/pnj/grizorg.webp`, que hoy no existe.
+ * - El retrato fijo de Grizorg (`img/pnj/grizorg.webp`) sale del banner original de la gaceta, sin el nombre impreso.
+ * - Las infiltraciones de las alcantarillas (paso 45) y del palacio (paso 47) son `sneakj` y `sneakk` (niveles 10 y 11).
+ * - La escolta de Mandrágora (friend="mandra") es un aliado dentro del combate contra Grizorg transmutado.
  */
 
 const c = (source: string) => parseCondition(source);
@@ -444,7 +449,7 @@ export const nimba2FuegoCaughtDialog = defineDialog({
 				...FAST,
 				pnj: { frame: 'out' },
 				// El original también ponía uvar dicarb:1; los diálogos que lo miran (boulo, etre, saul, palmier, pin)
-				// usarán la condición collection(dicarb), que dice lo mismo: ya sabes leer el arborisiano.
+				// usarán la condición collec(dicarb), que dice lo mismo: ya sabes leer el arborisiano.
 				effects: [scenario(21), { type: 'collection', collection: 'dicarb' }]
 			}
 		]
@@ -575,7 +580,7 @@ const PISTACHE_AT = (background: string): DialogPnj => ({ image: false, gfx: 'pi
 const VENERABLE: DialogPnj = { image: false, gfx: 'vener', frame: 'speak', background: '1' };
 const BROC = (background: string): DialogPnj => ({ image: false, gfx: 'broc', frame: 'speak', background });
 const NURSE: DialogPnj = { image: false, gfx: 'infirmiere', frame: 'speak', background: '1' };
-/** Grizorg no tiene dibujo en ninguna fuente disponible: retrato fijo `img/pnj/grizorg.webp`, hoy inexistente. */
+/** Grizorg no tiene animación: retrato fijo `img/pnj/grizorg.webp` (del banner original de la gaceta). */
 const GRIZORG: DialogPnj = { image: true, gfx: 'grizorg', frame: 'speak', background: '1' };
 /** El original curaba por completo (heal="-1"); aquí la curación se limita a la vida máxima. */
 const FULL_HEAL: DialogEffect = { type: 'heal', amount: 100_000 };
@@ -970,6 +975,259 @@ export const nimba2TowerDoneDialog = defineDialog({
 	links: links('towerDone', [['bravo'], ['merci']])
 });
 
+// ─── Tercera parte: el observatorio, el pilar, el palacio y el final (pasos 43 a 52) ───
+
+const MENTHOS = (background = '1'): DialogPnj => ({ image: false, gfx: 'sage_mentos', frame: 'speak', background });
+/** Morg no tiene animación: retrato fijo `img/pnj/morg.webp`, como en la 1.ª búsqueda. */
+const MORG: DialogPnj = { image: true, gfx: 'morg', frame: 'speak', background: '3' };
+const QUESTIONS = ['ques1', 'ques2', 'ques3', 'ques4', 'ques5', 'plan'];
+
+// 43 — Observatorio de los Antiguos Dorogones: Mandrágora presenta al sabio Menthos.
+export const nimba2ObservatoryDialog = defineDialog({
+	id: 'nimba2_observatory',
+	place: PlaceEnum.OBSERVATOIRE,
+	name: `${NAMES}.mandragore`,
+	cond: c('scenario(nimba2,43)'),
+	first: 'begin',
+	pnj: MANDRA('serieux', '7'),
+	phases: phases('observatory', [
+		['begin', ['pista'], { ...FAST, pnj: { frame: 'serieux' } }],
+		['pista', ['mand'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('9') }],
+		['mand', ['sage'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '7') }],
+		['sage', QUESTIONS, { name: `${NAMES}.menthos`, pnj: MENTHOS() }],
+		['ques1', QUESTIONS, { name: `${NAMES}.menthos`, pnj: MENTHOS() }],
+		['ques2', ['manda'], { name: `${NAMES}.menthos`, pnj: MENTHOS() }],
+		['manda', QUESTIONS, { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '7') }],
+		['ques3', QUESTIONS, { name: `${NAMES}.menthos`, pnj: MENTHOS() }],
+		['ques4', QUESTIONS, { name: `${NAMES}.menthos`, pnj: MENTHOS() }],
+		['ques5', QUESTIONS, { name: `${NAMES}.menthos`, pnj: MENTHOS(), effects: [{ type: 'tag', name: 'ques5' }] }],
+		['plan', ['motive'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '7') }],
+		['motive', ['assaut'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('9') }],
+		['assaut', ['go'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '7') }],
+		['go', ['ouf'], { name: `${NAMES}.menthos`, pnj: MENTHOS() }],
+		[
+			'ouf',
+			[],
+			{ ...FAST, name: `${NAMES}.pistache`, pnj: { ...PISTACHE_AT('9'), frame: 'stop' }, effects: [scenario(44)] }
+		]
+	]),
+	links: links('observatory', [
+		['pista'],
+		['mand'],
+		['sage'],
+		['ques1'],
+		['ques2'],
+		['ques3'],
+		['ques4'],
+		['ques5'],
+		['plan', 'plan', 'tag(ques5)'],
+		['manda'],
+		['motive'],
+		['assaut'],
+		['go'],
+		['ouf']
+	])
+});
+
+// 44 — Barrio Lujurioso: Pistache abre la trampilla del pilar que sostiene el palacio.
+export const nimba2SewerPistacheDialog = defineDialog({
+	id: 'nimba2_sewer_pistache',
+	place: PlaceEnum.QUARTIER_LUXURIANT,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,44)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('1'),
+	phases: phases('sewerPistache', [
+		['begin', ['egout']],
+		[
+			'egout',
+			[],
+			{
+				...FAST,
+				pnj: { frame: 'stop' },
+				effects: [scenario(45), { type: 'moveRandom', places: [PlaceEnum.EGOUTS_DU_PALAIS], all: true }]
+			}
+		]
+	]),
+	links: links('sewerPistache', [['egout']])
+});
+
+// 45 — Infiltración de las alcantarillas del pilar (`sneakj`, nivel 10): lleva al camino del palacio (paso 46).
+
+// 46 — Camino del palacio: Morg, transformado en dragón, pide un último duelo.
+export const nimba2MorgSummitDialog = defineDialog({
+	id: 'nimba2_morg_summit',
+	place: PlaceEnum.CHEMIN_VERS_PALAIS,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(nimba2,46)'),
+	first: 'begin',
+	pnj: MORG,
+	phases: phases('morgSummit', [
+		['begin', ['last'], { pnj: { frame: 'parti' } }],
+		['last', ['fight']],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg2'], friends: [] }] }],
+		['fight_win', ['adieu'], { textId: 'garde', name: `${NAMES}.morg`, pnj: { frame: 'hurt' } }],
+		['adieu', [], { ...FAST, pnj: { frame: 'parti' }, effects: [scenario(47)] }]
+	]),
+	links: links('morgSummit', [['last'], ['fight', 'fight', undefined, 'garde'], ['adieu']])
+});
+
+// 47 — Infiltración del palacio (`sneakk`, nivel 11): lleva ante Grizorg (paso 48).
+
+// 48 — Grizorg, y luego Grizorg transmutado con Mandrágora como aliado.
+export const nimba2GrizorgFinalDialog = defineDialog({
+	id: 'nimba2_grizorg_final',
+	place: PlaceEnum.PALAIS_DE_L_ARCHIDOROGON,
+	name: `${NAMES}.grizorgName`,
+	cond: c('scenario(nimba2,48)'),
+	first: 'begin',
+	pnj: GRIZORG,
+	phases: phases('grizorgFinal', [
+		['begin', ['mandra']],
+		['mandra', ['fight'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('6') }],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizor'], friends: [] }] }],
+		['fight_win', ['duel2'], { textId: 'battle' }],
+		['duel2', ['combat'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
+		// En el original, Mandrágora se une como escolta (friend="mandra") solo durante este combate.
+		['combat', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizo2'], friends: ['mandra'] }] }],
+		['combat_win', [], { ...FAST, textId: 'duel3', pnj: { frame: 'hurt' }, effects: [scenario(49)] }]
+	]),
+	links: links('grizorgFinal', [
+		['mandra'],
+		['fight', 'fight', undefined, 'battle'],
+		['duel2'],
+		['combat', 'combat', undefined, 'duel3']
+	])
+});
+
+// 49 — La forma suprema de Grizorg.
+export const nimba2GrizorgHurtDialog = defineDialog({
+	id: 'nimba2_grizorg_hurt',
+	place: PlaceEnum.PALAIS_DE_L_ARCHIDOROGON,
+	name: `${NAMES}.grizorgName`,
+	cond: c('scenario(nimba2,49)'),
+	first: 'begin',
+	pnj: { ...GRIZORG, frame: 'hurt' },
+	phases: phases('grizorgHurt', [
+		['begin', ['lucet']],
+		['lucet', ['fight'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizo3'], friends: [] }] }],
+		['fight_win', [], { ...FAST, textId: 'battu', effects: [scenario(50)] }]
+	]),
+	links: links('grizorgHurt', [['lucet'], ['fight', 'fight', undefined, 'battu']])
+});
+
+// 50 — Epílogo: el fin del reinado de Grizorg.
+export const nimba2EpilogueDialog = defineDialog({
+	id: 'nimba2_epilogue',
+	place: PlaceEnum.PALAIS_DE_L_ARCHIDOROGON,
+	name: `${NAMES}.mandragore`,
+	cond: c('scenario(nimba2,50)'),
+	first: 'begin',
+	pnj: MANDRA('serieuxbla', '8'),
+	phases: phases('epilogue', [
+		['begin', ['clair']],
+		['clair', ['sayo'], { name: `${NAMES}.grizorgName`, pnj: { ...GRIZORG, frame: 'hurt' } }],
+		['sayo', ['sad'], { name: `${NAMES}.pistache`, pnj: { ...PISTACHE_AT('6'), frame: 'sad' } }],
+		['sad', ['end'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
+		['end', ['pis'], { name: `${NAMES}.grizorgName`, pnj: { ...GRIZORG, frame: 'dead' } }],
+		['pis', [], { ...FAST, name: `${NAMES}.mandragore`, pnj: MANDRA('serieux', '8'), effects: [scenario(51)] }]
+	]),
+	links: links('epilogue', [['clair'], ['sayo'], ['sad'], ['end'], ['pis']])
+});
+
+// 51 — Villa de Mandrágora: el Trofeo de los Quetzu (abre la compra de Quetzus en la tienda).
+// Se omiten las opciones que dependen de otras búsquedas que aún no existen (Caushemesh, renacer, Sofía).
+const VILLA_TOPICS = ['forme', 'orbe', 'caush', 'gardien', 'merci', 'quetza'];
+export const nimba2MandraVillaDialog = defineDialog({
+	id: 'nimba2_mandra_villa',
+	place: PlaceEnum.VILLA,
+	name: `${NAMES}.mandragore`,
+	cond: c('scenario(nimba2,51+)'),
+	first: 'begin',
+	pnj: MANDRA('glou', '5'),
+	phases: phases('mandraVilla', [
+		['begin', VILLA_TOPICS, { ...FAST, pnj: { frame: 'glou' } }],
+		['forme', ['orbe', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
+		['orbe', ['forme', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
+		['caush', ['forme', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
+		['gardien', ['sombre'], { pnj: { frame: 'bla' } }],
+		['sombre', ['super'], { pnj: { frame: 'bla' } }],
+		['super', ['vous'], { pnj: { frame: 'bla' } }],
+		['vous', ['autre'], { pnj: { frame: 'bla' } }],
+		['autre', ['forme', 'caush', 'orbe', 'merci'], { pnj: { frame: 'bla' } }],
+		['merci', ['go'], { pnj: { frame: 'bla' }, effects: [{ type: 'collection', collection: 'quetzu' }, scenario(52)] }],
+		['go', [], { ...FAST, pnj: { frame: 'glou' } }],
+		['quetza', ['comp'], { pnj: { frame: 'bla' } }],
+		['comp', ['trouve'], { pnj: { frame: 'bla' } }],
+		['trouve', [], { ...FAST, pnj: { frame: 'glou' } }]
+	]),
+	links: links('mandraVilla', [
+		['forme'],
+		['orbe'],
+		['caush'],
+		['gardien'],
+		['sombre'],
+		['super'],
+		['vous'],
+		['autre'],
+		['merci', 'merci', 'scenario(nimba2,51)'],
+		['go'],
+		['quetza', 'quetza', 'collec(quetzu)'],
+		['comp'],
+		['trouve']
+	])
+});
+
+// 51+ — Menthos en el observatorio y en el palacio.
+export const nimba2MenthosObsDialog = defineDialog({
+	id: 'nimba2_menthos_obs',
+	place: PlaceEnum.OBSERVATOIRE,
+	name: `${NAMES}.menthos`,
+	cond: c('scenario(nimba2,51+)'),
+	first: 'begin',
+	pnj: MENTHOS(),
+	phases: phases('menthosObs', [
+		['begin', ['sage']],
+		['sage', ['ques3', 'ques4']],
+		['ques3', ['ques3', 'ques4', 'merc']],
+		['ques4', ['ques3', 'ques4', 'merc']],
+		['merc', [], { ...FAST, pnj: { frame: 'stop' } }]
+	]),
+	links: links('menthosObs', [['sage'], ['ques3'], ['ques4'], ['merc']])
+});
+export const nimba2MenthosPalaceDialog = defineDialog({
+	id: 'nimba2_menthos_palace',
+	place: PlaceEnum.PALAIS_DE_L_ARCHIDOROGON,
+	name: `${NAMES}.menthos`,
+	cond: c('scenario(nimba2,51+)'),
+	first: 'begin',
+	pnj: MENTHOS('2'),
+	phases: phases('menthosPalace', [['begin', []]]),
+	links: {}
+});
+
+// 51+ — Freze, Paum y Nox, ya libres de las normas de Grizorg.
+const afterQuest = (id: string, key: string, place: PlaceEnum, gfx: string) =>
+	defineDialog({
+		id,
+		place,
+		name: `${NAMES}.${gfx}`,
+		cond: c('scenario(nimba2,51+)'),
+		first: 'begin',
+		pnj: { image: false, gfx, frame: 'speak', background: '1' },
+		phases: phases(key, [['begin', [], { ...FAST, pnj: { frame: 'stop' } }]]),
+		links: {}
+	});
+export const nimba2FrezeAfterDialog = afterQuest(
+	'nimba2_freze_after',
+	'frezeAfter',
+	PlaceEnum.QUARTIER_LUXURIANT,
+	'freze'
+);
+export const nimba2PaumAfterDialog = afterQuest('nimba2_paum_after', 'paumAfter', PlaceEnum.QUARTIER_LUXURIANT, 'paum');
+export const nimba2NoxAfterDialog = afterQuest('nimba2_nox_after', 'noxAfter', PlaceEnum.QUARTIER_EXUBERANT, 'nox');
+
 export const nimba2Dialogs = [
 	nimba2MmexStartDialog,
 	nimba2FilouToothDialog,
@@ -1015,5 +1273,17 @@ export const nimba2Dialogs = [
 	nimba2BobTowerDialog,
 	nimba2BrocTowerDialog,
 	nimba2TowerSiteDialog,
-	nimba2TowerDoneDialog
+	nimba2TowerDoneDialog,
+	nimba2ObservatoryDialog,
+	nimba2SewerPistacheDialog,
+	nimba2MorgSummitDialog,
+	nimba2GrizorgFinalDialog,
+	nimba2GrizorgHurtDialog,
+	nimba2EpilogueDialog,
+	nimba2MandraVillaDialog,
+	nimba2MenthosObsDialog,
+	nimba2MenthosPalaceDialog,
+	nimba2FrezeAfterDialog,
+	nimba2PaumAfterDialog,
+	nimba2NoxAfterDialog
 ];

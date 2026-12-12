@@ -6,6 +6,7 @@ import {
 	guardSees,
 	initialCheckpoint,
 	initialSneakState,
+	inside,
 	replaySneakRun,
 	type SneakMove,
 	SneakRun,
@@ -195,5 +196,27 @@ describe('Nimbao infiltrations: every level', () => {
 		const map = buildSneakMap(sneakList.sneake.level);
 		// The small lake at the bottom left of level 5.
 		expect(map.cells[tileIndex(map, 25, 14)]).toBe('wall');
+	});
+
+	it('the bare water and void of the second quest cannot be walked on, but guards see across them', () => {
+		const sewers = buildSneakMap(sneakList.sneakj.level);
+		// Sewer water at the top of level 10, between the first walkways.
+		const water = sewers.cells.findIndex(c => c === 'water');
+		expect(water).toBeGreaterThanOrEqual(0);
+		const x = water % sewers.width,
+			y = Math.floor(water / sewers.width);
+		const neighbour = [
+			[x - 1, y],
+			[x + 1, y],
+			[x, y - 1],
+			[x, y + 1]
+		].find(([nx, ny]) => inside(sewers, nx, ny) && sewers.cells[tileIndex(sewers, nx, ny)] !== 'wall');
+		expect(neighbour).toBeDefined();
+		const state = { x: neighbour![0], y: neighbour![1], crates: new Set<number>() };
+		expect(trySneakStep(sewers, state, x - state.x, y - state.y)).toBe(false);
+		// The void around the Priranese prison (level 9) is water too; levels 1 to 8 keep their bushes.
+		expect(buildSneakMap(sneakList.sneaki.level).cells).toContain('water');
+		expect(buildSneakMap(sneakList.sneaka.level).cells).not.toContain('water');
+		expect(sewers.start).toEqual([2, 7]);
 	});
 });

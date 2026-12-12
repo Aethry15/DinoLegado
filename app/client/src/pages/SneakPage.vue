@@ -237,10 +237,10 @@ function loadImage(src: string) {
 	});
 }
 
-async function loadGuard() {
+async function loadGuard(type: string) {
 	try {
 		const { smonster } = await loadAnimations();
-		const sprite = new smonster({ type: 'cyclo', autoUpdate: false }) as unknown as {
+		const sprite = new smonster({ type, autoUpdate: false }) as unknown as {
 			toRawImage(cb: (src: string) => void): void;
 			destroy(o: { children: boolean }): void;
 		};
@@ -297,7 +297,7 @@ async function play(key: string, checkpoint: SneakCheckpoint) {
 	for (const i of m.crates) {
 		crateTile.set(i, m.layers.interaction[i] >= 0 ? m.layers.interaction[i] : m.layers.map[i]);
 	}
-	const [tiles] = await Promise.all([loadImage(`/img/sneak/${sneak.level.tileset}`), loadGuard()]);
+	const [tiles] = await Promise.all([loadImage(`/img/sneak/${sneak.level.tileset}`), loadGuard(sneak.guard)]);
 	prerender(m, tiles);
 	tileset = tiles;
 	resume(checkpoint);
@@ -348,7 +348,7 @@ function nextStep(): [number, number] | undefined {
 	for (const [sx, sy] of tries) {
 		if (!sx && !sy) continue;
 		const i = tileIndex(m, r.state.x + sx, r.state.y + sy);
-		if (m.cells[i] !== 'wall') return [sx, sy];
+		if (m.cells[i] !== 'wall' && m.cells[i] !== 'water') return [sx, sy];
 	}
 	target = undefined;
 	return undefined;
