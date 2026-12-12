@@ -53,7 +53,6 @@
 <script setup lang="ts">
 import {
 	buildSneakMap,
-	guardSees,
 	SNEAK_HIDDEN_TILES,
 	SNEAK_TILE_SIZE,
 	SNEAK_VIEW_DISTANCE,
@@ -82,10 +81,9 @@ import { errorHandler } from '../utils/errorHandler';
 type Phase = 'loading' | 'unavailable' | 'intro' | 'playing' | 'sending' | 'success' | 'error';
 
 const T = SNEAK_TILE_SIZE;
-/** The original window shows about 8 x 7 tiles, drawn bigger on screen. */
-const VIEW_W = 8 * T;
-const VIEW_H = 7 * T;
-const SCALE = 1.5;
+const VIEW_W = 15 * T;
+const VIEW_H = 10 * T;
+const SCALE = 1;
 const DINO_SIZE = 56;
 const TICK_MS = 1000 / 30;
 /** Columns of the original tilesets. */
@@ -440,17 +438,16 @@ function render() {
 	const poses = r.guardPoses();
 	for (const pose of poses) {
 		if (!pose) continue;
-		// The cone is a smooth triangle opening ahead of the guard, cut where walls or crates block
-		// the view: it is clipped to the tiles the guard really sees (the same rule as the game logic).
+		// The cone is a smooth triangle of shade opening ahead of the guard, as in the original; it is
+		// only cut at the walls, which stay unshaded.
 		ctx.save();
 		ctx.beginPath();
-		for (let dy = -SNEAK_VIEW_DISTANCE; dy <= SNEAK_VIEW_DISTANCE; dy++)
-			for (let dx = -SNEAK_VIEW_DISTANCE; dx <= SNEAK_VIEW_DISTANCE; dx++) {
+		for (let dy = -SNEAK_VIEW_DISTANCE - 1; dy <= SNEAK_VIEW_DISTANCE + 1; dy++)
+			for (let dx = -SNEAK_VIEW_DISTANCE - 1; dx <= SNEAK_VIEW_DISTANCE + 1; dx++) {
 				const x = pose.x + dx,
 					y = pose.y + dy;
 				if (x < 0 || y < 0 || x >= m.width || y >= m.height) continue;
-				if (m.cells[tileIndex(m, x, y)] === 'wall') continue;
-				if ((!dx && !dy) || guardSees(m, r.state, pose, x, y)) ctx.rect(x * T - cx, y * T - cy, T, T);
+				if (m.cells[tileIndex(m, x, y)] !== 'wall') ctx.rect(x * T - cx, y * T - cy, T, T);
 			}
 		ctx.clip();
 		const [ux, uy] = pose.dir;
