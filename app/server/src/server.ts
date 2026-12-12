@@ -429,7 +429,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	server.register(dinozRoutes, { prefix: 'api/dinoz' });
 	server.register(mtDungeonRoutes, { prefix: 'api/dungeon/mt' });
 	server.register(fightRoutes, { prefix: 'api/fight' });
-	server.register(sneakRoutes, { prefix: 'api/sneak' });
+	server.register(sneakRoutes, { prefix: 'api/dinoz/sneak' });
 	server.register(levelRoutes, { prefix: 'api/level' });
 	server.register(gatherRoutes, { prefix: 'api/gather' });
 	const newsSources = official ? officialEventSources.parse(options.officialNewsSources ?? []) : [];
