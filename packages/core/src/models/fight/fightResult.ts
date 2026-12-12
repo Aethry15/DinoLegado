@@ -88,6 +88,8 @@ export interface FightResult {
 	source?: FightSource;
 	/** Server-authored dungeon combat return context. */
 	dungeonReturn?: { leaderDinozId: number; mapId: string };
+	/** Fight against a guard during a Nimbao infiltration: the client goes back to the level after it. */
+	sneakReturn?: { dinozId: number; sneak: string; won: boolean };
 	background?: string;
 	trainingProgram?: TrainingCenterProgramKey;
 	missionCompletion?: MissionInteractionCompleteResponse | null;

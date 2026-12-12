@@ -3731,7 +3731,8 @@
 			"dungeon": "Voir l'évolution de l'exploration actuelle...",
 			"dungeon_status": "Votre Dinoz est actuellement en exploration...",
 			"npc_mission_chest": "Ton compte a terminé toutes les missions de {npc} ! Ouvre le coffre pour recevoir 300 Potions de Madame Irma.",
-			"demon_shop": "Consultez les démons disponibles et invoquez-en un avec des tickets."
+			"demon_shop": "Consultez les démons disponibles et invoquez-en un avec des tickets.",
+			"sneak": "Traversez la zone sans vous faire repérer par les gardes de Grizorg."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3777,7 +3778,8 @@
 			"dungeon_enter": "Entrer",
 			"dungeon": "Accéder au Plan",
 			"npc_mission_chest": "Récompense de première complétion",
-			"demon_shop": "Boutique des démons"
+			"demon_shop": "Boutique des démons",
+			"sneak": "S'infiltrer"
 		}
 	},
 	"fight": {
@@ -9188,5 +9190,28 @@
 		"actionUnavailable": "Une action reste indisponible : vérifiez les Dinoz du groupe.",
 		"irmaUsedOne": "Vous avez utilisé {count} potion d’Irma pour votre groupe de Dinoz.",
 		"irmaUsedMany": "Vous avez utilisé {count} potions d’Irma pour votre groupe de Dinoz."
+	},
+	"sneak": {
+		"title": "Infiltration",
+		"start": "S'infiltrer",
+		"intro": "Un seul Dinoz entre et cela compte comme son action. Les gardes ne voient que devant eux : passez dans leur dos, cachez-vous dans les buissons et poussez les caisses pour leur boucher la vue. S'ils vous attrapent, il faudra combattre.",
+		"help": "Déplacez-vous avec les flèches du clavier ou en cliquant là où vous voulez aller. Atteignez le bord droit pour sortir.",
+		"loading": "Préparation du terrain…",
+		"sending": "Vérification du parcours…",
+		"back": "Retour au Dinoz",
+		"retry": "Réessayer",
+		"error": "Le parcours n'a pas pu être vérifié. Reprenez depuis le dernier point.",
+		"unavailable": "Aucune infiltration n'est disponible ici pour ce Dinoz.",
+		"names": {
+			"sneaka": "Première infiltration"
+		},
+		"messages": {
+			"sneaka": {
+				"success": "Vous avez réussi à traverser le pont en déjouant la sécurité en place, Bravo ! Il vous est désormais possible de traverser le pont en toute tranquillité.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Ouf, sauvé ! Faut vraiment faire gaffe, ils ont pas l'air malins ces gardes mais quand même !!",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			}
+		}
 	}
 }

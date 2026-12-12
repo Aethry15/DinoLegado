@@ -3615,7 +3615,8 @@
 			"dungeon": "Den aktuellen Erkundungsfortschritt ansehen...",
 			"dungeon_status": "Dein Dinoz erkundet gerade ein Gebiet...",
 			"npc_mission_chest": "Dein Konto hat alle Missionen von {npc} abgeschlossen! Öffne die Truhe, um 300 Tränke (Potion de Madame Irma) zu erhalten.",
-			"demon_shop": "Sieh dir die verfügbaren Dämonen an und beschwöre einen mit Tickets."
+			"demon_shop": "Sieh dir die verfügbaren Dämonen an und beschwöre einen mit Tickets.",
+			"sneak": "Durchquere das Gebiet, ohne von Grizorgs Wachen gesehen zu werden."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3661,7 +3662,8 @@
 			"dungeon_enter": "Betreten",
 			"dungeon": "Karte ansehen",
 			"npc_mission_chest": "Belohnung für den ersten Abschluss",
-			"demon_shop": "Dämonenladen"
+			"demon_shop": "Dämonenladen",
+			"sneak": "Infiltrieren"
 		}
 	},
 	"fight": {
@@ -8908,5 +8910,28 @@
 		"actionUnavailable": "Eine Aktion ist weiterhin nicht verfügbar. Überprüfe die Dinoz deiner Gruppe.",
 		"irmaUsedOne": "Du hast {count} Irma-Trank für deine Dinoz-Gruppe verwendet.",
 		"irmaUsedMany": "Du hast {count} Irma-Tränke für deine Dinoz-Gruppe verwendet."
+	},
+	"sneak": {
+		"title": "Infiltrierung",
+		"start": "Infiltrieren",
+		"intro": "Nur ein Dinoz geht hinein, und das zählt als seine Aktion. Die Wachen sehen nur nach vorne: Schleiche hinter ihnen vorbei, verstecke dich in Büschen und schiebe Kisten, um ihnen die Sicht zu versperren. Wenn sie dich erwischen, musst du kämpfen.",
+		"help": "Bewege dich mit den Pfeiltasten oder klicke dorthin, wo du hinwillst. Erreiche den rechten Rand, um hinauszukommen.",
+		"loading": "Gelände wird vorbereitet…",
+		"sending": "Weg wird überprüft…",
+		"back": "Zurück zum Dinoz",
+		"retry": "Nochmal versuchen",
+		"error": "Der Weg konnte nicht überprüft werden. Fange am letzten Punkt neu an.",
+		"unavailable": "Für diesen Dinoz gibt es hier keine Infiltrierung.",
+		"names": {
+			"sneaka": "Erste Infiltrierung"
+		},
+		"messages": {
+			"sneaka": {
+				"success": "Gut gemacht! Du hast die Wachen ausgetrickst und die Brücke sicher überquert. Du kannst die Brücke von nun an in aller Ruhe überqueren.",
+				"fightStart": "Du wurdest entdeckt! Auf der Insel herumzureisen ist verboten. Touristen ebenfalls. Man wird dich nun wie ein Kaninchen jagen!",
+				"fightWon": "Gerettet! Doch bleibe auf der Hut, die Wächter hier gehörten nicht grad zu den Besten!!",
+				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			}
+		}
 	}
 }

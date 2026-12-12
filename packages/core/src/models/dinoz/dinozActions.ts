@@ -62,7 +62,9 @@ export enum Action {
 	CLAN_ACTION = 'clan_action',
 	/** Chest of an NPC's mission list completed by the account: `prop` is the group, `label` the NPC's name. */
 	NPC_MISSION_CHEST = 'npc_mission_chest',
-	DEMON_SHOP = 'demon_shop'
+	DEMON_SHOP = 'demon_shop',
+	/** Nimbao infiltration: `prop` is the sneak key. */
+	SNEAK = 'sneak'
 }
 
 /** Potions of the Bruja Lola used at once by the x5 option, per Dinoz. */
@@ -79,7 +81,7 @@ export interface ActionFiche {
 	forDinoz?: number;
 	/**
 	 * Phase depuis laquelle reprendre un dialogue.
-	 * Utilisé notamment pour les continuations
+	 * UtilisÃ© notamment pour les continuations
 	 * post-combat.
 	 */
 	dialogPhaseId?: string;
@@ -257,6 +259,10 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	[Action.DEMON_SHOP]: {
 		name: Action.DEMON_SHOP,
 		imgName: 'act_treasure'
+	},
+	[Action.SNEAK]: {
+		name: Action.SNEAK,
+		imgName: 'act_explore'
 	},
 	[Action.NPC_MISSION_CHEST]: {
 		name: Action.NPC_MISSION_CHEST,

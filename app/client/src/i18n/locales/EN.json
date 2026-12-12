@@ -3710,7 +3710,8 @@
 			"dungeon": "Check the current exploration state...",
 			"dungeon_status": "Your Dinoz is currently exploring an area...",
 			"npc_mission_chest": "Your account has completed all of {npc}'s missions! Open the chest to receive 300 Madam Irma's Potions.",
-			"demon_shop": "Browse the available demons and summon one with tickets."
+			"demon_shop": "Browse the available demons and summon one with tickets.",
+			"sneak": "Cross the area without being seen by Grizorg's guards."
 		},
 		"name": {
 			"fight": "Fight",
@@ -3756,7 +3757,8 @@
 			"dungeon_enter": "Enter",
 			"dungeon": "Check the Map",
 			"npc_mission_chest": "First-completion reward",
-			"demon_shop": "Demon Shop"
+			"demon_shop": "Demon Shop",
+			"sneak": "Infiltrate"
 		}
 	},
 	"fight": {
@@ -9053,5 +9055,28 @@
 		"actionUnavailable": "An action is still unavailable. Check your party’s Dinoz.",
 		"irmaUsedOne": "You used {count} Irma Potion for your Dinoz party.",
 		"irmaUsedMany": "You used {count} Irma Potions for your Dinoz party."
+	},
+	"sneak": {
+		"title": "Infiltration",
+		"start": "Infiltrate",
+		"intro": "Only one Dinoz goes in, and it uses its action. Guards only look ahead: sneak behind them, hide in the bushes and push crates to block their view. If they catch you, you will have to fight.",
+		"help": "Move with the arrow keys or by clicking where you want to go. Reach the right edge to get out.",
+		"loading": "Preparing the ground…",
+		"sending": "Checking the route…",
+		"back": "Back to the Dinoz",
+		"retry": "Try again",
+		"error": "The route could not be checked. Start again from the last point.",
+		"unavailable": "No infiltration is available here for this Dinoz.",
+		"names": {
+			"sneaka": "First infiltration"
+		},
+		"messages": {
+			"sneaka": {
+				"success": "You have successfully bypassed the security and crossed the bridge, Well played! Now you can cross the bridge in peace whenever you like.",
+				"fightStart": "You have been discovered! Travelling around the island is forbidden, and tourists are not permitted. You will be chased from here like a plague-carrier!",
+				"fightWon": "Wow, safe! Really need to be careful here, the guards don't seem to be the sharpest tools in the box, but all the same!!",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again? Nobody knows!"
+			}
+		}
 	}
 }

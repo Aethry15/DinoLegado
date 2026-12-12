@@ -3733,7 +3733,8 @@
 			"dungeon": "Ver el progreso de la exploración actual...",
 			"dungeon_status": "Tu Dino está explorando una zona...",
 			"npc_mission_chest": "¡Tu cuenta completó todas las misiones de {npc}! Abre el cofre para recibir 300 Pociones de la Bruja Lola.",
-			"demon_shop": "Consulta los demonios disponibles e invoca uno con tickets."
+			"demon_shop": "Consulta los demonios disponibles e invoca uno con tickets.",
+			"sneak": "Atraviesa la zona sin que te vean los guardias de Grizorg."
 		},
 		"name": {
 			"fight": "Combatir",
@@ -3779,7 +3780,8 @@
 			"dungeon_enter": "Entrar",
 			"dungeon": "Acceder al plano",
 			"npc_mission_chest": "Recompensa por completar por 1.ª vez",
-			"demon_shop": "Tienda Demonio"
+			"demon_shop": "Tienda Demonio",
+			"sneak": "Infiltrarse"
 		}
 	},
 	"fight": {
@@ -9195,5 +9197,28 @@
 		"irmaUsedOne": "Has usado {count} Poción de la Bruja Lola para tu grupo de Dinos.",
 		"irmaUsedMany": "Has usado {count} pociones de la Bruja Lola para tu grupo de Dinos."
 	},
-	"errors": {}
+	"errors": {},
+	"sneak": {
+		"title": "Infiltración",
+		"start": "Infiltrarse",
+		"intro": "Solo entra un Dino y cuenta como su acción. Los guardias solo ven hacia delante: pásales por la espalda, escóndete en los arbustos y empuja las cajas para cortarles la vista. Si te atrapan, tendrás que luchar.",
+		"help": "Muévete con las flechas del teclado o haciendo clic donde quieras ir. Llega al borde derecho para salir.",
+		"loading": "Preparando el terreno…",
+		"sending": "Comprobando el recorrido…",
+		"back": "Volver al Dino",
+		"retry": "Volver a intentarlo",
+		"error": "No se pudo comprobar el recorrido. Vuelve a empezar desde el último punto.",
+		"unavailable": "No hay ninguna infiltración disponible para este Dino aquí.",
+		"names": {
+			"sneaka": "Primera infiltración"
+		},
+		"messages": {
+			"sneaka": {
+				"success": "¡Has conseguido evitar la seguridad y así atravesar el puente! A partir de ahora puedes atravesar el puente con toda tranquilidad.",
+				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos.",
+				"fightWon": "¡Uf, salvado! Hay que tener cuidado, ¡aunque tampoco parecen muy listos estos guardias!",
+				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			}
+		}
+	}
 }
