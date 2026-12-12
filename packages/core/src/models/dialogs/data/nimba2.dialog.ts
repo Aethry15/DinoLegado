@@ -1,13 +1,17 @@
 import { PlaceEnum } from '../../enums/PlaceEnum.js';
 import { Ingredient, ingredientList } from '../../ingredients/ingredientList.js';
+import { Item, itemList } from '../../items/itemList.js';
 import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
 import type { DialogLinkDefinition, DialogPhaseDefinition, DialogPnj } from '../dialog.js';
 import type { DialogEffect } from '../dialogEffect.js';
 
 /**
- * Segunda búsqueda de Nimbao, «El descubrimiento de Quetzu» (escenario `nimba2`), pasos 0 a 27:
- * abrir el Diccionario con Don Fuego, el arresto, la prisión de Priranese y la Puerta del nivel superior.
+ * Segunda búsqueda de Nimbao, «El descubrimiento de Quetzu» (escenario `nimba2`), pasos 0 a 43:
+ * abrir el Diccionario con Don Fuego, el arresto, la prisión de Priranese y la Puerta del nivel superior;
+ * después la ciudad Dorogón (puntos de sabiduría de Freze, Paum, Nox y Pistache), Grizorg, el despertar
+ * en la clínica o en Dinovilla, el taller de Broc destruido y la Torre de Karinbao (acción de clan «tour»).
+ * Freze, Paum y Nox vienen de sus propios XML (freze.xml, paum.xml, nox.xml).
  * Motion Twin: DinoRPG/xml/<idioma>/dialogs/nimbao2.xml (WebGamesArchives 8b8e2f20).
  * Textos: npc.nimbao.n2_* generados desde ese XML por qa/prueba-0195-juego/nimbao/generar-textos-nimbao.mjs.
  *
@@ -16,8 +20,8 @@ import type { DialogEffect } from '../dialogEffect.js';
  *   porque aquí la condición del diálogo se vuelve a comprobar en cada respuesta.
  * - Las 4 excavaciones que pide Don Fuego (pasos 10 a 13) están en digTreasures del servidor.
  * - La fuga de Priranese (paso 24) es la infiltración `sneaki` (nivel 9).
- * - Don Fuego (`serrurier`), Huachi (`bodygard`) y el prisionero Arboris (`pin`) no tienen dibujo en
- *   ninguna fuente disponible: usan retrato fijo `img/pnj/<gfx>.webp`, que hoy no existe y no muestra nada.
+ * - Don Fuego (`serrurier`), Huachi (`bodygard`) y el prisionero Arboris (`pin`) usan sus SWF originales.
+ * - Grizorg no tiene retrato en ninguna fuente disponible: usa `img/pnj/grizorg.webp`, que hoy no existe.
  */
 
 const c = (source: string) => parseCondition(source);
@@ -59,8 +63,8 @@ function links(
 
 const MMEX: DialogPnj = { image: false, gfx: 'mmex', frame: 'speak', background: '1' };
 const FILOU = (background = '1'): DialogPnj => ({ image: true, gfx: 'filou', frame: 'speak', background });
-const FUEGO = (background = '1'): DialogPnj => ({ image: true, gfx: 'serrurier', frame: 'speak', background });
-const HUACHI: DialogPnj = { image: true, gfx: 'bodygard', frame: 'speak', background: '1' };
+const FUEGO = (background = '1'): DialogPnj => ({ image: false, gfx: 'serrurier', frame: 'speak', background });
+const HUACHI: DialogPnj = { image: false, gfx: 'bodygard', frame: 'speak', background: '1' };
 const MANDRA = (frame = 'speak', background = '5'): DialogPnj => ({
 	image: false,
 	gfx: 'mandragore',
@@ -487,14 +491,14 @@ export const nimba2CellDialog = defineDialog({
 	name: `${NAMES}.dots`,
 	cond: c('scenario(nimba2,22)+swait(nimba2,1)'),
 	first: 'begin',
-	pnj: { image: true, gfx: 'pin', frame: 'out', background: '1' },
+	pnj: { image: false, gfx: 'pin', frame: 'out', background: '1' },
 	phases: phases('cell', [
 		['begin', ['fiou']],
-		['fiou', ['fantom', 'pasglop']],
-		['pasglop', ['fantom', 'hope']],
-		['fantom', ['pasglop', 'hope']],
-		['hope', ['fin']],
-		['fin', [], { ...FAST, effects: [scenario(23)] }]
+		['fiou', ['fantom', 'pasglop'], { pnj: { frame: 'blabla' } }],
+		['pasglop', ['fantom', 'hope'], { pnj: { frame: 'blabla' } }],
+		['fantom', ['pasglop', 'hope'], { pnj: { frame: 'blabla' } }],
+		['hope', ['fin'], { pnj: { frame: 'blabla' } }],
+		['fin', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(23)] }]
 	]),
 	links: links('cell', [['fiou'], ['pasglop'], ['fantom'], ['hope'], ['fin']])
 });
@@ -558,6 +562,414 @@ export const nimba2MandraGateDialog = defineDialog({
 	links: links('mandraGate', [['pistache'], ['meet'], ['oufyou'], ['ouf'], ['enavant']])
 });
 
+// ─── Segunda parte: la ciudad Dorogón, los puntos de sabiduría, Grizorg y la torre (pasos 27 a 43) ───
+
+const SAGE_POINT = itemList[Item.SAGE_POINT].itemId;
+const giveSagePoint: DialogEffect = { type: 'giveItem', itemId: SAGE_POINT, count: 1 };
+const useIngredient = (ingredient: Ingredient, count = 1) => ({
+	type: 'useIngredient' as const,
+	ingredientId: ingredientId(ingredient),
+	count
+});
+const PISTACHE_AT = (background: string): DialogPnj => ({ image: false, gfx: 'pistache', frame: 'speak', background });
+const VENERABLE: DialogPnj = { image: false, gfx: 'vener', frame: 'speak', background: '1' };
+const BROC = (background: string): DialogPnj => ({ image: false, gfx: 'broc', frame: 'speak', background });
+const NURSE: DialogPnj = { image: false, gfx: 'infirmiere', frame: 'speak', background: '1' };
+/** Grizorg no tiene dibujo en ninguna fuente disponible: retrato fijo `img/pnj/grizorg.webp`, hoy inexistente. */
+const GRIZORG: DialogPnj = { image: true, gfx: 'grizorg', frame: 'speak', background: '1' };
+/** El original curaba por completo (heal="-1"); aquí la curación se limita a la vida máxima. */
+const FULL_HEAL: DialogEffect = { type: 'heal', amount: 100_000 };
+
+// 27 — Barrio Lujurioso: Pistache explica que hacen falta puntos de sabiduría para ver a Grizorg.
+export const nimba2PistacheCityDialog = defineDialog({
+	id: 'nimba2_pistache_city',
+	place: PlaceEnum.QUARTIER_LUXURIANT,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,27)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('1'),
+	phases: phases('pistacheCity', [
+		['begin', ['regles'], { ...FAST, pnj: { frame: 'stop' } }],
+		['regles', ['point']],
+		['point', ['boulot']],
+		['boulot', ['service']],
+		['service', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(28)] }]
+	]),
+	links: links('pistacheCity', [['regles'], ['point'], ['boulot'], ['service']])
+});
+
+// 28 — Barrio Exuberante: hacen falta 5 puntos.
+export const nimba2PistacheRulesDialog = defineDialog({
+	id: 'nimba2_pistache_rules',
+	place: PlaceEnum.QUARTIER_EXUBERANT,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,28)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('2'),
+	phases: phases('pistacheRules', [
+		['begin', ['alors']],
+		['alors', ['fioup']],
+		['fioup', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(29)] }]
+	]),
+	links: links('pistacheRules', [['alors'], ['fioup']])
+});
+
+// 29 y 32 — Freze: una corne de chocolate (1.er punto) y una energía agua (4.º punto).
+export const nimba2FrezeDialog = defineDialog({
+	id: 'nimba2_freze',
+	place: PlaceEnum.QUARTIER_LUXURIANT,
+	name: `${NAMES}.freze`,
+	cond: c('scenario(nimba2,27+)+scenario(nimba2,50-)'),
+	first: 'begin',
+	pnj: { image: false, gfx: 'freze', frame: 'speak', background: '1' },
+	phases: phases('freze', [
+		['begin', ['mlle', 'mlle2'], { ...FAST, pnj: { frame: 'stop' } }],
+		['mlle', ['ouech', 'gift']],
+		['mlle2', ['ouech', 'gift2']],
+		['ouech', [], { ...FAST, pnj: { frame: 'stop' } }],
+		['gift', ['nogot', 'got']],
+		['nogot', [], { ...FAST, pnj: { frame: 'stop' } }],
+		[
+			'got',
+			['tx'],
+			{
+				special: [useIngredient(Ingredient.CORNE_EN_CHOCOLAT)],
+				effects: [scenario(30), giveSagePoint]
+			}
+		],
+		['tx', [], { ...FAST, pnj: { frame: 'stop' } }],
+		['gift2', ['parfum']],
+		['parfum', ['noget2', 'get2']],
+		['noget2', [], { ...FAST, pnj: { frame: 'stop' } }],
+		['get2', ['tx2'], { special: [useIngredient(Ingredient.ENERGIE_EAU)], effects: [scenario(33), giveSagePoint] }],
+		['tx2', [], { ...FAST, pnj: { frame: 'stop' } }]
+	]),
+	links: links('freze', [
+		['mlle', 'mlle', 'scenario(nimba2,30-)'],
+		['mlle2', 'mlle2', 'scenario(nimba2,32+)'],
+		['ouech'],
+		['gift', 'gift', 'scenario(nimba2,29)'],
+		['gift2', 'gift2', 'scenario(nimba2,32)'],
+		['nogot', 'nogot', '!hasingr(corne_en_chocolat)'],
+		['got', 'got', 'hasingr(corne_en_chocolat)'],
+		['tx'],
+		['parfum'],
+		['noget2', 'noget2', '!hasingr(energie_eau)'],
+		['get2', 'get2', 'hasingr(energie_eau)'],
+		['tx2']
+	])
+});
+
+// 30 — Paum: un ramo con 3 orquídeas fantasque y 3 sadiquae mordicus (2.º punto).
+export const nimba2PaumDialog = defineDialog({
+	id: 'nimba2_paum',
+	place: PlaceEnum.QUARTIER_LUXURIANT,
+	name: `${NAMES}.paum`,
+	cond: c('scenario(nimba2,27+)+scenario(nimba2,50-)'),
+	first: 'begin',
+	pnj: { image: false, gfx: 'paum', frame: 'speak', background: '1' },
+	phases: phases('paum', [
+		['begin', ['salut'], { ...FAST, pnj: { frame: 'stop' } }],
+		['salut', ['derien', 'service']],
+		['derien', [], { ...FAST, pnj: { frame: 'stop' } }],
+		['service', ['nodon', 'don', 'fdon']],
+		['fdon', []],
+		[
+			'don',
+			['trente'],
+			{
+				special: [useIngredient(Ingredient.ORCHIDEE_FANTASQUE, 3), useIngredient(Ingredient.SADIQUAE_MORDICUS, 3)],
+				effects: [scenario(31), giveSagePoint]
+			}
+		],
+		['trente', ['job']],
+		['nodon', [], { ...FAST, pnj: { frame: 'stop' } }],
+		['job', [], { ...FAST, pnj: { frame: 'stop' } }]
+	]),
+	links: links('paum', [
+		['salut'],
+		['derien'],
+		['service', 'service', 'scenario(nimba2,30)'],
+		[
+			'fdon',
+			'fdon',
+			'(hasingr(orchidee_fantasque,1+)|hasingr(sadiquae_mordicus,1+))+!(hasingr(orchidee_fantasque,3+)+hasingr(sadiquae_mordicus,3+))'
+		],
+		['don', 'don', 'hasingr(orchidee_fantasque,3+)+hasingr(sadiquae_mordicus,3+)'],
+		['nodon', 'nodon', '!(hasingr(orchidee_fantasque,3+)+hasingr(sadiquae_mordicus,3+))'],
+		['trente'],
+		['job']
+	])
+});
+
+// 31 — Nox: hay que vencer al Jefe Dorogón (3.er punto).
+export const nimba2NoxDialog = defineDialog({
+	id: 'nimba2_nox',
+	place: PlaceEnum.QUARTIER_EXUBERANT,
+	name: `${NAMES}.nox`,
+	cond: c('scenario(nimba2,27+)+scenario(nimba2,50-)'),
+	first: 'begin',
+	pnj: { image: false, gfx: 'nox', frame: 'speak', background: '1' },
+	phases: phases('nox', [
+		['begin', ['ramolo'], { ...FAST, pnj: { frame: 'stop' } }],
+		['ramolo', ['ok', 'baston']],
+		['ok', [], { ...FAST, pnj: { frame: 'stop' } }],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['dorou'], friends: [] }] }],
+		['fight_win', ['bravo'], { textId: 'baston', effects: [scenario(32), giveSagePoint] }],
+		['bravo', [], { ...FAST, pnj: { frame: 'stop' } }]
+	]),
+	links: links('nox', [['ramolo'], ['ok'], ['baston', 'fight', 'scenario(nimba2,31)'], ['bravo']])
+});
+
+// 33 — Pistache tiene el último punto: quiere ver al Venerable.
+export const nimba2PistacheLastDialog = defineDialog({
+	id: 'nimba2_pistache_last',
+	place: PlaceEnum.QUARTIER_EXUBERANT,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,33)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('2'),
+	phases: phases('pistacheLast', [
+		['begin', ['amoi']],
+		['amoi', ['mer']],
+		['mer', ['tg']],
+		['tg', ['tantpis']],
+		['tantpis', ['sigh']],
+		['sigh', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(34)] }]
+	]),
+	links: links('pistacheLast', [['amoi'], ['mer'], ['tg'], ['tantpis'], ['sigh']])
+});
+
+// 34 — Guarida del Venerable: Pistache y el Venerable; Pistache da el 5.º punto.
+const pistacheHere = { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('3') };
+const venerableHere = { name: `${NAMES}.venerable`, pnj: VENERABLE };
+export const nimba2VenerPistacheDialog = defineDialog({
+	id: 'nimba2_vener_pistache',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: `${NAMES}.venerable`,
+	cond: c('scenario(nimba2,34)'),
+	pnj: VENERABLE,
+	phases: phases('venerPistache', [
+		['tiens', ['ouep']],
+		['ouep', ['pfff'], pistacheHere],
+		['pfff', ['grizou'], venerableHere],
+		['grizou', ['away'], venerableHere],
+		['away', ['autre'], pistacheHere],
+		['autre', ['haoue'], venerableHere],
+		['haoue', ['salut'], pistacheHere],
+		['salut', ['bientot'], pistacheHere],
+		['bientot', ['fin'], venerableHere],
+		['fin', ['finish'], pistacheHere],
+		['finish', [], { ...FAST, ...venerableHere, effects: [scenario(35), giveSagePoint] }]
+	]),
+	links: links('venerPistache', [
+		['tiens'],
+		['ouep'],
+		['pfff'],
+		['grizou'],
+		['away'],
+		['autre'],
+		['haoue'],
+		['salut'],
+		['bientot'],
+		['fin'],
+		['finish']
+	]),
+	inject: [{ dialogId: 'venerable', phaseId: 'begin', linkIds: ['tiens'] }]
+});
+
+// 35 — Camino al palacio: se entregan los 5 puntos de sabiduría a los guardias.
+export const nimba2SummitDialog = defineDialog({
+	id: 'nimba2_summit',
+	place: PlaceEnum.CHEMIN_VERS_PALAIS,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,35)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('5'),
+	phases: phases('summit', [
+		['begin', ['palais']],
+		[
+			'palais',
+			[],
+			{
+				...FAST,
+				pnj: { frame: 'stop' },
+				special: [{ type: 'useItem', itemId: SAGE_POINT, count: 5 }],
+				effects: [scenario(37)]
+			}
+		]
+	]),
+	// Como en el original, no se comprueba la cantidad: en este punto la historia ya dio los 5 puntos.
+	links: links('summit', [['palais']])
+});
+
+// 37 — Palacio: Grizorg no quiere oír hablar de Mandrágora y expulsa al Dino de la isla.
+// El combate está guionizado (SCRIPTED_OUTCOME_FIGHTS del servidor): se sigue aunque se pierda.
+export const nimba2GrizorgDialog = defineDialog({
+	id: 'nimba2_grizorg',
+	place: PlaceEnum.PALAIS_DE_L_ARCHIDOROGON,
+	name: `${NAMES}.grizorg`,
+	cond: c('scenario(nimba2,37)|scenario(nimba2,38)'),
+	first: 'begin',
+	pnj: GRIZORG,
+	phases: phases('grizorg', [
+		['begin', ['yo1', 'yo2'], { ...FAST, pnj: { frame: 'stop' } }],
+		['yo1', ['yo2'], { ...FAST, pnj: { frame: 'stop' } }],
+		['yo2', ['pistache']],
+		['pistache', ['stop'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('6') }],
+		['stop', ['non']],
+		['non', ['fight']],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizou'], friends: [] }] }],
+		['fight_win', ['ouille', 'ouille2'], { textId: 'fight', effects: [scenario(38)] }],
+		['ouille', [], { ...FAST, effects: [{ type: 'moveRandom', places: [PlaceEnum.CLINIQUE], all: true }] }],
+		[
+			'ouille2',
+			[],
+			{ ...FAST, textId: 'ouille', effects: [{ type: 'moveRandom', places: [PlaceEnum.DINOVILLE], all: true }] }
+		]
+	]),
+	links: links('grizorg', [
+		['yo1'],
+		['yo2'],
+		['pistache'],
+		['stop'],
+		['non'],
+		['fight'],
+		['ouille', 'ouille', 'clanact(hopita)'],
+		['ouille2', 'ouille2', '!clanact(hopita)', 'ouille']
+	])
+});
+
+// 38 — Despertar en la clínica (si el clan la construyó): Pistache y Ana Tomía.
+export const nimba2ClinicWakeDialog = defineDialog({
+	id: 'nimba2_clinic_wake',
+	place: PlaceEnum.CLINIQUE,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,38)+clanact(hopita)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('7'),
+	phases: {
+		begin: { id: 'begin', text: 'npc.nimbao.n2_clinicPistache.dialog.begin', next: ['ouch'] },
+		...phases('clinicNurse', [
+			['ouch', ['blabla'], { name: `${NAMES}.annaTomie`, pnj: NURSE }],
+			['blabla', ['quoi'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('7') }],
+			['quoi', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(39), FULL_HEAL] }]
+		])
+	},
+	links: links('clinicNurse', [['ouch'], ['blabla'], ['quoi']])
+});
+
+// 38 — Despertar en Dinovilla (sin clínica): Ana Tomía y Pistache.
+export const nimba2DnvPistacheDialog = defineDialog({
+	id: 'nimba2_dnv_pistache',
+	place: PlaceEnum.DINOVILLE,
+	name: `${NAMES}.pistache`,
+	cond: c('scenario(nimba2,38)+!clanact(hopita)'),
+	first: 'begin',
+	pnj: PISTACHE_AT('10'),
+	phases: phases('dnvPistache', [['begin', []]]),
+	links: {}
+});
+export const nimba2DnvNurseDialog = defineDialog({
+	id: 'nimba2_dnv_nurse',
+	place: PlaceEnum.DINOVILLE,
+	name: `${NAMES}.annaTomie`,
+	cond: c('scenario(nimba2,38)+!clanact(hopita)'),
+	first: 'begin',
+	pnj: NURSE,
+	phases: phases('dnvNurse', [
+		['begin', ['ouch'], { ...FAST, pnj: { frame: 'stop' } }],
+		['ouch', ['blabla']],
+		['blabla', ['quoi'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('10') }],
+		['quoi', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(39), FULL_HEAL] }]
+	]),
+	links: links('dnvNurse', [['ouch'], ['blabla'], ['quoi']])
+});
+
+// 39 — Taller de Broc destruido.
+export const nimba2BrocRuinsDialog = defineDialog({
+	id: 'nimba2_broc_ruins',
+	place: PlaceEnum.CHBRO2,
+	name: `${NAMES}.broc`,
+	cond: c('scenario(nimba2,39)'),
+	first: 'begin',
+	pnj: BROC('7'),
+	phases: phases('brocRuins', [
+		['begin', ['flying'], { ...FAST, pnj: { frame: 'stop' } }],
+		['flying', ['qui']],
+		['qui', ['griz']],
+		['griz', ['cho']],
+		['cho', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(40)] }]
+	]),
+	links: links('brocRuins', [['flying'], ['qui'], ['griz'], ['cho']])
+});
+
+// 40 — Bao Bob: Mandrágora está en el observatorio; hay que construir una torre.
+export const nimba2BobTowerDialog = defineDialog({
+	id: 'nimba2_bob_tower',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(nimba2,40)'),
+	pnj: { image: false, gfx: 'bob', frame: 'speak', background: '1' },
+	phases: phases('bobTower', [
+		['mandra', ['tour']],
+		['tour', ['oui']],
+		['oui', ['impo']],
+		['impo', ['go']],
+		['go', [], { ...FAST, effects: [scenario(41)] }]
+	]),
+	links: links('bobTower', [['mandra'], ['tour'], ['oui'], ['impo'], ['go']]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['mandra'] }]
+});
+
+// 41 — Broc acepta dirigir la construcción de la torre.
+export const nimba2BrocTowerDialog = defineDialog({
+	id: 'nimba2_broc_tower',
+	place: PlaceEnum.CHBRO2,
+	name: `${NAMES}.broc`,
+	cond: c('scenario(nimba2,41)'),
+	first: 'begin',
+	pnj: BROC('7'),
+	phases: phases('brocTower', [
+		['begin', ['tour'], { ...FAST, pnj: { frame: 'stop' } }],
+		['tour', [], { effects: [scenario(42)] }]
+	]),
+	links: links('brocTower', [['tour']])
+});
+
+// 42 — Obra de la Torre de Karinbao: hace falta la acción de clan «tour», como en el original.
+export const nimba2TowerSiteDialog = defineDialog({
+	id: 'nimba2_tower_site',
+	place: PlaceEnum.GO_TO_KARINBAO_TOWER,
+	name: `${NAMES}.broc`,
+	cond: c('scenario(nimba2,42)+!clanact(tour)'),
+	first: 'begin',
+	pnj: BROC('6'),
+	phases: phases('towerSite', [
+		['begin', ['tour']],
+		['tour', ['pist']],
+		['pist', ['here'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('8') }],
+		['here', [], { ...FAST, pnj: { frame: 'stop' } }]
+	]),
+	links: links('towerSite', [['tour'], ['pist'], ['here']])
+});
+
+// 42 — La torre está construida: camino al observatorio (paso 43).
+export const nimba2TowerDoneDialog = defineDialog({
+	id: 'nimba2_tower_done',
+	place: PlaceEnum.GO_TO_KARINBAO_TOWER,
+	name: `${NAMES}.broc`,
+	cond: c('scenario(nimba2,42)+clanact(tour)'),
+	first: 'begin',
+	pnj: BROC('6'),
+	phases: phases('towerDone', [
+		['begin', ['bravo']],
+		['bravo', ['merci']],
+		['merci', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(43)] }]
+	]),
+	links: links('towerDone', [['bravo'], ['merci']])
+});
+
 export const nimba2Dialogs = [
 	nimba2MmexStartDialog,
 	nimba2FilouToothDialog,
@@ -586,5 +998,22 @@ export const nimba2Dialogs = [
 	nimba2CellDialog,
 	nimba2MandraCellDialog,
 	nimba2MandraExitDialog,
-	nimba2MandraGateDialog
+	nimba2MandraGateDialog,
+	nimba2PistacheCityDialog,
+	nimba2PistacheRulesDialog,
+	nimba2FrezeDialog,
+	nimba2PaumDialog,
+	nimba2NoxDialog,
+	nimba2PistacheLastDialog,
+	nimba2VenerPistacheDialog,
+	nimba2SummitDialog,
+	nimba2GrizorgDialog,
+	nimba2ClinicWakeDialog,
+	nimba2DnvPistacheDialog,
+	nimba2DnvNurseDialog,
+	nimba2BrocRuinsDialog,
+	nimba2BobTowerDialog,
+	nimba2BrocTowerDialog,
+	nimba2TowerSiteDialog,
+	nimba2TowerDoneDialog
 ];
