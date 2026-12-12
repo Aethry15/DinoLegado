@@ -76,7 +76,8 @@ export enum Boss {
 	TAURUS = 'TAURUS',
 	MONSTER_HUNT_MIMIC = 'MONSTER_HUNT_MIMIC',
 	MONSTER_HUNT_MEGA_WOLF = 'MONSTER_HUNT_MEGA_WOLF',
-	MONSTER_HUNT_WEREZORE = 'MONSTER_HUNT_WEREZORE'
+	MONSTER_HUNT_WEREZORE = 'MONSTER_HUNT_WEREZORE',
+	LUCETTE = 'LUCETTE'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1516,5 +1517,33 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		canBeCaptured: false,
 		display: 'garouz',
 		size: 150
+	},
+	/**
+	 * MT monsters.xml: lucet «Lucette», level 200, elts 250:100, life 3000, xp 0, gold 0,
+	 * skills focus:celer:quetza («Cheaté»). El Quetzu de Mandrágora: se pierde siempre
+	 * en la búsqueda de Nimbao (combate guionizado, ver processDialogFight).
+	 */
+	[Boss.LUCETTE]: {
+		id: Boss.LUCETTE,
+		boss: true,
+		name: 'lucet',
+		level: 200,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 250,
+		bonus_defense: 100,
+		resilience: 0,
+		hp: 3000,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		skills: [Skill.FOCUS, Skill.CELERITE],
+		zones: [],
+		canBeCaptured: false
 	}
 };

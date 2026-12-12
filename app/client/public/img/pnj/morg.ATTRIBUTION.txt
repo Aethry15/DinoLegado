@@ -1,0 +1,3 @@
+﻿Morg portrait — Motion Twin (DinoRPG)
+Source: eternaltwin/dinorpg/dinorpg-extra, "PNJ (jpg)/morg.jpg" (SHA-256 A061416535DBB87781E422E8C7A5145F17711BD9A1856B94BCD448A5A1FE5777)
+Original game art; only re-encoded from JPEG to WebP (same 104 px size) for the static portrait loader.

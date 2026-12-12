@@ -3945,7 +3945,10 @@
 			"Barbara": "Bárbara",
 			"Choupette": "Choupette",
 			"Poupoule": "Poupoule",
-			"ksudbs": "Korgon del Sur"
+			"ksudbs": "Korgon del Sur",
+			"lucet": "Lucette",
+			"vener3": "El Venerable",
+			"morg": "Morg"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -6258,6 +6261,414 @@
 			"choice": {
 				"missions": "Consultar la lista de misiones"
 			}
+		},
+		"nimbao": {
+			"names": {
+				"strangeMan": "Hombre estrafalario",
+				"baoBob": "Don Bao Bob",
+				"mandragore": "Mandrágora",
+				"nurse": "Enfermera",
+				"baoFan": "Fan de Bao",
+				"tourist": "Turista chamuscado",
+				"venerable": "El Venerable",
+				"baoBabe": "Señorita Bao",
+				"elMaster": "Señor Elemental",
+				"morg": "Morg",
+				"pilier": "Barril sin fondo",
+				"broc": "Broc"
+			},
+			"port": {
+				"dialog": {
+					"begin": "...................",
+					"salut": "Hola amigo, ¡dame un montón de tus mejores pociones para tener algo que picar esta semanita!",
+					"poisson": "¿Se puede saber qué fabricas? ¿No sabes quién soy? ¿Quieres que vaya a pescar por ti?",
+					"soleil": "¿No eres pescador? Entonces, ¿qué estás traficando en el puerto?",
+					"suite": "Ya, maestro de Dinos, dices... Ya.",
+					"qui": "... tengo que cambiar de gafas de sol...",
+					"bye": "El hombre se ha ido. Tiene una tonelada de pescado en la espalda, pero se marcha rápidamente sin mayor dificultad.",
+					"quit": "Te alejas discretamente de este individuo sospechoso..."
+				},
+				"choice": {
+					"salut": "Esto... ¿hola?",
+					"quit": "Ignorar a este personaje...",
+					"poisson": "¿Perdón?",
+					"soleil": "No soy pescador.",
+					"suite": "¡Yo soy un maestro de Dinos!",
+					"qui": "¿Y tú quién eres?",
+					"bye": "¡Espera! ¡No me has respondido!"
+				}
+			},
+			"meet": {
+				"dialog": {
+					"begin": "¿Cómo va todo, Bao? ¿No es muy complicado vigilar el agujero? Ya entiendes por qué te lo pasé, ¿verdad? ¡Ja, ja, ja, ja!",
+					"quoi": "Cierto. No es nada fácil. Cuando la última vez fui a recolectar mis verduras, la isla fue rodeada. Resultado, tuve que pornerme a limpiar después del estropicio... Este mundo sombra no es para tomárselo en broma. Entiendo la utilidad de los guardias.\n\nPor cierto, ya hace tiempo que no tenía noticias tuyas. ¿Qué te trae por aquí?",
+					"mais": "Me aburría mucho. Así que pensé en venir a visitar a mi pandawak, echarnos una charlita, estirar las piernas, hacer unas compritas...",
+					"ha": "Pues muy bien, me alegro de que estés pasando un buen rato. En realidad pensaba que habías muerto. Hacía 10 años que no te veía...",
+					"age": "Ja, ja, ja. ¡Qué rápido me entierras!, ¿no? Sólo tengo 115 años. ¡Me quedan muchos años todavía!",
+					"bye": "Tienes visita. Te dejo, ¡hasta pronto! ¡Dentro de 10 años...! ¡Ja, ja, ja!",
+					"out": "El hombre desconocido se aleja rápidemente. Bao Bob te mira. Parece contrariado."
+				},
+				"choice": {
+					"quoi": "...",
+					"mais": "(Escuchas con atención)",
+					"ha": "(Seguir escuchando)",
+					"age": "....",
+					"bye": "¿Perdona?",
+					"out": "No, ¡no te vayas!"
+				}
+			},
+			"bobHush": {
+				"dialog": {
+					"dsl": "¿Te das cuenta de que hacía 10 años que no lo había visto? Me habría gustado hablar más tiempo con él...",
+					"grr": "... No sé de qué hablas. Tengo que ocuparme de mi huerto. ¡Hasta luego!",
+					"out": "Bao Bob mira hacia otro lado. No quiere responder a tus preguntas..."
+				},
+				"choice": {
+					"dsl": "Siento haber interrumpido. ¿Quién era ese hombre?",
+					"grr": "¿Sabes de quién se trata?",
+					"out": "Vaya. Parece que aquí nadie va a responderme..."
+				}
+			},
+			"villaMan": {
+				"dialog": {
+					"begin": "Ah, no. ¡Qué horror que me sigan así! Estoy JUBILADO. ¿Ya nadie sabe lo que eso significa? No quiero que me molesten... ¡Lucrecio! Enséñale la salida a este tipo tan molesto.",
+					"fight": "Este Dino parece invencible. Pierdes el conocimiento. Más vale no cruzarse más con este individuo..."
+				},
+				"choice": {
+					"fight": "¿Lucrecio? ¡AAAH...!"
+				}
+			},
+			"villaNurse": {
+				"dialog": {
+					"begin": "Parece que necesitas mi ayuda. Estos primeros cuidados podrán ser de utilidad, mi pobrecito.",
+					"aide": "No te preocupes. Todo va a salir bien...",
+					"fin": "Parece que hay alguien que te está transportando. De todos modos estás muy débil para poder intentar lo que sea..."
+				},
+				"choice": {
+					"aide": "¿Quién me habla? Parece que estoy flotando...",
+					"fin": "¿Quién... quién soy?"
+				}
+			},
+			"dnvNurse": {
+				"dialog": {
+					"begin": "Ya está, por fin vuelves a la consciencia. ¿Cómo es eso de quedarse tirado medio muerto? ¡Menudo pasatiempo!",
+					"ouf": "Ajá, ¿entonces estuviste molestando al viejo excéntrico? Tiene demasiado carácter... no es la primera vez que me encuentro a un maestro de Dinos agonizando...",
+					"peau": "No, a pesar de que tengamos el mismo color de piel... no viene de Caushemesh... Quizás le guste ponerse moreno... simplemente.",
+					"ha": "... Sea como sea, me alegro de que estés bien. ¡Ten más cuidado la próxima vez! Buena suerte.",
+					"fin": "Dejas Dinovilla con paso apurado. ¿Cuál será la siguiente etapa?"
+				},
+				"choice": {
+					"ouf": "No, no es realmente un pasatiempo.",
+					"peau": "¿Sabes quién es?",
+					"ha": "... ¿Tú procedes de Caushemesh?",
+					"fin": "Habrá que continuar la aventura."
+				}
+			},
+			"fan": {
+				"dialog": {
+					"qui": "Ja, qué tonto, ¡no sabes quién es...! Es LA leyenda de Dinovilla, el héroe de los tiempos antiguos. ¡El robot venido de muy lejos, que atravesó todo el universo para llegar aquí!",
+					"mandra": "Claro, eh, es la verdad. Lo vi la última vez que vino. Fue hace 10 años. Bajó del cielo...",
+					"bon": "Ah, sí, quizás. Pero me acuerdo de una sombra gigantesca sobre nuestra casa...",
+					"oue": "Mira, puesto que eres simpático, voy a contarte un secreto. A Don Bao le gusta llamarme pequeño pandawak. Es un término utilizado en su idioma para decir discípulo, parece... Ayer mismo oí a este hombre decir esa palabra durante su conversación...\n\nAgárrate... ¡Estoy convencido de que este hombre fue el maestro de Don Bao!\n\n¡Ja! ¡Qué emoción! Eso quiere decir que él es mi Abuelo-maestro. Qué bien...",
+					"fin": "Te alejas del pequeño en dirección a la casa de Don Bao..."
+				},
+				"choice": {
+					"qui": "¿No sabrías tú por casualidad quién es el tipo viejo que vino a ver a Don Bao?",
+					"mandra": "¿Estás seguro de lo que dices?",
+					"bon": "¡Pero tú tendrías 2 años en aquel entonces!",
+					"oue": "Quizás fuera Lucrecio...",
+					"fin": "¿El maestro de Don Bao? Interesante..."
+				}
+			},
+			"bobMaster": {
+				"dialog": {
+					"poisson": "Pfff, sí. Podría comer toneladas. ¿Has visto lo que llevaba encima ayer?",
+					"pwned": "... ¡Ah! Me pillaste... Bueno, es inútil esconderlo. De todos modos me vas a acosar con tus preguntas... ¿no?",
+					"mandra": "Ese hombre se llama Mandrágora. Quizás hayas oído hablar de él. Se ha movido por todo Dinoland y seguramente ha dejado pistas por donde ha pasado... Él es mi maestro desde hace mucho tiempo.",
+					"gardien": "¿Pero fuiste a verlo a Villa? Entiendo que lo hayas pasado mal. Cuando se enfada, no mide la potencia de sus actos... Me acuerdo de mis inicios y de cómo le vi en todos los estados posibles de cólera.",
+					"eleve": "Ja, ja. No te lo tomes a mal. No creo que una poquita cosa como tú pueda resistir a su entrenamiento.",
+					"sombre": "Es uno de los antiguos Guardias de Dinoland. Tuvo este trabajo durante largo tiempo, hasta que me lo transmitió. Estaba orgulloso de haberle sucedido, pero entiendo, cada día, por qué el interés en su jubilación.",
+					"muet": "Es demasiado pronto para ti... No te imaginas los peligros que acechan desde las sombras a Dinoland. Su lado oscuro podría enloquecer al más potente de los maestros Dinos...",
+					"fin": "Bao no quiere responderte y se hace el dormido."
+				},
+				"choice": {
+					"poisson": "A tu maestro le encanta el pescado, parece.",
+					"pwned": "...",
+					"mandra": "¿Quién es ese hombre?",
+					"gardien": "Entiendo mejor algunas cosas.",
+					"eleve": "¿Crees que me tomará como discípulo?",
+					"sombre": "¿Está jubilado?",
+					"muet": "¿Para qué sirven los guardias, a fin de cuentas?",
+					"fin": "¿El mundo sombra?"
+				}
+			},
+			"tourist": {
+				"dialog": {
+					"begin": "¡Hey! ¡Tú! ¿Has visto esa nube enorme en el cielo? No se puede ver a través de ella, ¡es increíble! ¡El cielo cae sobre nuestras cabezas! ¡Rápido, una foto!",
+					"fou": "¡Observo esta masa nubosa desde hace tres días y nunca ha estado tan cerca! ¡Es gigante! Estoy seguro de que se desplaza por sí misma, ¡pues el viento sopla en otra dirección!",
+					"fin": "Te alejas de este tipo. Parece que la visita al Venerable le ha quemado algunas neuronas. Seguro que le molestó mientras dormía...",
+					"ciel": "Te alejas de este tipo. Parece que la visita al Venerable le ha quemado algunas neuronas. Seguro que le molestó mientras dormía..."
+				},
+				"choice": {
+					"ciel": "¿No necesitas ayuda, más bien?",
+					"fou": "Pero estás totalmente loco...",
+					"fin": "Es increíble lo que cuentas..."
+				}
+			},
+			"venerSleep": {
+				"dialog": {
+					"cache": "Zzzzzzz.....zzzzzzz Snorf, groumpf.....zzzzzzz....Grrrrrrr.....WUF.......",
+					"dodo": "Zzzzzzzzz.....snork....................Snif.....",
+					"snif": "Zzzzz...... mi querida Nimbao.... Te echo de menos....ZZZZZZzzzzzzz.....Snorck.....Zzzzzz....",
+					"nimbao": "ZZZZZ....zzzzzz... Preferiría estar arriba contigo. La altura del volcán del Gran Señor-Todo-Quema no me ofrece tanto espectáculo como la vista que tú me ofreces...",
+					"reveil3": "Z....z....zzzzzzz. Abuelo... ¿Por qué te fuiste? Desde que Grizorg tomó tu lugar, nada tiene sentido en mi vida... Tengo que esconderme aquí, en este largo exilio. Esto tiene que cambiar... Pero ahora... a dormir... ZzzzzzzzZZZZzzzz....",
+					"grizorg": "Te alejas discretamente. Alguien debe saber de qué estaba hablando el Venerable...",
+					"reveil": "Zzzzz....Snorck....Crack....Hmmmm ? ¿QUIÉN VIENE A MOLESTARME DURANTE MI SIESTA?",
+					"fuite": "Huyes despavorido. Ya sabemos que el Venerable tiene un humor horrible cuando se despierta..."
+				},
+				"choice": {
+					"cache": "Esconderse y esperar a que se duerma de nuevo.",
+					"dodo": "(¿wuf?).........",
+					"reveil": "Acercarse...",
+					"snif": "(¿snif?).....",
+					"nimbao": "(¿Nimbao? ¿Quién es?)",
+					"reveil2": "¿Nimbao? ¿Quién es?",
+					"zzz": "(Quizás no sea alguien, sino un lugar. No entiendo nada...)",
+					"reveil3": "Acercarse discretamente...",
+					"grizorg": "(Grizorg...)",
+					"fuite": "¡Huir!"
+				}
+			},
+			"baobabe": {
+				"dialog": {
+					"begin": "Hola maestro de Dinos. ¿Qué te trae por aquí a estas horas matinales?",
+					"grizorg": "Claro. ¿Quién no conoce a Grizorg?",
+					"peur": "Entonces, si no lo sabes, habrá que ponerte al corriente. Es una palabra que no es aconsejable decir delante del Venerable.\n\nGrizorg es el Archidorogón actual. El anterior no era otro que el abuelo del Venerable. El cambio se realizó hace nada menos que 30 años.\n\nEsto debe parecerte muy largo, pero para los Arboris y los Dorogones, no es nada. Sobre todo para los Dorogones...",
+					"arbori": "Es el nombre de nuestro pueblo. ¿No te has fijado que solo tengo un ojo?",
+					"dorogon": "Los Dorogones son el pueblo dragón que vive en la isla flotante de Nimbao.\n\nEs un pueblo sabio gobernado por un consejo de priores. Está presidido por el Archidorogón. Este consejo vigila la seguridad de la isla y de todo Dinoland.",
+					"suite": "Lo siento, pero... En fin. Bao y yo somos los únicos miembros de nuestro pueblo que viven en tierra. No hemos contactado con nuestros congéneres desde que partimos de nuestra isla...",
+					"suite2": "Exacto. Se desplaza libremente en los cielos. Desafortunadamente para nosotros es imposible volver.",
+					"exil": "No conozco toda la historia, pero según mis conocimientos, desde que Grizorg fue investido, todo cambió.\n\nLa isla vive en la autarquía total y rechaza todo contacto con Dinoland. El Venerable tuvo que huir por temor a Grizorg pues pudo haber sido el Archidorogón también.\n\nYo huí con el Venerable y estoy a su servicio. Cada Arbori debe estar al servicio de un Dorogón, es nuestro destino. Yo no he tenido mala suerte con él. Me lo paso bien con sus bromas.",
+					"fuite": "Quizás puedas obtener más información si preguntas a otras personas.",
+					"fin": "Te alejas de la Señorita Bao. ¡La sorprendes guiñándote el ojo! ¡Sin duda hoy tienes algo especial!"
+				},
+				"choice": {
+					"grizorg": "¿Conoces a aquél que llaman Grizorg?",
+					"peur": "¿Yo...?",
+					"arbori": "¿Arboris?",
+					"dorogon": "¿Dorogones?",
+					"suite": "(IMPACTO) Pensaba que me estabas guiñando el ojo desde el principio.",
+					"suite2": "Una ciudad en el cielo...",
+					"exil": "Me gustaría saber más sobre la isla.",
+					"fuite": "Gracias por toda esta información.",
+					"fin": "Gracias de nuevo."
+				}
+			},
+			"elmaster": {
+				"dialog": {
+					"mandra": "¿Cómo? ¿Quiere que le diga qué es lo que sé sobre Mandrágora? Me ha tomado por un guía turístico, ¿se cree que que voy a soltar todo lo que sé sobre el Guardia de las islas? Pero qué se cree...",
+					"devoil": "¿Cree que le voy a decir que Mandrágora llegó hace 30 años, y que desde entonces se dedica a explorar todos los lugares del mundo para divertirse?",
+					"pied": "No te preocupes Bao, no le diré lo que me dijiste la otra vez. Que tu maestro no quiere volver a poner el pie en la isla.",
+					"fin": "¿Sigue ahí? No puede dejarme solo. La meditación es cuestión de concentración, pero él es demasiado joven para eso..."
+				},
+				"choice": {
+					"mandra": "¿Conoces a Mandrágora? ¿Qué sabes de él?",
+					"devoil": "(dejarle hablar)",
+					"pied": "(seguir en silencio)",
+					"fin": "Esto... ¡gracias!"
+				}
+			},
+			"bobQuarrel": {
+				"dialog": {
+					"froid": "Mi maestro habla poco de esas cosas. No sé gran cosa, solo que el Archidorogón y él no se llevan bien.",
+					"frere": "Eran como hermanos, pero según el Venerable (mientras duerme), se enfrentaron en combate, hace tiempo ya.",
+					"combat": "Sí. Hay quien todavía recuerda las deflagraciones...\n\nEste combate marcó el destino de mi maestro, del Venerable, de mi hermana y de mí mismo...\n\nEs todo lo que te puedo decir. A partir de ahora no me hables más de este tema, por favor. Hablar de mi tierra natal me abre heridas.",
+					"fin": "Te alejas de Don Bao. Se encuentra perdido en sus pensamientos..."
+				},
+				"choice": {
+					"froid": "¿Mandrágora no quiere ir más a la isla?",
+					"frere": "¿Se conocen?",
+					"combat": "¿Un combate?",
+					"fin": "Qué historia más increíble."
+				}
+			},
+			"venerMorg": {
+				"dialog": {
+					"morg": "¡IAIAIAIA!\n\nAl fin te encontré. Tú que te haces llamar el Venerable, ¡no tienes nada que hacer contra el Archidorogón! Me han encargado de eliminar a todos los rebeldes de Nimbao que vivan exiliados en Dinoland.\n\n¡Ejecutaré tal orden con gusto!",
+					"fight": "¡El Venerable ha sido atacado por alguien! No ha podido hacer nada a pesar de su potencia...",
+					"haha": "¡IAIAIAIAIA! ¡No vales nada!\n\nNo mereces que te remate, ¡tus heridas ya son suficientes!",
+					"aide": "Adiós, \"Venerable\", ¡JA, JA, JA, JA, JA!",
+					"grr": "GRRrrrr....Grouph...Bouarkkk.....\n\nHay que avisar a Mandrágora. Hufff, Huff, Grizorg ha tomado la iniciativa. Ha decidido pasar al ataque.\n\nNo nos ha olvidado después de todo este tiempo...",
+					"fin": "Te alejas rápidamente del Venerable. Solo Mandrágora podrá ayudarle."
+				},
+				"choice": {
+					"morg": "Creo que estoy viendo algo raro. Ahí detrás.",
+					"fight": "¡Cuidado!",
+					"haha": "¡Qué fuerte es esa criatura!",
+					"aide": "¡Qué monstruo más horrible!",
+					"grr": "¿Cómo estás, Venerable?",
+					"fin": "¡Lo haré lo mejor que pueda!"
+				}
+			},
+			"villaMandra": {
+				"dialog": {
+					"begin": "Anda, mira quién está aquí. ¿No te fue suficiente la primera vez? Será que le gusta... ¡estos jóvenes!",
+					"combat": "Ahora se busca una excusa para que lo eche. Espero que sea por una buena razón...",
+					"aide": "¿El Venerable? ¿Herido? ¿Es una broma? Créeme si hay alguien capaz de hacer eso, creo que haría otra cosa más interesante que atacar a Vene.",
+					"noway": "¿Él? Eso es imposible. Nunca bajaría de su isla. Pero si es así, entonces debe de estar ocurriendo algo grave.\n\nDe acuerdo, voy al Gran Señor-Todo-Quema. Quiero saber más. Puedes acompañarme si quieres, así me haces compañía. No me apetece molestar a Lucrecio en su siesta, tiene muy mal genio cuando se despierta y me cuesta mucho calmarlo...",
+					"go": "Mandrágora se desplaza muy rápidamente. Si quieres seguirlo, tendrás que ser rápido."
+				},
+				"choice": {
+					"combat": "Es horrible, ¡necesito tu ayuda!",
+					"aide": "¡El Venerable está herido!",
+					"noway": "¡Se trata de Grizorg!",
+					"go": "Voy contigo."
+				}
+			},
+			"venerMandra": {
+				"dialog": {
+					"aide": "Dime, qué te ocurre. Tienes mal aspecto. ¿Has intentado volar de nuevo?",
+					"hum": "GRRrrrr....Grouph...Bouarkkk..... Ya no tengo edad para estas cosas... Es un soldado de Grizorg quien me ha dejado en este estado. Creo que me ha envenenado, pero todavía deben pasar algunos días antes de que el veneno haga realmente efecto.",
+					"grizorg": "De acuerdo, esto es serio. Sabía que este día llegaría tarde o temprano.\n\nTenemos que terminar con esto de una vez por todas. No sabía nada hasta ahora. Pero si ataca a mis amigos, ¡no lo puedo permitir!\n\nEstá decidido. Vuelvo a la isla. ¡Hasta luego!",
+					"colere": "... ...",
+					"oubli": "GRRrrrr....Grouph...Bouarkkk..... Como siempre... se desplaza a una gran velocidad. ¿Cómo voy a hacer para seguirle?",
+					"remede": "Gruf... ¿Tú? ¿Crees que me puedes ayudar? El único modo sería que nos encontráramos en la isla. No tienes ninguna forma para ir, ¿verdad? Mandrágrora tiene a su Dino Lucrecio desplazarse como quiera, pero tú... ¡estás clavado a la tierra!",
+					"dur": "Muy bien... GRRrrrr....Gruf...Buarkkk..... De todos modos, no tengo otra opción... Tengo que contar contigo.",
+					"fin": "Te alejas en búsqueda de un medio para ir a la isla... ¿Pero cómo ir a un lugar que nadie conoce?"
+				},
+				"choice": {
+					"aide": "¡Mandrágora está aquí!",
+					"hum": "Escuchar.",
+					"grizorg": "Escuchar.",
+					"colere": "Esto...",
+					"oubli": "Pero... ¡Ha olvidado ayudar al Venerable!",
+					"remede": "¡Voy a ayudarte!",
+					"dur": "¡Encontraré un modo!",
+					"fin": "¡Así es!"
+				}
+			},
+			"bobHelp": {
+				"dialog": {
+					"histoire": "Entonces, mi maestro fue a arreglar sus cuentas con Grizorg. Este dorogón es extremadamente potente... Hace tiempo que yo mismo abandoné la isla... ahora, subir hasta allí, me parece imposible.",
+					"nimbao": "La isla celeste, un mito para la mayoría de los habitantes de la superficie de Dinoland. Nací en esta isla. Por aquel entonces el Archidorogón llevaba una política de libertad e igualdad.\n\nDesafortunadamente esos tiempos acabaron, desde que se anunciara la muerte del Archidorogón. No me acuerdo de la manera en la que Grizorg pasó a ser Archidorogón, y ya no tengo contacto con la isla. Al partir, nos volvimos unos marginados.",
+					"grizorg": "Grizorg y mi maestro eran discípulos del antiguo Archidorogón. Me contaba durante el inicio de mi entrenamiento que tenían una gran rivalidad y también amistad.\n\nNo sé qué ocurrió entre ellos, pero hubo un terrible combate. Gravemente herido, mi maestro tuvo que quitar la isla. De este modo dejó libre a Grizorg. El Venerable, mi hermana y yo lo acompañamos, pues ya estábamos estrechamente ligados al antiguo patriarca. Nuestras vidas estaban en peligro...",
+					"remede": "Hay numerosas especies de plantas y animales en Nimbao que no se encuentran aquí. Allí hay venenos y antídotos inexistentes en Dinoland...\n\nSi queremos curar al Venerable, hay que encontrar un medio de ir a la isla. El problema es que no podré ser de gran ayuda, me encuentro bloqueado aquí por mi trabajo de Guardia.",
+					"moyen": "Quizás tenga alguna pista...\n\nHe oído una historia en la taberna del puerto de Santa Moría. Un inventor un poco loco parece que se trae entre manos una máquina o criatura volante... Podrías ir a buscar información allí.",
+					"fin": "Partes en busca de la información y te preguntas cómo podría saber eso sin haberse movido de su casa..."
+				},
+				"choice": {
+					"histoire": "Ponerle al día.",
+					"nimbao": "Me gustaría saber más sobre Nimbao.",
+					"grizorg": "Me gustaría saber más sobre Grizorg.",
+					"remede": "¿Hay algún modo de salvar al Venerable?",
+					"moyen": "¿Qué hago para ir a la isla?",
+					"ok": "Muy bien, eso haré."
+				}
+			},
+			"pilier": {
+				"dialog": {
+					"begin": "¿Qué quieres?",
+					"poivrot": "Ja, de esos aquí hay muchos. Hay locos, suicidas, científicos... resumiendo, gente de poca calaña. Hasta hay uno que se cree un pájaro. Ja, ja, ja, algunos se pasan con tanta leche con galletas...",
+					"broc": "Ja, ja, ja, JA, JA, JA. ¿El viejo Broc? ¡EY, CHICOS! ¡TENEMOS A UN KAMIKAZE! JA, JA, JA. ¡Esto no me lo pierdo!",
+					"gloups": "Ja, ja. No te vamos a hacer el trabajo. Solo te daré una pista: se dice que los idiotas cogen altura. Ahora, ¡déjanos en paz!",
+					"fin": "Te marchas de la taberna. Oyes risas y burlas poco reconfortantes en el interior... al menos les has dado un poco de animación."
+				},
+				"choice": {
+					"poivrot": "Estoy buscando un inventor.",
+					"broc": "En realidad, me gustaría conocer a ese último del que hablas.",
+					"gloups": "Esto, ¿y dónde vive este señor?",
+					"fin": "Bueno, bueno. Gracias."
+				}
+			},
+			"broc_absent": {
+				"dialog": {
+					"begin": "Hum... Parece que Broc no está en su taller. Debe ester probando alguno de sus locos inventos en algún lugar de Dinoland (¡en el mejor de los casos!). Habrá que volver más tarde."
+				}
+			},
+			"broc_workshop": {
+				"dialog": {
+					"begin": "Broc, inventor fuera de serie a tu servicio. ¿Qué puedo hacer por ti?",
+					"missions": "",
+					"voyage": "¡Pues soy la persona ideal para ese tipo de misiones! Aquí puedes ver mi digno invento, \"El Flying Broky 5\", ¡que espera impacientemente su primer vuelo!",
+					"gloups": "Sí... digamos que... las versiones anteriores de los Flying Brokys no tuvieron mucha suerte en su camino hacia las nubes.",
+					"go": "De todos modos, si no estás satisfecho, ¡te devolvemos tu dinero! Bueno, como el transporte es gratis, no devuelvo nada. Pero eso no importa ahora.\n\nNecesito un modo de resucitar a esta pobre máquina. ¡Se requiere una energía rayo para cargar sus baterías!\n\nTeniendo eso, ¡cuando tú digas!",
+					"nrj": "Ok, ¡con esto mi fiel invento volará alrededor del mundo! Cuando estés listo no dudes en buscarme de nuevo.",
+					"fin": "Broc espera tu señal para iniciar la nueva aventura. Aún puedes pensarlo bien...",
+					"tantpis": "Te alejas algo decepcionado, necesitas esa poderosa energía para viajar, por fin, más alla de las nubes...",
+					"voyage2": "¿Quieres dar una vuelta en mi fabuloso Flying Broky 5? ¡Sólo tienes que pedirlo!",
+					"depart_1": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo, y... ¡ya estás en el aire! ............. ¿Qué? ¿En serio? ¡¡AAAAAHAHHHHHHHHHHH!",
+					"depart_2": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! ............. ¡Ah, veo algo que aparece entre las nubes! ¿¿Qué?? ¡¡AAAAAHAHHHHHHHHHHH!!",
+					"depart_3": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo, ¡ya estás en el aire! ............. Broc, estás seguro de que el tanque está lleno, ¿verdad?.... ¡¡AAAAAHAHHHHHHHHHHH!!",
+					"depart_4": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! .............",
+					"depart_5": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! .............",
+					"noroute": "Mejor no, la vida vale mucho, lanzarse a volar por los aires no es muy recomendable para mi integridad física..."
+				},
+				"choice": {
+					"missions": "Consultar la lista de misiones",
+					"voyage": "Quisiera hacer un viaje por las nubes, ¡y me han dicho que es con usted con quien debo hablar...!",
+					"voyage2": "¿Podrías enviarme a Nimbao con tu Flying Broky?",
+					"gloups": "¿Su primer vuelo? Flying Broky ... ¿5?",
+					"go": "Ah, al menos sé lo que arriesgo...",
+					"nrj": "Darle una energía rayo.",
+					"tantpis": "Volveré más tarde.",
+					"fin": "¡Muchas gracias!",
+					"noroute": "Hum, pensándolo bien... no gracias, ¡prefiero seguir vivo!",
+					"depart_1": "¡Nimbao, allá vamos!",
+					"depart_2": "¡Nimbao, allá vamos!",
+					"depart_3": "¡Nimbao, allá vamos!",
+					"depart_4": "¡Nimbao, allá vamos!",
+					"depart_5": "¡Nimbao, allá vamos!"
+				}
+			},
+			"broc_arrival": {
+				"dialog": {
+					"begin": "¡A esto se \"llama tener alas\"! ¡Qué talento Dios mío, qué talento! .........Todo se ve muy bonito desde aquí. ¿Habías visto antes todos esos lugares?",
+					"wouhou": "Lo menos que puedo decir, ¡es que la estamos pasando muy bieeen! Estaré por aquí si un día me necesitas. ¡El Flying Broky estará listo para otro viaje!",
+					"fin": "Es tiempo de explorar la Isla Celeste. ¿Qué sorpresas nos esperan en ese nuevo mundo?"
+				},
+				"choice": {
+					"wouhou": "Para mí también es un gran espectáculo.",
+					"fin": "¡Gracias!"
+				}
+			},
+			"broc_islandReturn": {
+				"dialog": {
+					"begin": "¡Hola amigo! ¿Quieres bajar a la superficie en mi poderoso Flying Broky 5? ¡Sólo tienes que pedirlo!",
+					"retour": "Al fín estás listo para partir, Broc te hace subir en la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo y... ¡ya estás en el aire! .............",
+					"noretour": "Broc se queda ahí, admirando la vista que ofrece la Isla Celeste desde allá arriba."
+				},
+				"choice": {
+					"retour": "¡Por supuesto!",
+					"noretour": "Ahora no."
+				}
+			},
+			"broc_crashWkk": {
+				"dialog": {
+					"begin": "Bueno, digamos que fue un intento. Pero míralo por el lado bueno.... ¡ESTAMOS VIVOS!",
+					"oups": "Ahora tienes que volver a la cima del Monte Broky para un nuevo intento... Ojalá tengas suerte la próxima vez..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashBslt": {
+				"dialog": {
+					"begin": "Bueno, digamos que fue un intento. Pero míralo por el lado bueno.... ¡ESTAMOS VIVOS!",
+					"oups": "Ahora tienes que volver a la cima del monte Broky para un nuevo intento... Ojalá tengas suerte la próxima vez..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashPort": {
+				"dialog": {
+					"begin": "Bueno, digamos que fue un intento. Pero míralo por el lado bueno.... ¡ESTAMOS VIVOS!\n\n.............\n\nPero qué extraño es haber aterrizado justo aquí, como si mi Flying Broky hubiese leido mi mente... Vamos, ¡valor muchacho!",
+					"oups": "Ahora tienes que volver a la cima del monte Broky para un nuevo intento... Ojalá tengas suerte la próxima vez..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			}
 		}
 	},
 	"missions": {
@@ -8511,6 +8922,9 @@
 				"yakuziFinalWait": "¡Espera!",
 				"yakuziFinalHelp": "¡¡¡Vamos a ayudarte!!!"
 			}
+		},
+		"nimbao": {
+			"name": "La isla de Nimbao"
 		}
 	},
 	"reportModal": {

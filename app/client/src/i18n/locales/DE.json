@@ -3812,7 +3812,10 @@
 			"gropi": "Gropignon",
 			"mimic": "Mimic",
 			"earth2": "Elémental jambes",
-			"ksudbs": "Süd-Korgon"
+			"ksudbs": "Süd-Korgon",
+			"lucet": "Lucette",
+			"vener3": "Der Ehrwürdige",
+			"morg": "Morg"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -5988,6 +5991,414 @@
 			},
 			"choice": {
 				"missions": "Auf der Missionsliste nachsehen."
+			}
+		},
+		"nimbao": {
+			"names": {
+				"strangeMan": "Exzentrischer Mann",
+				"baoBob": "Bao Bob",
+				"mandragore": "Mandragore",
+				"nurse": "Anna Tomie",
+				"baoFan": "Baos Fan",
+				"tourist": "Übergeschnappter Tourist",
+				"venerable": "Der Ehrwürdige",
+				"baoBabe": "Bao Babe",
+				"elMaster": "Meister der Elemente",
+				"morg": "Morg",
+				"pilier": "Kneipengänger",
+				"broc": "Toll Patsch"
+			},
+			"port": {
+				"dialog": {
+					"begin": "...................",
+					"salut": "He, Freund! Ich habe diese Woche unbändigen Appetit auf Fisch. Also gib mir eine Tonne von deinem besten Fisch!",
+					"poisson": "Rede ich so undeutlich? Oder weißt du nicht wer ich bin, na? Soll ich vielleicht an deiner Stelle fischen gehen?",
+					"soleil": "Du verkaufst keinen Fisch? Zum Klabauter, was TUST du dann hier?",
+					"suite": "Ein Dinozmeister sagst du... Soso........",
+					"qui": "... ich bin in Eile und muss nun wirklich los, meine Sonnenbrille wechseln...",
+					"bye": "Doch der Mann ist bereits fort. Dafür dass er so schwer beladen war, ist er ziemlich schnell verschwunden.",
+					"quit": "Besser du vergisst diesen seltsamen Typen so schnell wie möglich..."
+				},
+				"choice": {
+					"salut": "Äh, hallo?",
+					"quit": "Ignorieren.",
+					"poisson": "Wie bitte?",
+					"soleil": "Ich bin kein Fischer!",
+					"suite": "Ich bin ein Dinozmeister!",
+					"qui": "Und wer bist du?",
+					"bye": "Warte, du hast meine Frage nicht beantwortet!"
+				}
+			},
+			"meet": {
+				"dialog": {
+					"begin": "Alles klar bei dir, Bao? Die Bewachung des Abgrunds ist auch nicht zu schwer? Mittlerweile verstehst du sicher, warum ich dir den Job gegeben habe, nicht wahr? HAHAHAHAHA!",
+					"quoi": "Nein, nicht wirklich. Als das letzte Mal Erntezeit war, war plötzlich die ganze Insel umzingelt. Danach musste ich erst einmal alles aufräumen... Diese dunkle Welt wirkt wirklich bedrohlich. Ich verstehe nun warum es die Wächter gibt...\n\nJedenfalls habe ich dich eine ganze Weile nicht gesehen. Was führt dich hierher?",
+					"mais": "Mir war zu Hause einfach langweilig. Also habe ich beschlossen, auszugehen, meinen Pandawak zu stören, ein bisschen zu plaudern, meine Beine auszustrecken und \"shoppen zu gehen\"...",
+					"ha": "Ich bin wirklich froh, dass du vorbeigekommen bist. Nach 10 Jahren ohne ein Lebenszeichen von dir dachte ich schon, du wärst tot...",
+					"age": "HAHAHAHA, ich glaube, du schreibst mich zu früh ab, Kleiner! Immerhin bin ich erst 115 und habe noch einige gute Jahre vor mir!",
+					"bye": "Scheinbar haben wir einen Besucher. Ich überlasse ihn dir... Wir sehen uns dann in 10 Jahren wieder... HAHAHAHAHAHAHA!",
+					"out": "Der seltsame Mann verschwindet noch im selben Augenblick. So wie Bao Bob dich ansieht, ist er ziemlich verärgert."
+				},
+				"choice": {
+					"quoi": "...........",
+					"mais": "(aufmerksam zuhören)",
+					"ha": "(aufmerksam zuhören)",
+					"age": ".....",
+					"bye": "Äh, Entschuldigung?",
+					"out": "Nein, geh nicht!"
+				}
+			},
+			"bobHush": {
+				"dialog": {
+					"dsl": "Ist dir klar, dass ich ihn seit 10 Jahren nicht mehr gesehen habe? Ich hätte gerne länger mit ihm gesprochen. Aber nein, er macht sich wie immer gleich wieder aus dem Staub...",
+					"grr": "....... Ich weiß nicht, wovon du sprichst. Egal. Ich muss wieder zurück in meinen Gemüsegarten. Bis später!",
+					"out": "Bao Bob widmdet sich wieder seinem Gemüsegarten. Es sieht nicht so aus, als würde er dir noch irgendetwas erzählen..."
+				},
+				"choice": {
+					"dsl": "Entschuldige, dass ich euch gestört habe. Wer war dieser Mann?",
+					"grr": "Ha! Also weißt du wer er ist!",
+					"out": "Ich denke das war's dann. Niemand will mir antworten..."
+				}
+			},
+			"villaMan": {
+				"dialog": {
+					"begin": "Ich hasse es, wenn ich verfolgt werde! Ich bin im RUHESTAND. Respektiert das denn heute niemand mehr? Es scheint, als wüsste niemand mehr was das ist... Schau, ich will einfach nur nicht gestört werden... Lucette! Weise diesem Cretin den Weg nach draußen.",
+					"fight": "Dieser Dino scheint unbesiegbar zu sein... Während du bewusstlos wirst, denkst du dir noch, dass man sich mit manchen Leuten besser nicht anlegt..."
+				},
+				"choice": {
+					"fight": "Lucette? .....HAAA!"
+				}
+			},
+			"villaNurse": {
+				"dialog": {
+					"begin": "Sieht aus, als könntest du meine Hilfe brauchen. Dieses Erste-Hilfe-Paket wird dich wieder auf die Beine bringen...",
+					"aide": "Keine Sorge. Alles wird wieder gut...",
+					"fin": "Es scheint, als würde dich irgendwer wohinbringen. Auf jeden Fall bist du zu schwach, um dich dagegen zu wehren..."
+				},
+				"choice": {
+					"aide": "Wer spricht da? Ich fühle mich, als würde ich schweben...",
+					"fin": "Wo... wo bin ich?"
+				}
+			},
+			"dnvNurse": {
+				"dialog": {
+					"begin": "Ah, du bist also wieder auf den Beinen? Halbtot ausgestreckt am Strand rumzuliegen ist eine komische Art, seine Tage zu verbringen...",
+					"ouf": "Ich nehme an, dass du diesen alten exzentrischen Mann gestört hast, der in der Villa lebt? Er ist wirklich ein herzlicher Kerl. Aber er will niemanden sehen. Das ist nicht das erste Mal, dass ich junge Dinozmeister bewusstlos am Strand gefunden habe...",
+					"peau": "Nein. Obwohl wir dieselbe Hautfarbe haben, kommt er nicht aus Caushemesh... Er scheint Sonnenbäder wirklich SEHR zu mögen...",
+					"ha": "......... Jedenfalls bin ich froh, dass du wieder auf den Beinen bist. Sei nächstes Mal vorsichtiger! Und bleib weiter am Ball...",
+					"fin": "Fest entschlossen brichst du nach Dinoville auf. Wie wird das alles wohl weitergehen?"
+				},
+				"choice": {
+					"ouf": "Um nicht zu sagen, alles andere als vernünftig...",
+					"peau": "Weißt du wer er ist?",
+					"ha": ".......Du kommst aus Caushemesh?",
+					"fin": "Es ist an der Zeit, das Abenteuer fortzusetzen."
+				}
+			},
+			"fan": {
+				"dialog": {
+					"qui": "Ach, dieser Trottel. Er weiß nicht einmal, dass er DAS Gesprächsthema von Dinoville ist. Ein Held vergangener Tage. Ein Roboter aus einer anderen Galaxie, der das gesamte Universum bereist hat!",
+					"mandra": "Aber ja, das ist die Wahrheit. Ich sah ihn, als er das letzte Mal hier war. Ich erinnere mich genau, vor 10 Jahren war das. Er kam von den Sternen...",
+					"bon": "Ha, genau, vielleicht.... Trotzdem erinnere ich mich, wie ein riesiger Schatten auf unserem Haus landete...",
+					"oue": "Du wirkst nett, darum werde ich dir ein Geheimnis verraten. Bao nennt mich hin und wieder gerne kleiner Pandawak. Ich denke in seiner Sprache bedeutet das etwas... Finde heraus, was es damit auf sich hat. Ich habe auch gestern gehört, wie dieser Mann Bao so genannt hat.\n\nHalte durch... Ich bin überzeugt, dass dieser alte Mann niemand anders als Baos Meister ist!\n\nOh mein Gott. Das ist zu viel. In dem Fall wäre er ja mein Groß-Meister... Wow.",
+					"fin": "Du lässt den kleinen Kerl zurück und brichst zu Baos Haus auf..."
+				},
+				"choice": {
+					"qui": "Weißt du zufällig etwas über diesen alten Mann? ...den, der Bao das letzte Mal besucht hat, als ich hier war?",
+					"mandra": "Bist du dir da sicher?",
+					"bon": "Aber du bist doch nicht älter als 2 Jahre!",
+					"oue": "Dein Schatten heißt vermutlich Lucette...",
+					"fin": "Baos Meister? Interessant..."
+				}
+			},
+			"bobMaster": {
+				"dialog": {
+					"poisson": "Ja, das tut er tatsächlich. Er kann Tonnen von dem Zeug verputzen. Du hättest sehen sollen, was er erst gestern wieder angeschleppt hat!",
+					"pwned": "......... Ah! Du hast mich ausgetrickst... Ich seh schon... Sinnlos es zu leugnen. Und jetzt wirst du mich endlos mit Fragen löchern, nicht wahr?",
+					"mandra": "Er heißt Mandragore. Du hast vielleicht schon von ihm gehört. Er hat praktisch ganz Dinoland bereist. Er hat sicher überall Spuren hinterlassen... Er ist schon seit einer Ewigkeit mein Meister.",
+					"gardien": "Hast du ihn in seiner Villa besucht? Seit er im Ruhestand ist, kann er es nicht ausstehen, gestört zu werden. Wusstest du das? Ich kann deinen Schmerz verstehen. Wenn er verärgert ist, vergisst er seine eigene Stärke... Ich erinnere mich an meine Initiation. In leuchtenden Farben stand es vor mir... Nun, schwarz und blau um genau zu sein!",
+					"eleve": "HAHA,schlag dir das bloß aus dem Kopf. Ich glaube kaum, dass ein Schwächling wie du sein Training durchhalten würde.",
+					"sombre": "Er war einst ein Wächter von Dinoland. Und er trug diesen Titel eine lange Zeit. Bis er mir diese Verantwortung übertrug. Ich muss zugeben, ich war sehr stolz, als er mich als Nachfolger auswählte. Aber mit jedem Tag verstehe ich besser, warum er zurückgetreten ist...",
+					"muet": "Du bist noch nicht reif dafür... Du kannst dir noch nicht die Gefahren vorstellen, die in den Schatten von Dinoland lauern. Ihre dunklen Seiten würden die mächtigsten Dinozmeister in den Wahnsinn treiben...",
+					"fin": "Scheinbar will dir Bao nicht darauf antworten. Er tut sogar so, als würde er einschlafen..."
+				},
+				"choice": {
+					"poisson": "Ich habe den Eindruck, dass dein Meister Fisch mag...",
+					"pwned": ".........",
+					"mandra": "Genau! Also, wer ist der Typ?",
+					"gardien": "Jetzt weiß ich wenigstens, wer mich vermöbelt hat...",
+					"eleve": "Denkst du, dass er mich als Schüler akzeptiere würde?",
+					"sombre": "Er ist im Ruhestand?",
+					"muet": "Was genau tun diese Wächter?",
+					"fin": "Ihre dunklen Seiten?"
+				}
+			},
+			"tourist": {
+				"dialog": {
+					"begin": "He! Hast du diese riesige Wolke am Himmel gesehen? Man kann nicht durch sie durchsehen. Nicht zu fassen! Der Himmel fällt uns auf den Kopf! Schnell - mach ein Foto!",
+					"fou": "Ich beobachte dieses 'Wolkending' schon seit 3 Tagen. Und es ist uns noch nie so nahe gekommen! Es ist gigantisch! Ich bin sicher, es bewegt sich aus eigener Kraft... Schau, ich beweise es dir. Der Wind bläst aus der anderen Richtung!",
+					"fin": "Du beschließt, diesen Irren stehen zu lassen. Der Besuch beim Ehrwürdigen hat ihm offenbar den Verstand geraubt... Er muss im Schlaf übergeschnappt sein...",
+					"ciel": "Du beschließt, diesen Irren stehen zu lassen. Der Besuch beim Ehrwürdigen hat ihm offenbar den Verstand geraubt... Er muss im Schlaf übergeschnappt sein...."
+				},
+				"choice": {
+					"ciel": "Solltest du jetzt nicht Hilfe holen, oder so?",
+					"fou": "Merkst du nicht, dass du den Verstand verloren hast?",
+					"fin": "Du erzählst deine Geschichte mit soviel Leidenschaft..."
+				}
+			},
+			"venerSleep": {
+				"dialog": {
+					"cache": "Zzzzzzz.....zzzzzzz schnarch, grumpf.....zzzzzzz....Grrrrrrr.....WUFF.......",
+					"dodo": "Zzzzzzzzz.....snork....................Schnief.....",
+					"snif": "Zzzzz...... mein süßes Nimbao.... Du fehlst mir so....ZZZZZZzzzzzzz.....Snork.....Zzzzzz....",
+					"nimbao": "ZZZZZ....zzzzzz... Ich liebe deine Höhen... So wie die von Lavaloch. Nirgendwo sonst hat man einen so eindrucksvollen Ausblick...",
+					"reveil3": "Z....z....zzzzzzz. Großvater... Warum bist du fortgegangen? Seit Grizorg deinen Platz einnahm, hat sich mein Leben komplett auf den Kopf gestellt... Ich muss mich hier verstecken. Dieses Exil ist schon viel zu lange mein Heim. Eines Tages muss sich das ändern... Aber erstmal ein Nickerchen....ZzzzzzzzZZZZzzzz....",
+					"grizorg": "Vorsichtig schleichst du dich vom Ehrwürdigen weg. Irgendwer weiß sicher, was es mit seinen Worten auf sich hat...",
+					"reveil": "Zzzzz....Snork....Knack....Hmmmm? WER WAGT ES, MEINEN SCHLAF ZU STÖREN?",
+					"fuite": "Du rennst so schnell dich deine Beine tragen. Einem unsanft geweckten Ehrwürdigen geht man besser aus dem Weg, wenn einem sein Leben lieb ist..."
+				},
+				"choice": {
+					"cache": "Verstecken und warten bis er eingeschlafen ist.",
+					"dodo": "(wuff?).........",
+					"reveil": "Näher rangehen...",
+					"snif": "(schnief?).....",
+					"nimbao": "(Nimbao? Wer ist das denn?)",
+					"reveil2": "Nimbao? Wer ist das?",
+					"zzz": "OK, es geht also nicht um JEMANDEN. Oder ich habe etwas falsch verstanden...",
+					"reveil3": "Vorsichtig nähern...",
+					"grizorg": "(Grizorg....)",
+					"fuite": "Flieh so schnell du kannst!"
+				}
+			},
+			"baobabe": {
+				"dialog": {
+					"begin": "Sei gegrüßt, Dinozmeister. Welch glückliche Fügung führt dich an diesen herrlichen Morgen zu mir ...",
+					"grizorg": "Natürlich. Jeder kennt Grizorg...",
+					"peur": "OK. Dann lass dir gesagt sein, dass du diesen Namen niemals gegenüber dem Ehrwürdigen erwähnen solltest. Gut möglich, dass er dich sonst auf der Stelle grillt.\n\nEs ist so, dass Grizorg der derzeitige Erzdorogon ist. Sein Vorgänger war niemand anders als der Großvater des Ehrwürdigen, der sich aber vor 30 Jahren zurückgezogen hat.\n\nFür dich mag das eine lange Zeit sein. Aber für Arboris and Dorogons ist das nicht mehr als ein Wimpernschlag. Erst recht für Dorogons...",
+					"arbori": "Das ist der Name unseres Volkes. Einige nennen uns auch Arborianer. Du hast schon bemerkt, dass ich nur ein Auge habe... ?",
+					"dorogon": "Die Dorogons sind das Drachenvolk, das auf der Insel im Himmel Nimbao lebt.\n\nSie sind ein weises Volk. Die Insel wird normalerweise von einem Bürgerrat regiert. Der Erzdorogon hat den Vorsitz und die Aufgabe, für die Sicherheit der Insel und ganz Dinoland zu sorgen.",
+					"suite": "Entschuldige, aber nein... Das ist eine lange Geschichte. Kurz gesagt sind Bao und ich die einzigen unserer Rasse, die auf der Oberfläche leben. Seitdem wir unsere Insel verlassen haben, hatten wir keinen Kontakt mehr zu unserem Volk...",
+					"suite2": "Genau, die Insel bewegt sich frei am Himmel. Leider haben wir keine Möglichkeit, dorthin zurückzukehren.",
+					"exil": "Ich kenne nicht die ganze Geschichte. Aber nach dem was ich aufgeschnappt habe, hat sich unter Grizorgs Herrschaft alles verändert.\n\nDie Insel hat sich komplett abgekapselt und verweigert jeden Kontakt mit Dinoland. Der Ehrwürdige musste fliehen, weil er sein Leben durch Grizorg bedroht sah. Er selber hätte nämlich auch der Erzdorogon werden können.\n\nSeit unserer gemeinsamen Flucht, stehe ich ihm zu Diensten. Jeder Arborianer wird der Diener eines Dorogon, das ist unser Schicksal. Und so wie ich es sehe, habe ich ziemliches Glück gehabt. Ich habe viel Spaß mit seiner... nennen wir es mal facettenreichen Persönlichkeit.",
+					"fuite": "Nicht viele Leute wissen davon. Aber vielleicht kannst du ja noch mehr herausfinden, wenn du da draußen nur die richtigen Leute findest...",
+					"fin": "Du verlässt Miss Bao. Du bemerkst, wie sie dir zuzwinkert. Du scheinst ziemlich Eindruck gemacht zu haben!..."
+				},
+				"choice": {
+					"grizorg": "Sagt dir der Name Grizorg etwas?",
+					"peur": "Abgesehen von mir?!",
+					"arbori": "Arboris?",
+					"dorogon": "Dorogons?",
+					"suite": "(SCHOCK) Ich dachte, du zwinkerst mir nur die ganze Zeit zu!",
+					"suite2": "Eine Stadt im Himmel...",
+					"exil": "Ich möchte mehr über die Insel erfahren...",
+					"fuite": "Danke für diese Geschichte!",
+					"fin": "Danke nochmal."
+				}
+			},
+			"elmaster": {
+				"dialog": {
+					"mandra": "Er will, dass ich mein Wissen über Mandragore mit ihm teile? Was denkt er denn, wer ich bin? Ein Touristenführer? Glaubt er ernsthaft, dass ich ihm alles über den Wächter der Inseln erzähle? Er soll glauben was er will...",
+					"devoil": "Er glaubt also im Ernst, ich würde ihm erzählen, dass Mandragore vor etwa 30 Jahren nach Dinoland kam und seitdem die entlegensten Winkel von Dinoland durchstreift.",
+					"pied": "Sei unbesorgt, Bao. Ich werde nicht weitersagen, was du mir damals anvertraut hast. Dass dein Meister niemals wieder seinen Fuß auf diese Insel setzen will.",
+					"fin": "Ist der Kerl denn immer noch hier? Kann er mich denn nicht endlich in Ruhe lassen. Meditation erfordert absolute Konzentration. ...aber das zu begreifen, dazu fehlt ihm die Reife des Alters."
+				},
+				"choice": {
+					"mandra": "Mandragore?",
+					"devoil": "(ihn reden lassen)",
+					"pied": "(still verhalten)",
+					"fin": "Äh, danke für all diese Informationen."
+				}
+			},
+			"bobQuarrel": {
+				"dialog": {
+					"froid": "Mein Meister spricht selten über diese Dinge. Du bist wirklich neugierig, nicht wahr... Ich weiß nicht viel darüber. Ich glaube aber, dass er und der Erzdorogon sich zerstritten haben.",
+					"frere": "Sie waren wie Brüder. Doch laut dem Ehrwürdigen kam es vor langer Zeit zwischen ihnen zum Kampf. Er spricht manchmal im Schlaf davon...",
+					"combat": "Ja, ein Kampf. Was die Gründe angeht, sind wir uns nicht sicher. Aber einige erinnern sich noch gut an die Folgen...\n\nJedenfalls veränderte dieser Kampf das Schicksal meines Meisters, des Ehrwürdigen, meiner Schwester und offensichtlich auch dein eigenes...\n\nDas ist alles, was ich dir dazu sagen kann. Ich möchte auch nicht wieder davon sprechen. Ich vermisse meine Heimat so sehr. Und so offen darüber zu sprechen, öffnet wieder alte, längst verheilt geglaubte Wunden.",
+					"fin": "Du überlässt Bao Bob wieder seinen Angelegenheiten. Er wirkt tief in Gedanken versunken."
+				},
+				"choice": {
+					"froid": "Aha, Mandragore will also nicht mehr zurück auf die Insel gehen?",
+					"frere": "Sie kennen sich?",
+					"combat": "Ein Kampf?",
+					"fin": "Diese Geschichte ist unglaublich."
+				}
+			},
+			"venerMorg": {
+				"dialog": {
+					"morg": "HAHAHAHAhaha!\n\nHabe ich dich also endlich gefunden. Du, der sich der Ehrwürdige nennt. Du bist nichts im Vergleich zum Erzdorogon.\n\nUnd es ist mir eine Freude, diesen Auftrag auszuführen.",
+					"fight": "Der Ehrwürdige wurde gerade von jemanden angegriffen! Trotz seiner Stärke konnte er nichts dagegen tun...",
+					"haha": "HAHAHAHAhaha! Du bist wertlos!\n\nDu bist es nicht einmal wert, dass ich dich zerstöre. Deine eigene Schwäche wird deinen Untergang besiegeln.",
+					"aide": "Lebe wohl, \"Ehrwürdiger\". HAHAHAHAhaha!",
+					"grr": "GRRrrrr....Grouph...Crooakkk.....\n\nWir müssen Mandragore warnen. Hufff, Huff, Grizorg hat die Initiative ergriffen und beschlossen, zuzuschlagen.\n\nWie es ausieht, hat er uns selbst nach dieser langen Zeit noch nicht vergessen.",
+					"fin": "Wie ein Blitz verlässt du den Ehrwürdigen. Nur Mandragore kann ihm jetzt noch helfen."
+				},
+				"choice": {
+					"morg": "Ich denke, ich kann etwas sehen.",
+					"fight": "Aufgepasst!",
+					"haha": "Er ist wahrlich stark!",
+					"aide": "Was für ein herzloses Monster!",
+					"grr": "Wie geht's dem Ehrwürdigen?",
+					"fin": "Ich werde mein Bestes geben!"
+				}
+			},
+			"villaMandra": {
+				"dialog": {
+					"begin": "Wen haben wir denn da wieder? Hast du noch nicht genug vom ersten Mal? Es muss dir ja wirklich gefallen... Ha, die Jugend von heute...",
+					"combat": "Ist das ein Trick, um nicht schon wieder vermöbelt zu werden? Zu spät Kleiner. Das hättest du dir vorher überlegen sollen.",
+					"aide": "Der Ehrwürdige? Verletzt? Soll das ein Witz sein? Glaub mir, falls es wirklich jemanden gäbe, der dazu imstande wäre, dann hätte er sicher besseres zu tun, als sich mit dem Ehrwürdigen anzulegen...",
+					"noway": "Was? Unmöglich! Er verlässt niemals seine Insel. Aber wenn der Ehrwürdige dir das gesagt hat, muss etwas dran sein.\n\nAlso gut, ich werde zur Höhle des Ehrwürdigen gehen. Ich will mehr wissen. Wenn du willst, kannst du mich begleiten. Es fällt mir in solchen Momenten aber schwer, mich zurückzuhalten...",
+					"go": "Mandragore denkt schnell, redet schnell und du musst schnell handeln, wenn du mit ihm Schritt halten willst."
+				},
+				"choice": {
+					"combat": "Es ist furchtbar. Ich brauche deine Hilfe!",
+					"aide": "Der Ehrwürdige ist verletzt!",
+					"noway": "Es ist Grizorg!",
+					"go": "Ich begleite dich!"
+				}
+			},
+			"venerMandra": {
+				"dialog": {
+					"aide": "Was ist dir denn zugestoßen? Sieht so aus als wärst du fast erledigt. Hast du es schon mal mit Wegfliegen versucht?",
+					"hum": "GRRrrrr....Grouph...Croaakkk..... Ich werde zu alt für diesen Quatsch... Einer von Grizorgs Soldaten hat mir das angetan. Er hat seine Aufgabe aber nicht zu Ende gebracht. Ich glaube, ich wurde vergiftet. Glücklicherweise sollten mir noch einige Tage bleiben, ehe das Gift wirkt.",
+					"grizorg": "OK, genug gescherzt. Das ist eine ernste Angelegenheit. Ich dachte mir schon, dass so etwas früher oder später passieren würde.\n\nIch muss dem ein für alle Mal ein Ende bereiten. Grizorg hat eine Grenze überschritten. Bis jetzt hab ich nicht eingegriffen. Aber ich werde nicht tatenlos zusehen, wie er meine Freunde angreift. Ich muss handeln! Also gut. Ich werde zurück auf die Insel gehen. Bis bald!",
+					"colere": ".......",
+					"oubli": "GRRrrrr....Grouph...Crooakkk..... Er stürmt einfach blind drauflos.... Wie immer. Wie soll ich ihm denn folgen, wenn ich hier festhänge...",
+					"remede": "Grumph... Du? Du glaubst ernsthaft, mir helfen zu können? Das einzige, was mir helfen würde, ist ein Gegenmittel. Allerdings gibt es das nur auf der Insel. Und wenn mich nicht alles täuscht, hast du keine Möglichkeit, dorthin zu kommen. Mandragore benutzt seine Dinoz, um überallhin zu reisen. Aber du... du würdest allein bei dem Versuch wieder zurück auf die Oberfläche geschleudert werden!",
+					"dur": "Na gut... GRRrrrr....Grouph...Croakkk..... Wie es aussieht, bleibt mir keine andere Wahl. Ich muss auf dich vertrauen.",
+					"fin": "Du brichst auf, fest entschlossen, einen Weg zur Insel zu finden. Aber wie gelangst du an einen Ort, von dessen Existenz niemand weiß... ?"
+				},
+				"choice": {
+					"aide": "Mandragore ist hier!",
+					"hum": "Hör ihnen zu.",
+					"grizorg": "Lausche ihrer Unterhaltung.",
+					"colere": "Äh...",
+					"oubli": "Aber... willst du vorher nicht dem Ehrwürdigen helfen?",
+					"remede": "Ich werde dir helfen!",
+					"dur": "Ich werde einen Weg finden!",
+					"fin": "Du kannst auf mich zählen!"
+				}
+			},
+			"bobHelp": {
+				"dialog": {
+					"histoire": "So, mein Meister ist also aufgebrochen, um Grizorg zu stellen. Er wird Hilfe brauchen, dieser Dorogon ist äußerst mächtig... Ich selber habe die Insel vor langer Zeit verlassen... Mittlerweile ist es mir fast unmöglich, dorthin zurückzukehren...",
+					"nimbao": "Für die meisten Bewohner von Dinoland ist die fliegende Stadt nicht mehr als ein Mythos. Ich jedoch wurde auf dieser Insel geboren. In jenen Tagen war der Erzdorogon ein Garant für allgemeinen Wohlstand, Gleichheit und Freiheit.\n\nTragischerweise endete diese Ära abrupt, als der Tod des alten Erzdorogon verkündet wurde. Ich kann mich nicht mehr daran erinnnern, wie Grizorg zum neuen Erzdorogon wurde. Aber seit dieser Zeit haben wir keinen Kontakt mehr zur der Insel. In dem Moment, als ich mich auf die Seite von Mandragore schlug, wurden wir zu Ausgestoßenen.",
+					"grizorg": "Grizorg und mein Meister waren beide Schüler des alten Erzdorogon. Während meiner Ausbildung erzählte er mir von ihren Reisen, ihrer Rivalität, ihrer Freundschaft...\n\nIch kenne den Grund für ihren Bruch nicht. Aber es endete in einem furchtbaren Kampf. Grizorg blieb mit allen Möglichkeiten zurück, nachdem mein Meister Nimbao schwer verletzt verlassen musste. Der Ehrwürdige, meine Schwester und ich begleiteten ihn. Da wir irgendwie mit ihm und dem früheren Erzdorogon verbunden waren, schwebten wir in Lebensgefahr...",
+					"remede": "Die Flora und Fauna von Nimbao ist einzigartig. Darum ist es wenig überraschend, dass es dort sowohl Gifte als auch Gegenmittel gibt, die nicht in den Weiten von Dinoland existieren...\n\nUm ein Heilmittel für den Ehrwürdigen zu finden, musst du erst einmal einen Weg auf die Insel finden. Leider kann ich dir nicht viel helfen. Meine Pflichten als Wächter verlangen, dass ich hier bleibe.",
+					"moyen": "Vielleicht... Vielleicht auch nicht.\n\nNeulich habe ich in der Bar am Predigerhafen etwas aufgeschnappt. Ein verrückter Erfinder soll eine Flugmaschiene gebaut haben. Vielleicht ist das ja eine nützliche Spur.",
+					"fin": "Du verlässt Bao und machst dich auf die Suche nach dieser Flugmaschiene. Du fragst dich, wie er überhaupt davon erfahren haben kann. Er verlässt ja angeblich niemals sein Haus... ?"
+				},
+				"choice": {
+					"histoire": "Erzähl ihm die ganze Geschichte.",
+					"nimbao": "Ich möchte mehr über Nimbao erfahren.",
+					"grizorg": "Erzähl mir mehr über Grizorg!",
+					"remede": "Gibt es eine Möglichkeit, den Ehrwürdigen zu retten?",
+					"moyen": "Hast du nicht irgendeine Idee, wie ich auf die Insel gelangen kann?",
+					"ok": "Danke, ich werde dieser Spur folgen."
+				}
+			},
+			"pilier": {
+				"dialog": {
+					"begin": "Was willst'n, Bürschchen?",
+					"poivrot": "Davon gibt's hier mehr als genug! Wir haben hier Verrückte, Durchgeknallte, Selbstmordgefährdete und sogar einen, der sich für einen Vogel hält. HAHAHAHAHA, einige ham zuviel über den Durst getrunken, verstehste...",
+					"broc": "HAHAHAHAHAHA, du suchst den alten Toll Patsch? HE JUNGS! WIR HABEN HIER EINEN KAMIKAZE! MOUAHAHAHAHA Er hat nicht mal Angst, HAHAHAHA!",
+					"gloups": "HAHAHA, das musst du schon selbst rausfinden. Ich verrat dir nur soviel: Scheint so, dass es Dummköpfe immer nach oben zieht. Und jetzt lass uns in Frieden!",
+					"fin": "Als du die Taverne verlassen hast, hörst du, wie drinnen ein politisch äußerst unkorrektes Lied angestimmt wird... Wenn du sonst schon nichts erreicht hast, so hast du wenigstens etwas Leben in die Bude gebracht..."
+				},
+				"choice": {
+					"poivrot": "Ich suche einen Erfinder.",
+					"broc": "Lass ihn in Ruhe. Er kann mir vielleicht von Nutzem sein...",
+					"gloups": "Äh... Wo lebt dieser Mann denn genau?",
+					"fin": "Okay, klar... Warum auch nicht. Danke trotzdem."
+				}
+			},
+			"broc_absent": {
+				"dialog": {
+					"begin": "Hm... Toll Patsch scheint nicht in seiner Werkstatt zu sein. Er ist sicher irgendwo in Dinoland unterwegs. Du solltest später wiederkommen."
+				}
+			},
+			"broc_workshop": {
+				"dialog": {
+					"begin": "Ich bin Toll Patsch, nur gelegentlich verwirrter Erfinder. Was kann ich für dich tun?",
+					"missions": "",
+					"voyage": "Toll! Da bist du genau an den Richtigen geraten! Wirf nur einen Blick auf meine treue \"Brieftaube 5\". Sie wartet schon sehnsüchtig auf ihren Jungfernflug!",
+					"gloups": "Am Rande sei noch erwähnt, dass die Brieftauben 1-4 wohl niemals die Wolken aus der Nähe sehen werden!",
+					"go": "Egal wie das hier ausgeht: Es gibt eine 100% Geld-zurück-Garantie! Toll, nicht wahr? Hm,... Aber da die Reise ja eh gratis ist, würde ich dir sowieso nichts schulden.\n\nEs geht sofort los. Ich muss nur noch rausfinden, wie ich der Kleinen Leben einhauche. Sie braucht Blitzenergie, um ihre Batterien voll aufzuladen.\n\nDanach ist sie startklar.",
+					"nrj": "Toll! Mit dieser kleinen Taube wirst du um die ganze Welt fliegen! Komm zu mir, wenn du bereit bist.",
+					"fin": "Toll Patsch wartet auf das grüne Signal, damit er dich auf dein Abenteuer in die Wolken schicken kann. Es ist wirklich an der Zeit, dass du über deine Zukunft nachdenkst...",
+					"tantpis": "Ein wenig enttäuscht ziehst du wieder von dannen. Du brauchst diese Energiequelle, um zu den Wolken reisen zu können.",
+					"voyage2": "Willst du mit meiner Brieftaube 5 reisen? Du brauchst nur zu fragen...",
+					"depart_1": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! ............. Nanu? Aber... Was ist das denn? AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_2": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! ............. Ich glaube, da kommt was durch die Wolken auf mich zu! Was zum... ??? AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_3": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! ............. Toll Patsch? Du hast sie auch WIRKLICH aufgeladen? ... AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_4": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
+					"depart_5": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
+					"noroute": "Wahrscheinlich ist es besser so, wenn du es bleiben lässt. Das Leben ist ein wertvolles Gut. Und der Traum vom Fliegen hat schon vielen den Kopf gekostet..."
+				},
+				"choice": {
+					"missions": "Auf der Missionsliste nachsehen.",
+					"voyage": "Ich möchte eine Reise zu den Wolken unternehmen. Mir ist zu Ohren gekommen, dass du mir vielleicht helfen kannst... !",
+					"voyage2": "Kannst du mich mit deiner Brieftaube nach Nimbao bringen?",
+					"gloups": "Jungfernflug? Brieftaube 5?",
+					"go": "Äh, nun, zumindest kennen wir das Risiko...",
+					"nrj": "Gib ihm eine Blitzenergie.",
+					"tantpis": "Ich komme später noch einmal wieder.",
+					"fin": "Vielen Dank!",
+					"noroute": "Nein danke, ich bin noch nicht bereit zu sterben!",
+					"depart_1": "Auf nach Nimbao!",
+					"depart_2": "Auf nach Nimbao!",
+					"depart_3": "Auf nach Nimbao!",
+					"depart_4": "Auf nach Nimbao!",
+					"depart_5": "Auf nach Nimbao!"
+				}
+			},
+			"broc_arrival": {
+				"dialog": {
+					"begin": "Toll! Das nenn ich doch mal eine 1A-Reise. Mein Gott, was für eine fantastische Maschine. Welche Ingenieurskunst! ........ Es ist wunderschön hier oben, findest du nicht auch?",
+					"wouhou": "Letztlich bin ich überzeugt davon, dass Dinge selten verrückt sind. Zumindest wenn du selber betroffen bist! Ich bleibe hier. Falls du mich brauchst, komm einfach vorbei. Die Brieftaube hat noch für ein paar Flüge genug Energie im Tank!",
+					"fin": "Es ist Zeit, die fliegende Insel zu erforschen. Wer weiß, was dich in dieser neuen Welt alles erwarten wird?"
+				},
+				"choice": {
+					"wouhou": "Wahrhaft. Ich sehe es auch zum ersten Mal.",
+					"fin": "Danke!"
+				}
+			},
+			"broc_islandReturn": {
+				"dialog": {
+					"begin": "Hallo, mein alter Freund! Bist du bereit, an Bord der Brieftaube 5 wieder zur Oberfläche zurückzukehren? Sag einfach Bescheid!",
+					"retour": "Du bist bereit für den Rückflug. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest wieder mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
+					"noretour": "Toll Patsch verharrt. Er ist sichtbar verzaubert von der Aussicht von der fliegenden Insel."
+				},
+				"choice": {
+					"retour": "Liebend gern!",
+					"noretour": "Noch nicht."
+				}
+			},
+			"broc_crashWkk": {
+				"dialog": {
+					"begin": "Nun, sehen wir es doch einfach als Probelauf an. Aber sieh es mal positiv... WIE SIND IMMER NOCH AM LEBEN!",
+					"oups": "Für einen weiteren Versuch musst du noch einmal rauf zum Berg von Toll Patsch steigen. Vielleicht hast du beim nächsten Mal mehr Glück..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashBslt": {
+				"dialog": {
+					"begin": "Nun, sehen wir es doch einfach als Probelauf an. Aber sieh es mal positiv... WIE SIND IMMER NOCH AM LEBEN!",
+					"oups": "Für einen weiteren Versuch musst du noch einmal rauf zum Berg von Toll Patsch steigen. Vielleicht hast du beim nächsten Mal mehr Glück..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashPort": {
+				"dialog": {
+					"begin": "Nun, sehen wir es doch einfach als Probelauf an. Aber sieh es mal positiv... WIE SIND IMMER NOCH AM LEBEN!\n\n.............\n\nWow, es ist unglaublich, dass du genau hier gelandet bist. Als würde meine Brieftaube GEdanken lesen können... Los, lass uns auf den Schrecken erst einmal einen Schluck trinken.",
+					"oups": "Für einen weiteren Versuch musst du noch einmal rauf zum Berg von Toll Patsch steigen. Vielleicht hast du beim nächsten Mal mehr Glück..."
+				},
+				"choice": {
+					"oups": "......"
+				}
 			}
 		}
 	},
@@ -8241,6 +8652,9 @@
 				"yakuziFinalWait": "Warte!",
 				"yakuziFinalHelp": "Wir werden dir helfen!!!"
 			}
+		},
+		"nimbao": {
+			"name": "Die Insel Nimbao"
 		}
 	},
 	"reportModal": {

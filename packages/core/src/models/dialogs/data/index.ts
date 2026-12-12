@@ -60,6 +60,7 @@ import {
 	monislMayincaDialog
 } from './monislResearch.dialog.js';
 import { monislWarDialogs } from './monislWar.dialog.js';
+import { nimbaoDialogs } from './nimbao.dialog.js';
 import { padamoineDialog } from './padamoine.dialog.js';
 import { papyJoeDialog } from './papy.dialog.js';
 import { professorEugeneDialog } from './prof.dialog.js';
@@ -205,5 +206,7 @@ export const dialogDefinitions = [
 	requestOfficeDialog,
 	yakuziTotemRewardDialog,
 	yakuziTotemWaitDialog,
-	yakuziTotemEggsDialog
+	yakuziTotemEggsDialog,
+	// Búsqueda de Nimbao, parte 1
+	...nimbaoDialogs
 ];

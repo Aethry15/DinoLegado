@@ -233,8 +233,9 @@ export default defineComponent({
 						return;
 					}
 				}
-				// Preserve the dialogue continuation after ordinary fights.
-				if (this.fight.result && this.fight.dialogReturn) {
+				// Preserve the dialogue continuation. The server only sends dialogReturn when the
+				// dialogue goes on: after a win, or after a scripted fight that is meant to be lost.
+				if (this.fight.dialogReturn) {
 					await this.$router.replace({
 						name: 'DialogPage',
 						params: {

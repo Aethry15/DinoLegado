@@ -9,6 +9,7 @@ import { DialogSpecial } from '@dinorpg/core/models/dialogs/dialogSpecial.js';
 import { dinozStatusIdByKey } from '@dinorpg/core/models/dinoz/statusKeyMap.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { rewardIdByKey, statTrackingByCollectionKey } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
@@ -48,7 +49,7 @@ import { assertGenericScenarioWriteAllowed } from '../../Scenario/Service/scenar
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { handleTutorialEventTx, refreshTutorialProgressTx } from '../../Tutorial/Controller/tutorial.controller.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
-import { DialogContext } from './dialog.context.js';
+import { DialogContext, getScenarioProgress } from './dialog.context.js';
 
 type DialogTransaction = Prisma.TransactionClient;
 
@@ -562,6 +563,35 @@ async function removeUserTag(tx: DialogTransaction, context: DialogContext, tag:
 	context.user.tags.delete(tag);
 }
 
+/**
+ * broc.xml (depart_1..depart_5): drand(6). Con 1, 2 o 3 el Flying Broky se estrella en la
+ * Isla Waikiki, las Pendientes de basalto o el Puerto (etiqueta para el diálogo de Broc allí);
+ * con 4 o más llega a la Cabeza de la Isla y, en el primer viaje, el escenario pasa a 22.
+ */
+const BROC_CRASHES = [
+	{ place: PlaceEnum.ILE_WAIKIKI, tag: 'brocilewkk' },
+	{ place: PlaceEnum.PENTES_DE_BASALTE, tag: 'brocbslt' },
+	{ place: PlaceEnum.PORT_DE_PRECHE, tag: 'brocport' }
+] as const;
+
+async function applyBrocFlight(tx: DialogTransaction, context: DialogContext) {
+	const progress = getScenarioProgress(context, 'nimbao');
+	if (progress !== 20 && progress < 22) {
+		throw new ExpectedError('dialogNotAvailable');
+	}
+	const roll = Math.floor(Math.random() * 6);
+	const crash = BROC_CRASHES[roll];
+	if (crash) {
+		await addUserTag(tx, context, crash.tag);
+		await moveDialogDinoz(tx, context, [crash.place], true);
+		return;
+	}
+	if (progress === 20) {
+		await setUserScenarioProgression(tx, { userId: context.user.id, scenarioKey: 'nimbao', progression: 22 });
+	}
+	await moveDialogDinoz(tx, context, [PlaceEnum.TETE_DE_L_ILE], true);
+}
+
 async function applyJovebozeIslandAccess(
 	tx: DialogTransaction,
 	context: DialogContext,
@@ -672,6 +702,9 @@ async function applyDialogEffect(
 			}
 			return;
 		}
+		case 'brocFlight':
+			await applyBrocFlight(tx, context);
+			return;
 		case 'clinicSurgery':
 			await beginClinicSurgery(tx, context.user.id, context.dinoz.id, context.now);
 			return;

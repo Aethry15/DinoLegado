@@ -1,0 +1,606 @@
+import { PlaceEnum } from '../../enums/PlaceEnum.js';
+import { parseCondition } from '../../utils/conditions/parseConditions.js';
+import { defineDialog } from '../defineDialog.js';
+import type { DialogLinkDefinition, DialogPhaseDefinition, DialogPnj } from '../dialog.js';
+import type { DialogEffect } from '../dialogEffect.js';
+
+/**
+ * Búsqueda de la isla de Nimbao, parte 1 (escenario `nimbao`, pasos 0 a 23).
+ * Motion Twin: DinoRPG/xml/<idioma>/dialogs/nimbao.xml y broc.xml (WebGamesArchives 8b8e2f20).
+ * Textos: npc.nimbao.* generados desde esos XML por qa/prueba-0195-juego/nimbao/generar-textos-nimbao.mjs.
+ *
+ * Diferencias con el original:
+ * - Los avances de escenario van en la última fase de cada conversación, porque aquí la condición
+ *   del diálogo se vuelve a comprobar en cada respuesta.
+ * - Mandrágora no acompaña al Dinoz hasta la Guarida (efecto `friend`, sin soporte): se reúne allí con él.
+ * - Lucette y la emboscada de Morg son combates guionizados: la historia sigue ganes o pierdas.
+ * - El despegue del Flying Broky se sortea en el servidor (efecto `brocFlight`).
+ */
+
+const c = (source: string) => parseCondition(source);
+const NAMES = 'npc.nimbao.names';
+const scenario = (phase: number): DialogEffect => ({ type: 'scenario', scenario: 'nimbao', phase });
+
+function phases(
+	dialogKey: string,
+	list: Array<[id: string, next: string[], extra?: Partial<DialogPhaseDefinition> & { textId?: string }]>
+): Record<string, DialogPhaseDefinition> {
+	const result: Record<string, DialogPhaseDefinition> = {};
+	for (const [id, next, extra = {}] of list) {
+		const { textId, ...rest } = extra;
+		result[id] = { id, text: `npc.nimbao.${dialogKey}.dialog.${textId ?? id}`, next, ...rest };
+	}
+	return result;
+}
+
+function links(
+	dialogKey: string,
+	list: Array<[id: string, target?: string, cond?: string]>
+): Record<string, DialogLinkDefinition> {
+	const result: Record<string, DialogLinkDefinition> = {};
+	for (const [id, target, cond] of list) {
+		result[id] = {
+			id,
+			text: `npc.nimbao.${dialogKey}.choice.${id}`,
+			target: target ?? id,
+			...(cond ? { cond: c(cond) } : {})
+		};
+	}
+	return result;
+}
+
+const pnj = (gfx: string, background = '1', frame = 'speak'): DialogPnj => ({ image: false, gfx, frame, background });
+
+const BOB: Partial<DialogPnj> = { image: false, gfx: 'bob', frame: 'speak', background: '1' };
+const MANDRA = (frame = 'speak', background = '3'): Partial<DialogPnj> => ({
+	image: false,
+	gfx: 'mandragore',
+	frame,
+	background
+});
+const VENER_HURT: Partial<DialogPnj> = { image: false, gfx: 'vener', frame: 'hurt', background: '1' };
+const MORG: Partial<DialogPnj> = { image: true, gfx: 'morg', frame: 'speak', background: '1' };
+
+// 1 — Puerto: el hombre estrafalario.
+export const nimbaoPortDialog = defineDialog({
+	id: 'nimbao_port',
+	place: PlaceEnum.PORT_DE_PRECHE,
+	name: `${NAMES}.strangeMan`,
+	cond: c('mission(elmawater)+scenario(clinik,1+)+scenario(nimbao,0)+(admin()|active(nimbao))'),
+	first: 'begin',
+	pnj: pnj('mandragore', '2', 'glou'),
+	phases: phases('port', [
+		['begin', ['salut', 'quit']],
+		['salut', ['poisson', 'quit'], { pnj: { frame: 'speak' } }],
+		['poisson', ['soleil'], { pnj: { frame: 'speak' } }],
+		['soleil', ['suite'], { pnj: { frame: 'speak' } }],
+		['suite', ['qui'], { pnj: { frame: 'speak' } }],
+		['qui', ['bye']],
+		['bye', [], { fast: true, pnj: { frame: 'parti' }, effects: [scenario(1)] }],
+		['quit', [], { fast: true }]
+	]),
+	links: links('port', [['salut'], ['quit'], ['poisson'], ['soleil'], ['suite'], ['qui'], ['bye']])
+});
+
+// 2 — Casa de Bao Bob: Mandrágora visita a su discípulo.
+export const nimbaoMeetDialog = defineDialog({
+	id: 'nimbao_meet',
+	place: PlaceEnum.BAO_BOB,
+	name: `${NAMES}.strangeMan`,
+	cond: c('scenario(nimbao,1)'),
+	first: 'begin',
+	pnj: pnj('mandragore', '3', 'rire'),
+	phases: phases('meet', [
+		['begin', ['quoi']],
+		['quoi', ['mais'], { name: `${NAMES}.baoBob`, pnj: BOB }],
+		['mais', ['ha'], { name: `${NAMES}.mandragore`, pnj: MANDRA('bla') }],
+		['ha', ['age'], { name: `${NAMES}.baoBob`, pnj: BOB }],
+		['age', ['bye'], { name: `${NAMES}.mandragore`, pnj: MANDRA('rire') }],
+		['bye', ['out'], { name: `${NAMES}.mandragore`, pnj: MANDRA('bla') }],
+		['out', [], { fast: true, name: `${NAMES}.baoBob`, pnj: BOB, effects: [scenario(2)] }]
+	]),
+	links: links('meet', [['quoi'], ['mais'], ['ha'], ['age'], ['bye'], ['out']])
+});
+
+// 3 — Bao Bob no quiere hablar.
+export const nimbaoBobHushDialog = defineDialog({
+	id: 'nimbao_bob_hush',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(nimbao,2)'),
+	pnj: pnj('bob'),
+	phases: phases('bobHush', [
+		['dsl', ['grr']],
+		['grr', ['out']],
+		['out', [], { fast: true, effects: [scenario(3)] }]
+	]),
+	links: links('bobHush', [['dsl'], ['grr'], ['out']]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['dsl'] }]
+});
+
+// 4 — La Villa: Lucette echa al curioso.
+export const nimbaoVillaManDialog = defineDialog({
+	id: 'nimbao_villa_man',
+	place: PlaceEnum.VILLA,
+	name: `${NAMES}.strangeMan`,
+	cond: c('scenario(nimbao,3)'),
+	first: 'begin',
+	pnj: pnj('mandragore'),
+	phases: phases('villaMan', [
+		['begin', ['fight']],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['lucet'], friends: [] }] }],
+		['fight_win', [], { textId: 'fight', fast: true, pnj: { frame: 'rire' }, effects: [scenario(4)] }]
+	]),
+	links: links('villaMan', [['fight']])
+});
+
+// 4b — La enfermera recoge al Dinoz y lo lleva a Dinovilla.
+export const nimbaoVillaNurseDialog = defineDialog({
+	id: 'nimbao_villa_nurse',
+	place: PlaceEnum.VILLA,
+	name: `${NAMES}.nurse`,
+	cond: c('scenario(nimbao,4)'),
+	first: 'begin',
+	pnj: pnj('infirmiere', '4', 'flou'),
+	phases: phases('villaNurse', [
+		['begin', ['aide']],
+		['aide', ['fin']],
+		[
+			'fin',
+			[],
+			{
+				fast: true,
+				effects: [
+					scenario(5),
+					{ type: 'heal', amount: 99999 },
+					{ type: 'moveRandom', places: [PlaceEnum.DINOVILLE], all: true }
+				]
+			}
+		]
+	]),
+	links: links('villaNurse', [['aide'], ['fin']])
+});
+
+// 5 — Dinovilla: la enfermera.
+export const nimbaoDinovilleNurseDialog = defineDialog({
+	id: 'nimbao_dnv_nurse',
+	place: PlaceEnum.DINOVILLE,
+	name: `${NAMES}.nurse`,
+	cond: c('scenario(nimbao,5)'),
+	first: 'begin',
+	pnj: pnj('infirmiere'),
+	phases: phases('dnvNurse', [
+		['begin', ['ouf']],
+		['ouf', ['peau']],
+		['peau', ['ha']],
+		['ha', ['fin']],
+		['fin', [], { fast: true, pnj: { frame: 'stop' }, effects: [scenario(6)] }]
+	]),
+	links: links('dnvNurse', [['ouf'], ['peau'], ['ha'], ['fin']])
+});
+
+// 6 — El fan de Bao.
+export const nimbaoFanDialog = defineDialog({
+	id: 'nimbao_fan',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoFan.name',
+	cond: c('scenario(nimbao,6)'),
+	pnj: pnj('baofan'),
+	phases: phases('fan', [
+		['qui', ['mandra']],
+		['mandra', ['bon']],
+		['bon', ['oue']],
+		['oue', ['fin']],
+		['fin', [], { fast: true, effects: [scenario(7)] }]
+	]),
+	links: links('fan', [['qui'], ['mandra'], ['bon'], ['oue'], ['fin']]),
+	inject: [{ dialogId: 'bao_fan', phaseId: 'begin', linkIds: ['qui'] }]
+});
+
+// 7 — Bao Bob confiesa: Mandrágora es su maestro.
+export const nimbaoBobMasterDialog = defineDialog({
+	id: 'nimbao_bob_master',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(nimbao,7)'),
+	pnj: pnj('bob'),
+	phases: phases('bobMaster', [
+		['poisson', ['pwned']],
+		['pwned', ['mandra']],
+		['mandra', ['gardien', 'eleve']],
+		['gardien', ['sombre']],
+		['eleve', ['mandra']],
+		['sombre', ['muet']],
+		['muet', ['fin']],
+		['fin', [], { fast: true, effects: [scenario(8)] }]
+	]),
+	links: links('bobMaster', [
+		['poisson'],
+		['pwned'],
+		['mandra'],
+		['gardien'],
+		['eleve'],
+		['sombre'],
+		['muet'],
+		['fin']
+	]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['poisson'] }]
+});
+
+// 8 — Fosalava: el turista achicharrado (pista, no avanza el escenario).
+export const nimbaoTouristDialog = defineDialog({
+	id: 'nimbao_tourist',
+	place: PlaceEnum.FOSSELAVE,
+	name: `${NAMES}.tourist`,
+	cond: c('scenario(nimbao,8)'),
+	first: 'begin',
+	pnj: pnj('tourist_grill'),
+	phases: phases('tourist', [
+		['begin', ['ciel', 'fou']],
+		['fou', ['fin']],
+		['fin', [], { fast: true }],
+		['ciel', [], { fast: true }]
+	]),
+	links: links('tourist', [['ciel'], ['fou'], ['fin']])
+});
+
+// 8b — Guarida: el Venerable habla en sueños.
+const DODO: Partial<DialogPnj> = { frame: 'dodo' };
+export const nimbaoVenerableSleepDialog = defineDialog({
+	id: 'nimbao_vener_sleep',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: 'npc.venerable.name',
+	cond: c('scenario(nimbao,8)'),
+	pnj: pnj('vener'),
+	phases: phases('venerSleep', [
+		['cache', ['dodo', 'reveil'], { pnj: DODO }],
+		['dodo', ['snif', 'reveil'], { pnj: DODO }],
+		['snif', ['nimbao', 'reveil2'], { pnj: DODO }],
+		['nimbao', ['zzz', 'reveil3'], { pnj: DODO }],
+		['reveil3', ['grizorg'], { pnj: DODO }],
+		['grizorg', [], { fast: true, pnj: DODO, effects: [scenario(9)] }],
+		['reveil', ['fuite'], { pnj: { frame: 'bla' } }],
+		['fuite', [], { fast: true, pnj: { frame: 'bla' } }]
+	]),
+	links: links('venerSleep', [
+		['cache'],
+		['dodo'],
+		['reveil'],
+		['snif'],
+		['nimbao'],
+		['reveil2', 'reveil'],
+		['zzz', 'reveil'],
+		['reveil3'],
+		['grizorg'],
+		['fuite']
+	]),
+	inject: [{ dialogId: 'venerable', phaseId: 'begin', linkIds: ['cache'] }]
+});
+
+// 9 — Guarida: la señorita Bao.
+export const nimbaoBaobabeDialog = defineDialog({
+	id: 'nimbao_baobabe',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: `${NAMES}.baoBabe`,
+	cond: c('scenario(nimbao,9)'),
+	first: 'begin',
+	pnj: pnj('baobabe'),
+	phases: phases('baobabe', [
+		['begin', ['grizorg']],
+		['grizorg', ['peur']],
+		['peur', ['arbori', 'dorogon']],
+		['arbori', ['suite']],
+		['dorogon', ['suite2']],
+		['suite', ['dorogon', 'arbori', 'exil']],
+		['suite2', ['dorogon', 'arbori', 'exil']],
+		['exil', ['fuite']],
+		['fuite', ['fin']],
+		['fin', [], { fast: true, effects: [scenario(10)] }]
+	]),
+	links: links('baobabe', [
+		['grizorg'],
+		['peur'],
+		['arbori'],
+		['dorogon'],
+		['suite'],
+		['suite2'],
+		['exil'],
+		['fuite'],
+		['fin']
+	])
+});
+
+// 10 — Fosalava: el Maestro Elemental «no dice nada».
+export const nimbaoElementalMasterDialog = defineDialog({
+	id: 'nimbao_elmaster',
+	place: PlaceEnum.FOSSELAVE,
+	name: 'npc.elMaster.name',
+	cond: c('scenario(nimbao,10)'),
+	pnj: pnj('elmaster'),
+	phases: phases('elmaster', [
+		['mandra', ['devoil']],
+		['devoil', ['pied']],
+		['pied', ['fin']],
+		['fin', [], { effects: [scenario(11)] }]
+	]),
+	links: links('elmaster', [['mandra'], ['devoil'], ['pied'], ['fin']]),
+	inject: [{ dialogId: 'elMaster', phaseId: 'begin', linkIds: ['mandra'] }]
+});
+
+// 11 — Bao Bob: Mandrágora y el Archidorogon.
+export const nimbaoBobQuarrelDialog = defineDialog({
+	id: 'nimbao_bob_quarrel',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(nimbao,11)'),
+	pnj: pnj('bob'),
+	phases: phases('bobQuarrel', [
+		['froid', ['frere']],
+		['frere', ['combat']],
+		['combat', ['fin']],
+		['fin', [], { fast: true, effects: [scenario(12)] }]
+	]),
+	links: links('bobQuarrel', [['froid'], ['frere'], ['combat'], ['fin']]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['froid'] }]
+});
+
+// 12 — Guarida: emboscada de Morg (retrato original morg.jpg).
+export const nimbaoVenerableMorgDialog = defineDialog({
+	id: 'nimbao_vener_morg',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: `${NAMES}.morg`,
+	cond: c('scenario(nimbao,12)|scenario(nimbao,13)'),
+	first: 'begin',
+	pnj: { image: true, gfx: 'morg', frame: 'speak', background: '1' },
+	phases: phases('venerMorg', [
+		['begin', ['fight'], { textId: 'morg' }],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg'], friends: ['vener3'] }] }],
+		['fight_win', ['haha'], { textId: 'fight', name: `${NAMES}.venerable`, pnj: VENER_HURT, effects: [scenario(13)] }],
+		['haha', ['aide'], { pnj: MORG }],
+		['aide', ['grr'], { pnj: MORG }],
+		['grr', ['fin'], { name: `${NAMES}.venerable`, pnj: VENER_HURT }],
+		['fin', [], { fast: true, name: `${NAMES}.venerable`, pnj: VENER_HURT, effects: [scenario(14)] }]
+	]),
+	links: links('venerMorg', [['fight'], ['haha'], ['aide'], ['grr'], ['fin']])
+});
+
+// 13 — La Villa: avisar a Mandrágora.
+export const nimbaoVillaMandragoreDialog = defineDialog({
+	id: 'nimbao_villa_mandra',
+	place: PlaceEnum.VILLA,
+	name: `${NAMES}.mandragore`,
+	cond: c('scenario(nimbao,14)'),
+	first: 'begin',
+	pnj: pnj('mandragore'),
+	phases: phases('villaMandra', [
+		['begin', ['combat']],
+		['combat', ['aide']],
+		['aide', ['noway'], { pnj: { frame: 'rire' } }],
+		['noway', ['go']],
+		['go', [], { fast: true, pnj: { frame: 'glou' }, effects: [scenario(15)] }]
+	]),
+	links: links('villaMandra', [['combat'], ['aide'], ['noway'], ['go']])
+});
+
+// 14 — Guarida: Mandrágora se marcha a la isla y deja al Venerable envenenado.
+export const nimbaoVenerableMandragoreDialog = defineDialog({
+	id: 'nimbao_vener_mandra',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: 'npc.venerable.name',
+	cond: c('scenario(nimbao,15)|scenario(nimbao,16)'),
+	pnj: pnj('vener', '1', 'hurt'),
+	phases: phases('venerMandra', [
+		['aide', ['hum'], { name: `${NAMES}.mandragore`, pnj: MANDRA('rire', '4') }],
+		['hum', ['grizorg']],
+		['grizorg', ['colere'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '4') }],
+		['colere', ['oubli'], { name: `${NAMES}.mandragore`, pnj: MANDRA('parti', '4') }],
+		['oubli', ['remede']],
+		['remede', ['dur']],
+		['dur', ['fin']],
+		['fin', [], { fast: true, effects: [scenario(17)] }]
+	]),
+	links: links('venerMandra', [['aide'], ['hum'], ['grizorg'], ['colere'], ['oubli'], ['remede'], ['dur'], ['fin']]),
+	inject: [{ dialogId: 'venerable_.hurt', phaseId: 'begin', linkIds: ['aide'] }]
+});
+
+// 15 — Bao Bob: ¿cómo subir a la isla?
+export const nimbaoBobHelpDialog = defineDialog({
+	id: 'nimbao_bob_help',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(nimbao,17)'),
+	pnj: pnj('bob'),
+	phases: phases('bobHelp', [
+		['histoire', ['nimbao', 'grizorg', 'remede']],
+		['nimbao', ['grizorg', 'remede', 'nimbao']],
+		['grizorg', ['remede', 'nimbao', 'grizorg']],
+		['remede', ['moyen', 'remede', 'grizorg', 'nimbao']],
+		['moyen', ['ok']],
+		['fin', [], { fast: true, effects: [scenario(18)] }]
+	]),
+	links: links('bobHelp', [['histoire'], ['nimbao'], ['grizorg'], ['remede'], ['moyen'], ['ok', 'fin']]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['histoire'] }]
+});
+
+// 16 — Puerto: el parroquiano de la taberna.
+export const nimbaoPilierDialog = defineDialog({
+	id: 'nimbao_pilier',
+	place: PlaceEnum.PORT_DE_PRECHE,
+	name: `${NAMES}.pilier`,
+	cond: c('scenario(nimbao,18)'),
+	first: 'begin',
+	pnj: pnj('pilier'),
+	phases: phases('pilier', [
+		['begin', ['poivrot']],
+		['poivrot', ['broc']],
+		['broc', ['gloups']],
+		['gloups', ['fin']],
+		['fin', [], { fast: true, pnj: { frame: 'stop' }, effects: [scenario(19)] }]
+	]),
+	links: links('pilier', [['poivrot'], ['broc'], ['gloups'], ['fin']])
+});
+
+// ---------------------------------------------------------------------------------------------
+// Broc y el Flying Broky 5 (broc.xml).
+
+const BROC_TAGS = 'tag(brocport)|tag(brocbslt)|tag(brocilewkk)';
+
+/** Broc se estrelló en algún sitio: el taller está vacío. */
+export const nimbaoBrocAbsentDialog = defineDialog({
+	id: 'nimbao_broc_absent',
+	place: PlaceEnum.ATELIER_BROC,
+	name: `${NAMES}.broc`,
+	cond: c(BROC_TAGS),
+	first: 'begin',
+	pnj: pnj('broc', '5', 'parti'),
+	phases: phases('broc_absent', [['begin', [], { fast: true }]]),
+	links: {}
+});
+
+/** Opciones de viaje añadidas al diálogo del taller (broc.dialog.ts). */
+export const nimbaoBrocWorkshopDialog = defineDialog({
+	id: 'nimbao_broc_workshop',
+	place: PlaceEnum.ATELIER_BROC,
+	name: 'npc.broc.name',
+	cond: c('scenario(nimbao,19+)'),
+	pnj: pnj('broc', '5'),
+	phases: phases('broc_workshop', [
+		['voyage', ['gloups']],
+		['gloups', ['go']],
+		['go', ['nrj', 'tantpis']],
+		[
+			'nrj',
+			['fin'],
+			{
+				special: [{ type: 'useIngredient', ingredientId: 13, count: 1 }],
+				effects: [scenario(20)]
+			}
+		],
+		['fin', [], { fast: true, pnj: { frame: 'stop' } }],
+		['tantpis', [], { pnj: { frame: 'stop' } }],
+		['voyage2', ['noroute', 'depart_4']],
+		['depart', [], { textId: 'depart_4', fast: true, effects: [{ type: 'brocFlight' }] }],
+		['noroute', [], { fast: true, pnj: { frame: 'stop' } }]
+	]),
+	links: links('broc_workshop', [
+		['voyage', 'voyage', 'scenario(nimbao,19)'],
+		['gloups'],
+		['go'],
+		['nrj', 'nrj', 'hasingr(energie_foudre)'],
+		['tantpis'],
+		['fin'],
+		['voyage2', 'voyage2', 'scenario(nimbao,20)|scenario(nimbao,22+)'],
+		['noroute'],
+		// Texto del enlace: el mismo «¡Nimbao, allá vamos!» de depart_1..depart_5.
+		['depart_4', 'depart', 'scenario(nimbao,20)|scenario(nimbao,22+)']
+	]),
+	inject: [{ dialogId: 'broc', phaseId: 'begin', linkIds: ['voyage', 'voyage2'] }]
+});
+
+/** Llegada a la Cabeza de la Isla. */
+export const nimbaoBrocArrivalDialog = defineDialog({
+	id: 'nimbao_broc_arrival',
+	place: PlaceEnum.TETE_DE_L_ILE,
+	name: `${NAMES}.broc`,
+	cond: c('scenario(nimbao,22)'),
+	first: 'begin',
+	pnj: pnj('broc', '4'),
+	phases: phases('broc_arrival', [
+		['begin', ['wouhou']],
+		['wouhou', ['fin']],
+		['fin', [], { fast: true, pnj: { frame: 'stop' }, effects: [scenario(23)] }]
+	]),
+	links: links('broc_arrival', [['wouhou'], ['fin']])
+});
+
+/** Volver a la superficie desde Nimbao. */
+export const nimbaoBrocIslandReturnDialog = defineDialog({
+	id: 'nimbao_broc_return',
+	place: PlaceEnum.TETE_DE_L_ILE,
+	name: `${NAMES}.broc`,
+	cond: c('scenario(nimbao,23+)'),
+	first: 'begin',
+	pnj: pnj('broc', '4'),
+	phases: phases('broc_islandReturn', [
+		['begin', ['retour', 'noretour']],
+		[
+			'retour',
+			[],
+			{
+				fast: true,
+				pnj: { frame: 'stop' },
+				effects: [{ type: 'moveRandom', places: [PlaceEnum.ATELIER_BROC, PlaceEnum.PORT_DE_PRECHE], all: true }]
+			}
+		],
+		['noretour', [], { fast: true, pnj: { frame: 'stop' } }]
+	]),
+	links: links('broc_islandReturn', [['retour'], ['noretour']])
+});
+
+function crashDialog(id: string, key: string, place: PlaceEnum, tag: string, background: string) {
+	return defineDialog({
+		id,
+		place,
+		name: `${NAMES}.broc`,
+		// El original solo lo pone en el paso 20; aquí también tras llegar a la isla,
+		// para que la etiqueta no deje el taller vacío para siempre.
+		cond: c(`scenario(nimbao,20+)+tag(${tag})`),
+		first: 'begin',
+		pnj: pnj('broc', background, 'nue'),
+		phases: phases(key, [
+			['begin', ['oups']],
+			['oups', [], { fast: true, pnj: { frame: 'stop' }, effects: [{ type: 'removeTag', name: tag }] }]
+		]),
+		links: links(key, [['oups']])
+	});
+}
+
+export const nimbaoBrocCrashWaikikiDialog = crashDialog(
+	'nimbao_broc_crash_wkk',
+	'broc_crashWkk',
+	PlaceEnum.ILE_WAIKIKI,
+	'brocilewkk',
+	'1'
+);
+export const nimbaoBrocCrashBasaltDialog = crashDialog(
+	'nimbao_broc_crash_bslt',
+	'broc_crashBslt',
+	PlaceEnum.PENTES_DE_BASALTE,
+	'brocbslt',
+	'3'
+);
+export const nimbaoBrocCrashPortDialog = crashDialog(
+	'nimbao_broc_crash_port',
+	'broc_crashPort',
+	PlaceEnum.PORT_DE_PRECHE,
+	'brocport',
+	'2'
+);
+
+export const nimbaoDialogs = [
+	nimbaoPortDialog,
+	nimbaoMeetDialog,
+	nimbaoBobHushDialog,
+	nimbaoVillaManDialog,
+	nimbaoVillaNurseDialog,
+	nimbaoDinovilleNurseDialog,
+	nimbaoFanDialog,
+	nimbaoBobMasterDialog,
+	nimbaoTouristDialog,
+	nimbaoVenerableSleepDialog,
+	nimbaoBaobabeDialog,
+	nimbaoElementalMasterDialog,
+	nimbaoBobQuarrelDialog,
+	nimbaoVenerableMorgDialog,
+	nimbaoVillaMandragoreDialog,
+	nimbaoVenerableMandragoreDialog,
+	nimbaoBobHelpDialog,
+	nimbaoPilierDialog,
+	nimbaoBrocAbsentDialog,
+	nimbaoBrocWorkshopDialog,
+	nimbaoBrocArrivalDialog,
+	nimbaoBrocIslandReturnDialog,
+	nimbaoBrocCrashWaikikiDialog,
+	nimbaoBrocCrashBasaltDialog,
+	nimbaoBrocCrashPortDialog
+];

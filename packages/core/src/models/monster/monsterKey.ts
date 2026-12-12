@@ -121,6 +121,10 @@ export const monsterKeys = [
 	// Taller de Broc (misiones trapkg y airpur)
 	'rasca',
 	'ksudbs',
+	// Búsqueda de Nimbao
+	'lucet',
+	'vener3',
+	'morg',
 	// Monster Hunt
 	'marca2',
 	'megou2',

@@ -3914,7 +3914,10 @@
 			"garou2": "Werezore",
 			"amanp3": "Amenpenne",
 			"mimic3": "Mimic",
-			"ksudbs": "Southern Korgon"
+			"ksudbs": "Southern Korgon",
+			"lucet": "Lucette",
+			"vener3": "The Venerable",
+			"morg": "Morg"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -6117,6 +6120,414 @@
 			},
 			"choice": {
 				"missions": "Consult the list of missions"
+			}
+		},
+		"nimbao": {
+			"names": {
+				"strangeMan": "Eccentric man",
+				"baoBob": "Bao Bob",
+				"mandragore": "Mandragore",
+				"nurse": "Anna Tomie",
+				"baoFan": "Bao's Fan",
+				"tourist": "Toasted Tourist",
+				"venerable": "The Venerable",
+				"baoBabe": "Bao Babe",
+				"elMaster": "Elemental Master",
+				"morg": "Morg",
+				"pilier": "Barfly",
+				"broc": "Klutz"
+			},
+			"port": {
+				"dialog": {
+					"begin": "...................",
+					"salut": "Hello there friend! Give me a ton of the finest fish so that I have something to snack on this week!",
+					"poisson": "Well, would you care to tell me what you're up to? You don't know who I am, do you? Maybe you'd prefer that I go fishing instead of you?",
+					"soleil": "You don't sell fish? What exactly ARE you doing here then?",
+					"suite": "Dinoz master you say... I see.........",
+					"qui": "....... I really must go and change my sunglasses...",
+					"bye": "The man has gone. Despite having a ton of fish on his back, he vanished pretty quickly.",
+					"quit": "You distance yourself from this suspicious character pronto..."
+				},
+				"choice": {
+					"salut": "Uh, hello?",
+					"quit": "Ignore him.",
+					"poisson": "I'm sorry?",
+					"soleil": "I'm not a fishmonger!",
+					"suite": "I am a Dinoz master!",
+					"qui": "But who are you?",
+					"bye": "Wait! You haven't answered my question!"
+				}
+			},
+			"meet": {
+				"dialog": {
+					"begin": "So, how the devil are you Bao? Guarding the hole isn't too difficult? Surely by now you must understand why I passed the job on to you, yes? HAHAHAHAHA!",
+					"quoi": "No, not really. The last time, when it was time to harvest my vegetables, the island was surrounded, which meant I had to clean everything afterwards... This dark world is really something, I now understand the value of Guardians...\n\nIn any case, I haven't seen you in some time, what brings you here?",
+					"mais": "I was getting seriously bored at home, so I decided to go and annoy my pandawak, have a bit of a chat, stretch my legs and do a bit of shopping...",
+					"ha": "Well I'm really glad you decided to stop by, I had thought that you were dead in fact, having not seen you in 10 years...",
+					"age": "HAHAHAHA, I think you're burying me a shade early youngster! After all, I'm only 115, and i've got some good years left in me yet!",
+					"bye": "It seems you have a visitor, I'll leave you to it... see you again in another 10 years... HAHAHAHAHAHAHA!",
+					"out": "The mysterious man disappears quickly. As Baobob looks at you, he seems slightly annoyed."
+				},
+				"choice": {
+					"quoi": "...........",
+					"mais": "(listen attentively)",
+					"ha": "(continue listening)",
+					"age": ".....",
+					"bye": "Uh, Excuse me?",
+					"out": "No, don't go!"
+				}
+			},
+			"bobHush": {
+				"dialog": {
+					"dsl": "You know, I haven't seen him in 10 years? I would have liked to speak to him for longer, but hey, nothing stops him...",
+					"grr": "....... I don't see who you're talking about, Anyway, I need to work on my vegetable plot now, see you later!",
+					"out": "Baobob has directed his attention elsewhere, it doesn't look like he's going to answer your questions..."
+				},
+				"choice": {
+					"dsl": "Sorry for interrupting your conversation, but who is that guy?",
+					"grr": "Ha! So you know who he is!",
+					"out": "I guess that's that then, nobody wants to answer me..."
+				}
+			},
+			"villaMan": {
+				"dialog": {
+					"begin": "I hate being followed like this! I am RETIRED, does nobody know what that means any more? It seems like nobody knows what it is... Look, I just don't want to be disturbed... Lucette! Show this unfortunate the way out.",
+					"fight": "This Dinoz seems invincible... as you lose consciousness you figure maybe it's best not to mess around with people like him..."
+				},
+				"choice": {
+					"fight": "Lucette? .....HAAA!"
+				}
+			},
+			"villaNurse": {
+				"dialog": {
+					"begin": "It looks like you need me. These first aid kits will surely help you make it through this...",
+					"aide": "Don't worry, everything is going to be alright...",
+					"fin": "It seems like someone is taking you somewhere. In any event, you are too weak to do anything about it..."
+				},
+				"choice": {
+					"aide": "Who is talking to me, I feel like I'm floating...",
+					"fin": "Who... Who am I?"
+				}
+			},
+			"dnvNurse": {
+				"dialog": {
+					"begin": "So, is that you back on your feet again? Stretched out half-dead on the beach? Funny way to spend your remaining days...",
+					"ouf": "So I take it you annoyed the old eccentric guy who lives in the villa? He's a fairly emotional character, he doesn't want to see anybody. It's not the first time I've found Dinoz Masters lying on the beach in agony...",
+					"peau": "No, despite the fact that we have the same skin colour, he doesn't come from Caushemesh.... He must just really like sunbathing...",
+					"ha": "......... In any case, I'm glad you're back on your feet. Be more careful next time! And hang in there...",
+					"fin": "You set out purposefully from Dinotown. What will happen next?"
+				},
+				"choice": {
+					"ouf": "It's pretty far from ideal actually...",
+					"peau": "Do you know who he is?",
+					"ha": ".......You come from Caushemesh?",
+					"fin": "It is time to continue the adventure."
+				}
+			},
+			"fan": {
+				"dialog": {
+					"qui": "Oh, that idiot, he doesn't even know who he is, he's the talk of Dinotown, the hero of years gone by, a robot from another galaxy who has travelled the universe!",
+					"mandra": "Eh, it's the truth, I saw him, the last time he came, I remember perfectly, it was 10 years ago, he came down from the sky...",
+					"bon": "Ha, yeah, maybe, nonetheless I remember a gigantic shadow descending on our house...",
+					"oue": "Listen, you seem nice enough, so I'm going to tell you a secret. Bao often likes to call me little pandawak, which I figure to mean a disciple of sorts in his language... So work this out - I heard that man say it to Bao during their conversation yesterday...\n\nHang on to your hats... I am convinced that the old man is none other than Bao's master!\n\nOh goodness, I'm overcome, that would make him my grand-master, wow...",
+					"fin": "You leave the little guy alone, and head towards Bao's house..."
+				},
+				"choice": {
+					"qui": "By any chance would you happen to know the old man who came to visit Bao last time I was here?",
+					"mandra": "Are you really sure about that?",
+					"bon": "But you could only have been about 2 years old then!",
+					"oue": "Your shadow must've been called Lucette...",
+					"fin": "Bao's master? Interesting..."
+				}
+			},
+			"bobMaster": {
+				"dialog": {
+					"poisson": "Wow, does he, he can eat tons of the stuff, you should have seen what he brought yesterday!",
+					"pwned": "......... Ah! you got me... OK, it's pointless hiding it, and you're going to harass me with endless questions now anyway, aren't you?",
+					"mandra": "He is called Mandragore, maybe you've heard of him, he has travelled all over Dinoland more or less, he must have left signs of his passing all over the land... He has been my master for a long, long time.",
+					"gardien": "Did you go and visit him in his villa? Did you know he hates to be disturbed since he retired? I can sympathise with your pain, when he is annoyed, he doesn't realise his own strength... I remember my initiation, and I saw it in glorious technicolor, well... black and blue to be precise!.",
+					"eleve": "HAHA, don't take this the wrong way, but I don't think a shrimp like you would make it through his training!",
+					"sombre": "He is one of the former guardians of Dinoland. He held that title for a long time, until he passed the responsibility on to me. I must admit, I was very proud to be chosen to take his place, but every day I understand a little more why he retired...",
+					"muet": "It is still too early for you... You can't imagine the dangers lurking in Dinoland's shadows, its dark side would make the most powerful Dinoz masters go mad...",
+					"fin": "Bao doesn't seem to want to answer you, he's even pretending to fall asleep..."
+				},
+				"choice": {
+					"poisson": "I get the feeling your master likes fish...",
+					"pwned": ".........",
+					"mandra": "Pretty much! So who is that guy?",
+					"gardien": "Now at least I know who kicked my ass...",
+					"eleve": "Can you believe he took me as a disciple?",
+					"sombre": "He's retired?",
+					"muet": "What do Guardians do exactly?",
+					"fin": "The Dark Side?"
+				}
+			},
+			"tourist": {
+				"dialog": {
+					"begin": "Hey! You! Have you seen the huge cloud in the sky? You can't see through it, it's incredible! The sky is falling on our heads! Quick - take a photo!",
+					"fou": "I've been watching this cloud-like mass for three days now, and it's never been this close! It is enormous! I'm sure it's moving by itself... look, I'll prove it - the wind is blowing in the other direction!",
+					"fin": "You decide to get away from the oddball, clearly his visit to the Venerable nuked some of his neurons... He must have gone crazy while he slept...",
+					"ciel": "You decide to get away from the oddball, clearly his visit to the Venerable nuked some of his neurons... He must have gone crazy while he slept..."
+				},
+				"choice": {
+					"ciel": "Are you sure you shouldn't be getting some help?",
+					"fou": "Are you aware that you're completely off your head?",
+					"fin": "Yeah, erm, good story... by any chance did you find 5 dollars after that?"
+				}
+			},
+			"venerSleep": {
+				"dialog": {
+					"cache": "Zzzzzzz.....zzzzzzz Snorf, grumpf.....zzzzzzz....Grrrrrrr.....WOOF.......",
+					"dodo": "Zzzzzzzzz.....snork....................Sniff.....",
+					"snif": "Zzzzz...... my dearest Nimbao.... I miss you so much....ZZZZZZzzzzzzz.....Snork.....Zzzzzz....",
+					"nimbao": "ZZZZZ....zzzzzz... I really prefer to be on top... as high as Big All-Hot is, it still can't give me as spectacular a view as you can...",
+					"reveil3": "Z....z....zzzzzzz. Grandfather... why did you leave? Ever since Grizorg took your place, my life has been turned upside down... I have to hide myself away here, this exile has gone on too long, one day it must change... But for now it's siesta time....ZzzzzzzzZZZZzzzz....",
+					"grizorg": "You carefully distance yourself from the Venerable, someone must know what he was just talking about...",
+					"reveil": "Zzzzz....Snork....Crack....Hmmmm? WHO DARES TO DISTURB ME WHEN I'M SLEEPING?",
+					"fuite": "You run away as fast as your legs will carry you, a rudely-awakened Venerable is rarely the friendliest creature to be around..."
+				},
+				"choice": {
+					"cache": "Hide and wait for him to fall asleep.",
+					"dodo": "(woof?).........",
+					"reveil": "Go closer...",
+					"snif": "(sniff?).....",
+					"nimbao": "(Nimbao? Who is that?)",
+					"reveil2": "Nimbao? Who is that?",
+					"zzz": "(OK, so it's not someONE, or I've definitely got the wrong end of this stick...)",
+					"reveil3": "Approach cautiously...",
+					"grizorg": "(Grizorg....)",
+					"fuite": "Run away as fast as you can!"
+				}
+			},
+			"baobabe": {
+				"dialog": {
+					"begin": "Good day Dinoz master, which fortuitous breeze leads you to me this fine morning...",
+					"grizorg": "Of course, who doesn't know about Grizorg...",
+					"peur": "OK, if you didn't, you probably should know that it's a name really shouldn't be mentioned in front of the Venerable, there's a chance he'll lose the plot.\n\nIt turns out that Grizorg is the current ArchDorogon. The former was none other than the Venerable's grandfather, who passed on the mantle around thirty years ago.\n\nThat must seem like a long time to you, but for us Arboris and Dorogons, it's the blink of an eye. Even more so for Dorogons...",
+					"arbori": "That's the name of our people, some also call us Arborians. You must have noticed that I only have one eye...?",
+					"dorogon": "The Dorogons are the dragon people who live on the celestial island of Nimbao.\n\nThey are a wise people who are usually governed by a council of citizens of the island. They are presided over by the Archdorogon, and their function is to ensure the security of the island and that of all of Dinoland.",
+					"suite": "Sorry, but no... Long story short, Bao and I are the only people of our kind who live on the earth, we haven't had any contact with our homeland or its people since we left the island...",
+					"suite2": "It's true, the island moves freely around the skies. Unfortunately it is impossible for us to return there.",
+					"exil": "I don't know the whole story, but from what I've managed to pick up, everything has changed since Grizorg came to power.\n\nThe island has become completely self-sufficient and refues to have any contact with Dinoland. The Venerable had to flee because he felt that his life was threatened by Grizorg, after all, he too could have become the Archdorogon.\n\nHaving fled with him, I have been in his service ever since. Every Arbori becomes the servant of a Dorogon, it is our destiny. And the way I see it, I've been pretty lucky, I have a lot of fun with his... shall we say, multi-faceted personality.",
+					"fuite": "Not many people know that story, maybe you'll be able to find out more if you ask these people yourself...",
+					"fin": "You leave Miss Bao. You catch her giving you a wink, it seems you made quite an impression!....."
+				},
+				"choice": {
+					"grizorg": "Would the name Grizorg happen to mean anything to you?",
+					"peur": "Apart from me?",
+					"arbori": "Arboris?",
+					"dorogon": "Dorogons?",
+					"suite": "(SHOCK) I just thought you'd been winking at me since we met!",
+					"suite2": "A celestial city...",
+					"exil": "I would like to know more about the island...",
+					"fuite": "Thanks for the info!",
+					"fin": "Thanks again."
+				}
+			},
+			"elmaster": {
+				"dialog": {
+					"mandra": "What, he wants me to tell him what I know about Mandragore? He thinks I'm some kind of tourist guide, he thinks I'm just going to hand over everything I know about the Guardian of the Islands? He'll believe what he wants anyway...",
+					"devoil": "He thinks I'm going to tell him that Mandragore only came to Dinoland thirty years ago or so, and that since then he has kept himself occupied by exploring the furthest reaches of Dinoland.",
+					"pied": "Don't worry about it Bao, I won't tell him what you told me that time. That your master never wants to set foot on that island again.",
+					"fin": "Is that guy still there? He just can't leave me alone, meditation requires absolute concentration, but he just doesn't realise that yet, he's still too young..."
+				},
+				"choice": {
+					"mandra": "Mandragore?",
+					"devoil": "(let him talk)",
+					"pied": "(remain silent)",
+					"fin": "Uh, thanks for the information."
+				}
+			},
+			"bobQuarrel": {
+				"dialog": {
+					"froid": "My master rarely speaks about such things, you're really curious, aren't you... I don't know much about it, but it seems as though he and the Archdorogon have fallen out with one another.",
+					"frere": "They were like brothers, but they had a fight a long time ago according to the Venerable, he talks about it in his sleep sometimes...",
+					"combat": "Yes, we're still not sure of the reason for it, but some still remember the aftermath that followed...\n\nIn any case, this fight changed the destinies of my master, the Venerable, my sister and yours truly...\n\nThat's all that I can tell you. In future, I'd rather not talk about this, I miss my homeland so much, and talking about it like this only re-opens wounds which have been closed for a long time.",
+					"fin": "You leave Bao Bob to his own devices, he seems lost in thought."
+				},
+				"choice": {
+					"froid": "So, Mandragore doesn't want to go to the island any more?",
+					"frere": "They know each other?",
+					"combat": "A fight?",
+					"fin": "Incredible story."
+				}
+			},
+			"venerMorg": {
+				"dialog": {
+					"morg": "HAHAHAHAhaha!\n\nI've finally found you, you who calls yourself the Venerable, you are nothing compared to the Archdorogon. He has charged me with the task of eliminating Nimbaoan rebels residing in Dinoland.\n\nAnd I'm really going to enjoy carrying out this order!",
+					"fight": "The venerable has just been attacked by someone! Despite his strength, he couldn't do anything about it...",
+					"haha": "HAHAHAHAhaha! You are worthless!\n\nYou don't even merit me destroying you, your weakness is enough to ensure your demise.",
+					"aide": "So long, \"Venerable\", HAHAHAHAhaha!",
+					"grr": "GRRrrrr....Grouph...Crooakkk.....\n\nWe must warn Mandragore. Hufff, Huff, Grizorg has taken the initiative, he has decided to move to strike.\n\nEven after all this time it looks like he still hasn't forgotten about us.",
+					"fin": "You leave the venerable like a flash, only Mandragore will be able to help him."
+				},
+				"choice": {
+					"morg": "I think I can see something.",
+					"fight": "Watch out!",
+					"haha": "He is really strong!",
+					"aide": "What a heartless monster!",
+					"grr": "How is the Venerable?",
+					"fin": "I'll give it my best shot!"
+				}
+			},
+			"villaMandra": {
+				"dialog": {
+					"begin": "Look here, he's come back, did he not get enough the first time? He must enjoy it... Ha, the youth of today...",
+					"combat": "Wait, he's found a way to avoid getting another spanking. You had better not have disturbed me for nothing...",
+					"aide": "The Venerable? Hurt? Is this some kind of joke? Believe me, if indeed someone exists who is capable of doing that, I think they'd have better things to do than to mess with Ven-ven..",
+					"noway": "Him? Impossible, he never comes down from his island. but if it's Ven-ven who told you that, something must be going on.\n\nVery well, I'll go to Big All-Hot, I want to know more. You can accompany me if you feel like it but I find it somewhat difficult to calm down at times like these...",
+					"go": "Mandragore thinks fast, talks fast and needs you to act fast if you want to go with him."
+				},
+				"choice": {
+					"combat": "It's awful, I need your help!",
+					"aide": "The Venerable is hurt!",
+					"noway": "It's Grizorg!",
+					"go": "I'll come with you!"
+				}
+			},
+			"venerMandra": {
+				"dialog": {
+					"aide": "So, what happened to you, it looks like you took quite a beating... Have you tried to fly yet?",
+					"hum": "GRRrrrr....Grouph...Croaakkk..... I'm getting too old for this... It was one of Grizorg's soldiers who did this to me. He didn't pull his punches either, I think I've been poisoned. Fortunately, I should have a few days before the poison takes effect.",
+					"grizorg": "OK, enough joking around, this is serious. I suspected this would happen sooner or later.\n\nI'll have to put an end to this once and for all, Grizorg has crossed the line. I did nothing until now, but the moment he attacks my friends, I cannot stand idly by, I must intervene!\n\nThat's it. I'm going back to the island. Farewell!",
+					"colere": ".......",
+					"oubli": "GRRrrrr....Grouph...Crooakkk..... As usual, he rushes in blindly... How am I going to follow him, I'm stuck here...",
+					"remede": "Grumph... You? You think you'll be able to help me? The only way is to bring me a cure which can only be found on the island. Unless I'm mistaken, you have no means of getting there. Mandragore uses his Dinoz to get to wherever he wants to go, but you, you might as well be nailed to the ground!",
+					"dur": "Very well.... GRRrrrr....Grouph...Croakkk..... In any case, I have no choice, it looks like I'll just have to trust you.",
+					"fin": "You set out on your quest to find a way to get to the island... But how do you get somewhere that nobody knows exists...?"
+				},
+				"choice": {
+					"aide": "Mandragore is here!",
+					"hum": "Listen to them.",
+					"grizorg": "Listen to the conversation.",
+					"colere": "eh...",
+					"oubli": "But...... You forgot to help the Venerable!",
+					"remede": "I'll help you!",
+					"dur": "I'll find a way!",
+					"fin": "You can count on me!"
+				}
+			},
+			"bobHelp": {
+				"dialog": {
+					"histoire": "So, my master has gone to settle the score with Grizorg, he's going to need help, that Dorogon is really powerful... I also left the island a long time ago... Getting back up there has become almost impossible...",
+					"nimbao": "The celestial island is nothing but a myth for most of the people who live on Dinoland. However, I was born on that island. Back in the day, the Archdorogon promoted a policy of sharing, of equality and of freedom.\n\nUnfortunately this era ended immediately after the death of the Archdorogon was announced. I don't recall now how Grizorg became the current Archdorogon, but since then we have had no contact whatsoever with the island. Having taken Mandragore's side, we too became outcasts.",
+					"grizorg": "Grizorg and my master were both disciples of the former Archdorogon. During my initiation, he told me about their journey, their rivalry, their friendship...\n\nI don't know what came between them, but it ended in a terrible battle. Seriously injured, my Master had to leave the island, leaving the door open for Grizorg. The Venerable, my sister and I accompanied him. As we were somewhat linked to both him and the former patriarch, our lives were in danger...",
+					"remede": "There are many species of plants and animals which exist on Nimbao which you cannot find on the surface. Therefore it is not surprising that poisons and antidotes exist there which cannot be found on the surface of Dinoland...\n\nSo, to cure the Venerable, you absolutely must find a way to get to the island. Unfortunately I won't be able to be of much help, I'm stuck here because of my duties as Guardian.",
+					"moyen": "I might have something for you...\n\nI heard a story in the tavern at Frish Port. A slightly nutty inventor has built a flying machine..., Maybe you could learn more by doing some research.",
+					"fin": "You leave Bao and head off in search of the flying machine, wondering how he came across all this information if he never leaves his house..."
+				},
+				"choice": {
+					"histoire": "Tell him the whole story.",
+					"nimbao": "I'd like to know more about Nimbao.",
+					"grizorg": "I'd like to know more about Grizorg.",
+					"remede": "Is there any way to save the Venerable?",
+					"moyen": "Do you have any suggestions how I might get to the island?",
+					"ok": "I'll go and find out, thanks."
+				}
+			},
+			"pilier": {
+				"dialog": {
+					"begin": "What be ye wantin', kid?",
+					"poivrot": "To be sure there's no shortage round these parts, there be nutty ones, screwball ones, plain suicidal ones, there even be one who thinks he's a bird... HAHAHAHAHA, some be likin' the hooch a bit much too...",
+					"broc": "HAHAHAHAHAHA, is it old Klutz ye be lookin' for? HEY GUYS! WE GOT US A KAMIKAZE! MOUAHAHAHAHA He ain't even scared neithers, HAHAHAHA!",
+					"gloups": "HAHAHA, we're not going to do the work for ye, we just be givin' ye a hand: Looks to me like idiots be getting more fame than regular folks! Now, be off wit' ye and leave us fermentin' in peace!",
+					"fin": "As soon as you get outside the tavern, you hear a politically less than correct song strike up inside... Well if nothing else, it seems as though you managed to breathe some life into the tavern..."
+				},
+				"choice": {
+					"poivrot": "I'm looking for an inventor.",
+					"broc": "Hang on, go back one - he might be able to help me...",
+					"gloups": "Uh... and where does this guy live exactly?",
+					"fin": "Yeah, sure, why not. Uh, thanks anyway?"
+				}
+			},
+			"broc_absent": {
+				"dialog": {
+					"begin": "Hum... Klutz doesn't seem to be in his workshop. He must have broken down somewhere in Dinoland (well, that's the best-case-scenario, given his harebrained ventures!). Best come back later on."
+				}
+			},
+			"broc_workshop": {
+				"dialog": {
+					"begin": "Klutz, perpetually perplexed inventor, at your service, what can I do for you?",
+					"missions": "",
+					"voyage": "I am just the man for the job! Take a look at my trusty charger \"Flying Klutzo 5\" which patiently awaits its maiden voyage!",
+					"gloups": "Let's just say that the previous Klutzos will will never get the chance to fly in the clouds!",
+					"go": "In any case, It's a 100% satisfaction or your money back kind of deal! As the trip is gratis, I wouldn't owe you a penny, but I guess that's not really the point.\n\nI just need to find a way to breathe life into the poor beast. She needs some lightning energy, just to fill her batteries to the gunnels!\n\nThen she's ready to go when you are!",
+					"nrj": "Great, with this my little dove will fly around the world! When you're ready, don't hesitate to come and see me.",
+					"fin": "Klutz is waiting for the green light to set off on this adventure to the skies. It is time to think seriously about your future...",
+					"tantpis": "You leave somewhat deflated, you need that energy source to go beyond the clouds...",
+					"voyage2": "Do you want to take a trip in my magnificent Flying Klutzo 5? All you have to do is ask!",
+					"depart_1": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. Huh? what? What's up already?!!! AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_2": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. I think I see something coming through the clouds! What??? AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_3": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. ??? Klutz, you DID remember to fill her up, right?.... AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_4": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
+					"depart_5": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
+					"noroute": "It's probably best not to, life is indeed a precious commodity, and trying to fly is considered by most to be hazardous for your health..."
+				},
+				"choice": {
+					"missions": "Consult the list of missions",
+					"voyage": "I'd like to go on a journey into the clouds, they say that you're the man to speak to...!",
+					"voyage2": "Could you take me to Nimbao in your Flying Klutzo?",
+					"gloups": "Maiden voyage? Flying Klutzo 5?",
+					"go": "Ha, well at least we know the risks...",
+					"nrj": "Give him some Lightning energy.",
+					"tantpis": "I'll come back later.",
+					"fin": "Thanks a lot!",
+					"noroute": "No thanks, I'm not ready to die just yet!",
+					"depart_1": "Nimbao here we come!",
+					"depart_2": "Nimbao here we come!",
+					"depart_3": "Nimbao here we come!",
+					"depart_4": "Nimbao here we come!",
+					"depart_5": "Nimbao here we come!"
+				}
+			},
+			"broc_arrival": {
+				"dialog": {
+					"begin": "Now this is what you call a carefree voyage! What skill, my goodness! What talent! .........I tell you what, it's beautiful up here, don't you think?",
+					"wouhou": "At the very least, I'm confident in saying that things are seldom dull when you're involved! I'll stay in the area if you need me, so don't hesitate to ask, the Flying Klutzo still has plenty travelling left in her!",
+					"fin": "It is time to explore the celestial island, who knows what surprises await you in this new world?"
+				},
+				"choice": {
+					"wouhou": "It's the first time I've seen it too.",
+					"fin": "Thanks!"
+				}
+			},
+			"broc_islandReturn": {
+				"dialog": {
+					"begin": "Hello again, friend! Are you ready to go back to the surface on board my fantastic Flying Klutzo 5? All you have to do is ask!",
+					"retour": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
+					"noretour": "Klutz stays put, he is clearly inspired by the view from the top of the celestial island."
+				},
+				"choice": {
+					"retour": "I'd love to!",
+					"noretour": "Not right now."
+				}
+			},
+			"broc_crashWkk": {
+				"dialog": {
+					"begin": "Ok, let's just say that was a trial run. But look on the bright side.... WE'RE STILL ALIVE!",
+					"oups": "From here onwards, you'll need to go to the top of Mount Klutzo to try again... Maybe you'll have better luck next time..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashBslt": {
+				"dialog": {
+					"begin": "Ok, let's just say that was a trial run. But look on the bright side.... WE'RE STILL ALIVE!",
+					"oups": "From now on, you'll need to go to the top of Mount Klutzo to try again... Maybe you'll have better luck next time..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashPort": {
+				"dialog": {
+					"begin": "Ok, let's just say that was a trial run. But look on the bright side.... WE'RE STILL ALIVE!\n\n.............\n\nWow, it's incredible that you landed here, it's as though my Flying Klutzo read my mind... How about a swift pint for some Dutch courage!",
+					"oups": "From now on, you'll need to go to the top of Mount Klutzo to try again... Maybe you'll have better luck next time..."
+				},
+				"choice": {
+					"oups": "......"
+				}
 			}
 		}
 	},
@@ -8370,6 +8781,9 @@
 				"yakuziFinalWait": "Wait!",
 				"yakuziFinalHelp": "We are going to help you!!!"
 			}
+		},
+		"nimbao": {
+			"name": "The Island of Nimbao"
 		}
 	},
 	"reportModal": {

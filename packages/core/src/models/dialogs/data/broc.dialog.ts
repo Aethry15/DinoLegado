@@ -1,9 +1,11 @@
 import { PlaceEnum } from '../../enums/PlaceEnum.js';
+import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
 
 /**
- * Broc en su taller. Motion Twin, xml/es/dialogs/broc.xml: solo la parte de misiones.
- * Los viajes a Nimbao en el Flying Broky se añadirán con el escenario de Nimbao.
+ * Broc en su taller. Motion Twin, xml/es/dialogs/broc.xml: misiones.
+ * Los viajes a Nimbao en el Flying Broky se inyectan desde nimbao.dialog.ts.
+ * Si Broc se ha estrellado en algún sitio (etiquetas broc*), el taller está vacío.
  * Retrato: animación original `public/swf/broc.swf` (dinorpg-extra, «PNJ (SWF)»).
  */
 export const brocDialog = defineDialog({
@@ -16,7 +18,7 @@ export const brocDialog = defineDialog({
 		frame: 'speak',
 		background: '1'
 	},
-	cond: { type: 'true' },
+	cond: parseCondition('!(tag(brocport)|tag(brocbslt)|tag(brocilewkk))'),
 	first: 'begin',
 	phases: {
 		begin: {
