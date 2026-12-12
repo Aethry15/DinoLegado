@@ -895,7 +895,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		odds: 100,
 		skills: [Skill.M_CURSED_WAND, Skill.LANCEUR_DE_GLAND],
 		zones: [],
-		canBeCaptured: false
+		canBeCaptured: false,
+		// Original MT (monsters.xml): ksudbs frame="kmask"; there is no ksudbs animation of its own.
+		display: 'kmask'
 	},
 	[Boss.BIO_METALIC_LEECH]: {
 		id: Boss.BIO_METALIC_LEECH,
@@ -1010,7 +1012,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		odds: 100,
 		skills: [],
 		zones: [],
-		canBeCaptured: false
+		canBeCaptured: false,
+		// MT monsters.xml: behem2 frame="behemu"
+		display: 'behemu'
 	},
 	[Boss.SERPETHER]: {
 		id: Boss.SERPETHER,
@@ -1057,7 +1061,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		noMove: true,
 		skills: [Skill.M_GRIZOU],
 		zones: [],
-		canBeCaptured: false
+		canBeCaptured: false,
+		// MT monsters.xml: serpe2 frame="serpe"
+		display: 'serpe'
 		// TODO not implemented
 		//entrance: EntranceEffect.FIXED
 	},
@@ -1087,6 +1093,8 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.MORG_2,
 		boss: true,
 		name: 'morgu',
+		// MT monsters.xml: morgu frame="morg"
+		display: 'morg',
 		level: 50,
 		elements: {
 			fire: 0,
@@ -1177,7 +1185,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		noMove: true,
 		skills: [Skill.M_GRIZOU],
 		zones: [],
-		canBeCaptured: false
+		canBeCaptured: false,
+		// MT monsters.xml: grizou frame="grizor"
+		display: 'grizor'
 		// TODO not implemented
 		//entrance: EntranceEffect.FIXED
 	},
