@@ -39,7 +39,7 @@
 		</div>
 	</div>
 	<div class="fight" v-if="!fightTransformed && opponent && canFightOpponent">
-		<button class="launch-fight" @click="launchFight">
+		<button class="launch-fight" :disabled="launchingFight" @click="launchFight">
 			<img :src="getImgURL('act', 'act_attack')" alt="" />
 			<span>{{ $t('fb_tournament.fight', { opponent: opponentFullName }) }}</span>
 		</button>
@@ -100,6 +100,7 @@ export default defineComponent({
 			fight: undefined as any,
 			fightTransformed: undefined as preFightLoader | undefined,
 			fightEnded: false,
+			launchingFight: false,
 			lang: (localStore().getLanguage ?? 'fr').toLowerCase()
 		};
 	},
@@ -111,11 +112,7 @@ export default defineComponent({
 			if (!this.opponent) {
 				return '';
 			}
-			return getForcebrutTournamentName({
-				name: this.opponent.name,
-				display: this.opponent.display,
-				step: this.opponent.step
-			});
+			return getForcebrutTournamentName(this.opponent, this.$i18n.locale);
 		},
 		canFightOpponent(): boolean {
 			return Boolean(this.opponent?.canFight);
@@ -127,11 +124,12 @@ export default defineComponent({
 			this.opponent = await ForcebrutService.getOpponent(this.dinozId);
 		},
 		async launchFight() {
-			if (!this.canFightOpponent) {
+			if (!this.opponent?.canFight || this.launchingFight || this.fight) {
 				return;
 			}
+			this.launchingFight = true;
 			try {
-				this.fight = await ForcebrutService.fight(this.dinozId);
+				this.fight = await ForcebrutService.fight(this.dinozId, this.opponent.step);
 				this.sessionStore.setFightResult(this.fight);
 				const fightSteps = this.fight.history as FightStep[];
 				const fighters = this.fight.fighters as FighterRecap[];
@@ -153,6 +151,8 @@ export default defineComponent({
 				};
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
+			} finally {
+				this.launchingFight = false;
 			}
 		}
 	},

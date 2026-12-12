@@ -1499,7 +1499,8 @@
 			"notEnoughIrma": "Vous devez posséder une Potion d’Irma pour participer au tournoi.",
 			"notRegistered": "Ce Dinoz n’est pas inscrit au Tournoi de Forcebrut.",
 			"wrongPlace": "Votre Dinoz doit être à Forcebrut pour participer au tournoi.",
-			"noOpponent": "Aucun adversaire n’est encore disponible pour ce palier."
+			"noOpponent": "Aucun adversaire n’est encore disponible pour ce palier.",
+			"opponentChanged": "Votre adversaire a changé. Rouvrez le tournoi pour continuer."
 		},
 		"notEnoughGold": "Vous n'avez pas assez d'or.",
 		"wrongQuantity": "La quantité demandée est invalide.",

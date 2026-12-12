@@ -1,6 +1,6 @@
 # DinoLegado · Fuente de producción 0.19.8 con historial del clan
 
-Esta rama consolida el código de la versión desplegada, las pruebas y las 119 migraciones. Conserva los avisos de `LICENSE` y `NOTICE.md`. El parche de Nimbao no forma parte de esta revisión. Para desplegar el servicio utiliza la distribución privada y su procedimiento de Ubuntu.
+Esta rama consolida el código oficial, las pruebas y las 119 migraciones. Incluye el historial del clan, el catálogo oficial de Fuerza Bruta y la traducción en español de la pantalla de desafío. Conserva los avisos de `LICENSE` y `NOTICE.md`. El parche de Nimbao queda fuera de esta revisión. Para desplegar el servicio utiliza la distribución privada y su procedimiento de Ubuntu.
 
 ## Entorno de desarrollo
 
@@ -19,3 +19,5 @@ pnpm build
 ```
 
 Configura `DATABASE_URL` con una base PostgreSQL de desarrollo independiente antes de generar Prisma. Los archivos recuperados mediante `RECURSOS-LOCALES.sha256` son para uso local. Conserva las credenciales, configuraciones activas y respaldos fuera del repositorio.
+
+El catálogo de Fuerza Bruta está en `app/server/prisma/seeds/forcebrutTournamentOpponents.json`. La carga inicial de Prisma incorpora los 40 rivales en los escalones vacíos y conserva las filas que ya existen.

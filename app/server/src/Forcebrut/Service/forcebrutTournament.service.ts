@@ -15,6 +15,7 @@ import { dischargeDinozScale } from '../../Inventory/Controller/dischargeDinozSc
 import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
 import { prisma } from '../../prisma.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
+import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { calculateXPBonus, isAlive } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { getRandomNumber } from '../../utils/dinoz/displayDinoz.js';
 import { DinozToGetFighter, STANDARD_PVP_RULES } from '../../utils/fight/fight.mapper.js';
@@ -172,9 +173,9 @@ export async function getForcebrutOpponent(req: FastifyRequest<{ Params: Forcebr
 	if (currentStep > 0) {
 		const lastOpponent = await prisma.forcebrutTournamentOpponent.findFirst({
 			where: {
-				step: currentStep,
 				enabled: true
 			},
+			orderBy: { step: 'desc' },
 			select: {
 				id: true,
 				step: true,
@@ -183,7 +184,7 @@ export async function getForcebrutOpponent(req: FastifyRequest<{ Params: Forcebr
 				level: true
 			}
 		});
-		if (lastOpponent) {
+		if (lastOpponent?.step === currentStep) {
 			return reply.send({
 				...lastOpponent,
 				canFight: false,
@@ -194,10 +195,24 @@ export async function getForcebrutOpponent(req: FastifyRequest<{ Params: Forcebr
 	throw new ExpectedError('forcebrut.noOpponent', { statusCode: 404 });
 }
 
-export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: ForcebrutParams }>, reply: FastifyReply) {
+export async function fightForcebrutOpponent(
+	req: FastifyRequest<{ Params: ForcebrutParams; Body: { step?: number } | undefined }>,
+	reply: FastifyReply
+) {
 	const dinozId = Number(req.params.id);
 	const userId = req.user.id;
-	const dinoz = await prisma.dinoz.findFirst({
+	const expectedStep = req.body?.step;
+	const result = await withUserGameplayTransaction(userId, tx => settleForcebrutFight(tx, dinozId, userId, expectedStep));
+	return reply.send(result);
+}
+
+async function settleForcebrutFight(
+	tx: Prisma.TransactionClient,
+	dinozId: number,
+	userId: string,
+	expectedStep: number | undefined
+) {
+	const dinoz = await tx.dinoz.findFirst({
 		where: {
 			id: dinozId,
 			userId
@@ -269,9 +284,13 @@ export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: Force
 	if (!dinoz.status.some(status => status.statusId === DinozStatusId.TOURNA)) {
 		throw new ExpectedError('forcebrut.notRegistered', { statusCode: 400 });
 	}
-	const opponent = await prisma.forcebrutTournamentOpponent.findFirst({
+	const nextStep = dinoz.FBTournamentStep + 1;
+	if (expectedStep !== undefined && expectedStep !== nextStep) {
+		throw new ExpectedError('forcebrut.opponentChanged', { statusCode: 409 });
+	}
+	const opponent = await tx.forcebrutTournamentOpponent.findFirst({
 		where: {
-			step: dinoz.FBTournamentStep + 1,
+			step: nextStep,
 			enabled: true
 		}
 	});
@@ -317,58 +336,31 @@ export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: Force
 		} else if (dinoz.experience + xpEarned >= maxXp) {
 			levelUp = true;
 		}
-		statusReward = getNextMedalStatus(dinoz.FBTournamentStep + 1);
+		statusReward = getNextMedalStatus(nextStep);
 	}
-	await prisma.$transaction(async tx => {
-		await consumeIrmaPotionTx(tx, userId);
+	await consumeIrmaPotionTx(tx, userId);
 
-		await tx.dinoz.update({
-			where: {
-				id: dinoz.id
-			},
-			data: {
-				life: {
-					decrement: attacker.hpLost
-				},
-				experience: {
-					increment: victory ? xpEarned : 0
-				},
-				FBTournamentStep: {
-					increment: victory ? 1 : 0
-				}
-			}
-		});
-		if (victory && goldEarned > 0) {
-			await tx.userWallet.update({
-				where: {
-					userId_type: {
-						userId,
-						type: 'GOLD'
-					}
-				},
-				data: {
-					amount: {
-						increment: goldEarned
-					}
-				}
-			});
-		}
-		if (victory && statusReward !== null) {
-			await tx.dinozStatus.upsert({
-				where: {
-					statusId_dinozId: {
-						statusId: statusReward,
-						dinozId: dinoz.id
-					}
-				},
-				update: {},
-				create: {
-					statusId: statusReward,
-					dinozId: dinoz.id
-				}
-			});
+	await tx.dinoz.update({
+		where: { id: dinoz.id },
+		data: {
+			life: { decrement: attacker.hpLost },
+			experience: { increment: victory ? xpEarned : 0 },
+			FBTournamentStep: { increment: victory ? 1 : 0 }
 		}
 	});
+	if (victory && goldEarned > 0) {
+		await tx.userWallet.update({
+			where: { userId_type: { userId, type: 'GOLD' } },
+			data: { amount: { increment: goldEarned } }
+		});
+	}
+	if (victory && statusReward !== null) {
+		await tx.dinozStatus.upsert({
+			where: { statusId_dinozId: { statusId: statusReward, dinozId: dinoz.id } },
+			update: {},
+			create: { statusId: statusReward, dinozId: dinoz.id }
+		});
+	}
 	let merguezUsed = 0;
 	for (const fighter of fightResult.attackers) {
 		for (const itemUsed of fighter.itemsUsed) {
@@ -376,11 +368,11 @@ export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: Force
 
 			const isPermanentItem = itemUsed === Item.GOLDEN_NAPODINO || itemUsed === Item.BAMBOO_FRIEND;
 			if (itemRef.itemType === ItemType.CLASSIC && !isPermanentItem) {
-				await removeItemFromDinoz(fighter.dinozId, itemUsed);
+				await removeItemFromDinoz(fighter.dinozId, itemUsed, tx);
 			}
 
 			if (itemUsed === Item.SCALE && fighter.dinozId) {
-				await dischargeDinozScale(fighter.dinozId);
+				await dischargeDinozScale(fighter.dinozId, tx);
 			}
 
 			if (itemUsed === Item.GOBLIN_MERGUEZ) {
@@ -390,7 +382,7 @@ export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: Force
 	}
 
 	if (merguezUsed > 0) {
-		await incrementUserStat(StatTracking.MERGUEZ, userId, merguezUsed);
+		await incrementUserStat(StatTracking.MERGUEZ, userId, merguezUsed, tx);
 	}
 
 	const fighters = fightResult.fighters.map(fighter => ({
@@ -411,7 +403,7 @@ export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: Force
 		entrance: fighter.entrance
 	}));
 
-	return reply.send({
+	return {
 		fighters,
 		goldEarned: victory ? goldEarned : 0,
 		xpEarned: victory ? xpEarned : 0,
@@ -434,5 +426,5 @@ export async function fightForcebrutOpponent(req: FastifyRequest<{ Params: Force
 		place: PlaceEnum.FORCEBRUT,
 		statusReward,
 		opponentStep: opponent.step
-	});
+	};
 }

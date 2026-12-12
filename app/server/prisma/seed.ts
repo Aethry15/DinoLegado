@@ -1,6 +1,6 @@
 import { appDiscordClient } from '../src/logger/appDiscordClient.js';
 import { prisma } from '../src/prisma.js';
-import { forcebrutTournamentOpponentsSeed } from './seeds/forcebrutTournamentOpponents.js';
+import forcebrutTournamentOpponentsSeed from './seeds/forcebrutTournamentOpponents.json' with { type: 'json' };
 import { FORUM_RULES_AUTHOR, FORUM_RULES_TOPIC_TITLE, forumRulesCategories, forumRulesContent } from './seeds/forumRules.js';
 import { roadmapSeed } from './seeds/roadmap.js';
 
@@ -13,26 +13,15 @@ async function logSeedMessage(message: string, data: Record<string, unknown>) {
 }
 
 async function seedForcebrutTournamentOpponents() {
-	for (const opponent of forcebrutTournamentOpponentsSeed) {
-		await prisma.forcebrutTournamentOpponent.upsert({
-			where: {
-				step: opponent.step
-			},
-			create: {
-				...opponent,
-				skillIds: [...opponent.skillIds]
-			},
-			update: {
-				...opponent,
-				skillIds: [...opponent.skillIds]
-			}
-		});
-	}
+	const { count } = await prisma.forcebrutTournamentOpponent.createMany({
+		data: forcebrutTournamentOpponentsSeed,
+		skipDuplicates: true
+	});
 
 	await logSeedMessage('🌱 Forcebrut tournament opponents seeded', {
 		scope: 'prisma.seed',
 		entity: 'forcebrutTournamentOpponent',
-		count: forcebrutTournamentOpponentsSeed.length,
+		count,
 		steps: forcebrutTournamentOpponentsSeed.map(opponent => opponent.step),
 		seededAt: new Date().toISOString()
 	});

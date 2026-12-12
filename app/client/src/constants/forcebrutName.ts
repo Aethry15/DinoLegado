@@ -1,63 +1,63 @@
 const FORCEBRUT_TITLES = [
-	'le Grand',
-	'le Magnifique',
-	"l'Arme Ultime",
-	'le Tueur',
-	"l'Exterminateur",
-	'le Gentil',
-	'le Timide',
-	'le Catcheur',
-	"l'Eternel",
-	'le Puissant',
-	'le Boss',
-	'le Dératiseur',
-	'le Faible',
-	'le Peureux',
-	'el Toreador',
-	'the Killer',
-	'le Géant',
-	'le Gladiateur',
-	'le Conquérant',
-	'le Prétentieux',
-	'le Dompteur',
-	'le Lauréat',
-	'le Superbe',
-	'le Fier',
-	'le Charmeur',
-	'le Brillant',
-	'le Sorcier',
-	"l'Eternel",
-	'le Prodigieux',
-	'le Bienveillant'
+	['le Grand', 'el Grande'],
+	['le Magnifique', 'el Magnífico'],
+	["l'Arme Ultime", 'el Arma Definitiva'],
+	['le Tueur', 'el Matador'],
+	["l'Exterminateur", 'el Exterminador'],
+	['le Gentil', 'el Amable'],
+	['le Timide', 'el Tímido'],
+	['le Catcheur', 'el Luchador'],
+	["l'Eternel", 'el Eterno'],
+	['le Puissant', 'el Poderoso'],
+	['le Boss', 'el Jefe'],
+	['le Dératiseur', 'el Cazarratas'],
+	['le Faible', 'el Débil'],
+	['le Peureux', 'el Miedoso'],
+	['el Toreador', 'el Torero'],
+	['the Killer', 'el Asesino'],
+	['le Géant', 'el Gigante'],
+	['le Gladiateur', 'el Gladiador'],
+	['le Conquérant', 'el Conquistador'],
+	['le Prétentieux', 'el Presumido'],
+	['le Dompteur', 'el Domador'],
+	['le Lauréat', 'el Laureado'],
+	['le Superbe', 'el Espléndido'],
+	['le Fier', 'el Orgulloso'],
+	['le Charmeur', 'el Encantador'],
+	['le Brillant', 'el Brillante'],
+	['le Sorcier', 'el Hechicero'],
+	["l'Eternel", 'el Eterno'],
+	['le Prodigieux', 'el Prodigioso'],
+	['le Bienveillant', 'el Bondadoso']
 ] as const;
 
 const FORCEBRUT_QUALITIES = [
-	'du 75',
-	'du 33',
-	'de Dinoville',
-	'Enchanté',
-	'Magique',
-	'Rouge',
-	'Noir',
-	'Surdoué',
-	'Indigent',
-	'Surpuissant',
-	'Destructeur',
-	'Apocalyptique',
-	'2000',
-	'3000',
-	'Poilu',
-	'Acéré',
-	'en Acier',
-	'en Or',
-	'en Carton',
-	'vu à la Télé',
-	'Fantastique',
-	'Insignifiant',
-	'Inutile',
-	'Idiot',
-	'Périmé',
-	'Invisible'
+	['du 75', 'del 75'],
+	['du 33', 'del 33'],
+	['de Dinoville', 'de Dinovilla'],
+	['Enchanté', 'Encantado'],
+	['Magique', 'Mágico'],
+	['Rouge', 'Rojo'],
+	['Noir', 'Negro'],
+	['Surdoué', 'Superdotado'],
+	['Indigent', 'Indigente'],
+	['Surpuissant', 'Invencible'],
+	['Destructeur', 'Destructor'],
+	['Apocalyptique', 'Apocalíptico'],
+	['2000', '2000'],
+	['3000', '3000'],
+	['Poilu', 'Peludo'],
+	['Acéré', 'Afilado'],
+	['en Acier', 'de Acero'],
+	['en Or', 'de Oro'],
+	['en Carton', 'de Cartón'],
+	['vu à la Télé', 'de la Tele'],
+	['Fantastique', 'Fantástico'],
+	['Insignifiant', 'Insignificante'],
+	['Inutile', 'Inútil'],
+	['Idiot', 'Tonto'],
+	['Périmé', 'Caducado'],
+	['Invisible', 'Invisible']
 ] as const;
 
 function hashString(value: string): number {
@@ -70,12 +70,12 @@ function hashString(value: string): number {
 	return hash;
 }
 
-export function getForcebrutTournamentName(input: { name: string; display?: string; step?: number }) {
+export function getForcebrutTournamentName(input: { name: string; display?: string; step?: number }, locale: string) {
 	const seed = `${input.name}-${input.display ?? ''}-${input.step ?? 0}`;
 	const hash = hashString(seed);
-
-	const title = FORCEBRUT_TITLES[hash % FORCEBRUT_TITLES.length];
-	const quality = FORCEBRUT_QUALITIES[Math.floor(hash / FORCEBRUT_TITLES.length) % FORCEBRUT_QUALITIES.length];
+	const language = locale.toLowerCase().split('-')[0] === 'es' ? 1 : 0;
+	const title = FORCEBRUT_TITLES[hash % FORCEBRUT_TITLES.length][language];
+	const quality = FORCEBRUT_QUALITIES[Math.floor(hash / FORCEBRUT_TITLES.length) % FORCEBRUT_QUALITIES.length][language];
 
 	return `${input.name} ${title} ${quality}`;
 }

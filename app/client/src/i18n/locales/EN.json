@@ -1484,7 +1484,8 @@
 			"notEnoughIrma": "You must have a Potion of Irma to participate in the tournament.",
 			"notRegistered": "This Dinoz is not registered for the BrutForce Tournament.",
 			"wrongPlace": "Your Dinoz must be in BrutForce to participate in the tournament.",
-			"noOpponent": "No opponents are available for this level yet."
+			"noOpponent": "No opponents are available for this level yet.",
+			"opponentChanged": "Your opponent has changed. Reopen the tournament to continue."
 		},
 		"notEnoughGold": "You don't have enough gold.",
 		"wrongQuantity": "The requested quantity is invalid.",
