@@ -63,11 +63,15 @@ async function writeRun(tx: Tx, userId: string, sneak: Sneak, progression: numbe
 
 /** The infiltration this Dinoz may start where it stands, if any. */
 export async function availableSneak(userId: string, dinoz: { id: number; placeId: number; leaderId: number | null }) {
-	const sneak = Object.values(sneakList).find(s => s.enter === dinoz.placeId && isActive(s));
-	if (!sneak || dinoz.leaderId !== null) return null;
-	const { progress, run } = await readRun(prisma, userId, sneak.scenario);
-	if (progress.progression !== sneak.step) return null;
-	return { sneak, running: run?.dinozId === dinoz.id && run.key === sneak.key };
+	if (dinoz.leaderId !== null) return null;
+	// Several infiltrations can start at the same place (the Gate): the step of the scenario decides.
+	const here = Object.values(sneakList).filter(s => s.enter === dinoz.placeId && isActive(s));
+	for (const sneak of here) {
+		const { progress, run } = await readRun(prisma, userId, sneak.scenario);
+		if (progress.progression === sneak.step)
+			return { sneak, running: run?.dinozId === dinoz.id && run.key === sneak.key };
+	}
+	return null;
 }
 
 async function loadDinoz(tx: Tx, userId: string, dinozId: number) {

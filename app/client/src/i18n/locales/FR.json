@@ -9203,13 +9203,62 @@
 		"error": "Le parcours n'a pas pu être vérifié. Reprenez depuis le dernier point.",
 		"unavailable": "Aucune infiltration n'est disponible ici pour ce Dinoz.",
 		"names": {
-			"sneaka": "Première infiltration"
+			"sneaka": "Première infiltration",
+			"sneakb": "Infiltration d'apprenti",
+			"sneakc": "Infiltration standard",
+			"sneakd": "Infiltration avancé",
+			"sneake": "Infiltration relevé",
+			"sneakf": "Infiltration corsé",
+			"sneakg": "Infiltration épicé",
+			"sneakh": "Infiltration de maître"
 		},
 		"messages": {
 			"sneaka": {
 				"success": "Vous avez réussi à traverser le pont en déjouant la sécurité en place, Bravo ! Il vous est désormais possible de traverser le pont en toute tranquillité.",
 				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
 				"fightWon": "Ouf, sauvé ! Faut vraiment faire gaffe, ils ont pas l'air malins ces gardes mais quand même !!",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakb": {
+				"success": "Vous avez réussi à éviter la sécurité en place, Bravo ! Vous pouvez désormais aller à la cité Arboris plus facilement.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakc": {
+				"success": "Vous avez réussi à traverser la cité, vous pouvez désormais vous déplacer plus facilement.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakd": {
+				"success": "Vous vous approchez du bord d'île, là où l'eau du lac céleste se diffusent dans l'atmosphère. Vous pourrez revenir ici sans problème désormais.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneake": {
+				"success": "Bravo, vous avez réussi votre infiltration. Maintenant vous pouvez profiter du paysage pour faire un peu de tourisme ...",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakf": {
+				"success": "Vous avez trouvé le chemin menant vers les loitaines plaines enneigées. Vous pourrez y circuler librement désormais.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Mieux vaut continuer la route, il fait très froid par ici.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakg": {
+				"success": "Bravo, vous venez de traverser les plaines sans devenir congelé. Il vous faut maintenant traverser les bois givrés.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Un vent glacial souffle sur les plaines, mieux vaut ne pas rester planté là.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakh": {
+				"success": "La traversé des bois givrés fut difficile mais vous y êtes parvenu, il ne vous reste plus qu'à escalader le mont sacré.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Ces bois portent bien leur nom, si vous ne voulez pas rester congelé, il vaut mieux ne pas rester ici.",
 				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
 			}
 		}
