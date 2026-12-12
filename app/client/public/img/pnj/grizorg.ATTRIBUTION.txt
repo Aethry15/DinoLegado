@@ -1,3 +1,4 @@
 Grizorg portrait - Motion Twin (DinoRPG)
 Source: the original DinoRPG gazette banner of the Archdorogon's palace (SHA-256 1E97015D2552134FA092A884098459B1F811D87B75F680074E324F46BB618F2D), portrait box only.
 Original game art. The name printed at the bottom of the box was cropped out (top 74 x 74 px kept) and scaled back to 100 px, then encoded to WebP for the static portrait loader.
+Hurt variants (morg_hurt.webp, grizorg_hurt.webp, grizorg_dead.webp): the same portrait with blood marks painted over it at the owner's request, imitating the original 'hurt' frame (only blood on the face), because the animated SWF portraits are not available. grizorg_dead is grizorg_hurt darkened.

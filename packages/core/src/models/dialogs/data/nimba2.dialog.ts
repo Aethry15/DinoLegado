@@ -25,6 +25,8 @@ import type { DialogEffect } from '../dialogEffect.js';
  * - La fuga de Priranese (paso 24) es la infiltración `sneaki` (nivel 9).
  * - Don Fuego (`serrurier`), Huachi (`bodygard`) y el prisionero Arboris (`pin`) usan sus SWF originales.
  * - El retrato fijo de Grizorg (`img/pnj/grizorg.webp`) sale del banner original de la gaceta, sin el nombre impreso.
+ * - Sin los SWF de Morg y Grizorg, sus gestos «herido» y «muerto» son el retrato fijo con rastros de sangre pintados
+ *   encima (`morg_hurt`, `grizorg_hurt`, `grizorg_dead`), a petición del usuario.
  * - Las infiltraciones de las alcantarillas (paso 45) y del palacio (paso 47) son `sneakj` y `sneakk` (niveles 10 y 11).
  * - La escolta de Mandrágora (friend="mandra") es un aliado dentro del combate contra Grizorg transmutado.
  */
@@ -582,6 +584,8 @@ const BROC = (background: string): DialogPnj => ({ image: false, gfx: 'broc', fr
 const NURSE: DialogPnj = { image: false, gfx: 'infirmiere', frame: 'speak', background: '1' };
 /** Grizorg no tiene animación: retrato fijo `img/pnj/grizorg.webp` (del banner original de la gaceta). */
 const GRIZORG: DialogPnj = { image: true, gfx: 'grizorg', frame: 'speak', background: '1' };
+/** Grizorg herido: el mismo retrato con rastros de sangre en la cara (pintados a petición del usuario). */
+const GRIZORG_HURT: DialogPnj = { ...GRIZORG, frame: 'hurt', gfx: 'grizorg_hurt' };
 /** El original curaba por completo (heal="-1"); aquí la curación se limita a la vida máxima. */
 const FULL_HEAL: DialogEffect = { type: 'heal', amount: 100_000 };
 
@@ -1066,7 +1070,7 @@ export const nimba2MorgSummitDialog = defineDialog({
 		['begin', ['last'], { pnj: { frame: 'parti' } }],
 		['last', ['fight']],
 		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg2'], friends: [] }] }],
-		['fight_win', ['adieu'], { textId: 'garde', name: `${NAMES}.morg`, pnj: { frame: 'hurt' } }],
+		['fight_win', ['adieu'], { textId: 'garde', name: `${NAMES}.morg`, pnj: { frame: 'hurt', gfx: 'morg_hurt' } }],
 		['adieu', [], { ...FAST, pnj: { frame: 'parti' }, effects: [scenario(47)] }]
 	]),
 	links: links('morgSummit', [['last'], ['fight', 'fight', undefined, 'garde'], ['adieu']])
@@ -1090,7 +1094,17 @@ export const nimba2GrizorgFinalDialog = defineDialog({
 		['duel2', ['combat'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
 		// En el original, Mandrágora se une como escolta (friend="mandra") solo durante este combate.
 		['combat', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizo2'], friends: ['mandra'] }] }],
-		['combat_win', [], { ...FAST, textId: 'duel3', pnj: { frame: 'hurt' }, effects: [scenario(49)] }]
+		[
+			'combat_win',
+			[],
+			{
+				...FAST,
+				textId: 'duel3',
+				name: `${NAMES}.grizorg`,
+				pnj: { frame: 'hurt', gfx: 'grizorg_hurt' },
+				effects: [scenario(49)]
+			}
+		]
 	]),
 	links: links('grizorgFinal', [
 		['mandra'],
@@ -1107,7 +1121,7 @@ export const nimba2GrizorgHurtDialog = defineDialog({
 	name: `${NAMES}.grizorgName`,
 	cond: c('scenario(nimba2,49)'),
 	first: 'begin',
-	pnj: { ...GRIZORG, frame: 'hurt' },
+	pnj: GRIZORG_HURT,
 	phases: phases('grizorgHurt', [
 		['begin', ['lucet']],
 		['lucet', ['fight'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
@@ -1127,10 +1141,10 @@ export const nimba2EpilogueDialog = defineDialog({
 	pnj: MANDRA('serieuxbla', '8'),
 	phases: phases('epilogue', [
 		['begin', ['clair']],
-		['clair', ['sayo'], { name: `${NAMES}.grizorgName`, pnj: { ...GRIZORG, frame: 'hurt' } }],
+		['clair', ['sayo'], { name: `${NAMES}.grizorgName`, pnj: GRIZORG_HURT }],
 		['sayo', ['sad'], { name: `${NAMES}.pistache`, pnj: { ...PISTACHE_AT('6'), frame: 'sad' } }],
 		['sad', ['end'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
-		['end', ['pis'], { name: `${NAMES}.grizorgName`, pnj: { ...GRIZORG, frame: 'dead' } }],
+		['end', ['pis'], { name: `${NAMES}.grizorgName`, pnj: { ...GRIZORG, frame: 'dead', gfx: 'grizorg_dead' } }],
 		['pis', [], { ...FAST, name: `${NAMES}.mandragore`, pnj: MANDRA('serieux', '8'), effects: [scenario(51)] }]
 	]),
 	links: links('epilogue', [['clair'], ['sayo'], ['sad'], ['end'], ['pis']])
