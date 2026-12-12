@@ -923,11 +923,15 @@ export function transpileFight(
 					return;
 				}
 				// Announce the skill
-				history.push({
-					action: DinoAction.ANNOUNCE,
-					fid: step.fid,
-					message: resolveSkillName(step.skill, t)
-				});
+				// Algunas habilidades de jefe no tienen nombre en el original (p. ej. la de Grizorg): no se anuncian.
+				const skillName = resolveSkillName(step.skill, t);
+				if (skillName) {
+					history.push({
+						action: DinoAction.ANNOUNCE,
+						fid: step.fid,
+						message: skillName
+					});
+				}
 				// Update the energy
 				setFighterEnergy(myFighter, myFighter.energy - getSkillEnergy(step.skill));
 				history.push({

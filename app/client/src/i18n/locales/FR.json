@@ -2099,7 +2099,8 @@
 			"Boom": "Boum",
 			"LastBreath": "Dernier souffle",
 			"Untouchable": "Intangibilité",
-			"HealGroup": "Soin de groupe"
+			"HealGroup": "Soin de groupe",
+			"Grizou": ""
 		},
 		"description": {
 			"GriffesEnflammees": "Augmente la puissance de tous les **assauts** de Feu de 7",
@@ -2685,7 +2686,8 @@
 			"box_rare": "Boîte rare",
 			"box_epic": "Boîte épique",
 			"box_legendary": "Boîte légendaire",
-			"undefined": "Inconnu"
+			"undefined": "Inconnu",
+			"sage_point": "Point de Sagesse"
 		},
 		"description": {
 			"gold": "{quantity} pièces d'or.",
@@ -2823,7 +2825,8 @@
 			"box_epic": "Cette magnifique boîte semble contenir quelque chose d'extraordinaire.",
 			"box_legendary": "Cette boîte légendaire contiendrait-elle une légende ?",
 			"empty": "Il n'y a aucun objet dans cette case.",
-			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence."
+			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence.",
+			"sage_point": "S'obtient en rendant service aux habitants de la cité Dorogon. Avec 5 points, les gardes vous laissent demander audience à l'Archidorogon."
 		},
 		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
 		"scaleDischargedNotice": "//Cet objet est actuellement déchargé. Il se rechargera automatiquement à minuit.//",
@@ -3949,7 +3952,9 @@
 			"lucet": "Lucette",
 			"vener3": "Le Vénérable",
 			"morg": "Morg",
-			"gang4": "Don Fuego"
+			"gang4": "Don Fuego",
+			"grizou": "Grizorg",
+			"dorou": "Chef Dorogon"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -6283,7 +6288,12 @@
 				"huachi": "Budy garde",
 				"fuego": "Don Fuego",
 				"dots": "...",
-				"pistache": "Pistache"
+				"pistache": "Pistache",
+				"grizorg": "Archidorogon Grizorg",
+				"annaTomie": "Anna Tomie",
+				"freze": "Freze",
+				"paum": "Paum",
+				"nox": "Nox"
 			},
 			"port": {
 				"dialog": {
@@ -7280,6 +7290,279 @@
 					"oufyou": "....",
 					"ouf": "......(j'ai mal à la tête)",
 					"enavant": "Bon, ben, en avant alors ?"
+				}
+			},
+			"n2_pistacheCity": {
+				"dialog": {
+					"begin": "Vous découvrez enfin la ville Dorogon dans toute sa splendeur. Vous êtes éblouï par la magnificence des architectures. Les habitants de la ville vous regarde avec amusement, ils ne semblent pas hostiles...",
+					"regles": "Et encore tu n'as pas tout vu ! Hihihi. Bien, il est temps que je t'explique les règles du jeu.",
+					"point": "Et oui, si tu veux rencontrer l'Archidorogon, il va te falloir gagner *des points de sagesse* !\n\nTu comprendras que tout le monde ne peut obtenir une audience dans le palais, le temps de l'Archidorogon est précieux. Moi-même, je ne vois pas souvent mon père, et depuis que Tonton Mandra est sur l'île, il est nerveux...\n\nJe ne comprends pas vraiment, il fut un temps où ils étaient amis.\n\nEnfin...",
+					"boulot": "Exactement, il faudra que tu gagnes tes points en rendant service aux habitants de la ville. Chaque points gagnés te rapprochera du palais.\n\nVa, discute avec les habitants, et découvre ce qui pourrait leur faire plaisir.",
+					"service": "Quels services étranges allez vous devoir accomplir..."
+				},
+				"choice": {
+					"regles": "C'est impressionnant !",
+					"point": "Les règles ?",
+					"boulot": "Des points de sagesse ?",
+					"service": "En avant !"
+				}
+			},
+			"n2_pistacheRules": {
+				"dialog": {
+					"begin": "Tu as pu faire connaissance avec une partie des habitants de la ville ?\n\nTu t'apercevras qu'il ont tous des envies ou des petits plaisirs cachés. Si tu arrives à les contenter, tu gagneras 4 points de sagesse.",
+					"alors": "Il y a de cela quatre lunes, il n'en fallait que quatre, mais maintenant il en faut cinq, tu aurais dû venir plus tôt ! Hihihihi...",
+					"fioup": "Vous voilà prêt à conquérir le coeur des Dorogons !"
+				},
+				"choice": {
+					"alors": "Combien de points dois-je collecter ?",
+					"fioup": "Super..."
+				}
+			},
+			"n2_pistacheLast": {
+				"dialog": {
+					"begin": "Félicitation, tu as réussi à obtenir quatre points de sagesse, mais le dernier va être particulièrement difficile à obtenir !",
+					"amoi": "C'est moi qui possède le dernier point que tu dois obtenir ! Il va falloir que tu te plies à toutes mes volontés, ça tombe bien je voulais aller faire le tour du monde ! Grâce à toi, je n'aurai pas peur d'aller par mont et par vaux, tu me protégeras pendant tout mon voyage, d'abord on fera le royaume de Dinoville, il paraît qu'il y a une université à cet endroit. Bien sûr, à côté de celle de l'île, elle doit être misérable, mais c'est déjà pas mal. Il faudra que tu ailles toi aussi y jeter un oeil, elle a l'autre extremité de l'île, mais mon père l'a fermé aux visiteurs, c'est triste. Donc je disais bien évidemment que je connais la surface par coeur, mais je veux voir de mes yeux, les vastes plaines de Dinoland ! Tu ne t'en rends pas compte, mais on a vite fait le tour de l'île.",
+					"mer": "Donc après avoir fait le Royaume de Dinoville, On ira au îles atlantéinés, depuis la chute de l'île de jazz, tout a été modifié, hors les livres d'autrefois ne mentionnent pas les changements qui ont eu lieu là-bas ! Et il y a la forêt de Grumhel, j'irai bien me recueillir sur la tombe de mon ancêtre ! J'aimerais aller aux steppes, mais il paraît que l'endroit dont on ne doit pas parler se trouve non loin. Ca me fait un peu peur, il existe tellement d'histoire à propos de Caushemesh, mon père est d'ailleurs un peu paranoïaque à ce sujet, mais bon moi, tant que je le vois pas, je le crois pas vraiment. Et toi, tu en penses quoi ?",
+					"tg": "C'est pas bon ça, il te faut une infusion de flauréole et hop ça passe immédiatement. Donc pour en revenir à ce petit service, on finira par aller voir ven-ven, ça fait longtemps que je ne l'ai pas vu ! Et c'est important de garder contact avec la famille, parce qu'on sait jamais ce qu'il peut se passer, un petit croche-patte innocent, et hop on tombe de l'île, d'ailleurs, il paraît que c'est ce qui lui est arrivé, c'est un peu bête, il aurait pu revenir. Il doit y avoir autre chose, enfin ça ne me regarde pas.",
+					"tantpis": "COOOLL, je n'osais te le demander, en fait, j'allais te donner mon point en cadeau pour me supporter depuis qu'on est ensemble, mais je veux bien aller à la surface ! Merci encore, t'es un super pote !",
+					"sigh": "Vous voilà parti pour la surface pour satisfaire le petit pistache, enfin, vous ne pouvez rien lui refuser de toute façon."
+				},
+				"choice": {
+					"amoi": "A ce point là ?",
+					"mer": "(Quelle pipellette...)",
+					"tg": "Que j'ai mal à la tête...",
+					"tantpis": "Et si je t'emmenais juste voir le vénérable ?",
+					"sigh": "(J'ai perdu une occasion de me taire.)"
+				}
+			},
+			"n2_venerPistache": {
+				"dialog": {
+					"tiens": "Tiens, comment vas-tu depuis tout ce temps ? Tu n'as pas grandi d'un centimètre dis moi.",
+					"ouep": "Dis donc, toi par contre, tu es gigantesque, tu as faillis me coller une frousse d'enfer, on a pas idée de se présenter comme ça devant ses amis, non mais je vous jure, et puis d'abord pourquoi tu es aussi grand ? Enfin, au moins je t'ai reconnu, tu me diras, tu dois être le seul dorogon dans les parages, donc je ne me mouillais pas trop, mais quand même, ça me fait plaisir de te revoir !",
+					"pfff": "Argh, mes blessures se réouvrent, vite un elixir de vie...",
+					"grizou": "Mbouah, c'était une blague... Si je suis si grand, c'est que je ne parviens plus à revenir à ma taille normale... Groumph, et plus sérieusement, que devient l'Archidorogon...?",
+					"away": "Je ne le vois plus du tout si tu veux tout savoir, depuis la mort de ton grand-père, il a complétement changé. Il ne reçoit plus personne, se méfie de quiconque ose lui adresser la parole, je suis d'ailleurs logé à la même enseigne.",
+					"autre": "Je ne l'ai pas vu depuis quelques temps déjà, il doit être très occupé par ses nouvelles fonctions.\n\nD'ailleurs, je me demande encore pourquoi il est devenu le nouvel Archidorogon ? Mandragore n'était pas celui qui était prédestiné ? Toi, tu seras un grand Archidorogon quand l'heure viendra ! On instituera des jeux obligatoires, et une fontaîne de chocolat au sommet de l'île, pour qu'il y est de la pluie de chocolat ! Ca sera plus amusant que d'interdir le contact avec les gens de la surface........\n\n....Heum...., GrouuuuuAAAARGGGG, tu n'as rien entendu maître Dinoz, c'est compris ?",
+					"haoue": "Moi ? Archidorogon, je ne suis que l'ombre de mon grand-père.\n\nEn ce qui concerne Mandragore, je ne sais pas ce qu'il s'est passé entre lui et Grizorg, il a décidé de son propre chef de partir de Nimbao.",
+					"salut": "Et toi, pourquoi tu es parti ? Certains disent que tu es tombé tout seul en regardant la surface et que tu n'as jamais pu remonter !\n\nJe sais bien que ce genre de choses pourrait très bien m'arriver, mais pas toi... Si ?",
+					"bientot": "Bien sûr que non, mais ton père ne me veut pas que du bien, plusieurs soldats de sa garde ont tenté d'en finir avec moi.\n\nDepuis que je me suis exilé au même titre que les deux arboris qui m'ont accompagnés, je dois vivre caché, loin de la vue des habitants de l'île.",
+					"fin": "Je suis d'accord, je vais de ce pas aller voir mon père avec toi, je veux en savoir plus.\n\nTiens prend le dernier point de sagesse, tu pourras avoir une audience avec lui !",
+					"finish": "Vous décidez de partir pour le palais de l'Archidorogon, il est temps d'éclaircir les choses !"
+				},
+				"choice": {
+					"tiens": "Je vous ai amené Pistache !",
+					"ouep": "...",
+					"pfff": "(Sigh...)",
+					"grizou": "Tout va bien ?",
+					"away": "(écouter en silence)",
+					"autre": "(continuer l'écoute)",
+					"haoue": "Bien sûr !",
+					"salut": "(...)",
+					"bientot": "(haha)",
+					"fin": "Il faut aller voir Grizorg !",
+					"finish": "Merci !"
+				}
+			},
+			"n2_summit": {
+				"dialog": {
+					"begin": "Parfait, nous voilà sur le chemin vers le palais.\n\nSi tu continues tout droit, tu pourras entrer dans le palais, j'ai prévenu les gardes en leur montrant tes points de sagesse. Mon père devrait te recevoir, il te faut aller jusqu'à la salle du trône.\n\nEssaie de lui poser toutes les questions que tu veux lui demander rapidement, tu ne devrais pas le revoir de sitôt, même en obtenant de nouveaux points de sagesse, il ne reçoit jamais deux fois la même personne.",
+					"palais": "Vous vous dirigez vers le palais en attendant votre audience, avez vous fait le compte des questions que vous avez à lui poser ? Une fois arrivé, vous donnez les 5 points de sagesse aux gardes qui vous laisse pénétrer dans le palais."
+				},
+				"choice": {
+					"palais": "Très bien !"
+				}
+			},
+			"n2_grizorg": {
+				"dialog": {
+					"begin": "Vous voilà enfin face à Grizorg, vous êtes complètement paralysé devant la puissance et la majesté du Dorogon. Mais il vous faut prendre votre courage à deux mains et en finir une bonne fois pour toute.",
+					"yo1": "Ni un regard, ni une parole. L'Archidorogon semble complètement désintéressé.",
+					"yo2": "Voilà donc l'apprenti maître qui sème le trouble sur mon île...\n\nTu as aussi battu mon chef de troupe...\n\nEnfin, il ne sait jamais s'arrêter quand il faut, j'imagine qu'il l'avait mérité...\n\nBien, que puis-je faire pour toi ?",
+					"pistache": "Père !\n\nNous venons devant toi pour te demander des explications au sujet de l'exil de Ven-ven et de Mandragore !",
+					"stop": "Comment oses-tu parler alors que je ne t'en ai pas donné la permission !\n\nJe n'ai rien à dire concernant Mandragore, ce traître est parti, je ne veux plus en entendre parler.",
+					"non": "Les humains sont d'ailleurs interdits sur l'île, je supporte déjà péniblement les Arboris, je ne tiens pas à ce que mon île devienne un parc à dinoz !\n\nCeux qui osent fouler les terres sacrées sont trop nombreux, je vais de ce pas y remedier !",
+					"fight": "_(FLASH)_Voilà qui devrait vous remettre les idées en place, vous n'êtes plus le bienvenue sur l'île.",
+					"ouille": "Vous êtes projeté dans le vide, l'île de Nimbao devient lointaine à mesure que votre chute vous rapproche de la surface ! _(VRAMMM)_ Tout devient noir................................",
+					"ouille2": "Vous êtes projeté dans le vide, l'île de Nimbao devient lointaine à mesure que votre chute vous rapproche de la surface ! _(VRAMMM)_ Tout devient noir................................"
+				},
+				"choice": {
+					"yo1": "Euh, salut !",
+					"yo2": "Majesté l'Archidorogon !",
+					"pistache": "Et bien...",
+					"stop": "En fait... j'avais aussi d'autres questions...",
+					"non": "Mais...",
+					"fight": "C'est sûr, vous avez raison...Hum... Haaa, non pas ça !",
+					"ouille": "Noonnnnn...Haaaaaa...",
+					"ouille2": "Noonnnnn...Haaaaaa..."
+				}
+			},
+			"n2_clinicPistache": {
+				"dialog": {
+					"begin": "Tu te réveilles enfin !\n\nJ'ai eu peur à un moment de ne plus pouvoir te parler.\n\nTu peux parler à l'infirmière, elle s'occupe de toi depuis que je t'ai trouvé."
+				},
+				"choice": {}
+			},
+			"n2_clinicNurse": {
+				"dialog": {
+					"ouch": "La semaine dernière peut-être, mais ce charmant petit Dorogon vous a amené ici il y a trois jours après vous avoir trouvé sur la plage.\n\nVous étiez échoué près de l'Ile Waïkiki, visiblement vous avez été projeté par une force prodigieuse d'une hauteur considérable...\n\nVous avez échappé à une fin funeste de peu...",
+					"blabla": "Tu m'as fait peur !\n\nAprès ton combat, mon père a libéré une force incroyable, et tu as été éjecté de l'île !\n\nHeureusement, j'ai pu te soigner juste avant sinon tu n'aurais pas résisté à la chute.\n\nJe n'approuve absolument pas son comportement, ce n'est plus le même père que j'ai vu à ce moment là ! Il faut absolument retourner sur l'île !",
+					"quoi": "Fini de se reposer, il est temps de repartir à l'aventure ! Les soins prodigués par Anna Tomie pendant votre convalescence vous ont remis sur pied !"
+				},
+				"choice": {
+					"ouch": "Je n'étais pas face à Grizorg deux secondes auparavant ?",
+					"blabla": "Mince, je ne me souviens de rien...",
+					"quoi": "Je suis d'accord."
+				}
+			},
+			"n2_dnvPistache": {
+				"dialog": {
+					"begin": "Tu te réveilles enfin !\n\nJ'ai eu peur à un moment de ne plus pouvoir te parler.\n\nTu peux parler à l'infirmière, elle s'occupe de toi depuis que je t'ai trouvé."
+				},
+				"choice": {}
+			},
+			"n2_dnvNurse": {
+				"dialog": {
+					"begin": "Vous ouvrez enfin les yeux, vous vous trouvez à Dinoville... Anna tomie et Pistache sont autour de vous...",
+					"ouch": "La semaine dernière peut-être, mais ce charmant petit Dorogon vous a amené ici il y a trois jours après vous avoir trouvé sur la plage.\n\nVous étiez échoué près de l'Ile Waïkiki, visiblement vous avez été projeté par une force prodigieuse d'une hauteur considérable...\n\nVous avez échappé à une fin funeste de peu...",
+					"blabla": "Tu m'as fait peur !\n\nAprès ton combat, mon père a libéré une force incroyable, et tu as été éjecté de l'île !\n\nHeureusement, j'ai pu te soigner juste avant sinon tu n'aurais pas résisté à la chute.\n\nJe n'approuve absolument pas son comportement, ce n'est plus le même père que j'ai vu à ce moment là ! Il faut absolument retourner sur l'île !",
+					"quoi": "Fini de se reposer, il est temps de repartir à l'aventure ! Les soins prodigués par Anna Tomie pendant votre convalescence vous ont remis sur pied !"
+				},
+				"choice": {
+					"ouch": "Je n'étais pas face à Grizorg deux secondes auparavant ?",
+					"blabla": "Mince, je ne me souviens de rien...",
+					"quoi": "Je suis d'accord."
+				}
+			},
+			"n2_brocRuins": {
+				"dialog": {
+					"begin": "L'atelier de Broc est complétement détruit. Le Flying Brocky n'est plus qu'une ruine !",
+					"flying": "Je ne sais pas trop, j'étais parti faire un tour important à la taverne du port quand c'est arrivé...\n\nJe vais mettre un temps fou à tout reconstruire, et mon Flying Brocky est complétement pulvérisé.",
+					"qui": "En tous cas, je suis content de ne pas avoir été là à ce moment, je ne serai probablement pas en train de te parler dans le cas contraire...",
+					"griz": "Bien sûr, la vie est trop courte pour se prendre la tête sur ces choses matérielles !\n\nJe vais tout reprendre à zéro, ce sera encore mieux qu'avant, tu verras mon Flying Brocky 6 sera immortel !\n\nEnfin en attendant, je ne peux plus te conduire sur l'île. Je suis vraiment désolé.",
+					"cho": "Il vous faut trouver un autre moyen de retourner sur l'île. Qui pourrait vous aider, Mandragore ? Il est introuvable, qui pourait avoir des informations à son sujet..."
+				},
+				"choice": {
+					"flying": "Que s'est il passé ?",
+					"qui": "Mais qui a pu faire ça ?",
+					"griz": "Tu es du genre à positiver toi non ?",
+					"cho": "C'est encore un coup de Grizorg..."
+				}
+			},
+			"n2_bobTower": {
+				"dialog": {
+					"mandra": "Il a dû se passer des choses depuis notre dernière rencontre, je te sens plus déterminé que jamais !\n\nJ'ai bien des nouvelles de mon maître, il m'a tenu informé de ta libération de la prison et de ta rencontre avec Pistache.\n\nIl m'a ensuite dit qu'il retournerait sur l'île afin de rencontrer les vieux sages Dorogons.\n\nIls se trouvent de l'autre côté de Nimbao, dans le grand observatoire...\n\nDès que tu seras près, tu dois le rejoindre là bas !",
+					"tour": "J'ai appris que tu avais perdu ton moyen de locomotion pour aller sur l'île.\n\nElle se trouve juste au dessus du Grand Tout Chaud à l'heure actuelle, et elle n'est pas prête d'en bouger. Il faudrait trouver un moyen de monter jusqu'aux nuages et accéder à Nimbao.",
+					"oui": "Oui, une tour, bien joué, tu as trouvé la solution, il faut construire une tour à Fosselave !\n\nUne tour tellement grande qu'elle te conduira directement sur Nimbao !\n\nJe savais que tu trouverais de toi-même la solution !",
+					"impo": "Je suis sûr qu'en demandant aux membres de ton clan, tu pourras construire un édifice qui percera les nuages !\n\nBroc fera un excellent architecte ! Va le voir, je suis sûr qu'il acceptera de diriger la construction de cette tour !\n\nBon courage maître Dinoz !",
+					"go": "Il vous faut convaincre Broc de devenir l'artisan en chef de la construction de la tour vers Nimbao !"
+				},
+				"choice": {
+					"mandra": "Je dois absolument retrouver Mandragore !",
+					"tour": "Comment faire ?",
+					"oui": "Haha, une tour gigantesque ! Ce serait bien !",
+					"impo": "Mais c'était une blague ! Comment vais-je faire ?",
+					"go": "Soyons fou !"
+				}
+			},
+			"n2_brocTower": {
+				"dialog": {
+					"begin": "Broc est déjà à l'ouvrage, en train de récupérer des pièces à l'intérieur de son vieux Brocky.",
+					"tour": "Une tour ?\n\nTu veux remplacer mon Superbe Flying Brocky par une tour ?\n\n.................\n\nSuper idée !\n\nTu veux la construire sur le Grand Tout Chaud ?\n\nTrès bien, je t'attendrais près du repaire du Vénérable, l'espace est dégagé dans cet endroit !\n\nJe vais préparer tous les plans et commencer à me préparer pour cette oeuvre ! Réunis tout tes amis, on va avoir du pain sur la planche !"
+				},
+				"choice": {
+					"tour": "Veux tu m'aider à construire une tour ?"
+				}
+			},
+			"n2_towerSite": {
+				"dialog": {
+					"begin": "Nous ferons le chantier ici ! La tour de Karinbao se dressera à cet endroit !\n\nElle dépassera les nuages, et nous pourrons aller à coup sûr sur l'île céleste, au contraire de mon pauvre Flying Brocky qui n'était pas le plus performant des avions.",
+					"tour": "Allez, retroussons nous les manches pour construire cette tour !",
+					"pist": "Je te laisse construire cette tour ! Je vais rejoindre Mandragore à l'observatoire.\n\nJe vais tout lui raconter en attendant ton retour.",
+					"here": "Il faut construire cette tour pour atteindre à nouveau l'île Céleste de Nimbao. La tâche sera longue, mais grâce à tous les maîtres Dinoz parcourant les terres de Dinoland, il sera possible de la construire au plus vite. Bon courage à vous !"
+				},
+				"choice": {
+					"tour": "Il nous aura rendu beaucoup de service !",
+					"pist": "Au boulot !",
+					"here": "On se retrouve là-haut !"
+				}
+			},
+			"n2_towerDone": {
+				"dialog": {
+					"begin": "Bravo à toi et tous tes amis maîtres dinoz ! Tu as réussi à construire cette superbe tour qui te conduira vers l'île Céleste sans aucun problème maintenant !",
+					"bravo": "Je te laisse maintenant rejoindre les hauteurs de Dinoland, je vais retourner à mon atelier pour reconstruire un tout nouveau Flying Brocky !\n\nPrépare toi à en prendre plein les yeux.\n\nA bientôt !",
+					"merci": "Il est temps de rejoindre Mandragore sur l'île. La tour a été construite de manière à ce que vous arriviez de l'autre côté de l'île, près de l'observatoire où vous attend Mandragore. En avant !"
+				},
+				"choice": {
+					"bravo": "Voilà une bonne chose de faite.",
+					"merci": "Merci pour tout !"
+				}
+			},
+			"n2_freze": {
+				"dialog": {
+					"begin": "Une femme Dorogon vous fait face, elle est très élégante et semble très raffinée. Il va être difficile de l'aborder comme si de rien n'était.",
+					"mlle": "Enchanté, jeune éleveur d'animaux domesticables.\n\nIl devient rare de croiser des étrangers au sein de notre belle cité, je vois que Monseigneur Pistache vous accompagne.\n\nJe suis soulagée de l'apprendre, j'aurai eu horreur de devoir vous dénoncer aux gardes de la ville.",
+					"mlle2": "Bonjour, jeune éleveur d'animaux domesticables.\n\nIl devient rare de croiser des étrangers au sein de notre belle cité, je vois que Monseigneur Pistache vous accompagne.\n\nFaîtes une agréable visite dans notre magnifique cité, et enivrez vous de la pureté de l'air qui traversent les rues. Que votre voyage soit le plus apaisant possible.",
+					"gift": "Un cadeau ?\n\nQuelle idée merveilleuse, il y a longtemps que l'on ne m'en avait pas donné un. Si je devais choisir une petite attention, je choisirai volontièrement une corne de chocolat ! Mais je n'aime que le chocolat de grande qualité et l'originalité de la présentation compte beaucoup pour moi.",
+					"gift2": "Et bien, vous voyez, il y a ce Dorogon, mais il ne fait absolument pas attention à moi... J'aimerais attirer son regard, mais je ne trouve pas le moyen...",
+					"nogot": "Ces yeux brille de mille feux en pensant à cette gourmandise. N'allez surtout pas la décevoir, vous pourriez le regretter.",
+					"got": "Je vous remercie mon jeune ami, il y a fort longtemps que je n'avais goûté cette flaveur.\n\nVous avez de la chance habitant de la surface de pouvoir profiter de tous les bienfaits de la nature à votre disposition. Je suis parfois un peu jalouse de votre liberté.\n\nPour vous remercier, je vous donne un point de sagesse !",
+					"ouech": "Vous vous éloignez de Freze, un mot de travers aurait pu vous coûter la vie, n'oublions pas que c'est une Dorogon...!",
+					"tx": "Votre premier point de sagesse vous revient de droit ! Plus que quatre restants pour rencontrer l'Archidorogon.",
+					"parfum": "Excellente idée, en mélangeant les effluves que j'ai en réserve avec une énergie eau, Je devrais pouvoir concocter une fragrance qui devrait enivrer n'importe quel Dorogon !",
+					"noget2": "Freze attend avec impatience son énergie eau. Est il aussi facile d'attirer l'attention sur soi ? Ce n'est pas vraiment votre problème.",
+					"get2": "Je vous remercie mon jeune ami, grâce à vous, je devrais attirer son attention sans problème, lui qui ne parle que de Caushemesh, je devrais pouvoir lui faire changer de pensée.\n\nPour vous remercier, je vous donne un nouveau point de sagesse !",
+					"tx2": "Votre quatrième point de sagesse vous revient de droit ! Qui pourrait vous procurer le dernier point manquant ?"
+				},
+				"choice": {
+					"mlle": "Enchanté Mademoiselle.",
+					"mlle2": "Bonjour Mademoiselle.",
+					"ouech": "Merci bien, au plaisir de vous revoir.",
+					"gift": "Se pourrait-il qu'une chose vous fasse plaisir ?",
+					"gift2": "Vous avez besoin de moi ?",
+					"nogot": "Je vous apporte ça immédiatement !",
+					"got": "J'ai du chocolat !",
+					"tx": "Merci bien gente dame !",
+					"parfum": "Si vous portiez un parfum qui lui plaisait ?",
+					"noget2": "Je vais vous chercher une énergie eau tout de suite !",
+					"get2": "J'ai une énergie eau !",
+					"tx2": "Merci ! (Pauvre Paum, il a un concurrent de taille.)"
+				}
+			},
+			"n2_paum": {
+				"dialog": {
+					"begin": "Un dorogon vous fait face. Bien que plus grand qu'un homme ou un Arboris ordinaire, il semble plus petit que ces congénères. Il semble vouloir vous parler.",
+					"salut": "Bonjour, jeune apprenti éleveur.\n\nIl y a fort longtemps que nous n'avions pas vu un de tes semblables à Nimbao.\n\nJe vois que Monseigneur Pistache aime s'entourer des créatures les plus étonnantes.",
+					"derien": "Vous vous éloignez de Paum, il ne semble plus faire attention à vous. Chaque habitant mene sa vie tranquillement dans les alentours de la cité supérieure.",
+					"service": "Tu veux me rendre un service ?\n\nTon servant est bien intriguant Pistache, j'accepte avec plaisir cette proposition. Je te donnerai un point de sagesse si tu me fais parvenir un bouquet de fleurs avec des espèces de la surface. Je suis sûr d'être original avec un bouquet comme ça.",
+					"fdon": "Sadiquaes, Orchidées, quelle bonne idée !\n\nMais il n'est pas assez complet pour le moment, il m'en faut plus pour épater la galerie.\n\nJ'attend le reste avec impatience !",
+					"don": "Des Sadiquaes, et des Orchidées quelle bonne idée, ce bouquet sera merveilleux.\n\nJe suis sûr de conquérir son coeur avec ce bouquet s'il était composé plus de Flauréoles, une trentaine irait bien j'en suis sûr !\n\nJ'attend que tu me donnes ça avec impatience !",
+					"trente": "Hahaha, ne t'inquiète pas j'ai déjà toutes les Flauréoles dont j'ai besoin. Tu as bien mérité ton point de sagesse !\n\nJe n'ai plus qu'à prendre mon courage à deux mains et aller la voir !",
+					"nodon": "Il vous faut une fleur spéciale pour gagner la confiance du Dorogon.",
+					"job": "Votre deuxième point de sagesse est dans la poche ! Plus que trois !"
+				},
+				"choice": {
+					"salut": "Bonjour, maître Dorogon.",
+					"derien": "(Qui est étonnant ?)",
+					"service": "Je peux vous rendre un service ?",
+					"fdon": "Voici de quoi faire un beau bouquet !",
+					"don": "Voici de quoi faire un beau bouquet !",
+					"nodon": "Je reviendrai avec des fleurs de la surface !",
+					"trente": "(30 Flauréoles....?)",
+					"job": "Merci beaucoup !"
+				}
+			},
+			"n2_nox": {
+				"dialog": {
+					"begin": "Un Dorogon imposant vous fait face. Plus grand, plus fort que les autres habitants, il vous toise introspectivement.",
+					"ramolo": "Je suis toujours à la recherche d'un combattant d'élite pour tester ma force.\n\nNous nous devons d'être les plus puissants de ce monde, l'invasion de Caushemesh arrivera tôt ou tard, il faut être prêt !\n\nPistache, si tu ne fais pas d'effort, tu seras faible toute ta vie. Il faut être fort, si tu veux un jour surpasser ton père et devenir un Archidorogon digne de ce nom !",
+					"ok": "Vous vous éloignez, ce Dorogon à la différence des autres est plus agressif. Mieux vaut ne pas lui chercher des histoires.",
+					"baston": "Félicitation, tu as réussi à me mettre un genou à terre.\n\nPeut-être que vous autres, habitant de la surface pourriez résister quelques temps contre les hordes Caushemeshennes. Heureusement, nous ne tarderons pas à arriver pour vous débarrasser de cette engeance.\n\nDans tous les cas, tu as bien mérité un point de sagesse.",
+					"bravo": "Vous vous éloignez du Dorogon, visiblement il ne porte par les Caushemeshens dans son coeur. La situation est elle aussi critique qu'elle en a l'air ? Vous avez maintenant 3 points de sagesse, il ne vous en manque que 2 !"
+				},
+				"choice": {
+					"ramolo": "Bonjour Maître Dorogon.",
+					"ok": "(Pistache, Archidorogon ? haha...)",
+					"baston": "Je peux essayer de tester votre force !",
+					"bravo": "Merci beaucoup !"
 				}
 			}
 		}
