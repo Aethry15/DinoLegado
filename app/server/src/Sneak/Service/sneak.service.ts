@@ -118,11 +118,16 @@ export function startSneak(userId: string, dinozId: number, key: string) {
 	});
 }
 
-/** The run of this Dinoz, to resume it after a fight or a reload. */
+/**
+ * The run of this Dinoz, to resume it after a fight or a reload. A run left over from an earlier step of
+ * the scenario (the levels of one quest share the same saved slot) is not resumed.
+ */
 export async function readSneak(userId: string, dinozId: number) {
 	for (const sneak of Object.values(sneakList)) {
-		const { run } = await readRun(prisma, userId, sneak.scenario);
-		if (run?.dinozId === dinozId && run.key === sneak.key) return { sneak: run.key, checkpoint: run.checkpoint };
+		if (!isActive(sneak)) continue;
+		const { progress, run } = await readRun(prisma, userId, sneak.scenario);
+		if (run?.dinozId === dinozId && run.key === sneak.key && progress.progression === sneak.step)
+			return { sneak: run.key, checkpoint: run.checkpoint };
 	}
 	return null;
 }

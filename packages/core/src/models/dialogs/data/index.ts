@@ -60,6 +60,7 @@ import {
 	monislMayincaDialog
 } from './monislResearch.dialog.js';
 import { monislWarDialogs } from './monislWar.dialog.js';
+import { nimba2Dialogs } from './nimba2.dialog.js';
 import { nimbaoDialogs } from './nimbao.dialog.js';
 import { padamoineDialog } from './padamoine.dialog.js';
 import { papyJoeDialog } from './papy.dialog.js';
@@ -208,5 +209,7 @@ export const dialogDefinitions = [
 	yakuziTotemWaitDialog,
 	yakuziTotemEggsDialog,
 	// Búsqueda de Nimbao, parte 1
-	...nimbaoDialogs
+	...nimbaoDialogs,
+	// Segunda búsqueda de Nimbao (nimba2)
+	...nimba2Dialogs
 ];

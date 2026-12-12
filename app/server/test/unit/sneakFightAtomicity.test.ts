@@ -2,7 +2,7 @@ import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import { sneakList } from '@dinorpg/core/models/sneak/sneakList.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { caughtInSneak } from '../../src/Sneak/Service/sneak.service.js';
+import { caughtInSneak, readSneak } from '../../src/Sneak/Service/sneak.service.js';
 
 const mocks = vi.hoisted(() => ({
 	replay: vi.fn(),
@@ -87,5 +87,11 @@ describe('Nimbao guard fight settlement', () => {
 		mocks.readProgress.mockResolvedValue({ ...progress, progression: sneak.step + 1 });
 		await expect(caughtInSneak(userId, dinozId, attempt)).rejects.toThrow('No infiltration in progress');
 		expect(mocks.reward).not.toHaveBeenCalled();
+	});
+
+	it('only resumes the saved infiltration for the current story step', async () => {
+		await expect(readSneak(userId, dinozId)).resolves.toEqual({ sneak: sneak.key, checkpoint: {} });
+		mocks.readProgress.mockResolvedValue({ ...progress, progression: sneak.step + 1 });
+		await expect(readSneak(userId, dinozId)).resolves.toBeNull();
 	});
 });

@@ -9,6 +9,8 @@ Distribution sources recorded for this integration:
 - Dialogue and scenario data: Motion Twin's DinoRPG XML. Adapted to DinoLegado's dialogue, combat and scenario systems by Fabricio and the DinoLegado contributors.
 - Infiltration levels: original level data from the Infiltrations directory of Eternal Twin's dinorpg-extra. Converted to TypeScript level data. The accompanying tiles_sneak.png is unchanged.
 - NPC artwork: broc.swf, boulo.swf, chen.swf, mandragore.swf and oldbot.swf from the historical SWF collection in Eternal Twin's dinorpg-extra. Morg's portrait was converted from JPEG to WebP.
+- The Discovery of Quetzu: Motion Twin dialogue data from nimbao2.xml and filou.xml, with adaptations by Fabricio and the DinoLegado contributors. Infiltrations 9–11 were converted to TypeScript using the archived levels and their original tilesets (tiles_sneak_2.png and tiles_sneak_3.png).
+- Additional NPC artwork from the historical SWF collection: bodygard.swf, freze.swf, nox.swf, paum.swf, pin.swf, pistache.swf, sage_mentos.swf and serrurier.swf. Grizorg's portrait was cropped and converted to WebP from the original gazette banner. Wounded and defeated variants are adapted from the Grizorg and Morg portraits. See the adjacent attribution files for source details.
 
 Archive mirror: https://gitlab.com/eternaltwin/dinorpg/dinorpg-extra
 The adaptations of material licensed CC BY-NC-SA 4.0 are shared on the same terms. The notices and separate licenses of the application code still apply.

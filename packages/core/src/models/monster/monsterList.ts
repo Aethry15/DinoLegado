@@ -93,6 +93,7 @@ export enum Monster {
 	GANG_1 = 'GANG_1',
 	GANG_2 = 'GANG_2',
 	GANG_3 = 'GANG_3',
+	GANG_4 = 'GANG_4',
 	SUSPECT = 'SUSPECT',
 	SUSPECT_1 = 'SUSPECT_1',
 	BARABABOR = 'BARABABOR',
@@ -114,6 +115,8 @@ export enum Monster {
 	BAOBOB = 'BAOBOB',
 	SOLDIER = 'SOLDIER',
 	CAPITAIN = 'CAPITAIN',
+	DOROGON = 'DOROGON',
+	DOROLOUP = 'DOROLOUP',
 	ECURENNE = 'ECURENNE',
 	GROMSTER = 'GROMSTER',
 	PINK_GROMSTER = 'PINK_GROMSTER',
@@ -1845,6 +1848,29 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		canBeCaptured: true,
 		display: 'brig3'
 	},
+	// Don Fuego in the Deep Gorges (nimba2 step 20). MT monsters.xml: gang4, level 30, elts 30:20, life 120, no gold or xp.
+	[Monster.GANG_4]: {
+		id: Monster.GANG_4,
+		name: 'gang4',
+		level: 30,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 30,
+		bonus_defense: 20,
+		resilience: 40,
+		hp: 120,
+		odds: 100,
+		zones: [],
+		xp: 0,
+		gold: 0,
+		canBeCaptured: false,
+		display: 'fuego'
+	},
 	[Monster.GANG_3]: {
 		id: Monster.GANG_3,
 		name: 'gang3',
@@ -2363,6 +2389,65 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		skills: [Skill.SANS_PITIE],
 		zones: [],
 		places: [PlaceEnum.CITE_ARBORIS, PlaceEnum.PORTE_DE_NIVEAU_SUPERIEUR, PlaceEnum.PRIRANESE],
+		canBeCaptured: false
+	},
+	// Guards of the Dorogon city, the sewers and the palace (nimba2 steps 45-48). MT monsters.xml: doro2, frame doro.
+	[Monster.DOROGON]: {
+		id: Monster.DOROGON,
+		name: 'doro2',
+		level: 45,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 80,
+		bonus_defense: 60,
+		resilience: 40,
+		hp: 100,
+		xp: 15,
+		xpBonus: 10,
+		odds: 100,
+		skills: [Skill.BOULE_DE_FEU],
+		zones: [],
+		places: [
+			PlaceEnum.QUARTIER_LUXURIANT,
+			PlaceEnum.QUARTIER_EXUBERANT,
+			PlaceEnum.EGOUTS_DU_PALAIS,
+			PlaceEnum.CHEMIN_VERS_PALAIS,
+			PlaceEnum.PALAIS_DE_L_ARCHIDOROGON
+		],
+		canBeCaptured: false,
+		display: 'doro'
+	},
+	// MT monsters.xml: dorolu (Doroloup).
+	[Monster.DOROLOUP]: {
+		id: Monster.DOROLOUP,
+		name: 'dorolu',
+		level: 45,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 75,
+		bonus_defense: 65,
+		resilience: 40,
+		hp: 90,
+		xp: 10,
+		odds: 100,
+		zones: [],
+		places: [
+			PlaceEnum.QUARTIER_LUXURIANT,
+			PlaceEnum.QUARTIER_EXUBERANT,
+			PlaceEnum.EGOUTS_DU_PALAIS,
+			PlaceEnum.CHEMIN_VERS_PALAIS,
+			PlaceEnum.PALAIS_DE_L_ARCHIDOROGON
+		],
 		canBeCaptured: false
 	},
 	[Monster.ECURENNE]: {

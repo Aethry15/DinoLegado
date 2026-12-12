@@ -2100,7 +2100,8 @@
 			"Boom": "Bum",
 			"LastBreath": "Último aliento",
 			"Untouchable": "Intangibilidad",
-			"HealGroup": "Curación de grupo"
+			"HealGroup": "Curación de grupo",
+			"Grizou": ""
 		},
 		"description": {
 			"GriffesEnflammees": "Aumenta la fuerza de todos los **asaltos** de Fuego en 7",
@@ -2686,7 +2687,8 @@
 			"box_rare": "Caja rara",
 			"box_epic": "Caja épica",
 			"box_legendary": "Caja legendaria",
-			"undefined": "Desconocido"
+			"undefined": "Desconocido",
+			"sage_point": "Punto de sabiduría"
 		},
 		"description": {
 			"gold": "{quantity} monedas de oro.",
@@ -2824,7 +2826,8 @@
 			"box_epic": "Esta caja magnífica parece contener algo extraordinario.",
 			"box_legendary": "¿Contendrá una leyenda esta caja legendaria?",
 			"empty": "No hay ningún objeto en esta casilla.",
-			"undefined": "Este objeto es desconocido. Es muy raro, y a los desarrolladores les interesará mucho saber que existe."
+			"undefined": "Este objeto es desconocido. Es muy raro, y a los desarrolladores les interesará mucho saber que existe.",
+			"sage_point": "Se gana ayudando a los habitantes de la ciudad Dorogón. Con 5 puntos, los guardias te dejan pedir audiencia al Archidorogón."
 		},
 		"empty": "Este espacio está vacío. Elige un objeto del inventario para equiparlo.&&//Tu Dino podrá usar los objetos equipados en combate.//",
 		"scaleDischargedNotice": "//Este objeto está descargado. Se recargará automáticamente a medianoche.//",
@@ -3949,7 +3952,17 @@
 			"ksudbs": "Korgon del Sur",
 			"lucet": "Lucette",
 			"vener3": "El Venerable",
-			"morg": "Morg"
+			"morg": "Morg",
+			"gang4": "Don Fuego",
+			"grizou": "Grizorg",
+			"dorou": "Jefe Dorogón",
+			"morg2": "Morg transmutado",
+			"grizor": "Grizorg",
+			"grizo2": "Grizorg transmutado",
+			"grizo3": "Grizorg supremo",
+			"mandra": "Mandrágora",
+			"doro2": "Dorogón",
+			"dorolu": "Doroloup"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -6280,7 +6293,22 @@
 				"broc": "Broc",
 				"oldbot": "Robot viejo",
 				"soldier": "Soldado de Grizorg",
-				"chen": "Chen"
+				"chen": "Chen",
+				"shady": "Hombre Raro",
+				"madameX": "Señora X",
+				"alley": "calle desierta",
+				"huachi": "Huachi",
+				"fuego": "Don Fuego",
+				"dots": "...",
+				"pistache": "Pistache",
+				"grizorg": "Archidorogón Grizorg",
+				"annaTomie": "Ana Tomía",
+				"menthos": "Sabio Menthos",
+				"grizorgName": "Grizorg",
+				"freze": "Freze",
+				"paum": "Paum",
+				"nox": "Nox",
+				"sofia": "Sofía"
 			},
 			"port": {
 				"dialog": {
@@ -6868,6 +6896,879 @@
 				"choice": {
 					"missions": "Consultar la lista de misiones"
 				}
+			},
+			"filouBase": {
+				"dialog": {
+					"begin": "¡¡Pssss.... pssss!!",
+					"bye": "Llevas razón, más vale no acercarse a este tipo de gente...",
+					"listen": "Dime, dime, dime... ¿buscas bonos? ¿bonos del tesoro?",
+					"yes": "Je, je (genial, un cliente)... ¡tengo algunos! Mira, parecen verdaderos, ¿a que sí? Te los vendo por un precio muy bueno. Con los impuestos incluidos por supuesto... tengo que alimentar a mis 7 hijos, ¿sabes?",
+					"convert": "No hay problema, veo que tienes una autorización del Rey para este tipo de negocios. Pero, ehhh, solo puedo intercambiar algunos bonos, sino, tu sabes, no tendré suficiente para todos...",
+					"convert2": "Lo siento muchacho, pero estos bonos son para los Maestros con ciertos privilegios.... Porque, ..., estoy muy solicitado últimamente...",
+					"view": ""
+				},
+				"choice": {
+					"listen": "Acercarse",
+					"bye": "Irse",
+					"yes": "Sí, me podría interesar.",
+					"convert": "Quisiera convertir mi oro en bonos.",
+					"convert2": "Quisiera convertir mi oro en bonos.",
+					"view": "Mirar"
+				}
+			},
+			"n2_mmexStart": {
+				"dialog": {
+					"fueg": "¿Te acuerdas del complot Ashpuk?\n\nAquel tráfico de falsas reliquias de la civilización Ashpuk, encabezado por un personaje en las altas esferas de la corte...",
+					"exit": "¡Ni siquiera recuerdas su nombre! Vaya memoria Maestro de Dinos... Si sigues así no sé dónde irás a parar.",
+					"next": "Efectivamente, Don Fuego de la Plancha. Desde que desbarataste sus negocios turbios, anda con el rabo entre las piernas.\n\nSin embargo, las malas lenguas dicen que está preparando otro golpe.\n\n¿Puedes averiguar algo de eso?",
+					"ko": "Te marchas dejando a la Señora X hacer sus propias investigaciones, ¿realmente no te interesa ayudarle?",
+					"ok": "Debes investigar lo que se trama en los bajos fondos del Mercado de Dinovilla..."
+				},
+				"choice": {
+					"fueg": "¡Hola!",
+					"don1": "¿Te refieres a Don Huevo?",
+					"don2": "¿Te refieres al Dan Fuego?",
+					"don3": "¿Te refieres de Don Juego?",
+					"don4": "¿Te refieres a Doy Huevo?",
+					"don5": "¿Te refieres a Don Fogo?",
+					"don6": "¿Te refieres a Dan Fungo?",
+					"don7": "¿Te refieres a Dos Fuegos?",
+					"don8": "¿Te refieres a Doy Fuego?",
+					"don9": "¿Te refieres a Don Fuego?",
+					"ok": "Claro, cuenta conmigo.",
+					"ko": "Temo que no, tengo otras cosas que hacer."
+				}
+			},
+			"n2_filouTooth": {
+				"dialog": {
+					"ecoute": "Oye, oye... ¿quieres comprar un diente del Venérable?\n\nTengo otros trofeos de caza en mi almacén si te interesa, te los dejo a mitad de precio, y como tienes cara de buena gente, ¡te haré una rebaja por una cantidad mayor!\n\n¿Qué dices?",
+					"adios": "Tenías razón, es mejor no juntarse con ese tipo de gente...",
+					"yes": "Mira, no estoy acá para perder el tiempo, puedes mirar pero rápido... ¡todo es de primera calidad!\n\n¿Entonces? estás impresionado, ¿verdad? ¡y solo te costará 5000 moneditas de oro!",
+					"fo": "¿Qué, me estás diciendo estafador? ¡Vete, clientes como tú no me interesan!",
+					"achat": "Tén, verás que no te arrepentirás... ñaahahaha...",
+					"pardon": "El sujeto se marchó sin dejar rastro... Miras de nuevo tu adquisición, detrás del diente dice \"Made in Fosalava\". ¡Pero si ese diente es más falso que la bofetada de un payaso! Te acaban de estafar con una burda imitación."
+				},
+				"choice": {
+					"ecoute": "Acercarse lentamente",
+					"adios": "No gracias, no me interesa.",
+					"yes": "Y... ¿puedo echarle un ojo a lo que tienes?",
+					"fo": "Pero... ¡todas estas cosas son puras imitaciones!",
+					"achat": "Ok, ¡te lo compro!",
+					"pardon": "Mmm... Esto no parece un diente verdadero..."
+				}
+			},
+			"n2_mmexPlan": {
+				"dialog": {
+					"fo": "¡Genial!",
+					"great": "Perdóname, no puedo contener mi alegría, ¡pero por más que intenté, nunca pude cruzarme con uno de esos tipos!\n\nAhora sabemos a ciencia cierta, que un tráfico de trofeos de caza se ha estado produciendo en el mercado. Y tu estafador debe ser parte de eso.\n\n¿Y si te haces estafar de nuevo para conocer mejor su red?",
+					"plan": "Tenemos que armar un buen plan, le dirás que estás interesado en comprar varias piezas, ¡pero que quieres ver personalmente al jefe!\n\nEn ese momento, ¡los guardias de Dinovilla le caerán encima! ¡No tienes nada que temer!",
+					"bon": "Y ahí vas de nuevo... a hacerte estafar. ¡Últimamente no es fácil ser un Maestro de Dinos!"
+				},
+				"choice": {
+					"fo": "¡Me tomaron el pelo!",
+					"great": "¿Cómo que... \"genial\"?",
+					"plan": "Eehh, comienza a costarme cara esta investigación...",
+					"bon": "Bueno, si tú lo dices."
+				}
+			},
+			"n2_filouDeal": {
+				"dialog": {
+					"encore": "¡Ah, mi mejor cliente!\n\n¿Como te ha ido amigo mío? No te imaginas la suerte que tuviste de llevarte ese magnífico diente... ¡Todo el mundo quería que se lo venda!",
+					"oue": "¿Qué te trae por aquí, quieres entrar al negocio?\n\nAún me queda mercadería, pero como dicen \"el tiempo es dinero\", ¡así que te recomiendo apurarte!",
+					"pj": "No hay problema, ¿qué te parece... una maravillosa lengua de monstruo?",
+					"pig": "¿No habrás olvidado que debes evitar que te vuelvan a tomar el pelo?",
+					"fou": "¿1 millón de monedas de oro? ¡Pero qué estúp...!\n\nEjemm..., quise decir ¡pero qué estupenda inversión!, se ve que es un gran conocedor. Me imagino que te tomará un tiempo juntar el dinero, ¿verdad?",
+					"arg": "Recibes un avión de papel en la cabeza. ¡Ay! Lo abres y dice: \"Estás chiflado o qué? Firmado, Señora X\".",
+					"arf": "Muy bien, podremos quedar para vernos, ¿quizás más tarde esta noche aquí mismo y cerramos el trato?",
+					"lieu": "Entiendo, por la suma en cuestión, necesitas garantías...\n\nBúscame en Dinovilla esta noche, te lo presentaré yo mismo.",
+					"deal": "Todo sale como planeado, la trampa está tendida, ¡ahora solo queda esperar al cabecilla de la red de traficantes!"
+				},
+				"choice": {
+					"encore": "¡Ahí viene!",
+					"oue": "Yo.... ¡no lo dudo!",
+					"fou": "¡Tengo 1 000 000 de monedas de oro para invertir!",
+					"pj": "¡Tengo 1 000 monedas de oro para invertir!",
+					"pig": "¡Gracias!",
+					"arg": "No, ¡lo traigo conmigo!",
+					"arf": "Ahora no traigo el dinero.",
+					"lieu": "Me gustaría tratar directamente con el jefe.",
+					"deal": "Perfecto, nos vemos más tarde para cerrar el negocio."
+				}
+			},
+			"n2_mmexTrap": {
+				"dialog": {
+					"fo": "¡Bien jugado Maestro de Dinos!\n\nAhora queda encontrar al vendedor en Dinovilla, él te llevará directamente al jefe de la banda de traficantes.\n\n¡Buena suerte! Los guardias estarán preparados para arrestarlo."
+				},
+				"choice": {
+					"fo": "¡La trampa está tendida!"
+				}
+			},
+			"n2_filouNight": {
+				"dialog": {
+					"begin": "Eh, por fin, ¡ya llevo una hora esperando!",
+					"oue": "Es que hay muchos guardias a esta hora, como si tuvieran ganas de arrestar a alguien...",
+					"move": "Jaja, para nada, soy un honesto Dinovillano, eehh no villano no, ¿cómo se dice a los habitantes de Dinovilla?, bueno no importa...\n\nYa basta de charla inútil. Fíjate bien, bajas por esta callecita, en la esquina vas a la derecha, luego a la izquierda hasta el cruce, da dos vueltas y media sobre un pie, luego a la derecha, de frente, izquierda otra vez, y camina cien metros antes de voltear a la derecha, ahí verás una casa abandonada, da 3 golpes cortos y 2 largos.",
+					"on": "Ya deja de interrumpirme, ¿en qué me quedé?\n\n...\n\nAh sí, cuando entres en la casa abandonada, ahí no es, sales por la ventana del fondo, y cruzas un patio, y después caminas a lo largo de la calle, detrás de un arbusto verás una pequeña entrada, golpea y dile esta contraseña al portero:\n\n_(Juan Comodoro, buscando agua encontró petróleo, se volvió rico pero se murió de sed.)_\n\nEntonces serás llevado ante el mismísimo *Señor del Fuego de la Plancha y Caliente*.",
+					"ouf": "Exacto. Bueno, te dejo iniciar tu camino. Buena suerte con él, ¡es muy astuto!",
+					"go": "El encuentro es inminente, esperamos que los policías de Dinovilla estén atentos a tu señal!"
+				},
+				"choice": {
+					"oue": "¡Cuánto misterio!",
+					"move": "¿Le teme a los guardias?",
+					"on": "¿Eso es todo?",
+					"ouf": "Y me imagino que ese es solo su nombre sin apellidos.",
+					"go": "¡Gracias por la ayuda!"
+				}
+			},
+			"n2_knock": {
+				"dialog": {
+					"begin": "Has seguido al pié de la letra las indicaciones de tu \"compinche\". Completaste la primera etapa, la casa...",
+					"fail": "No sucede nada. Seguramente te equivocaste de código.",
+					"yes": "La puerta se abre, no hay nadie al interior... Atraviesas la casa, sales por la ventana, y llegas a la última calle..."
+				},
+				"choice": {
+					"toc1": "Dar 2 golpes cortos y 1 largo.",
+					"toc2": "Dar 3 golpes cortos y 3 largos.",
+					"toc3": "Dar 4 golpes cortos y 2 largos.",
+					"toc4": "Dar 2 golpes cortos y 2 largos.",
+					"yes": "Dar 3 golpes cortos y 2 largos.",
+					"toc6": "Dar 3 golpes cortos y 1 largo."
+				}
+			},
+			"n2_huachiCode": {
+				"dialog": {
+					"begin": "Después de haber dado vueltas durante 1 hora, y te das cuenta que has vuelto al punto de partida... Volteando la cabeza, llegas a ver la pequeña entrada...",
+					"right": "La contraseña...",
+					"wrong": "El portero ni te mira, y no logras ver más allá de sus ombros. ¿Será que no le diste la buena contraseña?",
+					"yes": "Puedes entrar, El Señor Don Fuego te espera."
+				},
+				"choice": {
+					"right": "Vengo a ver a Don Fuego.",
+					"code1": "¡Juan Comodoro, buscando petróleo se volvió millonario!",
+					"code2": "¡Juan Comodoro tenía sed y buscando agua encontró petroleo!",
+					"code3": "¡Juan Comodoro quería ser rico, y vendiendo agua y se murió de sed!",
+					"yes": "¡Juan Comodoro, buscando agua encontró petróleo, se volvió rico pero se murió de sed!"
+				}
+			},
+			"n2_fuegoMeet": {
+				"dialog": {
+					"begin": "Te encuentras frente a frente con Don Fuego... Él es el cerebro detrás de esta mafia, ahora debes hacerle hablar... Sin embargo una duda se asoma. ¿Cómo harás para avisar a los guardias? ¡No tienes ganas de tirar 1 millón de monedas de oro a por la ventana! ¡HAAAAAAAAAAAAA...!",
+					"don": "¿Es el hecho de verme en persona lo que te pone tan nervioso? Estoy esperando tu oferta, espero que tengas una, porque no me gusta perder mi tiempo...",
+					"haa": "¿No tienes más que decir? Pensé que tenías un negocio que ofrecerme.",
+					"affaire": "Jaja, engañé al mismísimo Rey, me introduje en su círculo más cercano y ahora es incapaz de encontrarme.\n\nAhora vamos al grano, ¿tienes el dinero? *¿Tienes el millón de monedas de oro, si o no?*",
+					"haha": "¡Eres un pobre diablo! Desde que te vi supe que no me servirías para nada.\n\nDesaparecedlo de mi vista, ¡seguramente trabaja para la Señora X!\n\nFelizmente tengo el ojo y el talento para abrir cualquier cosa, incluso el alma...",
+					"ouch": "Me sorprendes, ¿sabes?.",
+					"battle": "¿Tienes un libro de la legendaria Isla Celeste que está cerrado?\n\n¡Qué patético eres!\n\nEstá bien, te lo abriré, pero dudo que un mequetrefe como tú haya estado en la Isla Celeste... Vuelve más tarde trayendo un ingrediente oriundo de la isla y tal vez de crea.",
+					"ok": "Ahora te encuentras buscando un ingrediente que solo existe en Nimbao... ¿Y si es necesario ir a ver a Broc? ¡No!, todo menos eso..."
+				},
+				"choice": {
+					"don": "¡HAAAAAAAAA...!",
+					"haa": "¡HAAAAAAA...!",
+					"affaire": "¿Ha estado antes en Fosalava?",
+					"haha": "Jaja, ¡por supuesto que no!",
+					"yes": "Jaja, ¡por supuesto que sí!",
+					"ouch": "¡¡¡¿En serio?!!! ¿Podrías ayudarme a abrir un libro?",
+					"battle": "Hablarle del libro.",
+					"ok": "Muy bien."
+				}
+			},
+			"n2_huachiProof": {
+				"dialog": {
+					"begin": "¿Y el objeto?",
+					"don1": "Bien.",
+					"don2": "Bien.",
+					"don3": "Bien.",
+					"rien": "El guardia ya ni te mira. Necesitas un verdadero elemento de Nimbao si quieres tener los favores de Don Fuego...",
+					"bien": "Puedes entrar, El Señor Don Fuego te espera."
+				},
+				"choice": {
+					"don1": "Dar un brazo mecánico.",
+					"don2": "Dar un diente de Dorogón.",
+					"don3": "Dar una flaureola.",
+					"rien": "No dar nada.",
+					"bien": "Ya está. ¿Cómo te quedó el ojo?"
+				}
+			},
+			"n2_fuegoFavors": {
+				"dialog": {
+					"begin": "Vaya, esto no se encuentra así de fácil, te creeré.\n\nPero quizás lo encontraste en el mercado... En estos días, no se puede confiar en nadie.\n\nNecesitaré que me hagas unos favores mientras te abro el libro.",
+					"serv": "Sí, necesito que me des una mano, o más bien dos, parece que tú sabes utilizar una pala...\n\nTraéme arena del Puerto de Santa Moría, arcilla de las Caídas Mutantes, sal de lava de Fosalava, y hielo de las Gargantas Profundas.",
+					"pelle": "Hay que saber aprovechar las oportunidades que se presentan.\n\nEs así que me volví tan poderoso...",
+					"why": "¿Para qué crees? Para fabricar más productos falsos, y nada mejor que otros hagan el trabajo sucio...",
+					"parti": "Ya no te escucha. Está esperando lo que te pidió..."
+				},
+				"choice": {
+					"serv": "¿Favores?",
+					"pelle": "Eres más sinvergüenza de lo que pareces...",
+					"why": "¿Para que necesitas todo eso?",
+					"parti": "Sí, pero, vives escondiéndote..."
+				}
+			},
+			"n2_fuegoSand": {
+				"dialog": {
+					"begin": "Tráeme arena del Puerto de Santa Moría, arcilla de las Caídas Mutantes, sal de lava de Fosalava, y hielo de las Gargantas Profundas.\n\nBusca todo eso en orden y tráelo todo junto, sino se echará a perder. Durante ese tiempo, yo abriré tu famoso libro.",
+					"serv": "Ya no te escucha. Está esperando lo que te pidió..."
+				},
+				"choice": {
+					"serv": "No tengo opción si quiero ver ese libro abierto..."
+				}
+			},
+			"n2_fuegoClay": {
+				"dialog": {
+					"begin": "Ahora tráeme arcilla de las Caídas Mutantes.",
+					"serv": "Ya no quiere oirte. Está esperando lo que ha pedido..."
+				},
+				"choice": {
+					"serv": "Si quiero abrir ese libro, no tengo otra opción..."
+				}
+			},
+			"n2_fuegoSalt": {
+				"dialog": {
+					"begin": "Traeme sal de lava de Fosalava.",
+					"serv": "Ya no quiere oirte. Está esperando lo que ha pedido..."
+				},
+				"choice": {
+					"serv": "Si quiero abrir ese libro, no tengo otra opción..."
+				}
+			},
+			"n2_fuegoIce": {
+				"dialog": {
+					"begin": "Solo te queda encontrar el hielo de las Gargantas Profundas .",
+					"serv": "Ya no quiere oirte. Está esperando lo que ha pedido..."
+				},
+				"choice": {
+					"serv": "Si quiero abrir ese libro, no tengo otra opción..."
+				}
+			},
+			"n2_fuegoBook": {
+				"dialog": {
+					"begin": "Excelente, trajiste todo lo que te pedí...\n\nGracias a ti, a mi negocio será un éxito, jajaja...\n\nMe preguntaba, ¿por qué tanto interés en participar en este tráfico? No será solo por un libro.\n\nDespués de todo, no somos tan diferentes tú y yo... ¡Jajajaja!",
+					"enfin": "Jaja. ¡Yo no revelo mis secretos al primer pilluelo que se cruza en mi camino! No te impacientes, vuelve en unas horas y tendrás tu libro abierto.",
+					"wait": "Le has dado el único ejemplar del diccionario a Don Fuego. Cruza los dedos... que no le pase nada."
+				},
+				"choice": {
+					"enfin": "Al grano, ¿puedes abrir el libro?",
+					"wait": "¡La espera va a ser insoportable!"
+				}
+			},
+			"n2_fuegoGone": {
+				"dialog": {
+					"begin": "Hay un silencio estraño en la taberna. No hay nadie...",
+					"argh": "Nadie responde, ¿será que Don Fuego huyó con tu libro?",
+					"nan": "Pues así parece Maestro :)"
+				},
+				"choice": {
+					"argh": "¿Doooon Fueeegooooo?",
+					"nan": "¿Caí en su trampa?"
+				}
+			},
+			"n2_mmexChase": {
+				"dialog": {
+					"rah": "¿Pudiste encontrar a Don Fuego? ¿Es él quien está detrás del tráfico de objetos falsos?",
+					"what": "¿De qué hablas? ¿Lo encontraste sí o no?",
+					"whut": "¿Descubriste algo, es eso?",
+					"ou": "¿Cómo pudiste averiguar tanto? Hasta conoces la composición de sus productos.\n\nEn fin, no importa, ¡debemos atraparlo!\n\nAlgo me dice que se esconde cerca del Gran Todo-Quema, él conoce ese lugar como la palma de su mano.\n\n¡Su vida de criminal quedará impune si no actuamos ahora mismo!",
+					"ici": "Sales tras los pasos de Don Fuego, ¡ese infeliz que ha robado tu precioso trofeo!"
+				},
+				"choice": {
+					"rah": "snif....",
+					"what": "¡Qué más da su negocio, yo quiero mi libro!",
+					"whut": "Sí, lo encontré, para mi mala suerte...",
+					"ou": "Contarle la historia de los elementos.",
+					"ici": "...sí, claro ¿y mi libroooo?..."
+				}
+			},
+			"n2_tunnel1": {
+				"dialog": {
+					"begin": "Aún con mi linterna, no veo nada en este túnel...",
+					"hm": "No hay respuesta..."
+				},
+				"choice": {
+					"hm": "¿Fueeegoooo, Fueguiiiiitooo?"
+				}
+			},
+			"n2_tunnel2": {
+				"dialog": {
+					"begin": "Si fueras Don Fuego, ¡te esconderías allí!",
+					"hm": "Tampoco hay respuesta..."
+				},
+				"choice": {
+					"hm": "¿Amigo Fueguííín?"
+				}
+			},
+			"n2_tunnel3": {
+				"dialog": {
+					"begin": "......",
+					"hm": "......"
+				},
+				"choice": {
+					"hm": "....."
+				}
+			},
+			"n2_fuegoCaught": {
+				"dialog": {
+					"begin": "Don Fuego sale del túnel, ¡que no escape!",
+					"hm": "Me atrapaste. Eres más astuto de lo que pensé...",
+					"livre": "¿Solo eso te interesa? ¿No querías entregarme a la justicia?",
+					"first": "Muy bien, aquí está, ¡y abierto como querías! ¿Ya puedes dejarme ir... malagradecido?",
+					"cool": "El tiempo que te tomaste en abrazar tu precioso libro, bastó para que Don Fuego se haga humo."
+				},
+				"choice": {
+					"hm": "¡Ya te tengo desgraciado!",
+					"livre": "¡Ahora, devuélveme \"mi\" libro!",
+					"first": "¡Primero mi librooooo!",
+					"cool": "Ja, por fin, ¡mi libro!"
+				}
+			},
+			"n2_mmexEnd": {
+				"dialog": {
+					"rah": "Un día le pondré las manos encima.\n\nUna cosa es segura, ahora que su tráfico fue descubierto, no volverá a hacer de las suyas por un tiempo.\n\nTe veo muy alegre, ¿encontraste algo interesante?",
+					"tadoum": "Por lo menos para ti, la historia tiene un final feliz...",
+					"nimb": "Es tiempo de utilizar tu flamante diccionario, ¿y si vas a dar una vuelta por la Isla Celeste para aprender más acerca de sus habitantes...?"
+				},
+				"choice": {
+					"rah": "¿Y Don Fuego? ¡No me digas que se volvió a escapar!",
+					"tadoum": "No, nada especial, ¡solo recuperé mi libro!",
+					"nimb": "¡Mucha suerte con Don Fuego, aunque ahora debería llamarse \"Don Humo\"!"
+				}
+			},
+			"n2_arrest": {
+				"dialog": {
+					"begin": "Los guardias te han visto, y se dirigen hacia ti.",
+					"hein": "Quedas arrestado por haber perturbado el orden público y desafiado la autoridad de su alteza Grizorg. Serás conducido inmediatamente a la prisión de Priranese, donde pasarás el resto de tus días.",
+					"move": "Eres llevado a la fuerza a las profundidades de la horrible prisión... ¿Volverás a ver la luz del día?"
+				},
+				"choice": {
+					"hein": "¿Sí? ¿Algún problema?",
+					"move": "¡Pero soy inocente! (bueno, no del todo, pero en fin...)"
+				}
+			},
+			"n2_cell": {
+				"dialog": {
+					"begin": "Hace una hora que suspiras en una celda húmeda y oscura...",
+					"fiou": "Aquí no pasa nada, es angustiante...",
+					"pasglop": "Llevo muchísimas lunas encerrado aquí, qué digo, ya ni recuerdo cómo son las lunas...",
+					"fantom": "No soy un fantasma, no soy más que un Arboris, uno de los tantos que se rebelaron contra Grizorg...",
+					"hope": "Si alguien pudiera devolvernos nuestra libertad...\n\nEl pueblo Dorogón es sabio, no lo niego, y mis ancestros siempre supieron cohabitar con ellos, al menos eso dicen. No tenemos nada contra el hecho de estar bajo la protección del Archidorogón, pero ese Grizorg no nos protege, más bien abusa de su poder y nos hace vivir con temor.\n\nEso es todo lo que puedo decir...",
+					"fin": "El Arboris vuelve a la oscuridad, se le ve muy descorazonado, tus palabras, por más alentadoras que sean, no hacen ningún efecto... ¿Te atreves a probarle lo contrario? Para empezar tienes que salir de esa celda..."
+				},
+				"choice": {
+					"fiou": "No se de qué moriré primero, de hambre o de aburrimiento...",
+					"pasglop": "Ja, ¿hace cuánto que estás aquí?",
+					"fantom": "HaaAAaaAAa, un fa-fa-fan... ¡un fantasma!",
+					"hope": "¡Eso debe cambiar!",
+					"fin": "¡Yo cambiaré las cosas!"
+				}
+			},
+			"n2_mandraCell": {
+				"dialog": {
+					"begin": "¡Hola chiquillo! ¡Cuánto tiempo sin verte! ¿Se puede saber qué haces por aquí?",
+					"qui": "Jaja, soy yo Mandrágora! Me paseo por la prisión y mirad a quién encuentro.\n\nPor lo que veo el Maestro de Dinos no se ha portado bien, jajaja",
+					"tour": "Vine a visitar a un viejo amigo que anda por aquí...\n\nPero dime, ¿piensas quedarte aquí mucho tiempo? No pensé que te gustaban tanto las celdas oscuras y húmedas...",
+					"evasion": "¡No se diga más! _(CRASHHH !)_ Listo, tu celda está abierta. ¿Ahora qué piensas hacer?",
+					"raison": "Jajajaja, ¡eso es, nunca pierdas las fé!\n\nYa me debo ir, si llegas a salir de aquí, te presentaré a alguien.",
+					"et": "Es triste, pero no sirve de nada liberarles, serían recapturados inmediatamente. No puedo ayudarles por ahora.\n\nOjalá un día cambie su suerte.",
+					"wego": "Mandrágora no te espera y desaparece haciéndose camino entre los guardias. La prisión es un laberinto. Debes encontrar la salida, ¡y no será nada fácil!"
+				},
+				"choice": {
+					"qui": "¿Quién me habla?",
+					"tour": "¿Cómo llegaste aquí?",
+					"evasion": "¡Prefiriría volver a la superficie!",
+					"raison": "¡Ir a ver a Grizorg!",
+					"et": "¿Y los otros Arboris prisioneros?",
+					"wego": "¡Volveré!"
+				}
+			},
+			"n2_mandraExit": {
+				"dialog": {
+					"begin": "Después de recorrer lo largo y ancho de la prisión, al fin encuentras una salida. Mandrágora te espera bebiendo un cóctel sentado en una montaña de guardias golpeados...",
+					"temps": "Jaja, no te preocupes, disfrutaba de la vista.\n\nTe demoraste mucho, ¡pensé que habías vuelto a tu celda!\n\nPasaste la prueba, sígueme a la puerta superior, te voy a presentar a un amigo.",
+					"viens": "Mandrágora empieza a andar... ."
+				},
+				"choice": {
+					"temps": "Espero no llegar muy tarde...",
+					"viens": "Está bien."
+				}
+			},
+			"n2_mandraGate": {
+				"dialog": {
+					"begin": "Encuentras a Mandrágora en compañía de un pequeño dorogón que flota junto a él. Parace que tienen una conversación bastante animada, se oyen carcajadas.",
+					"pistache": "Ah, aquí estás...\n\nTe presento a Pistache, un joven dorogón, y amigo cercano. Que su tamaño no te engañe, ¡ya tiene medio siglo detrás de él! Te ayudará a acceder al nivel superior, a la ciudad de los Dorogones.",
+					"meet": "Hola, entonces vienes de la superficie, ¡debe ser genial!\n\nMe gustaría tanto ir un día, mi padre me lo prohibió, de todos modos, no sabría qué hacer allí, pero cuando sea grande, seré capaz de ir solo, porque parece magnífico desde aquí arriba, y me conozco la isla de memoria, tenemos mucho de qué hablar.",
+					"oufyou": "Dices que quieres ir a la ciudad de los dorogones, no lo sabes pero la única forma de llegar es siendo un sirviente de un dorogón. Cuando lleguemos allí, que no se te ocurra despegarte de mí, si no te harás atrapar de nuevo, y no podré salvarte, nos cruzaremos seguramente con algunos guardias que intentarán detenerte, pero no te preocupes, podrás pelear con ellos sin llamar la atención, yo te cubriré. Vamos a la ciudad, podrás si lo deseas, hablar con los habitantes, nosotros los dorogones hablamos todos los idiomas existentes. Oh, estoy impaciente de ver lo que vales, porque si Mandrágora habla de ti, ¡es porque algo debes tener de especial!",
+					"ouf": "Ah sí, olvidé decirlo... Él habla mucho.\n\nPor favor, cuida mucho de mi amigo, después de todo, es el hijo de Grizorg, no sería nada bueno que le pase algo... ¿Te imaginas?\n\nMe voy, tengo cosas que hacer, si llegas a encontrar a Grizorg, nos volveremos a ver...",
+					"enavant": "Emprendes el camino junto al pequeño dorogón, aunque habla hasta por los codos, necesitas su ayuda. Paciencia... paciencia."
+				},
+				"choice": {
+					"pistache": "Hum... ¿Hola?",
+					"meet": "Eh, encantado Pistache.",
+					"oufyou": "....",
+					"ouf": "......(cuánto habla, ya me duele la cabeza)",
+					"enavant": "A caminar se ha dicho"
+				}
+			},
+			"n2_pistacheCity": {
+				"dialog": {
+					"begin": "Descubres por fin la ciudad Dorogón en todo su esplendor. Estás deslumbrado por su magnífica arquitectura. Los habitantes dorogones te miran curiosos, pero no parecen hostiles...",
+					"regles": "¡Y aún no has visto todo! Jijiji. Bueno, ya es hora de explicarte las reglas.",
+					"point": "Claro, si quieres ver al Archidorogón, tendrás que ganar *puntos de sabiduría*.\n\nComprenderás que no cualquiera puede conseguir una audiencia con el Archidorogón, su tiempo es precioso. Ni yo mismo, siendo su hijo, puedo verlo, y desde que el Tío Mandra llegó a la isla, está muy nervioso...\n\nNo entiendo por qué, hace un tiempo eran muy amigos.\n\nEn fin...",
+					"boulot": "Sí, ganarás esos puntos brindado servicios a los habitantes de la ciudad. Cada punto ganado te acercará a tu objetivo.\n\nAnda, habla con los habitantes, y pregúntales cómo puedes ayudarles.",
+					"service": "¿Qué tipo te servicios te pedirán?"
+				},
+				"choice": {
+					"regles": "¡Es impresionante!",
+					"point": "¿Las reglas?",
+					"boulot": "¿Puntos de sabiduría?",
+					"service": "¡Vamos!"
+				}
+			},
+			"n2_pistacheRules": {
+				"dialog": {
+					"begin": "¿Pudiste hablar con algunos habitantes?\n\nTe darás cuenta que cada uno tiene sus propias necesidades. Si están satisfechos, ganarás 4 puntos de sabiduría.",
+					"alors": "Hace un momento necesitabas cuatro, pero ahora necesitas cinco, ¡debiste preguntar antes! Jijijijiji...",
+					"fioup": "¡Bien, ahora a conquistar el corazón de los dorogones!"
+				},
+				"choice": {
+					"alors": "¿Cuántos puntos debo conseguir?",
+					"fioup": "Gracias... pffffff"
+				}
+			},
+			"n2_pistacheLast": {
+				"dialog": {
+					"begin": "Felicitaciones, has logrado obtener cuatro puntos de sabiduría, ¡pero el último será el más difícil!",
+					"amoi": "¡Ese último punto lo tengo yo! Debes obedecer a mi voluntad, ¡siempre quise dar la vuelta al mundo! Gracias a ti, no temeré ir por montes y llanuras, me protegerás en mis periplos. Primero iremos al reino de Dinovilla, me dijeron que hay una universidad en ese lugar. Aunque junto a esta isla, debe ser un reino miserable, pero no está de más visitarlo. Tendrías que ver la belleza del otro extremo de la isla, pero mi padre ha impedido el ingreso a los visitantes, una lástima. Como te decía, conozco la superficie, yo soy muy observador, pero quiero caminar y hacer un picnic ¡en las vastas praderas de Dinoland!",
+					"mer": "Después de visitar el reino de Dinovilla, iremos a las Islas Atlanteidas, desde la caída de la Isla de Jazz, todo ha cambiado y como los libros antiguos se perdieron, no tenemos mucha información sobre lo sucedido. ¡Y también la jungla de Grumhel! me gustaría ir a visitar la tumba de mi ancestro. Quisiera ir también a las estepas, y a otros lugares más que te contaré luego. Hay algo que me intriga mucho, se cuentan tantas historias sobre Caushemesh... mi padre siempre ha sido muy paranóico con eso, pero yo, hasta que no lo vea, no lo creeré, porque tu sabes \"ver para creer\"... Y a todo esto, ¿tú qué piensas?",
+					"tg": "Eso no es bueno, no, no, no, no, no, debes beber una infusión de flaureola y verás como el dolor desaparecerá. Para volver a lo nuestro, iremos a ver a Ven-Ven, ¡llevo mucho tiempo sin verle! Y es importante mantener en contacto con la familia, porque uno nunca sabe lo que puede pasar, uno se puede tropezar, y ¡plaf! caer de la isla, parece que eso le sucedió una vez, una pena realmente, quizás si...",
+					"tantpis": "¡Genial! no me atrevía a pedírtelo, de hecho, pensé que solo me acompañas por el punto de sabiduría. ¡Acepto! ¡Gracias, tú sí que eres un buen amigo!",
+					"sigh": "Vuelves a tomar el camino junto a Pistache, al fin y al cabo, no se lo puedes negar ahora."
+				},
+				"choice": {
+					"amoi": "¿Tanto así?",
+					"mer": "(Acaso nunca se va a callar...)",
+					"tg": "Que me duele más la cabeza...",
+					"tantpis": "¿Y si te llevo a ver al Venerable?",
+					"sigh": "(¿Por qué no me callé, por qué?)"
+				}
+			},
+			"n2_venerPistache": {
+				"dialog": {
+					"tiens": "¿Hooola, como te ha ido? No has crecido ni un centímetro.",
+					"ouep": "En cambio tú, estás más gigante, casi me muero del susto, debes pensarlo dos veces antes de presentarte así ante la gente, ¿te imaginas?, ¿de un momento a otro toparte con un gigantón? ¡Me pegué un tremendo susto, pero no puedo negar que me da mucho gusto verte! Felizmente te reconocí, dime, ¿cómo te ha tratado la vida últimamente?",
+					"pfff": "Argh, mis heridas se abren, rápido un elixir de vida...",
+					"grizou": "Muajajajaaaa, era una broma... Desde niño siempre me decían que era \"tremendo\"... ajajaaa. Mpfffff, hablando en serio, ¿qué sabes del Archidorogón...?",
+					"away": "No lo veo, desde la muerte de tu abuelo, ha cambiado completamente. No recibe a nadie, desconfía de todos, hasta de mí.",
+					"autre": "No lo he visto desde hace mucho tiempo, debe estar muy ocupado con sus nuevas funciones.\n\nHasta ahora me pregunto por qué se convirtió en Archidorogón. ¿No era Mandrágora el predestinado? ¡Tu serías un gran Archidorogón! Recuerdo que siempre quisiste construir salas de juegos y una fuente de chocolate en la cima de la isla, ¡para que llueva chocolate! Sería más divertido que andar prohibiendo cosas a la gente...\n\n....Heum...., GrouuuuuAAAARGGGG, no oíste nada Maestro de Dinos, ¿entendido?",
+					"haoue": "¿Yo, Archidorogón?, no soy ni la sombra de mi abuelo.\n\nEn cuanto a Mandrágora, no sé lo que pasa entre él y Grizorg ni por qué se fue de Nimbao.",
+					"salut": "Y tú, ¿por qué te fuiste? ¡Algunos dicen que te caíste mientras mirabas la superficie y nunca pudiste volver!\n\nYo sé que ese tipo de accidentes me pueden suceder a mí, pero a ti no... ¿verdad?",
+					"bientot": "Claro que no, pero tu padre no me estima mucho, varios soldados de su guardia han intentado acabar conmigo.\n\nDesde que me exilié con los dos arboris que me acompañaron, debo vivir escondido, lejos de los habitantes de la isla.",
+					"fin": "Estoy de acuerdo, quiero ir a ver a mi padre contigo, quiero saber más.\n\nToma el último punto de sabiduría, ¡tendrás una audiencia con él!",
+					"finish": "Decides partir hacia el palacio del Archidorogón, ¡ya es hora de aclarar las cosas!"
+				},
+				"choice": {
+					"tiens": "¡Te traigo a Pistache!",
+					"ouep": "...",
+					"pfff": "(Suspiro...)",
+					"grizou": "¿Estás bien?",
+					"away": "(escuchas en silencio)",
+					"autre": "(seguir escuchando)",
+					"haoue": "¿Por supuesto!",
+					"salut": "(...)",
+					"bientot": "(haha)",
+					"fin": "¡Debemos ver a Grizorg!",
+					"finish": "¡Gracias!"
+				}
+			},
+			"n2_summit": {
+				"dialog": {
+					"begin": "Perfecto, ya estamos en camino al palacio.\n\nSi sigues de frente, llegarás a la entrada al palacio, he prevenido a los guardias diciéndoles que tienes tus puntos de sabiduría. Mi padre debe recibirte en la sala del trono.\n\nAprovecha para preguntarle todo lo que puedas rápidamente, tal vez no lo vuelvas a ver, incluso teniendo nuevos puntos de sabiduría, no suele recibir dos veces a la misma persona.",
+					"palais": "Te diriges al palacio para la audiencia, ¿ya hiciste tu lista de preguntas? Cuando llegues, los guardias te pedirán los 5 puntos de sabiduría."
+				},
+				"choice": {
+					"palais": "¡Bien!"
+				}
+			},
+			"n2_grizorg": {
+				"dialog": {
+					"begin": "Por fin estás frente a Grizorg, estás totalmente paralizado ante el poder y la majestuosidad del Dorogón. Pero debes armarte de coraje y acabar con este asunto de una vez por todas.",
+					"yo1": "Ni una mirada, ni una palabra. El Archidorogón es completamente indiferente.",
+					"yo2": "Mirad lo que tenemos aquí, el Maestro que siembra el caos en mi isla...\n\nHasta has vencido al jefe de mis tropas...\n\nMorg era muy necio, tal vez se lo merecía...\n\n¿A qué has venido?",
+					"pistache": "¡Padre!\n\n¡Venimos a ti para pedirte explicaciones sobre el exilio de Ven-Ven y de Mandrágora!",
+					"stop": "¡Cómo te atreves a hablar sin mi permiso!\n\nNo tengo nada que decir sobre Mandrágora, ese traidor se fue y no hablaré más de él.",
+					"non": "Los humanos están prohibidos en la isla, apenas logro soportar a los Arboris, ¡ y no quiero que mi isla se convierta en un parque de Dinos!\n\nSon muchos los que quieren poner los pies en este paraiso, ¡y no lo voy a permitir!",
+					"fight": "_(FLASH)_Con eso te quedará claro que no eres bienvenido en la isla.",
+					"ouille": "Eres arrojado al vacío, ¡mientras la isla de Nimbao se aleja sobre tí, el suelo se acerca! _(VRAMMM)_ Todo se oscurece...",
+					"ouille2": "Eres arrojado al vacío, ¡mientras la isla de Nimbao se aleja sobre tí, el suelo se acerca! _(VRAMMM)_ Todo se oscurece..."
+				},
+				"choice": {
+					"yo1": "¡Ejem... ejem!",
+					"yo2": "¡Su Majestad Archidorogón!",
+					"pistache": "Pues bien...",
+					"stop": "Y... también tengo otras preguntas...",
+					"non": "Pero...",
+					"fight": "Claro, tienes razón...Hum... ¡Haaaaaa!",
+					"ouille": "Noooo...Haaaaaa...",
+					"ouille2": "Nooooo...Haaaaaa..."
+				}
+			},
+			"n2_clinicPistache": {
+				"dialog": {
+					"begin": "¡Al fin te despiertas!\n\nTuve miedo no volverte a ver.\n\nPuedes hablar con la enfermera, ella se ocupa de ti."
+				},
+				"choice": {}
+			},
+			"n2_clinicNurse": {
+				"dialog": {
+					"ouch": "Este encantador Dorogoncillo te trajo aquí hace tres días cuando te encontró en la playa.\n\nCaíste cerca de la Isla Waikiki, fuiste proyectado por una fuerza prodigiosa desde una altura colosal...\n\nPor poco y no te salvas...",
+					"blabla": "¡Qué susto me diste muchacho!\n\nDespués de tu combate, mi padre liberó una fuerza enorme, ¡y saliste disparado de la isla!\n\nFelizmente, Ana curó tus heridas a tiempo, de otro modo no hubieras sobrevivido.\n\nEl comportamiento de mi padre me indigna, ¡no es el mismo que conocí! ¡Tenemos que volver a la isla!",
+					"quoi": "Basta de reposo, ¡hay que hacer justicia! Gracias a los cuidados de Ana Tomía, estás de nuevo en pie."
+				},
+				"choice": {
+					"ouch": "¿No estaba frente a Grizorg hace dos segundos?",
+					"blabla": "Ayyyyy, no recuerdo nada...",
+					"quoi": "Estoy de acuerdo."
+				}
+			},
+			"n2_dnvPistache": {
+				"dialog": {
+					"begin": "¡Al fin te despiertas!\n\nTuve miedo no volverte a ver.\n\nPuedes hablar con la enfermera, ella se ocupa de ti."
+				},
+				"choice": {}
+			},
+			"n2_dnvNurse": {
+				"dialog": {
+					"begin": "Abres los ojos, te encuentras en Dinovilla. Ana Tomía y Pistache están a tu alrededor.",
+					"ouch": "Este encantador Dorogoncillo te trajo aquí hace tres días cuando te encontró en la playa.\n\nCaíste cerca de la Isla Waikiki, fuiste proyectado por una fuerza prodigiosa desde una altura colosal...\n\nPor poco y no te salvas...",
+					"blabla": "¡Me asustaste!\n\nDespués de tu combate, mi padre liberó una fuerza enorme, ¡y saliste disparado de la isla!\n\nFelizmente, te curaron a tiempo, de otro modo no hubieras sobrevivido.\n\nNo apruebo su comportamiento, ¡no es el mismo padre que conocí! ¡Tenemos que volver a la isla!",
+					"quoi": "Basta de cháchara, ¡hay que volver a la aventura! Los cuidados que Ana Tomía te han puesto de pie."
+				},
+				"choice": {
+					"ouch": "¿No estaba frente a Grizorg hace dos segundos?",
+					"blabla": "Ayyyy, no recuerdo nada...",
+					"quoi": "Estoy de acuerdo."
+				}
+			},
+			"n2_brocRuins": {
+				"dialog": {
+					"begin": "El taller de Broc está totalmente destruido. ¡El Flying Brocky quedó hecho chatarra!",
+					"flying": "No se mucho, me fui a dar una vuelta a la taberna del puerto cuando sucedió...\n\nMe tomará una eternidad volver a construirlo, y mi Flying Brocky voló en mil pedazos.",
+					"qui": "En todo caso, estoy contento de no haber estado ahí en ese momento, sino no estaría hablándote ahora...",
+					"griz": "¡Claro, la vida es demasiado corta para sufrir por las cosas materiales!\n\nVoy a recomenzar todo desde cero, y será mejor que antes, ¡mi Flying Brocky 6 será indesctructible!\n\nMientras tanto, ya no podré llevarte a la isla. Lo siento mucho.",
+					"cho": "Debes encontrar otra manera de ir a la isla. ¿Quién podrá ayudarte, Mandrágora? Nadie sabe donde anda..."
+				},
+				"choice": {
+					"flying": "¿Qué pasó?",
+					"qui": "¿Pero quién pudo hacer eso?",
+					"griz": "¿Tu eres de los que piensan positivo, no?",
+					"cho": "Debe ser obra de Grizorg..."
+				}
+			},
+			"n2_bobTower": {
+				"dialog": {
+					"mandra": "Han pasado muchas cosas desde nuestro último encuentro, ¡te veo más decidido que nunca!\n\nMi amo me ha contado sobre tu salida de la prisión y tu encuentro con Pistache.\n\nTambién me dijo que volvería a la isla para reunirse con los antiguos sabios Dorogones.\n\nSe encuentran en el otro extremo de Nimbao, en un gran observatorio...\n\nCuando estés listo, ¡debes ir a verlo!",
+					"tour": "Supe que perdiste tu medio de transporte hacia la entrada en la isla.\n\nSe encuentra justo sobre el Gran Todo-Quema actualmente, y no se moverá de ahí. Debemos encontrar una forma de subir hasta las nubes y entrar en Nimbao.",
+					"oui": "Sí, una torre, buena idea, tenemos el lugar, una torre en Fosalava, ¡eso es!\n\n¡Una torre tan alta que nos lleve hasta Nimbao!\n\n¡Sabía que encontrarías la solución!",
+					"impo": "¡Estoy seguro de que con la ayuda de los miembros de tu clan, podrás construir un edificio que traspase las nubes!\n\n¡Broc será un excelente arquitecto! Vé a buscarlo, ¡sin duda aceptará participar en la construcción de la torre!\n\n¡Mucha suerte Maestro de Dinos!",
+					"go": "¡Tienes que convencer a Broc de dirigir las obras de la torre hacia Nimbao!"
+				},
+				"choice": {
+					"mandra": "¡Tengo que encontrar a Mandrágora!",
+					"tour": "¿Y cómo?",
+					"oui": "Hahá ¡una torre gigantesca!",
+					"impo": "¡Era broma! ¿Como haré?",
+					"go": "¡Que viva la locura, vamos!"
+				}
+			},
+			"n2_brocTower": {
+				"dialog": {
+					"begin": "Broc está en plena búsqueda, recogiendo las piezas de su viejo Brocky.",
+					"tour": "¿Una torre?\n\nQuieres que remplace mi extraordinario Flying Brocky por una torre?\n\n.................\n\n¡Genial!\n\n¿Y quieres construir la torre en el Gran Todo-Quema?\n\nMuy bien, te esperaré cerca de la casa del Venerable, ¡hay un espacio libre en ese lugar!\n\n¡Voy a preparar los planos y todo lo necesario para comenzar! Reúne a tus compinches, ¡y manos a la obra!"
+				},
+				"choice": {
+					"tour": "¿Quieres ayudarme a constuir una torre?"
+				}
+			},
+			"n2_towerSite": {
+				"dialog": {
+					"begin": "Empezaremos aquí. ¡La torre de Karinbao se levantará en este lugar!\n\nSubirás más allá de las nubes, derechito a la Isla Celeste, será una maravilla, no como mi pobre Flying Brocky que funcionaba cuando le daba la gana.",
+					"tour": "Vamos, el clima es perfecto para trabajar.",
+					"pist": "¡Te dejo construyento tu torre! Voy a ver a Mandrágora en el observatorio.\n\nVoy a contarle todo mientras te esperamos.",
+					"here": "Con esta torre volveremos a la Isla Celeste de Nimbao. La tarea será larga, pero gracias a los Maestros de Dinoland, avanzaremos más rápido. ¡Ánimo!"
+				},
+				"choice": {
+					"tour": "¡Qué pedazo de tecnología!",
+					"pist": "¡Manos a la obra!",
+					"here": "¡Nos vemos allá arriiiiiiba!"
+				}
+			},
+			"n2_towerDone": {
+				"dialog": {
+					"begin": "¡Bravo a ti y a tus amigos Maestros! Has logrado construir la magnífica torre que te llevará hacia la Isla Celeste.",
+					"bravo": "Ahora que puedes subir a los cielos de Dinoland, volveré a mi taller para construir ¡un nuevo Flying Brocky!\n\nEspero que logres tus propósitos.\n\n¡Hasta pronto!",
+					"merci": "Es hora de ir a ver a Mandrágora en la Isla. La torre ha sido construida para que llegues directamente al otro extremo de la isla, cerca del observatorio donde Mandrágora te espera. ¡Adelante! no, mejor dicho ¡Arriba!"
+				},
+				"choice": {
+					"bravo": "Ya está lista.",
+					"merci": "¡Gracias por todo!"
+				}
+			},
+			"n2_observatory": {
+				"dialog": {
+					"begin": "Y llegaste al Observatorio de los Antiguos Dorogones. Ves que Mandrágora está en plena discusión con un Dorogón, Pistache aprovecha para venir a hablarte...",
+					"pista": "¡Ah! ¡Te esperábamos! Las conversaciones aquí son tediosas, ¡vamos a distraernos un poco!",
+					"mand": "Tienes razón, no hay tiempo que perder.\n\nTe presento a Menthos, uno de los últimos Sabios Dorogón que liberé de la prisión de Priranese.\n\nTe pondrá al corriente de todo lo que no sabes, y después hablaremos de lo que sigue.",
+					"sage": "Que la luz esté contigo, joven Maestro de Dinos. Te agradezco por haber venido de tan lejos para este encuentro. Pregúntame lo que desees.",
+					"ques1": "Cuando el Archidorogón murió, di opiniones e hice algunas preguntas incómodas. Grizorg, irritado por mis dudas, me hizo encerrar en lo más profundo de Priranese, esa infame prisión que comenzó a construir el mismo día que subió al trono de Archidorogón.\n\nTodos esperamos que se haga justicia con ese impostor.",
+					"ques2": "Mandrágora era el alumno del antiguo Archidorogón, al igual que Grizorg.\n\nPoco importaba la raza, para el Archidorogón, era el corazón la condición principal para convertirse en heredero.",
+					"manda": "Para mí, ser Archidorogón siempre fue un reto casi imposible.\n\nNo me interesan los títulos, hasta el puesto de guardián lo tomé a regañadientes.\n\nPrefiero ser libre, jaja, Bao se puso muy contento cuando le cedí el trabajo.",
+					"ques3": "Este observatorio sirve de biblioteca para nosotros los Dorogones. Desde el inicio de los tiempos hemos anotado todo lo que sucede en la superficie, pasando por el momento en el que la isla se separó de ella.\n\n¿Sabías por ejemplo que Nimbao no es otra cosa que la cima del Gran Todo-Quema? Fue proyectada a los aires hace muchísimo tiempo, antes de la caída de la Isla de Jazz.\n\nNimbao flota gracias a una particularidad física de las rocas que constituyen su base. Desde entonces tenemos un lugar privilegiado para observar la evolución, para bien o para mal, de los seres de la superficie.",
+					"ques4": "Al inicio de los tiempos, enseñamos a los hombres los quehaceres de la vida, el fuego y muchas otras cosas más, como dominar a los Dinos salvajes, y a vivir en armonía con los demás seres.\n\nToda la historia está descrita en los libros del observatorio, desgraciadamente para ti, fueron escritos en la antigua lengua Dorogón, y desde entonces solo los más sabios tienen derecho a consultarlos.\n\nEstoy traduciendo poco a poco estos libros para que las próxima generaciones continúen transmitiendo la historia de Dinoland.",
+					"ques5": "Muchos Dorogones han desaparecido al intentar obtener respuesta a esa pregunta.\n\nEl antiguo Archidorogón debía elegir a un sucesor la noche misma en que nos dejó, algunos hablan de enfermedad, y otros de vejez...\n\nGrizorg me encerró porque yo pensaba que él tenía algo que ver con ese suceso. Grizorg fue después de todo la última persona en verlo con vida. Si mis dudas se confirman, esa farsa ya está durando demasiado.",
+					"plan": "El momento llegó, debemos ir todos juntos al palacio de Grizorg, y hacerle ver que nada quedará impune.\n\nLe impediré huír de sus responsabilidades y le pondremos fin a este teatro.",
+					"motive": "Conozco una manera, hay que pasar por las alcantarillas de la ciudad Dorogón, así podremos entrar sin atravesar las barreras de los guardias de Grizorg.",
+					"assaut": "Excelente idea, ¡nunca sospecharán que pasamos por ese laberinto!\n\n¡Vayamos al palacio de Grizorg en este mismo instante!",
+					"go": "Me quedaré aquí, rezaré a nuestros ancestros Dorogones para que tu plan tenga éxito. ¡Os deseo mucha suerte!",
+					"ouf": "Pistache te espera para partir hacia la ciudad Dorogón, ¿lograréis ponerle fin a este trágico episodio de Nimbao?"
+				},
+				"choice": {
+					"pista": "¡Por fin llegué!",
+					"mand": "¡No es momento de distraerse!",
+					"sage": "Inclinarse respetuosamente",
+					"ques1": "¿Por qué has estado encerrado?",
+					"ques2": "¿Mandrágora debería convertirse en Archidorogón?",
+					"ques3": "¿Por qué hay tantos libros aquí?",
+					"ques4": "¿Puedes contarme la historia de Dinoland?",
+					"ques5": "¿Qué sucedió con la muerte del antiguo Archidorogón?",
+					"plan": "¿Qué hacemos ahora?",
+					"manda": "¿Y qué piensa Mandrágora?",
+					"motive": "¿Cómo vamos a entrar en el palacio?",
+					"assaut": "¿Un pasaje secreto?",
+					"go": "¡Gracias por todo, Sabio Menthos!",
+					"ouf": "¡Vamos Pistache!"
+				}
+			},
+			"n2_sewerPistache": {
+				"dialog": {
+					"begin": "Al fin llegamos, pasando por este lugar llegamos al pie del pilar que sostiene el palacio.\n\nConozco una forma de abrirnos camino.\n\n¡Sígueme!",
+					"egout": "Atraviesas la ciudad hacia el pilar. Pistache decía la verdad, una compuerta se abre y permite ingresar a la estructura del pilar. Viendo cómo quedó abierta, Mandrágora ya debió pasar por ahí... Entras..."
+				},
+				"choice": {
+					"egout": "¡Estoy justo detrás de ti!"
+				}
+			},
+			"n2_morgSummit": {
+				"dialog": {
+					"begin": "¡Jyajajajajaaaa...! Sabía que vendrías por aquí, te esperaba.",
+					"last": "Groupmph, aún no he digerido el final de nuestro último combate... Aquí tendremos nuestro último duelo, ¡hasta la muerte! ¡EN GUARDIA!",
+					"garde": "Kof, kof, ¿por qué me dejas en vida? Ya no sirvo para nada. No he sabido proteger a Su Majestad...... Adios Maestro de Dinos.",
+					"adieu": "Morg se deja caer en el vacío, desaparece completamente de tu vista, tragado por las nubes... Sin duda no volveras a verlo... ¡Ahora tu objetivo es Grizorg!"
+				},
+				"choice": {
+					"last": "¡Esa voz!",
+					"garde": "¡Estoy listo!",
+					"adieu": "¡Espera!"
+				}
+			},
+			"n2_grizorgFinal": {
+				"dialog": {
+					"begin": "Así que encontraste la manera de volver a pesar de mis órdenes, pensé haber sido claro, ¡nadie desafía mi autoridad!\n\n¡Ni humanos, ni Dinos en Nimbao !\n\n¡Solucionemos este problema ahora mismo!",
+					"mandra": "Aún no ha llegado, ¡tendremos que esperar!",
+					"battle": "Ya comenzáis a aburrirme, conoceréis la fuerza del Archidorogón, ¡y os arrepentiréis de haberos puesto contra mí!",
+					"duel2": "¡Ánimo! ¡Estoy con vosotros! ¡Juntos, tenemos más posibilidades de contrarrestar su poder!",
+					"duel3": "Grumfh...Grrr... No puede ser... Eurk..."
+				},
+				"choice": {
+					"mandra": "Pero... ¿Dónde está Mandrágora?",
+					"battle": "¡Haré lo que pueda!",
+					"duel2": "¿Qué sucede?",
+					"duel3": "¡Mandrágora! ¡Por fin!"
+				}
+			},
+			"n2_grizorgHurt": {
+				"dialog": {
+					"begin": "Kf, kf...\n\n¿Habláis en serio? ¿Créeis poder vencerme? Estáis soñando.\n\n¡Os haré pedazos!\n\n¡RAAAAAAHHHHHHH!",
+					"lucet": "¡Nunca imaginé que su fuerza fuera tan grande!\n\n¡Refuerzos, rápido!\n\n_(Silbido)_Lucrecio, te necesitamos, ¡únete a nosotros!",
+					"battu": "Aaaaaa....kffff...Buark... Me habéis... kffff... vencido... Ya no puedo más..."
+				},
+				"choice": {
+					"lucet": "¿Otra transformación? NOOO...",
+					"battu": "¡Vamos!"
+				}
+			},
+			"n2_epilogue": {
+				"dialog": {
+					"begin": "¡Grizorg!\n\nLo siento, pero alguien tenía que ponerle fin a tu locura.\n\nMe dolía mucho verte hundido en esa oscuridad...",
+					"clair": "Kuf, argh,... déjate de sentimentalismos, sé muy bien que llegué demasiado lejos...\n\nDerrotado estoy... keuf... pero me alegra que hayas sido tú.\n\nToda esa paranoia por Caushemesh...\n\nNo debí haberte robado el título de Archidorogón...\n\n¡Gran error!...Kufff... Buarf...",
+					"sayo": "Padre....",
+					"sad": "Adios, amigo mío... Puedes descansar en paz...",
+					"end": "...........",
+					"pis": "El reino de Grizorg llegó a su fin. El Archidorogón dió su último suspiro."
+				},
+				"choice": {
+					"clair": "...",
+					"sayo": "...",
+					"sad": "...",
+					"end": "...",
+					"pis": "Se acabó..."
+				}
+			},
+			"n2_freze": {
+				"dialog": {
+					"begin": "Una mujer Dorogón se presenta ante ti, es muy elegante y tiene modales muy refinados. Va a ser algo difícil tratar con ella.",
+					"mlle": "El placer es mío, joven criador de fieras exóticas.\n\nEs muy raro ver extranjeros en nuestra bella ciudad, veo que el Príncipe Pistache te acompaña.\n\nMe alegra saberlo, hubiera sido muy desagradable tener que llamar a los guardias.",
+					"mlle2": "El placer es mío, joven criador de fieras exóticas.\n\nEs muy raro ver extranjeros en nuestra bella ciudad, veo que el Príncipe Pistache te acompaña.\n\nQue tengas una agradable estadía, y disfruta del aire puro que soplan nuestras calles.",
+					"gift": "¿Un regalo?\n\nQué maravillosa idea, hace tiempo que no recibía uno. Si pudiera escoger, ¡elegiría un cono de chocolate! Pero solo me gusta el chocolate de primera calidad y la originalidad de su presentación cuenta mucho para mí.",
+					"gift2": "Y como ves, aquí hay un Dorogón, que ni se ocupa de mí... Me gustaría llamar su atención, pero no encuentro una manera...",
+					"nogot": "Sus ojos brillan como reflejos de sol en el mar, de tanta emoción. No le falles, podrías lamentarlo.",
+					"got": "Te agradezco mi joven amigo, hace mucho que no probaba esta delicias.\n\nTienes la suerte de vivir en la superficie y de poder disfrutar de todo lo que hay allí. A veces tengo celos de vuestra libertad.\n\n¡Para agradecerte te doy un punto de sabiduría!",
+					"ouech": "Te alejas de Freze, una palabra o un gesto torpe te hubiera costado la vida, no olvidemos que es una Dorogón...!",
+					"tx": "¡Has ganado tu primer punto de sabiduría! Ahora solo te queda encontrar al Archidorogón.",
+					"parfum": "¡Magnífica idea, mezclando los escencias que tengo con una energía agua, podré elaborar una fragancia que pondrá a mis pies cualquier Dorogón!",
+					"noget2": "Freze espera con impaciencia la energía agua. ¿Su plan será realmente eficaz? En todo caso no es tu problema.",
+					"get2": "Te agradezco mucho mi joven amigo, gracias a ti, podré atraer su mirada, como no deja de hablar de Caushemesh, siempre fue difícil hablar de otra cosa.\n\nPara recompensarte, ¡te doy otro punto de sabiduría!",
+					"tx2": "¡Tu cuarto punto de sabiduría te viene como anillo al dedo! ¿Quién te podrá dar el que te falta?"
+				},
+				"choice": {
+					"mlle": "Encantado, señorita.",
+					"mlle2": "Buenos días señorita.",
+					"ouech": "Muchas gracias, es usted muy amable.",
+					"gift": "¿Hay algo que pueda hacer por usted?",
+					"gift2": "¿Necesita algo?",
+					"nogot": "¡Se lo traigo inmediatamente!",
+					"got": "¡Tengo chocolate!",
+					"tx": "¡Gracias generosa dama!",
+					"parfum": "¿Y si usara un perfume que le agrade?",
+					"noget2": "¡Voy a buscar una energía agua en este momento!",
+					"get2": "¡Ya tengo la energía agua!",
+					"tx2": "¡Gracias! (Pobre Paum, ahora tiene competencia.)"
+				}
+			},
+			"n2_frezeAfter": {
+				"dialog": {
+					"begin": "Hola aventurero, ¿cómo te va? ¿No te parece preciosa nuestra ciudad?"
+				},
+				"choice": {}
+			},
+			"n2_paum": {
+				"dialog": {
+					"begin": "Un Dorogón se cruza en tu camino. Aunque es más grande que un humano o un Arboris ordinario, es más pequeño que sus congéneres.",
+					"salut": "Buenos días joven domador de criaturas.\n\nHace mucho que no veíamos alguien de tu especie en Nimbao.\n\nVeo que a el Príncipe Pistache le gusta rodearse de criaturas insólitas.",
+					"derien": "Te alejas de Paum, no te da mucha confianza. Los habitantes tienen una actitud particular en la ciudad superior.",
+					"service": "¿Quieres hacerme un favor?\n\nTu sirviente parece audaz Pistache, veamos... Te daré un punto de sabiduría si me traes unas flores y unas especias de la superficie. Eso será muy original.",
+					"fdon": "Sadicaes, orquídeas, ¡qué buena idea!\n\nPero le falta algo, necesito algo más para impresionar.\n\nEspero el resto con impaciencia!",
+					"don": "Sadicaes y orquídeas, buena idea, este ramo será maravilloso.\n\nConquistaré su corazón con este ramo si agregamos unas Flaureolas, ¡si son treinta estaría bien!\n\n¿Qué te parece?",
+					"trente": "Hahaha, no te preocupes, ya tengo las Flaureolas que necesito. ¡Bien mereces tu punto de sabiduría!\n\n¡Ahora me armaré de coraje para ir a verla!",
+					"nodon": "Necesitas una flor especial para ganar la confianza del Dorogón.",
+					"job": "¡Ya tienes tu segundo punto de sabiduría! ¡Ahora faltan tres!"
+				},
+				"choice": {
+					"salut": "Buenos días Maestro Dorogón.",
+					"derien": "(¿Insolitas?)",
+					"service": "¿Puedo hacer algo por ti?",
+					"fdon": "¡Con esto haré un ramo único!",
+					"don": "¡Qué buen ramo haré con esto!",
+					"nodon": "¡Volveré con flores de la superficie!",
+					"trente": "(¡¿30 Flaureolas?!)",
+					"job": "¡Muchas gracias!"
+				}
+			},
+			"n2_paumAfter": {
+				"dialog": {
+					"begin": "Qué alegría, desde la liberación de los Arboris y de nuestras fronteras, la exportación de las riquezas de nuestras tierras es todo un éxito. ¿Qué te trae por aquí Maestro de Dinos?"
+				},
+				"choice": {}
+			},
+			"n2_nox": {
+				"dialog": {
+					"begin": "Un imponente Dorogón se cruza en tu camino. Más grande y más fuerte que los otros, te mira de arriba a abajo.",
+					"ramolo": "Siempre estoy en búsqueda de un combatiente de élite para medir mi fuerza.\n\nDebemos ser los más poderosos del mundo, la invasión de Caushemesh llegará tarde o temprano, ¡hay que estar preparados!\n\nPistache, si no haces un esfuerzo, serás débil toda la vida. ¡Hay que ser recio, si un día quieres ser mejor que tu padre y convertirte en un Archidorogón digno de ese nombre!",
+					"ok": "Te alejas, ese Dorogón, a diferencia de otros, es más agresivo. Más vale no darle mucha cuerda.",
+					"baston": "Enhorabuena, has logrado doblegarme.\n\nTal vez vosotros, habitantes de la superficie podréis resistir mejor y más tiempo las turbas Caushemeshianas. Un día lograremos deshacernos de esa plaga de una vez por todas.\n\nDe todos modos te entrego este punto de sabiduría.",
+					"bravo": "Te marchas, visiblemente no estima a los Caushemeshianos. ¿La situación es tan crítica como parece? Ahora tienes 3 puntos de sabiduría, ¡solo te faltan 2!"
+				},
+				"choice": {
+					"ramolo": "Buenos días Maestro Dorogón.",
+					"ok": "(Pistache, ¿Archidorogón? jaja...)",
+					"baston": "¡Puedo desafiar tu fuerza!",
+					"bravo": "¡Muchas gracias!"
+				}
+			},
+			"n2_noxAfter": {
+				"dialog": {
+					"begin": "Hola Maestro de Dinos. Soy el nuevo guardaespaldas del Archidorogón Pistache, a decir verdad, mi rol consiste principalmente a protegerlo de él mismo..."
+				},
+				"choice": {}
+			},
+			"n2_mandraVilla": {
+				"dialog": {
+					"begin": "Mandrágora está de regreso en su casa, recostado cómodamente en su hamaca, mientras bebe un cóctel hecho por él mismo...",
+					"forme": "Todo bien, estaba muy tranquilo hasta que llegaste.",
+					"rebirth": "¡Pues eso es genial! Al menos habrás estado en lo más alto en una de tus vidas.",
+					"rebirth2": "Sí, joven maestro. ¿No creerías que la perfección de un Dino terminaba con su primera vida?\n\nLa perfección y el poder de nuestros Dinos se consiguen con trabajo, pero también con experiencia. ¿Y qué mejor que la experiencia de la vida, eh?\n\nUno de los privilegios de quienes alcanzan el nivel máximo es la oportunidad de renacer para vivir una nueva vida, más poderosa.\n\nPero eso... ¡es para los hombres de verdad!\n\n_(¿Qué dices, preciosa? ¡Sí, sí, para las mujeres de verdad también, claro!)_",
+					"rebirth3": "Pues sí, querido... El principio es sencillo: cuando tu Dino sufre una derrota y llega a estar muerto, no vas a salvarlo con una poción, sino que vas a dejar que encuentre su camino de vuelta a la vida.\n\nEn cierto modo se parece a la reencarnación, pero mucho más poderosa, porque conserva una parte de lo que sabía.\n\nPero hace mucho que dejé de interesarme por eso, ya no tengo edad para esas locuras...",
+					"rebirth4": "Veo que quizá todavía no estás preparado, aunque es justo el paso necesario para mejorar el destino de tu Dino.\n\nBueno, hablar tanto me seca la boca... Debo de haber perdido la costumbre. Y ahora, me aburres.",
+					"rebirth5": "Es hora de irse, pero esa historia del renacimiento te ha despertado la curiosidad... ¿qué podrá ser?",
+					"orbe": "¿El orbe oscuro que encontré en las cavernas de Magnetitas?\n\nLo uso para jugar bolos, jeje, no me separo nunca de él.\n\nDe todos modos, ¿de qué te serviría?, no tienes ni idea del nivel de los monstruos del Mundo Sombra. El día en que te pasearás por Caushemesh como Pedro en su casa... te prestaré el orbe...\n\n¡Aprovecharemos para echarnos unas partidas de bolos!",
+					"morceaux": "¿Me preguntas cómo puede haber trozos del Orbe Oscuro dispersos en la natualeza?\n\nVeamos, para jugar a los bolos, es necesario que tengan agujeros...\n\nComo en esa época no los encontré por ninguna parte, tiré los 3 fragmentos a la basura...",
+					"caush": "He estado ahí varias veces, se puede decir que conozco gente importante por allá... Pero prefiero no hablar de eso, podría usarse contra mí...\n\nSi un día vas por allí, te sorprenderá saber lo que realmente pasa.\n\nSea como sea, no es asunto mío, entonces, si me lo permites , ¡volveré a mi siesta!",
+					"gardien": "Ah, los guardias...\n\nUfff...\n\nLa historia debe datar de hace un siglo, era un jovenzuelo en esa época... Hubo un tremendo problema en Dinoland.\n\n_(Que quede entre nosotros, pero vino del lado de Caushemesh... Ya sabes, ¡en boca cerrada no entran moscas!)_\n\nEse fenómeno particular cambió para siempre la cara de Caushemesh, como nadie jamás vio su primer rostro, no cambia nada...",
+					"sombre": "Exacto, por culpa de este fenómeno, una especie de falla se abrió sobre un mundo paralelo al nuestro , el Mundo Sombra... En ese momento asistimos a una invasión masiva de monstruos y Dinos oscuros...\n\nY cuando se detuvo la invasión, los reyes y el mismo Archidorogón nombraron guardias, personas capaces de vigilar y detener los futuros intentos de invasión en nuestro mundo.\n\nAún en nuestros días quedan 5 guardias que resguardan permanentemente la seguridad de Dinoland.",
+					"super": "¡Conoces más bien 2!\n\nBao es el actual guardián de la zona de las islas, una gran brecha se encuentra ahí, no es la más grande, pero lo suficiente para tener cuidado...\n\nEl segundo guardián era Grizorg, Nimbao no fue amenazado por el Mundo Sombra, por eso, el Archidorogón podía tranquilamente asumir esa tarea.\n\nNo estoy muy seguro que Pistache sea un buen guardián, ¡al menos para que no meta la pata!",
+					"vous": "Incluso antes que Bao naciese, me encargaron la zona, por suerte, pude delegar la misión a mi discípulo, quien está como pez en el agua en ese trabajo... jejeje...",
+					"autre": "Y bien, hay uno en Caushemesh, seguramente el más poderoso de nosotros, después de todo, la falla que hay allá es la más grande... No sé nada de los otros dos, algunos dicen que uno se perdió en el Mundo Sombra...\n\nPara ser sincero, me deja indiferente. Prefiero quedarme tranquilo en casa a beber mi coctelito, mmm...",
+					"merci": "No te preocupes, es normal, toda esta historia había comenzado hace mucho tiempo.\n\nPor cierto, tengo un regalo para ti, ¿ya conoces a Lucrecio? Mi Dino es de la raza Quetzu, una casta originaria de Nimbao. Dejé algunos en la tienda de Dinos, con el trofeo que te doy, *y con un poco de paciencia*, ¡podrás conseguir uno! Pero solamente pude conseguir 5 huevos, entonces piénsalo bien antes de elegir uno.\n\nDisfruta de tus aventuras, vuelve cuando tengas un tiempo, ¡podría darte uno o dos consejos! ¡Nos vemos!",
+					"go": "Es hora de ir por nuevas aventuras, ¿cuál será tu próximo destino, Caushemesh? ¿El Mundo Sombra? ¡Solo el tiempo nos lo dirá!",
+					"quetza": "El Quetzu es una raza llena de misterios, descubrirás fácilmente sus competencias en fuego y agua, pero posee también una competencia propia de su raza que te va a encantar...\n\nCada Dino tiene un potencial escondido que le permite recurrir a una divinidad en caso de peligro. Los Dinos que habitan nuestro mundo han perdido, por desgracia, esta cualidad. Es posible que la recuperen un día, pero ese es otro tema.",
+					"comp": "¡El Quetzu, no ha perdido el contacto con sus ancestros y puede invocarlos si es necesario! Deberás encontrar esta competencia milenaria llamada *Invocación* en una de las familias de competencias que conoces.\n\nCuando el pacto con el Quetzalcoatl, gran ancestro del Quetzu, se haya completado, podrás devastar el terreno de combate con una fuerza prodigiosa.\n\n¡Te deseo buena suerte en tu búsqueda!",
+					"trouve": "Es hora de partir hacia nuevas aventuras, ¿revelarás los misterios del Quetzu?",
+					"sofia": "Haaaa, si supieras...\n\nTodos los días es una experiencia nueva, una aventura...\n\nDicho sea de paso, debo recuperar los 50 años de retraso que he acumulado todo este tiempo...\n\n¡Pero también tiene su lado bueno!",
+					"vie": "¡Mandrichúúúúú!\n\nTráeme una copa por favor.\n\n...\n\n¡RÁPIDO!",
+					"parti": "Mandrágora no ha tenido tiempo de hablar contigo, está muy ocupado complaciendo caprichos. Dejemos a esta pareja hacer su vida hogareña y alejémonos discretamente."
+				},
+				"choice": {
+					"forme": "¿Hola, qué hay de nuevo?",
+					"rebirth": "¡Puedo llegar al nivel 80!",
+					"orbe": "¿Aún tienes el orbe oscuro?",
+					"caush": "¿Qué sabes de Caushemesh?",
+					"gardien": "¿Y los guardias?",
+					"merci": "¡Gracias por todo!",
+					"quetza": "¿Competencias únicas?",
+					"sofia": "¿Cómo va la vida marital?",
+					"rebirth2": "¿Una... de... mis vidas?",
+					"rebirth3": "¿¿Renacer??",
+					"rebirth4": "Vale... vale...",
+					"rebirth5": "¡Hasta la próxima!",
+					"morceaux": "¿Trozos de Orbe Oscuro?",
+					"sombre": "¿El Mundo Sombra?",
+					"super": "¡Yo conozco uno!",
+					"vous": "¿Tú no eras guardián?",
+					"autre": "¿Y los otros guardianes?",
+					"go": "¡Hasta la próxima!",
+					"comp": "¿Y el Quetzu?",
+					"trouve": "¡Parece que tendré que ajustarme bien los pantalones!",
+					"vie": "¿Como cuál?",
+					"parti": "..."
+				}
+			},
+			"n2_menthosObs": {
+				"dialog": {
+					"begin": "Gracias a mi rol de consejero conozco el palacio como la palma de mi mano. Ahora que no hay fronteras, desplazarse en Nimbao se ha vuelto muy fácil...",
+					"sage": "Que el Sol esté contigo, Maestro de Dinos. Pregúntame lo que desees.",
+					"ques3": "Este observatorio sirve de bibilioteca para nosotros los dorogones. Anotamos aquí todo lo que acontece en la superficie, incluso acerca de la separación de la isla.\n\n¿Sabías por ejemplo que Nimbao no es más que la cima del Gran Todo Quema? Fue expulsada a los aires hace miles de años, mucho antes de la caída de la isla de Jazz.\n\nFlota gracias a una propiedad física especial de la roca que constituye su suelo. Desde entonces tenemos una vista privilegiada.",
+					"ques4": "En el inicio de los tiempos, le enseñamos al hombre los conceptos básicos de la supervivencia, a hacer fuego y muchas otras cosas, como a domar animales salvajes.\n\nToda la historia está registrada en los archivos del Observatorio. Pero todos han sido escritos en el idioma dorogón antiguo, y solo los más expertos saben descifrarlos.\n\nYo me encargo de traducirlos para que las generaciones futuras conozcan y transmitan la historia de Dinoland.",
+					"merc": "El viejo sabio vuelve a sus ocupaciones, su tarea es incansable."
+				},
+				"choice": {
+					"sage": "Inclinarse respetuosamente",
+					"ques3": "¡Hay muchos libros aquí!",
+					"ques4": "¿Puedes contarme la historia de Dinoland?",
+					"merc": "Gracias por esas informaciones."
+				}
+			},
+			"n2_menthosPalace": {
+				"dialog": {
+					"begin": "Mandrágora ha rechazado el puesto de Archidorogón, le encontrarás en su casa, le oí hablar de una recompensa.\n\nMe quedo junto a Pistache, ahora que el consejo de dorogones le ha nombrado Archidorogón, necesitará de nuestra ayuda para cumplir su misión. Confío en él. ¡Todo ira bien!"
+				},
+				"choice": {}
 			}
 		}
 	},
@@ -9125,6 +10026,15 @@
 		},
 		"nimbao": {
 			"name": "La isla de Nimbao"
+		},
+		"nimba2": {
+			"name": "El descubrimiento de Quetzu",
+			"texts": {
+				"dig_sand": "Tu Dino ha excavado un puñado de arena del Puerto de Santa Moría. Ahora, la arcilla de las Caídas Mutantes.",
+				"dig_clay": "Tu Dino ha excavado arcilla de las Caídas Mutantes. Ahora, la sal de lava de Fosalava.",
+				"dig_salt": "Tu Dino ha excavado sal de lava de Fosalava. Solo falta el hielo de las Gargantas Profundas.",
+				"dig_ice": "Tu Dino ha excavado hielo de las Gargantas Profundas. ¡Ya tienes todo lo que pidió Don Fuego!"
+			}
 		}
 	},
 	"reportModal": {
@@ -9415,7 +10325,10 @@
 			"sneake": "Infiltración especial",
 			"sneakf": "Infiltración fortificada",
 			"sneakg": "Infiltración clave",
-			"sneakh": "Infiltración maestra"
+			"sneakh": "Infiltración maestra",
+			"sneaki": "Escape de Priranese",
+			"sneakj": "Cruzando el puente",
+			"sneakk": "Palacio del Archidorogón"
 		},
 		"messages": {
 			"sneaka": {
@@ -9465,6 +10378,24 @@
 				"fightStart": "¡Te han encontrado! Está prohibido circular por la isla y los extranjeros no son admitidos. ¡Van a por ti!",
 				"fightWon": "El lugar está lleno de guardias. Más vale huir por el momento.",
 				"fightLost": "Fracasas en tu tentativa de escape... ¿Volverás a ver a tu madre un día? ¡Nadie lo sabe!"
+			},
+			"sneaki": {
+				"success": "Has logrado escapar de la prisión de Priranese, esperas no volver a recorer ese laberinto pero muchos prisioneros están aún dentro.",
+				"fightStart": "¡Te han encontrado! Nunca nadie había intentado escapar de Priranese, ¡te has metido en un gran problema!",
+				"fightWon": "Esos guardias ya no serán un problema, ¡ahora debes continuar tu camino para ver la luz del día!",
+				"fightLost": "Tu intento de escapar ha fracasado... ¿Volverás a ver algún día a tu familia, tus amigos? ¡Nadie lo sabe!"
+			},
+			"sneakj": {
+				"success": "Al fin has atravesado el puente que lleva al palacio del Archidorogón. ¡Esas alcantarillas resultaron ser más laberintosas que lo previsto!",
+				"fightStart": "¡Te han encontrado! Nadie pasa por aquí generalmente, ¡pero la seguridad ha sido redoblada para evitar que intrusos accedan al palacio!",
+				"fightWon": "Esos guardias ya no serán un problema, ¡ahora debes continuar tu camino hacia el palacio!",
+				"fightLost": "Has fracasado en tu intento de llegar al palacio... ¿Volverás a ver algún día a tu familia, tus amigos? ¡Nadie lo sabe!"
+			},
+			"sneakk": {
+				"success": "Al fín podrás encontrar a Grizorg, ¡ya es tiempo de poner los puntos sobre las íes!",
+				"fightStart": "¡Te han encontrado! Está prohibido circular en el palacio, ¡te has metido en un gran problema muchacho!",
+				"fightWon": "Esos guardias ya no serán un problema, ¡ahora debes continuar tu camino para llegar al trono de Grizorg!",
+				"fightLost": "Grizorg está a solo unos pasos, no desmayes hasta llegar a él ¡Ánimo!"
 			}
 		}
 	}
