@@ -233,6 +233,16 @@ export default defineComponent({
 						return;
 					}
 				}
+				// A guard of a Nimbao infiltration: after a won fight the Dino goes on with the level.
+				const sneakReturn = this.fight.sneakReturn;
+				if (sneakReturn?.won) {
+					await this.$router.replace({
+						name: 'SneakPage',
+						params: { id: String(sneakReturn.dinozId) },
+						query: { afterFight: '1' }
+					});
+					return;
+				}
 				// Preserve the dialogue continuation. The server only sends dialogReturn when the
 				// dialogue goes on: after a win, or after a scripted fight that is meant to be lost.
 				if (this.fight.dialogReturn) {

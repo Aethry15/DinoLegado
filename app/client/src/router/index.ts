@@ -6,8 +6,8 @@ import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '../pages/HomePage.vue';
 import { UserService } from '../services/user.service.js';
 import { dinozStore } from '../store/dinozStore';
-import { userStore } from '../store/userStore';
 import { gameConfigStore } from '../store/gameConfigStore';
+import { userStore } from '../store/userStore';
 import { clearClientSession, isLogoutSessionInProgress } from '../utils/clearSession';
 import { hasFightReceiptFragment, withoutFightReceiptFragment } from '../utils/fightReceiptLocation.js';
 import { is_granted } from '../utils/permission';
@@ -65,6 +65,7 @@ const ShopItems = () => import('../pages/ShopItems.vue');
 const ShopItinerant = () => import('../pages/ShopItinerant.vue');
 const SkillTreesPage = () => import('../pages/SkillTreesPage.vue');
 const TrainingCenterPage = () => import('../pages/TrainingCenterPage.vue');
+const SneakPage = () => import('../pages/SneakPage.vue');
 
 const routes: RouteRecord[] = [
 	{
@@ -104,7 +105,10 @@ const routes: RouteRecord[] = [
 			{
 				path: '/legal-notices',
 				name: 'LegalNoticesPage',
-				component: import.meta.env.VITE_OFFICIAL_PRODUCTION || import.meta.env.VITE_PUBLIC_BETA ? BetaPoliciesPage : LegalNoticePage,
+				component:
+					import.meta.env.VITE_OFFICIAL_PRODUCTION || import.meta.env.VITE_PUBLIC_BETA
+						? BetaPoliciesPage
+						: LegalNoticePage,
 				meta: {
 					public: true,
 					showLeftPanel: false,
@@ -209,6 +213,13 @@ const routes: RouteRecord[] = [
 				path: '/dinoz/:id/missions/:group',
 				name: 'DinozMissions',
 				component: MissionsPage,
+				meta: { auth: true },
+				beforeEnter: requireOwnedDinozByParam('id')
+			},
+			{
+				path: '/dinoz/:id/sneak',
+				name: 'SneakPage',
+				component: SneakPage,
 				meta: { auth: true },
 				beforeEnter: requireOwnedDinozByParam('id')
 			},
@@ -425,8 +436,7 @@ const routes: RouteRecord[] = [
 						path: 'championship',
 						name: 'ClanChampionship',
 						beforeEnter: to =>
-							gameConfigStore().clanChampionshipEnabled ||
-							{ name: 'ClanMembers', params: { id: to.params.id } },
+							gameConfigStore().clanChampionshipEnabled || { name: 'ClanMembers', params: { id: to.params.id } },
 						component: () => import('../components/clan/ClanChampionship.vue'),
 						meta: { auth: true }
 					},
