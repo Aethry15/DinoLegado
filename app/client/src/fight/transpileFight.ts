@@ -358,9 +358,46 @@ function pushFightText(history: transpiled[], fightText: FightText | undefined, 
 	});
 }
 
+/** Golden aura the server sends when a Dinoz of a Clan Championship rank comes back from 0 life. */
+const CLAN_EGG_REVIVE_COLOR = '0xFFD24A';
+
+/**
+ * The animation plays a fighter's death as soon as its life reaches 0, and a fighter it buried
+ * never moves again, so the replay froze when a ranked Dinoz came back. On the blow that brings it
+ * to 0, the animation keeps 1 life point and the revive heal shows 1 less, so it ends with the same
+ * life the server gave it. Only copies of those steps change.
+ */
+export function holdRevivedLife(fight: Array<FightStep>): Array<FightStep> {
+	const out = [...fight];
+	for (const [k, step] of fight.entries()) {
+		if (step.action !== 'aura' || step.color !== CLAN_EGG_REVIVE_COLOR) continue;
+		const fid = step.fid;
+		for (let i = k - 1; i >= 0; i--) {
+			const before = out[i];
+			if (before.action === 'hit' && before.target.id === fid && (before.damage ?? 0) > 0) {
+				out[i] = { ...before, damage: (before.damage ?? 0) - 1 };
+				break;
+			}
+			if (before.action === 'skillActivate' && before.targets.some(t => t.tid === fid && (t.damages ?? 0) > 0)) {
+				out[i] = {
+					...before,
+					targets: before.targets.map(t =>
+						t.tid === fid && (t.damages ?? 0) > 0 ? { ...t, damages: (t.damages ?? 0) - 1 } : t
+					)
+				};
+				break;
+			}
+		}
+		const heal = fight.findIndex((s, i) => i > k && s.action === 'heal' && s.fighter.id === fid);
+		const healStep = out[heal];
+		if (healStep?.action === 'heal') out[heal] = { ...healStep, hp: Math.max(0, healStep.hp - 1) };
+	}
+	return out;
+}
+
 export function transpileFight(
 	fighters: Array<FighterRecap>,
-	fight: Array<FightStep>,
+	rawFight: Array<FightStep>,
 	t: TFunction,
 	victory: boolean,
 	startText?: FightText,
@@ -368,6 +405,7 @@ export function transpileFight(
 	bothStand?: boolean,
 	outcome?: PublicFightOutcome
 ) {
+	const fight = holdRevivedLife(rawFight);
 	const history: transpiled[] = [];
 	// Basic tracking of active fighters, this may not cover all cases.
 	const activeFighters: FighterRecap[] = [];
