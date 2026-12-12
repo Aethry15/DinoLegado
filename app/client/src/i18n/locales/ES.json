@@ -9400,7 +9400,7 @@
 	"sneak": {
 		"title": "Infiltración",
 		"start": "Infiltrarse",
-		"intro": "Solo entra un Dino y cuenta como su acción. Los guardias solo ven hacia delante: pásales por la espalda, escóndete en los arbustos y empuja las cajas para cortarles la vista. Si te atrapan, tendrás que luchar.",
+		"intro": "Solo entra un Dino y cuenta como su acción: si va en grupo, entra el líder y los demás se quedan aquí. Los guardias solo ven hacia delante: pásales por la espalda, escóndete en los arbustos y empuja las cajas para cortarles la vista. Si te atrapan, tendrás que luchar.",
 		"help": "Muévete con las flechas del teclado o haciendo clic donde quieras ir. Llega al borde derecho para salir.",
 		"loading": "Preparando el terreno…",
 		"sending": "Comprobando el recorrido…",

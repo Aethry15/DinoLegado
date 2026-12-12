@@ -9393,7 +9393,7 @@
 	"sneak": {
 		"title": "Infiltration",
 		"start": "S'infiltrer",
-		"intro": "Un seul Dinoz entre et cela compte comme son action. Les gardes ne voient que devant eux : passez dans leur dos, cachez-vous dans les buissons et poussez les caisses pour leur boucher la vue. S'ils vous attrapent, il faudra combattre.",
+		"intro": "Un seul Dinoz entre et cela compte comme son action : en groupe, seul le chef entre et les autres restent ici. Les gardes ne voient que devant eux : passez dans leur dos, cachez-vous dans les buissons et poussez les caisses pour leur boucher la vue. S'ils vous attrapent, il faudra combattre.",
 		"help": "Déplacez-vous avec les flèches du clavier ou en cliquant là où vous voulez aller. Atteignez le bord droit pour sortir.",
 		"loading": "Préparation du terrain…",
 		"sending": "Vérification du parcours…",

@@ -104,11 +104,14 @@ export function startSneak(userId: string, dinozId: number, key: string) {
 			if (dinoz.placeId !== sneak.enter) throw new ExpectedError('This infiltration does not start here');
 			if (progress.progression !== sneak.step) throw new ExpectedError('This infiltration is not available');
 			if (run && run.dinozId === dinozId && run.key === key) return { sneak: key, checkpoint: run.checkpoint };
-			if (dinoz.leaderId !== null || dinoz._count.followers > 0)
-				throw new ExpectedError('Only one Dinoz can sneak in: leave the group first');
+			// As in the original, only the leader of a group sneaks in: its followers leave the group and
+			// stay at the entrance.
+			if (dinoz.leaderId !== null) throw new ExpectedError('Only the leader of the group can sneak in');
 			if (dinoz.canRename || dinoz.state !== null || dinoz.life <= 0)
 				throw new ExpectedError('Dinoz is not able to fight.');
 			if (!dinoz.fight) throw new ExpectedError('noFight');
+			if (dinoz._count.followers > 0)
+				await tx.dinoz.updateMany({ where: { leaderId: dinozId }, data: { leaderId: null } });
 			await tx.dinoz.update({ where: { id: dinozId }, data: { fight: false } });
 			await useStoredAction([dinozId], tx);
 			const checkpoint = initialCheckpoint(mapOf(sneak));

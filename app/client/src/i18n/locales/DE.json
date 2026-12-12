@@ -9113,7 +9113,7 @@
 	"sneak": {
 		"title": "Infiltrierung",
 		"start": "Infiltrieren",
-		"intro": "Nur ein Dinoz geht hinein, und das zählt als seine Aktion. Die Wachen sehen nur nach vorne: Schleiche hinter ihnen vorbei, verstecke dich in Büschen und schiebe Kisten, um ihnen die Sicht zu versperren. Wenn sie dich erwischen, musst du kämpfen.",
+		"intro": "Nur ein Dinoz geht hinein, und das zählt als seine Aktion: In einer Gruppe geht nur der Anführer hinein, die anderen bleiben hier. Die Wachen sehen nur nach vorne: Schleiche hinter ihnen vorbei, verstecke dich in Büschen und schiebe Kisten, um ihnen die Sicht zu versperren. Wenn sie dich erwischen, musst du kämpfen.",
 		"help": "Bewege dich mit den Pfeiltasten oder klicke dorthin, wo du hinwillst. Erreiche den rechten Rand, um hinauszukommen.",
 		"loading": "Gelände wird vorbereitet…",
 		"sending": "Weg wird überprüft…",

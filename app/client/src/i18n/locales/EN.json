@@ -9258,7 +9258,7 @@
 	"sneak": {
 		"title": "Infiltration",
 		"start": "Infiltrate",
-		"intro": "Only one Dinoz goes in, and it uses its action. Guards only look ahead: sneak behind them, hide in the bushes and push crates to block their view. If they catch you, you will have to fight.",
+		"intro": "Only one Dinoz goes in, and it uses its action: in a group, only the leader goes in and the others stay here. Guards only look ahead: sneak behind them, hide in the bushes and push crates to block their view. If they catch you, you will have to fight.",
 		"help": "Move with the arrow keys or by clicking where you want to go. Reach the right edge to get out.",
 		"loading": "Preparing the ground…",
 		"sending": "Checking the route…",
