@@ -31,7 +31,13 @@ export const NIMBAO_SCENARIO_STEPS = {
 	/** 21 no se usa en el original. */
 	LANDED_ON_NIMBAO: 22,
 	ON_NIMBAO: 23,
-	/** Del 24 al 42: infiltraciones y final de la parte 1 (pendiente). */
+	MET_OLD_ROBOT: 24,
+	SAW_BRIDGE_GUARD: 25,
+	CAN_SNEAK: 26,
+	/** 27–28 y 30–33: infiltraciones 1 a 5 (sneakList.ts); 29 no se usa en el original. */
+	ARBORIS_WORD: 34,
+	SEEK_THE_MOUNTAIN: 35,
+	/** 36–38: infiltraciones 6 a 8; 39: Morg en la cima (40 no se usa); 41: buscar el Elixir. */
 	PART_ONE_DONE: 42
 } as const;
 

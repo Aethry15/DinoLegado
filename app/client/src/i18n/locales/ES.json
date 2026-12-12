@@ -6277,7 +6277,11 @@
 				"elMaster": "Señor Elemental",
 				"morg": "Morg",
 				"pilier": "Barril sin fondo",
-				"broc": "Broc"
+				"unknown": "????",
+				"broc": "Broc",
+				"oldbot": "Robot viejo",
+				"soldier": "Soldado de Grizorg",
+				"chen": "Chen"
 			},
 			"port": {
 				"dialog": {
@@ -6582,10 +6586,75 @@
 					"fin": "Bueno, bueno. Gracias."
 				}
 			},
+			"bobWord": {
+				"dialog": {
+					"prob": "Genial, querido maestro. Eres una persona con recursos. Pero no todo es fácil. Desafortunadamente el idioma de los Arboris es difícil de aprender. Los diccionarios que ayudan a traducir son muy escasos...\n\nHay una palabra fundamental para comunicar con mi pueblo y así ganarte su confianza. Quizás encuentres a alguien allí que hable tu idioma y te dé alguna primera pista.",
+					"dsl": "Partes en busca de una palabra. Una palabra bien precisa en Arboris... ¡Suerte!"
+				},
+				"choice": {
+					"prob": "¡Encontré la manera de ir a la isla!",
+					"dsl": "De acuerdo."
+				}
+			},
+			"baobabeWord": {
+				"dialog": {
+					"begin": "Hola, Maestro de Dinos, ¿tienes novedades que enseñarme?",
+					"prob": "Estupendo, maestro de Dinos, eres una persona con recursos. Pero no todo es fácil. Desafortunadamente el idioma de los Arboris es difícil de aprender. Los diccionarios que ayudan a traducir son muy escasos...\n\nHay una palabra fundamental para comunicarte con mi pueblo y ganar su confianza. Quizás encuentres a alguien allí que hable tu idioma y te dé alguna primera pista.",
+					"dsl": "Partes en busca de una palabra. Una palabra bien precisa en Arboris... ¡Suerte!"
+				},
+				"choice": {
+					"prob": "¡He encontrado el modo de ir a la isla!",
+					"dsl": "De acuerdo, investigaré."
+				}
+			},
+			"venerWord": {
+				"dialog": {
+					"prob": "GRRrrrr....Gruf...Bouarkkk.....\n\nMuy bien, joven aventurero. Me acuerdo de la época en la que estábamos todos en Nimbao...\n\nAprovechaba mi tiempo libre y, el gran sacerdote, sirviente de mi abuelo, me daba siempre sermones. Esto me divertía mucho por aquel entonces...\n\nDebe de haber muerto desde entonces pero, después de todo, nada me impide darte una palabra de Arboris. Es la palabra que utilizaba este sirviente.",
+					"cool": "Cuando veas a un Arboris, prueba a decirle esto:\n\nvcbdr QpObmc\n\n...Esto quiere decir (cof, cof) ........\n\nGran Venerable\n\n...",
+					"fin": "Ya va siendo hora de regresar a la isla. Habrá que pasarse por el taller de Broc... Ups..."
+				},
+				"choice": {
+					"prob": "¡He encontrado el modo de ir a la isla!",
+					"cool": "¿Y es...?",
+					"fin": "¡Lo intentaré!, gracias."
+				}
+			},
+			"summitMorg": {
+				"dialog": {
+					"begin": "¡AIAIAIAIAIAIAIAIAIA!",
+					"quoi": "¡IAIAIAIAIAIA!\n\n¡Ya sabía yo que alguien intentaría salvar a ese traidor!",
+					"morg": "No me he presentado. Soy Morg, jefe de la guardia de su santidad el Archidorogón Grizorg. ¡Prepárate a morir!",
+					"fight": "Cof... cof... ah, ah. No he dicho la última palabra. Ya nos veremos... Cof, cof...",
+					"keuf": "Morg desaparece. La nieve en el interior de la caverna tiene los violentos rastros del combate. Es posible que te enfrentes de nuevo a él. Habrá que estar preparado, pues su venganza puede ser horrible. Ahora, ¡hay que encontrar el remedio! Debe de estar en alguna parte en el laboratorio..."
+				},
+				"choice": {
+					"quoi": "¿Quién anda ahí?",
+					"morg": "¡TÚ!",
+					"fight": "No me das otra opción, ¡en guardia!",
+					"keuf": "¡Así será! ¡No te tengo miedo!"
+				}
+			},
+			"venerCure": {
+				"dialog": {
+					"aide": "¡Por fin...! Gracias por la ayuda. Creo que podré recuperarme...",
+					"merci": "El Venerable ha recuperado fuerzas. ¡Muy pronto no habrá ni rastro de las heridas causadas por Morg!",
+					"mandra": "Mandrágora se ha marchado a la isla. No le veremos hasta dentro de mucho tiempo. Pero eso ya no importa. Ya has hecho demasiado por mí.\n\nBastante hemos tenido por el momento, así que veremos qué ocurre más adelante.",
+					"fini": "Por el momento, sí. Ya puedes retomar tus aventuras. Quizás te encuentres con Mandrágora una próxima vez en la isla. Oiremos hablar de él tarde o temprano.\n\nNo tengo gran cosa que darte, pero acepta este libro. Lo encontré hace mucho tiempo poco antes de huir de Nimbao. Tiene un gran valor para mí porque pertenecía a mi abuelo. Guárdalo bien.",
+					"fin": "El Venerable te ha dado un libro muy antiguo. Puedes leer la palabra \"Diccionario\" en la portada. Pero está cerrado con un candado muy complejo. Parece imposible de abrir, por el momento..."
+				},
+				"choice": {
+					"aide": "¡Te he traído el antídoto!",
+					"merci": "¡Solo he cumplido con mi deber!",
+					"mandra": "¿Y Mandrágora?",
+					"fini": "Entonces, ¿es el fin?",
+					"fin": "Gracias, ¡hasta pronto!"
+				}
+			},
 			"broc_absent": {
 				"dialog": {
 					"begin": "Hum... Parece que Broc no está en su taller. Debe ester probando alguno de sus locos inventos en algún lugar de Dinoland (¡en el mejor de los casos!). Habrá que volver más tarde."
-				}
+				},
+				"choice": {}
 			},
 			"broc_workshop": {
 				"dialog": {
@@ -6669,6 +6738,136 @@
 				},
 				"choice": {
 					"oups": "......"
+				}
+			},
+			"oldbot": {
+				"dialog": {
+					"begin": "Ves un robot viejo con la mirada fija en el pico que sobresale en el horizonte. Nadie sabe desde cuántos siglos se encuentra abandonado. Lo que es seguro es que habrá visto muchas cosas a lo largo de tanto tiempo y tendrá información interesante.",
+					"bzi1": "Sí, hay alguien. Bziiii. Hola, extranjero. Bzziiiii...",
+					"gzi1": "No soy un tostador. Soy un robot, bzzzzziii, soy un robot. El modelo más reciente... Bzoooooo... Bziiiii....",
+					"tzi1": "Mi trabajo consiste en aportar información gziii, PSHHH....PAF. A las personas que la necesiten. Si tienes una pregunta, no dudes un instante. Recuerda que sin embargo solo puedo responder a preguntas precisas. Gzzzziiiiiish....",
+					"gzu1": "El robot viejo se pone en pausa. ¿Podrá aportarte respuestas?",
+					"bzi2": "Hará buen tiempo en el sur. Más frío en el noroeste y nubloso en el centro. Como siempre, desde que estoy aquí... las temperaturas... ¡NO SOY UNA ESTACIÓN METEREOLÓGICA! Bziiiii....",
+					"gzi2": "El robot viejo se pone de nuevo en pausa. ¿Qué respuestas te aportará la próxima vez?",
+					"bzi3": "Gzii, Bzii... Crash.... Así es. Vi pasar a alguien, pero no sabría decirte cuándo. Los siglos acumulados han estropeado mi reloj interno...",
+					"gzi3": "Gzii....Pshhhh...\n\nEra un hombre con mucha prisa. Estaba acompañado de un Dino gigantesco. Se separaron cuando llegaron a la isla. Atravesó tan rápido el puente, que los guardias iban de un lado para otro como locos.\n\nDesde entonces la seguridad fue intensificada y pasar el puente es tarea imposible. Esto no cambia nada para mí de todos modos. Nadie va hasta la Cabeza del Dorogón.",
+					"gzu3": "El robot se pone en pausa. ¿Tendrá más respuestas para ti?",
+					"bzi4": "Gzii, Bzii... Crunch.... Grizorg pasó a ser Archidorogón hace poco. Creo que hace 3 días de eso... ¿o quizás 30 años? ¿o 300? No lo sé.",
+					"gzi4": "Gzii....Pshhhh...\n\nEl anterior Archidorogón era muy tranquilo. Gobernaba serenamente con los miembros del consejo de los Dorogones. Tenía dos discípulos por aquel entonces. Venían a menudo para meditar o perfeccionar su arte aquí. Uno era un Dorogón, el otro, humano. Esta armonía no podría existir hoy en día.\n\nLa desaparición del viejo Archidorogón sigue siendo un misterio. Algunos dicen que su paso a mejor vida no fue precisamente fruto de la vejez... Pero no sé nada más. Después de todo, nunca me he movido de aquí.\n\nGziii, PSHHH... PAF.",
+					"gzu4": "El robot viejo se pone en pausa. ¿Cuáles serán las siguientes respuestas?",
+					"bzi5": "Gzii, Bzii... Crunch....\n\nLos soldados de Grizorg montan guardia en cada rincón de la isla.\n\nEs muy difícil desplazarse. Pero afortunadamente, hay una forma. ¡La única manera posible es de infiltrarse entre los puestos de los guardias!",
+					"gzi5": "Gzii... Pshhhh...\n\n////...Tutorial activado... ON...00100011111001010 ////\n\nCuando quieras *desplazarte*, utiliza la acción *infiltrarse* que aparecerá en el menú de navegación.\n\n////...Tutorial desactivado... OFF... 00100011111001010 ////\n\nGzii... Pshhhh...",
+					"gza5": "Deberías trazarte un camino que te lleve al lugar que deseas.\n\nPero ten cuidado con los guardias. Vigilan los alrededores y, si te encuentran, te conducen inmediatamente a la entrada del pasaje.\n\nAfortunadamente, una vez realizada la infiltración con éxito, puedes desplazarte libremente de un lado a otro.\n\nGzii, Bzii... Crunch...",
+					"gzu5": "El robot viejo se pone de nuevo en pausa. ¿Qué más podrá decirte?",
+					"bzi9": "Gzii, Bzii... Crunch.... Es normal. Bip... los habitantes de la isla hablan un idioma desaparecido en otros lugares. Debe de haber alguien que hable este idioma en el lugar de donde provienes. Podrías seguir esta pista. Gzii... Pshhhh...",
+					"gzi9": "El robot viejo se pone de nuevo en pausa. ¿Qué más podrá decirte?",
+					"bzi6": "Gzii, Bzii... Crunch... ¿La Montaña Sagrada? Se encuentra en la parte blanca de la isla. Hace tanto frío que nadie va nunca allí. Se dice que el antiguo Archidorogón estableció allí un almacén donde conservaba las pociones que creaba. Era una especie de cámara refrigerada.",
+					"gzi6": "Gzii... Pshhhh... Existe un pasaje hacia las planicies nevadas. Se encuentra en la puerta del nivel superior... Seguro que puedes encontrar un medio para ir a este lugar. Atraviesa el Bosque de Escarcha para conseguir tu objetivo. Presta atención a no congelarte por el camino.",
+					"gzu6": "El robot viejo se pone en pausa. ¿Tendrá más respuestas que aportar?",
+					"bzi7": "Gzii, Bzii... Crunch... Funciono con energía solar... ¡Soy fruto de la ecoenergía! Estaba muy de moda por aquel entonces... Recargo mi batería en un solo día, pero me descargo de noche... Afortunadamente, en esta altitud siempre hay sol. A veces pasa una nube y... me... p... aro en plena conversación.",
+					"gzu7": "El robot viejo se pone en pausa. ¿Tendrá más respuestas que aportar?",
+					"bzi8": "Gzii, Bzii... Crunch... El segundo nivel de la isla está reservado a los Dorogones. Su ciudad es accesible exclusivamente desde esta puerta. Algunos Arboris que han sido elegidos como sirvientes de Dorogones sí que pueden... La verdad es que no sé cómo se puede pasar esta puerta sin cumplir esta condición.",
+					"gza8": "Hay también un tercer nivel en Nimbao. Reservado al Archidorogón y su guardia. El palacio se encuentra en la cima de la isla. El Archidorogón actual solo recibe visitas en condiciones muy estrictas y especiales.",
+					"gzu8": "El robot viejo se pone en pausa. ¿Tendrá más respuestas que aportar?"
+				},
+				"choice": {
+					"bzi1": "Hola, ¿hay alguien ahí?",
+					"bzi2": "¿Qué tiempo hará mañana?",
+					"bzi3": "¿Has visto pasar a alguien últimamente?",
+					"bzi4": "¿Desde cuándo Grizorg es el Archidorogón?",
+					"bzi5": "¿Cómo se puede atravesar la isla sin ser retenido?",
+					"bzi9": "¡No entiendo el dialecto de los habitantes de Nimbao!",
+					"bzi6": "¿Dónde se encuentra la Montaña Sagrada?",
+					"bzi7": "¿Tus pilas no se vacían nunca?",
+					"bzi8": "¿Cómo se puede ir al segundo nivel de la Isla?",
+					"gzi1": "¡Uah! ¡Un tostador parlante!",
+					"tzi1": "Ah, sí, ya veo.",
+					"gzu1": "Me acordaré.",
+					"gzi2": "Ah, perdón. Solo era una pregunta.",
+					"gzi3": "¿Podrías decirme más sobre esa persona que viste?",
+					"gzu3": "Seguramente fue Mandrágora.",
+					"gzi4": "¿Y qué ocurrió entonces?",
+					"gzu4": "¿Quizás haya alguna relación con Mandrágora?",
+					"gzi5": "¿Infiltrarse?",
+					"gza5": "¿Qué ocurrirá en ese momento?",
+					"gzu5": "¡Gracias por la ayuda!",
+					"gzi9": "¡Gracias por la ayuda!",
+					"gzi6": "¿Cómo se puede ir?",
+					"gzu6": "De acuerdo, tendré cuidado. ¡Gracias!",
+					"gzu7": "Ah, sí, lo había notado.",
+					"gza8": "Entonces, nunca podré ir.",
+					"gzu8": "Parece fuera de mi alcance."
+				}
+			},
+			"bridgeGuard": {
+				"dialog": {
+					"begin": "Hola. Me llamo Curro. ¡No es fácil tener este nombre cuando te pasas la vida currando!\n\nSoy guardia desde hace 10 años. Ya se me está empezando a hacer un poco largo. ¡Espero tener un día de vacaciones pronto!\n\nEn fin, no nos desviemos de tema. ¡El caso es que soy el guardia del puente y debo impedir el paso a todo el mundo!",
+					"begin_arbori": "Ipmb. Nf mmbnp Dvssp. ¡Op ft gbdjm ufofs ftuf opncsf dvboep uf qbtbt mb wjeb dvssboep!\n\nTpz hvbsejb eftef ibdf 10 bopt. Zb tf nf ftub fnqfaboep b ibdfs vo qpdp mbshp. ¡Ftqfsp ufofs vo ejb ef wbdbdjpoft qspoup!\n\nFo gjo, op opt eftwjfnpt ef ufnb. ¡Fm dbtp ft rvf tpz fm hvbsejb efm qvfouf z efcp jnqfejs fm qbtp b upep fm nvoep!",
+					"oui": "Desde que Mandrágora regresó a la isla, todo el mundo está en alerta y se ha declarado un toque de queda. Está prohibido desplazarse sin autorización. Lo malo de todo esto es que aquí no pasa nada y me aburro...",
+					"non": "Le ignoras y continúas tu camino. Parece que no va a detenerte, pero no pretende dejarte continuar...",
+					"non2": "Le ignoras y continúas tu camino. Parece que no va a detenerte, pero no pretende dejarte continuar...",
+					"mot": "Ha entendido lo que has dicho, pero no hay ninguna palabra coherente que salga de sus labios..."
+				},
+				"choice": {
+					"non": "No entiendo lo que dice.",
+					"non2": "¿...?",
+					"oui": "¿Nunca has dejado pasar a nadie?",
+					"mot": "¿vcbdr QpObmc?"
+				}
+			},
+			"cityGuard": {
+				"dialog": {
+					"begin": "Hola:\n\nMe llamo Curro. ¡No es fácil tener este nombre cuando te pasas la vida currando!\n\nSoy guardia desde hace 10 años. Ya se me está empezando a hacer un poco largo. ¡Espero tener un día de vacaciones pronto!\n\nEn fin, no nos desviemos de tema. ¡El caso es que soy el guardia del puente y debo impedir el paso a todo el mundo!",
+					"begin_arbori": "Ipmb:\n\nNf mmbnp Dvssp. ¡Op ft gbdjm ufofs ftuf opncsf dvboep uf qbtbt mb wjeb dvssboep!\n\nTpz hvbsejb eftef ibdf 10 bopt. Zb tf nf ftub fnqfaboep b ibdfs vo qpdp mbshp. ¡Ftqfsp ufofs vo ejb ef wbdbdjpoft qspoup!\n\nFo gjo, op opt eftwjfnpt ef ufnb. ¡Fm dbtp ft rvf tpz fm hvbsejb efm qvfouf z efcp jnqfejs fm qbtp b upep fm nvoep!",
+					"non": "Le ignoras y continúas tu camino. Parece que no va a detenerte, pero no pretende dejarte continuar..."
+				},
+				"choice": {
+					"non": "Entonces... no puedo pasar."
+				}
+			},
+			"chenFirst": {
+				"dialog": {
+					"begin": "¡Hola hola, viajero! Creo y vendo objetos muy útiles para combatir los numerosos monstruos que te interpelarán en tu camino. Mi tienda abrirá muy pronto. Todavía me faltan algunos ingredientes.",
+					"begin_arbori": "¡Ipmb ipmb, wjbkfsp! Dsfp z wfoep pckfupt nvz vujmft qbsb dpncbujs mpt ovnfsptpt npotusvpt rvf uf joufsqfmbsbo fo uv dbnjop. Nj ujfoeb bcsjsb nvz qspoup. Upebwjb nf gbmubo bmhvopt johsfejfouft.",
+					"non": "Te marchas decepcionado. Es imposible tener una conversación en estas condiciones.",
+					"non2": "Te marchas. ¡Así no nos vamos a entender nunca!"
+				},
+				"choice": {
+					"non": "No entiendo...",
+					"non2": "Pues no entiendo nada de nada..."
+				}
+			},
+			"chenWord": {
+				"dialog": {
+					"begin": "¡Hola hola, viajero! Creo y vendo objetos muy útiles para combatir los numerosos monstruos que se cruzarán en tu camino. Mi tienda abrirá muy pronto, pero todavía me faltan algunos ingredientes.",
+					"begin_arbori": "¡Ipmb ipmb, wjbkfsp! Dsfp z wfoep pckfupt nvz vujmft qbsb dpncbujs mpt ovnfsptpt npotusvpt rvf tf dsvabsbo fo uv dbnjop. Nj ujfoeb bcsjsb nvz qspoup, qfsp upebwjb nf gbmubo bmhvopt johsfejfouft.",
+					"non": "Te marchas decepcionado. Así no se puede tener una conversación.",
+					"mot": "¡¡Oye!!\n\n¡Acabas de decir \"Pequeño dragón\" en Arboris! ¿Conoces al nieto del Archidorogón?\n\nMi padre estaba al servicio del antiguo Archidorogón en calidad de gran sacerdote. Los conocía bien. Su desaparición me entristeció mucho. Soy lo que llaman una sibila, algo parecido a un médico. Ayudo a las personas en dificultad que encuentro en mi camino.",
+					"vener": "Ya veo. El Venerable necesita mi ayuda. Conozco al responsable de su mal. Morg es uno de los más poderosos soldados Dorogón de Grizorg. Utiliza un veneno extraído de una planta extremadamente peligrosa y única en esta zona.\n\nDesafortunadamente, sólo el Archidorogón posee el remedio capaz de curarlo.\n\nTu única oportunidad consiste en encontrar el laboratorio del antiguo Dorogón. Yo también me dedico a preparar remedios, pero no consigo igualar su talento.",
+					"ou": "Hay una montaña en el otro extremo de la isla llamada La Montaña Sagrada de Everoeste. El viejo Archidorogón solía ir para desafiar el frío y probar sus nuevas recetas.\n\nDecía que la temperatura allí era ideal para la conservación.\n\nNunca pude llegar hasta allí por mí misma...",
+					"fin": "Te marchas en busca de más información sobre ese camino."
+				},
+				"choice": {
+					"non": "Sigo sin entender nada.",
+					"mot": "¿vcbdr Qpobmc?",
+					"vener": "(Contarle toda la historia.)",
+					"ou": "¿Dónde se encuentra ese laboratorio?",
+					"fin": "¡Gracias!"
+				}
+			},
+			"chenWait": {
+				"dialog": {
+					"begin": "¡Hola hola, viajero! Creo y vendo objetos muy útiles para enfrentar a los numerosos monstruos que se cruzarán en tu camino.\n\nMi tienda abrirá muy pronto, pero todavía me faltan algunos ingredientes."
+				},
+				"choice": {}
+			},
+			"chenShop": {
+				"dialog": {
+					"begin": "¡Hola hola, viajero! Creo y vendo objetos muy útiles para enfrentar a los monstruos que aparecerán en tu camino.\n\nAcabo de abrir mi tienda, ¡pasa cuando quieras! Te aseguro que encontrarás cosas muy interesantes.",
+					"missions": ""
+				},
+				"choice": {
+					"missions": "Consultar la lista de misiones"
 				}
 			}
 		}

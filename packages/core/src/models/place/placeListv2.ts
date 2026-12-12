@@ -1317,6 +1317,7 @@ export const placeListv2 = definePlaces({
 		name: 'ihaut',
 		map: MapZone.NIMBAO,
 		moves: [{ target: PlaceEnum.MONT_SACRE_D_EVEROUEST }],
+		gathers: [GatherType.LABO],
 		background: 'snow4'
 	},
 

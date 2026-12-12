@@ -1,4 +1,5 @@
 import { PlaceEnum } from '../../enums/PlaceEnum.js';
+import { Item } from '../../items/itemList.js';
 import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
 import type { DialogLinkDefinition, DialogPhaseDefinition, DialogPnj } from '../dialog.js';
@@ -577,6 +578,269 @@ export const nimbaoBrocCrashPortDialog = crashDialog(
 	'2'
 );
 
+// ---------------------------------------------------------------------------------------------
+// Parte 2: del Robot viejo al Diccionario (pasos 23 a 42). oldbot.xml, boulo.xml, chen.xml y nimbao.xml.
+// Las fases en dialecto Arboris (dialect="arbori") muestran el texto cifrado `<id>_arbori`.
+// Animaciones originales `public/swf/oldbot.swf`, `boulo.swf` y `chen.swf` (dinorpg-extra, «PNJ (SWF)»).
+
+const ARBORI = { textId: 'begin_arbori' };
+const STOP: Partial<DialogPhaseDefinition> = { fast: true, pnj: { frame: 'stop' } };
+
+/** El Robot viejo, en el Extremo de la isla: responde según el paso de la búsqueda. */
+export const nimbaoOldBotDialog = defineDialog({
+	id: 'nimbao_oldbot',
+	place: PlaceEnum.TETE_DE_L_ILE,
+	name: `${NAMES}.oldbot`,
+	cond: c('scenario(nimbao,23+)'),
+	first: 'begin',
+	pnj: pnj('oldbot'),
+	phases: phases('oldbot', [
+		['begin', ['bzi1', 'bzi2', 'bzi3', 'bzi4', 'bzi5', 'bzi9', 'bzi6', 'bzi7', 'bzi8'], STOP],
+		['bzi1', ['gzi1']],
+		['gzi1', ['tzi1']],
+		['tzi1', ['gzu1']],
+		['gzu1', [], { ...STOP, effects: [scenario(24)] }],
+		['bzi2', ['gzi2']],
+		['gzi2', [], STOP],
+		['bzi3', ['gzi3']],
+		['gzi3', ['gzu3']],
+		['gzu3', [], STOP],
+		['bzi4', ['gzi4']],
+		['gzi4', ['gzu4']],
+		['gzu4', [], STOP],
+		['bzi5', ['gzi5']],
+		['gzi5', ['gza5']],
+		['gza5', ['gzu5']],
+		['gzu5', [], { ...STOP, effects: [scenario(26)] }],
+		['bzi9', ['gzi9']],
+		['gzi9', [], STOP],
+		['bzi6', ['gzi6']],
+		['gzi6', ['gzu6']],
+		['gzu6', [], { ...STOP, effects: [scenario(36)] }],
+		['bzi7', ['gzu7']],
+		['gzu7', [], STOP],
+		['bzi8', ['gza8']],
+		['gza8', ['gzu8']],
+		['gzu8', [], STOP]
+	]),
+	links: links('oldbot', [
+		['bzi1', 'bzi1', 'scenario(nimbao,23)'],
+		['bzi2', 'bzi2', 'scenario(nimbao,24+)'],
+		['bzi3', 'bzi3', 'scenario(nimbao,24+)'],
+		['bzi4', 'bzi4', 'scenario(nimbao,24+)'],
+		['bzi5', 'bzi5', 'scenario(nimbao,25)'],
+		['bzi9', 'bzi9', 'scenario(nimbao,33)'],
+		['bzi6', 'bzi6', 'scenario(nimbao,35)'],
+		['bzi7', 'bzi7', 'scenario(nimbao,35+)'],
+		['bzi8', 'bzi8', 'scenario(nimbao,42+)'],
+		['gzi1'],
+		['tzi1'],
+		['gzu1'],
+		['gzi2'],
+		['gzi3'],
+		['gzu3'],
+		['gzi4'],
+		['gzu4'],
+		['gzi5'],
+		['gza5'],
+		['gzu5'],
+		['gzi9'],
+		['gzi6'],
+		['gzu6'],
+		['gzu7'],
+		['gza8'],
+		['gzu8']
+	])
+});
+
+/** El Soldado de Grizorg que vigila el Puente (habla en Arboris). */
+export const nimbaoBridgeGuardDialog = defineDialog({
+	id: 'nimbao_bridge_guard',
+	place: PlaceEnum.PONT,
+	name: `${NAMES}.soldier`,
+	cond: c('scenario(nimbao,23+)'),
+	first: 'begin',
+	pnj: pnj('boulo'),
+	phases: phases('bridgeGuard', [
+		['begin', ['non', 'non2', 'mot'], ARBORI],
+		['non', [], { ...STOP, effects: [scenario(25)] }],
+		['non2', [], STOP],
+		['mot', [], STOP]
+	]),
+	links: links('bridgeGuard', [
+		['non', 'non', 'scenario(nimbao,24)'],
+		['non2', 'non2', 'scenario(nimbao,25+)'],
+		['mot', 'mot', 'scenario(nimbao,34)']
+	])
+});
+
+/** El mismo soldado, de guardia en la Ciudad Arboris mientras se cruzan las infiltraciones 3 a 5. */
+export const nimbaoCityGuardDialog = defineDialog({
+	id: 'nimbao_city_guard',
+	place: PlaceEnum.CITE_ARBORIS,
+	name: `${NAMES}.soldier`,
+	cond: c('scenario(nimbao,28+)+scenario(nimbao,32-)'),
+	first: 'begin',
+	pnj: pnj('boulo'),
+	phases: phases('cityGuard', [
+		['begin', ['non'], ARBORI],
+		['non', [], STOP]
+	]),
+	links: links('cityGuard', [['non']])
+});
+
+/** Chen, en la Ciudad Arboris: todavía no se la entiende. */
+export const nimbaoChenFirstDialog = defineDialog({
+	id: 'nimbao_chen_first',
+	place: PlaceEnum.CITE_ARBORIS,
+	name: `${NAMES}.chen`,
+	cond: c('scenario(nimbao,28+)+scenario(nimbao,33-)'),
+	first: 'begin',
+	pnj: pnj('chen'),
+	phases: phases('chenFirst', [
+		['begin', ['non', 'non2'], ARBORI],
+		['non', [], { ...STOP, effects: [scenario(30)] }],
+		['non2', [], STOP]
+	]),
+	links: links('chenFirst', [
+		['non', 'non', 'scenario(nimbao,28)'],
+		['non2', 'non2', '!scenario(nimbao,28)']
+	])
+});
+
+/** Chen reconoce la palabra del Venerable y cuenta dónde está el laboratorio. */
+export const nimbaoChenWordDialog = defineDialog({
+	id: 'nimbao_chen_word',
+	place: PlaceEnum.CITE_ARBORIS,
+	name: `${NAMES}.chen`,
+	cond: c('scenario(nimbao,34)'),
+	first: 'begin',
+	pnj: pnj('chen'),
+	phases: phases('chenWord', [
+		['begin', ['non', 'mot'], ARBORI],
+		['non', [], STOP],
+		['mot', ['vener']],
+		['vener', ['ou']],
+		['ou', ['fin']],
+		['fin', [], { ...STOP, effects: [scenario(35)] }]
+	]),
+	links: links('chenWord', [['non'], ['mot'], ['vener'], ['ou'], ['fin']])
+});
+
+/** Chen espera a que su tienda abra. */
+export const nimbaoChenWaitDialog = defineDialog({
+	id: 'nimbao_chen_wait',
+	place: PlaceEnum.CITE_ARBORIS,
+	name: `${NAMES}.chen`,
+	cond: c('scenario(nimbao,35+)+scenario(nimbao,41-)'),
+	first: 'begin',
+	pnj: pnj('chen'),
+	phases: phases('chenWait', [['begin', []]]),
+	links: {}
+});
+
+/** Chen con la tienda abierta (las misiones de Chen no están en el juego). */
+export const nimbaoChenShopDialog = defineDialog({
+	id: 'nimbao_chen_shop',
+	place: PlaceEnum.CITE_ARBORIS,
+	name: `${NAMES}.chen`,
+	cond: c('scenario(nimbao,42+)'),
+	first: 'begin',
+	pnj: pnj('chen'),
+	phases: phases('chenShop', [['begin', []]]),
+	links: {}
+});
+
+// 33 — Bao Bob, la señorita Bao y el Venerable: una palabra en Arboris.
+export const nimbaoBobWordDialog = defineDialog({
+	id: 'nimbao_bob_word',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(nimbao,33)'),
+	pnj: pnj('bob'),
+	phases: phases('bobWord', [
+		['prob', ['dsl']],
+		['dsl', [], { fast: true }]
+	]),
+	links: links('bobWord', [['prob'], ['dsl']]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['prob'] }]
+});
+
+export const nimbaoBaobabeWordDialog = defineDialog({
+	id: 'nimbao_baobabe_word',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: `${NAMES}.baoBabe`,
+	cond: c('scenario(nimbao,33)'),
+	first: 'begin',
+	pnj: pnj('baobabe'),
+	phases: phases('baobabeWord', [
+		['begin', ['prob']],
+		['prob', ['dsl']],
+		['dsl', [], { fast: true }]
+	]),
+	links: links('baobabeWord', [['prob'], ['dsl']])
+});
+
+export const nimbaoVenerableWordDialog = defineDialog({
+	id: 'nimbao_vener_word',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: 'npc.venerable.name',
+	cond: c('scenario(nimbao,33)'),
+	pnj: pnj('vener', '1', 'hurt'),
+	phases: phases('venerWord', [
+		['prob', ['cool']],
+		['cool', ['fin']],
+		['fin', [], { fast: true, effects: [scenario(34)] }]
+	]),
+	links: links('venerWord', [['prob'], ['cool'], ['fin']]),
+	inject: [{ dialogId: 'venerable_.hurt', phaseId: 'begin', linkIds: ['prob'] }]
+});
+
+// 39 — Cima de la Montaña Sagrada: Morg espera en el laboratorio.
+export const nimbaoSummitMorgDialog = defineDialog({
+	id: 'nimbao_summit_morg',
+	place: PlaceEnum.SOMMET_DU_MONT_SACRE,
+	name: `${NAMES}.unknown`,
+	cond: c('scenario(nimbao,39)'),
+	first: 'begin',
+	pnj: { image: true, gfx: 'morg', frame: 'speak', background: '2' },
+	phases: phases('summitMorg', [
+		['begin', ['quoi']],
+		['quoi', ['morg']],
+		['morg', ['fight'], { name: `${NAMES}.morg` }],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg'], friends: [] }] }],
+		['fight_win', ['keuf'], { textId: 'fight', name: `${NAMES}.morg`, effects: [scenario(41)] }],
+		['keuf', [], { fast: true }]
+	]),
+	links: links('summitMorg', [['quoi'], ['morg'], ['fight'], ['keuf']])
+});
+
+// 41 — El Elixir de vida cura al Venerable, que entrega el Diccionario.
+export const nimbaoVenerableCureDialog = defineDialog({
+	id: 'nimbao_vener_cure',
+	place: PlaceEnum.REPAIRE_DU_VENERABLE,
+	name: 'npc.venerable.name',
+	cond: c('scenario(nimbao,41)+hasobject(elixir_of_life)'),
+	pnj: pnj('vener', '1', 'hurt'),
+	phases: phases('venerCure', [
+		['aide', ['merci']],
+		['merci', ['mandra'], { fast: true }],
+		['mandra', ['fini'], { pnj: { frame: 'speak' } }],
+		['fini', ['fin'], { pnj: { frame: 'speak' } }],
+		[
+			'fin',
+			[],
+			{
+				pnj: { frame: 'speak' },
+				special: [{ type: 'useItem', itemId: Item.ELIXIR_OF_LIFE, count: 1 }, { type: 'popup' }],
+				effects: [scenario(42), { type: 'collection', collection: 'dico1' }]
+			}
+		]
+	]),
+	links: links('venerCure', [['aide'], ['merci'], ['mandra'], ['fini'], ['fin']]),
+	inject: [{ dialogId: 'venerable_.hurt', phaseId: 'begin', linkIds: ['aide'] }]
+});
+
 export const nimbaoDialogs = [
 	nimbaoPortDialog,
 	nimbaoMeetDialog,
@@ -602,5 +866,17 @@ export const nimbaoDialogs = [
 	nimbaoBrocIslandReturnDialog,
 	nimbaoBrocCrashWaikikiDialog,
 	nimbaoBrocCrashBasaltDialog,
-	nimbaoBrocCrashPortDialog
+	nimbaoBrocCrashPortDialog,
+	nimbaoOldBotDialog,
+	nimbaoBridgeGuardDialog,
+	nimbaoCityGuardDialog,
+	nimbaoChenFirstDialog,
+	nimbaoChenWordDialog,
+	nimbaoChenWaitDialog,
+	nimbaoChenShopDialog,
+	nimbaoBobWordDialog,
+	nimbaoBaobabeWordDialog,
+	nimbaoVenerableWordDialog,
+	nimbaoSummitMorgDialog,
+	nimbaoVenerableCureDialog
 ];
