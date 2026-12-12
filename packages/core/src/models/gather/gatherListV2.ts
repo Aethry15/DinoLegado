@@ -414,18 +414,24 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 	},
 	[GatherType.LABO]: {
 		id: 'labo',
-		action: Action.DIG,
+		// act="fouiller" in the original: the search grid, not the shovel dig.
+		action: Action.SEEK,
 		type: GatherType.LABO,
 		size: 10,
 		minimumClick: 3,
-		apparence: 'LABO',
+		// The original «Labodo» skin only exists inside gather.swf: use the search background.
+		apparence: 'SEEK',
 		label: 'Laboratoire',
-		condition: 'false()',
-		cost: {
-			...itemList[Item.TICTAC_TICKET],
-			quantity: 1
-		},
-		found: []
+		// Original gather.xml «labo»: no skill or object; available while the Elixir is missing (Nimbao step 41).
+		condition: `scenario(nimbao,41)+!hasobject(${itemKey(Item.ELIXIR_OF_LIFE)})`,
+		found: [
+			ingredients(Ingredient.TOUFFE_DE_FOURRURE, 1),
+			items(Item.REFRIGERATED_SHIELD, 1),
+			ingredients(Ingredient.FEUILLES_DE_PELINAE, 5),
+			items(Item.AMNESIC_RICE, 2),
+			gold(100, 5),
+			items(Item.ELIXIR_OF_LIFE, 1)
+		]
 	},
 	[GatherType.PARTY]: {
 		id: 'party',

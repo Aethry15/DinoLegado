@@ -6137,7 +6137,11 @@
 				"elMaster": "Elemental Master",
 				"morg": "Morg",
 				"pilier": "Barfly",
-				"broc": "Klutz"
+				"unknown": "????",
+				"broc": "Klutz",
+				"oldbot": "Old Robot",
+				"soldier": "Grizorg's Soldier",
+				"chen": "Chen"
 			},
 			"port": {
 				"dialog": {
@@ -6442,10 +6446,75 @@
 					"fin": "Yeah, sure, why not. Uh, thanks anyway?"
 				}
 			},
+			"bobWord": {
+				"dialog": {
+					"prob": "Bravo, Dinoz master, you are indeed resourceful, unfortunately, the language spoken by the Arborian people is very difficult to learn, and dictionaries which would help you translate it are rare...\n\nYou need to win our people's trust, which only requires a single word. There will only be a handful of Arborian people who can speak the language of the surface, but if you find one, you can surely discuss things with them.",
+					"dsl": "You set out on your quest for a word! A very specific word in Arborian... All the best!"
+				},
+				"choice": {
+					"prob": "I've found a way to get to the island!",
+					"dsl": "Well then, I'm going to look for it."
+				}
+			},
+			"baobabeWord": {
+				"dialog": {
+					"begin": "Hello Dinoz master, have you anything new to teach me?",
+					"prob": "Bravo, Dinoz master, you are indeed resourceful, unfortunately, the language spoken by the Arborian people is very difficult to learn, and dictionaries which would help you translate it are rare...\n\nYou need to win our people's trust, which only requires a single word. There will only be a handful of Arborian people who can speak the language of the surface, but if you find one, you can surely discuss things with them.",
+					"dsl": "You set out on your quest for a word! A very specific word in Arborian... All the best!"
+				},
+				"choice": {
+					"prob": "I've found a way to get to the island!",
+					"dsl": "Well then, I'm going to look for it."
+				}
+			},
+			"venerWord": {
+				"dialog": {
+					"prob": "GRRrrrr....Grumph...Croaakkk.....\n\nWell done, young adventurer. I remember a time when we were all on Nimbao...\n\nI like to make the most of my free time, and the high priest, who was my grandfather's servant, often used to give me lectures. He really enjoyed lecturing me way back when...\n\nHe must have died of old age since then, but I can give you something, a word in Arboris, the word used by this servant all these years ago.",
+					"cool": "When you meet an Arborian, try to tell them this:\n\nvcbdr QpObmc\n\n...Which means (cough cough) ........\n\nGrand Venerable\n\n....",
+					"fin": "It is time to return to the island, so you need to go to see Klutz... Meh..."
+				},
+				"choice": {
+					"prob": "I've found a way to get to the island!",
+					"cool": "What is this word?",
+					"fin": "I'll give that word a go! Thanks."
+				}
+			},
+			"summitMorg": {
+				"dialog": {
+					"begin": "HAHAHAHAhaha!",
+					"quoi": "HAHAHAHAhaha!\n\nI suspected that someone would try to save the traitor!",
+					"morg": "I didn't introduce myself last time, I am Morg, the chief guard of his holiness the Archdorogon Grizorg. Now, prepare to die!",
+					"fight": "Heuh.... Heuh.... haa...ha, You've not heard the last of me, we will meet again, and that.... That will be the last time!",
+					"keuf": "Morg disappears, the signs of your struggle can be seen in the snow inside the cavern. You will surely find him again sooner or later. His revenge could indeed be terrible... Now all that remains is to find the cure in the laboratory..."
+				},
+				"choice": {
+					"quoi": "Who's there?",
+					"morg": "YOU!",
+					"fight": "I guess there's no choice, on guard!",
+					"keuf": "Good Riddance!"
+				}
+			},
+			"venerCure": {
+				"dialog": {
+					"aide": "Finally...! Thank you for all your help, with this I will be able to recover.",
+					"merci": "The Venerable seems to recover before your very eyes. Soon there won't be any trace of the injuries inflicted by Morg...",
+					"mandra": "Mandragore has gone to the island, we won't be seeing him for a long time... But none of this concerns you, you have already done too much, leave him to resolve this problem on his own.\n\nIn any case, the intricacies of this war are beyond all of us. And this problem certainly won't be resolved overnight...",
+					"fini": "You can get back to adventuring now, maybe you'll meet Mandragore again on the island one day. I have a feeling we'll hear about him sooner or later...\n\nI don't have much to give you, but please take this book. I've not found a way to open it yet but I found it a long time ago during my escape from Nimbao, it belonged to my grandfather so it must be valuable. Take good care of it.",
+					"fin": "The Venerable gave you a really old book, the word 'dictionary' is printed on it, but it is locked with a very complex lock. It is impossible to open, for the time being..."
+				},
+				"choice": {
+					"aide": "I brought you the antidote!",
+					"merci": "I was only doing my duty!",
+					"mandra": "And Mandragore?",
+					"fini": "So it's really finished?",
+					"fin": "Thanks! See you next time..."
+				}
+			},
 			"broc_absent": {
 				"dialog": {
 					"begin": "Hum... Klutz doesn't seem to be in his workshop. He must have broken down somewhere in Dinoland (well, that's the best-case-scenario, given his harebrained ventures!). Best come back later on."
-				}
+				},
+				"choice": {}
 			},
 			"broc_workshop": {
 				"dialog": {
@@ -6529,6 +6598,136 @@
 				},
 				"choice": {
 					"oups": "......"
+				}
+			},
+			"oldbot": {
+				"dialog": {
+					"begin": "An old robot seems permanently frozen near one of the horns at the Head of the island. Nobody knows how many centuries ago he was abandoned. One thing is sure, in such a long time he must have witnessed many events which have taken place on the island, he would almost definitely be helpful if you ask the right questions.",
+					"bzi1": "Yes, someone is here. Bzzz, Hello stranger....Rrzzz...",
+					"gzi1": "I'm not a toaster, Bzzz, I'm a robot, the latest model actually... Bzzzoooo... Bzzziiii....",
+					"tzi1": "My job is to provide information Gziii, PSHHH....PAF to people in need. If you have a question, feel free to ask me. Be careful though, I only answer very specific questions. Gzzzziiiiiish....",
+					"gzu1": "The old robot returns to standby mode, who knows what answers he'll have for you ?",
+					"bzi2": "It will be dry and bright with sunny spells over the south of the island, growing colder towards the north west, and cloudy below. Pretty much standard since I've been there... The temperature will... Hang on - I'M NOT THE BLOODY WEATHER CHANNEL ! Gziiiii....",
+					"gzi2": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi3": "Gzii, Bzii... Crash.... Well... i saw someone passing, but I wouldn't be able to say when. The centuries I've spent here have taken their toll on my internal clock...",
+					"gzi3": "Gzii....Pshhhh...\n\nWell, the man was clearly in a hurry, and he had an enormous Dinoz accompanying him, but they separated upon arriving on the island. He crossed the bridge so quickly, the guards ran in all directions.\n\nSince they stepped up security, it has become much more difficult to move around the island. Nothing really changed for me though, as nobody ever comes to Dragon's Head.",
+					"gzu3": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi4": "Gzii, Bzii... Crunch.... Grizorg became Archdorogon a short time ago, I think it was around 3 days ago... or maybe 30 years.... 300 years ? I don't know any more.",
+					"gzi4": "Gzii....Pshhhh...\n\nThe former Archdorogon was a calmer, more relaxed type, he governed peacefully with the other members of the Dorogon council. He had two disciples at the time, who often came to meditate or hone their skills here, one was a Dorogon, the other human. That kind of arrangement would never happen nowadays.\n\nThe disappearance of the old Archdorogon remains shrouded in mystery. Some say that he didn't shuffle off this mortal coil as much that he was pushed... Unfortunately, I don't know any more than that, after all, I've never moved from this spot.\n\nGziii, PSHHH....PAF",
+					"gzu4": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi5": "Gzii, Bzii... Crunch....\n\nGrizorg's soldiers are standing guard pretty much all over the island.\n\nIt is really difficult to move around, but fortunately there is a way. The only way you'll be able to set foot on Nimbao will be to infiltrate the guard posts !",
+					"gzi5": "Gzii....Pshhhh...\n\n////...Tutorial mode ON...00100011111001010 ////\n\nWhen you want to use the command *move*, use the command *infiltrate* instead. It will appear in the navigation menu.\n\n////...Tutorial mode OFF... 00100011111001010 ////\n\nGzii....Pshhhh...",
+					"gza5": "Then you'll have to find a way to get to wherever you need to go.\n\nWatch out for the guards though, they are watching... if they find you, you will immediately be escorted back to the start of the passage.\n\nFortunately, once you have successfully infiltrated the guarded area, you will have no future problems moving from one place to another.\n\nGzii, Bzii... Crunch....",
+					"gzu5": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi9": "Gzii, Bzii... Crunch.... That's normal...Bip... The island residents speak a language which disappeared from the surface a long time ago. There must be someone in existence who knows how to speak your language. You'd be better off exploring that course of action. Gzii....Pshhhh...",
+					"gzi9": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi6": "Gzii, Bzii... Crunch.... The holy mountain ? It is located in the white part of the island, it's so bitterly cold that nobody ever goes there, I believe the ex-Archdorogon had a place there where he used to store all the potions he created... Some kind of giant refrigerated room...",
+					"gzi6": "Gzii....Pshhhh... There is a tunnel to the snowy plains once you go through the gate to the higher level. You will surely find a way to find it from there. You will nonetheless need to travel through the frosted forest to get to your destination, make sure you don't freeze on the spot.",
+					"gzu6": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi7": "Gzii, Bzii... Crunch.... I am solar powered... I'm an example of econergy ! It was all the rage back in the day... My batteries recharge during the day and run down at night... Luckily there is always sunshine at this altitude, but sometimes a clod goes by and I stop in the middle of a conv...... ..................ersation.",
+					"gzu7": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi8": "Gzii, Bzii... Crunch.... The second level of the island is reserved for Dorogons. You can only get to their town by going through the gate. Only Arborians specially chosen to be Dorogons' servants can go through it. Unfortunately I don't know of any other way of getting through the gate.",
+					"gza8": "There is also a third level on Nimbao, reserved for the Archdorogon and his guards. The palace is at the very top of the island. The current Archdorogon rarely accepts visitors, and even then only under special circumstances.",
+					"gzu8": "The old robot returns to standby mode, who knows what answers he'll have for you next time?"
+				},
+				"choice": {
+					"bzi1": "Is somebody there ?",
+					"bzi2": "What's the weather going to be like tomorrow ?",
+					"bzi3": "Have you seen anyone passing lately ?",
+					"bzi4": "When did Grizorg become the Archidorogon ?",
+					"bzi5": "How can I cross the island without being stopped ?",
+					"bzi9": "I don't understand the Nimbawan dialect ?",
+					"bzi6": "Where is the holy mountain ?",
+					"bzi7": "Don't your batteries ever die ?",
+					"bzi8": "How do I get to the 2nd level of the island.",
+					"gzi1": "Wha.. a talking toaster !",
+					"tzi1": "Yeah, clearly...",
+					"gzu1": "I'll bear that in mind.",
+					"gzi2": "Yeah, sorry, I was just asking...",
+					"gzi3": "Can you tell me more about this person ?",
+					"gzu3": "That must have been Mandragore.",
+					"gzi4": "So how did it come about ?",
+					"gzu4": "Could that have had something to do with Mandragore ?",
+					"gzi5": "What do you mean, infiltrate ?",
+					"gza5": "What will happen then ?",
+					"gzu5": "Thanks for the help !",
+					"gzi9": "Thanks for the help !",
+					"gzi6": "How do I get there ?",
+					"gzu6": "I'll be careful, thanks !",
+					"gzu7": "Hehe yeah, I noticed.",
+					"gza8": "So I'll never be able to go...",
+					"gzu8": "All this is starting to seem beyond my reach..."
+				}
+			},
+			"bridgeGuard": {
+				"dialog": {
+					"begin": "Good day to you,\n\nI'm Jobsworth, and I tell you, it's not an easy name to live with when you spend your life working!\n\nI've been with the guard for 10 years, which to be honest may be a little too long... I really hope I get a day off soon!\n\nAnyways, I guard the bridge, my job is to stop anyone crossing to the other side!",
+					"begin_arbori": "Hppe ebz up zpv,\n\nJ'n Kpctxpsui, boe J ufmm zpv, ju't opu bo fbtz obnf up mjwf xjui xifo zpv tqfoe zpvs mjgf xpsljoh!\n\nJ'wf cffo xjui uif hvbse gps 10 zfbst, xijdi up cf ipoftu nbz cf b mjuumf upp mpoh... J sfbmmz ipqf J hfu b ebz pgg tppo!\n\nBozxbzt, J hvbse uif csjehf, nz kpc jt up tupq bozpof dspttjoh up uif puifs tjef!",
+					"oui": "Ever since Mandragore returned to the island, everyone is on the alert, a curfew is even in place. It is forbidden to go anywhere without permission. Not that that changes anything for me, I always have to stand guard. I'm bored, if only I had a proper job to do...",
+					"non": "You set off, as clearly this guard has no interest in detaining you. However, he is stopping you from continuing on your journey...",
+					"non2": "You set off, as clearly this guard has no interest in detaining you. However, he is stopping you from continuing on your journey...",
+					"mot": "He understood what you said, but he doesn't know what to say... Clearly this word hasn't had any real effect on him."
+				},
+				"choice": {
+					"non": "I don't understand...",
+					"non2": "?",
+					"oui": "You've never let anyone cross?",
+					"mot": "vcbdr QpObmc?"
+				}
+			},
+			"cityGuard": {
+				"dialog": {
+					"begin": "Good day to you,\n\nI'm Jobsworth, and I tell you, it's not an easy name to live with when you spend your life working!\n\nI've been with the guard for 10 years, which to be honest may be a little too long... I really hope I get a day off soon!\n\nAnyways, I guard the bridge, my job is to stop anyone crossing to the other side!",
+					"begin_arbori": "Hppe ebz up zpv,\n\nJ'n Kpctxpsui, boe J ufmm zpv, ju't opu bo fbtz obnf up mjwf xjui xifo zpv tqfoe zpvs mjgf xpsljoh!\n\nJ'wf cffo xjui uif hvbse gps 10 zfbst, xijdi up cf ipoftu nbz cf b mjuumf upp mpoh... J sfbmmz ipqf J hfu b ebz pgg tppo!\n\nBozxbzt, J hvbse uif csjehf, nz kpc jt up tupq bozpof dspttjoh up uif puifs tjef!",
+					"non": "You set off, as clearly this guard has no interest in detaining you. However, he is stopping you from continuing on your journey..."
+				},
+				"choice": {
+					"non": "So I can't get past then..."
+				}
+			},
+			"chenFirst": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey. My shop is opening soon, I just need a few more ingredients.",
+					"begin_arbori": "Hsffujoht usbwfmmfs. J nblf boe tfmm vtfgvm pckfdut xijdi xjmm ifmq zpv gjhiu uif wbsjpvt npotufst zpv xjmm nffu po zpvs kpvsofz. Nz tipq jt pqfojoh tppo, J kvtu offe b gfx npsf johsfejfout.",
+					"non": "You leave, finding it too difficult to establish a conversation under these conditions...",
+					"non2": "You leave, finding it too difficult to establish a conversation under these conditions..."
+				},
+				"choice": {
+					"non": "I don't understand...",
+					"non2": "I really don't understand..."
+				}
+			},
+			"chenWord": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey. My shop is opening soon, I just need a few more ingredients.",
+					"begin_arbori": "Hsffujoht usbwfmmfs. J nblf boe tfmm vtfgvm pckfdut xijdi xjmm ifmq zpv gjhiu uif wbsjpvt npotufst zpv xjmm nffu po zpvs kpvsofz. Nz tipq jt pqfojoh tppo, J kvtu offe b gfx npsf johsfejfout.",
+					"non": "You leave, finding it too difficult to establish a conversation under these conditions...",
+					"mot": "...........!!!\n\nDid you just say \"Little dragon\" in Arborian? Do you know the Archdorogon's grandson?\n\nMy father was in the service of the former Archdorogon, he was a high priest. I used to see them often, and their disappearance made me really sad. I am what they call a sybil, a kind of doctor if you will. When I meet people on my travels who are in trouble, I help them.",
+					"vener": "Well then, he needs help. I know who was responsible. Morg is one of Dorogon Grizorg's most powerful soldiers, he uses poison extracted from an extremely venomous plant which can only be found here.\n\nUnfortunately, only the Archdorogon has the cure which can heal him.\n\nYour only chance is to find a way into the former Archdorogon's laboratory, he used to make potions there which could cure pretty much anything. I also practice the art, but I don't have his talent.",
+					"ou": "There is a holy mountain at the opposite end of the island called Mount Everwest where the old Archdorogon used to brave the cold to test his latest formulae.\n\nHe used to say that the temperature had very useful conservation properties.\n\nUnfortunately, I've never had the opportunity to go, so I could't say for sure...",
+					"fin": "You set off, wondering who could possibly tell you which path to take to get there?"
+				},
+				"choice": {
+					"non": "I still don't understand...",
+					"mot": "vcbdr QpObmc?",
+					"vener": "(Tell her the whole story)",
+					"ou": "Where can I find this laboratory?",
+					"fin": "Thanks !"
+				}
+			},
+			"chenWait": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey.\n\nMy shop is opening soon, I just need a few more ingredients."
+				},
+				"choice": {}
+			},
+			"chenShop": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey.\n\nMy shop has just opened, you should take a look! I'm sure you'll find something of interest.",
+					"missions": ""
+				},
+				"choice": {
+					"missions": "View Mission List"
 				}
 			}
 		}
@@ -9059,7 +9258,7 @@
 	"sneak": {
 		"title": "Infiltration",
 		"start": "Infiltrate",
-		"intro": "Only one Dinoz goes in, and it uses its action. Guards only look ahead: sneak behind them, hide in the bushes and push crates to block their view. If they catch you, you will have to fight.",
+		"intro": "Only one Dinoz goes in, and it uses its action: in a group, only the leader goes in and the others stay here. Guards only look ahead: sneak behind them, hide in the bushes and push crates to block their view. If they catch you, you will have to fight.",
 		"help": "Move with the arrow keys or by clicking where you want to go. Reach the right edge to get out.",
 		"loading": "Preparing the ground…",
 		"sending": "Checking the route…",

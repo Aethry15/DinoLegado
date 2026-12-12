@@ -6008,7 +6008,11 @@
 				"elMaster": "Meister der Elemente",
 				"morg": "Morg",
 				"pilier": "Kneipengänger",
-				"broc": "Toll Patsch"
+				"unknown": "????",
+				"broc": "Toll Patsch",
+				"oldbot": "Alter Roboter",
+				"soldier": "Soldat von Grizorg",
+				"chen": "Chen"
 			},
 			"port": {
 				"dialog": {
@@ -6313,10 +6317,75 @@
 					"fin": "Okay, klar... Warum auch nicht. Danke trotzdem."
 				}
 			},
+			"bobWord": {
+				"dialog": {
+					"prob": "Bravo, Dinozmeister. Du steckst wirklich voller Überraschungen. Die Sprache der Arborianer ist leider schwer zu erlernen. Wörterbücher würden wir sicher helfen, doch die sind selten...\n\nDu musst das Vertrauen unserer Leute gewinnen. Manchmal reicht dafür ein einziges Wort. Es gibt zwar nur eine Hand voll Arborianer, die die Sprache der Oberfläche beherrschen. Doch wenn du einen von ihnen findest, kannst du dich sicher mit ihm über alles unterhalten.",
+					"dsl": "Du begibst dich also auf die Suche dem einen Wort! Einem ganz besonderen Wort auf Arborianisch... Viel Glück!"
+				},
+				"choice": {
+					"prob": "Ich habe einen Weg gefunden, wie ich auf die Insel komme!",
+					"dsl": "In Ordnung, ich werde Augen und Ohren offen halten."
+				}
+			},
+			"baobabeWord": {
+				"dialog": {
+					"begin": "Hallo Dinozmeister, hast du Neuigkeiten für mich?",
+					"prob": "Bravo, Dinozmeister. Du steckst wirklich voller Überraschungen. Die Sprache der Arborianer ist leider schwer zu erlernen. Wörterbücher würden wir sicher helfen, doch die sind selten...\n\nDu musst das Vertrauen unserer Leute gewinnen. Manchmal reicht dafür ein einziges Wort. Es gibt zwar nur eine Hand voll Arborianer, die die Sprache der Oberfläche beherrschen. Doch wenn du einen von ihnen findest, kannst du dich sicher mit ihm über alles unterhalten.",
+					"dsl": "Du begibst dich also auf die Suche dem einen Wort! Einem ganz besonderen Wort auf Arborianisch... Viel Glück!"
+				},
+				"choice": {
+					"prob": "Ich habe einen Weg zur Insel gefunden!",
+					"dsl": "In Ordnung, ich werde Augen und Ohren offen halten."
+				}
+			},
+			"venerWord": {
+				"dialog": {
+					"prob": "GRRrrrr....Grumph...Croaakkk.....\n\nGut gemacht, junger Abenteurer. Ich erinnere mich an die Zeit, als wir alle noch in Nimbao waren...\n\nIch wollte immer das beste aus meiner freien Zeit machen. Und der Hohepriester, der Diener meines Großvaters, hat mich oft Dinge gelehrt. Es machte ihm sichtbar Spaß, mich zu unterrichten als...\n\nEr ist sicher schon viele Jahre tot. Aber ich kann dir etwas geben. Ein Wort in Arborianisch, dass dieser Diener in jenen vergangenen Jahren oft benutzte.",
+					"cool": "Wenn du einen Arborianer triffst, dann versuch ihm das zu sagen:\n\nvcbdr QpObmc\n\n... Das bedeutet soviel wie (hust hust) .........\n\nGroßer Ehrwürdiger\n\n.....",
+					"fin": "Es ist Zeit, auf die Insel zurückzukehren. Auf zu Toll Patsch..."
+				},
+				"choice": {
+					"prob": "Ich habe einen Weg zur Insel gefunden!",
+					"cool": "Wie lautet dieses Wort?",
+					"fin": "Ich werde es versuchen! Danke."
+				}
+			},
+			"summitMorg": {
+				"dialog": {
+					"begin": "HAHAHAHAhaha!",
+					"quoi": "HAHAHAHAhaha!\n\nIch wusste es! Irgendwer würde versuchen, diesen Verräter zu retten!",
+					"morg": "Ich habe mich beim letzten Mal gar nicht vorgestellt. Wie unhöflich von mir... Ich bin Morg, Leibwächter und Anführer und der Truppen seiner Exzellenz dem Erzdorogon Grizorg. Bereite dich auf deinen Tod vor!",
+					"fight": "Heuh.... Heuh.... haa...ha,... Wir sind noch nicht fertig miteinander. Wir werden uns wiedersehen, und dann... Dann hat dein letztes Stündchen geschlagen!",
+					"keuf": "Morg verschwindet. Die Höhle ist schwer gezeichnet von den Spuren eures Kampfes. Früher oder später wirst du sicher wieder auf ihn treffen. Seine Rache könnte tatsächlich furchtbar sein... Aber erst einmal musst du das Heilmittel in diesem Labor finden..."
+				},
+				"choice": {
+					"quoi": "Wer ist da?",
+					"morg": "DU!",
+					"fight": "Ich schätze, ich habe keine andere Wahl. Zu den Waffen!",
+					"keuf": "Den sind wir los!"
+				}
+			},
+			"venerCure": {
+				"dialog": {
+					"aide": "Endlich...! Danke für deine Hilfe. Damit werde ich wieder auf die Beine kommen.",
+					"merci": "Der Ehrwürdige scheint direkt vor deinen Augen zu genesen. Bald wird nicht mal mehr eine Narbe von den Verletzungen durch Morg übrig bleiben...",
+					"mandra": "Mandragore ist zur Insel aufgebrochen. Wir werden ihn wohl eine ganze Weile nicht wiedersehen... Aber das betrifft dich nicht. Du hast schon zu viel getan. Lass ihn dieses Problem alleine lösen.\n\nDie Feinheiten dieses Krieges liegen jenseits von uns. Und dieses Problem wird sich ganz sicher nicht über Nacht lösen...",
+					"fini": "Widme dich wieder deinen Abenteuern. Vielleicht wirst du Mandragore eines Tages auf dieser Insel wiedertreffen. Ich habe so ein Gefühl, dass dieser Tag früher oder später kommen wird...\n\nIch habe nicht viel, was ich dir geben kann. Doch nimm bitte dieses Buch. Ich habe noch nicht herausgefunden, wie man es öffnet. Aber ich habe es vor langer Zeit bei meiner Flucht von Nimbao mitgenommen. Es gehörte meinem Großvater, also muss es wertvoll sein. Gib gut darauf acht.",
+					"fin": "Der Ehrwürdige gibt dir ein wahrhaft altes Buch. Das Wort 'Wörterbuch' steht darauf geschrieben, aber es ist mit einem komplizierten Schloss gesichert. Unmöglich zu öffnen..."
+				},
+				"choice": {
+					"aide": "Ich habe das Heilmittel für dich!",
+					"merci": "Ich habe nur meine Pflicht getan!",
+					"mandra": "Und Mandragore?",
+					"fini": "Es ist also vorbei?",
+					"fin": "Danke! Und bis bald..."
+				}
+			},
 			"broc_absent": {
 				"dialog": {
 					"begin": "Hm... Toll Patsch scheint nicht in seiner Werkstatt zu sein. Er ist sicher irgendwo in Dinoland unterwegs. Du solltest später wiederkommen."
-				}
+				},
+				"choice": {}
 			},
 			"broc_workshop": {
 				"dialog": {
@@ -6400,6 +6469,136 @@
 				},
 				"choice": {
 					"oups": "......"
+				}
+			},
+			"oldbot": {
+				"dialog": {
+					"begin": "Ein alter Roboter scheint fest mit einem der Hörner am Inselkopf verwachsen zu sein. Niemand weiß, seit wie vielen Jahrhunderten er dort schon ist. Doch eines ist sicher: In dieser lange Zeit muss er Zeuge vieler Ereignisse auf der Insel geworden sein. Er kann sicher von Nutzem sein. Du musst ihm nur die richtigen Fragen stellen...",
+					"bzi1": "Ja, es ist jemand hier. Bzzz... Hallo Fremder....Rrzzz...",
+					"gzi1": "Ich bin kein Toaster, Bzzz, ich bin ein Roboter, neuestes Modell...\n\nBzzzoooo... Bzzziiii....",
+					"tzi1": "Es ist meine Aufgabe, Auskunft zu geben an... Gziii, PSHHH....PAF ... an jedermann. Falls du eine Frage hast, stell sie mir. Danke aber daran, ich kann wirklich nur auf konkrete Fragen antworten. Gzzzziiiiiish....",
+					"gzu1": "Der alte Roboter schaltet wieder auf Standby. Was für Antworten er wohl für dich bereithält?",
+					"bzi2": "Im gesamten Süden der Insel trocken und sonnig. Nach Nordwesten hin kühler. Darunter wolkig. Wie eigentlich jeden Tag seitdem ich hier bin... Die Temperatur wird...\n\nMoment mal - ICH BIN DOCH NICHT DER WETTERKANAL! Gziiiii....",
+					"gzi2": "Der alte Roboter schaltet wieder auf Standby. Was für Antworten wird er wohl noch für dich bereithalten?",
+					"bzi3": "Gzii, Bzii... Crash....\n\nNun... Ich habe bemerkt, wie jemand vorbeiging... Aber wann das war, kann ich nicht sagen. Die Jahrhunderte, die ich nun schon hier bin, haben ihre Spuren an meiner inneren Uhr hinterlassen...",
+					"gzi3": "Gzii....Pshhhh...\n\nNun, dieser Mann war sehr in Eile. Ein riesiger Dinoz begleitete ihn, aber sie trennten sich, als sie die Insel erreichten. Er überquerte die Brücke so schnell, dass die Wachen in alle Richtungen fortrannten.\n\nSeitdem sie die Wachen verstärkt haben, ist es viel schwieriger geworden, sich auf der Insel zu bewegen. Für mich hingegen hat sich nicht viel geändert. Niemand kommt hierher zum Drachenkopf.",
+					"gzu3": "Der alte Roboter schaltet wieder auf Standby. Was für Antworten wird er wohl noch für dich bereithalten?",
+					"bzi4": "Gzii, Bzii... Crunch....\n\nGrizorg wurde erst kürzlich Erzdorogon. Ich glaube vor so etwa 3 Tagen... Oder vielleicht vor 30 Jahren... Oder vor 300 Jahren? Ich weiß es nicht mehr.",
+					"gzi4": "Gzii....Pshhhh...\n\nDer frühere Erzdorogon war ein ruhigerer, entpannterer Typ. Er regierte friedlich mit den anderen Mitgliedern des Dorogon-Rates. Er hatte zu der Zeit 2 Schüler, die oft zum Meditieren oder Trainieren hierherkamen. Einer war ein Dorogon, der andere ein Mensch. Ein solches Arrangement würde es heute gar nicht mehr geben.\n\nDas Verschwinden des alten Erzdorogon bleibt ein Rätsel. Einige sagen, dass er seine sterbliche Hülle nicht freiwillig verlassen hat, sondern bedrängt wurde... Leider weiß ich nicht mehr darüber. Nachdem das passierte, habe ich mich nicht mehr von diesem Fleck bewegt.\n\nGziii, PSHHH....PAF",
+					"gzu4": "Der alte Roboter schaltet wieder auf Standby. Was für Antworten wird er wohl das nächste Mal für dich bereithalten?",
+					"bzi5": "Gzii, Bzii... Crunch....\n\nGrizorgs Soldaten kontrollieren fast die gesamte Insel.\n\nEs ist dadurch wirklich schwierig geworden, sich fortzubewegen. Aber glücklicherweise gibt es eine Mö.........\n\n........glichkeit. Wenn du dich zu Fuß durch Nimbao fortbewegen willst, dann musst du einen Wachposten zu infiltrieren!",
+					"gzi5": "Gzii....Pshhhh...\n\n////...Tutorial mode ON...00100011111001010 ////\n\nWenn du den Befehl *Bewegen* verwenden willst, ersetze ihn durch den Befehl *Infiltrieren*, der im Navigationsmenü erscheint.\n\n////...Tutorial mode OFF... 00100011111001010 ////",
+					"gza5": "Du brauchst dann nur noch einen Weg dahin finden, wo du hin willst.\n\nBehalte trotzdem die Wachen im Auge. Sie beobachten alles... Falls sie dich fänden, würden sie dich sofort wieder zurück zum Anfang der Passage bringen.\n\nSobald du die Wächter aber erst einmal infiltriert hast, wirst du dich ohne weitere Probleme von einem Ort zum anderen bewegen können.\n\nGzii, Bzii... Crunch....",
+					"gzu5": "Der alte Roboter schaltet wieder auf Standby. Was für Antworten wird er wohl das nächste Mal für dich bereithalten?",
+					"bzi9": "Gzii, Bzii... Crunch....\n\nDas ist normal...Bip... Die Inselbewohner sprechen eine Sprache, die auf der Oberfläche schon vor langer Zeit verschwunden ist.\n\nEs wird aber sicher noch irgendwo jemanden geben, der ihre Sprache kennt. Du machst dich besser auf die Suche.\n\nGzii....Pshhhh...",
+					"gzi9": "Der alte Roboter schaltet wieder auf Standby. Wer weiß, was er noch alles für dich bereithält?",
+					"bzi6": "Gzii, Bzii... Crunch....\n\nDer heilige Berg?\n\nEr befindet sich auf dem weißen Teil der Insel. Dort ist es so bitter kalt, dass jeder diese Gegend meidet. Ich glaube, der Ex-Erzdorogon hatte dort einen Ort, wo er all von ihm hergestellten Tränke lagerte.\n\nIrgendein riesiger Saal aus Eis...",
+					"gzi6": "Gzii....Pshhhh...\n\nHinter der Pforte zur 2. Ebene, gibt es einen Tunnel zu den verschneiten Ebenen. Von dort wirst du sicher einen Weg finden.\n\nAuf dem Weg zu deinem Ziel musst du allerdings durch den gefrorenen Wald reisen. Sei auf der Hut, dass du nicht auf der Stelle festfrierst.",
+					"gzu6": "Der alte Roboter schaltet wieder auf Standby. Wer weiß, was er das nächste Mal für dich bereithält?",
+					"bzi7": "Gzii, Bzii... Crunch....\n\nIch laufe mit Sonnenenergie... Ich bin ein leuchtendes Beispiel für regenerative Energieversorgung! Damals war das der letzte Schrei...\n\nMeine Batterien laden sich tagsüber auf und entladen sich nachts... Zum Glück scheint hier immer die Sonne. Aber manchmal, wenn eine Wolke vorbeizieht, halte ich abrupt in einer Unter.......\n\n..............haltung inne.",
+					"gzu7": "Der alte Roboter schaltet wieder auf Standby. Was wird er wohl beim nächsten Mal für dich bereithalten?",
+					"bzi8": "Gzii, Bzii... Crunch....\n\nDie 2. Ebene der Insel ist für Dorogons reserviert. Du kannst ihre Stadt nur durch die Pforte betreten.\n\nNur einige wenige, von den Dorogons ausgewählte Arborianer, können sie durchqueren. Leider kenne ich keinen anderen Weg, wie man durch die Pforte kommen kann.",
+					"gza8": "Es gibt noch eine 3. Ebene auf Nimbao. Diese ist für den Erzdorogon und seine Wächter reserviert.\n\nDer Palast befindet sich am höchsten Punkt der Insel. Der aktuelle Erzdorogon empfängt nur selten Besucher. Und falls doch, dann nur unter besonderen Umständen.",
+					"gzu8": "Der alte Roboter schaltet wieder auf Standby. Wer weiß was er noch alles für dich bereithält?"
+				},
+				"choice": {
+					"bzi1": "Ist da jemand?",
+					"bzi2": "Wie wird das Wetter morgen?",
+					"bzi3": "Ist hier in letzter Zeit jemand vorbeigekommen?",
+					"bzi4": "Wann wurde Grizorg zum Erzdorogon?",
+					"bzi5": "Wie kann ich die Insel durchstreifen, ohne angehalten zu werden?",
+					"bzi9": "Ich verstehe die Sprache der Einwohner von Nimbao nicht.",
+					"bzi6": "Wo ist der heilige Berg?",
+					"bzi7": "Halten deine Batterien eigentlich ewig?",
+					"bzi8": "Wie gelange ich auf die 2. Ebene der Insel?",
+					"gzi1": "Wa... ein sprechender Toaster!",
+					"tzi1": "Ja, das sieht man...",
+					"gzu1": "Ich werde es mir merken.",
+					"gzi2": "Entschuldige, ich habe ja nur gefragt...",
+					"gzi3": "Kannst du mir mehr über diese Person erzählen?",
+					"gzu3": "Das muss Mandragore gewesen sein.",
+					"gzi4": "Wie kam es dazu?",
+					"gzu4": "Könnte das etwas mit Mandragore zu tun haben?",
+					"gzi5": "Was meinst du mit Inflitrieren?",
+					"gza5": "Und dann?",
+					"gzu5": "Danke für deine Hilfe!",
+					"gzi9": "Danke für deine Hilfe!",
+					"gzi6": "Wie komme ich dorthin?",
+					"gzu6": "Danke, ich werde vorsichtig sein!",
+					"gzu7": "Ja, das ist mir schon aufgefallen.",
+					"gza8": "Dann kann ich wohl niemals dorthin gelangen...",
+					"gzu8": "Das alles scheint außer meiner Reichweite zu sein..."
+				}
+			},
+			"bridgeGuard": {
+				"dialog": {
+					"begin": "Hallo.\n\nIch heiße Fleißig. Und eins sage ich dir - das ist kein einfacher Name, wenn man sein Leben lang schuften muss!\n\nSeit 10 Jahren bin ich nun schon in der Wache. Und ganz ehrlich, diese Zeit kommt mir wie eine Ewigkeit vor... Ich sehne mich danach, endlich mal einen freien Tag zu bekommen!\n\nAber genug davon... Ich bewache diese Brücke. Und muss jeden anhalten, der sie überqueren will!",
+					"begin_arbori": "Ibmmp.\n\nJdi ifjßf Gmfjßjh. Voe fjot tbhf jdi ejs - ebt jtu lfjo fjogbdifs Obnf, xfoo nbo tfjo Mfcfo mboh tdivgufo nvtt!\n\nTfju 10 Kbisfo cjo jdi ovo tdipo jo efs Xbdif. Voe hboa fismjdi, ejftf Afju lpnnu njs xjf fjof Fxjhlfju wps... Jdi tfiof njdi ebobdi, foemjdi nbm fjofo gsfjfo Ubh av cflpnnfo!\n\nBcfs hfovh ebwpo... Jdi cfxbdif ejftf Csvdlf. Voe nvtt kfefo boibmufo, efs tjf vcfsrvfsfo xjmm!",
+					"oui": "Seit Mandragores Rückkehr ist die ganze Insel in Alarmbereitschaft versetzt. Es wurde sogar ein Ausgehverbot ausgerufen. Es ist verboten, sich ohne Erlaubnis draußen aufzuhalten. Nicht dass das für mich was geändert hätte... Ich muss natürlich weiter Wache halten. Ich bin ja so frustriert. Wenn ich doch nur einen richtigen Job hätte...",
+					"non": "Schnell entfernst du dich wieder. Diese Wache hat offenbar kein Interesse daran, dich aufzuhalten. Trotzdem hindert sie dich daran, deine Reise fortzusetzen...",
+					"non2": "Schnell entfernst du dich wieder. Diese Wache hat offenbar kein Interesse daran, dich aufzuhalten. Trotzdem hindert sie dich daran, deine Reise fortzusetzen...",
+					"mot": "Er hat verstanden was du gesagt hast, aber er weiß nicht, was er darauf antworten soll... Offenbar sagt ihm dieses Wort nichts."
+				},
+				"choice": {
+					"non": "Ich verstehe nicht...",
+					"non2": "?",
+					"oui": "Du lässt niemals jemanden passieren?",
+					"mot": "vcbdr QpObmc? vcbdr QpObmc?"
+				}
+			},
+			"cityGuard": {
+				"dialog": {
+					"begin": "Hallo.\n\nIch heiße Fleißig. Und eins sage ich dir - das ist kein einfacher Name, wenn man sein Leben lang schuften muss!\n\nSeit 10 Jahren bin ich nun schon in der Wache. Und ganz ehrlich, diese Zeit kommt mir wie eine Ewigkeit vor... Ich sehne mich danach, endlich mal einen freien Tag zu bekommen! Doch als Wächter dieser Brücke muss ich jeden anhalten, der sie überqueren will!",
+					"begin_arbori": "Ibmmp.\n\nJdi ifjßf Gmfjßjh. Voe fjot tbhf jdi ejs - ebt jtu lfjo fjogbdifs Obnf, xfoo nbo tfjo Mfcfo mboh tdivgufo nvtt!\n\nTfju 10 Kbisfo cjo jdi ovo tdipo jo efs Xbdif. Voe hboa fismjdi, ejftf Afju lpnnu njs xjf fjof Fxjhlfju wps... Jdi tfiof njdi ebobdi, foemjdi nbm fjofo gsfjfo Ubh av cflpnnfo! Epdi bmt Xbdiufs ejftfs Csvdlf nvtt jdi kfefo boibmufo, efs tjf vcfsrvfsfo xjmm!",
+					"non": "Schnell entfernst du dich wieder. Offenbar hat diese Wache kein Interesse daran, dich aufzuhalten. Trotzdem hindert sie dich daran, deine Reise fortzusetzen..."
+				},
+				"choice": {
+					"non": "Ich kann also nicht weiter..."
+				}
+			},
+			"chenFirst": {
+				"dialog": {
+					"begin": "Sei gegrüßt, Reisender. Ich fertige und verkaufe Gegenstände, die im Kampf gegen zahlreiche Monster äußerst nützlich sind. Ich werde mein Geschäft bald eröffnen, mir fehlen bloß noch einige Zutaten.",
+					"begin_arbori": "Tfj hfhsvßu, Sfjtfoefs. Jdi gfsujhf voe wfslbvgf Hfhfotuboef, ejf jn Lbnqg hfhfo abimsfjdif Npotufs bvßfstu ovuamjdi tjoe. Jdi xfsef nfjo Hftdibgu cbme fspggofo, njs gfimfo cmpß opdi fjojhf Avubufo.",
+					"non": "Du gehst weiter. Unter diesen Bedingungen kannst du unmöglich eine Unterhaltung führen...",
+					"non2": "Du gehst weiter. Es ist schlicht unmöglich, unter diesen Bedingungen eine Unterhaltung zu führen..."
+				},
+				"choice": {
+					"non": "Ich verstehe nicht...",
+					"non2": "Ich verstehe wirklich nicht..."
+				}
+			},
+			"chenWord": {
+				"dialog": {
+					"begin": "Sei gegrüßt, Reisender. Ich fertige und verkaufe Gegenstände, die im Kampf gegen die zahlreiche Monster sehr äußerst sind. Ich werde mein Geschäft bald eröffnen, mir fehlen bloß noch einige Zutaten.",
+					"begin_arbori": "Tfj hfhsvßu, Sfjtfoefs. Jdi gfsujhf voe wfslbvgf Hfhfotuboef, ejf jn Lbnqg hfhfo ejf abimsfjdif Npotufs tfis bvßfstu tjoe. Jdi xfsef nfjo Hftdibgu cbme fspggofo, njs gfimfo cmpß opdi fjojhf Avubufo.",
+					"non": "Du gehst weiter. Es hat einfach keinen Sinn, unter diesen Bedingungen eine Unterhaltung zu führen...",
+					"mot": "...........!!!\n\nHast du gerade \"Kleiner Drache\" auf Arborianisch gesagt? Kennst du den Enkel des Erzdorogon?\n\nMein Vater stand in den Diensten der früheren Erzdorogon, er war ein Hohepriester. Ich habe sie oft gesehen und ihr Verschwinden hat mich wirklich betrübt. Jemanden wie mich nennt man \"Sybil\". Eine Art Heiler, wenn du so willst. Wenn ich unterwegs Leute in Schwierigkeiten treffe, helfe ich ihnen.",
+					"vener": "In der Tat, er braucht Hilfe. Ich weiß, wer das getan hat.\n\nMorg... Einer von Grizorgs mächtigsten Soldaten. Er benutzt Gift einer extrem giftigen Pflanze, die nur hier gefunden werden kann.\n\nUnglücklicherweise hat nur der Erzdorogon das Gegenmittel.\n\nIch sehe nur eine Chance: Du musst einen Weg in das Labor des früheren Erzdorogon finden. Er fertigte dort Tränke gegen so ziemlich jedes Leiden. Ich bin zwar auch in dieser Kunst bewandert. Allerdings habe ich nicht sein Talent.",
+					"ou": "Es gibt einen heiligen Berg am anderen Ende der Insel, den Mount Everwest. Der frühere Erzdorogon nutzte die dortige Kälte, um seine neuesten Formeln zu testen.\n\nEr sagte immer, dass die Temperatur sehr nützlich zum Konservieren sei.\n\nOb das stimmt, weiß ich allerdings nicht. Ich hatte leider nie die Gelegenheit, dorthin zu gehen...",
+					"fin": "Du brichst wieder auf. Wer könnte dir nur sagen, wie du dortin gelangen kannst?"
+				},
+				"choice": {
+					"non": "Ich verstehe immer noch kein Wort...",
+					"mot": "vcbdr QpObmc?",
+					"vener": "(Erzähl ihr die ganze Geschichte.)",
+					"ou": "Wo kann ich dieses Labor finden?",
+					"fin": "Danke!"
+				}
+			},
+			"chenWait": {
+				"dialog": {
+					"begin": "Sei gegrüßt, Reisender. Ich fertige und verkaufe Gegenstände, die im Kampf gegen zahlreiche Monster äußerst nützlich sind.\n\nMein Geschäft wird bald eröffnen, mir fehlen bloß noch einige Zutaten."
+				},
+				"choice": {}
+			},
+			"chenShop": {
+				"dialog": {
+					"begin": "Sei gegrüßt, Reisender. Ich fertige und verkaufe Gegenstände, die im Kampf gegen zahlreiche Monster äußerst nützlich sind.\n\nMein Geschäft hat gerade eröffnet. Wirf ruhig einen Blick auf meine Waren! Ich bin sicher, du findest etwas Nützliches!",
+					"missions": ""
+				},
+				"choice": {
+					"missions": "Auf der Missionsliste nachsehen."
 				}
 			}
 		}
@@ -8914,7 +9113,7 @@
 	"sneak": {
 		"title": "Infiltrierung",
 		"start": "Infiltrieren",
-		"intro": "Nur ein Dinoz geht hinein, und das zählt als seine Aktion. Die Wachen sehen nur nach vorne: Schleiche hinter ihnen vorbei, verstecke dich in Büschen und schiebe Kisten, um ihnen die Sicht zu versperren. Wenn sie dich erwischen, musst du kämpfen.",
+		"intro": "Nur ein Dinoz geht hinein, und das zählt als seine Aktion: In einer Gruppe geht nur der Anführer hinein, die anderen bleiben hier. Die Wachen sehen nur nach vorne: Schleiche hinter ihnen vorbei, verstecke dich in Büschen und schiebe Kisten, um ihnen die Sicht zu versperren. Wenn sie dich erwischen, musst du kämpfen.",
 		"help": "Bewege dich mit den Pfeiltasten oder klicke dorthin, wo du hinwillst. Erreiche den rechten Rand, um hinauszukommen.",
 		"loading": "Gelände wird vorbereitet…",
 		"sending": "Weg wird überprüft…",

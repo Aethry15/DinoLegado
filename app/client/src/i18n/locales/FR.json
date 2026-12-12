@@ -6271,7 +6271,11 @@
 				"elMaster": "Maître Elémentaire",
 				"morg": "Morg",
 				"pilier": "Pilier de comptoir",
-				"broc": "Broc"
+				"unknown": "????",
+				"broc": "Broc",
+				"oldbot": "Vieux Robot",
+				"soldier": "Soldat de Grizorg",
+				"chen": "Chen"
 			},
 			"port": {
 				"dialog": {
@@ -6576,10 +6580,75 @@
 					"fin": "Bon ben, merci quand même."
 				}
 			},
+			"bobWord": {
+				"dialog": {
+					"prob": "Bravo, maître dinoz, tu es vraiment plein de ressources, malheureusement, le langage des Arboris est très difficile à apprendre, les dictionnaires permettant de traduire notre langue sont rares...\n\nIl te faut gagner la confiance de notre peuple, il suffirait d'un seul mot pour cela, il doit y avoir une poignée d'Arboris sachant parler la langue de la surface, si tu en trouves un, tu pourras à ce moment là discuter avec lui.",
+					"dsl": "Vous vous éloignez en quête d'un mot ! Un mot bien précis en Arboris... Courage !"
+				},
+				"choice": {
+					"prob": "J'ai trouvé le moyen d'aller sur l'île !",
+					"dsl": "Je vais chercher de mon côté."
+				}
+			},
+			"baobabeWord": {
+				"dialog": {
+					"begin": "Bonjour Maître Dinoz, as-tu de nouvelles choses à m'apprendre ?",
+					"prob": "Bravo, maître dinoz, tu es vraiment plein de ressources, malheureusement, le langage des Arboris est très difficile à apprendre, les dictionnaires permettant de traduire notre langue sont rares...\n\nIl te faut gagner la confiance de notre peuple, il suffirait d'un seul mot pour cela, il doit y avoir une poignée d'Arboris sachant parler la langue de la surface, si tu en trouves un, tu pourras à ce moment là discuter avec lui.",
+					"dsl": "Vous vous éloignez en quête d'un mot ! Un mot bien précis en Arboris... Courage !"
+				},
+				"choice": {
+					"prob": "J'ai trouvé le moyen d'aller sur l'île !",
+					"dsl": "Je vais chercher de mon côté."
+				}
+			},
+			"venerWord": {
+				"dialog": {
+					"prob": "GRRrrrr....Grouph...Bouarkkk.....\n\nBravo, jeune aventurier. Je me souviens de l'époque où nous étions tous sur Nimbao...\n\nJe profitais librement de mon temps libre, et le grand prêtre, servant de mon grand-père, me faisait souvent la morale. Cela l'amusait beaucoup dans ce temps là...\n\nIl doit être mort de vieillesse depuis le temps, mais après tout, je peux te donner un mot en Arboris, le mot qu'utilisait ce servant à ce moment-là.",
+					"cool": "Quand tu rencontreras un Arboris, essaie de lui dire ce mot :\n\nvcbdr QpObmc\n\n...Cela veut dire (kof kof) ........\n\nGrand Vénérable\n\n....",
+					"fin": "Il est temps de retourner sur l'île, passage chez Broc indispensable... Gloups..."
+				},
+				"choice": {
+					"prob": "J'ai trouvé le moyen d'aller sur l'île !",
+					"cool": "Quel est ce mot ?",
+					"fin": "Je vais essayer ce mot ! Merci."
+				}
+			},
+			"summitMorg": {
+				"dialog": {
+					"begin": "HYAHYAHYAHYAhyahya !",
+					"quoi": "HYAHYAHYAHYAhyahya !\n\nJe me doutais que quelqu'un essaierait de sauver ce traître !",
+					"morg": "Je ne me suis pas présenté la dernière fois, Je suis Morg, le chef de la garde de sa sainteté l'Archidorogon Grizorg. Préparez vous maintenant à mourir !",
+					"fight": "Keuf.... keuf.... haa...ha, Je n'ai pas dit mon dernier mot, nous nous reverrons, et à ce moment là... keuf, keuf.... Ce sera la dernière fois !",
+					"keuf": "Morg disparaît, la neige à l'intérieur de la caverne porte les traces de votre combat. Vous le retrouverez sûrement un jour ou l'autre. Sa revanche risque d'être terrible... Il ne reste plus qu'à chercher le remède dans le laboratoire..."
+				},
+				"choice": {
+					"quoi": "Qui est là ?",
+					"morg": "VOUS !",
+					"fight": "Pas le choix, en garde !",
+					"keuf": "Bon débarras !"
+				}
+			},
+			"venerCure": {
+				"dialog": {
+					"aide": "Enfin...! Merci pour l'aide que tu m'as apportée, je vais pouvoir guérir.",
+					"merci": "Le Vénérable semble recouvrer ses forces à vue d'oeil. Bientôt, il n'aura plus de trace de ses blessures infligées par Morg...",
+					"mandra": "Mandragore est parti sur l'île, nous ne le reverrons pas avant longtemps... Mais tout cela ne te concerne pas, tu en as déjà fait beaucoup trop, laisse le régler ce problème seul.\n\nDe toute façon, nous sommes tous dépassés par les enjeux de ce conflit. Et il ne se résoudra pas en une journée...",
+					"fini": "Tu peux désormais reprendre le cours de tes aventures, peut-être retrouveras-tu Mandragore une prochaine fois sur l'île. Je pense que nous entendrons parler de lui tôt ou tard.\n\nJe n'ai pas grand chose à te donner, mais accepte ce livre, je n'ai pas trouvé de moyen de l'ouvrir mais je l'ai récupéré il y a bien longtemps lors de ma fuite de Nimbao, il appartenait à mon grand-père, il doit avoir beaucoup de valeur. Prends en grand soin.",
+					"fin": "Le Vénérable vous a remis un livre très ancien, il est écrit dessus le mot dictionnaire, mais il est verrouillé par un cadenas très complexe. Il semble impossible de l'ouvrir, pour le moment..."
+				},
+				"choice": {
+					"aide": "Je vous ai apporté l'antidote !",
+					"merci": "Je n'ai fait que mon devoir !",
+					"mandra": "Et Mandragore ?",
+					"fini": "Alors c'est vraiment fini ?",
+					"fin": "Merci ! Et à une prochaine fois..."
+				}
+			},
 			"broc_absent": {
 				"dialog": {
 					"begin": "Hum... Broc ne semble pas être à son atelier. Il a encore dû s'échouer quelque part dans DinoLand (et encore, avec de la chance !). Faudrait revenir un peu plus tard."
-				}
+				},
+				"choice": {}
 			},
 			"broc_workshop": {
 				"dialog": {
@@ -6663,6 +6732,136 @@
 				},
 				"choice": {
 					"oups": "......"
+				}
+			},
+			"oldbot": {
+				"dialog": {
+					"begin": "Un vieux robot semble figé à jamais près d'une corne de la Tête de l'île. Personne ne sait depuis combien de siècle il est abandonné. Une chose est sûre, il a vu énormément de chose sur l'île depuis le temps, il saura sûrement être utile si on lui pose les bonnes questions.",
+					"bzi1": "Oui, il y a quelqu'un. Gziiii, Bonjour étranger....Bzziiiii...",
+					"gzi1": "Je ne suis pas un grille-pain, Gziii, je suis un robot, le modèle le plus récent... Bzoooooo... Bziiiii....",
+					"tzi1": "Ma tâche est d'apporter des renseignements Gziii, PSHHH....PAF aux personnes dans le besoin. Si vous avez une question, n'hésitez pas à me la poser. Attention toutefois, je ne réponds qu'aux questions bien précises. Gzzzziiiiiish....",
+					"gzu1": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter ?",
+					"bzi2": "Il fera beau sur toute la région Sud, plus froid dans le Nord-Ouest, nuageux en dessous. Comme d'habitude depuis que je suis là... Les températures.... JE NE SUIS PAS UNE STATION METEO ! Gziiiii....",
+					"gzi2": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi3": "Gzii, Bzii... Crash.... Effectivement j'ai vu passer quelqu'un, mais je ne saurais dire quand. Les siècles passés ici ont eu raison de mon horloge interne...",
+					"gzi3": "Gzii....Pshhhh...\n\nC'était un homme assez pressé visiblement, il était accompagné d'un dinoz gigantesque, ils se sont d'ailleurs séparés en arrivant sur l'île. Il a traversé le pont si vite, les gardes courraient dans tous les sens.\n\nDepuis la sécurité a été intensifiée, il est devenu beaucoup plus difficile de se déplacer sur l'île. Cela ne change rien pour moi de toute manière, personne ne vient jamais sur la Tête du dragon.",
+					"gzu3": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi4": "Gzii, Bzii... Crunch.... Grizorg est devenu Archidorogon depuis peu de temps, je crois que c'était il y a 3 jours... ou bien 30 ans.... 300 ans ? Je ne sais plus.",
+					"gzi4": "Gzii....Pshhhh...\n\nL'ancien Archidorogon était plutôt du genre tranquille, il gouvernait sereinement avec les membres du conseils des Dorogons. Il avait deux disciples à l'époque, ils venaient souvent méditer ou perfectionner leur art ici, l'un était Dorogon, l'autre humain. Ce genre d'entente ne pourrait plus avoir lieu de nos jours.\n\nLa disparition du vieil Archidorogon reste nimbée de mystère. Certains disent que son passage de vie à trépas ne s'est pas fait tout seul... Malheureusement, je n'en sais pas plus, après tout, je n'ai jamais bougé d'ici.\n\nGziii, PSHHH....PAF",
+					"gzu4": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi5": "Gzii, Bzii... Crunch....\n\nLes soldats de Grizorg montent la garde un peu partout sur l'île.\n\nIl est très difficile de se déplacer, heureusement, il existe un moyen. La seule manière que tu auras d'aller ailleurs sur Nimbao sera de t'infiltrer entre les postes de gardes !",
+					"gzi5": "Gzii....Pshhhh...\n\n////...Mode tutorial ON...00100011111001010 ////\n\nQuand tu voudras user de la commande *déplacer*, utilise à la place la commande *s'infiltrer* qui apparaîtra dans le menu de navigation.\n\n////...Mode tutorial OFF... 00100011111001010 ////\n\nGzii....Pshhhh...",
+					"gza5": "Tu devras ensuite te frayer un chemin sur la route qui mène vers l'endroit où tu veux aller.\n\nMais fait attention aux gardes, ils surveillent les environs, s'ils te trouvent, tu seras immédiatement conduit à l'entrée du passage.\n\nHeureusement, une fois l'infiltration réussie, tu ne devrais plus avoir de problème pour te déplacer d'un point à l'autre.\n\nGzii, Bzii... Crunch....",
+					"gzu5": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi9": "Gzii, Bzii... Crunch.... C'est normal...Bip... Les habitants de l'île parle une langue disparue à la surface. Il doit bien exister quelqu'un qui sache parler cette langue là d'où tu viens. Tu ferais mieux de suivre cette piste. Gzii....Pshhhh...",
+					"gzi9": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi6": "Gzii, Bzii... Crunch.... La montage sacrée ? Elle se trouve dans la partie blanche de l'île, il y fait tellement froid que personne ne va jamais là-bas, il me semble que l'ancien Archidorogon y avait établi un endroit où il conservait toutes les potions qu'il créait... Une sorte de grande chambre refrigérée...",
+					"gzi6": "Gzii....Pshhhh... Il existe un passage vers les plaines enneigées en passant par la porte de niveau supérieur. Tu trouveras sûrement un moyen d'y aller par cet endroit. Tu devras cependant passer par le bois givrés pour atteindre ton but, fais gaffe de ne pas geler sur place.",
+					"gzu6": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi7": "Gzii, Bzii... Crunch.... Je fonctionne à l'énergie solaire... Je suis un fruit de l'éconergie ! C'était très à la mode à l'époque... Je recharge mes piles en une journée, et je me décharge la nuit... Heureusement qu'il y a toujours du soleil à cette altitude, des fois, un nuage passe, et je m'arrête en pleine conv...... ..................ersation.",
+					"gzu7": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi8": "Gzii, Bzii... Crunch.... Le second niveau de l'île est réservé aux Dorogons. Leur ville n'est accessible que par cette porte. Ne peuvent passer que certains Arboris qui ont été choisis pour devenir le servant d'un Dorogon. Je ne connais malheureusement pas le moyen de passer par cette porte sans remplir cette condition.",
+					"gza8": "Il existe aussi un troisième niveau sur Nimbao, réservé à l'Archidorogon et sa garde. Le palais se tient au sommet de l'île. L'Archidorogon actuel ne reçoit de visites que sur certaines conditions très spéciales.",
+					"gzu8": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?"
+				},
+				"choice": {
+					"bzi1": "Il y a quelqu'un ?",
+					"bzi2": "Quel temps fera t'il demain ?",
+					"bzi3": "As-tu vu passer quelqu'un récemment ?",
+					"bzi4": "Depuis quand Grizorg est-il Archidorogon ?",
+					"bzi5": "Comment faire pour traverser l'île sans être bloqué ?",
+					"bzi9": "Je ne comprends pas le dialecte des habitants de Nimbao ?",
+					"bzi6": "Où se trouve la montagne sacrée ?",
+					"bzi7": "Tes piles ne sont jamais vides ?",
+					"bzi8": "Comment faire pour aller au 2ème niveau de l'île.",
+					"gzi1": "Ouah, un grille-pain qui parle !",
+					"tzi1": "Ha oui, ça se voit...",
+					"gzu1": "Je m'en souviendrai.",
+					"gzi2": "Ouah, désolé, je posais juste une question.",
+					"gzi3": "Tu peux m'en dire plus sur cette personne ?",
+					"gzu3": "Ce doit bien être Mandragore.",
+					"gzi4": "Que s'est il passé à ce moment là ?",
+					"gzu4": "Pourrait-il y avoir un rapport avec Mandragore ?",
+					"gzi5": "M'infiltrer ?",
+					"gza5": "Que va t'il m'arriver à ce moment là ?",
+					"gzu5": "Merci pour le coup de main !",
+					"gzi9": "Merci pour le coup de main !",
+					"gzi6": "Comment y aller ?",
+					"gzu6": "Je ferai attention, merci !",
+					"gzu7": "ha oui, j'ai remarqué.",
+					"gza8": "Je ne pourrai donc jamais y aller...",
+					"gzu8": "Tout ça semble hors d'atteinte."
+				}
+			},
+			"bridgeGuard": {
+				"dialog": {
+					"begin": "Bonjour à vous,\n\nJe m'appelle Boulo, pas facile de porter ce nom quand on passe sa vie à travailler !\n\nJe suis de garde depuis 10 ans, je commence à trouver le temps un peu long... J'espère que j'aurai bientôt un jour de congé !\n\nTout ça pour dire qu'étant le garde du pont, je dois empêcher quiconque de passer !",
+					"begin_arbori": "Cpokpvs b wpvt,\n\nKf n'bqqfmmf Cpvmp, qbt gbdjmf ef qpsufs df opn rvboe po qbttf tb wjf b usbwbjmmfs !\n\nKf tvjt ef hbsef efqvjt 10 bot, kf dpnnfodf b uspvwfs mf ufnqt vo qfv mpoh... K'ftqfsf rvf k'bvsbj cjfoupu vo kpvs ef dpohf !\n\nUpvu db qpvs ejsf rv'fubou mf hbsef ev qpou, kf epjt fnqfdifs rvjdporvf ef qbttfs !",
+					"oui": "Depuis que Mandragore est revenu sur l'île, tout le monde est sur le qui-vive, un couvre-feu est en place. Il est interdit de se déplacer sans autorisation. Enfin pour ce que ça change pour moi, je dois toujours monter la garde. Je m'ennuie, si seulement j'avais une occupation...",
+					"non": "Vous vous éloignez, visiblement ce garde ne tient pas à vous arrêter. Mais il vous empêche cependant de continuer votre chemin...",
+					"non2": "Vous vous éloignez, visiblement ce garde ne tient pas à vous arrêter. Mais il vous empêche cependant de continuer votre chemin...",
+					"mot": "Il a compris ce que vous avez dit, mais ne sais quoi vous répondre... Visiblement, ce mot n'éveille rien en lui."
+				},
+				"choice": {
+					"non": "Je ne comprends pas...",
+					"non2": "?",
+					"oui": "Vous n'avez laissé passer personne ?",
+					"mot": "vcbdr QpObmc ?"
+				}
+			},
+			"cityGuard": {
+				"dialog": {
+					"begin": "Bonjour à vous,\n\nJe m'appelle Boulo, pas facile de porter ce nom quand on passe sa vie à travailler !\n\nJe suis de garde depuis 10 ans, je commence à trouver le temps un peu long... J'espère que j'aurai bientôt un jour de congé !\n\nTout ça pour dire qu'étant le garde du pont, je dois empêcher quiconque de passer !",
+					"begin_arbori": "Cpokpvs b wpvt,\n\nKf n'bqqfmmf Cpvmp, qbt gbdjmf ef qpsufs df opn rvboe po qbttf tb wjf b usbwbjmmfs !\n\nKf tvjt ef hbsef efqvjt 10 bot, kf dpnnfodf b uspvwfs mf ufnqt vo qfv mpoh... K'ftqfsf rvf k'bvsbj cjfoupu vo kpvs ef dpohf !\n\nUpvu db qpvs ejsf rv'fubou mf hbsef ev qpou, kf epjt fnqfdifs rvjdporvf ef qbttfs !",
+					"non": "Vous vous éloignez, visiblement ce garde ne tient pas à vous arrêter. Mais il vous empêche cependant de continuer votre chemin..."
+				},
+				"choice": {
+					"non": "Je ne peux donc plus passer..."
+				}
+			},
+			"chenFirst": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin, Ma boutique devrait bientôt ouvrir, il ne me manque que quelques ingrédients.",
+					"begin_arbori": "Cpokpvs wpzbhfvs. Kf dsff fu wfoet eft pckfut vujmft qpvs dpncbuusf mft opncsfvy npotusft rvf uv dspjtfsbt tvs upo difnjo, Nb cpvujrvf efwsbju cjfoupu pvwsjs, jm of nf nborvf rvf rvfmrvft johsfejfout.",
+					"non": "Vous vous éloignez, difficile d'établir le dialogue dans ces conditions...",
+					"non2": "Vous vous éloignez, difficile d'établir le dialogue dans ces conditions..."
+				},
+				"choice": {
+					"non": "Je ne comprends pas...",
+					"non2": "Je ne comprends vraiment pas..."
+				}
+			},
+			"chenWord": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin, Ma boutique devrait bientôt ouvrir, il ne me manque que quelques ingrédients.",
+					"begin_arbori": "Cpokpvs wpzbhfvs. Kf dsff fu wfoet eft pckfut vujmft qpvs dpncbuusf mft opncsfvy npotusft rvf uv dspjtfsbt tvs upo difnjo, Nb cpvujrvf efwsbju cjfoupu pvwsjs, jm of nf nborvf rvf rvfmrvft johsfejfout.",
+					"non": "Vous vous éloignez, difficile d'établir le dialogue dans ces conditions...",
+					"mot": "...........!!!\n\nVous venez de dire \"Petit dragon\" en Arboris ? Vous connaissez le petit-fils de l'Archidorogon ?\n\nMon père était au service de l'ancien Archidorogon, en qualité de grand prêtre, je les voyais souvent, leur disparition m'a bien attristée. Je suis ce que l'on appelle une sybille. Je suis une sorte de médecin si vous voulez. J'aide les personnes en difficulté qui croisent mon chemin.",
+					"vener": "Ainsi donc, il a besoin d'aide. Je connais le responsable. Morg est un des plus puissants soldats Dorogon de Grizorg, il utilise un poison tiré d'une plante extrémement vénéneuse que l'on ne trouve qu'ici.\n\nMalheureusement, seul l'Archidorogon possède le remède capable de le soigner.\n\nVotre seule chance est de trouver l'accès au laboratoire de l'ancien Archidorogon, il avait pour habitude de confectionner des potions capables de guérir n'importe quelles maladies, je m'exerce moi-même dans cet art, sans atteindre son talent.",
+					"ou": "Il existe une montagne à l'autre extrémité de l'île appelée le mont sacré d'Everouest, le vieil Archidorogon avait pour habitude d'aller braver le froid pour expérimenter ses nouvelles recettes.\n\nIl disait que la température avait des vertus de conservation très utile.\n\nJe n'ai malheureusement pas la possibilité d'y aller, donc je ne pourrais jamais le savoir...",
+					"fin": "Vous vous éloignez, qui pourrait vous renseigner sur le chemin à prendre pour aller là-bas ?"
+				},
+				"choice": {
+					"non": "Je ne comprends toujours pas...",
+					"mot": "vcbdr QpObmc ?",
+					"vener": "(Lui raconter toute l'histoire)",
+					"ou": "Où se trouve ce laboratoire ?",
+					"fin": "Merci !"
+				}
+			},
+			"chenWait": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin.\n\nMa boutique devrait bientôt ouvrir, il ne me manque que quelques ingrédients."
+				},
+				"choice": {}
+			},
+			"chenShop": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin.\n\nMa boutique vient d'ouvrir, tu peux y jeter un coup d'oeil ! Je suis sûre que tu trouveras quelque chose d'utile.",
+					"missions": ""
+				},
+				"choice": {
+					"missions": "Consulter la liste des Missions"
 				}
 			}
 		}
@@ -9194,7 +9393,7 @@
 	"sneak": {
 		"title": "Infiltration",
 		"start": "S'infiltrer",
-		"intro": "Un seul Dinoz entre et cela compte comme son action. Les gardes ne voient que devant eux : passez dans leur dos, cachez-vous dans les buissons et poussez les caisses pour leur boucher la vue. S'ils vous attrapent, il faudra combattre.",
+		"intro": "Un seul Dinoz entre et cela compte comme son action : en groupe, seul le chef entre et les autres restent ici. Les gardes ne voient que devant eux : passez dans leur dos, cachez-vous dans les buissons et poussez les caisses pour leur boucher la vue. S'ils vous attrapent, il faudra combattre.",
 		"help": "Déplacez-vous avec les flèches du clavier ou en cliquant là où vous voulez aller. Atteignez le bord droit pour sortir.",
 		"loading": "Préparation du terrain…",
 		"sending": "Vérification du parcours…",

@@ -577,9 +577,10 @@ export async function getAvailableActions(
 			pushUniqueAction(availableActions, actionList[Action.BUILD_DOJO]);
 		}
 	}
-	// Nimbao infiltration: one Dinoz alone, with its action left (or a run already started).
+	// Nimbao infiltration: the Dinoz alone or the leader of its group (it goes in alone), with its
+	// action left, or a run already started.
 	const sneak = await availableSneak(user.id, dinoz);
-	if (sneak && (sneak.running || (dinoz.fight && dinoz.followers.length === 0))) {
+	if (sneak && (sneak.running || dinoz.fight)) {
 		pushUniqueAction(availableActions, { ...actionList[Action.SNEAK], prop: sneak.sneak.key });
 	}
 	// The authoritative start endpoint resolves again under the gameplay lock.
