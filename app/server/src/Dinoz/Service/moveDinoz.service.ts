@@ -2,7 +2,7 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
-import { placeListv2, SWAMP_FLOODED_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
+import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { actualPlace } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
@@ -28,13 +28,13 @@ import { UserForConditionCheck } from '../../utils/user/userConditionCheck.js';
 import { getDinozFightDataRequest } from '../Controller/getDinozFight.controller.js';
 import { updateDinoz, updateMultipleDinoz, useStoredAction } from '../Controller/updateDinoz.controller.js';
 import type { MoveDinozInput } from '../Schema/dinoz.schema.js';
+import { isSwampMovementBlocked } from './swampMovement.service.js';
 
 type Req = FastifyRequest<{ Body: MoveDinozInput }>;
 
 export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?: Prisma.TransactionClient) {
 	const { dinozId, placeId, autoReequip } = req.body;
 	const authedId = req.user.id;
-	const dayOfWeek = new Date().getDay();
 	const user = await getDinozFightDataRequest(dinozId, authedId, towerTx);
 	if (!user) throw new ExpectedError('userNotFound', { params: { authedId } });
 	const dinoz = user.dinoz.find(d => d.id === dinozId);
@@ -116,12 +116,7 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 	}
 	// If dinoz leaves the map, replace by the good place
 	const finalPlace = desiredPlace.gotoPlaceId ?? desiredPlace.placeId;
-	// Marais Collant - No movement days.
-	if (
-		!gameConfig.world.disableSwampMovementBlock &&
-		SWAMP_FLOODED_DAYS.includes(dayOfWeek) &&
-		currentPlace.placeId === PlaceEnum.MARAIS_COLLANT
-	) {
+	if (currentPlace.placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampMovementBlocked(towerTx ?? prisma))) {
 		throw new ExpectedError('noMovement', { params: { placeName: currentPlace.name } });
 	}
 	if (desiredPlace.placeId === PlaceEnum.TOUR_SOMBRE_ENTREE) {

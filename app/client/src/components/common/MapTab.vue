@@ -126,7 +126,8 @@ export default defineComponent({
 			const place = placeList.find(place => place.placeId === placeId);
 			if (!place) return '';
 			const today = this.changeTimezone(new Date(), 'GMT');
-			if (place.placeId === 29) {
+			if (place.placeId === PlaceEnum.MARAIS_COLLANT) {
+				if (this.dinozData.swampMovementBlocked) return 'marais_flood';
 				const day = today.getDay();
 				switch (day) {
 					case 1:
@@ -135,7 +136,7 @@ export default defineComponent({
 						return 'marais';
 					case 4:
 					case 6:
-						return 'marais_flood';
+						return this.dinozData.swampMovementBlocked === false ? 'marais' : 'marais_flood';
 					case 0:
 					case 3:
 						return 'marais_fog';

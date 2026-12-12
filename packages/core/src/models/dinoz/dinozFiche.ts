@@ -39,6 +39,8 @@ export interface DinozFiche {
 	maxExperience: number;
 	race: DinozRace;
 	placeId: number;
+	/** Whether flooding blocks departures from the Sticky Swamp. */
+	swampMovementBlocked?: boolean;
 	/** MT clini2 (129) is visual only; placeId remains clinik (38). */
 	displayPlaceId?: number;
 	actions: ActionFiche[];
