@@ -22,8 +22,7 @@ export const userStore = defineStore('userStore', {
 		dojoId: null,
 		gameRules: null,
 		keepSeedReincarnationCount: 0,
-		classicReincarnationCount: 0,
-		maxKeepSeedReincarnations: 5
+		classicReincarnationCount: 0
 	}),
 	getters: {
 		isLogged: state => !!state.id,
@@ -49,10 +48,7 @@ export const userStore = defineStore('userStore', {
 		},
 		hasDiscoveredSkill: state => (skillId: number) => state.discoveredSkills.includes(skillId),
 		canAccessSkillsPage: state => state.rewards.includes(Reward.PAC),
-		mustAcceptGameRules: state => state.gameRules?.required === true,
-		remainingKeepSeedReincarnations: (state: UserStore) =>
-			Math.max(0, state.maxKeepSeedReincarnations - state.keepSeedReincarnationCount),
-		hasReachedKeepSeedLimit: (state: UserStore) => state.keepSeedReincarnationCount >= state.maxKeepSeedReincarnations
+		mustAcceptGameRules: state => state.gameRules?.required === true
 	},
 	actions: {
 		setUser(data: UserData) {
@@ -69,7 +65,6 @@ export const userStore = defineStore('userStore', {
 			this.gameRules = data.gameRules;
 			this.keepSeedReincarnationCount = data.keepSeedReincarnationCount ?? 0;
 			this.classicReincarnationCount = data.classicReincarnationCount ?? 0;
-			this.maxKeepSeedReincarnations = data.maxKeepSeedReincarnations ?? 5;
 		},
 		setGold(gold: number) {
 			this.gold = gold;
@@ -134,7 +129,6 @@ export const userStore = defineStore('userStore', {
 			this.gameRules = null;
 			this.keepSeedReincarnationCount = 0;
 			this.classicReincarnationCount = 0;
-			this.maxKeepSeedReincarnations = 5;
 		}
 	},
 	persist: {

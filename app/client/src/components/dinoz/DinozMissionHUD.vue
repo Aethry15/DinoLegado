@@ -210,6 +210,7 @@ export default defineComponent({
 					return (
 						right.type === 'KILL' &&
 						left.kill.count === right.kill.count &&
+						(left.kill.place ?? null) === (right.kill.place ?? null) &&
 						left.kill.displayNameKey === right.kill.displayNameKey
 					);
 				case 'VALIDATE':
@@ -287,10 +288,15 @@ export default defineComponent({
 					const targetName = goal.kill.displayNameKey
 						? this.$t(goal.kill.displayNameKey).toString()
 						: this.getKillTargetNames(goal);
-					return this.$t('missions.goals.kill', {
+					const progress = {
 						current: tracking,
 						count: goal.kill.count,
 						nameKey: targetName
+					};
+					if (goal.kill.place == null) return this.$t('missions.goals.kill', progress).toString();
+					return this.$t('missions.goals.killAtPlace', {
+						...progress,
+						place: this.getPlaceName(goal.kill.place)
 					}).toString();
 				}
 				case 'USE_ITEM':

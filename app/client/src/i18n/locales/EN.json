@@ -1170,20 +1170,19 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Choice 1: <br/>Keep Destiny ({price}{goldIcon})",
-			"action": "Keep destiny",
+			"name": "Rebirth. Keep destiny<br/>({price}{goldIcon})",
+			"action": "Rebirth",
 			"explanation": "You can reincarnate your Dinoz while keeping its destiny:",
 			"list1": "Will return to level 1",
-			"list2": "It will have the same elements, in the same order as in its first life.",
-			"quota": "Special reincarnations: {count} / {max}<br />({remaining} remaining)",
-			"limitReached": "Limit reached: {max} / {max} special reincarnations"
+			"list2": "It will have the same elements, in the same order as in its first life."
 		},
 		"choice2": {
-			"name": "Choice 2: <br/>New Destiny",
-			"action": "Change destiny",
+			"name": "Reincarnate. New destiny",
+			"action": "Reincarnate",
 			"explanation": "You can reincarnate your Dinoz and change its destiny:",
 			"list2": "All its levels will be randomized again."
 		},
+		"renacerWarning": "Do you want this Dinoz to be reborn for {price} gold? A Dinoz can only reincarnate once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},
 	"modal": {
@@ -1459,6 +1458,7 @@
 		"tooManyMagicItemEquiped": "Your Dinoz cannot equip more magical items.",
 		"notEnoughItems": "You don't have enough of this item.",
 		"notEnoughMoney": "You don't have enough gold.",
+		"renacerPriceChanged": "Reload the page to confirm the current rebirth price.",
 		"maxQuantityInventory": "You already too many of this item in your inventory.",
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
 		"noFight": "Today, the swamp is surrounded by a thick fog. You won't find any monsters to fight.",
@@ -1513,7 +1513,6 @@
 		"dinozCannotFollowSharedElement": "You cannot group this Dinoz or lead the group due to incompatible elemental affinities between your Dinoz.",
 		"dinozGroupDead": "Your Dinoz is dead, it cannot perform this action.",
 		"dinozGroupUnavailable": "Your Dinoz is not available for this action.",
-		"keepSeedReincarnationLimitReached": "You have reached the limit of {limit} reincarnations with the same destiny.",
 		"fearFactorDesequip": "You cannot unequip the Fear Meter while this Dinoz is in a group.",
 		"tutorialMovementRestricted": "The tutorial requires you to follow a different path for now.",
 		"tournamentMaxLevelLimitReached": "Your Dinoz cannot exceed the maximum level allowed for the tournament.",
@@ -6322,6 +6321,7 @@
 			"talk": "Talk to {nameKey}",
 			"named": "{nameKey}",
 			"kill": "Kill {current}/{count} {nameKey}",
+			"killAtPlace": "Defeat in {place}: {current}/{count} {nameKey}",
 			"wait": "Wait",
 			"validate": "Return to {nameKey} to validate the mission"
 		},

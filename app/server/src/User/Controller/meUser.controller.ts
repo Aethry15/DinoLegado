@@ -8,7 +8,6 @@ import { getMaxXp, orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
 import { GameLogType } from '../../../../prisma/index.js';
-import gameConfig from '../../config/game.config.js';
 import { getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
 import { claimPendingDojoPrizes } from '../../Dojo/Service/pendingDojoPrize.service.js';
 import { claimAnniversaryCandles } from '../../Events/Service/anniversaryCandles.service.js';
@@ -274,7 +273,6 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply, _official
 			discoveredSkills: user.discoveredSkills,
 			keepSeedReincarnationCount: user.keepSeedReincarnationCount,
 			classicReincarnationCount: user.classicReincarnationCount,
-			maxKeepSeedReincarnations: gameConfig.dinoz.maxKeepSeedReincarnations,
 			gameRules: {
 				currentVersion: GAME_RULES_VERSION,
 				acceptedVersion: user.gameRulesAcceptedVersion,

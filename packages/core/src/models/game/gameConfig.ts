@@ -3,11 +3,14 @@ import { GameEventConfig } from './gameEvents.js';
 export const INITIAL_GOLD = 1_000_000;
 export const INITIAL_DAILY_TICKETS = 25;
 
+export function getRenacerPrice(completedSpecialReincarnations: number): number {
+	return Math.min(completedSpecialReincarnations + 1, 5) * 10_000;
+}
+
 export interface DinozConfig {
 	maxLevel: number;
 	maxQuantity: number;
 	initialMaxLevel: number;
-	maxKeepSeedReincarnations: number;
 }
 
 export interface ShopConfig {

@@ -23,40 +23,20 @@
 							v-html="
 								formatContent(
 									$t('reincarnate.choice1.name', {
-										price: Price,
+										price: $n(renacerPrice),
 										goldIcon: `<img src='${getImgURL('icons', 'small_gold')}' alt='gold'/>`
 									})
 								)
 							"
 						/>
 					</div>
-					<a
-						class="button"
-						:class="{ 'button--disabled': isKeepSeedLimitReached }"
-						@click="!isKeepSeedLimitReached && reincarnate(true)"
-					>
-						{{ $t(`reincarnate.choice1.action`) }}
-					</a>
+					<a class="button" @click="reincarnate(true)">{{ $t(`reincarnate.choice1.action`) }}</a>
 					<p>
 						{{ $t(`reincarnate.choice1.explanation`) }}
 					</p>
 					<ul>
 						<li>{{ $t(`reincarnate.choice1.list1`) }}</li>
 						<li>{{ $t(`reincarnate.choice1.list2`) }}</li>
-						<li
-							:class="{ 'quota-limit': isKeepSeedLimitReached }"
-							v-html="
-								formatContent(
-									isKeepSeedLimitReached
-										? $t('reincarnate.choice1.limitReached', { max: maxKeepSeed })
-										: $t('reincarnate.choice1.quota', {
-												count: keepSeedCount,
-												max: maxKeepSeed,
-												remaining: remainingKeepSeed
-											})
-								)
-							"
-						/>
 					</ul>
 					<p></p>
 				</div>
@@ -88,6 +68,7 @@ import eventBus from '../../events/index.js';
 import { getImgURL } from '../../utils/getImgURL.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { userStore } from '../../store/userStore.js';
 
 export default defineComponent({
@@ -108,37 +89,28 @@ export default defineComponent({
 		isCursed(): boolean {
 			return this.dinoz.status.some(status => status.statusId === DinozStatusId.CUSCOUZ_MALEDICTION);
 		},
-		Price(): number {
-			return Math.round(this.dinoz.race.price * this.dinoz.level ** 0.5);
-		},
-		keepSeedCount(): number {
-			return this.uStore.keepSeedReincarnationCount;
-		},
-		maxKeepSeed(): number {
-			return this.uStore.maxKeepSeedReincarnations;
-		},
-		remainingKeepSeed(): number {
-			return this.uStore.remainingKeepSeedReincarnations;
-		},
-		isKeepSeedLimitReached(): boolean {
-			return this.uStore.hasReachedKeepSeedLimit && !this.uStore.isAdmin;
+		renacerPrice(): number {
+			return getRenacerPrice(this.uStore.keepSeedReincarnationCount);
 		}
 	},
 	methods: {
 		async reincarnate(keepSeed: boolean): Promise<void> {
-			if (this.isCursed || (keepSeed && this.isKeepSeedLimitReached)) return;
+			if (this.isCursed) return;
 			const dinozId = parseInt(this.$route.params.id as string);
+			const expectedPrice = keepSeed ? this.renacerPrice : undefined;
 
 			const confirmFinal = await this.$confirm({
 				header: this.$t('popup.attention'),
-				message: this.$t('reincarnate.finalWarning'),
+				message: expectedPrice === undefined
+					? this.$t('reincarnate.finalWarning')
+					: this.$t('reincarnate.renacerWarning', { price: this.$n(expectedPrice) }),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject')
 			});
 			if (!confirmFinal) return;
 
 			try {
-				await DinozService.reincarnate(dinozId, keepSeed);
+				await DinozService.reincarnate(dinozId, keepSeed, expectedPrice);
 				if (keepSeed) {
 					this.uStore.incrementKeepSeedReincarnationCount();
 				} else {
@@ -190,12 +162,6 @@ export default defineComponent({
 	.button {
 		position: absolute;
 		margin-top: 155px;
-		&.button--disabled {
-			opacity: 0.5;
-			cursor: not-allowed;
-			pointer-events: none;
-			filter: grayscale(1);
-		}
 	}
 	ul {
 		list-style: square;
@@ -203,10 +169,6 @@ export default defineComponent({
 		padding: 0px;
 		padding-left: 30px;
 		color: #fce3bc;
-		.quota-limit {
-			color: #ffd2d2;
-			font-weight: bold;
-		}
 	}
 }
 .details {

@@ -146,7 +146,6 @@ describe('authentication', () => {
 			role: 'PLAYER',
 			keepSeedReincarnationCount: 0,
 			classicReincarnationCount: 0,
-			maxKeepSeedReincarnations: 5,
 			gameRules: {
 				currentVersion: GAME_RULES_VERSION,
 				acceptedVersion: GAME_RULES_VERSION,

@@ -8,16 +8,13 @@ describe('userStore keepSeedReincarnation', () => {
 		setActivePinia(createPinia());
 	});
 
-	it('initializes with default reincarnation quota values', () => {
+	it('initializes the reincarnation counters at zero', () => {
 		const store = userStore();
 		expect(store.keepSeedReincarnationCount).toBe(0);
 		expect(store.classicReincarnationCount).toBe(0);
-		expect(store.maxKeepSeedReincarnations).toBe(5);
-		expect(store.remainingKeepSeedReincarnations).toBe(5);
-		expect(store.hasReachedKeepSeedLimit).toBe(false);
 	});
 
-	it('computes remaining count and limit reached correctly when setting user data', () => {
+	it('loads both reincarnation counters from user data', () => {
 		const store = userStore();
 		store.setUser({
 			id: 'user-1',
@@ -38,18 +35,14 @@ describe('userStore keepSeedReincarnation', () => {
 				required: false
 			},
 			keepSeedReincarnationCount: 3,
-			classicReincarnationCount: 7,
-			maxKeepSeedReincarnations: 5
+			classicReincarnationCount: 7
 		});
 
 		expect(store.keepSeedReincarnationCount).toBe(3);
 		expect(store.classicReincarnationCount).toBe(7);
-		expect(store.maxKeepSeedReincarnations).toBe(5);
-		expect(store.remainingKeepSeedReincarnations).toBe(2);
-		expect(store.hasReachedKeepSeedLimit).toBe(false);
 	});
 
-	it('identifies when keepSeed limit is reached', () => {
+	it('keeps counting special reincarnations beyond the former limit', () => {
 		const store = userStore();
 		store.setUser({
 			id: 'user-1',
@@ -69,13 +62,13 @@ describe('userStore keepSeedReincarnation', () => {
 				acceptedAt: null,
 				required: false
 			},
-			keepSeedReincarnationCount: 5,
-			classicReincarnationCount: 0,
-			maxKeepSeedReincarnations: 5
+			keepSeedReincarnationCount: 6,
+			classicReincarnationCount: 0
 		});
 
-		expect(store.remainingKeepSeedReincarnations).toBe(0);
-		expect(store.hasReachedKeepSeedLimit).toBe(true);
+		expect(store.keepSeedReincarnationCount).toBe(6);
+		store.incrementKeepSeedReincarnationCount();
+		expect(store.keepSeedReincarnationCount).toBe(7);
 	});
 
 	it('increments the keepSeed count via incrementKeepSeedReincarnationCount', () => {
@@ -83,7 +76,6 @@ describe('userStore keepSeedReincarnation', () => {
 		expect(store.keepSeedReincarnationCount).toBe(0);
 		store.incrementKeepSeedReincarnationCount();
 		expect(store.keepSeedReincarnationCount).toBe(1);
-		expect(store.remainingKeepSeedReincarnations).toBe(4);
 	});
 
 	it('increments the classic count via incrementClassicReincarnationCount', () => {

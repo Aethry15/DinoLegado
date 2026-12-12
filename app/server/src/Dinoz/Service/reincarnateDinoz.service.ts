@@ -1,13 +1,12 @@
 import { CLAN_EGG_DEMON_RANKS, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import { Role } from '../../../../prisma/client.js';
 import { DinozState, type Prisma } from '../../../../prisma/index.js';
-import gameConfig from '../../config/game.config.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
@@ -34,6 +33,7 @@ type ReincarnateRequest = FastifyRequest<{
 	Params: Params;
 	Body: {
 		keepSeed?: boolean;
+		expectedPrice?: number;
 	};
 }>;
 
@@ -83,36 +83,16 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 		});
 	}
 	const race = getRace(dinoz.raceId);
-	const user = await tx.user.findUnique({
-		where: {
-			id: authed.id
-		},
-		select: {
-			role: true,
-			keepSeedReincarnationCount: true
-		}
-	});
-	if (!user) {
-		throw new ExpectedError('userNotFound');
-	}
-	/*
-	 * Toutes les validations prévisibles
-	 * doivent avoir lieu AVANT de modifier
-	 * équipements, Dinoz ou quota.
-	 */
-	if (
-		keepSeed &&
-		user.role !== Role.ADMIN &&
-		user.keepSeedReincarnationCount >= gameConfig.dinoz.maxKeepSeedReincarnations
-	) {
-		throw new ExpectedError('keepSeedReincarnationLimitReached', {
-			params: {
-				limit: gameConfig.dinoz.maxKeepSeedReincarnations
-			}
-		});
-	}
 	if (keepSeed) {
-		await removeMoney(authed.id, Math.round(race.price * dinoz.level ** 0.5), tx);
+		const user = await tx.user.findUniqueOrThrow({
+			where: { id: authed.id },
+			select: { keepSeedReincarnationCount: true }
+		});
+		const price = getRenacerPrice(user.keepSeedReincarnationCount);
+		if (req.body?.expectedPrice !== price) {
+			throw new ExpectedError('renacerPriceChanged', { statusCode: 409 });
+		}
+		await removeMoney(authed.id, price, tx);
 		await tx.user.update({
 			where: {
 				id: authed.id

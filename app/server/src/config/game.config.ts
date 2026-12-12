@@ -54,8 +54,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 		dinoz: {
 			maxLevel: 80,
 			maxQuantity: 18,
-			initialMaxLevel: 50,
-			maxKeepSeedReincarnations: 5
+			initialMaxLevel: 50
 		},
 		shop: {
 			dinozNumber: 30
@@ -86,8 +85,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 		dinoz: {
 			maxLevel: 80,
 			maxQuantity: 18,
-			initialMaxLevel: 50,
-			maxKeepSeedReincarnations: 5
+			initialMaxLevel: 50
 		},
 		shop: {
 			dinozNumber: 30

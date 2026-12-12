@@ -19,5 +19,4 @@ export interface UserData {
 	userEventTrackings?: { total: number; daily: number }[];
 	keepSeedReincarnationCount: number;
 	classicReincarnationCount: number;
-	maxKeepSeedReincarnations: number;
 }

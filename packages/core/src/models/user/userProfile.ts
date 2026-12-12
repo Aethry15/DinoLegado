@@ -23,7 +23,6 @@ export interface UserProfile {
 	completion: number;
 	keepSeedReincarnationCount?: number;
 	classicReincarnationCount?: number;
-	maxKeepSeedReincarnations?: number;
 }
 
 export interface UserProfileUpdate {

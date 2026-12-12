@@ -1185,20 +1185,19 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Choix 1 : <br/>Conserver la destinée ({price}{goldIcon})",
-			"action": "Conserver la destinée",
+			"name": "Renaissance. Conserver la destinée<br/>({price}{goldIcon})",
+			"action": "Renaître",
 			"explanation": "Vous pouvez réincarner votre Dinoz en conservant sa destinée :",
 			"list1": "Il retournera au niveau 1",
-			"list2": "Il prendra les mêmes éléments, dans le même ordre que lors de sa première vie",
-			"quota": "Réincarnations spéciales : {count} / {max}<br />({remaining} restantes)",
-			"limitReached": "Limite atteinte : {max} / {max} réincarnations spéciales"
+			"list2": "Il prendra les mêmes éléments, dans le même ordre que lors de sa première vie"
 		},
 		"choice2": {
-			"name": "Choix 2 : <br/>Nouvelle destinée",
-			"action": "Changer de destinée",
+			"name": "Réincarnation. Nouvelle destinée",
+			"action": "Réincarner",
 			"explanation": "Vous pouvez réincarner votre Dinoz en changeant sa destinée :",
 			"list2": "Tous ses niveaux seront à nouveau aléatoires"
 		},
+		"renacerWarning": "Voulez-vous que ce Dinoz renaisse pour {price} pièces d’or ? Un Dinoz ne peut se réincarner qu’une fois.",
 		"finalWarning": "Voulez-vous vraiment réincarner ce Dinoz ? \nAttention, un Dinoz ne peut être réincarné qu'une seule fois !"
 	},
 	"modal": {
@@ -1474,6 +1473,7 @@
 		"tooManyMagicItemEquiped": "Ce dinoz ne peut pas équiper autant d'objets magiques.",
 		"notEnoughItems": "Vous n'avez pas la quantité attendue pour l'item requis.",
 		"notEnoughMoney": "Vous n'avez pas assez d'or.",
+		"renacerPriceChanged": "Rechargez la page pour confirmer le prix actuel de la renaissance.",
 		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
 		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
@@ -1528,7 +1528,6 @@
 		"dinozCannotFollowSharedElement": "Vous ne pouvez pas grouper ce dinoz ou diriger le groupe à cause d'une mauvaise affinité élémentaire entre vos dinoz.",
 		"dinozGroupDead": "Votre Dinoz est mort, il ne peut pas faire cette action.",
 		"dinozGroupUnavailable": "Votre Dinoz n'est pas disponible pour cette action.",
-		"keepSeedReincarnationLimitReached": "Vous avez atteint la limite de {limit} réincarnations conservant la même destinée.",
 		"fearFactorDesequip": "Vous ne pouvez pas déséquiper le Trouillomètre tant que ce Dinoz est dans un groupe.",
 		"tutorialMovementRestricted": "Le tutoriel vous demande de suivre un autre chemin pour le moment.",
 		"tournamentMaxLevelLimitReached": "Votre dinoz ne peut pas dépasser le niveau maximum autorisé pour le tournoi.",
@@ -6456,6 +6455,7 @@
 			"talk": "Parler à {nameKey}",
 			"named": "{nameKey}",
 			"kill": "Tuer {current}/{count} {nameKey}",
+			"killAtPlace": "Vaincre à {place} : {current}/{count} {nameKey}",
 			"wait": "Attendre",
 			"validate": "Retourner voir {nameKey} pour valider la mission"
 		},

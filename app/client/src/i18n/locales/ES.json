@@ -1186,20 +1186,19 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Opción 1: <br/>Conservar el destino ({price}{goldIcon})",
-			"action": "Conservar el destino",
+			"name": "Renacer. Conservar el destino<br/>({price}{goldIcon})",
+			"action": "Renacer",
 			"explanation": "Puedes reencarnar a tu Dino conservando su destino:",
 			"list1": "Volverá al nivel 1",
-			"list2": "Tendrá los mismos elementos, en el mismo orden que durante su primera vida.",
-			"quota": "Reencarnaciones especiales: {count} / {max}<br />({remaining} restantes)",
-			"limitReached": "Límite alcanzado: {max} / {max} reencarnaciones especiales"
+			"list2": "Tendrá los mismos elementos, en el mismo orden que durante su primera vida."
 		},
 		"choice2": {
-			"name": "Opción 2: <br/>Nuevo destino",
-			"action": "Cambiar de destino",
+			"name": "Reencarnar. Nuevo destino",
+			"action": "Reencarnar",
 			"explanation": "Puedes reencarnar a tu Dino cambiando su destino:",
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
+		"renacerWarning": "¿Quieres que este Dino renazca por {price} monedas de oro? Solo puede reencarnarse una vez.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
 	},
 	"modal": {
@@ -1470,6 +1469,7 @@
 		"tooManyMagicItemEquiped": "Tu Dino no puede equiparse con más objetos mágicos.",
 		"notEnoughItems": "No tienes suficiente cantidad de este objeto.",
 		"notEnoughMoney": "No tienes suficiente oro.",
+		"renacerPriceChanged": "Recarga la página para confirmar el precio actual de Renacer.",
 		"maxQuantityInventory": "Ya tienes lo máximo permitido de este objeto en tu inventario",
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
 		"noFight": "Hoy la marea está perdida en la bruma... Seguramente no encontrarás ningún monstruo a combatir.",
@@ -1525,7 +1525,6 @@
 		"dinozCannotFollowSharedElement": "No puedes agrupar a este dino ni dirigir el grupo porque tus dinos no tienen buena afinidad elemental.",
 		"dinozGroupDead": "Tu Dino está muerto, no puede realizar esta acción.",
 		"dinozGroupUnavailable": "Tu Dino no está disponible para esta acción.",
-		"keepSeedReincarnationLimitReached": "Has alcanzado el límite de {limit} reencarnaciones conservando el mismo destino.",
 		"fearFactorDesequip": "No puedes quitar la Fuerza brava mientras este Dino esté en un grupo.",
 		"tutorialMovementRestricted": "Por ahora, el tutorial te pide que sigas otro camino.",
 		"tournamentMaxLevelLimitReached": "Tu dino no puede superar el nivel máximo permitido en el torneo.",
@@ -6462,6 +6461,7 @@
 			"talk": "Hablar con {nameKey}",
 			"named": "{nameKey}",
 			"kill": "Matar {current}/{count} {nameKey}",
+			"killAtPlace": "Derrotar en {place}: {current}/{count} {nameKey}",
 			"wait": "Esperar",
 			"validate": "Volver a ver a {nameKey} para validar la misión"
 		},

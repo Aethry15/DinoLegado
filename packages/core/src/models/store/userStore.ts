@@ -18,5 +18,4 @@ export interface UserStore {
 	gameRules: GameRulesAcceptance | null;
 	keepSeedReincarnationCount: number;
 	classicReincarnationCount: number;
-	maxKeepSeedReincarnations: number;
 }

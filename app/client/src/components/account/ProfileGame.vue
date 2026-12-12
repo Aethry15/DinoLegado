@@ -69,7 +69,7 @@
 					{{ $t(`accountPage.keepSeedReincarnation`) }}
 				</dt>
 				<dd v-if="isMyAccount()">
-					{{ keepSeedReincarnationDisplay }}
+					{{ keepSeedReincarnationCount }}
 				</dd>
 				<dt v-if="isMyAccount()">
 					{{ $t(`accountPage.classicReincarnation`) }}
@@ -361,10 +361,8 @@ export default defineComponent({
 		canEditProfileDescription(): boolean {
 			return this.isMyAccount() && this.uStore.canEditProfileDescription;
 		},
-		keepSeedReincarnationDisplay(): string {
-			const count = this.profile.keepSeedReincarnationCount ?? this.uStore.keepSeedReincarnationCount ?? 0;
-			const max = this.profile.maxKeepSeedReincarnations ?? this.uStore.maxKeepSeedReincarnations ?? 5;
-			return `${count} / ${max}`;
+		keepSeedReincarnationCount(): number {
+			return this.profile.keepSeedReincarnationCount ?? this.uStore.keepSeedReincarnationCount ?? 0;
 		},
 		classicReincarnationDisplay(): number {
 			return this.profile.classicReincarnationCount ?? this.uStore.classicReincarnationCount ?? 0;
