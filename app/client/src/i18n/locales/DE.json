@@ -3823,7 +3823,14 @@
 			"morg": "Morg",
 			"gang4": "Don Fuego",
 			"grizou": "Grizorg",
-			"dorou": "Dorogon-Häuptling"
+			"dorou": "Dorogon-Häuptling",
+			"morg2": "Mutierter Morg",
+			"grizor": "Grizorg",
+			"grizo2": "Mutierter Grizorg",
+			"grizo3": "Ultimativer Grizorg",
+			"mandra": "Mandragore",
+			"doro2": "Dorogon",
+			"dorolu": "Dorowolf"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -6028,9 +6035,12 @@
 				"pistache": "Pistazie",
 				"grizorg": "Erzdorogon Grizorg",
 				"annaTomie": "Anna Tomie",
+				"menthos": "Weiser Menthos",
+				"grizorgName": "Grizorg",
 				"freze": "Freze",
 				"paum": "Paum",
-				"nox": "Nox"
+				"nox": "Nox",
+				"sofia": "Sofia"
 			},
 			"port": {
 				"dialog": {
@@ -7233,6 +7243,106 @@
 					"merci": "Danke für alles!"
 				}
 			},
+			"n2_observatory": {
+				"dialog": {
+					"begin": "Du erreichst schließlich das antike Observatorium der Dorogons. Du bemerkst Mandragore, der in ein Gespräch mit einem alten Dorogon vertieft ist. Pistazie nutzt diese Gelegenheit, um zu dir zu kommen und mit dir zu reden...",
+					"pista": "Ha! Da bist du ja endlich! Wir haben schon auf dich gewartet! Ihr Gespräch ist etwas einschläfernd. Zum Glück bist du jetzt da und wir können etwas Spaß haben!",
+					"mand": "Ganz recht. Die Zeit ist nicht auf unserer Seite.\n\nIch möchte, dass du Menthos kennen lernst, einen der ältesten und weisesten Dorogons. Ich habe ihn aus dem Gefängnis Piranese befreit, als wir uns das letzte Mal getroffen haben.\n\nEr wird dir alles erzählen, was du noch nicht weißt. Dann reden wir darüber was wir als nächstes tun.",
+					"sage": "Einen guten Tag wünsche ich, junger Dinozmeister. Hab Dank, dass du diesen weiten Weg auf dich genommen hast, um uns zu helfen. Stell mir deine Fragen.",
+					"ques1": "Als der Erzdorogon starb, äußerte ich Vermutungen und stellte unbequeme Fragen, was ich wohl lieber nicht getan hätte. Grizorg hatte irgendwann vermutlich genug davon und ließ mich in die tiefste, dunkelste Zelle von Piranese werfen. Grizorg ließ dieses furchtbare Gefängnis noch am selben Tag bauen, an dem er Erzdorogon wurde.\n\nAber eines Tages wird dieser Betrüger dafür bezahlen... Da bin ich mir sicher.",
+					"ques2": "Mandragore war der Schüler des Erzdorogon, genau wie Grizorg.\n\nBei der Entscheidung über seinen Nachfolger, war dem Erzdorogon bewusst, dass das Herz dabei wichtiger ist als die Rasse.",
+					"manda": "Meiner Meinung nach ist das ein vergiftetes Geschenk.\n\nIch habe den Titel nie gewollt. Ich habe mich sogar davor gescheut, die Rolle des Wächters zu übernehmen...\n\nZum Glück bin ich nun frei, haha. Und auch Bao Bob war glücklich, als ich ihm diese Verantwortung eines Tages übertragen habe...",
+					"ques3": "Das Observatorium dient uns Dorogons als Bibliothek. Seit dem Anbeginn der Zeit haben wir alles aufgeschrieben, was sich auf der Oberfläche ereignet. Und seit der Abspaltung, alles was sich auf der Insel im Himmel und auf der Oberfläche ereignete.\n\nWusstest du zum Beispiel, dass Nimbao nichts anderes ist als der Gipfel der Großen Dauerhitze? Er wurde vor vielen tausend Jahren in den Himmel geschleudert. Lange vor dem Untergang der Jazz-Insel.\n\nDie Insel schwebt wegen der Beschaffenheit des Gesteins, das den Boden von Nimbao bildet. Wir haben seitdem einen fantastischen Blick auf das Geschehen auf der Oberfläche gehabt, das sich ohne unsere Hilfe recht chaotisch entwickelt hat.",
+					"ques4": "Mit der Zeit haben wir den Menschen viele grundlegende Dinge wie das Feuer und eine Reihe anderer nützlicher Tricks beigebracht. Wir lehrten sie, wilde Dinoz zu trainieren und sie zu studieren. Seitdem leben diese Kreaturen mit euch in Harmonie.\n\nDie ganze Geschichte steht in den Büchern hier im Observatorium. Unglücklicherweise sind sie in der alten Sprache der Dorogon verfasst, die nur noch die ältesten Dorogons beherrschen.\n\nIch übersetze sie Seite für Seite weiter, sodass künftige Generationen die Geschichte von Dinoland kennenlernen können.",
+					"ques5": "Viele Dorogons verschwanden, ehe sie diese Frage beantworten konnten.\n\nIn der Nacht, als er von uns ging, war der frühere Erzdorogon damit beschäftigt, seinen Nachfolger zu bestimmen. Einige sagen, er erlag einer Krankheit, andere geben seinem hohen Alter die Schuld...\n\nGrizorg steckte mich jedenfalls ins Gefängnis, weil ich dachte, dass er mehr über diese Nacht wusste als er zugab. Grizorg war auch die letzte Person, die seine Majestät lebend sah. Wenn meine Befürchtungen wahr sind, dann hält dieser Betrug schon viel zu lange an.",
+					"plan": "Die Zeit ist reif. Wir müssen gemeinsam zum Palast von Grizorg gehen und ihn zur Vernunft bringen.\n\nIch werde nicht zulassen, dass er seine Macht dazu missbraucht, uns aus dieser Geschichte zu tilgen.",
+					"motive": "Ich kenne einen Weg. Wir müssen einfach die Kanalisation der Stadt der Dorogons betreten. Auf dem Weg können wir von Grizorgs Truppen unbemerkt den Palast betreten.",
+					"assaut": "Großartige Idee! Sie werden mit Sicherheit nicht erwarten, dass wir durch dieses Labyrinth kommen.\n\nTriff uns so schnell wir möglich am Palast von Grizorg!",
+					"go": "Ich werde hierbleiben und zu den alten Dorgons beten, auf dass eure Mission ein Erfolg wird. Viel Glück!",
+					"ouf": "Pistazie wartet auf dich, damit ihr zur Stadt der Dorgons aufbrecht. Wirst du nun endlich diesem tragischen Verlauf der Geschichte von Nimbao ein Ende machen können?"
+				},
+				"choice": {
+					"pista": "Ich habe es geschafft!",
+					"mand": "Das ist nicht die Zeit für Späße!",
+					"sage": "repektvoll verbeugen",
+					"ques1": "Warum wurdest du ins Gefängnis gesteckt?",
+					"ques2": "Hätte Mandragore Erzdorogon werden sollen?",
+					"ques3": "Es gibt viele Bücher hier!",
+					"ques4": "Kannst du mir die Geschichte von Dinoland erzählen?",
+					"ques5": "Was geschah als der Erzdorogon starb?",
+					"plan": "Was machen wir nun?",
+					"manda": "Wie denkt Mandragore darüber?",
+					"motive": "Wie kommen wir in den Palast?",
+					"assaut": "Also wie bei einem Geheimgang?",
+					"go": "Danke für alles, weiser Menthos!",
+					"ouf": "Los geht's, Pistazie!"
+				}
+			},
+			"n2_sewerPistache": {
+				"dialog": {
+					"begin": "Da sind wir also. Nur noch ein Stück weiter und wir sollten zum Hauptversorgungstunnel zum Palast kommen.\n\nIch weiß, wie man diesen Durchgang öffnet und hineinkommt.\n\nFolge mir!",
+					"egout": "Ihr folgt dem Tunnel und unterquert die gesamten Stadt. Pistazio hat die Wahrheit gesagt, eine Klappe ist offen und führt scheinbar ins Innere der höheren Bereiche. Ihr seht in die Richtung, in die die Klappe geöffnet ist. Mandragore scheint hier schon langgekommen zu sein... Ihr tretet ein........"
+				},
+				"choice": {
+					"egout": "Ich bin direkt hinter dir!"
+				}
+			},
+			"n2_morgSummit": {
+				"dialog": {
+					"begin": "Hahahahaha...! Ich wusste, dass ihr diesen Weg nehmen würdet. Ich habe euch erwartet.",
+					"last": "Grmpf, ich habe unser letztes Treffen nicht vergessen... Doch dies wird unser letztes Duell werden. Bis zum Tod! ZU DEN WAFFEN!",
+					"garde": "Keuch... keuch... Warum lässt du mich am Leben? Ich bin zu nichts mehr gut. Ich war auch damals nicht in der Lage, seine Majestät zu retten... Lebe wohl, Dinozmeister.",
+					"adieu": "Morg lässt sich in die Leere fallen. Sofort wird er von den Wolken verschluckt und du verlierst ihn aus den Augen... Du wirst ihn mit Sicherheit nie wiedersehen... Es ist Zeit, Grizorg gegenüberzutreten!"
+				},
+				"choice": {
+					"last": "Diese Stimme!",
+					"garde": "Ich bin bereit!",
+					"adieu": "Warte!"
+				}
+			},
+			"n2_grizorgFinal": {
+				"dialog": {
+					"begin": "So, trotz meiner Befehle hast du also einen Weg zurück gefunden... Ich dachte, ich hätte mich klar ausgedrückt. Mein Wille ist Gesetz!\n\nWeder Mensch noch Dinoz auf Nimbao!\n\nWir werden das jetzt und hier klären!",
+					"mandra": "Er ist noch nicht hier. Wir müssen ihn so lange aufhalten, bis er hier eintrifft!",
+					"battle": "Du fängst an, mir auf die Nerven zu gehen. Jetzt wirst du die wahre Macht eines Erzdorogon zu spüren bekommen. Du wirst noch bereuen, dass du dich mit mir angelegt hast!",
+					"duel2": "Habt Mut! Ich bin hier falls ihr mich braucht! Zu zweit haben wir eine bessere Chance, ihn aufzuhalten!",
+					"duel3": "Grumph...Grrr... Du bist eine Plage... Eurk..."
+				},
+				"choice": {
+					"mandra": "Aber... Wo ist Mandragore?",
+					"battle": "Ich werde mein Bestes geben!",
+					"duel2": "Was ist mit ihm passiert?",
+					"duel3": "Mandragore! Endlich!"
+				}
+			},
+			"n2_grizorgHurt": {
+				"dialog": {
+					"begin": "Keuch, hmpf....\n\nGlaub ja nicht, dass ihr mich zum letzten Mal gesehen habt!\n\nIhr werdet die Ersten und Letzten sein, die meine wahre Macht zu spüren bekommen!\n\nROOOAAAAR!",
+					"lucet": "Ich hätte nie gedacht, dass er so mächtig ist!\n\nWir brauchen Verstärkung!\n\n_(Flüstern)_Lucette, zu mir. Ich brauche deine Hilfe!",
+					"battu": "Haaa...Haaa....keuch...Hmpf... Haltet ein... Ihr habt mich besiegt... Ich kann nicht mehr..."
+				},
+				"choice": {
+					"lucet": "Oh nein, nicht noch eine Verwandlung.....",
+					"battu": "Angriff!"
+				}
+			},
+			"n2_epilogue": {
+				"dialog": {
+					"begin": "Grizorg!\n\nTut mir leid, aber wir müssen diesem Wahnsinn ein Ende machen.\n\nIch bedaure zutiefst, dass du dich selber in diesem Irrsinn verloren hast.",
+					"clair": "Keuch, argh... Hör auf mit dem sentimentalen Gelaber! Ich weiß, dass ich zu weit gegangen bin...\n\nIch werde dir nicht danken, keuch..., aber ich bin froh, dass du es warst, der dem ein Ende gesetzt hat...\n\nAn all dieser Angst ist nur Caushemesh schuld...\n\nEs tut mir leid, dass ich deinen rechtmäßigen Platz als Erzdorogon eingenommen habe...\n\nWas für ein Narr ich war... Keuch... Spuck...",
+					"sayo": "Vater...",
+					"sad": "Machs gut, alter Freund... Mögest du in Frieden ruhen...",
+					"end": "...........",
+					"pis": "Die Herrschaft von Grizorg hat heute geendet. Der Erzdorogon hat seinen letzten Atemzug getan."
+				},
+				"choice": {
+					"clair": "...",
+					"sayo": "...",
+					"sad": "...",
+					"end": "...",
+					"pis": "Es ist vorbei..."
+				}
+			},
 			"n2_freze": {
 				"dialog": {
 					"begin": "Ein weiblicher Dorogon schaut dich an. Sie ist sehr elegant gekleidet, wirkt aber auch überaus schlau. Es wird schwer sein, sich ihr auf eine ungezwungene Art zu nähern.",
@@ -7264,6 +7374,12 @@
 					"tx2": "Danke! (Armer Nox, da kommt ein ebenbürtiger Gegner auf ihn zu.)"
 				}
 			},
+			"n2_frezeAfter": {
+				"dialog": {
+					"begin": "Seid gegrüßt, Abenteurer! Wie geht es euch? Ist das Leben auf unserer schönen Insel nicht zauberhaft?"
+				},
+				"choice": {}
+			},
 			"n2_paum": {
 				"dialog": {
 					"begin": "Du betrachtest einen Dorogon. Obwohl viel größer als ein normaler Mensch oder ein Arborianer, wirkt er doch kleiner als ein durchschnittlicher Dorogon. Er scheint mit dir reden zu wollen.",
@@ -7287,6 +7403,12 @@
 					"job": "Vielen Dank!"
 				}
 			},
+			"n2_paumAfter": {
+				"dialog": {
+					"begin": "Was für eine Freude... Seit der Befreiung der Arborianer und der Öffnung unserer Grenzen, hat der Handel mit den Reichtümern unserer Welt zugenommen und viel Gutes bewirkt. Was führt dich hierher, Dinozmeister?"
+				},
+				"choice": {}
+			},
 			"n2_nox": {
 				"dialog": {
 					"begin": "Ein imposanter Dorogon beobachtet dich. Er ist größer und stärker als die anderen Einwohner und mustert dich in aller Ruhe.",
@@ -7301,6 +7423,84 @@
 					"baston": "Du kannst dich mit mir messen!",
 					"bravo": "Vielen Dank!"
 				}
+			},
+			"n2_noxAfter": {
+				"dialog": {
+					"begin": "Hallo Dinozmeister. Ich bin der neue Leibwächter von Erzdorogon Pistazie. Auch wenn meine Aufgabe vor allem darin besteht, ihn vor sich selbst zu beschützen..."
+				},
+				"choice": {}
+			},
+			"n2_mandraVilla": {
+				"dialog": {
+					"begin": "Mandragore ist wieder zurück zu Hause... Ganz entspannt hat er es sich in einem Sessel gemütlich gemacht und nippt an einem Cocktail nach eigenem Rezept...",
+					"forme": "Mir geht's gut, danke der Nachfrage. Ich habe mich schön entspannt. ...bis du hier aufgetaucht bist.",
+					"rebirth": "This is great! You were at the top of your game in one of your lives...",
+					"rebirth2": "Yes young master. You didn't believe that the perfection of a Dino stopped at the end of its first life did you?\n\nThe perfection and the power of our Dinoz is acquired through work, but also through experience. What's better than the experience of a lifetime?\n\nOne of the priveliges of those who have reached the ultimate level, is to be reborn even more powerful than before and relive the experiences to really perfection their skills.\n\nBut that... that's only for the bravest of men!\n\n_(I'm sorry what? Oh yeah! Of course, or the bravest of women! Figure of speech you see...)_",
+					"rebirth3": "Yep... The principle is simple, when your Dino sufferes a crushing defeat and finds itself at 0HP, you're not just going to save it with a potion, but give it the opportunity to rediscover a new path in life.\n\nIt's kind of like reincarnation in a way, But much more powerful because your Dino will retain a portion of the knowledge from its previous life.\n\nBut it's been a long time since I've taken an interest in such things, I really am too old for this kind of thing...",
+					"rebirth4": "I see that you might not be ready right now, however it is the logical next step in the pursuite of perfection for your Dinoz.\n\nWell, all this talking is making me thirsty... I'm a bit out of practice it seems. On that note, get out of here!",
+					"rebirth5": "It's time to go, but this \"Rebirth\" business seems interesting... What could this mean for your Dinoz?",
+					"orbe": "Diesen schwarzen Orb, den ich in den Magnetischen Höhlen gefunden habe?\n\nDen benutze ich als Bowlingkugel. Ich will mich einfach nicht davon trennen.\n\nWas würdest du schon damit anstellen? Du hast gerade mal einen Bruchteil der Monster gesehen, die sich in dunklen Welt herumtreiben. An dem Tag, an dem du entspannt durch Caushemesh schlenderst... Dann werde ich dir den Orb leihen...\n\nYeah, das wird eine bemerkenswerte Bowlingpartie werden!",
+					"morceaux": "Fragst du mich ernsthaft, wie Gegenstände aus der dunklen Welt in unser Reich gelangen können?\n\nSchau, es ist doch offensichtlich. Wenn du mit einer Kugel Bowling spielen willst, müssen Löcher darin sein...\n\nAnderseits, du dürftest Probleme haben, sie zu finden. Ich habe die drei Bruchstücke nämlich vor einiger Zeit in den Müll geworfen...",
+					"caush": "Ich bin einige Male dort gewesen. Man kann sagen, dass ich dort einige einflußreiche Leute kenne... Ich will nicht darüber sprechen. Ich könnte sonst eines Tages Ärger deswegen bekommen...\n\nFalls du jedoch irgendwann einmal dorthin kommen solltest, wärst du sicher überrascht, was dort alles vor sich geht.\n\nEs ist jedenfalls nicht mein Problem. Entschuldige mich, ich werde jetzt meinen Mittagschlaf fortsetzen!",
+					"gardien": "Ha, die Wächter...\n\nDiese Geschichte ist wirklich alt...\n\nSie trug such vor etwa 100 Jahren zu. Damals war ich noch ein Jungspund... Eines Tages gab es einen Zwischenfall, der Dinoland regelrecht in seinen Grundfesten erschütterte.\n\n_(Das bleibt unter uns. Aber der Ursprung war Caushemesh... Nochmal zum Mitschreiben, das hast du nicht von mir, klar?!)_\n\nDieses besondere Ereignis veränderte das Antlitz von Caushemesh. Aber angesichts der Tatsache, dass niemand sein vorheriges Aussehen kannte, ist das auch nicht weiter schlimm...",
+					"sombre": "Genau, durch diesen Zwischenfall öffnete sich eine Art Tor aus einer Parallelwelt, die wir als die dunkle Welt kennen, zu unserer eigenen Welt... Als das geschah, gab es eine gewaltige Invasion von Monstern und dunklen Dinoz...\n\nSobald diese Invasion zurückgeschlagen war, ernannten die verschiedenen Könige und der Erzdorogon die Wächter. ...Leute, die willig und fähig waren, jeden Invasionsversuch aus der dunklen Welt zurückzuschlagen.\n\nNoch heute gibt es fünf Wächter, die pausenlos über die Sicherheit von Dinoland wachen.",
+					"super": "Eigentlich kennst du sogar zwei von ihnen!\n\nBao ist der aktuelle Wächter der Inselzone. Es gibt dort einen ziemlich großen Spalt. Nicht der größte, aber groß genug, dass ein Wächter die ganze Zeit darüber wachen sollte...\n\nDer zweite Wächter war Grizorg. Nimbao macht sich nicht wirklich Sorgen wegen der dunklen Welt. Deswegen hat der Erzdorogon die Aufgabe auch weitergegeben.\n\nIch bin überzeugt, dass Pistazie ein hervorragender Wächter sein wird. Oder zumindest ein Wächter, der nichts Schlimmes anrichtet!",
+					"vous": "Richtig. Lange bevor Bao geboren wurde, wurde ich als Wächter über die Inseln eingesetzt. Glücklicherweise war mein Schüler verrückt genug, diese Aufgabe zu übernehmen... Hehehe...",
+					"autre": "Nun, es gibt einen Wächter in Caushemesh. Vermutlich ist er der stärkste von uns allen. Der Spalt bei Caushemesh ist nämlich der größte... Die anderen beiden Wächter kenne ich nicht. Man sagt, dass sich einer von ihnen in der dunklen Welt verirrt hat...\n\nEhrlich gesagt, ich bin kein bisschen beunruhigt. Ich bleibe lieber hier, ruhe mich aus und nippe an meinen Cocktails.",
+					"merci": "Mach dir keine Sorgen, das ist normal. Diese ganze Geschichte begann vor langer, langer Zeit.\n\nAch, nebenbei... Ich habe ein Geschenk für dich. Lucette kennst du ja schon, nicht wahr? Mein Dinoz ist ein Quetzu, diese Rasse stammt von Nimbao. Ich habe einige Eier aus dem Dinoz-Geschäft bei mir. Mit der Auszeichnung, die ich dir geben werde und *etwas Geduld* wirst du dir einen Quetzu kaufen können! Ich konnte nur fünf Eier ergattern. Also wähle mit Bedacht, ehe du dich für eines entscheidest.\n\nIch wünsch dir weiterhin viel Glück auf deinen Abenteuern! Schau ruhig mal wieder vorbei, wenn du in der Nähe bist. Ich habe vielleicht einige Ratschläge für dich. Bis später!",
+					"go": "Es ist Zeit für ein neues Abenteuer... Was ist dein nächstes Ziel? Caushemesh? Die dunkle Welt? Die Zukunft wird es zeigen!",
+					"quetza": "Die Quetzu sind eine sagenumwobene Rasse. Ihre einzigartigen Feuer- und Wasserfähigkeiten fallen sofort ins Auge. Doch sie haben noch eine ganz besondere Fähigkeit, die dich interessieren wird...\n\nJeder Dinoz hat ein verborgenes Potential: In Momenten großer Gefahr können sie einen Gott beschwören. Die heutigen Dinoz haben diese Fähigkeit leider verloren. Doch vielleicht werden sie ja eines Tages einen Weg finden, wie man diese Fähigkeit wiedererweckt.",
+					"comp": "Die Quetzu haben die Fähigkeiten ihrer Vorfahren nicht vergessen und können sie rufen, wenn es nötig ist! Du musst dazu nur die Fähigkeit *Beschwörung* in ihrem Fähigkeiten-Baum finden.\n\nHast du erst einmal einen Pakt mit Quetzalcoat, dem mächtigen Vorfahren des Quetzu, geschlossen, kannst du das Schlachtfelt mit einem gewaltigen Sturm verwüsten.\n\nViel Glück beim Finden der Fähigkeit!",
+					"trouve": "Und wieder brichst du auf zu neuen Abenteuern. Wird es dir gelingen, alle Geheimnisse der Quetzu aufzudecken?",
+					"sofia": "Haha, if you only knew...\n\nEvery day is a new experience, a new adventure wherever you may be...\n\nI must say, I've got about 50 years of adventuring to catch up on...\n\nBut there are good sides too!",
+					"vie": "Mandrakins!\n\nBring me another drink please.\n\n...\n\nQUICKLY!",
+					"parti": "Mandragore didn't have time to reply, he hurried off to refill the glass. Let's leave thes two to get on with their business and we can discretely make ourselves scarce."
+				},
+				"choice": {
+					"forme": "He, was gibt's Neues?",
+					"rebirth": "I can reach level 80!",
+					"orbe": "Hast du den dunklen Orb noch?",
+					"caush": "Was weißt du über Caushemesh?",
+					"gardien": "Wer sind die Wächter?",
+					"merci": "Danke für alles!",
+					"quetza": "Einzigartige Fähigkeiten?",
+					"sofia": "Eine eheähnliche Partnerschaft also??",
+					"rebirth2": "One... of .. my lives?",
+					"rebirth3": "Rebirth??",
+					"rebirth4": "Ok... ok...",
+					"rebirth5": "See you next time!",
+					"morceaux": "Ein Bruchstück der dunkeln Welt?",
+					"sombre": "Die dunkle Welt?",
+					"super": "Ich kenne einen von ihnen!",
+					"vous": "Warst du nicht auch ein Wächter?",
+					"autre": "Und die anderen Wächter?",
+					"go": "Wir sehen uns!",
+					"comp": "Und die Quetzu?",
+					"trouve": "Noch während wir sprechen, kremple ich mir meine Ärmel hoch!",
+					"vie": "Such as?",
+					"parti": "..."
+				}
+			},
+			"n2_menthosObs": {
+				"dialog": {
+					"begin": "Ich bin hin und hergerissen zwischen meiner Funktion als Ratgeber und meiner Arbeit hier. Glücklischerweis kenne ich einen schnellen Weg von hier zum Palast. Seitdem alle Grenzen eingerissen wurden, ist es viel einfacher, in Nimbao herumzureisen...",
+					"sage": "Guten Tag, junger Dinozmeister. Stell mir ruhig jede Frage, die dir in den Sinn kommt.",
+					"ques3": "Das Observatorium dient uns Dorogons als Bibliothek. Seit dem Anbeginn der Zeit haben wir alles aufgeschrieben, was sich auf der Oberfläche ereignet. Und seit der Abspaltung, alles was sich auf der Insel im Himmel und auf der Oberfläche ereignete.\n\nWusstest zu zum Beispiel, dass Nimbao nichts anderes ist als der Gipfel der Großen Dauerhitze? Er wurde vor vielen tausend Jahren in den Himmel geschleudert. Lange vor dem Untergang der Jazz-Insel.\n\nDie Insel schwebt wegen der Beschaffenheit des Gesteins, das den Boden von Nimbao bildet. Wir haben seitdem einen fantastischen Blick auf das Geschehen auf der Oberfläche gehabt, das sich ohne unsere Hilfe recht chaotisch entwickelt hat.",
+					"ques4": "Mit der Zeit haben wir den Menschen viele grundlegende Dinge wie das Feuer und eine Reihe anderer nützlicher Tricks beigebracht. Wir lehrten sie, wilde Dinoz zu trainieren und sie zu studieren. Seitdem leben diese Kreature mit euch in Harmonie.\n\nDie ganze Geschichte steht in den Büchern hier im Obersavatorium. Unglücklicherweise sind sie in der alten Sprache der Dorogon verfasst, die nur noch die weisesten Dorogons beherrschen.\n\nIch übersetze sie Seite für Seite weiter, sodass künftige Generationen die Geschichte von Dinoland kennenlernen können.",
+					"merc": "Der weise Menthos widmet sich wieder seiner Arbeit, die ihm augenscheinlich großen Spaß macht."
+				},
+				"choice": {
+					"sage": "repektvoll verbeugen",
+					"ques3": "Es gibt wahrlich viele Bücher hier!",
+					"ques4": "Kannst du mir die wahre Geschichte von Dinoland erzählen?",
+					"merc": "Danke für all die Informationen."
+				}
+			},
+			"n2_menthosPalace": {
+				"dialog": {
+					"begin": "Mandragore hat den Posten des Erzdorogon abgelehnt. Du findest ihn bei sich zu Hause, er erwähnte eine Belohnung.\n\nIch werde bei Meister Pistazie bleiben. Nun, da ihn der Rat der Dorogon zum Erzdorogon ernannt hat, wird er all unsere Weisheit brauchen, um seine Aufgaben erfolgreich zu bewältigen. Ich glaube an ihn, alles wird gut werden!"
+				},
+				"choice": {}
 			}
 		}
 	},
@@ -9840,7 +10040,9 @@
 			"sneakf": "Komplexe Infiltrierung",
 			"sneakg": "Schwierige Infiltrierung",
 			"sneakh": "Meisterhafte Infiltrierung",
-			"sneaki": "Priranese umgehen"
+			"sneaki": "Priranese umgehen",
+			"sneakj": "Die Kanäle passieren",
+			"sneakk": "Der Palast des Dorogon"
 		},
 		"messages": {
 			"sneaka": {
@@ -9896,6 +10098,18 @@
 				"fightStart": "Du wurdest entdeckt! Niemandem ist es jemals gelungen, aus Priranese geflohen. Das wird nicht einfach werden... !",
 				"fightWon": "Diese Wachen werden keine Probleme mehr machen. Spute dich, wenn du jemals wieder ads Tageslicht sehen willst!",
 				"fightLost": "Dein Fluchtversuch ist gescheitert! Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakj": {
+				"success": "Du hast es an den Wachen vorbei zum Palast des Erzdorogon geschafft. Doch diese Kanäle sind ein wahres Labyrinth und viel schwieriger als gedacht!",
+				"fightStart": "Du wurdest entdeckt! Normalerweise kommt hier niemand vorbei. Doch die Wachen wurden verdoppelt, damit es sicher auch keine Eindringlinge zum Palast schaffen!",
+				"fightWon": "Diese Wachen werden keine Probleme mehr machen. Spute dich, wenn du jemals wieder das Tageslicht sehen willst!",
+				"fightLost": "Dein Versuch, in den Palast vorzudringen, ist gescheitert... Wirst du deine Mutter jemals wiedersehen? Das weiß niemand..."
+			},
+			"sneakk": {
+				"success": "Du stehst kurz davor, Grizorg zu treffen. Es wird Zeit, diese Geschichte zu beenden!",
+				"fightStart": "Du wurdest entdeckt! Dieser Ort ist für alle tabu! In wenigen Augenblicken wird hier die Hölle los sein!",
+				"fightWon": "Diese Wachen werden keine Probleme mehr machen. Du musst deinen Weg fortsetzen, wenn du jemals den Thron von Grizorg erreichen willst!",
+				"fightLost": "Grizorg ist wirklich nah. Du must dich jetzt zusammenreißen, wenn du ihn erreichen willst! Sei stark!"
 			}
 		}
 	}

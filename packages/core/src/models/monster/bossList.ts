@@ -66,6 +66,7 @@ export enum Boss {
 	MUTATED_GRIZORG = 'MUTATED_GRIZORG',
 	ULTIMATE_GRIZORG = 'ULTIMATE_GRIZORG',
 	CHIEF_DOROGON = 'CHIEF_DOROGON',
+	MANDRAGORE = 'MANDRAGORE',
 	SOFIA = 'SOFIA',
 	MEGA_WOLF = 'MEGA_WOLF',
 	FIODOR_PIGNIGHT = 'FIODOR_PIGNIGHT',
@@ -1259,6 +1260,32 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		canBeCaptured: false
 		// TODO not implemented
 		//entrance: EntranceEffect.FIXED
+	},
+	// Mandragore fights at the Dino's side against the transformed Grizorg (nimba2 step 48). MT monsters.xml: mandra.
+	[Boss.MANDRAGORE]: {
+		id: Boss.MANDRAGORE,
+		boss: true,
+		name: 'mandra',
+		level: 80,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 200,
+		bonus_defense: 100,
+		resilience: 0,
+		hp: 7000,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		skills: [Skill.FOCUS, Skill.COUP_DOUBLE],
+		zones: [],
+		canBeCaptured: false,
+		noMove: true,
+		display: 'mandragore'
 	},
 	[Boss.CHIEF_DOROGON]: {
 		id: Boss.CHIEF_DOROGON,

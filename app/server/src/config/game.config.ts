@@ -95,7 +95,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 			disableSwampMovementBlock: false,
 			disableSwampFightRules: true,
 			allowNewInterdojoEditions: false,
-			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik', 'nimbao']
+			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik', 'nimbao', 'nimba2']
 		},
 		general: {
 			initialMoney: INITIAL_GOLD,

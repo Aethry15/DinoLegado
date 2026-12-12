@@ -2,3 +2,4 @@ Infiltration tileset 2 - Motion Twin (DinoRPG)
 Source: eternaltwin/dinorpg/dinorpg-extra, "Infiltrations/tiles_sneak_2.png" (SHA-256 DB9096A5CDAA50D33DFC791E40A0F10D70E7210CAEDB8A520562A1304DA6ED9D)
 Original game art, unchanged. Used to draw the Priranese prison infiltration (level 9).
 The level layout in packages/core/src/models/sneak/levels/level9.ts comes from the original level9.xml of the same folder.
+It also draws the sewers of the pillar under the palace (level 10, packages/core/src/models/sneak/levels/level10.ts, from level10.xml).

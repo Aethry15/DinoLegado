@@ -1,3 +1,4 @@
 ﻿Morg portrait — Motion Twin (DinoRPG)
 Source: eternaltwin/dinorpg/dinorpg-extra, "PNJ (jpg)/morg.jpg" (SHA-256 A061416535DBB87781E422E8C7A5145F17711BD9A1856B94BCD448A5A1FE5777)
 Original game art; only re-encoded from JPEG to WebP (same 104 px size) for the static portrait loader.
+Hurt variants (morg_hurt.webp, grizorg_hurt.webp, grizorg_dead.webp): the same portrait with blood marks painted over it at the owner's request, imitating the original 'hurt' frame (only blood on the face), because the animated SWF portraits are not available. grizorg_dead is grizorg_hurt darkened.

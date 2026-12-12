@@ -1,4 +1,5 @@
 import { installClanEggPalettes } from './clanEggPalettes';
+import { installMonsterFraming } from './monsterFraming';
 
 type Animations = typeof import('@eternaltwin/dinorpg_animations');
 
@@ -14,6 +15,8 @@ export function loadAnimations(): Promise<Animations> {
 		const attempt = import('@eternaltwin/dinorpg_animations').then(animations => {
 			// The Dinoz of ranks S, SS and SSS wear palettes the package does not have.
 			installClanEggPalettes(animations as unknown as { sdino: { prototype: object } });
+			// Monsters drawn cut on one side are moved so that the cut stays behind the frame.
+			installMonsterFraming(animations as unknown as { smonster: { prototype: object } });
 			return animations;
 		});
 		pending = attempt;

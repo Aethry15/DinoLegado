@@ -1,0 +1,4 @@
+Infiltration tileset 3 - Motion Twin (DinoRPG)
+Source: eternaltwin/dinorpg/dinorpg-extra, "Infiltrations/tiles_sneak_3.png" (SHA-256 62E94058220EE27615D395B4611B37F3AC9D34046B517333A4009DB062C22EE6)
+Original game art, unchanged. Used to draw the Archdorogon's palace infiltration (level 11).
+The level layout in packages/core/src/models/sneak/levels/level11.ts comes from the original level11.xml of the same folder.
