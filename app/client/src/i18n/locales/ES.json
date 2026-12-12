@@ -3944,7 +3944,8 @@
 			"igor": "Prof. Igor",
 			"Barbara": "Bárbara",
 			"Choupette": "Choupette",
-			"Poupoule": "Poupoule"
+			"Poupoule": "Poupoule",
+			"ksudbs": "Korgon del Sur"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -6248,6 +6249,15 @@
 					"no": "Demasiado caro para mí..."
 				}
 			}
+		},
+		"broc": {
+			"name": "Broc",
+			"dialog": {
+				"begin": "Broc, inventor fuera de serie a tu servicio.<br>¿Qué puedo hacer por ti?"
+			},
+			"choice": {
+				"missions": "Consultar la lista de misiones"
+			}
 		}
 	},
 	"missions": {
@@ -8100,6 +8110,303 @@
 				"begin": "Ahora vas a comprar una poción de ángel en la tienda voladora: ¡sirve para resucitar a tu dino si sucumbe a las heridas que le causan los monstruos!\nPara hacerlo, haz clic en el botón \"Tienda\" arriba a la izquierda de la interfaz. ¡Después podrás darme el objeto que hayas comprado!",
 				"angel": "Poción de Ángel",
 				"end": "¡Felicidades! Has sabido usar bien la tienda. Está disponible en cualquier lugar del juego: ¡no dudes en usarla cuando la necesites!"
+			}
+		},
+		"broc": {
+			"npc": {
+				"collector": "Recolector de algas",
+				"extremeFisher": "Pescador extremo",
+				"seyche": "Señora Seyche",
+				"antiqueDealer": "Anticuario",
+				"fisher": "Pescador",
+				"manager": "Encargado",
+				"breeder": "Criador",
+				"breederGagged": "Cria'for",
+				"smith": "Herrero"
+			},
+			"bcasse": {
+				"name": "Explosión de pernos",
+				"begin": "¡BUMMM! Bueno... tal vez olvidé ajustar algunas piezas...<br>Trabajo en un nuevo motor de alto rendimiento para el Flying Broky, pero aún tengo problemas de precisión.<br>Debo encontrar las piezas que se han dispersado por todas partes con la explosión:<br>• « El timón »<br>• « La correa de transmisión »<br>• « Dos pistones »<br>• « El ventilador »<br>• « La compuerta EGR »",
+				"end": "¡Fantástico, has logrado encontrar todos los componentes necesarios!. Serías un buen buscador de oro, tú, Jajajajaja.",
+				"baobob": {
+					"text": "¿Si he visto pasar un objeto volando recientemente? Sí, lo encontrarás detrás de la casa. Ahh..., si Broc pudiera detener sus experimentos, es que tengo el sueño ligero y con todas esas explosiones nocturnas, en plena madrugada... ¡Ya me empiezan a salir ojeras!"
+				},
+				"helm": {
+					"name": "Coger el timón",
+					"text": "Encontramos el primer objeto. Según Don Bao, hay otro que parece haber caído frente a su casa, por el Estadio Sulaflota."
+				},
+				"belt": {
+					"name": "Recoger la correa de transmisión",
+					"begin": "Mientras te agachas para recoger la correa, ¡una emboscada cae sobre ti! ¡Un grupo de gente ha usado la correa para tenderte una trampa!",
+					"win": "Uf, lo que me faltaba. ¿Era Broc el blanco de esta pandilla de bandidos marinos?"
+				},
+				"beltTake": {
+					"name": "Recoger la correa de transmisión",
+					"text": "Ajjjj, está llena de algas. Y pensar que eso era el principal alimento de los Atlantes. ¡Pobres!"
+				},
+				"collector": {
+					"text": "¡Ah sí, lo recuerdo! Dos pistones que caen del cielo de un momento a otro, no es algo que sea muy común por aquí.<br>Y al caer hicieron unos tremeeendos hoyos, pero la arena y el agua cubrieron todo en un instante. Ahora habrá que excavar mucho. ¡Madre mía!"
+				},
+				"dig1": {
+					"name": "Excavar",
+					"text": "Después de varios intentos, nada de nada. ¿Tal vez tengamos que excavar más profundo?"
+				},
+				"dig2": {
+					"name": "Excavar",
+					"text": "Sin embargo estás cavando en el lugar que te indicó el recolector de algas..., y aún así, nada. ¿Estás seguro que fue allí donde cayeron? A menos que..."
+				},
+				"collector2": {
+					"text": "¡Mi maaadre! Pero es cierto. Los objetos cayeron con un ángulo importante, lo cual pudo hacer que rebotasen y cayesen en otro lugar."
+				},
+				"dig3": {
+					"name": "Excavar",
+					"text": "Calculando el ángulo del impacto excavas algunos metros más allá, y ¡bingo! Tu pala choca contra un objeto metálico, los dos pistones están ahí, sólo están un poco oxidados por el agua de mar."
+				},
+				"fisher": {
+					"text": "¿Un ventilador dices? Sí, es justamente lo que acabo de pescar esta mañana ... Pues claro que estoy decepcionado, yo que pensaba haber encontrado una nueva especie de monstruo, y así tener una historia que contar a las bellas doncellas esta noche... ¿De qué me hubieran visto la cara si les hablaba de un ventilador?. Te lo puedes llevar, de todos modos no lo necesito para hacerme viento."
+				},
+				"broc": {
+					"text": "¿No encuentras la compuerta EGR? ¿Sabes qué? Pensándolo bien, no me servía de nada esa dichosa compuerta. Era sólo que encontraba muy chulo poner una. Jujuju.<br><em>« pfffffff »</em>"
+				}
+			},
+			"bchaud": {
+				"name": "Invento caliente",
+				"begin": "La vida de un inventor no es fácil. En cada invento, me sumerjo tanto en mis ideas que me olvido de comer, y nunca tengo tiempo de recalentar mi comida. Esto no es nada bueno para la digestión, pero estoy seguro de poder inventar algo para solucionarlo. Para eso necesito que me consigas:<br>• « Placas de un material aislante »<br>• « Pernos »<br>• « Una batería »<br>• « Un motor rotativo para hacer girar mi plato »",
+				"end": "Perfecto. Ahora sí puedo recalentar mi almuerzo. ¡Como recompensa, toma, llévate algunos pernos, los que necesites!",
+				"search": {
+					"name": "A la búsqueda de materiales",
+					"text": "Después de haber preguntado por aquí y por allá, te dirigen hacia una sala detrás de la Universidad.<br>No sabes qué pensar... Ves montones de cables, libros, frascos y cachivaches por doquier.<br>Te faltará tiempo para encontrar lo que necesitas dentro de ese caos."
+				},
+				"found": {
+					"name": "¡Aquí están!",
+					"text": "¡Las encontré! 4 bellas placas de material aislante, al parecer son bastante escasas."
+				},
+				"seyche": {
+					"text": "Ohhhh, buenos días pequeño, tanto tiempo sin verte... ¿Cóóóómo? ¿Si tengo un viejo tocadiscos? En realidad, tengo uno que ni me sirve. Ahhh, si hubieras escuchado los discos de Esteban Sánchez en el piano... era taaan bello. Naaaa... nanana-na-na<br>«¡¡Huye, rápido!!»"
+				},
+				"turntable": {
+					"name": "Llevar el tocadiscos",
+					"text": "Coges esa reliquia dudando de su utilidad, ¿servirá tal vez para comunicarse con los intra-terrestres?"
+				},
+				"battery": {
+					"name": "Comprar una batería",
+					"text": "Ah ... ¡el mercado! Lugar de discusiones agitadas en medio de productos raros e ingredientes exóticos, donde se reúne la gente culta. ¡Hey, a lo lejos parece haber lo que tanto buscas!"
+				},
+				"antique": {
+					"text": "«Mira bien hijo mío, aprende cómo se engaña a un cliente.»<br>Ejem...Buenos días muchacho.<br>¿Qué deseas comprar esta magnífica batería? Comprendo, pero ¿sabes?, un cliente le ha puesto el ojo antes que tú y la he reservado para él. No sería correcto que se la dé a otra persona.<br>Aunque... verás, tengo hijos que alimentar, y ese cliente no me ha dejado un adelanto, así que si me haces una oferta más interesante...<br>Piénsalo. Él me ofreció 1000 monedas de oro. Digamos que si me das <strong>1500 monedas de oro</strong>, ¡la batería es tuya!"
+				},
+				"deal": {
+					"name": "Trato hecho",
+					"text": "Es la primera vez que tratas con un anticuario, y tienes la sensación de haberte hecho estafar. ¡Eso te servirá de lección!"
+				},
+				"bolts": {
+					"name": "Recoger los pernos",
+					"text": "Con esto podré al fin ensamblar las piezas."
+				}
+			},
+			"trapkg": {
+				"name": "Trampa para Korgones gruñones",
+				"begin": "Dian Korgsey es una gran mujer, ha hecho mucho por la Jungla de Grumhel, pero estos últimos tiempos, los Korgones del Sur le están dando muchos problemas.<br>Me ha pedido entonces construir algo realmente eficaz para capturar uno de esos Korgones, y de esa manera poder estudiar y comprender mejor el origen de su agresividad.<br>En este momento, estoy totalmente concentrado en mi Flying Broky, ¡pero con tu ayuda vamos a fabricar una trampa nunca antes vista!",
+				"end": "Has logrado impresionar a Broc, lo cual no es poco.<br>Por ahora la recompensa puede parecer insignificante, pero quién sabe, ¡quizás haber ayudado a ese genio, tacaño, pero genio al fin, pueda servirte algún día!",
+				"plan": {
+					"name": "Examinar el plan de Broc",
+					"text": "La Jungla de Grumhel es un lugar muy oscuro, allí los Korgones no ven más allá de sus narices.<br>Lo que necesitamos, es algo tan fino que sea prácticamente invisible, y a la vez tan resistente que un Korgón furioso no logre escapar.<br>No sé realmente lo que nos pueda servir, ¡pero tal vez tú tengas una idea!"
+				},
+				"joveboze": {
+					"text": "¡Hoo-lla ch'valill'o! ¿Que lo que querr tu deste yeejo Rasca?<br>Ké, ¿tu querr milo d' pechkarr? ¿Ykomm voycer yo pra komerr sinmilo d'pechkarr?<br>Y situ m'tras pescaiito, ¡yotedarr milo d'pechkarr! ¿k' diches chvalillo?"
+				},
+				"joveboze2": {
+					"text": "A sob'com pechkar yono sberr ná e ná.<br>Toma milo, yoirr darrr komer la famill'."
+				},
+				"thread": {
+					"name": "Coger el hilo",
+					"text": "Coges una gran bobina de hilo de pescar. Los pescadores del lugar lo usan para pescar la Rascafandra, entonces su resistencia está probada y comprobada."
+				},
+				"broc1": {
+					"text": "Ah, hilo de pescar, ¡esa es una brillante idea mi joven amigo!<br>Bueno, ahora que tenemos con qué hacerlo caer, necesitamos algo para inmovilizarlo.<br>Se me viene a la mente un veneno de cobra del Gran Señor Todo-Quema mezclado con Raíces de Figonicia, eso debe paralizar a toda una manada de Korgones.<br>Apúrate, Dian me ha enviado un Ratón-Fiera para decirnos que la luna llena se acerca, y es ahí cuando los Korgones del Sur hacen de las suyas en la Jungla."
+				},
+				"venom": {
+					"name": "Recoger todo el veneno",
+					"text": "Bravo, ¡esto deberá calmar a la bestia!<br>Tú hubieras propuesto seguramente un buen golpe en la cabeza, pero es más fuerte tu curiosidad por saber si la trampa de Broc va a funcionar."
+				},
+				"broc2": {
+					"text": "Pues bien, se puede decir que eres perseverante mi amigo. Creo que la trampa está lista. No te molestará colocarla en la Jungla, ¿verdad? Es que mi viejo cuerpo ya no está para hacer esas cosas."
+				},
+				"dian1": {
+					"text": "Shhhhhht, no hagas ningún ruido...<br>Qué bueno que llegaste, ya empezaba a preocuparme, Broc parece tan ocupado con sus locos proyectos...<br>Pero en fin... puedes instalar la trampa en el claro de bosque detrás de ti, y esperaremos detrás de ese matorral maloliente. Los Korgones tienen un olfato muy fino, el olor del matorral esconderá el nuestro."
+				},
+				"wait": {
+					"name": "Esperar",
+					"text": "Esperas pacientemente que un Korgón caiga en la trampa, ¿esperemos que no aparezca uno justo detrás de ti?"
+				},
+				"paralyze": {
+					"name": "Paralizar al Korgón",
+					"text": "<em>¡Poc!</em> Mientras te caías de sueño, un ruido hueco te despierta. Es un Korgón que acaba de caer <strong>como un gran saco de patatas</strong> y patas arriba al engancharse un pie en el hilo de pescar. Le saltas encima y le inyectas el veneno por la oreja, como te lo indicó Dian. El efecto es inmediato, el Korgón no tiene ni fuerzas para defenderse y se pone a roncar profundamente."
+				},
+				"dian2": {
+					"text": "Fantástico, este Broc es un genio.... Pero tú, ¡tú eres muy valiente, Maestro de Dinos!<br>Ahora sólo me queda llevarlo al campamento.<br>Hummmf ... Hummf ... Ah, pero qué pesado es este tío, ¿puedes ayudarme?"
+				},
+				"carry": {
+					"name": "Transportar al Korgón",
+					"text": "Lleváis al Korgón en dirección al campamento.<br>Esperemos que el horrible ronquido de este Korgón no despierte a las otras bestias de la Jungla, podría ser aún más peligroso..."
+				},
+				"dian3": {
+					"text": "Debo confesar que eres un Maestro muy fuerte y muy valiente. Te agradezco por tu ayuda, creo que no hubiera podido yo sola con él.<br>Lo importante ahora es poder descifrar su comportamiento observándolo. Ojalá me ayude a comprender el origen de su mal carácter."
+				},
+				"broc3": {
+					"text": "¡Eureka! Una perfecta trampa para Korgones. Sabía que podía contar contigo jovenzuelo... Jajaja, lo digo sin ofender, <strong>Maestro de Dinos</strong>."
+				},
+				"killFish": "Piranta o Kazkadine",
+				"killAnguil": "Anguilloz",
+				"killCobra": "Cobrasero",
+				"rasca": {
+					"name": "Combatir contra las Rascafandras"
+				}
+			},
+			"leakjb": {
+				"name": "Fuga de motor",
+				"begin": "Esta mañana he recibido un llamado urgente de los pescadores del Puerto de Santa Moría, el motor de su barco tiene una fuga que requiere reparación urgente.",
+				"end": "Una vez más, Broc queda impresionado por tu capacidad de iniciativa.<br>Parece que has salvado la vida a los marinos, pero qué lástima que ese oficio no dé suficiente dinero para vivir, si siguen así pasarán de peligro en peligro...<br>Broc y los pescadores quieren sin embargo agradecerte, a la medida de sus posibilidades.",
+				"fisher1": {
+					"text": "¡'Noos días m'chacho!<br>¿Ss' Broc quien teee envía? Ssss' ... Yaaa lo veo bien, eeenviando a un m'chacho aaa 'ste p'scador cooomo prueba...<br>¿Al m'nos saaabes donde 'stás p'niendo laaas p'zuñas? Psss, deeebes ser muuuuy ingeeenuo.<br>Ss' la teeemporada d' las 'speeecies anfídromas, y s' muy peeeligroso navegar en 'stas aaaguas, 'cho más en la noooch'.<br>El baaaarco 'stá fuera de seeervicio, no veo cómo un chiiiquillo como tú va a saaaacarlo de ahí, pero vaaamos, pareces moootivado."
+				},
+				"inspect": {
+					"name": "Revisar el barco",
+					"text": "El motor pierde aceite, se puede ver una grieta en el tanque. Bastaría con taparlo y llenar el tanque, pero parece hecho de un metal extraño."
+				},
+				"fisher2": {
+					"text": "No hay que tardar tanto chiquillo, te digo que no es bueno andar por aquí de noche. Muchos marineros dicen haber visto monstruos antes de chocar contra un gran peñasco que ha roto su motor."
+				},
+				"broc1": {
+					"text": "¿Una fuga en el tanque de aceite? Eso no suena nada bien. He tenido ese tipo de problemas con mis Flying Broky...<br>Menudo problema tienen esos pescadores, intenta encontrar una solución por tu lado, es importante sacar el barco de ahí cuanto antes."
+				},
+				"manager": {
+					"text": "Qué ocurrencia: \"¿si nuestros productos tienen garantía?\" Jojojojoo, kuf kuf. Veamos, ¿para qué ofrecer una garantía? ¡si nuestra herrería produce un metal indestructible, jojojo! Aún no ha nacido aquel que rompa uno de nuestros motores.<br>Hum ..¿ah? , kuf kuf, ¡¿qué?! Pero es imposible, ningún arrecife, kuf kuf, ningún animal marino conocido por el hombre puede siquiera rasguñar ese metal! ¡Es I.M.P.O.S.I.B.L.E !<br>En fin, si quieres que repare esa grieta imaginaria, kuf kuf, tendrás que traer la máquina hasta aquí."
+				},
+				"broc2": {
+					"text": "Ah, ¡fue una buena idea ir a la herrería! ¿Y qué te dijeron?<br>....<br>Vaya. .. Hum... es extraño pues, en efecto, no tengo conocimiento de objetos que puedan quebrar tal tipo de metales. Pero hay leyendas sobre un animal marino \"sobrenatural\", que es llamado Nessy, muchos marinos cuentan historias sobre él en las tabernas... pero están siempre tan borrachos que nunca se oye la misma versión, jajajajaa. Hum, volviendo a lo nuestro...<br>Sólo nos queda probar un experimento de mi abuelo Mac: Rellenar la grieta con un huevo. Es una técnica utilizada por nuestros ancestros, pero nunca la he probado personalmente. Por ahora no encuentro otra cosa. ¡Ahora debes encontrar unos huevos, y bien frescos!"
+				},
+				"breeder": {
+					"text": "Hola, hola Maestro de Dinos. ¿Ya has pensado en alimentar a tus Dinos con las magníficas proteínas de huevo de Coqdur? Eso garantiza una alimentación balanceada. Con un aporte proteínico que dará al pelaje de tus Dinos el brillo de una caparazón de Feros, la vista vivaz de un Ratón-Fiera y ....<br>... Ah ... sí... vale, vale... Me callo... ¿qué quieres?<br>¡¿¿Quieres huevos, frescos??! Pero por supuesto, has llegado al lugar adecuado, para que tu Dino sea el mejor de todos, con una resistencia y una potencia incomparables... ¡estos son los huevos que necesitas!"
+				},
+				"silence": {
+					"name": "Callar al criador",
+					"text": "Con eso podrás concentrarte."
+				},
+				"breeder2": {
+					"text": "Hum'f, 'ero 'uien 'olpea 'an fuerfe... Fiemfre me difen 'e yo hago ruido.<br>Aquí fienef 'uf fuevof, efo fafe 5000 'onedaf 'e oro, fero 'omo eref 'an fimfáfico, 'e fago un frefio efpefial 'e 1.000, afora fete fápido 'e aquí."
+				},
+				"repair": {
+					"name": "Reparar",
+					"text": "Sin muchas esperanzas, y a pesar de las burlas de los pescadores, aplicas el contenido de los huevos en la grieta. En unos minutos, el calor del sol termina por formar una fina capa que cubre la fisura. Después llenas el tanque con aceite, y ... ¡milagro, ya no hay fuga! Mac tenía razón. Tapar una grieta con huevos... ¡increíble!. Los pescadores ahora pueden poner a Gyver, su barco, en el mar para volver al Puerto de Santa Moría."
+				},
+				"eggs": {
+					"name": "Pagar los huevos"
+				}
+			},
+			"airpur": {
+				"name": "Análisis reveladores",
+				"begin": "En mi primera expedición a la Jungla de Grumhel, visité a Dian, quien me ha pedido ayudarla a analizar los datos recogidos del Korgón capturado. Hay que recoger unas muestras y llevarlas al laboratorio de la Universidad.",
+				"end": "La liga de los Korgones Sin Fronteras te agradece por haber contribuido al bienestar de la Jungla. Como símbolo de gratitud te entrega una recompensa.",
+				"dian1": {
+					"text": "Hola, ¿vienes a buscar las muestras? Te lo agradezco, no soy una experta pero empiezo a creer que un problema ambiental tiene algo que ver con el aumento de la agresividad de los Korgones. Esas criaturas no suelen ser tan malas .... AHHHHHHAAAH"
+				},
+				"defend": {
+					"name": "Defender el campamento"
+				},
+				"dian2": {
+					"text": "¡Por los dientes de un Korgon!, pero esto no es .... no es... normal.<br>Tenemos que comprender lo que sucede y rápido... ¿Puedes llevar inmediatamente estas muestras a la Universidad?<br>Y... si tienes tiempo, ahuyenta a los korgones que rondan por el campamento..."
+				},
+				"eugene1": {
+					"text": "Hola jovenzuelo, ¿cómo va la vida de aventurero? Ah, si sólo tuviera tu edad...<br>Oh, pero ¿qué me traes?, ¿muestras de Korgón? Hace mucho que no veía a estos bichos.<br>¿Un análisis completo dices? Veré lo que puedo hacer, pero no sé si nuestras máquinas sean de mucha ayuda."
+				},
+				"wait1": {
+					"name": "Esperar",
+					"text": "Esperas a que el profesor haga los análisis."
+				},
+				"eugene2": {
+					"text": "Es lo que temía, mis aparatos no son los más adecuados para este tipo de análisis. Mi espectrómetro de masa no logra contabilizar los datos isotrópicos, tendremos que mejorar nuestra gama de instrumentos. Y no sé quién pueda ayudarnos."
+				},
+				"broc1": {
+					"text": "¡Y ahora qué! Oh no,... debe ser un fallo en el monitor óptico de lelectrones, parece que es eso. ¿Cómo solucionarlo?... ¡He ahí la cuestión!<br>Hummm....<br><em>(Él habla solo, rebusca en sus cajones... Mientras tanto miras el paisaje, de todos modos nunca le entendiste nada. )</em>"
+				},
+				"wait2": {
+					"name": "Esperar",
+					"text": "Esperas a que Broc termine de buscar algo en su taller."
+				},
+				"broc2": {
+					"text": "¡LA TENGO!, ¡¡¡la encontré!!!....<br><em>(«Pero... ¡¿de qué habla?!»)</em><br>Es una lente muy rara, la había recibido a cambio de un servicio hace muuuchos años.. de alguien muy extraño dicho sea de paso. En fin, aquí está. Su fineza le da una forma convexo-convergente perfecta para el espectrómetro de la Universidad. Eso va a mejorar sus funciones y pondrá a trabajar a esos lelectrones...¡Ahahahahah!"
+				},
+				"lens": {
+					"name": "Coger la lente",
+					"text": "Recoges la famosa lente.<br>Parece muy frágil. No hay que andar de brincos en el camino, se podría romper muy fácilmente."
+				},
+				"give": {
+					"name": "Dar la lente",
+					"text": "Le das la lente al profesor, esperando que le pueda servir.<br>Será necesario un poco de tiempo para montarlo y hacer las pruebas, entonces esperemos..."
+				},
+				"eugene3": {
+					"text": "Ahhh... este Broc es increíble, ¡Esta lente es fantástica, una verdadera maravilla!<br>Ahora, el espectrómetro estudia las muestras de Korgón, y los resultados no son nada buenos.<br>La pantalla muestra una gran cantidad de CO2, lo cual es preocupante en un animal que vive en la Jungla.<br>En efecto, es un problema ambiental. Es la mala calidad del aire lo que hace que los Korgones sean tan agresivos."
+				},
+				"watch": {
+					"name": "Vigilar el lugar",
+					"text": "Revisando el lugar, tu intuición te dice que la jungla no se enferma por sí sola...<br>¡Eso es!"
+				},
+				"cervel": {
+					"name": "Atacar",
+					"begin": "Pero, ¿quién eres? Tú no deberías estar aquí, no permitiré que interfieras en mis planes. Ahora no tengo otra opción... ¡¡Yiiiippppaaaa!!",
+					"win": "Has vencido a Cervelah el envenenador, pero ¿para qué quiere envenenar la Jungla y enfermar a sus habitantes?"
+				},
+				"killKorgon": "Korgon"
+			},
+			"suppel": {
+				"name": "La pala",
+				"begin": "Mi vecino, el minero coraliano ya está harto de perder los Premios Coral, pasa más tiempo reparando sus herramientas que entrenando. Me pide entonces encontrar una solución para reforzarlas.",
+				"end": "Has resuelto brillantemente el problema del minero coraliano, quien ha hecho un récord de recolección en el concurso. Para agradecerte ¡te dedica su discurso en la entrega de los Premios Coral y te entrega una pala con mango mejorado!<br>Esta dejará de romperse cada vez que la uses, al menos eso dice. De todos modos, el minero te la reparará si es necesario.",
+				"miner": {
+					"text": "¿Hey, cómo estás? Esa pala, ¡siempre en pedazos, eh!... No son herramientas para gente fuerte como nosotros.<br>A los Premios Coral van los forzudos con herramientas de verdad. ¿Cómo quieres que recoja más corales si al hacerlo la mitad vuelve a caer al mar?...<br>¿Tú y Broc os ocuparéis de eso? Ah, ¡pero qué buena noticia!, tú sí me comprendes, no podéis dejarme así y permitir que haga el ridículo ante el Señor Statane."
+				},
+				"pick1": {
+					"name": "Tomar el pico",
+					"text": "Tomas el pico, que de verdad no parece muy sólido."
+				},
+				"smith1": {
+					"text": "¿Quééé? ¿Rejorzar un pico? Bah, ¡claro que puedo hacerlo!, pero el que lo use tendrá que ser muy, pero muy juuerte! Ju-ju<br>Primero tienes que hacerme un juavor ahuyentando a esos pillos que ves por allá, roban todas mis salchichas, ¡y luego no tenemos ná pa comer!"
+				},
+				"thieves": {
+					"name": "Ahuyentar a los ladrones",
+					"win": "Esto los tendrá alejados por algún tiempo. De todas maneras sin dientes ya no podrán ni comer salchichas."
+				},
+				"smith2": {
+					"text": "¡Ah, eres muy ejuicaz Maistro de Dinos! Mira, al juín pude rejuerzar tu pico. Pero te advierto, ahora parece el ancla de un baaarco. Jujujujuu."
+				},
+				"pick2": {
+					"name": "Tomar el pico",
+					"text": "Huf... GGgggGGNNNGnnnnnnn... Huf Huf... Es imposible levantarlo, el refuerzo de metal que le puso parece demasiado pesado, nadie podría levantar tremenda mole. Tienes una idea, pero tendrás que llevar este #%&! yunque contigo."
+				},
+				"lava": {
+					"name": "Meter el pico en la lava",
+					"text": "Con mucho esfuerzo, logras sumergir el pico en la lava. Con esto obtienes un pico más fino, pero no deja de estar al rojo vivo, debes encontrar algo para enfriarlo."
+				},
+				"spelele": {
+					"text": "Si me queda algo de nitróleo líquido... es decir... sí, claro, pero su uso está reservado a mis trabajos científicos, no se debe usar de cualquier manera. Es todo un arte, requiere dominar todo un procedimiento de seguridad."
+				},
+				"show": {
+					"name": "Mostrar el pico",
+					"text": "<em>«Ahhhhaahhhhhhahhhhh»</em><br>Es extraño, el espeleólogo huye despavorido y se pierde en una selva de estalagmitas.<br>Tal vez le teme al calor... ¿A menos que haya pensado que le amenazabas con el pico?"
+				},
+				"nitro": {
+					"name": "Aplicar el nitróleo líquido",
+					"text": "Derramas el nitróleo líquido sobre el pico que sigue al rojo vivo. Un extraño humo escapa de él junto a un ruido de tren de vapor. El humo se esparce creando una capa de nubes sobre el suelo de la gruta, es mágico."
+				},
+				"pick3": {
+					"name": "Coger el pico",
+					"text": "Dejas que el pico termine de hacer todos esos ruidos extraños. Ahora todo ha vuelto a la normalidad en la gruta (aparte del sonido de dientes tiritando de nuestro amigo el científico). El pico se luce resplandeciente ante tus ojos, con una forma perfecta, parece hecho con un material futurista. Te preparas para levantarlo, respiras profundo, 1 ... 2.... y ¡3! ¡FLUM!"
+				},
+				"standUp": {
+					"name": "Levantarse",
+					"text": "¡Es increíble! El objeto se ha vuelto tan ligero que caíste de espaldas. Vaya, ahora sólo te queda llevárselo al minero."
+				}
 			}
 		}
 	},

@@ -2,6 +2,7 @@ import { archisageDialog } from './archisage.dialog.js';
 import { atlanteGuardDialog } from './atlanteGuard.dialog.js';
 import { baoBobDialog } from './baoBob.dialog.js';
 import { baoFanDialog } from './baoFan.dialog.js';
+import { brocDialog } from './broc.dialog.js';
 import {
 	clinicAnnaFinishedDialog,
 	clinicAnnaIntroDialog,
@@ -155,6 +156,7 @@ export const dialogDefinitions = [
 	igorKabukiIngredientsDialog,
 	// Iles Atlantéinées
 	strangeHippoDialog,
+	brocDialog,
 	coralMinerDialog,
 	atlanteGuardDialog,
 	hydargolDialog,

@@ -118,6 +118,9 @@ export const monsterKeys = [
 	'darki2',
 	'darki3',
 	'taurus',
+	// Taller de Broc (misiones trapkg y airpur)
+	'rasca',
+	'ksudbs',
 	// Monster Hunt
 	'marca2',
 	'megou2',

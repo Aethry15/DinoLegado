@@ -135,6 +135,8 @@ export const monsterIdByKey: Readonly<Record<MonsterKey, MonsterLikeId>> = {
 	darki2: Boss.INTRO_DARKI_2,
 	darki3: Boss.INTRO_DARKI_3,
 	taurus: Boss.TAURUS,
+	rasca: Boss.RASCAPHANDRE,
+	ksudbs: Boss.SOUTHERN_KORGON,
 
 	// Monster Hunt
 	marca2: Monster.MONSTER_HUNT_MARCANGLIER,

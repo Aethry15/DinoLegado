@@ -3913,7 +3913,8 @@
 			"pirao3": "Pirhan-os",
 			"garou2": "Werezore",
 			"amanp3": "Amenpenne",
-			"mimic3": "Mimic"
+			"mimic3": "Mimic",
+			"ksudbs": "Southern Korgon"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -6108,6 +6109,15 @@
 					"no": "It's too expensive for me...sorry"
 				}
 			}
+		},
+		"broc": {
+			"name": "Broc",
+			"dialog": {
+				"begin": "Klutz, perpetually perplexed inventor, at your service,<br>what can I do for you?"
+			},
+			"choice": {
+				"missions": "Consult the list of missions"
+			}
 		}
 	},
 	"missions": {
@@ -7959,6 +7969,303 @@
 				"begin": "Now you're going to buy an Angel Potion at the flying shop, this potion revives your Dinoz if they are overcome by injuries sustained when fighting monsters! To do this, simply click on the \"Shop\" button at the top left of the interface. You can then give me the object you have bought!",
 				"angel": "Angel Potion",
 				"end": "Congratulations! You have successfully used the shop, and it can be accessed from wherever you are in the game, Don't hesitate to use it if need be!"
+			}
+		},
+		"broc": {
+			"npc": {
+				"collector": "Seaweed Collector",
+				"extremeFisher": "Extreme Fisherman",
+				"seyche": "Mrs Trewent",
+				"antiqueDealer": "Trader",
+				"fisher": "Fisherman",
+				"manager": "Responsible",
+				"breeder": "Farmer",
+				"breederGagged": "Fffarmer",
+				"smith": "Forger"
+			},
+			"bcasse": {
+				"name": "Explosion of nuts and bolts",
+				"begin": "It looks like I still haven't found the right settings...<br>I'm working on a new high-performance motor for the future generations of the Flying Klutzo but I'm having balance problems.<br>I need you to find me all the pieces which were scattered to the four winds in the explosion:<br>• \"My steering wheel\"<br>• \"The belt<br>• \"Two pistons\"<br>• \"The fan\"<br>• \"The EGR valve\"",
+				"end": "Fantastic, you've found all the missing components. You'd make a good treasure hunter, Hahahaha.",
+				"baobob": {
+					"text": "Have I seen a flying object in the sky lately? Yes, take a look behind the house. I wish Klutz would give up with his experiments, I'm a light sleeper you see, and with all these explosions going off in the middle of the night... I'm getting bags under my eyes!"
+				},
+				"helm": {
+					"name": "Take the wheel",
+					"text": "Well that's the first object recovered. According to Bao, another fell to earth opposite his home, just beside the Underwater Dome."
+				},
+				"belt": {
+					"name": "Collect the belt",
+					"begin": "When you bend down to pick up the belt, you are set upon by a gang waiting in ambush. They used the belt to set a trap for you!",
+					"win": "Another one bites the dust! The question is; were the aquatic attackers waiting for Klutz or you?"
+				},
+				"beltTake": {
+					"name": "Collect the belt",
+					"text": "Ewww it's covered in seaweed. Apparently the Atlanteans use this stuff as a staple of their diet. Poor people!"
+				},
+				"collector": {
+					"text": "Ah yes, I remember!! Two pistons fell from the sky, just like that - I can't say that happens all the time.<br>They made a huge hole, but it was quickly filled in by the sand and water. You're going to have to dig deep now my friend!"
+				},
+				"dig1": {
+					"name": "Dig",
+					"text": "Still nothing after several attempts. Maybe you still haven't gone deep enough?"
+				},
+				"dig2": {
+					"name": "Dig",
+					"text": "According to the seaweed collector you're in the right place, but still no joy, is he sure that they landed there? Unless... of course!"
+				},
+				"collector2": {
+					"text": "Idiot! It's obvious! The objects were projected at an angle, so they'll be displaced relative to the visible point of impact."
+				},
+				"dig3": {
+					"name": "Dig",
+					"text": "Estimating the angle of impact, you start to search a few metres from the point of impact... Bingo! Your shovel hits a metallic object, both pistons are there, and only a little rusted by the salt in the water."
+				},
+				"fisher": {
+					"text": "A fan you say? Yeah, that's exactly what I reeled in this morning... Well I was gutted, there was me thinking I'd caught a new type of monster, thinking I'd have a great story to tell the young ladies tonight, and I end up with a fan. Of course you can take it, I don't need it to master the winds enyway."
+				},
+				"broc": {
+					"text": "Did you not find the EGR valve? In fact you know what, I don't think it did anything anyway, bloody thing... I just thought it looked pretty on there. Haha!<br><em>« pfffffff »</em>"
+				}
+			},
+			"bchaud": {
+				"name": "Hot Invention",
+				"begin": "An inventor's life is difficult. With every new invention, I dive in head first. I get so involved that I forget to eat and never seem to have the time to enjoy a warm meal. It's not good for the digestion, but I'm sure that I could build something. To build it though, I need you to find me some stuff:<br>• « non-conducting plates »<br>• « some bolts »<br>• « a battery »<br>• « a rotating motor to turn the plate »",
+				"end": "Ah, that's be perfect. I'm now able to heat up my meals. Here are a few coins to say thanks!",
+				"search": {
+					"name": "In the search of material",
+					"text": "After asking around here and there, you are directed to a room behind the University.<br>You don't know what to make of it... mountains of wires, books, vials, everything sprayed everywhere in not nearly organised chaos.<br>You're going to need some time to find the pieces you need."
+				},
+				"found": {
+					"name": "There they are",
+					"text": "There you go, 4 solid plates of non-conductive material, these seem to be pretty rare."
+				},
+				"seyche": {
+					"text": "Ooooohhhh hello little one, it's been a while. Sorry what? Yes, I do have an old record player? In fact I've got one I don't use any more. Ahh little one, if only you had listened to Louis Hamstring.. it was a beautiful thing. Naaaa... Nanana..NANA NA...<br><em>«Ruuuuunnnn!!! quick!!!»</em>"
+				},
+				"turntable": {
+					"name": "Take the record player",
+					"text": "You take the archaic object without really knowing what its purpose was, maybe it was one of those machines they used to communicate with extra-terrestrials?"
+				},
+				"battery": {
+					"name": "Buy a battery",
+					"text": "Ah ... the market! A meeting place surrounded by the soft smell of spices and other rare ingredients, with animated discussions between cultured individuals. Look, from a distance you make out the object you require!"
+				},
+				"antique": {
+					"text": "<em>«Look here son, watch and learn how to give a client the shaft.»</em><br>[Good day sir.<br>What's that? You wish to acquire this excellent battery! I understand, but you see, I've already promised it to another customer. I've put it aside so it wouldn't be cool to give it up to you.]<br>[Although... you see, I have children to feed and that client hasn't paid me yet, so... if you make me a better offer than he did, I could justify giving it to you.<br>It's up to you, he was going to take it for 1000 gold coins, so if you offer me... let's say <strong>1500 gold coins</strong>, she's all yours!]"
+				},
+				"deal": {
+					"name": "Seal the deal",
+					"text": "This is the first time you've done business with a trader, and you really feel as though you've been robbed. Lesson learned for the next time!"
+				},
+				"bolts": {
+					"name": "Get a hold of some bolts",
+					"text": "There's what we need to start putting the pieces together."
+				}
+			},
+			"trapkg": {
+				"name": "The Korgon Trap",
+				"begin": "Diane Korgsey is a generous woman, she does a lot for the Grumhel Forest, but recently Korgons coming from the south are causing her more and more problems.<br>She has asked me to build a sufficiently cunning trap in order to capture one of these Korgons so that she can study it and work out where their aggression comes from.<br>At the moment, I'm totally wrapped up in my Flying Klutzo, but with your help, we should be able to make a trap that's not riddled with bugs!",
+				"end": "You have managed to impress Klutz, which isn't a formality.<br>For the time being the reward seems on the light side, but who knows, maybe helping this miserly genius could be rewarding in time!",
+				"plan": {
+					"name": "Examine Klutz' plan",
+					"text": "Grumhel Forest is a pretty dark place, so the Korgons have limited visibility.<br>What we need, is something fine enough to be invisible but at the same time something strong enough to hold a snared Korgon.<br>I don't really know what will do the job, but I'm sure you'll find some inspiration!"
+				},
+				"joveboze": {
+					"text": "Alri me ol mate! Wha's gan on wi the Scurpscoobs?<br>Y seen me ol' fishn wire? N wha'm ah gna do fir fishn if ye's gut me wire?<br>Well im ben thinkn if ye's giv's me a months fishs, I'll giv's ye me fishn wire!"
+				},
+				"joveboze2": {
+					"text": "Ah wd'n be knwin' owt bout tha'.<br>Thurrs the wire, I's off lik a prom dress."
+				},
+				"thread": {
+					"name": "Take the wire",
+					"text": "You take the large reel of fishing wire. The fishermen in this area use it to catch Scorpscuba, so there should be no concerns about its strength."
+				},
+				"broc1": {
+					"text": "Ah, fishing wire, a brilliant idea. Good thinking my young friend!<br>OK, now we have something to take them down, we need something to immobilize them.<br>I seem to recall that the venom of the Cobra from Big All Hot mixed with Figonicia Root works as a powerful paralyzing agent for Korgons.<br>Hurry up, Diane sent me a message by carrier-pig to tell me that the full moon approaches, and that is the time where Korgons from the south wreak havoc in the forest."
+				},
+				"venom": {
+					"name": "Collect all the venom",
+					"text": "Bravo, that should calm that Korgon!<br>You would have come up with another plan involving knocking it out with a massive blow to the head, but you're too curious to see if Klutz's trap is actually going to work."
+				},
+				"broc2": {
+					"text": "OK, it appears you are immune my friend. I think the trap is ready now. You won't be annoyed if I leave you to install the trap at Diane's camp, will you? It's just that this kind of caper isn't really doable at my age."
+				},
+				"dian1": {
+					"text": "Shhh - don't make any noises...<br>Ah fantastic, just what I was worried about, Klutz has seemed totally overwhelmed lately, I expect he's been working on one of his crazy projects of which only he realizes the importance...<br>Anyway... I suggest you rig the thing up in the clearing behind you, and we'll hide behind this foul-smelling bush. Korgons have a very acute sense of smell, the smell of this bush will mask our scents."
+				},
+				"wait": {
+					"name": "Wait",
+					"text": "You wait patiently for a Korgon to fall into the trap, unless, is there one behind you?"
+				},
+				"paralyze": {
+					"name": "Paralyze the Korgon",
+					"text": "<em>«Bop!»</em> While you were daydreaming, the sound of a hollow skull hitting the ground grabs your attention. It came from a Korgon landing <strong>heavily</strong> on its head after getting its feet tangled up in the fishing wire. Under Diane's instructions you jump in the korgon and inject the venom behind its ear. The effect is immediate, the Korgon relaxes and begins to snore heavily."
+				},
+				"dian2": {
+					"text": "Fantastic, Kmutz is a genius.... this much is true, but you are a brave Dinoz Master!<br>All I have to do is to take him back to camp.<br>Hummmf ... Hummf ... !!! He's a solid little guy though, could you give me a hand?"
+				},
+				"carry": {
+					"name": "Transport the Korgon",
+					"text": "You carry the Korgon under your arm and set off in the direction of the camp.<br>Let's just hope that the deafening snoring coming from the Korgon doesn't attract the attention of any of the other forest residents, which are significantly more dangerous..."
+				},
+				"dian3": {
+					"text": "I have to say, you are most chivalrous and your dinoz very brave. Thanks for your help, I think I would have had a hard time transporting him on my own.<br>The important thing now is that I can manage to decipher its behavious by studying it. Maybe I'll be able to find out just what it is that is traumatizing them."
+				},
+				"broc3": {
+					"text": "There you go - a superb korgon trap built. I knew that I could count on you my young apprentice... Ahahahaah, worry ye not, <strong>Dinoz Master</strong>."
+				},
+				"killFish": "Pirhanoz or Kazkadine",
+				"killAnguil": "Eeloz",
+				"killCobra": "Cobraziero | Cobraziero | Cobrazieros",
+				"rasca": {
+					"name": "Fight the Rascaphandres"
+				}
+			},
+			"leakjb": {
+				"name": "Engine leak",
+				"begin": "This morning I received an urgent demand from the fishermen at Frish Port, the engine aboard their boat is leaking and it needs to be plugged.",
+				"end": "Once again, Klutz seems impressed by your initiative.<br>You lay have just saved the lives of these mariners, it's a shame that their job no longer provides them with enough money to live comfortably, obliging them to take more and more risks...<br>In spite of everything, Klutz and the fisherman will try their utmost to reward you to the best of their abilities.",
+				"fisher1": {
+					"text": "G'day lil' guy!<br>Did Klutz send you? Yes... I know his style, send a youngster round to kick the tyres and see how he gets on...<br>At the very least, do you know where you're standing? Hmmm, looks like he saw you coming.<br>This is the season for amphidrome species, and believe me, it's not a good idea to try to navigate these currents, especially at night.<br>The boat is out of order, and I don't see how some kid is going to get it going again, but whatever, let's just see shall we, you seem motivated."
+				},
+				"inspect": {
+					"name": "Inspect the boat",
+					"text": "The engine is losing oil, a sizeable crack is visible in the oil reservoir. All you need to do is to plug the gap and fill it up again, however, the engine seems to be made of an unusual metal."
+				},
+				"fisher2": {
+					"text": "We don't want to risk hanging around here at night, kid. Lots of mariners have said they've seen monsters in the water after having hit a huge rock and breaking the motor."
+				},
+				"broc1": {
+					"text": "A leak in the oil reservoir? That's not good at all. I'm used to dealing with that kind of problem regularly with the Flying Klutzo, but at the moment, I've run out of Oxycombustibles.<br>It's a common problem, but you're going to have to come up with your own solution, you can't leave their boat there for too long."
+				},
+				"manager": {
+					"text": "What's this: \"a product guarantee\"? Hahaha, couf cough, look here sir, why would we offer a guarantee when our forge produces an indestructible alloy!! Haha hahahaha, the thing that can break our engines hasn't been born yet.<br>Hum ..what? cough, cough, what?!! But that's impossible, no reef, cough cough, no known marine animal can damage the ductility of our alloy! It's I.M.P.O.S.S.I.B.L.E!<br>Although if you insist on fixing your imaginary crack, cough cough, yes, you'll have to bring us the broken piece."
+				},
+				"broc2": {
+					"text": "Ah, that was a good idea going to the forges! What did they tell you?<br>....<br>OK. .. Hum... it's a strange one, I don't know of any objects which are capable of breaking the alloy made in our forges. There is a \"supernatural\" marine animal which exists only in legends, which they call Nessie, lots of fishermen recount their Nessie stories in the tavern... but they're always so drunk, you never hear the same version twice. Hmmm, anyway...<br>All that remains is to test my grandfather Mac's theory, which involved pluggin the crack with an egg. It was a technique used by our ancestors, but I've never tried it myself. I don't see any alternative, given the urgency of the situation. you'll need to go collect some fresh eggs!"
+				},
+				"breeder": {
+					"text": "Hello hello young Dinoz master. Have you thought about feeding your Dinoz with good organic protein from Giant Cock Eggs? That ensures a balanced, healthy diet, with som much protein that your Dinoz' coat shines like a Feross shell, their eyes as bright and sharp as a carrier pig's....<br>... Ah ... yes... ok ok okay... I'll be quiet... Do you want some?<br>You want some fresh eggs??! Well you're knocking at the right door. With my eggs your Dinoz will never be unlucky again, their stamina will be matched only by their strength. Organic eggs - they're even tastier than Yak eggs!"
+				},
+				"silence": {
+					"name": "Shut the farmer up",
+					"text": "This might help him concentrate."
+				},
+				"breeder2": {
+					"text": "Hum'f, feh geds seuk... Theyff always fed fhat I talk too mufch.<br>FFhhere are some ffine eggs, all yoursssh fffor 1500 coinssh, but sinshh I like you, I'll giffe you a good deal, 1000, ffriends prishes, Iff you take it now and leaffe."
+				},
+				"repair": {
+					"name": "Fix it",
+					"text": "Without really believing in it at all, and in spite of the mockery from your fisherman friends, you crack the eggs over the fissure. In a few minutes, the heat of the engine and the sun cause the eggs to set over the crack. You attempt to put more oil in the engine, and... miracle of miracles, the leak is gone! Grandfather Mac was telling the truth, we managed to plug the crack with eggs...<br>The fishermen can now get Gyver, their boat, back in the water so they can get back to Frish Port quickly."
+				},
+				"eggs": {
+					"name": "Pay for the eggs"
+				}
+			},
+			"airpur": {
+				"name": "Blood test",
+				"begin": "During my last expedition to the Grumhel Forest to visit Diane, she asked me to help her with analysis of the data recovered from the trapped Korgon. We must go and pick up the samples and have them analysed by the scientists at the University.",
+				"end": "The league of Extraordinary Korgons thanks you for your help and your discretion which saved damaging the Korgons' reputation, they thank you and reward you generously.",
+				"dian1": {
+					"text": "Hello, have you come to pick up the samples? Thank you kindly, I'm not an expert, but I'm starting to think that the increased aggression we have observed in the Korgons is due to an environmental change. These beautiful creatures are not evil by nature... AHHHHHHAAAH"
+				},
+				"defend": {
+					"name": "Defend the camp"
+				},
+				"dian2": {
+					"text": "What in the name of a Korgon's codpiece is going on, but, that's not.... that's not ...normal.<br>We have to find out quickly what is going on ... Would you mind taking these samples to the university as quick as you can please?<br>And... if you have the time, would you mind scaring off any korgons you see knocking around near the camp?"
+				},
+				"eugene1": {
+					"text": "hello there youngster, how is the life of the great adventurer? Ah, to be your age again...<br>What have you got there, Korgon samples? it's been a long time since I've had any dealings with these little critters.<br>You need a full analysis, is that what you said? I'll do what I can, but I'm not entirely sure if our machines are accurate enough."
+				},
+				"wait1": {
+					"name": "Wait",
+					"text": "You wait while the professor completes his analysis."
+				},
+				"eugene2": {
+					"text": "just as I feared, my equipment isn't well suited to this kind of work. My mass spectrometer is struggling to correctly measure the isotopic masses, we need to upgrade our equipment. However, I don't know who'd be capable of doing the job."
+				},
+				"broc1": {
+					"text": "What now? yes, that should be possible... it must be down to a lack of skepticyl lelectrons, that much seems clear. But how to boost it... good question Gaston!<br>Hummm....<br><em>(he starts talking to himself... In any case it's not as though you understood what was going on before anyway, ah well, might as well enjoy the view or something)</em>"
+				},
+				"wait2": {
+					"name": "Wait",
+					"text": "You wait for klutz to find whatever it is he appears to be frantically searching for in his workshop."
+				},
+				"broc2": {
+					"text": "AAAAHHaaaah, I've found it!!!....<br><em>(«But... what is he talking about?!»)</em><br>It's an extremely rare lens, I got is in return for a favour years ago... For a fairly weird guy, truth be told, but anyway, here it is. Its thinness and clarity make is a perfect convergent convex lens for the university spectrometer. that will definitely boost their machine's performance, it's going to smoke those lelectrons!"
+				},
+				"lens": {
+					"name": "Take the lens",
+					"text": "You take the impressive lens.<br>it seems very fragile, it had better not take much of a beating on the way home, it could easily get smashed."
+				},
+				"give": {
+					"name": "Hand over the lens",
+					"text": "You give the lens to the professor, in the hope that he understands how it should be used.<br>It'll take him a little time to install it and carry out some tests, so we'll have to wait..."
+				},
+				"eugene3": {
+					"text": "Aaah Klutz is incredible, this lens is fantastic!!! A real beauty, brilliant!<br>It's lucky we have it in any case, the results are not good at all.<br>They are showing an unusually high concentration of CO2, which is really worrying for an animal living in a forest.<br>It has to be environmantal, the poor air quality means that the Korgons are getting more irritable and therefore aggressive."
+				},
+				"watch": {
+					"name": "Check the place out",
+					"text": "You take a look around, your intuition tells you that a forest simply doesn't become sick without good reason...<br>There it is!"
+				},
+				"cervel": {
+					"name": "Attack",
+					"begin": "But... who are you? You shouldn't be there, I'm not going to let you compromise my plans, no, I cannot, You leave me no choice... YiiiiPaaaa!!",
+					"win": "You have defeated Dohlah the poisoner, but why was he wanting to poison the river which would make the forest itself sick, and by relation, its residents?"
+				},
+				"killKorgon": "Facetious Korgon"
+			},
+			"suppel": {
+				"name": "Call to shovels",
+				"begin": "My neighbour the coral miner is really fed up losing the Coral Awards, he's spending more time repairing his equipment than training. He asked me to find a solution for reinforcing his equipment.",
+				"end": "The coral miner could not be happier with the work yu have carried out on his request, he even says he'll dedicate his forthcoming victory at the Corail Awards to you.<br>To thank you, he gives you a beautiful reinforced shovel. This one won't systematically break after each use, but as in life, there are no guarantees. The miner can always repair it for you if need be.",
+				"miner": {
+					"text": "Hey how are you? What's the sketch with this shovel - still in 2 parts I see... I hate to say it, but it's simply not made for big guys like us.<br>The Coral Awards are full of pros, they're using good equipment at least. How am I supposed to improve my haul if I only bring up half my axe every time...<br>Are you taking care of it Klutz? Well that's good news, you understand me, you can't leave me like this and let me be ridiculed by Mr Statane."
+				},
+				"pick1": {
+					"name": "Take the Pick",
+					"text": "You take the pick, which has been coated in a particularly unconvincing alloy."
+				},
+				"smith1": {
+					"text": "Huh? Strengthen a pick? That I can do, but the guy who it's for had better be buit like the side of a barn! Haha<br>You'll have to help me out in return though, by getting rid of these bandits - they're stealing all our merguez, leaving us nothing to toss on the barbie!"
+				},
+				"thieves": {
+					"name": "Frighten the thieves",
+					"win": "Well that should scare them away for a while. It's difficult to eat merguez with your teeth on the ground anyway."
+				},
+				"smith2": {
+					"text": "You are indeed efficient, Dinoz Master! Here is your pick. I warn you though, it's more like a ship's anchor now. Hahahahaha."
+				},
+				"pick2": {
+					"name": "take the pick",
+					"text": "Huf....!!! GGgggGGNNNGnnnnnnn!!! Huf Huf.... It's impossible to lift, the alloy is way too heavy, it's impossible to use this bit of kit now. You have an idea, but it means you're going to have to drag this #%&! anvil around with you."
+				},
+				"lava": {
+					"name": "Dip the pick in the lava",
+					"text": "Somehow, you manage to dip the pick inthe lava without collapsing under the sheer weight of the thing. You pull out a slimmer pick, eaten away by the lava, but still in one piece, now we just need to find a catalyst to stop the reaction."
+				},
+				"spelele": {
+					"text": "If I have any Jurgens lotion left... what I mean is... yeah, but, it's only used for scientific purposes, this stuff is not for messing around with. It's all in the knowhow, a complete mastery of security protocol."
+				},
+				"show": {
+					"name": "Show him the pick",
+					"text": "<em>«Ahhhhaahhhhhhahhhhh»</em><br>Strange, Popotholeler gets scared and skates away at full speed into the middle of a forest of stalagmites.<br>He can't be used to the heat any more... Unless he thought that you were threatening him with the pickaxe?"
+				},
+				"nitro": {
+					"name": "Pour the Jurgens lotion",
+					"text": "When you pour the lotion on the still molten pickaxe, a strange smoke is released and the noise of a steam locomotive. The smoke seems to float on the surface of the ground, creating a cloud layer on the floor of the grotto, it's magnificent."
+				},
+				"pick3": {
+					"name": "Take the pick",
+					"text": "After the object finished producing weird sounds, silence reigned once more in the grotto (apart from the chattering teeth of our scientist friend). The pick before you is now gleaming, and perfectly honed, as if it had been cast in a futuristic material. Nonetheless you brace yourself to pick it up, ok, get ready, 1 ... 2.... and 3! <strong>HEEUUU</strong>"
+				},
+				"standUp": {
+					"name": "Get back up",
+					"text": "Incredible! The thing is so light now that you fall over backwards. It's all good though, all that remains is to take it back to the miner."
+				}
 			}
 		}
 	},
