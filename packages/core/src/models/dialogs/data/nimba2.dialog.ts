@@ -1137,19 +1137,34 @@ export const nimba2EpilogueDialog = defineDialog({
 });
 
 // 51 — Villa de Mandrágora: el Trofeo de los Quetzu (abre la compra de Quetzus en la tienda).
-// Se omiten las opciones que dependen de otras búsquedas que aún no existen (Caushemesh, renacer, Sofía).
-const VILLA_TOPICS = ['forme', 'orbe', 'caush', 'gardien', 'merci', 'quetza'];
+// Como en el original, Mandrágora no está en casa durante los pasos 33 a 42 de Caushemesh. Además habla
+// del renacimiento a los Dinos con el límite de nivel 3 roto, de los trozos de Orbe Oscuro a quien lo lleva
+// y, desde el paso 43 de Caushemesh, de su vida con Sofía.
+const VILLA_TOPICS = ['forme', 'orbe', 'caush', 'gardien', 'merci', 'quetza', 'sofia', 'rebirth'];
 export const nimba2MandraVillaDialog = defineDialog({
 	id: 'nimba2_mandra_villa',
 	place: PlaceEnum.VILLA,
 	name: `${NAMES}.mandragore`,
-	cond: c('scenario(nimba2,51+)'),
+	cond: c('scenario(nimba2,51+)+!(scenario(caush,33+)+scenario(caush,42-))'),
 	first: 'begin',
 	pnj: MANDRA('glou', '5'),
 	phases: phases('mandraVilla', [
 		['begin', VILLA_TOPICS, { ...FAST, pnj: { frame: 'glou' } }],
 		['forme', ['orbe', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
-		['orbe', ['forme', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
+		['orbe', ['morceaux', 'forme', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
+		['morceaux', ['forme', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
+		['rebirth', ['rebirth2'], { pnj: { frame: 'bla' } }],
+		['rebirth2', ['rebirth3']],
+		['rebirth3', ['rebirth4']],
+		['rebirth4', ['rebirth5']],
+		['rebirth5', [], { ...FAST, pnj: { frame: 'glou' } }],
+		['sofia', ['vie']],
+		[
+			'vie',
+			['parti'],
+			{ name: `${NAMES}.sofia`, pnj: { image: false, gfx: 'sofia', frame: 'plage', background: '2' } }
+		],
+		['parti', [], FAST],
 		['caush', ['forme', 'caush', 'gardien', 'merci'], { pnj: { frame: 'bla' } }],
 		['gardien', ['sombre'], { pnj: { frame: 'bla' } }],
 		['sombre', ['super'], { pnj: { frame: 'bla' } }],
@@ -1175,7 +1190,16 @@ export const nimba2MandraVillaDialog = defineDialog({
 		['go'],
 		['quetza', 'quetza', 'collec(quetzu)'],
 		['comp'],
-		['trouve']
+		['trouve'],
+		['morceaux', 'morceaux', 'fx(morsso)'],
+		['rebirth', 'rebirth', 'fx(lvlup3)'],
+		['rebirth2'],
+		['rebirth3'],
+		['rebirth4'],
+		['rebirth5'],
+		['sofia', 'sofia', 'scenario(caush,43+)'],
+		['vie'],
+		['parti']
 	])
 });
 
