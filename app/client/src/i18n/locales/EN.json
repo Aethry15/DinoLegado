@@ -3919,7 +3919,8 @@
 			"ksudbs": "Southern Korgon",
 			"lucet": "Lucette",
 			"vener3": "The Venerable",
-			"morg": "Morg"
+			"morg": "Morg",
+			"gang4": "Don Fuego"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -6141,7 +6142,14 @@
 				"broc": "Klutz",
 				"oldbot": "Old Robot",
 				"soldier": "Grizorg's Soldier",
-				"chen": "Chen"
+				"chen": "Chen",
+				"shady": "Shady Man",
+				"madameX": "Madame X",
+				"alley": "deserted alleyway",
+				"huachi": "Buddy Garde",
+				"fuego": "Don Fuego",
+				"dots": "...",
+				"pistache": "Pistachio"
 			},
 			"port": {
 				"dialog": {
@@ -6728,6 +6736,416 @@
 				},
 				"choice": {
 					"missions": "View Mission List"
+				}
+			},
+			"filouBase": {
+				"dialog": {
+					"begin": "Psssst.... psssst!!",
+					"bye": "Good call, it's better to stay away from guys like that.",
+					"listen": "Hey, hey, hey... you needing notes? Treasury Notes?",
+					"yes": "Aha! (Yes! A buyer!)... Lucky for you then that I've got some! Look, in perfect condition aren't they, just like the real ones! I'll sell them to you for a good price! Taxes included of course ... I have to feed my seven children, I'm sure you understand man....",
+					"convert": "No problem, I see you have the King's authority to engage in this kind of transaction. I can only exchange a few notes for you, otherwise people would think me scrupulous... eh, I mean no, then there wouldn't be enough for everyone else.",
+					"convert2": "Sorry my friend, I have to keep these ones for privileged masters.... I mean, ..., I'm in demand around here I'll have you know!",
+					"view": ""
+				},
+				"choice": {
+					"listen": "Approach the man",
+					"bye": "Walk away",
+					"yes": "Yes, I could be interested...",
+					"convert": "I'd like to convert some gold into notes!",
+					"convert2": "I'd like to convert some gold into notes.",
+					"view": "Take a look"
+				}
+			},
+			"n2_mmexStart": {
+				"dialog": {
+					"fueg": "Do you remember me from the Ashpouk conspiracy?\n\nThe trafficking of counterfeit relics from the Ashpouk civilisation was masterminded by a highly ranked individual in the courts...",
+					"exit": "I can't give tell you about someone if you can't even tell me their name! I thought you were more conscientious young Dinoz master... You would make a dreadful agent.",
+					"next": "Indeed, Don fuego de la casa, ever since you discovered his trafficking operation, he's gone into hiding far away from the prying eyes of the court.\n\nWe managed to get rid of him. I happen to know from a reliable source that he's plotting something in secret.\n\nCould you try to find out for me?",
+					"ko": "You head off, leaving Madame X to her own devices. Would you be as indifferent to her requests?",
+					"ok": "If you want to discover what's going on, you'll need to investigate further in the seedier parts of the Dinotown market..."
+				},
+				"choice": {
+					"fueg": "Hello there!",
+					"don1": "Ah, so you want to talk about Don Fuega?",
+					"don2": "Ah, so you want to talk about El senor Dan Fuego?",
+					"don3": "Ah, so you want to talk about Dun Fuegu?",
+					"don4": "Ah, so you want to talk about Dou Fuegi?",
+					"don5": "Ah, so you want to talk about Don Fuoge?",
+					"don6": "Ah, so you want to talk about Dun Fuigo?",
+					"don7": "Ah, so you want to talk about Don Fuago?",
+					"don8": "Ah, so you want to talk about Doi Fuego?",
+					"don9": "Ah, so you want to talk about Don Fuego?",
+					"ok": "Of course, anything you need.",
+					"ko": "Unfortunately I have other priorities right now."
+				}
+			},
+			"n2_filouTooth": {
+				"dialog": {
+					"ecoute": "Hey, hey, hey... Do you want to buy a Venerable's tooth?\n\nI'm quite well stocked up on hunting trophies as it happens, I'll even give you them at half price, and because I like the look of you, I'll give you friend prices on a big order!\n\nAre you interested?",
+					"adios": "You were right, Better off not having anything to do with guys like him...",
+					"yes": "Listen up. I'm not hanging around all night, but you can take a look if you're quick...hey, take a look at the quality here!\n\nDon't act like you're not impressed! That'll cost you 5000 gold coins!",
+					"fo": "What do you take me for? Some kind of fraudster? Go on, get out of my sight!",
+					"achat": "Thanks very much, you won't regret it... mwa ha ha ha...",
+					"pardon": "The man is already gone, and you can't recognise his silhouette... You take another look at your new acquisition, and on the back of the tooth you notice \"made in Lavapit\", a genuine fake tooth, you've just shelled out for a forgery!"
+				},
+				"choice": {
+					"ecoute": "Approach him slowly",
+					"adios": "No thanks, I'm not into any of that.",
+					"yes": "Erm... can I take a quick look at the merchandise?",
+					"fo": "But...it's a forgery!",
+					"achat": "Ok, I'll take it off your hands!",
+					"pardon": "Erm... I'm not entirely convinced that this is a real tooth..."
+				}
+			},
+			"n2_mmexPlan": {
+				"dialog": {
+					"fo": "Excellent!",
+					"great": "Forgive me for not containing my excitement, but I've never tackled a counterfeit trader!\n\nNow we know for certain that hunting trophy trafficking is really going on at the Dinotown market. There's a good chance that our man is involved.\n\nWould you mind being robbed again so that we can flush him out again?",
+					"plan": "We have to get him on a big deal though, tell him that you want to buy a large quantity of his goods, but that you wand to see the guy in charge and you'll only deal directly with him!\n\nAt that moment, the Dinotown guards will pounce on him! You have nothing to worry about!",
+					"bon": "OK then, looks like we're off to get robbed again... It's not easy being a respectable Dinoz master these days!"
+				},
+				"choice": {
+					"fo": "I've just been properly filled in!",
+					"great": "How is that excellent, precisely?",
+					"plan": "Erm... this little projectof yours has gotten pretty expensive pretty quickly...",
+					"bon": "OK, if you say so."
+				}
+			},
+			"n2_filouDeal": {
+				"dialog": {
+					"encore": "Ah hah, my favourite client!\n\nHow have you been all this time, you know you were lucky, don't you, any later and you wouldn't have had that superb tooth! Everyone is trying to get their hands on one at the market!",
+					"oue": "So what brings you here, are we going to do some more business?\n\nI've sttill got some stock remaining, but time is money, so I'd hurry up if I were you!",
+					"pj": "No problem, here you go - a superb monster's tongue!",
+					"pig": "Did you forget about the part where you weren't supposed to get shafted again?",
+					"fou": "1 million gold coins? Are you m...,\n\nI mean of course...! It is an excellent investment, you are a true connoisseur! I imagine you'll need a little time to free up that kind of money?",
+					"arg": "A paper aeroplane hits you in the ear! Yowch! you read the message on it: \"Are you completely crazy or what? Yours, Madame X\".",
+					"arf": "Ok then, we'll arrange a meeting to conclude our little transaction, how about here, later on this evening?",
+					"lieu": "I understand, logical enough that for this kind of transaction that you'd need some sort of guarantee...\n\nMeet me at Dinotown this evening, I'll introduce you to the man in charge.",
+					"deal": "Everything is going to plan, the trap is set, all that remains is for you to meet the man behind all this to put an end to the trafficking once and for all!"
+				},
+				"choice": {
+					"encore": "Approach him again!",
+					"oue": "I... don't doubt it for a second!",
+					"fou": "What have you got for 1,000,000 gold coins!",
+					"pj": "I'll take something for around 1,000 gold coins!",
+					"pig": "Awesome, thanks!",
+					"arg": "In fact, I've got it on me!",
+					"arf": "I don't generally carry that much around with me.",
+					"lieu": "I'd like to deal with this matter discretely with your boss.",
+					"deal": "Perfect, I'll see you then to conclude our business."
+				}
+			},
+			"n2_mmexTrap": {
+				"dialog": {
+					"fo": "Perfect, well played Dinoz master!\n\nAll that remains is for you to await your meeting in Dinotown this evening, then you'll be face-to-face with the person in charge of the trafficking.\n\nGood luck, working as a mole isn't easy, but the Dinotown security forces will be on the alert until the end!"
+				},
+				"choice": {
+					"fo": "The trap is set!"
+				}
+			},
+			"n2_filouNight": {
+				"dialog": {
+					"begin": "Ah, there you are, finally! I've been waiting for you for over an hour!",
+					"oue": "That's because there are a lot of guards around tonight, almost as though they wanted to arrest someone...",
+					"move": "Ha, ha, absolutely not, look, I am an honest Dinovillian, and I don't care for the implication...\n\nHow about we drop the pointless chat? If you head down into that alleyway, take a right, then a left, at the crossing you turn back on yourself, then you take a left, go straight on, then hang a right, then after about a hundred metres, turn right, and you'll see a house, knock 3 times quickly then twice slowly.",
+					"on": "Stop interrupting me, where was I?\n\n...\n\nAh yes, once you're in the house, climb out the window, cross the courtyard, then keep going until the end of the street, once there you'll see an entrance to an underground tavern. Give this password to the doorman:\n\n_(The calming wails of winter's cellos silence my soul with vivified vigour.)_\n\nyou will then be able to meet the man they call *El señor del fuego de la casa para degustar las tapas*!",
+					"ouf": "With that I'll leave you to get on with finding his hide-out. Good luck with him, he's pretty crafty!",
+					"go": "The meeting is imminent, let's just hope that the Dinotown security forces are on the alert!"
+				},
+				"choice": {
+					"oue": "You were well hidden then!",
+					"move": "Are you afraid of the guards?",
+					"on": "Is that all?",
+					"ouf": "First name, I presume?",
+					"go": "Thanks for all your help!"
+				}
+			},
+			"n2_knock": {
+				"dialog": {
+					"begin": "You have followed your informer's directions to the letter. OK, step one - the house...",
+					"fail": "Nothing happened, you've clearly messed up the code.",
+					"yes": "The door opens, but there is nobody inside... You cross the house, jump out the window, and find yourself facing the alleyway..."
+				},
+				"choice": {
+					"toc1": "Knock 2 quick knocks then 1 slow knock.",
+					"toc2": "Knock 3 quick knocks then 3 slow knocks.",
+					"toc3": "Knock 4 quick knocks then 2 slow knocks.",
+					"toc4": "Knock 1 quick knock then 2 slow knocks.",
+					"yes": "Knock 3 quick knocks then 2 slow knocks.",
+					"toc6": "Knock 3 quick knocks then 1 slow knock."
+				}
+			},
+			"n2_huachiCode": {
+				"dialog": {
+					"begin": "After going round and round in circles for the best part of an hour, you realise that you're back where you started... After turning your head a few degrees, you see the entrance to the tavern...",
+					"right": "The password...",
+					"wrong": "The guard isn't even looking at you any more, and you can't see anything past this monster of a man. Maybe you got mixed up when you told him the code?",
+					"yes": "You may pass, El señor Don Fuego is expecting you."
+				},
+				"choice": {
+					"right": "I'm here to see Don Fuego.",
+					"code1": "Where I pass through, my dinoz go too, as do annoying little jobsworths like you!",
+					"code2": "The long sobs of the violins of autumn wound my miniscule brain with their delirious din?",
+					"code3": "The weary wails of summer's guitars rub against my magnificent thighs?",
+					"yes": "The calming wails of winter's cellos silence my soul with vivified vigour?"
+				}
+			},
+			"n2_fuegoMeet": {
+				"dialog": {
+					"begin": "You are finally face to face with Don Fuego... So this is the brains behind the operation, you just need to make him spill the beans then to call the Dinotown guards... One worry plagues you, however... How exactly are you going to let them know? You don't particularly want to drop a million gold coins on a pint of unicorn's tears! HAAAAAAAAAAAAA....!",
+					"don": "Well then, is it meeting me in person that's making you this nervous? I am ready to hear your offer, I hope for your sake that you're not here to waste my time...",
+					"haa": "Is that all you know how to say? I just hope you've got the means to keep up your part of the deal.",
+					"affaire": "Haha, to trick the king, I stayed as close to him as possible, in his own kingdom, he's never going to think to look in Dinotown.\n\nEnough of this get-to-know-you chitchat, let me feel the fibre of your fabric. *Have you got 1,000,000 gold coins?*",
+					"haha": "You've got nothing! From the moment I laid eyes on you I knew I was dealing with a clown!\n\nIn that case, make this interloper disappear, he must be working for Madame X!\n\nIf I ever decide to take your money anyway, remember that I have the eye and the talent to open any lock...",
+					"ouch": "Ah, it seems you have deeper pockets than I could have ever imagined.",
+					"battle": "What you have here is a book which came from the legendary celestial island, but it's locked!\n\nYou are truly pathetic, you tell me...\n\nI'd love to open it for you, but I genuinely doubt that a runt like you has ever been to the celestial island... Come back later and bring me an ingredient from the island and perhaps I'll be more inclined to believe you.",
+					"ok": "You head off in search of an ingredient which only exists on Nimbao... Back to Klutz' place again? Dammit, anything but that..."
+				},
+				"choice": {
+					"don": "HAAAAAAAAA!",
+					"haa": "HAAAAAAA!",
+					"affaire": "Were you at the Lavapit before?",
+					"haha": "Haha, of course not!",
+					"yes": "Haha, of course I do!",
+					"ouch": "!!!... Well would you mind taking a look at my book?",
+					"battle": "Talk to him about the book.",
+					"ok": "OK."
+				}
+			},
+			"n2_huachiProof": {
+				"dialog": {
+					"begin": "The object?",
+					"don1": "Good.",
+					"don2": "Good.",
+					"don3": "Good.",
+					"rien": "The guard isn't even looking at you any more. You need something that came from Nimbao if you want any favours from Don Fuego...",
+					"bien": "...You may pass, El señor Don Fuego is expecting you."
+				},
+				"choice": {
+					"don1": "Give him a mechanical arm.",
+					"don2": "Give him a Dorogon tooth.",
+					"don3": "Give him a Pickye Deftlyna.",
+					"rien": "I have nothing.",
+					"bien": "Are we good? Did the dog get his bone?"
+				}
+			},
+			"n2_fuegoFavors": {
+				"dialog": {
+					"begin": "Well I know for a fact that you don't just stumble across these things anywhere, so I'm ready to believe you.\n\nBut maybe you found it at the market... Nowadays you have to be wary of everyone.\n\nFurthermore, I'll need you to do a few things for me while I work on opening this book.",
+					"serv": "Indeed, I need a helping hand, or should I say, 'helping spade' ...\n\nBring me some sand from Frish Port, some clay from the Mutant Falls, Lava salt from Lavapit, and some ice from the Deep Gorges.",
+					"pelle": "Always know how to make the most of the opportunities which are open to you.\n\nThat's the reason why I'm so powerful...",
+					"why": "Why do you think? To make forgeries of course, and I find it's always better to use someone else to do all the mindless drudgery...",
+					"parti": "He's not even listening to you anymore. He's waiting for the items he has ordered.."
+				},
+				"choice": {
+					"serv": "A few things?",
+					"pelle": "You live up to your reputation...",
+					"why": "Why do you need all that?",
+					"parti": "Yeah, and besides, you live in hiding..."
+				}
+			},
+			"n2_fuegoSand": {
+				"dialog": {
+					"begin": "Bring me some sand from Frish Port, some clay from the Mutant Falls, Lava salt from Lavapit, and some ice from the Deep Gorges.\n\nYou have to go and find them in order and bring me them all together, otherwise my forgery will be less than perfect. In the meantime, I'll open your book.",
+					"serv": "He's not even listening to you anymore. He's waiting for the items he has ordered..."
+				},
+				"choice": {
+					"serv": "I've got no choice if I want this book opened..."
+				}
+			},
+			"n2_fuegoClay": {
+				"dialog": {
+					"begin": "Bring me some clay from the Mutant Falls.",
+					"serv": "He's not even listening to you anymore. He's waiting for the items he has ordered..."
+				},
+				"choice": {
+					"serv": "I guess I have no choice if i want to open this book..."
+				}
+			},
+			"n2_fuegoSalt": {
+				"dialog": {
+					"begin": "Bring me some lava salt from Lavapit.",
+					"serv": "He's not even listening to you anymore. He's waiting for the items he has ordered..."
+				},
+				"choice": {
+					"serv": "I guess I have no choice if i want to open this book..."
+				}
+			},
+			"n2_fuegoIce": {
+				"dialog": {
+					"begin": "All you need to bring me now is some ice from the Deep Gorges.",
+					"serv": "He's not even listening to you anymore. He's waiting for the items he has ordered..."
+				},
+				"choice": {
+					"serv": "I guess I have no choice if i want to open this book..."
+				}
+			},
+			"n2_fuegoBook": {
+				"dialog": {
+					"begin": "Great, you've brought me everything I asked for...\n\nThanks to you, my business will run a while longer, hahaha, I was wondering...\n\nHow does it feel to collaborate with a clandestine counterfeit trafficking network just to open a simple book?\n\nFrom what I can see we're not all that different you and I... Hahahaha!",
+					"enfin": "Haha, I don't reveal my secrets to the first miscreant that shows up! Don't be in such a hurry, come back and see me in a few hours, your book will be open.",
+					"wait": "You have given your one and only copy of the dictionary to Don Fuego. Now you'll have to grin and bear it..."
+				},
+				"choice": {
+					"enfin": "Whatever you say. Can you open the book or not?",
+					"wait": "The waiting will be unbearable!"
+				}
+			},
+			"n2_fuegoGone": {
+				"dialog": {
+					"begin": "The bar seems strangely calm. There's not a soul around...",
+					"argh": "nobody answers, could it be that Don Fuego has made off with your book?",
+					"nan": "I can't disagree with you :)"
+				},
+				"choice": {
+					"argh": "Don fuuuuueggooooo?",
+					"nan": "But... I've been stitched up like a kipper!"
+				}
+			},
+			"n2_mmexChase": {
+				"dialog": {
+					"rah": "Did you manage to meet Don fuego? Was it he who started the trafficking operation?",
+					"what": "What are you talking about? Did you meet him or not?",
+					"whut": "What did you learn from your time with him?",
+					"ou": "You've learned a lot, how on earth did it come about that you even know the composition of the forgeries?....\n\nAnyway, that's not so important, we've got to find him if we want to lock him up!\n\nI don't know where he fled to, but I'd imagine he'll have headed to somewhere around Big All Hot, he knows that area like the back of his hand.\n\nHe'll have no problems disappearing if we don't intervene immediately!",
+					"ici": "You set off in search of Don Fuego, thieving pig that dared to rob your precious trophy!"
+				},
+				"choice": {
+					"rah": "sniff....",
+					"what": "I don't care about his trafficking, I want my book!",
+					"whut": "yes, much to my regret, I managed to meet him...",
+					"ou": "Tell her about the ingredients.",
+					"ici": "...What about my booook?..."
+				}
+			},
+			"n2_tunnel1": {
+				"dialog": {
+					"begin": "In spite of the lantern, it's dark in this tunnel...",
+					"hm": "No answer..."
+				},
+				"choice": {
+					"hm": "Fuegiiiii?"
+				}
+			},
+			"n2_tunnel2": {
+				"dialog": {
+					"begin": "If you were Don fuego, you'd hide there too, for sure!",
+					"hm": "Still no answer..."
+				},
+				"choice": {
+					"hm": "Fuegouuuuuuu?"
+				}
+			},
+			"n2_tunnel3": {
+				"dialog": {
+					"begin": "......",
+					"hm": "......"
+				},
+				"choice": {
+					"hm": "....."
+				}
+			},
+			"n2_fuegoCaught": {
+				"dialog": {
+					"begin": "Don fuego finally emerges from the tunnel, You quickly catch up with him!",
+					"hm": "You caught up with me? Who the blazes are you...",
+					"livre": "Is that the only thing that interests you? I thought you wanted to turn me over to the guards?",
+					"first": "OK then, here it is - opened and everything! How about giving me a break and letting me go...?",
+					"cool": "In the time it took you to look at your book, Don Fuego managed to make his escape. It's not going to be this time that you get your hands on him."
+				},
+				"choice": {
+					"hm": "Finally, there you are!",
+					"livre": "Give me my book back!",
+					"first": "My book...!",
+					"cool": "Ha, my book. Finally!"
+				}
+			},
+			"n2_mmexEnd": {
+				"dialog": {
+					"rah": "We'll catch up with him again one day.\n\nOne thing is certain, his trafficking days are over, we can breathe freely again.\n\nYou seem surprisingly chipper, have you found something of interest?",
+					"tadoum": "Well at least you got what you wanted...",
+					"nimb": "It is time to make use of your freshly acquired dictionary, especially if you're ever planning on taking a look at the other side of the celestial island, maybe you'll be able to learn about its people...?"
+				},
+				"choice": {
+					"rah": "Don Fuego escaped again!",
+					"tadoum": "Nothing really. Well, I did get my book back!",
+					"nimb": "Good luck catching Don Fuego !"
+				}
+			},
+			"n2_arrest": {
+				"dialog": {
+					"begin": "The guards have seen you and are coming over.",
+					"hein": "You are under arrest for breach of the peace in defiance of his Lordship Morg. You will be taken directly to the Priranese prison, where you will spend the rest of your life",
+					"move": "You are frogmarched into the innermost depths of this terrifying prison... Will you ever see the light of day again?"
+				},
+				"choice": {
+					"hein": "Yes? What can I do for you?",
+					"move": "But I'm innocent! (well, not entirely, but whatever...)"
+				}
+			},
+			"n2_cell": {
+				"dialog": {
+					"begin": "That's an hour you've been rotting in this dark, dank cell...",
+					"fiou": "Nothing ever happens here...",
+					"pasglop": "Many moons ago i was imprisoned here, haha, what am I even saying, you can't see the moon from here...",
+					"fantom": "I'm not a ghost, I'm just one of many citizens of Arboris who went against the wishes of Grizorg...",
+					"hope": "If only someone could free us from this place...\n\nThe Dorogon people are wise, I don't deny it, and we always managed to live togetherin the days of my ancestors, or at least that's what the elders that are still alive say. We have nothing against being under the Archdorogon's protection, but Grizorg is not a protector, he abuses his power and makes us live in fear.\n\nI said what I thought and that's why I ended up in here...",
+					"fin": "The Arborian returns to the darkness, he seems disillusioned, and doesn't take your encouragement on board at all... Will you manage to prove to him otherwise? To start with, we'll need to be on the other side of this cell..."
+				},
+				"choice": {
+					"fiou": "It's not that I'm bored, but is there any chance of something happening here?",
+					"pasglop": "Have you been in here a while?",
+					"fantom": "HAAAA, a gogo, a ghost!",
+					"hope": "Then things must change!",
+					"fin": "I'll change all that!"
+				}
+			},
+			"n2_mandraCell": {
+				"dialog": {
+					"begin": "Hello youngster! It's been a while! Care to tell me what you're doing there?",
+					"qui": "Haha, it's me, Mandragore! I was taking a stroll around the prison when who should I stumble upon?\n\nMy little dinoz master who hasn't been very clever from what I can see, hahaha !",
+					"tour": "I went to look for an old friend, it seemed that he was in the area, so I decided to go and look for him...\n\nTell me this though, are you planning on staying here for a while? I didn't know you were as much of a fan of humid cells...",
+					"evasion": "Right on time! _(CRASHHH !)_ There you go, your cell is open. Care to tell me what you plan to do now?",
+					"raison": "HAHAHA, you're not afraid!\n\nI have to go, if you manage to make it out of this place on your own, I'll take you to see someone.",
+					"et": "It's unfortunate, but breaking them out is pointless, they'd only be recaptured straight away, and I can't deal with them at the moment.\n\nThe time is coming for them to regain their freedom.",
+					"wego": "Mandragore didn't wait for you, he disappeared, making his way quickly through the guards. The prison is in panic. Now you need to find a way out of this place, and that's not going to be a walk in the park!"
+				},
+				"choice": {
+					"qui": "Who is talking to me?",
+					"tour": "How did you end up here?",
+					"evasion": "I've nothing against going back to the surface!",
+					"raison": "I'm going to go and seeGrizorg!",
+					"et": "And the other Arboris prisoners?",
+					"wego": "I'll be back!"
+				}
+			},
+			"n2_mandraExit": {
+				"dialog": {
+					"begin": "Having travelled the length and breadth of the prison, you finally come across the exit. Mandragore is outside waiting for you, sitting atop a mountain of unconscious guards sipping a cocktail...",
+					"temps": "Haha, don't worry about it, I was quite enjoying the view from up here.\n\nIt did take you a while though, I thought you'd been taken back to your cell!\n\nWell, you passed the test, meet me at the gate to the upper level, I'll introduce you to a friend of mine.",
+					"viens": "Mandragore has left already, clearly nothing slows him down... Next stop, the gate to the upper level."
+				},
+				"choice": {
+					"temps": "Sorry about the wait...",
+					"viens": "No worries."
+				}
+			},
+			"n2_mandraGate": {
+				"dialog": {
+					"begin": "You find Mandragore accompanied by a small dorogon floating beside him. They seem to be in the middle of an animated discussion, you can hear bursts of laughter as you approach.",
+					"pistache": "Ha, there you are...\n\nI'd like you to meet Pistachio, a young dorogon, and good friend! Don't judge him by his size, he's been around for a good 50 years! He'll help you to get to the upper level, to the town of the Dorogons.",
+					"meet": "Hi, so you're from the surface, that's awesome!\n\nI'd love to go to the surface one day, but my father has forbidden it, and I guess that in any event I'd have no idea what to do there. However, when I'm older I'll be able to go on my own, it looks beautiful from above, and I know the island by heart, but that's another story.",
+					"oufyou": "So just like that you want to go up to the town of the dorogons, you don't know this, but the only way to be allowed to enter the town is to become the designated servant of a Dorogon, so from the moment we arrive there, you have to stick to me like glue, otherwise you'll be sent away, and I won't be able to do anything for you. You will certainly meet some guards who will try to arrest you, but don't worry, you will be able to fight them without upsetting the locals thanks to me. Don't worry, come with me into the city and talk to the residents if you wish, the dorogons speak every language in existence. I'm anxious to see what you've got, because if Mandragore is talking about you, you must have something worth seeing!",
+					"ouf": "Oh yes, I forgot to tell you... he talks a lot.\n\nTake care my friend, after all, he is the son of Grizorg, it would be a shame if anything happened to him... HAHAHAHA...\n\nOK, I'm going to head off now, I have things to do, if you manage to meet Grizorg, we'll meet up...",
+					"enavant": "Looks like you're stuck with the little Dorogon, despite his verbal diarrhea, you need to keep him around. I guess you'll just have to get used to him..."
+				},
+				"choice": {
+					"pistache": "Uhm... Hello?",
+					"meet": "Euh, lovely to meet you, Pistachio?",
+					"oufyou": "....",
+					"ouf": "......(I have a sore head, THAT'S what I've got!)",
+					"enavant": "OK, let's get on with it then!"
 				}
 			}
 		}
@@ -8985,6 +9403,15 @@
 		},
 		"nimbao": {
 			"name": "The Island of Nimbao"
+		},
+		"nimba2": {
+			"name": "The discovery of Quetzu",
+			"texts": {
+				"dig_sand": "Your Dinoz dug up a handful of sand from the Port. Next: clay from the Mutant Falls.",
+				"dig_clay": "Your Dinoz dug up clay from the Mutant Falls. Next: lava salt from Fosselave.",
+				"dig_salt": "Your Dinoz dug up lava salt from Fosselave. Only the ice from the Deep Gorges is missing.",
+				"dig_ice": "Your Dinoz dug up ice from the Deep Gorges. You have everything Don Fuego asked for!"
+			}
 		}
 	},
 	"reportModal": {
@@ -9274,7 +9701,8 @@
 			"sneake": "Repeat Infiltration",
 			"sneakf": "Complex Infiltration",
 			"sneakg": "Tough Infiltration",
-			"sneakh": "Master Infiltration"
+			"sneakh": "Master Infiltration",
+			"sneaki": "Evade the Priranese"
 		},
 		"messages": {
 			"sneaka": {
@@ -9324,6 +9752,12 @@
 				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
 				"fightWon": "This forest has earned its name, if you don't want to be a permanent ice sculpture here, you'd best not hang around.",
 				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneaki": {
+				"success": "You have managed to escape from the terrible Priranese prison, you would love to never have to go down this road again, but there are still so many prisoners left inside.",
+				"fightStart": "You have been discovered! Nobody has ever tried to escape from Priranese before, you're going to have a tough time of it now!",
+				"fightWon": "These guards won't be a problem any more, you must continue on your way if you ever want to see the light of day again!",
+				"fightLost": "Your escape attempt has failed... Will you ever see your mother again? Nobody knows!"
 			}
 		}
 	}

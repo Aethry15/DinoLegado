@@ -74,6 +74,7 @@ export const monsterKeys = [
 	'gang1',
 	'gang2',
 	'gang3',
+	'gang4',
 	'suspc',
 	'suspc1',
 	'baraba',

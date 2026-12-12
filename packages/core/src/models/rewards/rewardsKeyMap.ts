@@ -11,6 +11,7 @@ export const rewardIdByKey: Record<string, Reward> = {
 	tour: Reward.TOUR,
 	pda: Reward.PDA,
 	dico1: Reward.DICO1,
+	dicarb: Reward.DICARB,
 	pmi: Reward.PMI,
 	plume: Reward.PLUME,
 	merguez_card: Reward.MERGUEZ_CARD,

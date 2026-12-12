@@ -7,6 +7,7 @@ import { sneakLevel5 } from './levels/level5.js';
 import { sneakLevel6 } from './levels/level6.js';
 import { sneakLevel7 } from './levels/level7.js';
 import { sneakLevel8 } from './levels/level8.js';
+import { sneakLevel9 } from './levels/level9.js';
 import type { SneakLevelData } from './sneakLevel.js';
 
 /**
@@ -35,6 +36,19 @@ const nimbaoSneak = (
 	monsters: string[]
 ): Sneak => ({ key, level, scenario: 'nimbao', step, enter, fail: enter, exit, monsters });
 
+/** Second Nimbao quest (`nimba2`): the prison escape, the sewers and the palace. */
+const nimba2Sneak = (
+	key: string,
+	level: SneakLevelData,
+	step: number,
+	place: PlaceEnum,
+	exit: PlaceEnum,
+	monsters: string[]
+) => ({
+	...nimbaoSneak(key, level, step, place, exit, monsters),
+	scenario: 'nimba2'
+});
+
 export const sneakList: Record<string, Sneak> = {
 	sneaka: nimbaoSneak('sneaka', sneakLevel1, 26, PlaceEnum.PONT, PlaceEnum.PORTE_DE_NIVEAU_SUPERIEUR, ['cyclo']),
 	sneakb: nimbaoSneak('sneakb', sneakLevel2, 27, PlaceEnum.PORTE_DE_NIVEAU_SUPERIEUR, PlaceEnum.CITE_ARBORIS, [
@@ -61,7 +75,9 @@ export const sneakList: Record<string, Sneak> = {
 	sneakh: nimbaoSneak('sneakh', sneakLevel8, 38, PlaceEnum.BOIS_GIVRES, PlaceEnum.MONT_SACRE_D_EVEROUEST, [
 		'cyclo',
 		'cyclo'
-	])
+	]),
+	// Priranese: the escape starts and ends in the prison (the dialog with Mandragore follows).
+	sneaki: nimba2Sneak('sneaki', sneakLevel9, 24, PlaceEnum.PRIRANESE, PlaceEnum.PRIRANESE, ['cyclo', 'cyclo2'])
 };
 
 /** The infiltration that starts at this place for this step of its scenario, if any. */

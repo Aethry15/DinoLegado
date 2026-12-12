@@ -93,6 +93,7 @@ export enum Monster {
 	GANG_1 = 'GANG_1',
 	GANG_2 = 'GANG_2',
 	GANG_3 = 'GANG_3',
+	GANG_4 = 'GANG_4',
 	SUSPECT = 'SUSPECT',
 	SUSPECT_1 = 'SUSPECT_1',
 	BARABABOR = 'BARABABOR',
@@ -1844,6 +1845,29 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [],
 		canBeCaptured: true,
 		display: 'brig3'
+	},
+	// Don Fuego in the Deep Gorges (nimba2 step 20). MT monsters.xml: gang4, level 30, elts 30:20, life 120, no gold or xp.
+	[Monster.GANG_4]: {
+		id: Monster.GANG_4,
+		name: 'gang4',
+		level: 30,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 30,
+		bonus_defense: 20,
+		resilience: 40,
+		hp: 120,
+		odds: 100,
+		zones: [],
+		xp: 0,
+		gold: 0,
+		canBeCaptured: false,
+		display: 'fuego'
 	},
 	[Monster.GANG_3]: {
 		id: Monster.GANG_3,
