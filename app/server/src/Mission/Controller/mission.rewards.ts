@@ -307,6 +307,13 @@ export async function applyMissionRewards(
 			}
 			case 'REMOVE_EFFECT': {
 				const statusId = resolveStatusIdFromEffectKey(reward.effectKey);
+				// As in MT, removing an effect the Dino lacks does nothing (e.g. suppel removes brkpel and pelle,
+				// but a Dino has only one of them).
+				const owned = await tx.dinozStatus.findUnique({
+					where: { statusId_dinozId: { dinozId: params.dinozId, statusId } },
+					select: { id: true }
+				});
+				if (!owned) break;
 				await removeStatusFromDinoz(params.dinozId, statusId, tx);
 				rewardSummary.effects.push({
 					effectKey: reward.effectKey,

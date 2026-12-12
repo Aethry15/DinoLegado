@@ -6,6 +6,7 @@ import { kabukiEggScenario, kabukiScenario } from './data/kabukiScenario.js';
 import { magnetiteScenario } from './data/magnetiteScenario.js';
 import { mbeginScenario } from './data/mbeginScenario.js';
 import { merguezScenario } from './data/merguezScenario.js';
+import { nimbaoScenario } from './data/nimbaoScenario.js';
 import { pacScenario } from './data/pacScenario.js';
 import { starScenario } from './data/starScenario.js';
 
@@ -20,7 +21,8 @@ export const scenarioList = {
 	kabuki: kabukiScenario,
 	kabegg: kabukiEggScenario,
 	mbegin: mbeginScenario,
-	clinik: clinicScenario
+	clinik: clinicScenario,
+	nimbao: nimbaoScenario
 } as const;
 
 export type ScenarioKey = keyof typeof scenarioList;

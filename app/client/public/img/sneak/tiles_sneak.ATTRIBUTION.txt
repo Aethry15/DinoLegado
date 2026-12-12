@@ -1,0 +1,4 @@
+Infiltration tileset - Motion Twin (DinoRPG)
+Source: eternaltwin/dinorpg/dinorpg-extra, "Infiltrations/tiles_sneak.png" (SHA-256 C01FB92A50CA9ECE84BDAA6122B335E403F8A4A66B0522EC14482EAAC0C56AB0)
+Original game art, unchanged. Used to draw the Nimbao infiltration levels (levels 1 to 8).
+The level layouts in packages/core/src/models/sneak/levels come from the original level*.xml files of the same folder.

@@ -35,6 +35,13 @@ const MAGNETITE_FINAL_ASSAULT_DIALOG_ID = 'magnetite_citadel_guard_assault';
 
 const INTRO_FIGHT_DIALOG_IDS = new Set(['intro_port', 'intro_waikiki', 'intro_swamp', 'intro_falls_taurus']);
 
+/**
+ * Combates guionizados de Nimbao: en el original la historia sigue aunque se pierdan
+ * (Lucette no se puede vencer; Morg deja al Venerable envenenado). Siguen a fight_win
+ * con cualquier resultado, no dan experiencia y el Dinoz no muere (queda con 1 PV).
+ */
+const SCRIPTED_OUTCOME_FIGHTS = new Set(['nimbao_villa_man:fight', 'nimbao_vener_morg:fight']);
+
 function getDialogFightPhase(dialog: RuntimeDialog, phaseId: string): RuntimeDialogPhase {
 	const phase = dialog.phases[phaseId];
 	if (!phase) {
@@ -106,6 +113,7 @@ export async function processDialogFightUnlocked(
 	}
 	const { monsters, allies, rewardStatusKey } = extractDialogFightData(phase);
 	const isIntroFight = INTRO_FIGHT_DIALOG_IDS.has(dialogId);
+	const isScriptedOutcome = SCRIPTED_OUTCOME_FIGHTS.has(`${dialogId}:${phaseId}`);
 	const isMagnetiteFinalAssault = dialogId === MAGNETITE_FINAL_ASSAULT_DIALOG_ID && phaseId === 'fight';
 	/**
 	 * Le combat final Magnétite ne possède volontairement
@@ -241,7 +249,7 @@ export async function processDialogFightUnlocked(
 		);
 	}
 	const result = await rewardFightVsMonsters(team, monsters, fightResult, dinozData.placeId, user, {
-		xpMultiplier: isIntroFight ? 0 : 1,
+		xpMultiplier: isIntroFight || isScriptedOutcome ? 0 : 1,
 		autoReequip: autoReequip
 	});
 	const activeDinozResult = fightResult.attackers.find(attacker => attacker.dinozId === dinozId);
@@ -251,8 +259,14 @@ export async function processDialogFightUnlocked(
 			life: dinozData.maxLife
 		});
 	}
+	if (isScriptedOutcome && dinozDied) {
+		await updateDinoz(dinozId, {
+			life: 1
+		});
+	}
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
-	if (winner && returnPhase) {
+	const continues = winner || isScriptedOutcome;
+	if (continues && returnPhase) {
 		await prisma.$transaction(async tx => {
 			const rewardContext = await buildDialogContext(tx, {
 				userId: authed.id,
@@ -301,7 +315,7 @@ export async function processDialogFightUnlocked(
 	return reply.send({
 		...result,
 		dialogReturn:
-			winner && returnPhaseId
+			continues && returnPhaseId
 				? {
 						dialogId,
 						phaseId: returnPhaseId

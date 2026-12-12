@@ -3731,7 +3731,8 @@
 			"dungeon": "Voir l'évolution de l'exploration actuelle...",
 			"dungeon_status": "Votre Dinoz est actuellement en exploration...",
 			"npc_mission_chest": "Ton compte a terminé toutes les missions de {npc} ! Ouvre le coffre pour recevoir 300 Potions de Madame Irma.",
-			"demon_shop": "Consultez les démons disponibles et invoquez-en un avec des tickets."
+			"demon_shop": "Consultez les démons disponibles et invoquez-en un avec des tickets.",
+			"sneak": "Traversez la zone sans vous faire repérer par les gardes de Grizorg."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3777,7 +3778,8 @@
 			"dungeon_enter": "Entrer",
 			"dungeon": "Accéder au Plan",
 			"npc_mission_chest": "Récompense de première complétion",
-			"demon_shop": "Boutique des démons"
+			"demon_shop": "Boutique des démons",
+			"sneak": "S'infiltrer"
 		}
 	},
 	"fight": {
@@ -3942,7 +3944,11 @@
 			"igor": "Pr.Igor",
 			"Barbara": "Barbara",
 			"Choupette": "Choupette",
-			"Poupoule": "Poupoule"
+			"Poupoule": "Poupoule",
+			"ksudbs": "Korgon du Sud",
+			"lucet": "Lucette",
+			"vener3": "Le Vénérable",
+			"morg": "Morg"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -6242,6 +6248,622 @@
 					"no": "C'est bien trop cher pour moi..."
 				}
 			}
+		},
+		"broc": {
+			"name": "Broc",
+			"dialog": {
+				"begin": "Broc, inventeur content pour rien à votre service,<br>qu'est-ce que je peux faire pour vous ?"
+			},
+			"choice": {
+				"missions": "Consulter la liste des Missions"
+			}
+		},
+		"nimbao": {
+			"names": {
+				"strangeMan": "Homme farfelu",
+				"baoBob": "M. Bao Bob",
+				"mandragore": "Mandragore",
+				"nurse": "Infirmière",
+				"baoFan": "Fan de Bao",
+				"tourist": "Touriste grillé",
+				"venerable": "Le Vénérable",
+				"baoBabe": "Mademoiselle Bao",
+				"elMaster": "Maître Elémentaire",
+				"morg": "Morg",
+				"pilier": "Pilier de comptoir",
+				"unknown": "????",
+				"broc": "Broc",
+				"oldbot": "Vieux Robot",
+				"soldier": "Soldat de Grizorg",
+				"chen": "Chen"
+			},
+			"port": {
+				"dialog": {
+					"begin": "...................",
+					"salut": "Salut l'ami, donne-moi donc une tonne de tes meilleurs poissons, que j'aie quelque chose à grignoter cette semaine !",
+					"poisson": "Hé bien, on peut savoir ce que tu fabriques ? Tu ne sais donc pas qui je suis ? Tu veux peut-être que j'aille pêcher à ta place ?",
+					"soleil": "Tu n'es pas vendeur de poisson ? Qu'est ce que tu trafiques au port dans ce cas ?",
+					"suite": "Maître dinoz tu dis... Je vois.........",
+					"qui": "....... je vois surtout qu'il faut vraiment que je change mes lunettes de soleil...",
+					"bye": "L'homme est parti, bien qu'il ait une tonne de poisson sur le dos, il disparaît rapidement.",
+					"quit": "Vous vous éloignez discrètement de cet individu suspect..."
+				},
+				"choice": {
+					"salut": "Euh bonjour ?",
+					"quit": "Ignorer ce personnage.",
+					"poisson": "Pardon ?",
+					"soleil": "Je ne suis pas vendeur de poisson !",
+					"suite": "Je suis maître dinoz !",
+					"qui": "Mais qui êtes vous ?",
+					"bye": "Attendez ! vous ne m'avez pas répondu !"
+				}
+			},
+			"meet": {
+				"dialog": {
+					"begin": "Alors comment tu t'en sors Bao ? Pas trop dur de garder le trou ? Tu dois comprendre pourquoi je t'ai refilé le bébé maintenant non ? HAHAHAHAHA !",
+					"quoi": "Oui, ce n'est pas évident, la dernière fois, le temps d'aller cueillir mes légumes, l'île était encerclée, résultat, j'ai du tout nettoyer après... Ce monde sombre c'est vraiment quelque chose, je comprends l'utilité des Gardiens...\n\nEn tout cas, il y a longtemps que je ne vous avais pas vu, qu'est-ce qui vous amène ?",
+					"mais": "Je m'ennuyais grave chez moi, alors je me suis dis que j'allais venir embêter mon pandawak, taper un brin de causette, me dérouiller les jambes et faire quelques courses...",
+					"ha": "Hé bien ça me fait plaisir que vous passiez un moment, j'ai cru que vous étiez mort en fait, ça fait 10 ans tout de même que je ne vous avais pas vu...",
+					"age": "HAHAHAHA, tu m'enterres un peu vite je trouve jeunot, après tout je n'ai que 115 ans, il me reste encore de belles années devant moi !",
+					"bye": "Tu as de la visite visiblement, je te laisse, à la prochaine, dans 10 ans... HAHAHAHAHAHAHA !",
+					"out": "L'homme mystérieux s'éloigne rapidement, Bao Bob vous regarde, il semble légèrement contrarié."
+				},
+				"choice": {
+					"quoi": "...........",
+					"mais": "(écouter attentivement)",
+					"ha": "(continuer à écouter)",
+					"age": ".....",
+					"bye": "Euh, Excusez-moi ?",
+					"out": "Non, ne partez pas !"
+				}
+			},
+			"bobHush": {
+				"dialog": {
+					"dsl": "Tu te rends compte que cela faisait dix ans que je ne l'avais pas vu ? J'aurai aimé lui parler plus longtemps, enfin, rien ne l'arrête...",
+					"grr": "....... Je ne vois pas de qui tu veux parler. Bon, il faut que je m'occupe de mon potager moi, à plus tard !",
+					"out": "Bao Bob semble regarder ailleurs, il ne répondra sûrement pas à vos questions..."
+				},
+				"choice": {
+					"dsl": "Désolé d'avoir interrompu votre conversation, mais qui est cette personne ?",
+					"grr": "Ha ! Donc vous savez qui c'est !",
+					"out": "Décidemment, personne ne veut me répondre..."
+				}
+			},
+			"villaMan": {
+				"dialog": {
+					"begin": "Ha non, j'ai horreur d'être suivi comme ça ! Je suis à la RETRAITE, personne ne sait ce que ça veut dire de nos jours ? A croire que plus personne ne sait ce que c'est... Bref, je ne veux pas être dérangé... Lucette ! Montre la sortie à cet importun.",
+					"fight": "Ce dinoz semble invincible, vous perdez connaissance, mieux vaut ne pas se trop se frotter à ce genre de personne..."
+				},
+				"choice": {
+					"fight": "Lucette ? .....HAAA !"
+				}
+			},
+			"villaNurse": {
+				"dialog": {
+					"begin": "Vous semblez avoir bien besoin de moi. Ces premiers soins suffiront sûrement à vous tirer d'affaire...",
+					"aide": "Ne vous inquiétez pas, tout va bien se passer...",
+					"fin": "Quelqu'un semble vous emmener ailleurs. De toute façon, vous êtes trop faible pour faire quoi que ce soit..."
+				},
+				"choice": {
+					"aide": "Qui me parle, j'ai l'impression de flotter...",
+					"fin": "Qui... Qui suis-je ?"
+				}
+			},
+			"dnvNurse": {
+				"dialog": {
+					"begin": "Ca y est, vous voilà remis sur pied ? Alors comme ça, on s'étend sur la plage à moitié mort ? Drôle de passe-temps que vous avez là...",
+					"ouf": "Alors vous avez dû titiller le vieil excentrique qui habite la villa ? Il est plutôt du genre caractériel, il ne veut voir personne, ce n'est pas la première fois que je retrouve des maîtres dinoz agonisant sur la plage...",
+					"peau": "Non, malgré le fait que nous ayons la même couleur de peau, il ne vient pas de Caushemesh.... Il doit juste aimer se faire bronzer...",
+					"ha": "......... Quoi qu'il en soit, je suis ravie que vous soyez sur pied, faîtes attention la prochaine fois ! Et bon courage pour la suite...",
+					"fin": "Vous quittez Dinoville d'un pied ferme. Quelle sera la prochaine étape ?"
+				},
+				"choice": {
+					"ouf": "Pas vraiment non...",
+					"peau": "Savez-vous qui il est ?",
+					"ha": ".......Vous venez de Caushemesh ?",
+					"fin": "Il est temps de continuer l'aventure."
+				}
+			},
+			"fan": {
+				"dialog": {
+					"qui": "Oh, le nul, il sait même pas qui c'est, c'est LA légende de Dinoville, le héros des temps anciens, Le robot venu de la galaxie qui a traversé tout l'univers !",
+					"mandra": "Euh, c'est la vérité, je l'ai vu, la dernière fois qu'il est venu, je m'en souviens parfaitement, c'était y'a 10 ans, il est descendu du ciel...",
+					"bon": "Ha, oui, peut-être, pourtant je me souviens d'une ombre gigantesque qui s'était abattu sur notre maison...",
+					"oue": "Ecoute puisque tu m'es sympathique, je vais te dire un secret, M. Bao aime souvent m'appeler petit pandawak. C'est un terme utilisé dans sa langue pour dire disciple il paraît... Et bien figure-toi, que j'ai entendu hier cet homme le dire pendant leur conversation...\n\nAccroche-toi bien.... Je suis persuadé que cet homme n'est autre que le Maître de M.Bao !\n\nRoh là là, je suis tout ému, ca ferait de lui mon grand-maître, c'est marrant...",
+					"fin": "Vous vous éloignez du petit, direction La maison de M. Bao..."
+				},
+				"choice": {
+					"qui": "Connaîtrais-tu par hasard le vieil homme qui a rendu visite à M. Bao, la dernière fois ?",
+					"mandra": "Tu es vraiment sûr de toi ?",
+					"bon": "Mais tu devais avoir 2 ans à ce moment là !",
+					"oue": "Elle devait s'appeler Lucette ton ombre...",
+					"fin": "Le maître de M. Bao ? intéressant..."
+				}
+			},
+			"bobMaster": {
+				"dialog": {
+					"poisson": "Oula, c'est sûr, il pourrait en manger des tonnes, tu aurais vu ce qu'il avait emporté hier !",
+					"pwned": "......... HA ! Tu m'as eu... Bon, inutile de te le cacher, de toute façon tu vas me harceler de questions non ?",
+					"mandra": "Cet homme s'appelle Mandragore, tu en as peut-être entendu parler, il est allé un peu partout sur Dinoland, il a dû laisser des traces de ses passages... Il se trouve que cet homme est mon maître depuis bien longtemps.",
+					"gardien": "Tu es allé le voir dans sa villa ? Tu sais qu'il a horreur d'être dérangé depuis qu'il a pris sa retraite ? Je compatis à ta douleur, quand il est énervé, il ne mesure pas la puissance de ses actes... Je me rappelle mon initiation, j'en ai vu de toutes les couleurs.",
+					"eleve": "HAHA, ne le prends pas mal, mais je ne pense pas qu'une crevette dans ton genre puisse endurer son entraînement !",
+					"sombre": "Il est l'un des anciens Gardiens de Dinoland, il détenait ce rôle depuis bien longtemps, jusqu'à ce qu'il me transmette sa tâche. J'avoue que j'étais très fier d'être choisi pour lui succéder, mais je comprends tous les jours un peu plus le pourquoi de sa retraite...",
+					"muet": "Il est encore trop tôt pour toi... Tu n'imagines pas les dangers qui planent sur l'ombre de Dinoland, son côté obscur rendrait fou le plus puissant des maîtres dinoz...",
+					"fin": "Bao ne semble pas vouloir vous répondre, il fait mine de s'endormir..."
+				},
+				"choice": {
+					"poisson": "Votre maître adore le poisson j'ai l'impression...",
+					"pwned": ".........",
+					"mandra": "Qui est donc cet homme ?",
+					"gardien": "Je comprends mieux ma décullottée...",
+					"eleve": "Tu crois qu'il me prendrait comme disciple ?",
+					"sombre": "Il a pris sa retraite ?",
+					"muet": "A quoi servent les Gardiens ?",
+					"fin": "Le monde sombre ?"
+				}
+			},
+			"tourist": {
+				"dialog": {
+					"begin": "Hey ! Vous ! Vous avez vu ce gros nuage dans le ciel ? On ne voit pas à travers, c'est incroyable ! C'est le ciel qui nous tombe sur la tête ! Vite une photo !",
+					"fou": "Je regarde cette masse nuageuse depuis trois jours, elle n'a jamais été aussi proche ! Elle est énorme ! Je suis sûr qu'elle se déplace d'elle-même, la preuve, le vent souffle dans l'autre direction !",
+					"fin": "Vous vous éloignez de cet étrange énergumène, visiblement la visite au Vénérable lui a grillé quelques neurones... Il a dû le déranger pendant qu'il dormait...",
+					"ciel": "Vous vous éloignez de cet étrange énergumène, visiblement la visite au Vénérable lui a grillé quelques neurones... Il a dû le déranger pendant qu'il dormait..."
+				},
+				"choice": {
+					"ciel": "Vous n'auriez pas besoin de soin plutôt ?",
+					"fou": "Mais vous êtes complètement fou...",
+					"fin": "C'est passionnant ce que vous racontez..."
+				}
+			},
+			"venerSleep": {
+				"dialog": {
+					"cache": "Zzzzzzz.....zzzzzzz Snorf, groumpf.....zzzzzzz....Grrrrrrr.....WOUF.......",
+					"dodo": "Zzzzzzzzz.....snork....................Snif.....",
+					"snif": "Zzzzz...... ma chère Nimbao.... Tu me manques tellement....ZZZZZZzzzzzzz.....Snorck.....Zzzzzz....",
+					"nimbao": "ZZZZZ....zzzzzz... Je préférais vraiment être en haut, même la hauteur du Grand Tout Chaud ne m'offre pas autant de spectacle que la vue que tu offres...",
+					"reveil3": "Z....z....zzzzzzz. Grand-père... pourquoi es-tu parti ? Depuis que Grizorg a pris ta place, tout est sans dessus dessous dans ma vie... Je suis obligé de me cacher ici, cet exil a trop duré, il faudra que ça change un jour... Mais maintenant dodo....ZzzzzzzzZZZZzzzz....",
+					"grizorg": "Vous vous éloignez discrètement, quelqu'un doit savoir de quoi le Vénérable vient de parler...",
+					"reveil": "Zzzzz....Snorck....Crack....Hmmmm ? QUI VIENT ME DERANGER PENDANT MA SIESTE ?",
+					"fuite": "Vous vous enfuyez à toute jambe, un Vénérable au réveil, c'est souvent de mauvais poil..."
+				},
+				"choice": {
+					"cache": "Se cacher et attendre qu'il se rendorme.",
+					"dodo": "(wouf ?).........",
+					"reveil": "Se rapprocher...",
+					"snif": "(snif ?).....",
+					"nimbao": "(Nimbao ? Qui est-ce ?)",
+					"reveil2": "Nimbao ? Qui est-ce ?",
+					"zzz": "(Ce ne serait donc pas quelqu'un, où alors je ne comprends rien...)",
+					"reveil3": "Se rapprocher discrètement...",
+					"grizorg": "(Grizorg....)",
+					"fuite": "S'enfuir rapidement !"
+				}
+			},
+			"baobabe": {
+				"dialog": {
+					"begin": "Bonjour Maître Dinoz, quel vent t'amène en cette heure matinale...",
+					"grizorg": "Bien sûr, qui ne connaît pas Grizorg voyons...",
+					"peur": "Bon, si tu ne sais pas, il vaut mieux te mettre au courant, c'est un mot qu'il ne vaut pas mieux prononcer devant le Vénérable, Il pourrait prendre la mouche.\n\nIl se trouve que Grizorg est l'Archidorogon actuel. Le précédent n'était autre que le grand-père du Vénérable, la passation eut lieu une trentaine d'années auparavant.\n\nCela doit te paraître très long, mais pour nous autres Arboris et Dorogons, c'est un feu de paille. Enfin surtout pour les Dorogons...",
+					"arbori": "C'est le nom de notre peuple. Tu as dû remarquer que je n'ai qu'un seul oeil...?",
+					"dorogon": "Les Dorogons sont le peuple dragon qui habitent l'île céleste de Nimbao.\n\nC'est un peuple sage qui est gouverné normalement par un conseil des doyens de l'île, présidé par l'Archidorogon, ce conseil a pour rôle de veiller sur la sécurité de l'île ainsi que de tout Dinoland.",
+					"suite": "Désolé, mais non... Enfin bref, Bao et moi sommes les seuls membres de notre peuple à vivre sur terre, nous n'avons pas de contact avec nos congénères depuis notre départ de l'île...",
+					"suite2": "Exactement, elle se déplace librement dans les cieux, malheureusement il nous est désormais impossible d'y retourner.",
+					"exil": "Je ne connais pas toute l'histoire, mais d'après ce que j'en sais, depuis l'investiture de Grizorg, tout a changé là-bas.\n\nL'île vit en autarcie totale, et refuse tout contact avec Dinoland. Le Vénérable a dû fuir, il pense être menacé par Grizorg, après tout, il aurait pu devenir Archidorogon lui aussi.\n\nAyant fui avec lui, je suis désormais à son service. Chaque Arbori devient le servant d'un Dorogon, c'est notre destin. Et ma foi, je ne suis pas trop mal tombée, je m'amuse beaucoup des facéties du Vénérable.",
+					"fuite": "Peu de personnes sont au courant de cette histoire, peut-être en sauras-tu davantage en questionnant ces personnes.",
+					"fin": "Vous vous éloignez de Mademoiselle Bao. Vous la surprenez en train de vous faire un clin d'oeil, pas de doute vous avez la cote !....."
+				},
+				"choice": {
+					"grizorg": "Connaîtriez vous celui que l'on nomme Grizorg ?",
+					"peur": "Moi...?",
+					"arbori": "Arbori ?",
+					"dorogon": "Dorogon ?",
+					"suite": "(CHOC) Je pensais que vous me faisiez des clins d'oeil depuis le début !",
+					"suite2": "Une cité céleste...",
+					"exil": "Je voudrais en savoir plus sur l'île.",
+					"fuite": "Merci pour tous ces renseignements.",
+					"fin": "Merci encore."
+				}
+			},
+			"elmaster": {
+				"dialog": {
+					"mandra": "Quoi, il veut que je lui dise ce que je sais sur Mandragore ? Il m'a pris pour un guide touristique, il pense que je vais livrer tout ce que je sais sur le Gardien des îles ? Mais il rêve ma parole...",
+					"devoil": "Il croit que je vais lui dire que Mandragore n'est apparu à Dinoland que depuis une trentaine d'années, et que depuis il explore tous les recoins du monde pour se divertir.",
+					"pied": "Ne t'inquiète pas Bao, je ne lui dirais pas ce que tu m'avais dit l'autre fois. Que ton maître ne veut plus mettre un pied sur l'île.",
+					"fin": "Il est toujours là lui ? Il ne peut pas me laisser seul, la méditation c'est une affaire de concentration, mais il ne peut pas s'en douter, Il est encore trop jeune pour ça..."
+				},
+				"choice": {
+					"mandra": "Mandragore ?",
+					"devoil": "(le laisser parler)",
+					"pied": "(garder le silence)",
+					"fin": "Euh, merci pour ces renseignements."
+				}
+			},
+			"bobQuarrel": {
+				"dialog": {
+					"froid": "Mon maître parle rarement de ces choses là, tu es bien curieux je trouve... Je ne sais pas grand chose, il paraît que lui et l'Archidorogon seraient en froid.",
+					"frere": "Ils étaient tous les deux comme des frères, mais ils se sont combattus, il y a longtemps, enfin d'après le Vénérable, il en parle de temps en temps en dormant...",
+					"combat": "Oui, on ignore encore la raison, mais certains se souviennent encore des déflagrations qui s'en sont suivies...\n\nCe combat aura marqué le destin de mon Maître, du Vénérable, de ma soeur et de moi-même dans tous les cas...\n\nC'est tout ce que je peux te dire, dorénavant, essaie d'éviter de me parler de ces évènements, j'avoue que ma terre natale me manque, le fait d'en parler ravive en moi des cicatrices depuis longtemps éteintes.",
+					"fin": "Vous vous éloignez de M. Bao, il semble perdu dans ses pensées."
+				},
+				"choice": {
+					"froid": "Mandragore ne veut plus aller sur l'île ?",
+					"frere": "Ils se connaissaient ?",
+					"combat": "Un combat ?",
+					"fin": "Incroyable histoire."
+				}
+			},
+			"venerMorg": {
+				"dialog": {
+					"morg": "HYAHYAHYAHYAhyahya !\n\nJe t'ai enfin trouvé, toi qui te fais appeler le Vénérable, tu n'es rien face à l'Archidorogon. Il m'a chargé d'éliminer tous les rebelles de Nimbao résidants à Dinoland.\n\nEt je vais me faire un plaisir d'obéir à cet ordre !",
+					"fight": "Le Vénérable vient de se faire attaquer par quelqu'un ! Il n'a rien pu faire malgré sa puissance...",
+					"haha": "HYAHYAHYAHYAhyahya ! tu ne vaux rien !\n\nTu ne mérites même pas que je t'achève, tes blessures suffiront à causer ta perte.",
+					"aide": "Adieu, \"Vénérable\", HYAHYAHYAHYAhyahya !",
+					"grr": "GRRrrrr....Grouph...Bouarkkk.....\n\nIl faut prévenir Mandragore. Hufff, Huff, Grizorg a pris l'initiative, il a décidé de passer à l'attaque.\n\nIl faut croire qu'il ne nous a pas oubliés depuis tout ce temps.",
+					"fin": "Vous vous éloignez rapidement du Vénérable, seul Mandragore pourra lui venir en aide."
+				},
+				"choice": {
+					"morg": "J'ai l'impression de voir quelque chose.",
+					"fight": "Attention !",
+					"haha": "Il est très fort !",
+					"aide": "Quel monstre impitoyable !",
+					"grr": "Comment va le Vénérable ?",
+					"fin": "Je vais faire de mon mieux !"
+				}
+			},
+			"villaMandra": {
+				"dialog": {
+					"begin": "Tiens, le revoilà lui, ça ne lui a pas suffit une première fois ? Il doit aimer ça... Ha les jeunes d'aujourd'hui...",
+					"combat": "Tiens donc, il a trouvé un moyen de ne pas se faire botter les fesses. Tu as intérêt à ne pas m'avoir dérangé pour rien...",
+					"aide": "Le Vénérable ? Blessé ? C'est une blague ? Crois-moi s'il existe quelqu'un capable de faire ça, je pense qu'il a autre chose à faire que de s'en prendre à Ven-ven..",
+					"noway": "Lui ? Impossible, il ne descendrait jamais de son île. Mais si c'est Ven-ven qui te l'a dit, il doit se passer quelque chose.\n\nTrès bien, je vais au Grand Tout Chaud, je veux en savoir plus. Tu peux m'accompagner si ça te tente, ça me fera de la compagnie. Je n'aime pas déranger Lucette pendant sa sieste, elle est de mauvaise humeur après. J'ai un peu de mal à la calmer dans ces moments là...",
+					"go": "Mandragore se déplace très rapidement, si vous voulez le suivre, il faut se dépêcher."
+				},
+				"choice": {
+					"combat": "C'est terrible, j'ai besoin de votre aide !",
+					"aide": "Le Vénérable est blessé !",
+					"noway": "C'est Grizorg !",
+					"go": "Je viens avec vous !"
+				}
+			},
+			"venerMandra": {
+				"dialog": {
+					"aide": "Alors, qu'est ce qu'il t'arrive, t'as l'air sacrément amoché... Tu as encore essayé de t'envoler ?",
+					"hum": "GRRrrrr....Grouph...Bouarkkk..... J'ai passé l'âge de faire ce genre de chose... C'est un soldat de Grizorg qui m'a mis dans cet état. Il n'y est pas allé de main morte, je pense être empoisonné, heureusement, il me reste quelques jours avant que le poison ne fasse effet.",
+					"grizorg": "Bon, assez plaisanté, les choses sont graves. Je me doutais que ce jour arriverait un jour où l'autre.\n\nIl va falloir en finir une bonne fois pour toute, Grizorg a dépassé les bornes. Je ne faisais rien jusqu'à présent, mais dès lors qu'il s'attaque à mes amis, je suis obligé d'intervenir !\n\nC'est décidé, je retourne sur l'île. A plus tard !",
+					"colere": ".......",
+					"oubli": "GRRrrrr....Grouph...Bouarkkk..... Comme d'habitude, il fonce tête baissée... Comment je vais faire pour survivre, je suis bloqué ici...",
+					"remede": "Grouph... Toi ? Tu penses pouvoir me venir en aide ? Le seul moyen serait de ramener un remède que l'on ne trouve que sur l'île. Tu n'as aucun moyen d'y aller, si je ne m'abuse. Mandragore utilise son dinoz pour se déplacer à volonté, mais toi, tu es cloué au sol !",
+					"dur": "Très bien.... GRRrrrr....Grouph...Bouarkkk..... De toute façon, je n'ai pas le choix, je suis obligé de m'en remettre à toi.",
+					"fin": "Vous vous éloignez en quête d'un moyen d'aller sur l'île... Mais comment aller dans un endroit dont personne ne connaît l'existence...?"
+				},
+				"choice": {
+					"aide": "Mandragore est là !",
+					"hum": "Ecouter.",
+					"grizorg": "Ecouter.",
+					"colere": "euh...",
+					"oubli": "Mais...... Il a oublié d'aider le Vénérable !",
+					"remede": "Je vais vous aider !",
+					"dur": "Je trouverai un moyen !",
+					"fin": "Comptez sur moi !"
+				}
+			},
+			"bobHelp": {
+				"dialog": {
+					"histoire": "Ainsi donc, mon Maître est allé régler ses comptes avec Grizorg, Il va avoir besoin d'aide, ce dorogon est extrêmement puissant... Il y a longtemps que j'ai moi-même quitté l'île... Monter dessus est presque devenu impossible...",
+					"nimbao": "L'île céleste, un mythe pour la plupart des habitants de la surface de Dinoland. Je suis né sur cette île, à l'époque, l'Archidorogon menait une politique de partage, chacun était libre et égal.\n\nMalheureusement ce temps s'arrêta aussitôt après l'annonce de la mort de l'Archidorogon. Je ne me rappelle pas la manière dont Grizorg est devenu l'actuel Archidorogon, mais depuis nous n'avons plus de contact avec l'île. Ayant pris le parti de Mandragore, nous sommes nous-mêmes devenus des parias.",
+					"grizorg": "Grizorg et mon maître étaient tous deux disciples de l'ancien Archidorogon. Il me racontait pendant mon initiation leur propre parcours, leur rivalité, leur amitié...\n\nJe ne sais pas ce qu'il s'est passé entre eux deux, mais un terrible combat eut lieu entre eux. Gravement blessé, mon Maître dû quitter l'île, laissant le champ libre à Grizorg. Le Vénérable, ma soeur et moi l'avons accompagné, étant étroitement lié à lui et à l'ancien patriarche. Nos vies étaient en danger...",
+					"remede": "Il existe de nombreuses espèces de plantes et d'animaux sur Nimbao que l'on ne trouve pas à la surface. Il n'est donc pas étonnant de trouver des poisons et antidotes qui n'existent pas sur la surface de Dinoland...\n\nSi l'on veut guérir le Vénérable, il faudra absolument trouver un moyen d'aller sur l'île. Je ne pourrai malheureusement pas être d'une grande aide, je suis bloqué ici en raison de mon rôle de Gardien.",
+					"moyen": "J'ai peut être quelque chose pour toi...\n\nJ'ai entendu une histoire à la taverne du port de Prèche, un inventeur un peu cinglé aurait mis au point une machine volante..., Peut-être en sauras-tu davantage en allant à la pêche aux informations.",
+					"fin": "Vous vous éloignez de Bao en vous demandant comment il a bien pu avoir cette information s'il ne bouge pas de chez lui..."
+				},
+				"choice": {
+					"histoire": "Lui raconter toute l'histoire.",
+					"nimbao": "Je voudrais en savoir plus sur Nimbao.",
+					"grizorg": "Je voudrais en savoir plus sur Grizorg.",
+					"remede": "Existe-t-il un moyen de sauver le Vénérable ?",
+					"moyen": "Comment faire pour aller sur l'île ?",
+					"ok": "Je vais me renseigner, merci."
+				}
+			},
+			"pilier": {
+				"dialog": {
+					"begin": "Qu'est ce qui nous veut l'marmot ?",
+					"poivrot": "Pour sûr qu'ça manque pas par ici, y'en a des cinglés, des fêlés, des suicidaires, on en a même un qui se prend pour un oiseau... HAHAHAHAHA, y'en a qui abusent bien de la gnôle quand même...",
+					"broc": "HAHAHAHAHAHA, c'est le vieux Broc que tu cherches ? LES GARS ! ON A UN KAMIKAZE ! BOUAHAHAHAHA Y'en a qu'on pas froid aux yeux, HAHAHAHA !",
+					"gloups": "HAHAHA, on va pas te mâcher le travail, on va juste te donner un indice : Paraît qu'les idiots prennent de la hauteur ! Maintenant, laisse-nous cuver en paix !",
+					"fin": "Vous vous éloignez rapidement de la taverne, vous entendez une chanson peu réconfortante à l'intérieur... Vous aurez eu le mérite de mettre de l'animation dans la taverne..."
+				},
+				"choice": {
+					"poivrot": "Je cherche un inventeur.",
+					"broc": "En fait, ce serait ce dernier qui pourrait m'aider...",
+					"gloups": "Euh, et il habite où ce monsieur ?",
+					"fin": "Bon ben, merci quand même."
+				}
+			},
+			"bobWord": {
+				"dialog": {
+					"prob": "Bravo, maître dinoz, tu es vraiment plein de ressources, malheureusement, le langage des Arboris est très difficile à apprendre, les dictionnaires permettant de traduire notre langue sont rares...\n\nIl te faut gagner la confiance de notre peuple, il suffirait d'un seul mot pour cela, il doit y avoir une poignée d'Arboris sachant parler la langue de la surface, si tu en trouves un, tu pourras à ce moment là discuter avec lui.",
+					"dsl": "Vous vous éloignez en quête d'un mot ! Un mot bien précis en Arboris... Courage !"
+				},
+				"choice": {
+					"prob": "J'ai trouvé le moyen d'aller sur l'île !",
+					"dsl": "Je vais chercher de mon côté."
+				}
+			},
+			"baobabeWord": {
+				"dialog": {
+					"begin": "Bonjour Maître Dinoz, as-tu de nouvelles choses à m'apprendre ?",
+					"prob": "Bravo, maître dinoz, tu es vraiment plein de ressources, malheureusement, le langage des Arboris est très difficile à apprendre, les dictionnaires permettant de traduire notre langue sont rares...\n\nIl te faut gagner la confiance de notre peuple, il suffirait d'un seul mot pour cela, il doit y avoir une poignée d'Arboris sachant parler la langue de la surface, si tu en trouves un, tu pourras à ce moment là discuter avec lui.",
+					"dsl": "Vous vous éloignez en quête d'un mot ! Un mot bien précis en Arboris... Courage !"
+				},
+				"choice": {
+					"prob": "J'ai trouvé le moyen d'aller sur l'île !",
+					"dsl": "Je vais chercher de mon côté."
+				}
+			},
+			"venerWord": {
+				"dialog": {
+					"prob": "GRRrrrr....Grouph...Bouarkkk.....\n\nBravo, jeune aventurier. Je me souviens de l'époque où nous étions tous sur Nimbao...\n\nJe profitais librement de mon temps libre, et le grand prêtre, servant de mon grand-père, me faisait souvent la morale. Cela l'amusait beaucoup dans ce temps là...\n\nIl doit être mort de vieillesse depuis le temps, mais après tout, je peux te donner un mot en Arboris, le mot qu'utilisait ce servant à ce moment-là.",
+					"cool": "Quand tu rencontreras un Arboris, essaie de lui dire ce mot :\n\nvcbdr QpObmc\n\n...Cela veut dire (kof kof) ........\n\nGrand Vénérable\n\n....",
+					"fin": "Il est temps de retourner sur l'île, passage chez Broc indispensable... Gloups..."
+				},
+				"choice": {
+					"prob": "J'ai trouvé le moyen d'aller sur l'île !",
+					"cool": "Quel est ce mot ?",
+					"fin": "Je vais essayer ce mot ! Merci."
+				}
+			},
+			"summitMorg": {
+				"dialog": {
+					"begin": "HYAHYAHYAHYAhyahya !",
+					"quoi": "HYAHYAHYAHYAhyahya !\n\nJe me doutais que quelqu'un essaierait de sauver ce traître !",
+					"morg": "Je ne me suis pas présenté la dernière fois, Je suis Morg, le chef de la garde de sa sainteté l'Archidorogon Grizorg. Préparez vous maintenant à mourir !",
+					"fight": "Keuf.... keuf.... haa...ha, Je n'ai pas dit mon dernier mot, nous nous reverrons, et à ce moment là... keuf, keuf.... Ce sera la dernière fois !",
+					"keuf": "Morg disparaît, la neige à l'intérieur de la caverne porte les traces de votre combat. Vous le retrouverez sûrement un jour ou l'autre. Sa revanche risque d'être terrible... Il ne reste plus qu'à chercher le remède dans le laboratoire..."
+				},
+				"choice": {
+					"quoi": "Qui est là ?",
+					"morg": "VOUS !",
+					"fight": "Pas le choix, en garde !",
+					"keuf": "Bon débarras !"
+				}
+			},
+			"venerCure": {
+				"dialog": {
+					"aide": "Enfin...! Merci pour l'aide que tu m'as apportée, je vais pouvoir guérir.",
+					"merci": "Le Vénérable semble recouvrer ses forces à vue d'oeil. Bientôt, il n'aura plus de trace de ses blessures infligées par Morg...",
+					"mandra": "Mandragore est parti sur l'île, nous ne le reverrons pas avant longtemps... Mais tout cela ne te concerne pas, tu en as déjà fait beaucoup trop, laisse le régler ce problème seul.\n\nDe toute façon, nous sommes tous dépassés par les enjeux de ce conflit. Et il ne se résoudra pas en une journée...",
+					"fini": "Tu peux désormais reprendre le cours de tes aventures, peut-être retrouveras-tu Mandragore une prochaine fois sur l'île. Je pense que nous entendrons parler de lui tôt ou tard.\n\nJe n'ai pas grand chose à te donner, mais accepte ce livre, je n'ai pas trouvé de moyen de l'ouvrir mais je l'ai récupéré il y a bien longtemps lors de ma fuite de Nimbao, il appartenait à mon grand-père, il doit avoir beaucoup de valeur. Prends en grand soin.",
+					"fin": "Le Vénérable vous a remis un livre très ancien, il est écrit dessus le mot dictionnaire, mais il est verrouillé par un cadenas très complexe. Il semble impossible de l'ouvrir, pour le moment..."
+				},
+				"choice": {
+					"aide": "Je vous ai apporté l'antidote !",
+					"merci": "Je n'ai fait que mon devoir !",
+					"mandra": "Et Mandragore ?",
+					"fini": "Alors c'est vraiment fini ?",
+					"fin": "Merci ! Et à une prochaine fois..."
+				}
+			},
+			"broc_absent": {
+				"dialog": {
+					"begin": "Hum... Broc ne semble pas être à son atelier. Il a encore dû s'échouer quelque part dans DinoLand (et encore, avec de la chance !). Faudrait revenir un peu plus tard."
+				},
+				"choice": {}
+			},
+			"broc_workshop": {
+				"dialog": {
+					"begin": "Broc, inventeur content pour rien à votre service, qu'est-ce que je peux faire pour vous ?",
+					"missions": "",
+					"voyage": "Je suis la personne idéale pour ce genre de demande ! Voyez-vous même mon fidèle destrier \"Flying Broky 5\" qui attend patiemment son baptême de vol !",
+					"gloups": "Disons que les précédents Flying Brokys n'auront pas eu la chance de voler dans les nuages !",
+					"go": "De toute façon, c'est du satisfait ou remboursé ! Bon comme la traversée est gratuite, je rembourse rien, mais là n'est pas la question.\n\nIl me faudrait juste un moyen de lui insuffler la vie à cette pauvre bête. Il lui faudrait une énergie foudre, histoire de remplir ses batteries à fond !\n\nAprès, c'est quand vous voulez !",
+					"nrj": "Ok, avec ça ma petite colombe va voler autour du monde ! Quand tu seras prêt, n'hésite pas à venir me voir.",
+					"fin": "Broc attend le signal de départ pour partir à l'aventure. Il est encore temps de réfléchir à votre avenir...",
+					"tantpis": "Vous vous éloignez un peu déçu, il vous faut cette source d'énergie pour aller au-déla des nuages...",
+					"voyage2": "Tu veux faire un tour dans mon superbe Flying Broky 5 ? Suffit de demander !",
+					"depart_1": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! ............. Hein quoi? Non pas déjà ?!!! AAAAAHAHHHHHHHHHHH !!!!!!!!!",
+					"depart_2": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! ............. Ah je vois quelque chose qui apparait au travers de nuages ! Hein??? AAAAAHAHHHHHHHHHHH !!!!!!!!!",
+					"depart_3": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! ............. ??? Broc, vous aviez bien pensé à faire le plein hein ?.... AAAAAHAHHHHHHHHHHH !!!!!!!!!",
+					"depart_4": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! .............",
+					"depart_5": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! .............",
+					"noroute": "Il ne vaut peut-être mieux pas, la vie est précieuse, se jeter en l'air est tout de même déconseillé pour la santé..."
+				},
+				"choice": {
+					"missions": "Consulter la liste des Missions",
+					"voyage": "J'aimerais faire un voyage dans les nuages, on m'a dit que vous étiez l'homme de la situation...!",
+					"voyage2": "Vous pourriez m'envoyer sur Nimbao avec votre Flying Broky ?",
+					"gloups": "Son baptême ? Flying Broky ..... 5 !!?",
+					"go": "Ha, au moins on sait ce qu'on risque...",
+					"nrj": "Lui donner une énergie foudre.",
+					"tantpis": "Je reviendrai plus tard.",
+					"fin": "Merci beaucoup !",
+					"noroute": "Hum, à y réfléchir... non merci, je tiens à la vie !",
+					"depart_1": "Nimbao nous voilà !",
+					"depart_2": "Nimbao nous voilà !",
+					"depart_3": "Nimbao nous voilà !",
+					"depart_4": "Nimbao nous voilà !",
+					"depart_5": "Nimbao nous voilà !"
+				}
+			},
+			"broc_arrival": {
+				"dialog": {
+					"begin": "C'est ce qui s'appelle un voyage sans accros ! Quel talent, mon dieu quel talent ! .........Dis-moi c'est joli par ici, tu connais ?",
+					"wouhou": "Le moins qu'on puisse dire, c'est qu'on s'ennuie pas avec toi ! Je resterai dans le coin si tu as besoin de moi, n'hésite pas à me demander, mon Flying Broky peut encore faire beaucoup de voyage !",
+					"fin": "Il est temps d'explorer l'île céleste, quelles surprises vous attendent dans ce nouveau monde ?"
+				},
+				"choice": {
+					"wouhou": "C'est aussi la première fois que j'assiste à ce spectacle.",
+					"fin": "Merci !"
+				}
+			},
+			"broc_islandReturn": {
+				"dialog": {
+					"begin": "Salut l'ami ! Tu veux redescendre à la surface à bord de mon superbe Flying Broky ? Suffit de demander !",
+					"retour": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky est en vol, c'est parti !!!!! .............",
+					"noretour": "Broc reste là, il est visiblement en admiration devant le spectacle qu'offre la vue du haut de l'île céleste."
+				},
+				"choice": {
+					"retour": "Volontiers !",
+					"noretour": "Pas tout de suite."
+				}
+			},
+			"broc_crashWkk": {
+				"dialog": {
+					"begin": "Bon, on va dire que c'était un coup d'essai. Mais regarde le bon côté des choses.... ON EST VIVANT !",
+					"oups": "Il vous faut désormais retourner au sommet du mont Broky pour un nouvel essai... Peut-être aurez-vous plus de chance la prochaine fois..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashBslt": {
+				"dialog": {
+					"begin": "Bon, on va dire que c'était un coup d'essai. Mais regarde le bon côté des choses.... ON EST VIVANT !",
+					"oups": "Il vous faut désormais retourner au sommet du mont Broky pour un nouvel essai... Peut-être aurez vous plus de chance la prochaine fois..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashPort": {
+				"dialog": {
+					"begin": "Bon, on va dire que c'était un coup d'essai. Mais regarde le bon côté des choses.... ON EST VIVANT !\n\n.............\n\nTiens, c'est drôle d'avoir atterri là, comme si mon Flying Broky avait lu dans mon esprit... Allez, une petite pinte pour se donner du courage !",
+					"oups": "Il vous faut désormais retourner au sommet du mont Broky pour un nouvel essai... Peut-être aurez-vous plus de chance la prochaine fois..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"oldbot": {
+				"dialog": {
+					"begin": "Un vieux robot semble figé à jamais près d'une corne de la Tête de l'île. Personne ne sait depuis combien de siècle il est abandonné. Une chose est sûre, il a vu énormément de chose sur l'île depuis le temps, il saura sûrement être utile si on lui pose les bonnes questions.",
+					"bzi1": "Oui, il y a quelqu'un. Gziiii, Bonjour étranger....Bzziiiii...",
+					"gzi1": "Je ne suis pas un grille-pain, Gziii, je suis un robot, le modèle le plus récent... Bzoooooo... Bziiiii....",
+					"tzi1": "Ma tâche est d'apporter des renseignements Gziii, PSHHH....PAF aux personnes dans le besoin. Si vous avez une question, n'hésitez pas à me la poser. Attention toutefois, je ne réponds qu'aux questions bien précises. Gzzzziiiiiish....",
+					"gzu1": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter ?",
+					"bzi2": "Il fera beau sur toute la région Sud, plus froid dans le Nord-Ouest, nuageux en dessous. Comme d'habitude depuis que je suis là... Les températures.... JE NE SUIS PAS UNE STATION METEO ! Gziiiii....",
+					"gzi2": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi3": "Gzii, Bzii... Crash.... Effectivement j'ai vu passer quelqu'un, mais je ne saurais dire quand. Les siècles passés ici ont eu raison de mon horloge interne...",
+					"gzi3": "Gzii....Pshhhh...\n\nC'était un homme assez pressé visiblement, il était accompagné d'un dinoz gigantesque, ils se sont d'ailleurs séparés en arrivant sur l'île. Il a traversé le pont si vite, les gardes courraient dans tous les sens.\n\nDepuis la sécurité a été intensifiée, il est devenu beaucoup plus difficile de se déplacer sur l'île. Cela ne change rien pour moi de toute manière, personne ne vient jamais sur la Tête du dragon.",
+					"gzu3": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi4": "Gzii, Bzii... Crunch.... Grizorg est devenu Archidorogon depuis peu de temps, je crois que c'était il y a 3 jours... ou bien 30 ans.... 300 ans ? Je ne sais plus.",
+					"gzi4": "Gzii....Pshhhh...\n\nL'ancien Archidorogon était plutôt du genre tranquille, il gouvernait sereinement avec les membres du conseils des Dorogons. Il avait deux disciples à l'époque, ils venaient souvent méditer ou perfectionner leur art ici, l'un était Dorogon, l'autre humain. Ce genre d'entente ne pourrait plus avoir lieu de nos jours.\n\nLa disparition du vieil Archidorogon reste nimbée de mystère. Certains disent que son passage de vie à trépas ne s'est pas fait tout seul... Malheureusement, je n'en sais pas plus, après tout, je n'ai jamais bougé d'ici.\n\nGziii, PSHHH....PAF",
+					"gzu4": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi5": "Gzii, Bzii... Crunch....\n\nLes soldats de Grizorg montent la garde un peu partout sur l'île.\n\nIl est très difficile de se déplacer, heureusement, il existe un moyen. La seule manière que tu auras d'aller ailleurs sur Nimbao sera de t'infiltrer entre les postes de gardes !",
+					"gzi5": "Gzii....Pshhhh...\n\n////...Mode tutorial ON...00100011111001010 ////\n\nQuand tu voudras user de la commande *déplacer*, utilise à la place la commande *s'infiltrer* qui apparaîtra dans le menu de navigation.\n\n////...Mode tutorial OFF... 00100011111001010 ////\n\nGzii....Pshhhh...",
+					"gza5": "Tu devras ensuite te frayer un chemin sur la route qui mène vers l'endroit où tu veux aller.\n\nMais fait attention aux gardes, ils surveillent les environs, s'ils te trouvent, tu seras immédiatement conduit à l'entrée du passage.\n\nHeureusement, une fois l'infiltration réussie, tu ne devrais plus avoir de problème pour te déplacer d'un point à l'autre.\n\nGzii, Bzii... Crunch....",
+					"gzu5": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi9": "Gzii, Bzii... Crunch.... C'est normal...Bip... Les habitants de l'île parle une langue disparue à la surface. Il doit bien exister quelqu'un qui sache parler cette langue là d'où tu viens. Tu ferais mieux de suivre cette piste. Gzii....Pshhhh...",
+					"gzi9": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi6": "Gzii, Bzii... Crunch.... La montage sacrée ? Elle se trouve dans la partie blanche de l'île, il y fait tellement froid que personne ne va jamais là-bas, il me semble que l'ancien Archidorogon y avait établi un endroit où il conservait toutes les potions qu'il créait... Une sorte de grande chambre refrigérée...",
+					"gzi6": "Gzii....Pshhhh... Il existe un passage vers les plaines enneigées en passant par la porte de niveau supérieur. Tu trouveras sûrement un moyen d'y aller par cet endroit. Tu devras cependant passer par le bois givrés pour atteindre ton but, fais gaffe de ne pas geler sur place.",
+					"gzu6": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi7": "Gzii, Bzii... Crunch.... Je fonctionne à l'énergie solaire... Je suis un fruit de l'éconergie ! C'était très à la mode à l'époque... Je recharge mes piles en une journée, et je me décharge la nuit... Heureusement qu'il y a toujours du soleil à cette altitude, des fois, un nuage passe, et je m'arrête en pleine conv...... ..................ersation.",
+					"gzu7": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?",
+					"bzi8": "Gzii, Bzii... Crunch.... Le second niveau de l'île est réservé aux Dorogons. Leur ville n'est accessible que par cette porte. Ne peuvent passer que certains Arboris qui ont été choisis pour devenir le servant d'un Dorogon. Je ne connais malheureusement pas le moyen de passer par cette porte sans remplir cette condition.",
+					"gza8": "Il existe aussi un troisième niveau sur Nimbao, réservé à l'Archidorogon et sa garde. Le palais se tient au sommet de l'île. L'Archidorogon actuel ne reçoit de visites que sur certaines conditions très spéciales.",
+					"gzu8": "Le vieux robot se remet en pause, quelles réponses pourra-t-il vous apporter la prochaine fois ?"
+				},
+				"choice": {
+					"bzi1": "Il y a quelqu'un ?",
+					"bzi2": "Quel temps fera t'il demain ?",
+					"bzi3": "As-tu vu passer quelqu'un récemment ?",
+					"bzi4": "Depuis quand Grizorg est-il Archidorogon ?",
+					"bzi5": "Comment faire pour traverser l'île sans être bloqué ?",
+					"bzi9": "Je ne comprends pas le dialecte des habitants de Nimbao ?",
+					"bzi6": "Où se trouve la montagne sacrée ?",
+					"bzi7": "Tes piles ne sont jamais vides ?",
+					"bzi8": "Comment faire pour aller au 2ème niveau de l'île.",
+					"gzi1": "Ouah, un grille-pain qui parle !",
+					"tzi1": "Ha oui, ça se voit...",
+					"gzu1": "Je m'en souviendrai.",
+					"gzi2": "Ouah, désolé, je posais juste une question.",
+					"gzi3": "Tu peux m'en dire plus sur cette personne ?",
+					"gzu3": "Ce doit bien être Mandragore.",
+					"gzi4": "Que s'est il passé à ce moment là ?",
+					"gzu4": "Pourrait-il y avoir un rapport avec Mandragore ?",
+					"gzi5": "M'infiltrer ?",
+					"gza5": "Que va t'il m'arriver à ce moment là ?",
+					"gzu5": "Merci pour le coup de main !",
+					"gzi9": "Merci pour le coup de main !",
+					"gzi6": "Comment y aller ?",
+					"gzu6": "Je ferai attention, merci !",
+					"gzu7": "ha oui, j'ai remarqué.",
+					"gza8": "Je ne pourrai donc jamais y aller...",
+					"gzu8": "Tout ça semble hors d'atteinte."
+				}
+			},
+			"bridgeGuard": {
+				"dialog": {
+					"begin": "Bonjour à vous,\n\nJe m'appelle Boulo, pas facile de porter ce nom quand on passe sa vie à travailler !\n\nJe suis de garde depuis 10 ans, je commence à trouver le temps un peu long... J'espère que j'aurai bientôt un jour de congé !\n\nTout ça pour dire qu'étant le garde du pont, je dois empêcher quiconque de passer !",
+					"begin_arbori": "Cpokpvs b wpvt,\n\nKf n'bqqfmmf Cpvmp, qbt gbdjmf ef qpsufs df opn rvboe po qbttf tb wjf b usbwbjmmfs !\n\nKf tvjt ef hbsef efqvjt 10 bot, kf dpnnfodf b uspvwfs mf ufnqt vo qfv mpoh... K'ftqfsf rvf k'bvsbj cjfoupu vo kpvs ef dpohf !\n\nUpvu db qpvs ejsf rv'fubou mf hbsef ev qpou, kf epjt fnqfdifs rvjdporvf ef qbttfs !",
+					"oui": "Depuis que Mandragore est revenu sur l'île, tout le monde est sur le qui-vive, un couvre-feu est en place. Il est interdit de se déplacer sans autorisation. Enfin pour ce que ça change pour moi, je dois toujours monter la garde. Je m'ennuie, si seulement j'avais une occupation...",
+					"non": "Vous vous éloignez, visiblement ce garde ne tient pas à vous arrêter. Mais il vous empêche cependant de continuer votre chemin...",
+					"non2": "Vous vous éloignez, visiblement ce garde ne tient pas à vous arrêter. Mais il vous empêche cependant de continuer votre chemin...",
+					"mot": "Il a compris ce que vous avez dit, mais ne sais quoi vous répondre... Visiblement, ce mot n'éveille rien en lui."
+				},
+				"choice": {
+					"non": "Je ne comprends pas...",
+					"non2": "?",
+					"oui": "Vous n'avez laissé passer personne ?",
+					"mot": "vcbdr QpObmc ?"
+				}
+			},
+			"cityGuard": {
+				"dialog": {
+					"begin": "Bonjour à vous,\n\nJe m'appelle Boulo, pas facile de porter ce nom quand on passe sa vie à travailler !\n\nJe suis de garde depuis 10 ans, je commence à trouver le temps un peu long... J'espère que j'aurai bientôt un jour de congé !\n\nTout ça pour dire qu'étant le garde du pont, je dois empêcher quiconque de passer !",
+					"begin_arbori": "Cpokpvs b wpvt,\n\nKf n'bqqfmmf Cpvmp, qbt gbdjmf ef qpsufs df opn rvboe po qbttf tb wjf b usbwbjmmfs !\n\nKf tvjt ef hbsef efqvjt 10 bot, kf dpnnfodf b uspvwfs mf ufnqt vo qfv mpoh... K'ftqfsf rvf k'bvsbj cjfoupu vo kpvs ef dpohf !\n\nUpvu db qpvs ejsf rv'fubou mf hbsef ev qpou, kf epjt fnqfdifs rvjdporvf ef qbttfs !",
+					"non": "Vous vous éloignez, visiblement ce garde ne tient pas à vous arrêter. Mais il vous empêche cependant de continuer votre chemin..."
+				},
+				"choice": {
+					"non": "Je ne peux donc plus passer..."
+				}
+			},
+			"chenFirst": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin, Ma boutique devrait bientôt ouvrir, il ne me manque que quelques ingrédients.",
+					"begin_arbori": "Cpokpvs wpzbhfvs. Kf dsff fu wfoet eft pckfut vujmft qpvs dpncbuusf mft opncsfvy npotusft rvf uv dspjtfsbt tvs upo difnjo, Nb cpvujrvf efwsbju cjfoupu pvwsjs, jm of nf nborvf rvf rvfmrvft johsfejfout.",
+					"non": "Vous vous éloignez, difficile d'établir le dialogue dans ces conditions...",
+					"non2": "Vous vous éloignez, difficile d'établir le dialogue dans ces conditions..."
+				},
+				"choice": {
+					"non": "Je ne comprends pas...",
+					"non2": "Je ne comprends vraiment pas..."
+				}
+			},
+			"chenWord": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin, Ma boutique devrait bientôt ouvrir, il ne me manque que quelques ingrédients.",
+					"begin_arbori": "Cpokpvs wpzbhfvs. Kf dsff fu wfoet eft pckfut vujmft qpvs dpncbuusf mft opncsfvy npotusft rvf uv dspjtfsbt tvs upo difnjo, Nb cpvujrvf efwsbju cjfoupu pvwsjs, jm of nf nborvf rvf rvfmrvft johsfejfout.",
+					"non": "Vous vous éloignez, difficile d'établir le dialogue dans ces conditions...",
+					"mot": "...........!!!\n\nVous venez de dire \"Petit dragon\" en Arboris ? Vous connaissez le petit-fils de l'Archidorogon ?\n\nMon père était au service de l'ancien Archidorogon, en qualité de grand prêtre, je les voyais souvent, leur disparition m'a bien attristée. Je suis ce que l'on appelle une sybille. Je suis une sorte de médecin si vous voulez. J'aide les personnes en difficulté qui croisent mon chemin.",
+					"vener": "Ainsi donc, il a besoin d'aide. Je connais le responsable. Morg est un des plus puissants soldats Dorogon de Grizorg, il utilise un poison tiré d'une plante extrémement vénéneuse que l'on ne trouve qu'ici.\n\nMalheureusement, seul l'Archidorogon possède le remède capable de le soigner.\n\nVotre seule chance est de trouver l'accès au laboratoire de l'ancien Archidorogon, il avait pour habitude de confectionner des potions capables de guérir n'importe quelles maladies, je m'exerce moi-même dans cet art, sans atteindre son talent.",
+					"ou": "Il existe une montagne à l'autre extrémité de l'île appelée le mont sacré d'Everouest, le vieil Archidorogon avait pour habitude d'aller braver le froid pour expérimenter ses nouvelles recettes.\n\nIl disait que la température avait des vertus de conservation très utile.\n\nJe n'ai malheureusement pas la possibilité d'y aller, donc je ne pourrais jamais le savoir...",
+					"fin": "Vous vous éloignez, qui pourrait vous renseigner sur le chemin à prendre pour aller là-bas ?"
+				},
+				"choice": {
+					"non": "Je ne comprends toujours pas...",
+					"mot": "vcbdr QpObmc ?",
+					"vener": "(Lui raconter toute l'histoire)",
+					"ou": "Où se trouve ce laboratoire ?",
+					"fin": "Merci !"
+				}
+			},
+			"chenWait": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin.\n\nMa boutique devrait bientôt ouvrir, il ne me manque que quelques ingrédients."
+				},
+				"choice": {}
+			},
+			"chenShop": {
+				"dialog": {
+					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin.\n\nMa boutique vient d'ouvrir, tu peux y jeter un coup d'oeil ! Je suis sûre que tu trouveras quelque chose d'utile.",
+					"missions": ""
+				},
+				"choice": {
+					"missions": "Consulter la liste des Missions"
+				}
+			}
 		}
 	},
 	"missions": {
@@ -8095,6 +8717,303 @@
 				"angel": "Potion d'Ange",
 				"end": "Félicitations ! Tu as su te servir correctement de la boutique, elle est accessible à n'importe quel endroit du jeu, n'hésite pas à l'utiliser en cas de besoin !"
 			}
+		},
+		"broc": {
+			"npc": {
+				"collector": "Ramasseur d'algues",
+				"extremeFisher": "Pêcheur de l'extrême",
+				"seyche": "Madame Seyche",
+				"antiqueDealer": "Brocanteur",
+				"fisher": "Pécheur",
+				"manager": "Responsable",
+				"breeder": "Eleveur",
+				"breederGagged": "Elef'eur",
+				"smith": "Forgeron"
+			},
+			"bcasse": {
+				"name": "Explosion de boulons",
+				"begin": "Bon, je n'ai peut être pas encore trouvé les bons réglages...<br>Je travaille sur un nouveau moteur à haut rendement pour les prochaines générations de Flying Brocky mais j'ai encore des problèmes de dosage.<br>Il faudrait que tu me retrouves des pièces qui se sont éparpillées un peu partout après l'explosion :<br>• « Mon volant »<br>• « La courroie »<br>• « Deux pistons »<br>• « Le ventilateur »<br>• « La vanne EGR »",
+				"end": "Fantastique, tu as réussi à retrouver tous les composants manquants. C'est que tu ferais un bon chercheur d'or toi, Hahahaha.",
+				"baobob": {
+					"text": "Si j'ai vu passer un objet volant dans le ciel récemment ? Oui, tu le trouveras derrière la maison. Si seulement Broc pouvait arrêter ses expérimentations, c'est que j'ai le sommeil léger, alors avec toutes ces explosions au beau milieu de la nuit... je commence à avoir une cerne sous l'oeil !"
+				},
+				"helm": {
+					"name": "Prendre le volant",
+					"text": "Et voilà un premier objet retrouvé. D'après M. Bao, il y en a un autre qui serait tombé en face de chez lui, du côté du Dôme Soulaflotte."
+				},
+				"belt": {
+					"name": "Ramasser la courroie",
+					"begin": "Alors que vous vous baissez pour ramasser la courroie, un groupe en embuscade se jette sur vous ! Ils se sont servis de cette courroie pour vous tendre un piège !",
+					"win": "Ouf, c'était moins une ! Etait-ce Broc qui était visé par ce groupe de brigands marins ?"
+				},
+				"beltTake": {
+					"name": "Ramasser la courroie",
+					"text": "Argh, elle est pleine d'Algue. Dire que les Atlantes utilisaient cette algue comme base de leur alimentation. Les pauvres !"
+				},
+				"collector": {
+					"text": "Ah si j'm'en rappelle !! Deux pistons qui t'sortent du ciel comme ça, on peut pas dire qu'c'est courant.<br>C'est qu'c'à a fait un gros trous comme ça, mais le sable et l'eau ont rempli l'trou aussitôt. C'qu'il va falloir creuser profond maintenant, Diou !"
+				},
+				"dig1": {
+					"name": "Creuser",
+					"text": "Après plusieurs essais, rien. Peut-être n'avez vous pas creusé assez profond ?"
+				},
+				"dig2": {
+					"name": "Creuser",
+					"text": "Vous êtes pourtant bien aux points d'impacts estimés par le ramasseur d'algues, mais toujours rien, est-t'il sûr qu'ils sont tombés là ? A moins que oui... bien sûr !"
+				},
+				"collector2": {
+					"text": "Didiou, mais c'vrai ça. Les objets sont tombés avec un angle important, c'qu'ils doivent être décalés par rapport au point d'impact tes objets."
+				},
+				"dig3": {
+					"name": "Creuser",
+					"text": "En estimant l'angle d'impact vous creusez à quelques mètres du point d'impact et, Bingo ! Votre pelle rencontre un objet métallique, les deux pistons sont là, juste un peu rouillés par le sel."
+				},
+				"fisher": {
+					"text": "Un ventilateur que vous dîtes ? Ouep, c'est justement ce que je viens de remonter ce matin ... Bein oui que je suis déçu, moi qui pensais avoir affaire à une nouvelle espèce de monstre, avoir de quoi raconter aux donzelles ce soir, de quoi j'ai l'air avec un ventilateur. Bien sur que tu peux le prendre, j'ai pas vraiment besoin de ça pour prendre des vents de toute façon."
+				},
+				"broc": {
+					"text": "Tu ne trouves pas la vanne EGR ? Oh tu sais quoi, après réflexion je crois bien qu'elle servait à rien cette foutue vanne, mais je trouvais ça joli Huhuhu.<br><em>« pfffffff »</em>"
+				}
+			},
+			"bchaud": {
+				"name": "Invention à chaud",
+				"begin": "La vie d'inventeur est difficile. A chaque nouvelle invention, je suis plongé dans mes idées à tel point que j'en oublie de manger et je n'ai jamais le temps de me délecter d'un bon plat chaud. C'est pas bon pour la digestion, et je suis sûr que je peux me fabriquer quelque chose. Pour ça, il faudrait que tu me trouves :<br>• « des plaques de matériau non conducteur »<br>• « des boulons »<br>• « une batterie »<br>• « un moteur rotatif pour faire tourner mon plat »",
+				"end": "Ah voilà qui est parfait. Me voilà enfin en mesure de me réchauffer mes plats. Pour te récompenser, prends donc ces quelques pièces !",
+				"search": {
+					"name": "A la recherche de matériau",
+					"text": "Après avoir demandé à quelques personnes ici et là, on vous dirige vers une salle derrière l'Université.<br>Vous ne savez que penser... Des montagnes de fils, de livres, de fioles, le tout disposé de manière tout à fait chaotique.<br>Il va vous falloir du temps pour trouver les pièces qu'il vous faut."
+				},
+				"found": {
+					"name": "Les voilà",
+					"text": "Et voilà 4 belles plaques d'un métal non conducteur, quelque chose d'assez rare parait-t'il."
+				},
+				"seyche": {
+					"text": "Ooooohhhh bonjour mon petit, cela faisait longtemps. Commmeeennnnnnttt ? Si j'ai un vieux Tourne Disque ? En effet, j'en ai un qui ne me sert plus. Ahh mon petit, si tu avais pu écouter Luigi Marrant au piano.. c'etait si beau. Naaaa... Nanana..NANA NA...<br><em>«fuuuuiiiiiir !!! vite !!!»</em>"
+				},
+				"turntable": {
+					"name": "Prendre le tourne disque",
+					"text": "Vous récupérez cette vieille chose dont vous ne connaissez pas la vraie utilité, peut-être une de ces machines pour communiquer avec les intra-terrestres ?"
+				},
+				"battery": {
+					"name": "Acheter une batterie",
+					"text": "Ah ... le marché ! Lieu de discussions au milieu des douces odeurs des épices et autres ingrédients rares, ces discussions animées entre personnes cultivées. Tiens, vous apercevez au loin l'objet tant recherché !"
+				},
+				"antique": {
+					"text": "<em>«Tiens fiston, regarde comment on fait pour embobiner un client.»</em><br>[Bonjour monsieur.<br>Comment ? vous souhaitez acquérir cette sublime batterie ! Comme je vous comprends, mais vous voyez, je l'ai déjà promise à un client un peu avant vous. Je lui ai mise de côté et ce ne serai pas très bien de vous la céder.]<br>[Bien que ... vous voyez, j'ai des enfants à nourrir et ce client ne m'a pas versé d'accompte, donc... si vous me faites une offre plus intéressante que lui, vous la céder serait justifié.<br>A vous de voir, il me la prend pour 1.000 pièces d'or, donc si vous m'en offrez ... disons <strong>1.500 pièces d'or</strong>, elle est à vous !]"
+				},
+				"deal": {
+					"name": "Marché conclu",
+					"text": "C'est la première fois que vous avez affaire à un brocanteur, et vous avez le sentiment de vous être fait arnaquer cette fois-ci. Leçon prise pour la prochaine fois !"
+				},
+				"bolts": {
+					"name": "Récuperer des boulons",
+					"text": "Et voilà de quoi commencer l'assemblage des pièces."
+				}
+			},
+			"trapkg": {
+				"name": "Piège à Korgons grognons",
+				"begin": "Dian Korgsey est une grande femme, elle fait beaucoup pour la Jungle de Grumhel, mais ces derniers temps les Korgons du Sud lui posent de plus en plus de problèmes.<br>Elle m'a donc demandé si je peux construire un piège suffisamment habile pour capturer un de ces Korgons afin qu'elle puisse l'étudier et comprendre d'où vient cette agressivité.<br>En ce moment, je suis totalement pris par mon flying Brocky, mais avec ton aide nous allons lui fabriquer un piège pas piqué des hannetons !",
+				"end": "Vous avez réussi à impressionner Broc, ce qui n'est pas rien.<br>Pour le moment la récompense peut sembler un peu maigre, mais qui sait, peut être qu'aider ce génie un peu pingre pourra vous rapporter !",
+				"plan": {
+					"name": "Examiner le plan de Broc",
+					"text": "La Jungle de Grumhel est un endroit assez sombre, la vue des Korgons y est donc assez faible.<br>Ce qu'il nous faut, c'est quelque chose de très fin pour que ce soit invisible et en même temps très résistant pour retenir un Korgon lancé.<br>Je ne sais pas vraiment ce qui pourrait faire l'affaire, mais je suis sûr que tu seras inspiré !"
+				},
+				"joveboze": {
+					"text": "Ol'a el chti ga ! Té vi 'cor laté du viou Rasca ?<br>Ké, té vu ma fil dé pech' ? Y c'men j'y fé moé por grailler si ti m'prend mo fil ?<br>Y mé si tu laté du Pouascail' pour le mois entier, jé te don mi fil chti maître !"
+				},
+				"joveboze2": {
+					"text": "A ca c'té d'la pêche où j'y connai rien.<br>Ti vla le fil, m'en vais f're graillé cte marmaille."
+				},
+				"thread": {
+					"name": "Prendre le fil",
+					"text": "Vous récupérez une grosse bobine de fil de pêche. Les pêcheurs du coin s'en servent pour attraper du Rascaphandre, donc il ne doit pas y avoir de soucis côté résistance."
+				},
+				"broc1": {
+					"text": "Ah, du fil de pêche, voilà une brillante idée pleine de bon sens mon jeune ami !<br>Bon maintenant que nous avons de quoi le faire tomber, il nous faut quelque chose pour l'immobiliser.<br>J'ai mémoire que le venin du Cobra du Grand Tout Chaud mélangé aux Racines de Figonicia est un paralysant puissant pour les Korgons.<br>Dépêches-toi, Dian m'a envoyé une Fauve-Souris me disant que la pleine lune est proche, et c'est la période où les Korgons du Sud sèment la pagaille dans la Forêt."
+				},
+				"venom": {
+					"name": "Récolter tout le venin",
+					"text": "Bravo, voilà qui devrait calmer ce Korgon !<br>Vous auriez bien proposé un autre plan consistant à l'assomer avec un gros coup sur la tête, mais vous êtes très curieux de voir si le piège de Broc va fonctionner."
+				},
+				"broc2": {
+					"text": "Et bien, on peut dire que tu es résistant mon jeune ami. Je crois que le piège est prêt maintenant. Tu ne m'en voudras pas si je te laisse le mettre en place au camp de Dian ? C'est que ce genre d'activité n'est plus vraiment de mon âge."
+				},
+				"dian1": {
+					"text": "Chhhuuuuut, ne faites pas de bruit malheureux .....<br>Ah, fantastique, c'est que je commençais à m'inquiéter, Broc semble totalement dépassé ces derniers temps, j'imagine qu'il est encore sur un de ses projets fous dont il a le secret...<br>Enfin... je te propose d'installer le piège dans la clairière derrière toi, et on va attendre derrière ce bosquet à l'odeur nauséabonde, le Korgon à un odorat très fin, l'odeur du bosquet va masquer notre propre odeur."
+				},
+				"wait": {
+					"name": "Attendre",
+					"text": "Vous attendez patiemment qu'un Korgon se fasse piéger, a moins qu'il y en ait un derrière vous ?"
+				},
+				"paralyze": {
+					"name": "Paralyser le Korgon",
+					"text": "<em>«Poc !»</em> Alors que vous somnoliez, un bruit de collision entre une cavité creuse et le sol attire votre attention. Il s'agit bien d'un Korgon qui vient de chuter <strong>lourdement</strong> la tête la première après s'être pris les pieds dans le fil de pêche. Vous lui sautez dessus et lui injectez le venin derrière l'oreille sur recommandation de Dian. L'effet est immédiat, le Korgon se détend et se met à ronfler lourdement."
+				},
+				"dian2": {
+					"text": "Fantastique, ce Broc est un génie.... Ah oui, mais toi aussi tu es un valeureux Maître Dinoz !<br>Je n'ai plus qu'à le ramener au camp maintenant.<br>Hummmf ... Hummf ... !!! Ah mais c'est qu'il est imposant le petit père, tu veux bien m'aider ?"
+				},
+				"carry": {
+					"name": "Transporter le korgon",
+					"text": "Vous transportez le Korgon sous le bras en marchant en direction du camp.<br>Espérons que le ronflement assourdissant de ce Korgon n'alerte pas d'autres locataires de cette forêt, sûrement plus dangereux..."
+				},
+				"dian3": {
+					"text": "Je dois avouer que tu es très fort et ton Dinoz très valeureux. Je vous remercie de votre aide, je crois que j'aurai eu un peu de mal à le transporter toute seule.<br>L'essentiel est maintenant que j'ai de quoi pouvoir décrypter son comportement en l'observant. Peut-être que j'arriverai à comprendre d'où vient son traumatisme."
+				},
+				"broc3": {
+					"text": "Voilà un superbe piège à Korgons réalisé. Je savais que je pouvais compter sur toi mon jeune apprenti ... Ahahahaah, ne te vexe pas, <strong>Maître Dinoz</strong>."
+				},
+				"killFish": "Pirhanoz ou Kazkadine",
+				"killAnguil": "Anguilloz",
+				"killCobra": "Cobrasero",
+				"rasca": {
+					"name": "Combattre les Rascaphandres"
+				}
+			},
+			"leakjb": {
+				"name": "Fuite moteur",
+				"begin": "J'ai reçu une demande urgente ce matin de la part des pêcheurs du Port de Prêche, le moteur de leur bateau a une fuite qui leur faut vite colmater.",
+				"end": "Une nouvelle fois, Broc est impressionné par votre sens de l'initiative.<br>Vous venez peut-être de sauver la vie à ces marins, mais dommage que ce métier ne rapporte plus autant d'argent qu'il leur faudrait pour vivre correctement, cela les obligent à prendre de plus en plus de risques...<br>Broc et les pêcheurs tiennent malgré tout à vous récompenser à hauteur de leur moyens.",
+				"fisher1": {
+					"text": "B'jour petio !<br>C'est Broc qui t'envoie ? Mouais ... J'le reconnais bien là, envoyer un jeunot au casse pipe pour le tester...<br>Sais-tu au moins où tu as mis les petons ? Huh, il semble qu'il t'a bien eu.<br>Là c'est la période aux espèces amphidromes, et crois moi, fait pas bon d'naviguer sur les courants, surtout la nuit.<br>Le bateau lui est HS, et j'vois pas c'ment un marmot va les sortir de là, 'enfin, allons-y tu sembles être motivé."
+				},
+				"inspect": {
+					"name": "Inspecter le bateau",
+					"text": "Le moteur perd de l'huile, une belle fissure est visible sur le compartiment à huile moteur. Il suffirait simplement de la colmater et de faire le plein, mais le moteur semble être fait dans un métal étrange."
+				},
+				"fisher2": {
+					"text": "C'qu'il faudrait pas trop traîner par ici la nuit l'marmot. Beaucoup de marins ont cru voir des monstres dans l'eau avant d'entrer en collision avec un énorme rocher qui a cassé le moteur."
+				},
+				"broc1": {
+					"text": "Une fuite dans le compartiment à Huile ? Voilà qui tombe fort mal. J'ai grande habitude de ces problèmes avec la série des Flying Broky, mais en ce moment, j'ai épuise mon stock d'oxycombustibles.<br>C'est problématique, essaie toujours de chercher une solution de ton côté, il faut pas que leur bateau reste trop longtemps à cet endroit."
+				},
+				"manager": {
+					"text": "Comment ça : \"une garantie sur nos produits\" ? Ahahahah, kuf kuf, voyons monsieur, pourquoi proposer une garantie alors que notre Forge produit un alliage incassable !! Rhoho ohohoh, il est pas né celui qui viendra briser un de nos moteurs.<br>Hum ..hein ? , kuf kuf, quoi ?!! Mais c'est impossible, aucun récif, kuf kuf, aucun animal marin connu ne peut mettre à mal la ductilité de notre alliage à ce point ! C'est I.M.P.O.S.S.I.B.L.E !<br>Enfin, si vous voulez qu'on vous répare votre fissure imaginaire, kuf kuf, oui, il faudra bien nous amener la pièce ici."
+				},
+				"broc2": {
+					"text": "Ah c'est une très bonne idée que d'être allé voir aux forges ! Et que t'ont ils dit ?<br>....<br>D'accord. .. Hum... cela est étrange car, en effet, je n'ai pas connaissance d'objets pouvant abîmer l'alliage de nos forges. Mais il existe des légendes sur un animal marin \"surnaturel\", qu'ils nomment Nessie, beaucoup de pêcheurs racontent des histoires à ce sujet à la taverne... mais ils sont trop bourrés à chaque fois, on a jamais la même version, ahahahah. Hum, bref !<br>Il ne reste plus qu'à tester une expérience de mon grand père Mac, colmater la fissure avec un oeuf. C'est une technique utilisée par nos anciens, mais je ne l'ai jamais expérimenté personnellement. Mais je ne vois plus que ça, vu l'urgence de la situation. Il te faut donc obtenir quelques oeufs bien frais !"
+				},
+				"breeder": {
+					"text": "Bonjour, bonjour jeune maître Dinoz. As-tu déjà pensé à nourrir tes Dinoz aux bonnes protéïnes bio des oeufs de Coqdur ? Cela garantit une alimentation équilibrée, avec un apport protéïnique adapté qui rendra le poil de tes Dinoz aussi luisants qu'une carapace de Feross, l'oeil aussi vif et espiègle qu'une Fauve-Souris et ....<br>... Ah ... oui... ok ok d'accord... Je me tais... Vous voulez ?<br>Vous voulez des oeufs, frais ??! mais vous frappez à la bonne porte, avec mes oeufs, plus jamais vos Dinoz ne seront malheureux, leur endurance sera l'alliée de leur puissance, les oeufs bio, les oeufs qu'il vous faut !"
+				},
+				"silence": {
+					"name": "Faire taire l'éleveur",
+					"text": "Voilà qui devrait peut-être l'aider à se concentrer."
+				},
+				"breeder2": {
+					"text": "Hum'f, mais f'é qu'il fape fort... On m'a touv'ours dit que j'parle f'trop.<br>F'oilà tes z'oeufs, f'a te fera 1.500 f'ièces d'or, mais comme je t'appréf'ie, je te fais un prix, 1.000, un prix d'ami, si tu pars vite d'ifi."
+				},
+				"repair": {
+					"name": "Réparer",
+					"text": "Sans trop y croire, et malgré les railleries de vos nouveaux copains pêcheurs, vous disposez les oeufs cassés sur la fissure. En quelques minutes la chaleur du moteur et du soleil finissent par créer une fine couche obstruant la fissure. Vous tentez de mettre à nouveau de l'huile, et ... miracle, plus de fuite ! Grand-père Mac disait donc vrai, on a réussir à colmater une fuite avec des oeufs ...<br>Les pêcheurs peuvent maintenant remettre Gyver, leur bateau, à l'eau pour rentrer au plus vite au Port de Prêche."
+				},
+				"eggs": {
+					"name": "Payer les œufs"
+				}
+			},
+			"airpur": {
+				"name": "Analyse sanguinaire",
+				"begin": "Lors de ma dernière expédition dans la Forêt de Grumhel pour rendre visite à Dian, elle m'a fait part de son besoin d'analyser les données récupérées sur le Korgon piégé. Il faut donc aller chercher les échantillons et les faire analyser aux scientifiques de l'Université.",
+				"end": "La ligue des Korgons extraordinaires vous remercie de votre aide et votre discretion qui n'a pas mis à mal la réputation des Korgons, elle vous fait parvenir une jolie récompense.",
+				"dian1": {
+					"text": "Bonjour, tu viens chercher mes échantillons ? Je te remercie, je ne suis pas experte mais je commence à penser qu'il y a un problème environnemental autours de l'augmentation de l'agressivité des Korgons. Ces belles créatures ne sont pas méchantes en temps .... AHHHHHHAAAH"
+				},
+				"defend": {
+					"name": "Défendre le camp"
+				},
+				"dian2": {
+					"text": "Nom d'un Korgon, mais ça c'est pas .... ce n'est pas...normal.<br>Il faut se dépêcher de comprendre ce qui se passe ... Amène vite ces analyses à l'Université veux-tu ?<br>Et... si tu as le temps, si tu pouvais faire peur aux korgons qui trainent autours du camp ?"
+				},
+				"eugene1": {
+					"text": "Bonjour le jeunot, alors comment va la vie de grand aventurier ? Ah si seulement j'avais encore ton âge...<br>Oh mais qu'amènes-tu, des échantillons de Korgon ? Cela fait bien longtemps qu'jai pas eu l'occasion d'approcher ces bébètes.<br>Il faut une analyse complète dis-tu ? Je vais voir ce que je peux faire, mais je ne sais pas encore si nos machines sont assez précises."
+				},
+				"wait1": {
+					"name": "Attendre",
+					"text": "Vous attendez que le professeur réalise l'analyse."
+				},
+				"eugene2": {
+					"text": "C'est bien ce que je craignais, mes appareils ne sont pas adaptés pour les analyses de ce genre. Mon spectromémètre de masse a du mal à comptabiliser les massifs isotopiques, il faudrait augmenter la gamme de notre appareil. Et je ne sais pas qui serait en mesure de faire ceci."
+				},
+				"broc1": {
+					"text": "Hein quoi ? Ah mais oui ça doit être possible... ça doit venir d'un manque d'énergie cinétique des lélectrons, ca semble évident. Maintenant comment booster ceci... bonne question gaston !<br>Hummm....<br><em>(Il se met à parler tout seul... De toute façon vous ne compreniez déjà rien avant, autant aller profiter de la vue)</em>"
+				},
+				"wait2": {
+					"name": "Attendre",
+					"text": "Vous attendez que Broc trouve ce qu'il semble chercher désespérement dans son atelier."
+				},
+				"broc2": {
+					"text": "VOOIILLAAA, je l'ai retrouvée !!!....<br><em>(«Mais... de quoi il parle ?!»)</em><br>C'est une lentille extrêmement rare, je l'avais reçue en échange d'un service il y a des années.. Pour un mec plutôt étrange d'ailleurs, enfin bref, la voici. Sa finesse et sa pureté en font une lentille plan convexe convergente parfaite pour le spectromémètre de l'Université. Cela va bien booster leur bidule, ça va fumer chez les lélectrons Ahahahahah!"
+				},
+				"lens": {
+					"name": "Prendre la lentille",
+					"text": "Vous récupérez cette fameuse lentille.<br>Elle semble très fragile, il ne faudrait pas se prendre de gros coups sur le retour, elle pourrait facilement se briser."
+				},
+				"give": {
+					"name": "Donner la lentille",
+					"text": "Vous donnez la lentille au professeur, en espérant que lui comprenne à quoi ça pourra servir.<br>Il va lui falloir un peu de temps pour la monter et faire de nouveaux tests, alors attendons..."
+				},
+				"eugene3": {
+					"text": "Aaah ce Broc est incroyable, cette lentille est fantastique !!! Une vraie beauté, parfaite !<br>Heureusement que nous l'avons dans tous les cas, les analyses ne sont pas bonnes du tout.<br>Elles montrent une trop grande quantité de CO2, ce qui est vraiment inquiétant pour un animal vivant dans une forêt.<br>C'est bien environnemental, la mauvaise qualité de l'air fait que les Korgons deviennent plus irritables et par conséquent agressifs."
+				},
+				"watch": {
+					"name": "Surveiller les lieux",
+					"text": "Vous surveillez les lieux, une intuition vous fait dire que la forêt ne peut devenir malade sans raison...<br>Le voilà !"
+				},
+				"cervel": {
+					"name": "Attaquer",
+					"begin": "Mais... qui es-tu ? Tu ne devrais pas être là, je ne vais pas te laisser compromettre mes plans, non je ne peux pas, tu ne me laisses pas le choix ... YiiiiPaaaa !!",
+					"win": "Vous avez vaincu Cervelah l'empoisonneur, mais pourquoi cheche t'il à empoisonner le fleuve et rendre malade la forêt et ses habitants ?"
+				},
+				"killKorgon": "Korgon"
+			},
+			"suppel": {
+				"name": "Appel à la pelle",
+				"begin": "Mon voisin le mineur coralien commence à en avoir marre de perdre les Corail Awards, il passe plus de temps à réparer son matériel qui se brise sur le corail qu'à s'entrainer. Il me demande donc de lui trouver une solution pour renforcer son matériel.",
+				"end": "Vous avez brillament répondu au besoin du mineur coralien, celui ci précise qu'il vous dédiera sa victoire aux Corail Awards.<br>Pour vous remercier, il vous lègue une superbe pelle à la structure renforcée. Cette dernière ne se cassera pas systématiquement après chaque usage, mais c'est sans garantie non plus. Le mineur pourra toujours vous la réparer en cas de besoin.",
+				"miner": {
+					"text": "Hey comment tu vas ? Alors cette pelle, toujours en 2 morceaux hein ... Me le fais pas dire, c'est pas du matos pour des gars costauds comme nous.<br>Au corail Awards ce sont des pros, ils ont du vrai matos eux au moins. Comment voulez-vous que je j'améliore mon arrachée si je ne lève qu'une moitiée de pioche à chaque fois...<br>Tu vas t'en occuper avec Broc ? Ah mais voilà une bonne nouvelle, toi tu me comprends, tu peux pas me laisser comme ça et risquer de me faire ridiculiser par M. Statane."
+				},
+				"pick1": {
+					"name": "Prendre la pioche",
+					"text": "Vous empruntez la pioche réalisée dans un alliage peu convaincant en effet."
+				},
+				"smith1": {
+					"text": "C'men ? Renforcer une pioch' ? Bah sur que j'peux faire, mais l'gars il a intérêt à être costaud ! Huhu<br>Mais faudrai que tu m'rendes un service en faisant fuir c'brigands, ils piquent toutes nos merguez, c'qu'on a rien à grailler nous après !"
+				},
+				"thieves": {
+					"name": "Effrayer les voleurs",
+					"win": "Voilà qui devrait les avoir fait fuir pour quelque temps. De toute façon maintenant, sans dents il sera plus difficile de manger des merguez."
+				},
+				"smith2": {
+					"text": "Ah tu es efficace comme maître Dinoz ! Et vl'a le résultat pour ta pioche. Mais j'te préviens, ça ressemble à une ancre de b'teau maintenant. Huhuhuhu."
+				},
+				"pick2": {
+					"name": "Prendre la pioche",
+					"text": "Huf.... !!! GGgggGGNNNGnnnnnnn!!! Huf Huf.... Impossible de la soulever, cet alliage est vraiment trop lourd, il est impossible de manier un tel attirail. Vous avez une idée, mais il va falloir trainer cette #%&!ù#%&! d'enclume avec vous maintenant."
+				},
+				"lava": {
+					"name": "Tremper la pioche dans la lave",
+					"text": "Tant bien que mal, vous arrivez à tremper la pioche dans la lave sans tomber sous le poids. Vous en ressortez une pioche amincie, rongée par la lave, mais encore en fusion, il faut trouver un catalyseur maintenant pour arrêter la réaction."
+				},
+				"spelele": {
+					"text": "S'il me reste du Mazotte liquide... mais c'est à dire... oui bien entendu, mais son usage est réservé à mes travaux scientifiques, cela ne s'utilise pas n'importe comment. C'est tout un savoir faire, une maîtrise totale du protocole de sécurité."
+				},
+				"show": {
+					"name": "Montrer la pioche",
+					"text": "<em>«Ahhhhaahhhhhhahhhhh»</em><br>Etrange, le spélélologue prend peur et part en glissant à toute vitesse au milieu d'une forêt de stalagmites.<br>Il ne doit plus être habitué à la chaleur ... A moins qu'il ait cru que vous le menaciez avec la pioche ?"
+				},
+				"nitro": {
+					"name": "Verser le Mazotte liquide",
+					"text": "Alors que vous versez le mazotte liquide sur la pioche toujours en fusion, une étrange fumée s'échappe dans un bruit de locomotive à vapeur. La fumée semble comme voler à la surface du sol, créant une couche de nuages à la surface de la grotte, c'est magnifique."
+				},
+				"pick3": {
+					"name": "Prendre la pioche",
+					"text": "Après que l'objet ait fini de produire des bruits étranges, tout redevient silencieux dans la grotte (mis à part le claquement de dents de notre ami scientifique). La pioche devant vous est toute luisante, d'une forme parfaite, comme réalisée dans un matériau futuriste. Vous vous preparez toutefois à devoir la soulever, allez on se motive, 1 ... 2.... et 3 ! <strong>VLOUM</strong>"
+				},
+				"standUp": {
+					"name": "Se relever",
+					"text": "Incroyable ! L'objet est tellement plus léger maintenant que vous êtes tombé à la renverse. Bon et bien, il ne vous reste plus qu'à le ramener au mineur."
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -8198,6 +9117,9 @@
 				"yakuziFinalWait": "Attends !",
 				"yakuziFinalHelp": "Nous allons t'aider !!!"
 			}
+		},
+		"nimbao": {
+			"name": "L'Île de Nimbao"
 		}
 	},
 	"reportModal": {
@@ -8467,5 +9389,77 @@
 		"actionUnavailable": "Une action reste indisponible : vérifiez les Dinoz du groupe.",
 		"irmaUsedOne": "Vous avez utilisé {count} potion d’Irma pour votre groupe de Dinoz.",
 		"irmaUsedMany": "Vous avez utilisé {count} potions d’Irma pour votre groupe de Dinoz."
+	},
+	"sneak": {
+		"title": "Infiltration",
+		"start": "S'infiltrer",
+		"intro": "Un seul Dinoz entre et cela compte comme son action : en groupe, seul le chef entre et les autres restent ici. Les gardes ne voient que devant eux : passez dans leur dos, cachez-vous dans les buissons et poussez les caisses pour leur boucher la vue. S'ils vous attrapent, il faudra combattre.",
+		"help": "Déplacez-vous avec les flèches du clavier ou en cliquant là où vous voulez aller. Atteignez le bord droit pour sortir.",
+		"loading": "Préparation du terrain…",
+		"sending": "Vérification du parcours…",
+		"back": "Retour au Dinoz",
+		"retry": "Réessayer",
+		"error": "Le parcours n'a pas pu être vérifié. Reprenez depuis le dernier point.",
+		"unavailable": "Aucune infiltration n'est disponible ici pour ce Dinoz.",
+		"names": {
+			"sneaka": "Première infiltration",
+			"sneakb": "Infiltration d'apprenti",
+			"sneakc": "Infiltration standard",
+			"sneakd": "Infiltration avancé",
+			"sneake": "Infiltration relevé",
+			"sneakf": "Infiltration corsé",
+			"sneakg": "Infiltration épicé",
+			"sneakh": "Infiltration de maître"
+		},
+		"messages": {
+			"sneaka": {
+				"success": "Vous avez réussi à traverser le pont en déjouant la sécurité en place, Bravo ! Il vous est désormais possible de traverser le pont en toute tranquillité.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Ouf, sauvé ! Faut vraiment faire gaffe, ils ont pas l'air malins ces gardes mais quand même !!",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakb": {
+				"success": "Vous avez réussi à éviter la sécurité en place, Bravo ! Vous pouvez désormais aller à la cité Arboris plus facilement.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakc": {
+				"success": "Vous avez réussi à traverser la cité, vous pouvez désormais vous déplacer plus facilement.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakd": {
+				"success": "Vous vous approchez du bord d'île, là où l'eau du lac céleste se diffusent dans l'atmosphère. Vous pourrez revenir ici sans problème désormais.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneake": {
+				"success": "Bravo, vous avez réussi votre infiltration. Maintenant vous pouvez profiter du paysage pour faire un peu de tourisme ...",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "L'endroit est rempli de gardes, mieux vaut fuir pour le moment.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakf": {
+				"success": "Vous avez trouvé le chemin menant vers les loitaines plaines enneigées. Vous pourrez y circuler librement désormais.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Mieux vaut continuer la route, il fait très froid par ici.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakg": {
+				"success": "Bravo, vous venez de traverser les plaines sans devenir congelé. Il vous faut maintenant traverser les bois givrés.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Un vent glacial souffle sur les plaines, mieux vaut ne pas rester planté là.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			},
+			"sneakh": {
+				"success": "La traversé des bois givrés fut difficile mais vous y êtes parvenu, il ne vous reste plus qu'à escalader le mont sacré.",
+				"fightStart": "Vous vous êtes fait repérer ! Il est interdit de circuler sur l'île, et les étrangers ne sont pas admis. Vous allez être chassé comme un malpropre !",
+				"fightWon": "Ces bois portent bien leur nom, si vous ne voulez pas rester congelé, il vaut mieux ne pas rester ici.",
+				"fightLost": "Vous échouez dans votre tentative d'évasion ... Reverrez vous un jour votre maman ? Personne ne le sait !"
+			}
+		}
 	}
 }

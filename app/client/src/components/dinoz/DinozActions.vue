@@ -1156,6 +1156,13 @@ export default defineComponent({
 						errorHandler.handle(e, this.$toast);
 					}
 					break;
+				case Action.SNEAK:
+					this.$router.push({
+						name: 'SneakPage',
+						params: { id: this.dinozId },
+						query: typeof action.prop === 'string' ? { sneak: action.prop } : {}
+					});
+					break;
 				case Action.CEF:
 					this.$router.push({
 						name: 'TrainingCenterPage',

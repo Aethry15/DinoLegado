@@ -2,6 +2,7 @@ import { archisageDialog } from './archisage.dialog.js';
 import { atlanteGuardDialog } from './atlanteGuard.dialog.js';
 import { baoBobDialog } from './baoBob.dialog.js';
 import { baoFanDialog } from './baoFan.dialog.js';
+import { brocDialog } from './broc.dialog.js';
 import {
 	clinicAnnaFinishedDialog,
 	clinicAnnaIntroDialog,
@@ -59,6 +60,7 @@ import {
 	monislMayincaDialog
 } from './monislResearch.dialog.js';
 import { monislWarDialogs } from './monislWar.dialog.js';
+import { nimbaoDialogs } from './nimbao.dialog.js';
 import { padamoineDialog } from './padamoine.dialog.js';
 import { papyJoeDialog } from './papy.dialog.js';
 import { professorEugeneDialog } from './prof.dialog.js';
@@ -155,6 +157,7 @@ export const dialogDefinitions = [
 	igorKabukiIngredientsDialog,
 	// Iles Atlantéinées
 	strangeHippoDialog,
+	brocDialog,
 	coralMinerDialog,
 	atlanteGuardDialog,
 	hydargolDialog,
@@ -203,5 +206,7 @@ export const dialogDefinitions = [
 	requestOfficeDialog,
 	yakuziTotemRewardDialog,
 	yakuziTotemWaitDialog,
-	yakuziTotemEggsDialog
+	yakuziTotemEggsDialog,
+	// Búsqueda de Nimbao, parte 1
+	...nimbaoDialogs
 ];

@@ -31,12 +31,10 @@
 								{{ $t('missions.rewardDisplay.gold', { value: $n(reward.value) }, reward.value) }}
 							</template>
 							<template v-else-if="reward.type === 'ITEM'">
-								<img
-									class="item"
-									:src="getImgURL('item', `item_${getItemImageKey(reward.itemKey)}`)"
-									alt=""
-								/>
-								<span>{{ getItemLabel(reward.itemKey) }} <span class="quantity">x {{ $n(reward.quantity) }}</span></span>
+								<img class="item" :src="getImgURL('item', `item_${getItemImageKey(reward.itemKey)}`)" alt="" />
+								<span
+									>{{ getItemLabel(reward.itemKey) }} <span class="quantity">x {{ $n(reward.quantity) }}</span></span
+								>
 							</template>
 							<template v-else-if="reward.type === 'COLLECTION'">
 								<img
@@ -47,7 +45,10 @@
 								{{ getCollectionLabel(reward.collectionKey) }}
 							</template>
 							<template v-else-if="reward.type === 'INGREDIENT'">
-								<span>{{ getIngredientLabel(reward.ingredientKey) }} <span class="quantity">x {{ $n(reward.quantity) }}</span></span>
+								<span
+									>{{ getIngredientLabel(reward.ingredientKey) }}
+									<span class="quantity">x {{ $n(reward.quantity) }}</span></span
+								>
 							</template>
 							<template v-else-if="reward.type === 'EFFECT'">
 								<img
@@ -117,6 +118,9 @@ export default defineComponent({
 		visibleRewards(): MissionReward[] {
 			return this.rewards.filter(reward => {
 				if (reward.type === 'EFFECT') return !reward.hiden;
+				// The original only listed what the Dino gains: a removed effect (the broken shovel swapped
+				// in suppel) is not a reward, and the Dino may not have even had it.
+				if (reward.type === 'REMOVE_EFFECT') return false;
 				if ('value' in reward) return reward.value > 0;
 				if ('quantity' in reward) return reward.quantity > 0;
 				return true;

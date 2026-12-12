@@ -92,7 +92,7 @@ const PUBLIC_FIGHT_FIELDS = [
 export function projectMtDungeonFightResult(result: FightResult): FightResult {
 	const visible = Object.fromEntries(PUBLIC_FIGHT_FIELDS.map(field => [field, result[field]])) as Omit<
 		FightResult,
-		'dungeonReturn'
+		'dungeonReturn' | 'sneakReturn'
 	>;
 	const context = result.dungeonReturn;
 	return {

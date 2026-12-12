@@ -1,0 +1,15 @@
+DinoLegado — Broc and Nimbao attribution
+
+Original DinoRPG story, dialogue, characters, infiltration layouts and artwork: Motion Twin.
+Historical archive: https://github.com/motion-twin/WebGamesArchives/tree/8b8e2f202e1fa8cdf1d96e4140dad0cba458054e/DinoRPG
+License for the material released under those terms: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Distribution sources recorded for this integration:
+- Dialogue and scenario data: Motion Twin's DinoRPG XML. Adapted to DinoLegado's dialogue, combat and scenario systems by Fabricio and the DinoLegado contributors.
+- Infiltration levels: original level data from the Infiltrations directory of Eternal Twin's dinorpg-extra. Converted to TypeScript level data. The accompanying tiles_sneak.png is unchanged.
+- NPC artwork: broc.swf, boulo.swf, chen.swf, mandragore.swf and oldbot.swf from the historical SWF collection in Eternal Twin's dinorpg-extra. Morg's portrait was converted from JPEG to WebP.
+
+Archive mirror: https://gitlab.com/eternaltwin/dinorpg/dinorpg-extra
+The adaptations of material licensed CC BY-NC-SA 4.0 are shared on the same terms. The notices and separate licenses of the application code still apply.
+DinoLegado is an independent noncommercial project. Motion Twin and Eternal Twin do not endorse this project.

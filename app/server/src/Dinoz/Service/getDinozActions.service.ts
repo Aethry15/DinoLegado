@@ -4,8 +4,8 @@ import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { MapZone } from '@dinorpg/core/models/enums/MapZone.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { ShopType } from '@dinorpg/core/models/enums/ShopType.js';
-import { isPepperMission } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import { isPepperMission } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import { MissionGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { DOJO_SCENARIO_KEY, DOJO_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/dojoScenario.js';
@@ -20,6 +20,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { actualPlace, getFollowableDinoz } from '@dinorpg/core/utils/dinozUtils.js';
 
 import { Dinoz, DinozConcentrationState, DinozSkills, DinozState, DinozStatus } from '../../../../prisma/index.js';
+import { isInChampionshipBattle } from '../../Clan/Service/clanBattle.service.js';
 import gameConfig from '../../config/game.config.js';
 import { listAvailableDialogs } from '../../Dialog/Service/dialog.service.js';
 import {
@@ -30,17 +31,17 @@ import {
 } from '../../Dungeon/Service/mtDungeonRuntime.service.js'; // STEP_20P_ORIGINAL_MT_ACTIONS
 import { getSpecificSecret } from '../../jobs/controller/getSpecificSecret.js';
 import { type DinozMissionState, resolveCurrentMission } from '../../Mission/Service/missionCurrent.service.js';
+import { npcMissionChestsAt } from '../../Mission/Service/npcMissionRewards.service.js';
 import { prisma } from '../../prisma.js';
 import { canAccessDemonShop } from '../../Shop/Service/demonShop.service.js';
+import { availableSneak } from '../../Sneak/Service/sneak.service.js';
 import { buildConditionContext, BuildConditionContextOptions } from '../../utils/conditions/buildConditionContext.js';
 import { checkCondition } from '../../utils/conditions/checkCondition.js';
-import { isInChampionshipBattle } from '../../Clan/Service/clanBattle.service.js';
 import { canFreezeDinozAction, canStartUnfreezingDinozAction } from '../../utils/dinoz/canFreezeDinozAction.js';
 import { canLevelUp, isAlive } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { type CompiledGatherData, getCompiledGather } from '../../utils/gather/gather.compiler.js';
 import { UserForConditionCheck } from '../../utils/user/userConditionCheck.js';
 import { getActiveDinozCount, getUserMaxDinoz } from '../Controller/getActiveDinoz.js';
-import { npcMissionChestsAt } from '../../Mission/Service/npcMissionRewards.service.js';
 
 type GatherEntry = CompiledGatherData;
 
@@ -575,6 +576,12 @@ export async function getAvailableActions(
 		if (isDojoUnlocked) {
 			pushUniqueAction(availableActions, actionList[Action.BUILD_DOJO]);
 		}
+	}
+	// Nimbao infiltration: the Dinoz alone or the leader of its group (it goes in alone), with its
+	// action left, or a run already started.
+	const sneak = await availableSneak(user.id, dinoz);
+	if (sneak && (sneak.running || dinoz.fight)) {
+		pushUniqueAction(availableActions, { ...actionList[Action.SNEAK], prop: sneak.sneak.key });
 	}
 	// The authoritative start endpoint resolves again under the gameplay lock.
 	if (dinoz.leaderId === null && dinoz.life > 0 && dinoz.state === null) {

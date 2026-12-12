@@ -1,5 +1,6 @@
 import type { MissionDefinition } from '../mission.js';
 import { baoBobMissions } from './baoBob.missions.js';
+import { brocMissions } from './broc.missions.js';
 import { dianKorgseyMissions } from './dianKorgsey.missions.js';
 import { elementalMasterMissions } from './elementalMaster.missions.js';
 import { forestGuardianMissions } from './forestGuardian.missions.js';
@@ -28,5 +29,6 @@ export const missionList: MissionDefinition[] = [
 	...requestOfficeMissions,
 	...guideMichelMissions,
 	...pepperMissions,
-	...infirmiereMissions
+	...infirmiereMissions,
+	...brocMissions
 ];

@@ -13,6 +13,8 @@ export async function getDinozGatherData(dinozId: number, userId: string) {
 			items: { select: { id: true, itemId: true, quantity: true } },
 			rewards: { select: { rewardId: true } },
 			ingredients: true,
+			// Needed by gather conditions such as the Nimbao laboratory: scenario(nimbao,41).
+			scenarios: { select: { scenarioKey: true, progression: true, tracking: true, updatedAt: true } },
 			//quests: { select: { questId: true, progression: true } },
 			ranking: { select: { dinozCount: true, points: true } },
 			dinoz: {

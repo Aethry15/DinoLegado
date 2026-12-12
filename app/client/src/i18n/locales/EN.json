@@ -3710,7 +3710,8 @@
 			"dungeon": "Check the current exploration state...",
 			"dungeon_status": "Your Dinoz is currently exploring an area...",
 			"npc_mission_chest": "Your account has completed all of {npc}'s missions! Open the chest to receive 300 Madam Irma's Potions.",
-			"demon_shop": "Browse the available demons and summon one with tickets."
+			"demon_shop": "Browse the available demons and summon one with tickets.",
+			"sneak": "Cross the area without being seen by Grizorg's guards."
 		},
 		"name": {
 			"fight": "Fight",
@@ -3756,7 +3757,8 @@
 			"dungeon_enter": "Enter",
 			"dungeon": "Check the Map",
 			"npc_mission_chest": "First-completion reward",
-			"demon_shop": "Demon Shop"
+			"demon_shop": "Demon Shop",
+			"sneak": "Infiltrate"
 		}
 	},
 	"fight": {
@@ -3913,7 +3915,11 @@
 			"pirao3": "Pirhan-os",
 			"garou2": "Werezore",
 			"amanp3": "Amenpenne",
-			"mimic3": "Mimic"
+			"mimic3": "Mimic",
+			"ksudbs": "Southern Korgon",
+			"lucet": "Lucette",
+			"vener3": "The Venerable",
+			"morg": "Morg"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -6108,6 +6114,622 @@
 					"no": "It's too expensive for me...sorry"
 				}
 			}
+		},
+		"broc": {
+			"name": "Broc",
+			"dialog": {
+				"begin": "Klutz, perpetually perplexed inventor, at your service,<br>what can I do for you?"
+			},
+			"choice": {
+				"missions": "Consult the list of missions"
+			}
+		},
+		"nimbao": {
+			"names": {
+				"strangeMan": "Eccentric man",
+				"baoBob": "Bao Bob",
+				"mandragore": "Mandragore",
+				"nurse": "Anna Tomie",
+				"baoFan": "Bao's Fan",
+				"tourist": "Toasted Tourist",
+				"venerable": "The Venerable",
+				"baoBabe": "Bao Babe",
+				"elMaster": "Elemental Master",
+				"morg": "Morg",
+				"pilier": "Barfly",
+				"unknown": "????",
+				"broc": "Klutz",
+				"oldbot": "Old Robot",
+				"soldier": "Grizorg's Soldier",
+				"chen": "Chen"
+			},
+			"port": {
+				"dialog": {
+					"begin": "...................",
+					"salut": "Hello there friend! Give me a ton of the finest fish so that I have something to snack on this week!",
+					"poisson": "Well, would you care to tell me what you're up to? You don't know who I am, do you? Maybe you'd prefer that I go fishing instead of you?",
+					"soleil": "You don't sell fish? What exactly ARE you doing here then?",
+					"suite": "Dinoz master you say... I see.........",
+					"qui": "....... I really must go and change my sunglasses...",
+					"bye": "The man has gone. Despite having a ton of fish on his back, he vanished pretty quickly.",
+					"quit": "You distance yourself from this suspicious character pronto..."
+				},
+				"choice": {
+					"salut": "Uh, hello?",
+					"quit": "Ignore him.",
+					"poisson": "I'm sorry?",
+					"soleil": "I'm not a fishmonger!",
+					"suite": "I am a Dinoz master!",
+					"qui": "But who are you?",
+					"bye": "Wait! You haven't answered my question!"
+				}
+			},
+			"meet": {
+				"dialog": {
+					"begin": "So, how the devil are you Bao? Guarding the hole isn't too difficult? Surely by now you must understand why I passed the job on to you, yes? HAHAHAHAHA!",
+					"quoi": "No, not really. The last time, when it was time to harvest my vegetables, the island was surrounded, which meant I had to clean everything afterwards... This dark world is really something, I now understand the value of Guardians...\n\nIn any case, I haven't seen you in some time, what brings you here?",
+					"mais": "I was getting seriously bored at home, so I decided to go and annoy my pandawak, have a bit of a chat, stretch my legs and do a bit of shopping...",
+					"ha": "Well I'm really glad you decided to stop by, I had thought that you were dead in fact, having not seen you in 10 years...",
+					"age": "HAHAHAHA, I think you're burying me a shade early youngster! After all, I'm only 115, and i've got some good years left in me yet!",
+					"bye": "It seems you have a visitor, I'll leave you to it... see you again in another 10 years... HAHAHAHAHAHAHA!",
+					"out": "The mysterious man disappears quickly. As Baobob looks at you, he seems slightly annoyed."
+				},
+				"choice": {
+					"quoi": "...........",
+					"mais": "(listen attentively)",
+					"ha": "(continue listening)",
+					"age": ".....",
+					"bye": "Uh, Excuse me?",
+					"out": "No, don't go!"
+				}
+			},
+			"bobHush": {
+				"dialog": {
+					"dsl": "You know, I haven't seen him in 10 years? I would have liked to speak to him for longer, but hey, nothing stops him...",
+					"grr": "....... I don't see who you're talking about, Anyway, I need to work on my vegetable plot now, see you later!",
+					"out": "Baobob has directed his attention elsewhere, it doesn't look like he's going to answer your questions..."
+				},
+				"choice": {
+					"dsl": "Sorry for interrupting your conversation, but who is that guy?",
+					"grr": "Ha! So you know who he is!",
+					"out": "I guess that's that then, nobody wants to answer me..."
+				}
+			},
+			"villaMan": {
+				"dialog": {
+					"begin": "I hate being followed like this! I am RETIRED, does nobody know what that means any more? It seems like nobody knows what it is... Look, I just don't want to be disturbed... Lucette! Show this unfortunate the way out.",
+					"fight": "This Dinoz seems invincible... as you lose consciousness you figure maybe it's best not to mess around with people like him..."
+				},
+				"choice": {
+					"fight": "Lucette? .....HAAA!"
+				}
+			},
+			"villaNurse": {
+				"dialog": {
+					"begin": "It looks like you need me. These first aid kits will surely help you make it through this...",
+					"aide": "Don't worry, everything is going to be alright...",
+					"fin": "It seems like someone is taking you somewhere. In any event, you are too weak to do anything about it..."
+				},
+				"choice": {
+					"aide": "Who is talking to me, I feel like I'm floating...",
+					"fin": "Who... Who am I?"
+				}
+			},
+			"dnvNurse": {
+				"dialog": {
+					"begin": "So, is that you back on your feet again? Stretched out half-dead on the beach? Funny way to spend your remaining days...",
+					"ouf": "So I take it you annoyed the old eccentric guy who lives in the villa? He's a fairly emotional character, he doesn't want to see anybody. It's not the first time I've found Dinoz Masters lying on the beach in agony...",
+					"peau": "No, despite the fact that we have the same skin colour, he doesn't come from Caushemesh.... He must just really like sunbathing...",
+					"ha": "......... In any case, I'm glad you're back on your feet. Be more careful next time! And hang in there...",
+					"fin": "You set out purposefully from Dinotown. What will happen next?"
+				},
+				"choice": {
+					"ouf": "It's pretty far from ideal actually...",
+					"peau": "Do you know who he is?",
+					"ha": ".......You come from Caushemesh?",
+					"fin": "It is time to continue the adventure."
+				}
+			},
+			"fan": {
+				"dialog": {
+					"qui": "Oh, that idiot, he doesn't even know who he is, he's the talk of Dinotown, the hero of years gone by, a robot from another galaxy who has travelled the universe!",
+					"mandra": "Eh, it's the truth, I saw him, the last time he came, I remember perfectly, it was 10 years ago, he came down from the sky...",
+					"bon": "Ha, yeah, maybe, nonetheless I remember a gigantic shadow descending on our house...",
+					"oue": "Listen, you seem nice enough, so I'm going to tell you a secret. Bao often likes to call me little pandawak, which I figure to mean a disciple of sorts in his language... So work this out - I heard that man say it to Bao during their conversation yesterday...\n\nHang on to your hats... I am convinced that the old man is none other than Bao's master!\n\nOh goodness, I'm overcome, that would make him my grand-master, wow...",
+					"fin": "You leave the little guy alone, and head towards Bao's house..."
+				},
+				"choice": {
+					"qui": "By any chance would you happen to know the old man who came to visit Bao last time I was here?",
+					"mandra": "Are you really sure about that?",
+					"bon": "But you could only have been about 2 years old then!",
+					"oue": "Your shadow must've been called Lucette...",
+					"fin": "Bao's master? Interesting..."
+				}
+			},
+			"bobMaster": {
+				"dialog": {
+					"poisson": "Wow, does he, he can eat tons of the stuff, you should have seen what he brought yesterday!",
+					"pwned": "......... Ah! you got me... OK, it's pointless hiding it, and you're going to harass me with endless questions now anyway, aren't you?",
+					"mandra": "He is called Mandragore, maybe you've heard of him, he has travelled all over Dinoland more or less, he must have left signs of his passing all over the land... He has been my master for a long, long time.",
+					"gardien": "Did you go and visit him in his villa? Did you know he hates to be disturbed since he retired? I can sympathise with your pain, when he is annoyed, he doesn't realise his own strength... I remember my initiation, and I saw it in glorious technicolor, well... black and blue to be precise!.",
+					"eleve": "HAHA, don't take this the wrong way, but I don't think a shrimp like you would make it through his training!",
+					"sombre": "He is one of the former guardians of Dinoland. He held that title for a long time, until he passed the responsibility on to me. I must admit, I was very proud to be chosen to take his place, but every day I understand a little more why he retired...",
+					"muet": "It is still too early for you... You can't imagine the dangers lurking in Dinoland's shadows, its dark side would make the most powerful Dinoz masters go mad...",
+					"fin": "Bao doesn't seem to want to answer you, he's even pretending to fall asleep..."
+				},
+				"choice": {
+					"poisson": "I get the feeling your master likes fish...",
+					"pwned": ".........",
+					"mandra": "Pretty much! So who is that guy?",
+					"gardien": "Now at least I know who kicked my ass...",
+					"eleve": "Can you believe he took me as a disciple?",
+					"sombre": "He's retired?",
+					"muet": "What do Guardians do exactly?",
+					"fin": "The Dark Side?"
+				}
+			},
+			"tourist": {
+				"dialog": {
+					"begin": "Hey! You! Have you seen the huge cloud in the sky? You can't see through it, it's incredible! The sky is falling on our heads! Quick - take a photo!",
+					"fou": "I've been watching this cloud-like mass for three days now, and it's never been this close! It is enormous! I'm sure it's moving by itself... look, I'll prove it - the wind is blowing in the other direction!",
+					"fin": "You decide to get away from the oddball, clearly his visit to the Venerable nuked some of his neurons... He must have gone crazy while he slept...",
+					"ciel": "You decide to get away from the oddball, clearly his visit to the Venerable nuked some of his neurons... He must have gone crazy while he slept..."
+				},
+				"choice": {
+					"ciel": "Are you sure you shouldn't be getting some help?",
+					"fou": "Are you aware that you're completely off your head?",
+					"fin": "Yeah, erm, good story... by any chance did you find 5 dollars after that?"
+				}
+			},
+			"venerSleep": {
+				"dialog": {
+					"cache": "Zzzzzzz.....zzzzzzz Snorf, grumpf.....zzzzzzz....Grrrrrrr.....WOOF.......",
+					"dodo": "Zzzzzzzzz.....snork....................Sniff.....",
+					"snif": "Zzzzz...... my dearest Nimbao.... I miss you so much....ZZZZZZzzzzzzz.....Snork.....Zzzzzz....",
+					"nimbao": "ZZZZZ....zzzzzz... I really prefer to be on top... as high as Big All-Hot is, it still can't give me as spectacular a view as you can...",
+					"reveil3": "Z....z....zzzzzzz. Grandfather... why did you leave? Ever since Grizorg took your place, my life has been turned upside down... I have to hide myself away here, this exile has gone on too long, one day it must change... But for now it's siesta time....ZzzzzzzzZZZZzzzz....",
+					"grizorg": "You carefully distance yourself from the Venerable, someone must know what he was just talking about...",
+					"reveil": "Zzzzz....Snork....Crack....Hmmmm? WHO DARES TO DISTURB ME WHEN I'M SLEEPING?",
+					"fuite": "You run away as fast as your legs will carry you, a rudely-awakened Venerable is rarely the friendliest creature to be around..."
+				},
+				"choice": {
+					"cache": "Hide and wait for him to fall asleep.",
+					"dodo": "(woof?).........",
+					"reveil": "Go closer...",
+					"snif": "(sniff?).....",
+					"nimbao": "(Nimbao? Who is that?)",
+					"reveil2": "Nimbao? Who is that?",
+					"zzz": "(OK, so it's not someONE, or I've definitely got the wrong end of this stick...)",
+					"reveil3": "Approach cautiously...",
+					"grizorg": "(Grizorg....)",
+					"fuite": "Run away as fast as you can!"
+				}
+			},
+			"baobabe": {
+				"dialog": {
+					"begin": "Good day Dinoz master, which fortuitous breeze leads you to me this fine morning...",
+					"grizorg": "Of course, who doesn't know about Grizorg...",
+					"peur": "OK, if you didn't, you probably should know that it's a name really shouldn't be mentioned in front of the Venerable, there's a chance he'll lose the plot.\n\nIt turns out that Grizorg is the current ArchDorogon. The former was none other than the Venerable's grandfather, who passed on the mantle around thirty years ago.\n\nThat must seem like a long time to you, but for us Arboris and Dorogons, it's the blink of an eye. Even more so for Dorogons...",
+					"arbori": "That's the name of our people, some also call us Arborians. You must have noticed that I only have one eye...?",
+					"dorogon": "The Dorogons are the dragon people who live on the celestial island of Nimbao.\n\nThey are a wise people who are usually governed by a council of citizens of the island. They are presided over by the Archdorogon, and their function is to ensure the security of the island and that of all of Dinoland.",
+					"suite": "Sorry, but no... Long story short, Bao and I are the only people of our kind who live on the earth, we haven't had any contact with our homeland or its people since we left the island...",
+					"suite2": "It's true, the island moves freely around the skies. Unfortunately it is impossible for us to return there.",
+					"exil": "I don't know the whole story, but from what I've managed to pick up, everything has changed since Grizorg came to power.\n\nThe island has become completely self-sufficient and refues to have any contact with Dinoland. The Venerable had to flee because he felt that his life was threatened by Grizorg, after all, he too could have become the Archdorogon.\n\nHaving fled with him, I have been in his service ever since. Every Arbori becomes the servant of a Dorogon, it is our destiny. And the way I see it, I've been pretty lucky, I have a lot of fun with his... shall we say, multi-faceted personality.",
+					"fuite": "Not many people know that story, maybe you'll be able to find out more if you ask these people yourself...",
+					"fin": "You leave Miss Bao. You catch her giving you a wink, it seems you made quite an impression!....."
+				},
+				"choice": {
+					"grizorg": "Would the name Grizorg happen to mean anything to you?",
+					"peur": "Apart from me?",
+					"arbori": "Arboris?",
+					"dorogon": "Dorogons?",
+					"suite": "(SHOCK) I just thought you'd been winking at me since we met!",
+					"suite2": "A celestial city...",
+					"exil": "I would like to know more about the island...",
+					"fuite": "Thanks for the info!",
+					"fin": "Thanks again."
+				}
+			},
+			"elmaster": {
+				"dialog": {
+					"mandra": "What, he wants me to tell him what I know about Mandragore? He thinks I'm some kind of tourist guide, he thinks I'm just going to hand over everything I know about the Guardian of the Islands? He'll believe what he wants anyway...",
+					"devoil": "He thinks I'm going to tell him that Mandragore only came to Dinoland thirty years ago or so, and that since then he has kept himself occupied by exploring the furthest reaches of Dinoland.",
+					"pied": "Don't worry about it Bao, I won't tell him what you told me that time. That your master never wants to set foot on that island again.",
+					"fin": "Is that guy still there? He just can't leave me alone, meditation requires absolute concentration, but he just doesn't realise that yet, he's still too young..."
+				},
+				"choice": {
+					"mandra": "Mandragore?",
+					"devoil": "(let him talk)",
+					"pied": "(remain silent)",
+					"fin": "Uh, thanks for the information."
+				}
+			},
+			"bobQuarrel": {
+				"dialog": {
+					"froid": "My master rarely speaks about such things, you're really curious, aren't you... I don't know much about it, but it seems as though he and the Archdorogon have fallen out with one another.",
+					"frere": "They were like brothers, but they had a fight a long time ago according to the Venerable, he talks about it in his sleep sometimes...",
+					"combat": "Yes, we're still not sure of the reason for it, but some still remember the aftermath that followed...\n\nIn any case, this fight changed the destinies of my master, the Venerable, my sister and yours truly...\n\nThat's all that I can tell you. In future, I'd rather not talk about this, I miss my homeland so much, and talking about it like this only re-opens wounds which have been closed for a long time.",
+					"fin": "You leave Bao Bob to his own devices, he seems lost in thought."
+				},
+				"choice": {
+					"froid": "So, Mandragore doesn't want to go to the island any more?",
+					"frere": "They know each other?",
+					"combat": "A fight?",
+					"fin": "Incredible story."
+				}
+			},
+			"venerMorg": {
+				"dialog": {
+					"morg": "HAHAHAHAhaha!\n\nI've finally found you, you who calls yourself the Venerable, you are nothing compared to the Archdorogon. He has charged me with the task of eliminating Nimbaoan rebels residing in Dinoland.\n\nAnd I'm really going to enjoy carrying out this order!",
+					"fight": "The venerable has just been attacked by someone! Despite his strength, he couldn't do anything about it...",
+					"haha": "HAHAHAHAhaha! You are worthless!\n\nYou don't even merit me destroying you, your weakness is enough to ensure your demise.",
+					"aide": "So long, \"Venerable\", HAHAHAHAhaha!",
+					"grr": "GRRrrrr....Grouph...Crooakkk.....\n\nWe must warn Mandragore. Hufff, Huff, Grizorg has taken the initiative, he has decided to move to strike.\n\nEven after all this time it looks like he still hasn't forgotten about us.",
+					"fin": "You leave the venerable like a flash, only Mandragore will be able to help him."
+				},
+				"choice": {
+					"morg": "I think I can see something.",
+					"fight": "Watch out!",
+					"haha": "He is really strong!",
+					"aide": "What a heartless monster!",
+					"grr": "How is the Venerable?",
+					"fin": "I'll give it my best shot!"
+				}
+			},
+			"villaMandra": {
+				"dialog": {
+					"begin": "Look here, he's come back, did he not get enough the first time? He must enjoy it... Ha, the youth of today...",
+					"combat": "Wait, he's found a way to avoid getting another spanking. You had better not have disturbed me for nothing...",
+					"aide": "The Venerable? Hurt? Is this some kind of joke? Believe me, if indeed someone exists who is capable of doing that, I think they'd have better things to do than to mess with Ven-ven..",
+					"noway": "Him? Impossible, he never comes down from his island. but if it's Ven-ven who told you that, something must be going on.\n\nVery well, I'll go to Big All-Hot, I want to know more. You can accompany me if you feel like it but I find it somewhat difficult to calm down at times like these...",
+					"go": "Mandragore thinks fast, talks fast and needs you to act fast if you want to go with him."
+				},
+				"choice": {
+					"combat": "It's awful, I need your help!",
+					"aide": "The Venerable is hurt!",
+					"noway": "It's Grizorg!",
+					"go": "I'll come with you!"
+				}
+			},
+			"venerMandra": {
+				"dialog": {
+					"aide": "So, what happened to you, it looks like you took quite a beating... Have you tried to fly yet?",
+					"hum": "GRRrrrr....Grouph...Croaakkk..... I'm getting too old for this... It was one of Grizorg's soldiers who did this to me. He didn't pull his punches either, I think I've been poisoned. Fortunately, I should have a few days before the poison takes effect.",
+					"grizorg": "OK, enough joking around, this is serious. I suspected this would happen sooner or later.\n\nI'll have to put an end to this once and for all, Grizorg has crossed the line. I did nothing until now, but the moment he attacks my friends, I cannot stand idly by, I must intervene!\n\nThat's it. I'm going back to the island. Farewell!",
+					"colere": ".......",
+					"oubli": "GRRrrrr....Grouph...Crooakkk..... As usual, he rushes in blindly... How am I going to follow him, I'm stuck here...",
+					"remede": "Grumph... You? You think you'll be able to help me? The only way is to bring me a cure which can only be found on the island. Unless I'm mistaken, you have no means of getting there. Mandragore uses his Dinoz to get to wherever he wants to go, but you, you might as well be nailed to the ground!",
+					"dur": "Very well.... GRRrrrr....Grouph...Croakkk..... In any case, I have no choice, it looks like I'll just have to trust you.",
+					"fin": "You set out on your quest to find a way to get to the island... But how do you get somewhere that nobody knows exists...?"
+				},
+				"choice": {
+					"aide": "Mandragore is here!",
+					"hum": "Listen to them.",
+					"grizorg": "Listen to the conversation.",
+					"colere": "eh...",
+					"oubli": "But...... You forgot to help the Venerable!",
+					"remede": "I'll help you!",
+					"dur": "I'll find a way!",
+					"fin": "You can count on me!"
+				}
+			},
+			"bobHelp": {
+				"dialog": {
+					"histoire": "So, my master has gone to settle the score with Grizorg, he's going to need help, that Dorogon is really powerful... I also left the island a long time ago... Getting back up there has become almost impossible...",
+					"nimbao": "The celestial island is nothing but a myth for most of the people who live on Dinoland. However, I was born on that island. Back in the day, the Archdorogon promoted a policy of sharing, of equality and of freedom.\n\nUnfortunately this era ended immediately after the death of the Archdorogon was announced. I don't recall now how Grizorg became the current Archdorogon, but since then we have had no contact whatsoever with the island. Having taken Mandragore's side, we too became outcasts.",
+					"grizorg": "Grizorg and my master were both disciples of the former Archdorogon. During my initiation, he told me about their journey, their rivalry, their friendship...\n\nI don't know what came between them, but it ended in a terrible battle. Seriously injured, my Master had to leave the island, leaving the door open for Grizorg. The Venerable, my sister and I accompanied him. As we were somewhat linked to both him and the former patriarch, our lives were in danger...",
+					"remede": "There are many species of plants and animals which exist on Nimbao which you cannot find on the surface. Therefore it is not surprising that poisons and antidotes exist there which cannot be found on the surface of Dinoland...\n\nSo, to cure the Venerable, you absolutely must find a way to get to the island. Unfortunately I won't be able to be of much help, I'm stuck here because of my duties as Guardian.",
+					"moyen": "I might have something for you...\n\nI heard a story in the tavern at Frish Port. A slightly nutty inventor has built a flying machine..., Maybe you could learn more by doing some research.",
+					"fin": "You leave Bao and head off in search of the flying machine, wondering how he came across all this information if he never leaves his house..."
+				},
+				"choice": {
+					"histoire": "Tell him the whole story.",
+					"nimbao": "I'd like to know more about Nimbao.",
+					"grizorg": "I'd like to know more about Grizorg.",
+					"remede": "Is there any way to save the Venerable?",
+					"moyen": "Do you have any suggestions how I might get to the island?",
+					"ok": "I'll go and find out, thanks."
+				}
+			},
+			"pilier": {
+				"dialog": {
+					"begin": "What be ye wantin', kid?",
+					"poivrot": "To be sure there's no shortage round these parts, there be nutty ones, screwball ones, plain suicidal ones, there even be one who thinks he's a bird... HAHAHAHAHA, some be likin' the hooch a bit much too...",
+					"broc": "HAHAHAHAHAHA, is it old Klutz ye be lookin' for? HEY GUYS! WE GOT US A KAMIKAZE! MOUAHAHAHAHA He ain't even scared neithers, HAHAHAHA!",
+					"gloups": "HAHAHA, we're not going to do the work for ye, we just be givin' ye a hand: Looks to me like idiots be getting more fame than regular folks! Now, be off wit' ye and leave us fermentin' in peace!",
+					"fin": "As soon as you get outside the tavern, you hear a politically less than correct song strike up inside... Well if nothing else, it seems as though you managed to breathe some life into the tavern..."
+				},
+				"choice": {
+					"poivrot": "I'm looking for an inventor.",
+					"broc": "Hang on, go back one - he might be able to help me...",
+					"gloups": "Uh... and where does this guy live exactly?",
+					"fin": "Yeah, sure, why not. Uh, thanks anyway?"
+				}
+			},
+			"bobWord": {
+				"dialog": {
+					"prob": "Bravo, Dinoz master, you are indeed resourceful, unfortunately, the language spoken by the Arborian people is very difficult to learn, and dictionaries which would help you translate it are rare...\n\nYou need to win our people's trust, which only requires a single word. There will only be a handful of Arborian people who can speak the language of the surface, but if you find one, you can surely discuss things with them.",
+					"dsl": "You set out on your quest for a word! A very specific word in Arborian... All the best!"
+				},
+				"choice": {
+					"prob": "I've found a way to get to the island!",
+					"dsl": "Well then, I'm going to look for it."
+				}
+			},
+			"baobabeWord": {
+				"dialog": {
+					"begin": "Hello Dinoz master, have you anything new to teach me?",
+					"prob": "Bravo, Dinoz master, you are indeed resourceful, unfortunately, the language spoken by the Arborian people is very difficult to learn, and dictionaries which would help you translate it are rare...\n\nYou need to win our people's trust, which only requires a single word. There will only be a handful of Arborian people who can speak the language of the surface, but if you find one, you can surely discuss things with them.",
+					"dsl": "You set out on your quest for a word! A very specific word in Arborian... All the best!"
+				},
+				"choice": {
+					"prob": "I've found a way to get to the island!",
+					"dsl": "Well then, I'm going to look for it."
+				}
+			},
+			"venerWord": {
+				"dialog": {
+					"prob": "GRRrrrr....Grumph...Croaakkk.....\n\nWell done, young adventurer. I remember a time when we were all on Nimbao...\n\nI like to make the most of my free time, and the high priest, who was my grandfather's servant, often used to give me lectures. He really enjoyed lecturing me way back when...\n\nHe must have died of old age since then, but I can give you something, a word in Arboris, the word used by this servant all these years ago.",
+					"cool": "When you meet an Arborian, try to tell them this:\n\nvcbdr QpObmc\n\n...Which means (cough cough) ........\n\nGrand Venerable\n\n....",
+					"fin": "It is time to return to the island, so you need to go to see Klutz... Meh..."
+				},
+				"choice": {
+					"prob": "I've found a way to get to the island!",
+					"cool": "What is this word?",
+					"fin": "I'll give that word a go! Thanks."
+				}
+			},
+			"summitMorg": {
+				"dialog": {
+					"begin": "HAHAHAHAhaha!",
+					"quoi": "HAHAHAHAhaha!\n\nI suspected that someone would try to save the traitor!",
+					"morg": "I didn't introduce myself last time, I am Morg, the chief guard of his holiness the Archdorogon Grizorg. Now, prepare to die!",
+					"fight": "Heuh.... Heuh.... haa...ha, You've not heard the last of me, we will meet again, and that.... That will be the last time!",
+					"keuf": "Morg disappears, the signs of your struggle can be seen in the snow inside the cavern. You will surely find him again sooner or later. His revenge could indeed be terrible... Now all that remains is to find the cure in the laboratory..."
+				},
+				"choice": {
+					"quoi": "Who's there?",
+					"morg": "YOU!",
+					"fight": "I guess there's no choice, on guard!",
+					"keuf": "Good Riddance!"
+				}
+			},
+			"venerCure": {
+				"dialog": {
+					"aide": "Finally...! Thank you for all your help, with this I will be able to recover.",
+					"merci": "The Venerable seems to recover before your very eyes. Soon there won't be any trace of the injuries inflicted by Morg...",
+					"mandra": "Mandragore has gone to the island, we won't be seeing him for a long time... But none of this concerns you, you have already done too much, leave him to resolve this problem on his own.\n\nIn any case, the intricacies of this war are beyond all of us. And this problem certainly won't be resolved overnight...",
+					"fini": "You can get back to adventuring now, maybe you'll meet Mandragore again on the island one day. I have a feeling we'll hear about him sooner or later...\n\nI don't have much to give you, but please take this book. I've not found a way to open it yet but I found it a long time ago during my escape from Nimbao, it belonged to my grandfather so it must be valuable. Take good care of it.",
+					"fin": "The Venerable gave you a really old book, the word 'dictionary' is printed on it, but it is locked with a very complex lock. It is impossible to open, for the time being..."
+				},
+				"choice": {
+					"aide": "I brought you the antidote!",
+					"merci": "I was only doing my duty!",
+					"mandra": "And Mandragore?",
+					"fini": "So it's really finished?",
+					"fin": "Thanks! See you next time..."
+				}
+			},
+			"broc_absent": {
+				"dialog": {
+					"begin": "Hum... Klutz doesn't seem to be in his workshop. He must have broken down somewhere in Dinoland (well, that's the best-case-scenario, given his harebrained ventures!). Best come back later on."
+				},
+				"choice": {}
+			},
+			"broc_workshop": {
+				"dialog": {
+					"begin": "Klutz, perpetually perplexed inventor, at your service, what can I do for you?",
+					"missions": "",
+					"voyage": "I am just the man for the job! Take a look at my trusty charger \"Flying Klutzo 5\" which patiently awaits its maiden voyage!",
+					"gloups": "Let's just say that the previous Klutzos will will never get the chance to fly in the clouds!",
+					"go": "In any case, It's a 100% satisfaction or your money back kind of deal! As the trip is gratis, I wouldn't owe you a penny, but I guess that's not really the point.\n\nI just need to find a way to breathe life into the poor beast. She needs some lightning energy, just to fill her batteries to the gunnels!\n\nThen she's ready to go when you are!",
+					"nrj": "Great, with this my little dove will fly around the world! When you're ready, don't hesitate to come and see me.",
+					"fin": "Klutz is waiting for the green light to set off on this adventure to the skies. It is time to think seriously about your future...",
+					"tantpis": "You leave somewhat deflated, you need that energy source to go beyond the clouds...",
+					"voyage2": "Do you want to take a trip in my magnificent Flying Klutzo 5? All you have to do is ask!",
+					"depart_1": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. Huh? what? What's up already?!!! AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_2": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. I think I see something coming through the clouds! What??? AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_3": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. ??? Klutz, you DID remember to fill her up, right?.... AAAAAHAHHHHHHHHHHH!!!!!!!!!",
+					"depart_4": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
+					"depart_5": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
+					"noroute": "It's probably best not to, life is indeed a precious commodity, and trying to fly is considered by most to be hazardous for your health..."
+				},
+				"choice": {
+					"missions": "Consult the list of missions",
+					"voyage": "I'd like to go on a journey into the clouds, they say that you're the man to speak to...!",
+					"voyage2": "Could you take me to Nimbao in your Flying Klutzo?",
+					"gloups": "Maiden voyage? Flying Klutzo 5?",
+					"go": "Ha, well at least we know the risks...",
+					"nrj": "Give him some Lightning energy.",
+					"tantpis": "I'll come back later.",
+					"fin": "Thanks a lot!",
+					"noroute": "No thanks, I'm not ready to die just yet!",
+					"depart_1": "Nimbao here we come!",
+					"depart_2": "Nimbao here we come!",
+					"depart_3": "Nimbao here we come!",
+					"depart_4": "Nimbao here we come!",
+					"depart_5": "Nimbao here we come!"
+				}
+			},
+			"broc_arrival": {
+				"dialog": {
+					"begin": "Now this is what you call a carefree voyage! What skill, my goodness! What talent! .........I tell you what, it's beautiful up here, don't you think?",
+					"wouhou": "At the very least, I'm confident in saying that things are seldom dull when you're involved! I'll stay in the area if you need me, so don't hesitate to ask, the Flying Klutzo still has plenty travelling left in her!",
+					"fin": "It is time to explore the celestial island, who knows what surprises await you in this new world?"
+				},
+				"choice": {
+					"wouhou": "It's the first time I've seen it too.",
+					"fin": "Thanks!"
+				}
+			},
+			"broc_islandReturn": {
+				"dialog": {
+					"begin": "Hello again, friend! Are you ready to go back to the surface on board my fantastic Flying Klutzo 5? All you have to do is ask!",
+					"retour": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
+					"noretour": "Klutz stays put, he is clearly inspired by the view from the top of the celestial island."
+				},
+				"choice": {
+					"retour": "I'd love to!",
+					"noretour": "Not right now."
+				}
+			},
+			"broc_crashWkk": {
+				"dialog": {
+					"begin": "Ok, let's just say that was a trial run. But look on the bright side.... WE'RE STILL ALIVE!",
+					"oups": "From here onwards, you'll need to go to the top of Mount Klutzo to try again... Maybe you'll have better luck next time..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashBslt": {
+				"dialog": {
+					"begin": "Ok, let's just say that was a trial run. But look on the bright side.... WE'RE STILL ALIVE!",
+					"oups": "From now on, you'll need to go to the top of Mount Klutzo to try again... Maybe you'll have better luck next time..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"broc_crashPort": {
+				"dialog": {
+					"begin": "Ok, let's just say that was a trial run. But look on the bright side.... WE'RE STILL ALIVE!\n\n.............\n\nWow, it's incredible that you landed here, it's as though my Flying Klutzo read my mind... How about a swift pint for some Dutch courage!",
+					"oups": "From now on, you'll need to go to the top of Mount Klutzo to try again... Maybe you'll have better luck next time..."
+				},
+				"choice": {
+					"oups": "......"
+				}
+			},
+			"oldbot": {
+				"dialog": {
+					"begin": "An old robot seems permanently frozen near one of the horns at the Head of the island. Nobody knows how many centuries ago he was abandoned. One thing is sure, in such a long time he must have witnessed many events which have taken place on the island, he would almost definitely be helpful if you ask the right questions.",
+					"bzi1": "Yes, someone is here. Bzzz, Hello stranger....Rrzzz...",
+					"gzi1": "I'm not a toaster, Bzzz, I'm a robot, the latest model actually... Bzzzoooo... Bzzziiii....",
+					"tzi1": "My job is to provide information Gziii, PSHHH....PAF to people in need. If you have a question, feel free to ask me. Be careful though, I only answer very specific questions. Gzzzziiiiiish....",
+					"gzu1": "The old robot returns to standby mode, who knows what answers he'll have for you ?",
+					"bzi2": "It will be dry and bright with sunny spells over the south of the island, growing colder towards the north west, and cloudy below. Pretty much standard since I've been there... The temperature will... Hang on - I'M NOT THE BLOODY WEATHER CHANNEL ! Gziiiii....",
+					"gzi2": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi3": "Gzii, Bzii... Crash.... Well... i saw someone passing, but I wouldn't be able to say when. The centuries I've spent here have taken their toll on my internal clock...",
+					"gzi3": "Gzii....Pshhhh...\n\nWell, the man was clearly in a hurry, and he had an enormous Dinoz accompanying him, but they separated upon arriving on the island. He crossed the bridge so quickly, the guards ran in all directions.\n\nSince they stepped up security, it has become much more difficult to move around the island. Nothing really changed for me though, as nobody ever comes to Dragon's Head.",
+					"gzu3": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi4": "Gzii, Bzii... Crunch.... Grizorg became Archdorogon a short time ago, I think it was around 3 days ago... or maybe 30 years.... 300 years ? I don't know any more.",
+					"gzi4": "Gzii....Pshhhh...\n\nThe former Archdorogon was a calmer, more relaxed type, he governed peacefully with the other members of the Dorogon council. He had two disciples at the time, who often came to meditate or hone their skills here, one was a Dorogon, the other human. That kind of arrangement would never happen nowadays.\n\nThe disappearance of the old Archdorogon remains shrouded in mystery. Some say that he didn't shuffle off this mortal coil as much that he was pushed... Unfortunately, I don't know any more than that, after all, I've never moved from this spot.\n\nGziii, PSHHH....PAF",
+					"gzu4": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi5": "Gzii, Bzii... Crunch....\n\nGrizorg's soldiers are standing guard pretty much all over the island.\n\nIt is really difficult to move around, but fortunately there is a way. The only way you'll be able to set foot on Nimbao will be to infiltrate the guard posts !",
+					"gzi5": "Gzii....Pshhhh...\n\n////...Tutorial mode ON...00100011111001010 ////\n\nWhen you want to use the command *move*, use the command *infiltrate* instead. It will appear in the navigation menu.\n\n////...Tutorial mode OFF... 00100011111001010 ////\n\nGzii....Pshhhh...",
+					"gza5": "Then you'll have to find a way to get to wherever you need to go.\n\nWatch out for the guards though, they are watching... if they find you, you will immediately be escorted back to the start of the passage.\n\nFortunately, once you have successfully infiltrated the guarded area, you will have no future problems moving from one place to another.\n\nGzii, Bzii... Crunch....",
+					"gzu5": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi9": "Gzii, Bzii... Crunch.... That's normal...Bip... The island residents speak a language which disappeared from the surface a long time ago. There must be someone in existence who knows how to speak your language. You'd be better off exploring that course of action. Gzii....Pshhhh...",
+					"gzi9": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi6": "Gzii, Bzii... Crunch.... The holy mountain ? It is located in the white part of the island, it's so bitterly cold that nobody ever goes there, I believe the ex-Archdorogon had a place there where he used to store all the potions he created... Some kind of giant refrigerated room...",
+					"gzi6": "Gzii....Pshhhh... There is a tunnel to the snowy plains once you go through the gate to the higher level. You will surely find a way to find it from there. You will nonetheless need to travel through the frosted forest to get to your destination, make sure you don't freeze on the spot.",
+					"gzu6": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi7": "Gzii, Bzii... Crunch.... I am solar powered... I'm an example of econergy ! It was all the rage back in the day... My batteries recharge during the day and run down at night... Luckily there is always sunshine at this altitude, but sometimes a clod goes by and I stop in the middle of a conv...... ..................ersation.",
+					"gzu7": "The old robot returns to standby mode, who knows what answers he'll have for you next time?",
+					"bzi8": "Gzii, Bzii... Crunch.... The second level of the island is reserved for Dorogons. You can only get to their town by going through the gate. Only Arborians specially chosen to be Dorogons' servants can go through it. Unfortunately I don't know of any other way of getting through the gate.",
+					"gza8": "There is also a third level on Nimbao, reserved for the Archdorogon and his guards. The palace is at the very top of the island. The current Archdorogon rarely accepts visitors, and even then only under special circumstances.",
+					"gzu8": "The old robot returns to standby mode, who knows what answers he'll have for you next time?"
+				},
+				"choice": {
+					"bzi1": "Is somebody there ?",
+					"bzi2": "What's the weather going to be like tomorrow ?",
+					"bzi3": "Have you seen anyone passing lately ?",
+					"bzi4": "When did Grizorg become the Archidorogon ?",
+					"bzi5": "How can I cross the island without being stopped ?",
+					"bzi9": "I don't understand the Nimbawan dialect ?",
+					"bzi6": "Where is the holy mountain ?",
+					"bzi7": "Don't your batteries ever die ?",
+					"bzi8": "How do I get to the 2nd level of the island.",
+					"gzi1": "Wha.. a talking toaster !",
+					"tzi1": "Yeah, clearly...",
+					"gzu1": "I'll bear that in mind.",
+					"gzi2": "Yeah, sorry, I was just asking...",
+					"gzi3": "Can you tell me more about this person ?",
+					"gzu3": "That must have been Mandragore.",
+					"gzi4": "So how did it come about ?",
+					"gzu4": "Could that have had something to do with Mandragore ?",
+					"gzi5": "What do you mean, infiltrate ?",
+					"gza5": "What will happen then ?",
+					"gzu5": "Thanks for the help !",
+					"gzi9": "Thanks for the help !",
+					"gzi6": "How do I get there ?",
+					"gzu6": "I'll be careful, thanks !",
+					"gzu7": "Hehe yeah, I noticed.",
+					"gza8": "So I'll never be able to go...",
+					"gzu8": "All this is starting to seem beyond my reach..."
+				}
+			},
+			"bridgeGuard": {
+				"dialog": {
+					"begin": "Good day to you,\n\nI'm Jobsworth, and I tell you, it's not an easy name to live with when you spend your life working!\n\nI've been with the guard for 10 years, which to be honest may be a little too long... I really hope I get a day off soon!\n\nAnyways, I guard the bridge, my job is to stop anyone crossing to the other side!",
+					"begin_arbori": "Hppe ebz up zpv,\n\nJ'n Kpctxpsui, boe J ufmm zpv, ju't opu bo fbtz obnf up mjwf xjui xifo zpv tqfoe zpvs mjgf xpsljoh!\n\nJ'wf cffo xjui uif hvbse gps 10 zfbst, xijdi up cf ipoftu nbz cf b mjuumf upp mpoh... J sfbmmz ipqf J hfu b ebz pgg tppo!\n\nBozxbzt, J hvbse uif csjehf, nz kpc jt up tupq bozpof dspttjoh up uif puifs tjef!",
+					"oui": "Ever since Mandragore returned to the island, everyone is on the alert, a curfew is even in place. It is forbidden to go anywhere without permission. Not that that changes anything for me, I always have to stand guard. I'm bored, if only I had a proper job to do...",
+					"non": "You set off, as clearly this guard has no interest in detaining you. However, he is stopping you from continuing on your journey...",
+					"non2": "You set off, as clearly this guard has no interest in detaining you. However, he is stopping you from continuing on your journey...",
+					"mot": "He understood what you said, but he doesn't know what to say... Clearly this word hasn't had any real effect on him."
+				},
+				"choice": {
+					"non": "I don't understand...",
+					"non2": "?",
+					"oui": "You've never let anyone cross?",
+					"mot": "vcbdr QpObmc?"
+				}
+			},
+			"cityGuard": {
+				"dialog": {
+					"begin": "Good day to you,\n\nI'm Jobsworth, and I tell you, it's not an easy name to live with when you spend your life working!\n\nI've been with the guard for 10 years, which to be honest may be a little too long... I really hope I get a day off soon!\n\nAnyways, I guard the bridge, my job is to stop anyone crossing to the other side!",
+					"begin_arbori": "Hppe ebz up zpv,\n\nJ'n Kpctxpsui, boe J ufmm zpv, ju't opu bo fbtz obnf up mjwf xjui xifo zpv tqfoe zpvs mjgf xpsljoh!\n\nJ'wf cffo xjui uif hvbse gps 10 zfbst, xijdi up cf ipoftu nbz cf b mjuumf upp mpoh... J sfbmmz ipqf J hfu b ebz pgg tppo!\n\nBozxbzt, J hvbse uif csjehf, nz kpc jt up tupq bozpof dspttjoh up uif puifs tjef!",
+					"non": "You set off, as clearly this guard has no interest in detaining you. However, he is stopping you from continuing on your journey..."
+				},
+				"choice": {
+					"non": "So I can't get past then..."
+				}
+			},
+			"chenFirst": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey. My shop is opening soon, I just need a few more ingredients.",
+					"begin_arbori": "Hsffujoht usbwfmmfs. J nblf boe tfmm vtfgvm pckfdut xijdi xjmm ifmq zpv gjhiu uif wbsjpvt npotufst zpv xjmm nffu po zpvs kpvsofz. Nz tipq jt pqfojoh tppo, J kvtu offe b gfx npsf johsfejfout.",
+					"non": "You leave, finding it too difficult to establish a conversation under these conditions...",
+					"non2": "You leave, finding it too difficult to establish a conversation under these conditions..."
+				},
+				"choice": {
+					"non": "I don't understand...",
+					"non2": "I really don't understand..."
+				}
+			},
+			"chenWord": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey. My shop is opening soon, I just need a few more ingredients.",
+					"begin_arbori": "Hsffujoht usbwfmmfs. J nblf boe tfmm vtfgvm pckfdut xijdi xjmm ifmq zpv gjhiu uif wbsjpvt npotufst zpv xjmm nffu po zpvs kpvsofz. Nz tipq jt pqfojoh tppo, J kvtu offe b gfx npsf johsfejfout.",
+					"non": "You leave, finding it too difficult to establish a conversation under these conditions...",
+					"mot": "...........!!!\n\nDid you just say \"Little dragon\" in Arborian? Do you know the Archdorogon's grandson?\n\nMy father was in the service of the former Archdorogon, he was a high priest. I used to see them often, and their disappearance made me really sad. I am what they call a sybil, a kind of doctor if you will. When I meet people on my travels who are in trouble, I help them.",
+					"vener": "Well then, he needs help. I know who was responsible. Morg is one of Dorogon Grizorg's most powerful soldiers, he uses poison extracted from an extremely venomous plant which can only be found here.\n\nUnfortunately, only the Archdorogon has the cure which can heal him.\n\nYour only chance is to find a way into the former Archdorogon's laboratory, he used to make potions there which could cure pretty much anything. I also practice the art, but I don't have his talent.",
+					"ou": "There is a holy mountain at the opposite end of the island called Mount Everwest where the old Archdorogon used to brave the cold to test his latest formulae.\n\nHe used to say that the temperature had very useful conservation properties.\n\nUnfortunately, I've never had the opportunity to go, so I could't say for sure...",
+					"fin": "You set off, wondering who could possibly tell you which path to take to get there?"
+				},
+				"choice": {
+					"non": "I still don't understand...",
+					"mot": "vcbdr QpObmc?",
+					"vener": "(Tell her the whole story)",
+					"ou": "Where can I find this laboratory?",
+					"fin": "Thanks !"
+				}
+			},
+			"chenWait": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey.\n\nMy shop is opening soon, I just need a few more ingredients."
+				},
+				"choice": {}
+			},
+			"chenShop": {
+				"dialog": {
+					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey.\n\nMy shop has just opened, you should take a look! I'm sure you'll find something of interest.",
+					"missions": ""
+				},
+				"choice": {
+					"missions": "View Mission List"
+				}
+			}
 		}
 	},
 	"missions": {
@@ -7960,6 +8582,303 @@
 				"angel": "Angel Potion",
 				"end": "Congratulations! You have successfully used the shop, and it can be accessed from wherever you are in the game, Don't hesitate to use it if need be!"
 			}
+		},
+		"broc": {
+			"npc": {
+				"collector": "Seaweed Collector",
+				"extremeFisher": "Extreme Fisherman",
+				"seyche": "Mrs Trewent",
+				"antiqueDealer": "Trader",
+				"fisher": "Fisherman",
+				"manager": "Responsible",
+				"breeder": "Farmer",
+				"breederGagged": "Fffarmer",
+				"smith": "Forger"
+			},
+			"bcasse": {
+				"name": "Explosion of nuts and bolts",
+				"begin": "It looks like I still haven't found the right settings...<br>I'm working on a new high-performance motor for the future generations of the Flying Klutzo but I'm having balance problems.<br>I need you to find me all the pieces which were scattered to the four winds in the explosion:<br>• \"My steering wheel\"<br>• \"The belt<br>• \"Two pistons\"<br>• \"The fan\"<br>• \"The EGR valve\"",
+				"end": "Fantastic, you've found all the missing components. You'd make a good treasure hunter, Hahahaha.",
+				"baobob": {
+					"text": "Have I seen a flying object in the sky lately? Yes, take a look behind the house. I wish Klutz would give up with his experiments, I'm a light sleeper you see, and with all these explosions going off in the middle of the night... I'm getting bags under my eyes!"
+				},
+				"helm": {
+					"name": "Take the wheel",
+					"text": "Well that's the first object recovered. According to Bao, another fell to earth opposite his home, just beside the Underwater Dome."
+				},
+				"belt": {
+					"name": "Collect the belt",
+					"begin": "When you bend down to pick up the belt, you are set upon by a gang waiting in ambush. They used the belt to set a trap for you!",
+					"win": "Another one bites the dust! The question is; were the aquatic attackers waiting for Klutz or you?"
+				},
+				"beltTake": {
+					"name": "Collect the belt",
+					"text": "Ewww it's covered in seaweed. Apparently the Atlanteans use this stuff as a staple of their diet. Poor people!"
+				},
+				"collector": {
+					"text": "Ah yes, I remember!! Two pistons fell from the sky, just like that - I can't say that happens all the time.<br>They made a huge hole, but it was quickly filled in by the sand and water. You're going to have to dig deep now my friend!"
+				},
+				"dig1": {
+					"name": "Dig",
+					"text": "Still nothing after several attempts. Maybe you still haven't gone deep enough?"
+				},
+				"dig2": {
+					"name": "Dig",
+					"text": "According to the seaweed collector you're in the right place, but still no joy, is he sure that they landed there? Unless... of course!"
+				},
+				"collector2": {
+					"text": "Idiot! It's obvious! The objects were projected at an angle, so they'll be displaced relative to the visible point of impact."
+				},
+				"dig3": {
+					"name": "Dig",
+					"text": "Estimating the angle of impact, you start to search a few metres from the point of impact... Bingo! Your shovel hits a metallic object, both pistons are there, and only a little rusted by the salt in the water."
+				},
+				"fisher": {
+					"text": "A fan you say? Yeah, that's exactly what I reeled in this morning... Well I was gutted, there was me thinking I'd caught a new type of monster, thinking I'd have a great story to tell the young ladies tonight, and I end up with a fan. Of course you can take it, I don't need it to master the winds enyway."
+				},
+				"broc": {
+					"text": "Did you not find the EGR valve? In fact you know what, I don't think it did anything anyway, bloody thing... I just thought it looked pretty on there. Haha!<br><em>« pfffffff »</em>"
+				}
+			},
+			"bchaud": {
+				"name": "Hot Invention",
+				"begin": "An inventor's life is difficult. With every new invention, I dive in head first. I get so involved that I forget to eat and never seem to have the time to enjoy a warm meal. It's not good for the digestion, but I'm sure that I could build something. To build it though, I need you to find me some stuff:<br>• « non-conducting plates »<br>• « some bolts »<br>• « a battery »<br>• « a rotating motor to turn the plate »",
+				"end": "Ah, that's be perfect. I'm now able to heat up my meals. Here are a few coins to say thanks!",
+				"search": {
+					"name": "In the search of material",
+					"text": "After asking around here and there, you are directed to a room behind the University.<br>You don't know what to make of it... mountains of wires, books, vials, everything sprayed everywhere in not nearly organised chaos.<br>You're going to need some time to find the pieces you need."
+				},
+				"found": {
+					"name": "There they are",
+					"text": "There you go, 4 solid plates of non-conductive material, these seem to be pretty rare."
+				},
+				"seyche": {
+					"text": "Ooooohhhh hello little one, it's been a while. Sorry what? Yes, I do have an old record player? In fact I've got one I don't use any more. Ahh little one, if only you had listened to Louis Hamstring.. it was a beautiful thing. Naaaa... Nanana..NANA NA...<br><em>«Ruuuuunnnn!!! quick!!!»</em>"
+				},
+				"turntable": {
+					"name": "Take the record player",
+					"text": "You take the archaic object without really knowing what its purpose was, maybe it was one of those machines they used to communicate with extra-terrestrials?"
+				},
+				"battery": {
+					"name": "Buy a battery",
+					"text": "Ah ... the market! A meeting place surrounded by the soft smell of spices and other rare ingredients, with animated discussions between cultured individuals. Look, from a distance you make out the object you require!"
+				},
+				"antique": {
+					"text": "<em>«Look here son, watch and learn how to give a client the shaft.»</em><br>[Good day sir.<br>What's that? You wish to acquire this excellent battery! I understand, but you see, I've already promised it to another customer. I've put it aside so it wouldn't be cool to give it up to you.]<br>[Although... you see, I have children to feed and that client hasn't paid me yet, so... if you make me a better offer than he did, I could justify giving it to you.<br>It's up to you, he was going to take it for 1000 gold coins, so if you offer me... let's say <strong>1500 gold coins</strong>, she's all yours!]"
+				},
+				"deal": {
+					"name": "Seal the deal",
+					"text": "This is the first time you've done business with a trader, and you really feel as though you've been robbed. Lesson learned for the next time!"
+				},
+				"bolts": {
+					"name": "Get a hold of some bolts",
+					"text": "There's what we need to start putting the pieces together."
+				}
+			},
+			"trapkg": {
+				"name": "The Korgon Trap",
+				"begin": "Diane Korgsey is a generous woman, she does a lot for the Grumhel Forest, but recently Korgons coming from the south are causing her more and more problems.<br>She has asked me to build a sufficiently cunning trap in order to capture one of these Korgons so that she can study it and work out where their aggression comes from.<br>At the moment, I'm totally wrapped up in my Flying Klutzo, but with your help, we should be able to make a trap that's not riddled with bugs!",
+				"end": "You have managed to impress Klutz, which isn't a formality.<br>For the time being the reward seems on the light side, but who knows, maybe helping this miserly genius could be rewarding in time!",
+				"plan": {
+					"name": "Examine Klutz' plan",
+					"text": "Grumhel Forest is a pretty dark place, so the Korgons have limited visibility.<br>What we need, is something fine enough to be invisible but at the same time something strong enough to hold a snared Korgon.<br>I don't really know what will do the job, but I'm sure you'll find some inspiration!"
+				},
+				"joveboze": {
+					"text": "Alri me ol mate! Wha's gan on wi the Scurpscoobs?<br>Y seen me ol' fishn wire? N wha'm ah gna do fir fishn if ye's gut me wire?<br>Well im ben thinkn if ye's giv's me a months fishs, I'll giv's ye me fishn wire!"
+				},
+				"joveboze2": {
+					"text": "Ah wd'n be knwin' owt bout tha'.<br>Thurrs the wire, I's off lik a prom dress."
+				},
+				"thread": {
+					"name": "Take the wire",
+					"text": "You take the large reel of fishing wire. The fishermen in this area use it to catch Scorpscuba, so there should be no concerns about its strength."
+				},
+				"broc1": {
+					"text": "Ah, fishing wire, a brilliant idea. Good thinking my young friend!<br>OK, now we have something to take them down, we need something to immobilize them.<br>I seem to recall that the venom of the Cobra from Big All Hot mixed with Figonicia Root works as a powerful paralyzing agent for Korgons.<br>Hurry up, Diane sent me a message by carrier-pig to tell me that the full moon approaches, and that is the time where Korgons from the south wreak havoc in the forest."
+				},
+				"venom": {
+					"name": "Collect all the venom",
+					"text": "Bravo, that should calm that Korgon!<br>You would have come up with another plan involving knocking it out with a massive blow to the head, but you're too curious to see if Klutz's trap is actually going to work."
+				},
+				"broc2": {
+					"text": "OK, it appears you are immune my friend. I think the trap is ready now. You won't be annoyed if I leave you to install the trap at Diane's camp, will you? It's just that this kind of caper isn't really doable at my age."
+				},
+				"dian1": {
+					"text": "Shhh - don't make any noises...<br>Ah fantastic, just what I was worried about, Klutz has seemed totally overwhelmed lately, I expect he's been working on one of his crazy projects of which only he realizes the importance...<br>Anyway... I suggest you rig the thing up in the clearing behind you, and we'll hide behind this foul-smelling bush. Korgons have a very acute sense of smell, the smell of this bush will mask our scents."
+				},
+				"wait": {
+					"name": "Wait",
+					"text": "You wait patiently for a Korgon to fall into the trap, unless, is there one behind you?"
+				},
+				"paralyze": {
+					"name": "Paralyze the Korgon",
+					"text": "<em>«Bop!»</em> While you were daydreaming, the sound of a hollow skull hitting the ground grabs your attention. It came from a Korgon landing <strong>heavily</strong> on its head after getting its feet tangled up in the fishing wire. Under Diane's instructions you jump in the korgon and inject the venom behind its ear. The effect is immediate, the Korgon relaxes and begins to snore heavily."
+				},
+				"dian2": {
+					"text": "Fantastic, Kmutz is a genius.... this much is true, but you are a brave Dinoz Master!<br>All I have to do is to take him back to camp.<br>Hummmf ... Hummf ... !!! He's a solid little guy though, could you give me a hand?"
+				},
+				"carry": {
+					"name": "Transport the Korgon",
+					"text": "You carry the Korgon under your arm and set off in the direction of the camp.<br>Let's just hope that the deafening snoring coming from the Korgon doesn't attract the attention of any of the other forest residents, which are significantly more dangerous..."
+				},
+				"dian3": {
+					"text": "I have to say, you are most chivalrous and your dinoz very brave. Thanks for your help, I think I would have had a hard time transporting him on my own.<br>The important thing now is that I can manage to decipher its behavious by studying it. Maybe I'll be able to find out just what it is that is traumatizing them."
+				},
+				"broc3": {
+					"text": "There you go - a superb korgon trap built. I knew that I could count on you my young apprentice... Ahahahaah, worry ye not, <strong>Dinoz Master</strong>."
+				},
+				"killFish": "Pirhanoz or Kazkadine",
+				"killAnguil": "Eeloz",
+				"killCobra": "Cobraziero | Cobraziero | Cobrazieros",
+				"rasca": {
+					"name": "Fight the Rascaphandres"
+				}
+			},
+			"leakjb": {
+				"name": "Engine leak",
+				"begin": "This morning I received an urgent demand from the fishermen at Frish Port, the engine aboard their boat is leaking and it needs to be plugged.",
+				"end": "Once again, Klutz seems impressed by your initiative.<br>You lay have just saved the lives of these mariners, it's a shame that their job no longer provides them with enough money to live comfortably, obliging them to take more and more risks...<br>In spite of everything, Klutz and the fisherman will try their utmost to reward you to the best of their abilities.",
+				"fisher1": {
+					"text": "G'day lil' guy!<br>Did Klutz send you? Yes... I know his style, send a youngster round to kick the tyres and see how he gets on...<br>At the very least, do you know where you're standing? Hmmm, looks like he saw you coming.<br>This is the season for amphidrome species, and believe me, it's not a good idea to try to navigate these currents, especially at night.<br>The boat is out of order, and I don't see how some kid is going to get it going again, but whatever, let's just see shall we, you seem motivated."
+				},
+				"inspect": {
+					"name": "Inspect the boat",
+					"text": "The engine is losing oil, a sizeable crack is visible in the oil reservoir. All you need to do is to plug the gap and fill it up again, however, the engine seems to be made of an unusual metal."
+				},
+				"fisher2": {
+					"text": "We don't want to risk hanging around here at night, kid. Lots of mariners have said they've seen monsters in the water after having hit a huge rock and breaking the motor."
+				},
+				"broc1": {
+					"text": "A leak in the oil reservoir? That's not good at all. I'm used to dealing with that kind of problem regularly with the Flying Klutzo, but at the moment, I've run out of Oxycombustibles.<br>It's a common problem, but you're going to have to come up with your own solution, you can't leave their boat there for too long."
+				},
+				"manager": {
+					"text": "What's this: \"a product guarantee\"? Hahaha, couf cough, look here sir, why would we offer a guarantee when our forge produces an indestructible alloy!! Haha hahahaha, the thing that can break our engines hasn't been born yet.<br>Hum ..what? cough, cough, what?!! But that's impossible, no reef, cough cough, no known marine animal can damage the ductility of our alloy! It's I.M.P.O.S.S.I.B.L.E!<br>Although if you insist on fixing your imaginary crack, cough cough, yes, you'll have to bring us the broken piece."
+				},
+				"broc2": {
+					"text": "Ah, that was a good idea going to the forges! What did they tell you?<br>....<br>OK. .. Hum... it's a strange one, I don't know of any objects which are capable of breaking the alloy made in our forges. There is a \"supernatural\" marine animal which exists only in legends, which they call Nessie, lots of fishermen recount their Nessie stories in the tavern... but they're always so drunk, you never hear the same version twice. Hmmm, anyway...<br>All that remains is to test my grandfather Mac's theory, which involved pluggin the crack with an egg. It was a technique used by our ancestors, but I've never tried it myself. I don't see any alternative, given the urgency of the situation. you'll need to go collect some fresh eggs!"
+				},
+				"breeder": {
+					"text": "Hello hello young Dinoz master. Have you thought about feeding your Dinoz with good organic protein from Giant Cock Eggs? That ensures a balanced, healthy diet, with som much protein that your Dinoz' coat shines like a Feross shell, their eyes as bright and sharp as a carrier pig's....<br>... Ah ... yes... ok ok okay... I'll be quiet... Do you want some?<br>You want some fresh eggs??! Well you're knocking at the right door. With my eggs your Dinoz will never be unlucky again, their stamina will be matched only by their strength. Organic eggs - they're even tastier than Yak eggs!"
+				},
+				"silence": {
+					"name": "Shut the farmer up",
+					"text": "This might help him concentrate."
+				},
+				"breeder2": {
+					"text": "Hum'f, feh geds seuk... Theyff always fed fhat I talk too mufch.<br>FFhhere are some ffine eggs, all yoursssh fffor 1500 coinssh, but sinshh I like you, I'll giffe you a good deal, 1000, ffriends prishes, Iff you take it now and leaffe."
+				},
+				"repair": {
+					"name": "Fix it",
+					"text": "Without really believing in it at all, and in spite of the mockery from your fisherman friends, you crack the eggs over the fissure. In a few minutes, the heat of the engine and the sun cause the eggs to set over the crack. You attempt to put more oil in the engine, and... miracle of miracles, the leak is gone! Grandfather Mac was telling the truth, we managed to plug the crack with eggs...<br>The fishermen can now get Gyver, their boat, back in the water so they can get back to Frish Port quickly."
+				},
+				"eggs": {
+					"name": "Pay for the eggs"
+				}
+			},
+			"airpur": {
+				"name": "Blood test",
+				"begin": "During my last expedition to the Grumhel Forest to visit Diane, she asked me to help her with analysis of the data recovered from the trapped Korgon. We must go and pick up the samples and have them analysed by the scientists at the University.",
+				"end": "The league of Extraordinary Korgons thanks you for your help and your discretion which saved damaging the Korgons' reputation, they thank you and reward you generously.",
+				"dian1": {
+					"text": "Hello, have you come to pick up the samples? Thank you kindly, I'm not an expert, but I'm starting to think that the increased aggression we have observed in the Korgons is due to an environmental change. These beautiful creatures are not evil by nature... AHHHHHHAAAH"
+				},
+				"defend": {
+					"name": "Defend the camp"
+				},
+				"dian2": {
+					"text": "What in the name of a Korgon's codpiece is going on, but, that's not.... that's not ...normal.<br>We have to find out quickly what is going on ... Would you mind taking these samples to the university as quick as you can please?<br>And... if you have the time, would you mind scaring off any korgons you see knocking around near the camp?"
+				},
+				"eugene1": {
+					"text": "hello there youngster, how is the life of the great adventurer? Ah, to be your age again...<br>What have you got there, Korgon samples? it's been a long time since I've had any dealings with these little critters.<br>You need a full analysis, is that what you said? I'll do what I can, but I'm not entirely sure if our machines are accurate enough."
+				},
+				"wait1": {
+					"name": "Wait",
+					"text": "You wait while the professor completes his analysis."
+				},
+				"eugene2": {
+					"text": "just as I feared, my equipment isn't well suited to this kind of work. My mass spectrometer is struggling to correctly measure the isotopic masses, we need to upgrade our equipment. However, I don't know who'd be capable of doing the job."
+				},
+				"broc1": {
+					"text": "What now? yes, that should be possible... it must be down to a lack of skepticyl lelectrons, that much seems clear. But how to boost it... good question Gaston!<br>Hummm....<br><em>(he starts talking to himself... In any case it's not as though you understood what was going on before anyway, ah well, might as well enjoy the view or something)</em>"
+				},
+				"wait2": {
+					"name": "Wait",
+					"text": "You wait for klutz to find whatever it is he appears to be frantically searching for in his workshop."
+				},
+				"broc2": {
+					"text": "AAAAHHaaaah, I've found it!!!....<br><em>(«But... what is he talking about?!»)</em><br>It's an extremely rare lens, I got is in return for a favour years ago... For a fairly weird guy, truth be told, but anyway, here it is. Its thinness and clarity make is a perfect convergent convex lens for the university spectrometer. that will definitely boost their machine's performance, it's going to smoke those lelectrons!"
+				},
+				"lens": {
+					"name": "Take the lens",
+					"text": "You take the impressive lens.<br>it seems very fragile, it had better not take much of a beating on the way home, it could easily get smashed."
+				},
+				"give": {
+					"name": "Hand over the lens",
+					"text": "You give the lens to the professor, in the hope that he understands how it should be used.<br>It'll take him a little time to install it and carry out some tests, so we'll have to wait..."
+				},
+				"eugene3": {
+					"text": "Aaah Klutz is incredible, this lens is fantastic!!! A real beauty, brilliant!<br>It's lucky we have it in any case, the results are not good at all.<br>They are showing an unusually high concentration of CO2, which is really worrying for an animal living in a forest.<br>It has to be environmantal, the poor air quality means that the Korgons are getting more irritable and therefore aggressive."
+				},
+				"watch": {
+					"name": "Check the place out",
+					"text": "You take a look around, your intuition tells you that a forest simply doesn't become sick without good reason...<br>There it is!"
+				},
+				"cervel": {
+					"name": "Attack",
+					"begin": "But... who are you? You shouldn't be there, I'm not going to let you compromise my plans, no, I cannot, You leave me no choice... YiiiiPaaaa!!",
+					"win": "You have defeated Dohlah the poisoner, but why was he wanting to poison the river which would make the forest itself sick, and by relation, its residents?"
+				},
+				"killKorgon": "Facetious Korgon"
+			},
+			"suppel": {
+				"name": "Call to shovels",
+				"begin": "My neighbour the coral miner is really fed up losing the Coral Awards, he's spending more time repairing his equipment than training. He asked me to find a solution for reinforcing his equipment.",
+				"end": "The coral miner could not be happier with the work yu have carried out on his request, he even says he'll dedicate his forthcoming victory at the Corail Awards to you.<br>To thank you, he gives you a beautiful reinforced shovel. This one won't systematically break after each use, but as in life, there are no guarantees. The miner can always repair it for you if need be.",
+				"miner": {
+					"text": "Hey how are you? What's the sketch with this shovel - still in 2 parts I see... I hate to say it, but it's simply not made for big guys like us.<br>The Coral Awards are full of pros, they're using good equipment at least. How am I supposed to improve my haul if I only bring up half my axe every time...<br>Are you taking care of it Klutz? Well that's good news, you understand me, you can't leave me like this and let me be ridiculed by Mr Statane."
+				},
+				"pick1": {
+					"name": "Take the Pick",
+					"text": "You take the pick, which has been coated in a particularly unconvincing alloy."
+				},
+				"smith1": {
+					"text": "Huh? Strengthen a pick? That I can do, but the guy who it's for had better be buit like the side of a barn! Haha<br>You'll have to help me out in return though, by getting rid of these bandits - they're stealing all our merguez, leaving us nothing to toss on the barbie!"
+				},
+				"thieves": {
+					"name": "Frighten the thieves",
+					"win": "Well that should scare them away for a while. It's difficult to eat merguez with your teeth on the ground anyway."
+				},
+				"smith2": {
+					"text": "You are indeed efficient, Dinoz Master! Here is your pick. I warn you though, it's more like a ship's anchor now. Hahahahaha."
+				},
+				"pick2": {
+					"name": "take the pick",
+					"text": "Huf....!!! GGgggGGNNNGnnnnnnn!!! Huf Huf.... It's impossible to lift, the alloy is way too heavy, it's impossible to use this bit of kit now. You have an idea, but it means you're going to have to drag this #%&! anvil around with you."
+				},
+				"lava": {
+					"name": "Dip the pick in the lava",
+					"text": "Somehow, you manage to dip the pick inthe lava without collapsing under the sheer weight of the thing. You pull out a slimmer pick, eaten away by the lava, but still in one piece, now we just need to find a catalyst to stop the reaction."
+				},
+				"spelele": {
+					"text": "If I have any Jurgens lotion left... what I mean is... yeah, but, it's only used for scientific purposes, this stuff is not for messing around with. It's all in the knowhow, a complete mastery of security protocol."
+				},
+				"show": {
+					"name": "Show him the pick",
+					"text": "<em>«Ahhhhaahhhhhhahhhhh»</em><br>Strange, Popotholeler gets scared and skates away at full speed into the middle of a forest of stalagmites.<br>He can't be used to the heat any more... Unless he thought that you were threatening him with the pickaxe?"
+				},
+				"nitro": {
+					"name": "Pour the Jurgens lotion",
+					"text": "When you pour the lotion on the still molten pickaxe, a strange smoke is released and the noise of a steam locomotive. The smoke seems to float on the surface of the ground, creating a cloud layer on the floor of the grotto, it's magnificent."
+				},
+				"pick3": {
+					"name": "Take the pick",
+					"text": "After the object finished producing weird sounds, silence reigned once more in the grotto (apart from the chattering teeth of our scientist friend). The pick before you is now gleaming, and perfectly honed, as if it had been cast in a futuristic material. Nonetheless you brace yourself to pick it up, ok, get ready, 1 ... 2.... and 3! <strong>HEEUUU</strong>"
+				},
+				"standUp": {
+					"name": "Get back up",
+					"text": "Incredible! The thing is so light now that you fall over backwards. It's all good though, all that remains is to take it back to the miner."
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -8063,6 +8982,9 @@
 				"yakuziFinalWait": "Wait!",
 				"yakuziFinalHelp": "We are going to help you!!!"
 			}
+		},
+		"nimbao": {
+			"name": "The Island of Nimbao"
 		}
 	},
 	"reportModal": {
@@ -8332,5 +9254,77 @@
 		"actionUnavailable": "An action is still unavailable. Check your party’s Dinoz.",
 		"irmaUsedOne": "You used {count} Irma Potion for your Dinoz party.",
 		"irmaUsedMany": "You used {count} Irma Potions for your Dinoz party."
+	},
+	"sneak": {
+		"title": "Infiltration",
+		"start": "Infiltrate",
+		"intro": "Only one Dinoz goes in, and it uses its action: in a group, only the leader goes in and the others stay here. Guards only look ahead: sneak behind them, hide in the bushes and push crates to block their view. If they catch you, you will have to fight.",
+		"help": "Move with the arrow keys or by clicking where you want to go. Reach the right edge to get out.",
+		"loading": "Preparing the ground…",
+		"sending": "Checking the route…",
+		"back": "Back to the Dinoz",
+		"retry": "Try again",
+		"error": "The route could not be checked. Start again from the last point.",
+		"unavailable": "No infiltration is available here for this Dinoz.",
+		"names": {
+			"sneaka": "First infiltration",
+			"sneakb": "Basic Infiltration",
+			"sneakc": "Standard Infiltration",
+			"sneakd": "Advanced Infiltration",
+			"sneake": "Repeat Infiltration",
+			"sneakf": "Complex Infiltration",
+			"sneakg": "Tough Infiltration",
+			"sneakh": "Master Infiltration"
+		},
+		"messages": {
+			"sneaka": {
+				"success": "You have successfully bypassed the security and crossed the bridge, Well played! Now you can cross the bridge in peace whenever you like.",
+				"fightStart": "You have been discovered! Travelling around the island is forbidden, and tourists are not permitted. You will be chased from here like a plague-carrier!",
+				"fightWon": "Wow, safe! Really need to be careful here, the guards don't seem to be the sharpest tools in the box, but all the same!!",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again? Nobody knows!"
+			},
+			"sneakb": {
+				"success": "You have successfully evaded the security guards, Bravo ! From now on you will be able to go to the city of Arboris much more easily.",
+				"fightStart": "You have been discovered! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again? Nobody knows!"
+			},
+			"sneakc": {
+				"success": "You have successfully crossed the city, you can now move around much more easily.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakd": {
+				"success": "You approach the edge of the island, where the water from the lake disperses into the atmosphere. From now on you can return here without any problems.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneake": {
+				"success": "Bravo, your infiltration attempt was successful. Now why not make the most of the countryside and do some tourism...",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This place is full of guards, maybe it's better to flee this time.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakf": {
+				"success": "You have found the path leading to the far-off snowy plains. You can now travel around them freely.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "We should press on, it's really cold around here.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakg": {
+				"success": "Bravo, you managed to cross the plains without freezing to death. Now you must cross the frozen forest.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "A glacial wind blows on these plains, best not to hang around here.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			},
+			"sneakh": {
+				"success": "Crossing the frozen forest was tricky, but you made it, all that remains is to climb the holy mountain.",
+				"fightStart": "You have been discovered ! Travelling around the island is forbidden , and tourists are not permitted. You will be chased from here like a plague-carrier !",
+				"fightWon": "This forest has earned its name, if you don't want to be a permanent ice sculpture here, you'd best not hang around.",
+				"fightLost": "Your evasion attempt has failed... Will you ever see your mother again ? Nobody knows !"
+			}
+		}
 	}
 }
