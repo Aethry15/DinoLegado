@@ -1924,7 +1924,9 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		skills: [Skill.M_STEAL],
 		xp: 10,
 		zones: [],
-		canBeCaptured: true
+		canBeCaptured: true,
+		// MT monsters.xml: vol1 frame="brig2"
+		display: 'brig2'
 	},
 	[Monster.BARABABOR]: {
 		id: Monster.BARABABOR,
@@ -2252,6 +2254,8 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 	[Monster.RAPACARAPACE_2]: {
 		id: Monster.RAPACARAPACE_2,
 		name: 'rapac2',
+		// MT monsters.xml: rapac2 frame="rapaca"
+		display: 'rapaca',
 		level: 25,
 		elements: {
 			fire: 5,
