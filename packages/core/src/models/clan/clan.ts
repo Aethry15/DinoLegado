@@ -50,4 +50,6 @@ export type ClanLite = Pick<Clan, 'id' | 'name' | 'treasureValue' | 'creationDat
 	banner?: string;
 	ingredients?: treasureIngredient[];
 	eventRank?: number | null;
+	/** When the home page image last changed; null when the clan has none. */
+	homeImageUpdatedAt?: Date | string | null;
 };

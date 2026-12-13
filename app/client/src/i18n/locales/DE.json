@@ -607,7 +607,8 @@
 		"icons": {
 			"members": "Nombre de membres",
 			"crown": "Chef du Clan",
-			"eventRank": "Classement à l'événement"
+			"eventRank": "Classement à l'événement",
+			"officer": "Clan-Offizier"
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -659,7 +660,8 @@
 				},
 				"nickname": "Surnom du joueur",
 				"save": "Enregistrer",
-				"saved": "Modifications enregistrées avec succès !"
+				"saved": "Modifications enregistrées avec succès !",
+				"officerRights": "Dieser Spieler ist Offizier: Er hat alle Rechte im Clan außer ihn aufzulösen, den Anführer zu wechseln und Offiziere zu ernennen. Du kannst nur seinen Spitznamen ändern."
 			},
 			"request": {
 				"title": "Adhésions en attente",
@@ -670,10 +672,22 @@
 			"action": {
 				"edit": "Éditer",
 				"exclude": "Exclure",
-				"leave": "Quitter le clan"
+				"leave": "Quitter le clan",
+				"makeOfficer": "Zum Offizier ernennen",
+				"removeOfficer": "Offiziersrang entziehen"
 			},
 			"stat": {
 				"last_login": "Dernière connexion le {date}."
+			},
+			"rank": {
+				"leader": "Anführer",
+				"officer": "Offizier"
+			},
+			"officer": {
+				"confirmMake": "{name} zum Offizier des Clans ernennen? Er erhält alle Rechte außer den Clan aufzulösen, den Anführer zu wechseln und Offiziere zu ernennen.",
+				"confirmRemove": "{name} den Offiziersrang entziehen? Er wird wieder ein Mitglied ohne Rechte.",
+				"made": "{name} ist jetzt Offizier des Clans.",
+				"removed": "{name} ist kein Offizier des Clans mehr."
 			}
 		},
 		"ingredients": {
@@ -714,7 +728,9 @@
 				"PLAYER_LEAVE": "Un joueur a quitté le clan.",
 				"PLAYER_EXCLUSION": "Le joueur {msg} a été exclu du clan.",
 				"NEW_LEADER": "Le chef du clan a changé.",
-				"NEW_NAME": "Le nom du clan {msg} a changé."
+				"NEW_NAME": "Le nom du clan {msg} a changé.",
+				"OFFICER_APPOINTED": "{msg} wurde zum Offizier des Clans ernannt.",
+				"OFFICER_REMOVED": "{msg} ist kein Offizier des Clans mehr."
 			}
 		},
 		"settings": {
@@ -737,6 +753,16 @@
 			"action": {
 				"delete": "Supprimer le clan"
 			}
+		},
+		"homeImage": {
+			"alt": "Bild des Clans {name}",
+			"title": "Bild der Startseite",
+			"none": "Die Startseite hat noch kein Bild.",
+			"upload": "Bild hochladen",
+			"change": "Bild ändern",
+			"remove": "Bild entfernen",
+			"info": "PNG, JPG, WEBP oder GIF bis {size} MB. Es erscheint über der Clanbeschreibung.",
+			"saved": "Clanbild gespeichert!"
 		}
 	},
 	"clansList": {
@@ -1449,6 +1475,12 @@
 			"opened": "Du hast {potions} Tränke (Potion de Madame Irma) erhalten, weil du alle Missionen von {npc} abgeschlossen hast!",
 			"inventoryFull": "Du hast keinen Platz für 300 Tränke (Potion de Madame Irma) (maximal 999). Die Truhe wartet auf dich.",
 			"unavailable": "Diese Truhe ist nicht mehr verfügbar."
+		},
+		"clan": {
+			"homeImage": {
+				"invalid": "Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPG-, WEBP- oder GIF-Datei.",
+				"tooLarge": "Das Bild ist zu groß (höchstens 1 MB)."
+			}
 		}
 	},
 	"tooltip": {

@@ -19,6 +19,8 @@ export interface ClanMember {
 	dateJoin: Date;
 	nickname: string | null;
 	rights: string[];
+	/** Named by the leader to help run the clan. */
+	officer: boolean;
 	donation: number;
 	userId: string;
 	clan?: any;
@@ -31,4 +33,4 @@ export type UpdateClanMemberRequestBody = {
 	clanMember: ClanMemberLite;
 };
 
-export type GetClanMemberResponse = (ClanMemberLite & { user: UserToolTip }) | null;
+export type GetClanMemberResponse = (ClanMemberLite & Pick<ClanMember, 'officer'> & { user: UserToolTip }) | null;

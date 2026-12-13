@@ -612,7 +612,8 @@
 		"icons": {
 			"members": "Number of members",
 			"crown": "Clan leader",
-			"eventRank": "Event ranking"
+			"eventRank": "Event ranking",
+			"officer": "Clan Officer"
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -664,7 +665,8 @@
 				},
 				"nickname": "Player's nickname",
 				"save": "Save",
-				"saved": "Modifications saved successfully!"
+				"saved": "Modifications saved successfully!",
+				"officerRights": "This player is an officer: they hold every right in the clan except disbanding it, changing its leader and naming officers. You can only change their nickname."
 			},
 			"request": {
 				"title": "Waiting requests",
@@ -675,7 +677,9 @@
 			"action": {
 				"edit": "Edit",
 				"exclude": "Exclude",
-				"leave": "Leave the clan"
+				"leave": "Leave the clan",
+				"makeOfficer": "Make officer",
+				"removeOfficer": "Remove officer rank"
 			},
 			"stat": {
 				"last_login": "Last connection the {date}.",
@@ -683,6 +687,16 @@
 				"last_login_one_day": "Last login: 1 day ago",
 				"last_login_days": "Last login: {count} days ago",
 				"last_login_never": "Last login: unknown"
+			},
+			"rank": {
+				"leader": "Leader",
+				"officer": "Officer"
+			},
+			"officer": {
+				"confirmMake": "Make {name} an officer of the clan? They will hold every right except disbanding the clan, changing its leader and naming officers.",
+				"confirmRemove": "Remove the officer rank from {name}? They will become a member without rights.",
+				"made": "{name} is now an officer of the clan.",
+				"removed": "{name} is no longer an officer of the clan."
 			}
 		},
 		"ingredients": {
@@ -723,7 +737,9 @@
 				"PLAYER_LEAVE": "This player decided to leave the clan.",
 				"PLAYER_EXCLUSION": "Player {msg} has been excluded from the clan.",
 				"NEW_LEADER": "The Clan Leader has changed.",
-				"NEW_NAME": "Clan name {msg} has changed."
+				"NEW_NAME": "Clan name {msg} has changed.",
+				"OFFICER_APPOINTED": "{msg} has been made an officer of the clan.",
+				"OFFICER_REMOVED": "{msg} is no longer an officer of the clan."
 			}
 		},
 		"settings": {
@@ -746,6 +762,16 @@
 			"action": {
 				"delete": "Delete clan"
 			}
+		},
+		"homeImage": {
+			"alt": "Picture of the clan {name}",
+			"title": "Home page picture",
+			"none": "The home page has no picture yet.",
+			"upload": "Upload a picture",
+			"change": "Change the picture",
+			"remove": "Remove the picture",
+			"info": "PNG, JPG, WEBP or GIF up to {size} MB. It is shown above the clan description.",
+			"saved": "Clan picture saved!"
 		}
 	},
 	"clansList": {
@@ -1414,6 +1440,10 @@
 				"hasPendingRequest": "You already have a pending request to join a clan.",
 				"clanIsFull": "This clan has reached its maximum number of members.",
 				"requestNotFound": "This join request no longer exists."
+			},
+			"homeImage": {
+				"invalid": "This picture cannot be used. Choose a PNG, JPG, WEBP or GIF file.",
+				"tooLarge": "The picture is too large (1 MB at most)."
 			}
 		},
 		"basicError": "An error occurred",

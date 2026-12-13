@@ -23,7 +23,16 @@
 			@click="toggleMenu"
 			v-click-outside="leave"
 		>
-			<img v-if="!leader" :src="getImgURL('icons', 'small_member')" :alt="user.name" />
+			<img
+				v-if="!leader && officer"
+				:src="getImgURL('icons', 'small_mode')"
+				alt="rank"
+				v-tippy="{
+					content: formatContent($t('clan.icons.officer')),
+					theme: 'small'
+				}"
+			/>
+			<img v-else-if="!leader" :src="getImgURL('icons', 'small_member')" :alt="user.name" />
 			<img
 				v-else
 				:src="getImgURL('icons', 'small_leader')"
@@ -63,6 +72,11 @@ export default defineComponent({
 			default: false
 		},
 		leader: {
+			type: Boolean,
+			default: false
+		},
+		/** Shows the officer's star instead of the member's head. */
+		officer: {
 			type: Boolean,
 			default: false
 		},
