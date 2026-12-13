@@ -41,7 +41,10 @@ export const sessionStore = defineStore('sessionStore', {
 	},
 	actions: {
 		setFightResult(fight: FightResult | undefined, receiptBinding?: FightReceiptBinding): void {
-			this.$patch({ fight, fightReceiptBinding: fight ? receiptBinding : undefined });
+			// Asignación directa: $patch con un objeto fusiona en profundidad, y el combate nuevo heredaba los
+			// campos que no trae (startText, endText, background, source...) del combate anterior.
+			this.fight = fight;
+			this.fightReceiptBinding = fight ? receiptBinding : undefined;
 		},
 		peekFightReceipt(userId: string | null, hash: string): FightResult | undefined {
 			if (userId && this.fightReceiptBinding?.userId === userId && this.fightReceiptBinding.hash === hash)
