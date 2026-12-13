@@ -163,8 +163,9 @@ export const reincarnateDinoz = (
 	/** Life a rank egg gave the Dinoz: it stays after the reincarnation. */
 	lifeBonus = 0,
 	/** A Dinoz of rank S or above stays a demon, with its own palette. */
-	keepDemon = false
-): Prisma.DinozUpdateInput => {
+	keepDemon = false,
+	bonusPoints = 5
+) => {
 	const fullDisplay = [...display];
 	fullDisplay[1] = keepDemon ? race.swfLetter[1] : '0';
 
@@ -173,7 +174,7 @@ export const reincarnateDinoz = (
 	let wood = 0;
 	let lightning = 0;
 	let air = 0;
-	for (let i = 0; i < 5; i++) {
+	for (let i = 0; i < bonusPoints; i++) {
 		const element = getRandomUpElement(race.upChance);
 		switch (element) {
 			case 1:

@@ -51,13 +51,37 @@
 					<p></p>
 				</div>
 			</div>
+			<fieldset v-if="dinoz.renaissance" class="renaissance">
+				<legend>{{ $t('renaissance.title') }}</legend>
+				<p>{{ $t('renaissance.description') }}</p>
+				<p>{{ $t('renaissance.price', { price: $n(dinoz.renaissance.price) }) }}</p>
+				<label>
+					{{ $t('renaissance.skill') }}
+					<select v-model="retainedSkillId" :disabled="renaissancePending">
+						<option :value="null" disabled>{{ $t('renaissance.select') }}</option>
+						<option v-for="skillId in dinoz.renaissance.skillIds" :key="skillId" :value="skillId">
+							{{ skillName(skillId) }}
+						</option>
+					</select>
+				</label>
+				<button
+					type="button"
+					class="button"
+					:disabled="retainedSkillId === null || renaissancePending"
+					@click="renaissance"
+				>
+					{{ $t('renaissance.action') }}
+				</button>
+			</fieldset>
 		</div>
 	</div>
 </template>
 
 <script lang="ts">
+import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
+import { type Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { DinozService, InventoryService } from '../../services/index.js';
-import { defineComponent } from 'vue';
+import { defineComponent, type PropType } from 'vue';
 import { errorHandler } from '../../utils/errorHandler.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { formatText } from '../../utils/formatText.js';
@@ -67,9 +91,50 @@ import { Item } from '@dinorpg/core/models/items/itemList.js';
 export default defineComponent({
 	name: 'Resurrect',
 	props: {
-		enabled: Boolean
+		enabled: Boolean,
+		dinoz: { type: Object as PropType<DinozFiche>, required: true }
+	},
+	data() {
+		return { retainedSkillId: null as number | null, renaissancePending: false };
+	},
+	watch: {
+		enabled() {
+			this.retainedSkillId = null;
+		},
+		'dinoz.id'() {
+			this.retainedSkillId = null;
+		}
 	},
 	methods: {
+		skillName(skillId: number): string {
+			return this.$t(`skill.name.${skillList[skillId as Skill].name}`);
+		},
+		async renaissance(): Promise<void> {
+			const dinozId = this.dinoz.id;
+			const offer = this.dinoz.renaissance;
+			const skillId = this.retainedSkillId;
+			if (this.renaissancePending || !offer || skillId === null || !offer.skillIds.includes(skillId)) return;
+			this.renaissancePending = true;
+			try {
+				const confirmed = await this.$confirm({
+					header: this.$t('renaissance.title'),
+					message: this.$t('renaissance.confirm', { skill: this.skillName(skillId), price: this.$n(offer.price) }),
+					acceptLabel: this.$t('popup.accept'),
+					rejectLabel: this.$t('popup.reject')
+				});
+				if (!confirmed || this.dinoz.id !== dinozId || !this.enabled) return;
+				await DinozService.renaissance(dinozId, skillId, offer.price);
+				eventBus.emit('refreshDinoz', true);
+				eventBus.emit('refreshInventory', true);
+				this.$emit('close');
+				await this.$refreshGold();
+			} catch (e) {
+				errorHandler.handle(e, this.$toast);
+				eventBus.emit('refreshDinoz', true);
+			} finally {
+				this.renaissancePending = false;
+			}
+		},
 		async resurrect(): Promise<void> {
 			const dinozId = parseInt(this.$route.params.id as string);
 			try {
@@ -151,6 +216,21 @@ export default defineComponent({
 	display: flex;
 	gap: 80px;
 	justify-content: space-around;
+}
+.renaissance {
+	margin: 1em 0 0;
+	min-width: 0;
+	border: 1px solid #aa885f;
+	padding: 0.6em;
+	font-size: 0.8em;
+	p {
+		margin: 0 0 0.5em;
+	}
+	select {
+		display: block;
+		margin: 0.4em 0 0.6em;
+		max-width: 100%;
+	}
 }
 .modal-background {
 	position: fixed;

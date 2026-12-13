@@ -1,27 +1,14 @@
-import { CLAN_EGG_DEMON_RANKS, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
-import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState, type Prisma } from '../../../../prisma/index.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
-import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
-import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
-import { computeUSkillsForUser } from '../../Level/Controller/applySkillEffect.controller.js';
-import { updatePoints } from '../../Ranking/Controller/updatePoints.js';
 import { removeMoney } from '../../User/Controller/money.controller.js';
-import { reincarnateDinoz } from '../../utils/dinoz/level.mapper.js';
-import {
-	removeAllSkillFromDinoz,
-	removeAllUnlockableSkillsFromDinoz
-} from '../Controller/addMultipleSkill.controller.js';
-import { addSkillToDinoz } from '../Controller/addSkillToDinoz.controller.js';
-import { addStatusToDinoz, removeAllStatusFromDinoz } from '../Controller/dinozStatus.controller.js';
-import { getDinozToReincarnate, removeAllMissionsFromDinoz } from '../Controller/getDinozToReincarnate.controller.js';
-import { updateDinoz } from '../Controller/updateDinoz.controller.js';
+import { getDinozToReincarnate } from '../Controller/getDinozToReincarnate.controller.js';
+import { resetDinozProgressionTx } from '../Controller/resetDinozProgression.controller.js';
 import { assertNoDemyomCurseTx } from '../demyomCurseRestriction.js';
 import { withDinozGroupGameplayLocks } from './groupGameplayLock.helper.js';
 
@@ -65,15 +52,17 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 		});
 	}
 	await assertNoDemyomCurseTx(tx, authed.id, 'reincarnate', dinozId);
-	const currentState = await tx.dinoz.findUnique({ where: { id: dinozId }, select: { state: true } });
-	if (currentState?.state === DinozState.clinic) {
+	if (dinoz.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}
 	if (
 		!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) ||
 		dinoz.level < 40 ||
 		dinoz.status.some(
-			s => s.statusId === DinozStatusId.REINCARNATION || s.statusId === DinozStatusId.SPECIAL_REINCARNATION
+			s =>
+				s.statusId === DinozStatusId.REINCARNATION ||
+				s.statusId === DinozStatusId.SPECIAL_REINCARNATION ||
+				s.statusId === DinozStatusId.RENAISSANCE
 		)
 	) {
 		throw new ExpectedError('reincarnationNotPossible', {
@@ -82,7 +71,6 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 			}
 		});
 	}
-	const race = getRace(dinoz.raceId);
 	if (keepSeed) {
 		const user = await tx.user.findUniqueOrThrow({
 			where: { id: authed.id },
@@ -115,52 +103,10 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 			}
 		});
 	}
-	/*
-	 * À partir d'ici la réincarnation
-	 * est validée.
-	 */
-	for (const item of dinoz.items) {
-		await removeItemFromDinoz(dinoz.id, item.itemId, tx);
-
-		await addItemToInventory(authed.id, item.itemId, 1, tx);
-	}
-	const egg = await tx.dinoz.findUnique({ where: { id: dinoz.id }, select: { clanEggRank: true } });
-	await updateDinoz(
-		dinoz.id,
-		{
-			...reincarnateDinoz(
-				race,
-				dinoz.display,
-				keepSeed,
-				dinoz.seed,
-				clanEggLifeBonus(egg?.clanEggRank),
-				CLAN_EGG_DEMON_RANKS.some(rank => rank === egg?.clanEggRank) && race.isDemon
-			),
-			leader: { disconnect: true },
-			followers: { set: [] }
-		},
-		tx
-	);
-	/*
-	 * Les anciennes compétences doivent
-	 * être supprimées avant de restaurer
-	 * les compétences natives de race.
-	 */
-	await removeAllSkillFromDinoz(dinoz.id, tx);
-	for (const skill of race.skillId ?? []) {
-		await addSkillToDinoz(dinoz.id, skill, true, tx);
-	}
-	await removeAllStatusFromDinoz(dinoz.id, tx);
-	await removeAllMissionsFromDinoz(dinoz.id, tx);
-	await removeAllUnlockableSkillsFromDinoz(dinoz.id, tx);
-	await updatePoints(authed.id, -dinoz.level, tx);
-	await computeUSkillsForUser(authed.id, tx);
-	/*
-	 * Ce statut empêche une nouvelle
-	 * réincarnation du même cycle.
-	 */
-	const statusToApply = keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION;
-	await addStatusToDinoz(dinozId, statusToApply, tx);
+	await resetDinozProgressionTx(tx, dinoz, {
+		keepSeed,
+		statuses: [keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION]
+	});
 }
 
 export async function reincarnate(req: ReincarnateRequest, _reply: FastifyReply) {

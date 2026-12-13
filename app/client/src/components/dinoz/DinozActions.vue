@@ -22,7 +22,7 @@
 			@confirm="dungeonEntryMessage = null"
 			@close="dungeonEntryMessage = null"
 		/>
-		<Resurrect :enabled="resurrect" @close="resurrect = false" />
+		<Resurrect :enabled="resurrect" :dinoz="dinoz" @close="resurrect = false" />
 		<Reincarnate :enabled="reincarnate" :dinoz="dinoz" @close="reincarnate = false" />
 		<MissionTalkModal
 			v-if="missionTalkTextKey && missionTalkNameKey"

@@ -29,6 +29,7 @@ import { beginClinicTreatment } from '../../Clinic/Service/clinicTreatment.servi
 import { addSkillToDinoz } from '../../Dinoz/Controller/addSkillToDinoz.controller.js';
 import { startDinozConcentration } from '../../Dinoz/Controller/concentrationDinoz.controller.js';
 import { addStatusToDinoz, removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
+import { authorizeRenaissanceAtVilla } from '../../Dinoz/Service/renaissance.service.js';
 import { assertNoMtDungeonHealing } from '../../Dungeon/mtDungeonHealingGuard.js';
 import {
 	getUrmaEdition,
@@ -751,6 +752,9 @@ async function applyDialogEffect(
 			return;
 		case 'startConcentration':
 			await startDinozConcentration(tx, context.user.id, context.dinoz.id);
+			return;
+		case 'authorizeRenaissance':
+			await authorizeRenaissanceAtVilla(tx, context.user.id, context.dinoz.id);
 			return;
 		case 'moveRandom':
 			await moveDialogDinoz(tx, context, effect.places, effect.all);

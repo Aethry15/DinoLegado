@@ -21,6 +21,11 @@ import { DinozSkillsDTO } from './dinozSkills.js';
 import { DinozState } from './dinozState.js';
 import { DinozStatusDTO } from './dinozStatus.js';
 
+export interface DinozRenaissanceOffer {
+	price: number;
+	skillIds: number[];
+}
+
 // This is the model to use to communicate with the front
 export interface DinozFiche {
 	id: number;
@@ -63,6 +68,7 @@ export interface DinozFiche {
 	rest?: DinozRestInfos | null;
 	stateTimer?: string;
 	clinic?: ClinicActivityStatus | null;
+	renaissance?: DinozRenaissanceOffer;
 	tournament: { id: string; levelLimit: number } | null;
 }
 

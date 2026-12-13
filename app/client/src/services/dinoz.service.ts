@@ -78,6 +78,9 @@ export const DinozService = {
 	resurrectDinoz(dinozId: number): Promise<void | ItemFeedBack> {
 		return api.put<void | ItemFeedBack>(`/dinoz/resurrect/${dinozId}`);
 	},
+	renaissance(dinozId: number, skillId: number, expectedPrice: number): Promise<{ ok: true }> {
+		return api.post<{ ok: true }>(`/dinoz/renaissance/${dinozId}`, { skillId, expectedPrice });
+	},
 	reincarnate(dinozId: number, keepSeed: boolean = false, expectedPrice?: number): Promise<void> {
 		return api.put<void>(`/dinoz/reincarnate/${dinozId}`, { keepSeed, expectedPrice });
 	},

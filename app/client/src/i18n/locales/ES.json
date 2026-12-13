@@ -1212,8 +1212,8 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Renacer. Conservar el destino<br/>({price}{goldIcon})",
-			"action": "Renacer",
+			"name": "Reencarnación especial<br/>({price}{goldIcon})",
+			"action": "Reencarnación especial",
 			"explanation": "Puedes reencarnar a tu Dino conservando su destino:",
 			"list1": "Volverá al nivel 1",
 			"list2": "Tendrá los mismos elementos, en el mismo orden que durante su primera vida."
@@ -1224,8 +1224,17 @@
 			"explanation": "Puedes reencarnar a tu Dino cambiando su destino:",
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
-		"renacerWarning": "¿Quieres que este Dino renazca por {price} monedas de oro? Solo puede reencarnarse una vez.",
+		"renacerWarning": "¿Quieres aplicar la reencarnación especial a este Dino por {price} monedas de oro? Solo puede reencarnarse una vez.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
+	},
+	"renaissance": {
+		"title": "Renacimiento de nivel 80",
+		"description": "Tu Dino volverá a Dinovilla al nivel 1 y conservará una competencia aprendida.",
+		"price": "Precio {price} monedas de oro",
+		"skill": "Competencia que quieres conservar",
+		"select": "Elige una competencia",
+		"action": "Renacer",
+		"confirm": "¿Quieres renacer por {price} monedas de oro y conservar «{skill}»? Las demás competencias aprendidas se reiniciarán."
 	},
 	"modal": {
 		"messagerie": {
@@ -1499,7 +1508,11 @@
 		"tooManyMagicItemEquiped": "Tu Dino no puede equiparse con más objetos mágicos.",
 		"notEnoughItems": "No tienes suficiente cantidad de este objeto.",
 		"notEnoughMoney": "No tienes suficiente oro.",
-		"renacerPriceChanged": "Recarga la página para confirmar el precio actual de Renacer.",
+		"renacerPriceChanged": "Recarga la página para confirmar el precio de la reencarnación especial.",
+		"renaissanceDisabled": "El Renacimiento de nivel 80 está bloqueado.",
+		"renaissanceUnavailable": "Este Dino no puede renacer en su estado actual.",
+		"renaissanceInvalidSkill": "El Dino no conoce esa competencia.",
+		"renaissancePriceChanged": "El precio cambió. Revisa el importe antes de confirmar.",
 		"maxQuantityInventory": "Ya tienes lo máximo permitido de este objeto en tu inventario",
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
 		"noFight": "Hoy la marea está perdida en la bruma... Seguramente no encontrarás ningún monstruo a combatir.",

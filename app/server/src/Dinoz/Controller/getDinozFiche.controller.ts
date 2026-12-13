@@ -18,6 +18,7 @@ export async function getDinozFicheRequest(dinozId: number, userId: string, clie
 				select: { itemId: true, quantity: true }
 			},
 			leader: true,
+			renaissanceCount: true,
 			messie: true,
 			rewards: { select: { rewardId: true } },
 			ranking: { select: { dinozCount: true, points: true } },
@@ -38,6 +39,7 @@ export async function getDinozFicheRequest(dinozId: number, userId: string, clie
 					nbrUpWood: true,
 					name: true,
 					level: true,
+					renaissanceAuthorizedFor: true,
 					placeId: true,
 					raceId: true,
 					leaderId: true,

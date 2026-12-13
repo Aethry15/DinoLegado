@@ -1,9 +1,11 @@
 import type { FastifyInstance } from 'fastify';
+import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 
 import {
 	dinozFollowParamsSchema,
 	dinozIdParamsSchema,
 	moveDinozSchema,
+	renaissanceBodySchema,
 	setDinozNameBodySchema,
 	setSkillStateBodySchema,
 	updateDinozOrdersBodySchema
@@ -21,6 +23,7 @@ import { getDinozSkillHandler } from '../Service/getDinozSkill.service.js';
 import { getDinozToManageHandler, updateDinozOrdersHandler } from '../Service/manageDinoz.service.js';
 import { moveDinozHandler } from '../Service/moveDinoz.service.js';
 import { reincarnate } from '../Service/reincarnateDinoz.service.js';
+import { renaissanceDinoz } from '../Service/renaissance.service.js';
 import { startResting } from '../Service/restDinoz.service.js';
 import { resurrectDinoz } from '../Service/resurrectDinoz.service.js';
 import { setDinozName } from '../Service/setDinozName.service.js';
@@ -166,6 +169,14 @@ export async function dinozRoutes(app: FastifyInstance) {
 			}
 		},
 		reincarnate
+	);
+	app.withTypeProvider<ZodTypeProvider>().post(
+		'/renaissance/:id',
+		{
+			preHandler: app.authenticate,
+			schema: { tags: ['Dinoz'], params: dinozIdParamsSchema, body: renaissanceBodySchema }
+		},
+		renaissanceDinoz
 	);
 	app.post(
 		'/:id/follow/:targetId',

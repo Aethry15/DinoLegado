@@ -79,6 +79,7 @@ model Dinoz {
   placeId            Int
   remaining          Int                   @default(3)
   order              Int?
+  renaissanceAuthorizedFor String?         @db.Uuid
   createdDate        DateTime              @default(now()) @db.Timestamptz(3)
   updatedDate        DateTime              @updatedAt @db.Timestamptz(3)
   seed               String                @db.Uuid
@@ -1201,6 +1202,7 @@ model User {
 
 
   keepSeedReincarnationCount Int @default(0)
+  renaissanceCount           Int @default(0)
   classicReincarnationCount  Int @default(0)
 
 

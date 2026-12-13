@@ -23,6 +23,11 @@ export const dinozIdParamsSchema = z.object({
 	id: z.coerce.number().int().positive()
 });
 
+export const renaissanceBodySchema = z.object({
+	skillId: z.number().int().positive(),
+	expectedPrice: z.number().int().min(10_000).max(50_000).multipleOf(10_000)
+});
+
 export const dinozFollowParamsSchema = z.object({
 	id: z.coerce.number().int().positive(),
 	targetId: z.coerce.number().int().positive()

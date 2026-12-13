@@ -1196,8 +1196,8 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Rebirth. Keep destiny<br/>({price}{goldIcon})",
-			"action": "Rebirth",
+			"name": "Special reincarnation<br/>({price}{goldIcon})",
+			"action": "Special reincarnation",
 			"explanation": "You can reincarnate your Dinoz while keeping its destiny:",
 			"list1": "Will return to level 1",
 			"list2": "It will have the same elements, in the same order as in its first life."
@@ -1208,8 +1208,17 @@
 			"explanation": "You can reincarnate your Dinoz and change its destiny:",
 			"list2": "All its levels will be randomized again."
 		},
-		"renacerWarning": "Do you want this Dinoz to be reborn for {price} gold? A Dinoz can only reincarnate once.",
+		"renacerWarning": "Do you want this Dinoz to undergo special reincarnation for {price} gold? A Dinoz can only reincarnate once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
+	},
+	"renaissance": {
+		"title": "Level 80 rebirth",
+		"description": "Your Dinoz will return to Dinotown at level 1 and keep one learned skill.",
+		"price": "Price {price} gold",
+		"skill": "Skill to keep",
+		"select": "Choose a skill",
+		"action": "Rebirth",
+		"confirm": "Rebirth for {price} gold and keep “{skill}”? The other learned skills will be reset."
 	},
 	"modal": {
 		"messagerie": {
@@ -1488,7 +1497,11 @@
 		"tooManyMagicItemEquiped": "Your Dinoz cannot equip more magical items.",
 		"notEnoughItems": "You don't have enough of this item.",
 		"notEnoughMoney": "You don't have enough gold.",
-		"renacerPriceChanged": "Reload the page to confirm the current rebirth price.",
+		"renacerPriceChanged": "Reload the page to confirm the price of special reincarnation.",
+		"renaissanceDisabled": "Level 80 rebirth is locked.",
+		"renaissanceUnavailable": "This Dinoz cannot be reborn in its current state.",
+		"renaissanceInvalidSkill": "This Dinoz does not know that skill.",
+		"renaissancePriceChanged": "The price changed. Check the amount before confirming.",
 		"maxQuantityInventory": "You already too many of this item in your inventory.",
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
 		"noFight": "Today, the swamp is surrounded by a thick fog. You won't find any monsters to fight.",

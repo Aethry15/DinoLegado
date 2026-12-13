@@ -1171,7 +1171,7 @@ export const nimba2MandraVillaDialog = defineDialog({
 		['rebirth2', ['rebirth3']],
 		['rebirth3', ['rebirth4']],
 		['rebirth4', ['rebirth5']],
-		['rebirth5', [], { ...FAST, pnj: { frame: 'glou' } }],
+		['rebirth5', [], { ...FAST, pnj: { frame: 'glou' }, effects: [{ type: 'authorizeRenaissance' }] }],
 		['sofia', ['vie']],
 		[
 			'vie',

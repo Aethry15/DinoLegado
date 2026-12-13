@@ -7,6 +7,9 @@ export async function getDinozToReincarnate(dinozId: number, db: Pick<typeof pri
 		},
 		select: {
 			userId: true,
+			state: true,
+			clanEggRank: true,
+			renaissanceAuthorizedFor: true,
 			skills: {
 				select: { skillId: true }
 			},

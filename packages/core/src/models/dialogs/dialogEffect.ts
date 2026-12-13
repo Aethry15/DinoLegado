@@ -30,6 +30,7 @@ export type DialogEffect =
 	| { type: 'startConcentration' }
 	| { type: 'clinicTreatment' }
 	| { type: 'clinicSurgery' }
+	| { type: 'authorizeRenaissance' }
 	/** Despegue del Flying Broky 5 (broc.xml: drand(6) entre depart_1..depart_5). */
 	| { type: 'brocFlight' }
 	| { type: 'jovebozeIslandAccess'; action: 'check' | 'request' | 'grant' };
