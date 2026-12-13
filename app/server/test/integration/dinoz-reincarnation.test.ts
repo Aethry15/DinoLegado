@@ -523,6 +523,48 @@ describe('Dinoz reincarnation', () => {
 		expect(statuses.map(status => status.statusId)).toEqual([DinozStatusId.SPECIAL_REINCARNATION]);
 	});
 
+	it.each([
+		{ action: 'classic reincarnation', keepSeed: false, leadsGroup: false },
+		{ action: 'classic reincarnation', keepSeed: false, leadsGroup: true },
+		{ action: 'renacer', keepSeed: true, leadsGroup: false },
+		{ action: 'renacer', keepSeed: true, leadsGroup: true }
+	])('$action returns a grouped Dinoz to Dinoville alone (leader: $leadsGroup)', async ({ keepSeed, leadsGroup }) => {
+		const user = await createTestUser({ name: 'GroupedReincarnation', withTutorial: false });
+		await prepareRanking(user.id, 40);
+		await prisma.secret.create({ data: { key: 'itinerant', value: String(PlaceEnum.NOWHERE) } });
+		const placeId = PlaceEnum.PAPY_JOE;
+		const dinoz = await createTestDinoz({ userId: user.id, level: 40, placeId });
+		const companion = await createTestDinoz({ userId: user.id, placeId });
+		const otherFollower = await createTestDinoz({ userId: user.id, placeId });
+		await addReincarnationSkill(dinoz.id);
+		const leader = leadsGroup ? dinoz : companion;
+		const follower = leadsGroup ? companion : dinoz;
+		await prisma.dinoz.updateMany({
+			where: { id: { in: [follower.id, otherFollower.id] } },
+			data: { leaderId: leader.id }
+		});
+		const cookie = await createPlayerSessionCookie(user.id);
+
+		const response = await server.inject({
+			method: 'PUT',
+			url: `/api/dinoz/reincarnate/${dinoz.id}`,
+			headers: { cookie },
+			payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
+		});
+		expect(response.statusCode, response.body).toBe(200);
+		const fiche = await server.inject({ method: 'GET', url: `/api/dinoz/fiche/${dinoz.id}`, headers: { cookie } });
+		expect(fiche.statusCode, fiche.body).toBe(200);
+		expect(fiche.json()).toMatchObject({ placeId: PlaceEnum.DINOVILLE, level: 1, leaderId: null, followers: [] });
+		expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: companion.id } })).toMatchObject({
+			placeId,
+			leaderId: null
+		});
+		expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: otherFollower.id } })).toMatchObject({
+			placeId,
+			leaderId: leadsGroup ? null : companion.id
+		});
+	});
+
 	it('allows a sixth special reincarnation for a regular player', async () => {
 		const user = await createTestUser({
 			name: 'SixthKeepSeedOwner',

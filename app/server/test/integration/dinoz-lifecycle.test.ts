@@ -13,6 +13,7 @@ import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 
 let server: FastifyInstance;
 
@@ -448,7 +449,8 @@ describe('Dinoz lifecycle', () => {
 			const groupLeader = await createTestDinoz({
 				userId: user.id,
 				name: 'GroupLeader',
-				canRename: false
+				canRename: false,
+				placeId: PlaceEnum.PAPY_JOE
 			});
 			const deadDinoz = await createTestDinoz({
 				userId: user.id,
@@ -456,13 +458,15 @@ describe('Dinoz lifecycle', () => {
 				canRename: false,
 				life: 0,
 				maxLife: 100,
+				level: 12,
 				experience: 101,
 				placeId: PlaceEnum.PAPY_JOE
 			});
 			const follower = await createTestDinoz({
 				userId: user.id,
 				name: 'Follower',
-				canRename: false
+				canRename: false,
+				placeId: PlaceEnum.PAPY_JOE
 			});
 			/*
 			 * On place le Dinoz mort au milieu
@@ -497,7 +501,7 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: `/api/dinoz/resurrect/${deadDinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -513,6 +517,7 @@ describe('Dinoz lifecycle', () => {
 			 * - retour à Dinoville.
 			 */
 			expect(resurrected.life).toBe(1);
+			expect(resurrected.level).toBe(12);
 			expect(resurrected.experience).toBe(Math.round(101 / 2));
 			expect(resurrected.placeId).toBe(PlaceEnum.DINOVILLE);
 			/*
@@ -529,6 +534,10 @@ describe('Dinoz lifecycle', () => {
 				}
 			});
 			expect(updatedFollower.leaderId).toBeNull();
+			expect(updatedFollower.placeId).toBe(PlaceEnum.PAPY_JOE);
+			expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: groupLeader.id } })).toMatchObject({
+				placeId: PlaceEnum.PAPY_JOE
+			});
 			/*
 			 * La résurrection naturelle incrémente
 			 * le compteur de morts.
@@ -564,7 +573,7 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: `/api/dinoz/resurrect/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, attacker)
+					cookie: await createFixturePlayerSession(attacker.id)
 				}
 			});
 			expect(response.statusCode).toBe(400);
@@ -606,7 +615,7 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: `/api/dinoz/resurrect/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(400);
@@ -640,7 +649,7 @@ describe('Dinoz lifecycle', () => {
 				experience: 100,
 				placeId: PlaceEnum.PAPY_JOE
 			});
-			const cookie = createAuthCookie(server, user);
+			const cookie = await createFixturePlayerSession(user.id);
 			const firstResponse = await server.inject({
 				method: 'PUT',
 				url: `/api/dinoz/resurrect/${dinoz.id}`,

@@ -13,7 +13,6 @@ import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDi
 import { computeUSkillsForUser } from '../../Level/Controller/applySkillEffect.controller.js';
 import { updatePoints } from '../../Ranking/Controller/updatePoints.js';
 import { removeMoney } from '../../User/Controller/money.controller.js';
-import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { reincarnateDinoz } from '../../utils/dinoz/level.mapper.js';
 import {
 	removeAllSkillFromDinoz,
@@ -24,6 +23,7 @@ import { addStatusToDinoz, removeAllStatusFromDinoz } from '../Controller/dinozS
 import { getDinozToReincarnate, removeAllMissionsFromDinoz } from '../Controller/getDinozToReincarnate.controller.js';
 import { updateDinoz } from '../Controller/updateDinoz.controller.js';
 import { assertNoDemyomCurseTx } from '../demyomCurseRestriction.js';
+import { withDinozGroupGameplayLocks } from './groupGameplayLock.helper.js';
 
 type Params = {
 	id: string;
@@ -127,14 +127,18 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	const egg = await tx.dinoz.findUnique({ where: { id: dinoz.id }, select: { clanEggRank: true } });
 	await updateDinoz(
 		dinoz.id,
-		reincarnateDinoz(
-			race,
-			dinoz.display,
-			keepSeed,
-			dinoz.seed,
-			clanEggLifeBonus(egg?.clanEggRank),
-			CLAN_EGG_DEMON_RANKS.some(rank => rank === egg?.clanEggRank) && race.isDemon
-		),
+		{
+			...reincarnateDinoz(
+				race,
+				dinoz.display,
+				keepSeed,
+				dinoz.seed,
+				clanEggLifeBonus(egg?.clanEggRank),
+				CLAN_EGG_DEMON_RANKS.some(rank => rank === egg?.clanEggRank) && race.isDemon
+			),
+			leader: { disconnect: true },
+			followers: { set: [] }
+		},
 		tx
 	);
 	/*
@@ -160,8 +164,9 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 }
 
 export async function reincarnate(req: ReincarnateRequest, _reply: FastifyReply) {
-	return withUserGameplayTransaction(req.user.id, async tx => {
-		await assertNoActiveMtDungeon(req.user.id, [Number(req.params.id)], tx);
+	const dinozId = Number(req.params.id);
+	return withDinozGroupGameplayLocks(req.user.id, dinozId, async tx => {
+		await assertNoActiveMtDungeon(req.user.id, [dinozId], tx);
 		return reincarnateTx(tx, req);
 	});
 }
