@@ -7,6 +7,7 @@
  */
 import { Assets, type Texture } from 'pixi.js';
 
+import type { MtDungeonGuardianVisual } from '../../services/mtDungeon.service.js';
 import { loadAnimations } from '../../utils/animations';
 
 interface LegacyMonster {
@@ -32,6 +33,15 @@ type RegisteredGraphic = keyof typeof FLASH_BOXES;
 const TILE_SIZE = 40;
 // For these two exports 1.0.10 shifts the artwork and the shadow up by 7.7 units.
 const FLASH_ORIGIN_Y = FRAME_SIZE / 2 - 7.7;
+
+export function mtDungeonGuardianDepth(
+	guardian: Pick<MtDungeonGuardianVisual, 'source' | 'y'>,
+	mapId?: string
+): number {
+	// In Katakumbas, draw door guardians in front of the corridor's side walls
+	// (y + 0.5) and behind the next row's back wall (y + 0.75).
+	return mapId === 'katak_0' && guardian.source === 'door' ? guardian.y + 0.625 : guardian.y;
+}
 
 export function mtRegisteredGuardianGraphic(gfx: string, mapId?: string): RegisteredGraphic | undefined {
 	if (gfx === 'mosqui') return gfx;

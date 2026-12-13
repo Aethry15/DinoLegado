@@ -46,6 +46,7 @@ import {
 import { loadMtDungeonActorFrames } from './mtDungeonActorFrames.js';
 import {
 	loadMtDungeonGuardianFrames,
+	mtDungeonGuardianDepth,
 	mtRegisteredGuardianGraphic,
 	mtRegisteredGuardianPlacement
 } from './mtDungeonGuardianFrames.js';
@@ -476,7 +477,7 @@ function paintGuardians(scene: MtDungeonRenderScene, ticket: number): void {
 					visual.position.set(x, y);
 					visual.animationSpeed = 0.2;
 				}
-				visual.zIndex = guardian.y;
+				visual.zIndex = mtDungeonGuardianDepth(guardian, props.stageKey);
 				visual.loop = true;
 				actorsLayer.addChild(visual);
 				guardianNodes.add(visual);

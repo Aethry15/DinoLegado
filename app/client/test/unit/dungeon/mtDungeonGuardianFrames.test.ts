@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
 	loadMtDungeonGuardianFrames,
+	mtDungeonGuardianDepth,
 	mtRegisteredGuardianGraphic,
 	mtRegisteredGuardianPlacement
 } from '../../../src/components/dungeon/mtDungeonGuardianFrames.js';
@@ -37,6 +38,20 @@ vi.mock('pixi.js', () => ({
 		}
 	}
 }));
+
+describe('Katakumbas guardian depth', () => {
+	it('shows a door guardian in a narrow corridor while preserving the next row’s wall occlusion', () => {
+		const guardian = { y: 9, source: 'door' } as const;
+		const depth = mtDungeonGuardianDepth(guardian, 'katak_0');
+		expect(depth).toBeGreaterThan(9.5);
+		expect(depth).toBeLessThan(9.75);
+	});
+
+	it('preserves the existing depth for scenario enemies and other dungeons', () => {
+		expect(mtDungeonGuardianDepth({ y: 9, source: 'scenario' }, 'katak_0')).toBe(9);
+		expect(mtDungeonGuardianDepth({ y: 9, source: 'door' }, 'mquetz_0')).toBe(9);
+	});
+});
 
 describe('MT smonster legacy frame bridge', () => {
 	it('converts authentic smonster frames to PixiJS 8-compatible textures', async () => {
