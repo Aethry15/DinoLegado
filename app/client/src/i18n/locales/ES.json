@@ -4035,7 +4035,8 @@
 			"behem2": "Behemotin",
 			"behemu": "Behemotin",
 			"serpe": "Serpether",
-			"arcadu": "Archelión enano adulto"
+			"arcadu": "Archelión enano adulto",
+			"mandr3": "Mandrágora"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -7853,7 +7854,8 @@
 				"chrysanthe": "Chrysantina",
 				"sofia": "Sofía",
 				"egard": "Viejo Moncho",
-				"master": "Amo Poray"
+				"master": "Amo Poray",
+				"mandragore": "Mandrágora"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8308,6 +8310,96 @@
 					"choc": "¿Quién es el dichoso aventurero? (jaja)",
 					"obvious": "Ya veo...",
 					"ouch": "!..."
+				}
+			},
+			"mandraVilla": {
+				"dialog": {
+					"caush": "Pudiste poner los pies allí, te felicito. ¡No cualquiera puede hacerlo!\n\n¿Encontraste a alguien interesante?",
+					"gloup": "_(¡Flotch! Mandrágora hace caer su vaso.)_\n\n¿Viste a So-Sofía?...\n\n...Glup... Y... ¿Y cómo le va?\n\n¿Te preguntó por mí?",
+					"letsgo": "¡De ninguna manera!\n\nNo puedo atarme a una mujer, necesito libertad, recorrer el mundo...\n\nAunque... ya le di la vuelta al mundo... ¡Ahora necesito traquilidad!, y ella es tan malhumorada que... Tú entiendes.",
+					"bienvu": "Así que no, no iré.\n\n¡Primero muerto!",
+					"fight": "Está bien, está bien. Tu has ganado.",
+					"fond": "JAJAJA, tienes buenos reflejos...\n\nHas despertado recuerdos profundos en mí...\n\nNuestro combate me hizo pensar en mis disputas con Sofía, hacíamos temblar toda la tierra por nada...\n\nNo estábamos tan mal juntos al fin y al cabo...\n\nPensándolo bien, voy contigo.",
+					"go": "Mandrágora te acompaña, ¡camino a Caushemesh!"
+				},
+				"choice": {
+					"caush": "Vuelvo de Caushemesh.",
+					"gloup": "Sí a la guardiana...",
+					"letsgo": "Me encargó llevarte con ella.",
+					"bienvu": "Es cierto...",
+					"fight": "Si esa es la condición...",
+					"fond": "¡No le pusiste mucho empeño!",
+					"go": "¡Perfecto, vamos!"
+				}
+			},
+			"mandraGate": {
+				"dialog": {
+					"begin": "¡No has sido muy sutil que digamos!\n\n¿Y cómo piensas reparar eso?",
+					"paf": "Ya veremos, si nuestro encuentro se torna difícil, tú misma cerrarás para siempre las puertas de Caushemesh...\n\nEsta mujer sí que tiene carácter, grrr..."
+				},
+				"choice": {
+					"paf": "Ah, ¿hay que repararlo?"
+				}
+			},
+			"mandraGift": {
+				"dialog": {
+					"begin": "Espera, ¡espera un poco!\n\nHay algo que me preocupa...\n\nHace más de 50 años que no la he visto...\n\n¡No creo que me reciba con los brazos abiertos!\n\n...\n\n¿Y si le llevo un regalo? ¡Esa es la solución!",
+					"cadeau": "Pfiuu, ¿tal vez una flor de Nimbao?\n\n¿Puedes traerme una?\n\n...¿No quieres? Bueno, volveré a mi residencia...",
+					"idee": "Partes a la busca de una flor de Nimbao... Quién hubiese imaginado que el futuro de Caushemesh dependería del encuentro de una vieja pareja..."
+				},
+				"choice": {
+					"cadeau": "¿Qué tipo de regalo?",
+					"idee": "Está bien, ¡iré a buscar una!"
+				}
+			},
+			"mandraFlower": {
+				"dialog": {
+					"begin": "Encuentras a Mandrágora charlando con un par de amazonas, una de ellas se ríe a carcajadas y la otra parece aburrirse...",
+					"nofound": "¡Vamos Maestro de Dinos, encuéntrala por mi, no me decepciones!\n\n_(Mandrágora gira hacia una de las amazonas )_\n\nJaja, a este muchacho yo le enseñé todo lo que sabe, sin mi, no habría pasado el segundo nivel...",
+					"moue": "Además es muy ocurrente como podéis ver...\n\n_(Mandragore murmura)_\n\n(¿Acaso quieres que llame a Lucrecio?)",
+					"resigne": "JAJAJAJA, ¡qué simpático!\n\n¡Ahora vete y tráeme lo que te pedí!",
+					"snif": "SI ¿QUIÉN?",
+					"tss": "Mandrágora abusa de la situación, pero no puedes reprocharle nada, siempre te ha sacado de aprietos...",
+					"found": "¡Bravo muchacho!\n\nBueno, solo queda, como se dice...",
+					"motiv": "Mandrágora entra en el palacio, con la flor en la mano y una risa crispada en el rostro. Sus pasos se hacen cada vez más lentos, la incomodidad es evidente..."
+				},
+				"choice": {
+					"found": "¡Encontré una!",
+					"nofound": "Busco aún.",
+					"moue": "¡No es cierto!",
+					"resigne": "Glup, eeh... él dice la verdad, era una broma...",
+					"snif": "Por supuesto...",
+					"tss": "Sí, Maestro... Snif...",
+					"motiv": "¡Es tan emotivo!"
+				}
+			},
+			"sofiaReunion": {
+				"dialog": {
+					"begin": "¿Qué deseas Maestro de Dinos?\n\n¡Espero que tengas una buena razón para despertarme!\n\n¡Nadie me saca de la cama sin pensar en las consecuencias!",
+					"pouf": "......\n\n...\n\n..",
+					"joke": "Mmmm... Tu chistecito no es gracioso.\n\n¿Quieres que te castigue?",
+					"la": "¿Mi cuchicuchi?\n\nSoy yo...",
+					"poupougne": "¿Mandrichú?\n\n¿Eres tú?",
+					"raison": "...",
+					"heure": "¿Recién vuelves a casa?\n\n¿Te perdiste en el camino?\n\n¿Cuántos años pensabas hacerme esperar?\n\nEsposo ingrato, canalla, ¡abandonador de hogares!\n\n_(Los vasos y jarrones son armas mortales, ¡mejor esconderse!)_",
+					"dsl": "Pero... Muchimuchi, sabes que la seguridad de las islas Atlanteidas está a mi cargo. ¡Eso da muchísimo trabajo!",
+					"menteur": "¡Sé muy bien que no te ocupas de eso desde hace mucho tiempo!\n\n¡Me dejaste para irte de aventura en aventura!\n\n¡¿Y crees que esa miserable flor va a hacer que te perdone?!",
+					"voyage": "¡Bueno, escucha, ya basta!\n\nEstoy aquí, eso es lo principal, ¡así que deja de chillar!",
+					"bon": "...\n\nEres un loco, me gusta cuando te enfadas...\n\n¡Ven ahora mismo! Y que ni se te ocurra sacar los pies del plato, ¡te estaré vigilando!",
+					"good": "Les dejas juntos, tienen muchas cosas de qué conversar... Y seguramente la pelea recomenzará una y otra vez... Será mejor volver mañana..."
+				},
+				"choice": {
+					"pouf": "¡Encontré a Mandrágora!",
+					"joke": "GÜEKK ¿Dónde está?",
+					"la": "(Sacar a Mandrágora de su escondite)",
+					"poupougne": "(¿Muchimuchi? Pfff...)",
+					"raison": "(Ahhh, el amor... Mandrichú, ¡JA!)",
+					"heure": "(Glups, va a llover...)",
+					"dsl": "Ayyyy...",
+					"menteur": "Buh, mentiroso, ¡le pasó el trabajo a Bao!",
+					"voyage": "Emm, ¡me costó mucho conseguirla!",
+					"bon": "(Veamos lo que eso provoca...)",
+					"good": "Uf, ya casi..."
 				}
 			},
 			"villeLechton": {

@@ -82,7 +82,8 @@ export enum Boss {
 	STRANGE_PROWLER = 'STRANGE_PROWLER',
 	// Colosos de Caushemesh que andan sueltos por Dinoland (pasos 28 a 30).
 	BEHEMOTIN = 'BEHEMOTIN',
-	DWARF_ARCHELION = 'DWARF_ARCHELION'
+	DWARF_ARCHELION = 'DWARF_ARCHELION',
+	MANDRAGORE_CAUSH = 'MANDRAGORE_CAUSH'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1661,5 +1662,34 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
 		zones: [],
 		canBeCaptured: false
+	},
+	/**
+	 * Mandrágora no quiere ir a ver a Sofía (Caushemesh, paso 32). MT monsters.xml:
+	 * mandr3 frame="mandragore" level="80" nomove="1" elts="80:140" gold="0" xp="0" life="2000".
+	 */
+	[Boss.MANDRAGORE_CAUSH]: {
+		id: Boss.MANDRAGORE_CAUSH,
+		boss: true,
+		name: 'mandr3',
+		level: 80,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 80,
+		bonus_defense: 140,
+		resilience: 0,
+		hp: 2000,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		skills: [],
+		zones: [],
+		canBeCaptured: false,
+		noMove: true,
+		display: 'mandragore'
 	}
 };

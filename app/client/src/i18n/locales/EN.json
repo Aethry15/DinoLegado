@@ -4005,7 +4005,8 @@
 			"behem2": "Behemount",
 			"behemu": "Behemoth",
 			"serpe": "Serpether",
-			"arcadu": "Adult Dwarf Archelion"
+			"arcadu": "Adult Dwarf Archelion",
+			"mandr3": "Mandragore"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -7714,7 +7715,8 @@
 				"chrysanthe": "Chrysanth",
 				"sofia": "Sofia",
 				"egard": "Considerate Elder",
-				"master": "Fallen Master"
+				"master": "Fallen Master",
+				"mandragore": "Mandragore"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8169,6 +8171,96 @@
 					"choc": "Who is the lucky devil? (haha)",
 					"obvious": "So I see...",
 					"ouch": "!..."
+				}
+			},
+			"mandraVilla": {
+				"dialog": {
+					"caush": "Ah so you finally got there, that's impressive! Congratulations. You can't be any geek off the street...\n\nDid you see some beautiful scenery over there?",
+					"gloup": "_(Splosh, Mandragore knocks over his glass.)_\n\nYou met Sofia?...\n\n...Glug... And... How is she doing?\n\nDid she mention me?",
+					"letsgo": "Well that's not happening!\n\nI can't be tied down, I need freedom, I need to travel the world...\n\nAlthough, I've already been around the world... Now I need peace and quiet, and I'm sure she's still got a rotten temper.",
+					"bienvu": "No, I know. I'm not going.\n\nAnd if I must go, it'll be over my dead body!",
+					"fight": "Ok, ok, I give up, you win.",
+					"fond": "HAHAHA, you have flair though...\n\nYou touched a nerve, you brought up old memories and made me all nostalgic...\n\nOur fight reminded me of the fights I used to have with Sofia, when we fought the ground would quake around us...\n\nIt sounds worse than it was though...\n\nOk, I'll go with you.",
+					"go": "Mandragore leaves with you on the road to Caushemesh!"
+				},
+				"choice": {
+					"caush": "I just got back from Caushemesh.",
+					"gloup": "I met the guardian...",
+					"letsgo": "She has given me the task of taking you back there.",
+					"bienvu": "You're not wrong...",
+					"fight": "Well if that's how it has to be!",
+					"fond": "You didn't give it your all!",
+					"go": "let's go!"
+				}
+			},
+			"mandraGate": {
+				"dialog": {
+					"begin": "Well you don't do things by halves, do you!\n\nHow do you plan on fixing that?",
+					"paf": "We'll see. If the reunion doesn't go to plan, you're going to want to shut the gate to Caushemesh for ever...\n\nThe little guy's tough..."
+				},
+				"choice": {
+					"paf": "It has to be repaired?"
+				}
+			},
+			"mandraGift": {
+				"dialog": {
+					"begin": "Wait, wait a minute!\n\nI don't feel it...\n\nI've not seen her in 50 years...\n\nI'm not convinced that she'll welcome me with open arms!\n\n...\n\nI need a gift! There's the solution!",
+					"cadeau": "Pffft, maybe if I give her a flmower from Nimbao?\n\nCould you go and find one for me?\n\n...You don't want to? Ok, I'm going back to my villa...",
+					"idee": "You set off to search for a flower from Nimbao... Who would have thought thet the future of Caushemesh would depend upon the reunification of an old couple..."
+				},
+				"choice": {
+					"cadeau": "What kind of gift?",
+					"idee": "OK then, I'll go and find one!"
+				}
+			},
+			"mandraFlower": {
+				"dialog": {
+					"begin": "You find Mandragore in the middle of a conversation with the two amazons, one of whom giggles infuriatingly and the other seems annoyed...",
+					"nofound": "Come on then, I'm counting on you, don't let me down!\n\n_(Mandragore turns back to one of the amazons)_\n\nHaha, that little guy... I taught him everything, without me he'd still be looking for his first dinoz...",
+					"moue": "Yes, look, he's teasing the dinoz master\n\n_(Mandragore mumbles)_\n\n(Do you want me to call Lucette ?)",
+					"resigne": "HAHAHA, what di I tell you!\n\nGo now, bring your master what he asked for!",
+					"snif": "Yes WHAT?",
+					"tss": "Mandragore abuses his position, but how can you hold it against him, he's gotten you out of trouble too often...",
+					"found": "Well done little guy!\n\nAll that remains is to go...",
+					"motiv": "Mandragore enters the palace, flower in hand, a smile etched on his face. His steps get ever slower, there's a chill in the air..."
+				},
+				"choice": {
+					"found": "I found one!",
+					"nofound": "I'm still looking.",
+					"moue": "That's not true at all!",
+					"resigne": "Glug, eh... It's all true...",
+					"snif": "yes...",
+					"tss": "Yes, master... Snif...",
+					"motiv": "It's been emotional!"
+				}
+			},
+			"sofiaReunion": {
+				"dialog": {
+					"begin": "What do you want from me dinoz master?\n\nI hope you have a good reason for waking me up!\n\nYou'll pay if you've come here for no reason!",
+					"pouf": "......\n\n...\n\n..",
+					"joke": "I don't appreciate your humour.\n\nDo you want to be punished?",
+					"la": "Pumpkinette?\n\nIt's me...",
+					"poupougne": "Mandrakins?\n\nIs it really you?",
+					"raison": "...",
+					"heure": "What kept you?\n\nDid you get lost en route maybe!\n\nHow many more years were you planning on making me wait?\n\nUnworthy husband, absent spouse, third-rate man!\n\n_(Cocktail glasses make good munitions, better take cover!)_",
+					"dsl": "But... Pumpkinette, you know that I'm responsible for the Atlanteid breach. That's a lot of work, you know!",
+					"menteur": "I know very well that you've not been guarding the breach for some time!\n\nYou left me to go adventuring!\n\nAnd to think you believe a pathetic worthless flower will make up for it!",
+					"voyage": "OK, listen, that's enough!\n\nI'm here, that's the most important thing - so stop whining!",
+					"bon": "...\n\nGo away you lunatic, I like it when you're angry...\n\nCome here immediately! I wouldn't recommend leaving me again, I've got my eye on you!",
+					"good": "You leave them together, they surely have a lot to talk about and much to do... And you definitely don't want to see that... It'd be better to come back tomorrow..."
+				},
+				"choice": {
+					"pouf": "I found Mandragore!",
+					"joke": "Well, where is he?",
+					"la": "(Get Mandragore out of his hiding place)",
+					"poupougne": "(Pumpkinette? Pfffft...)",
+					"raison": "(Isn't love grand... Mandrakins haha)",
+					"heure": "(Glug! This is going to hurt...)",
+					"dsl": "Yowch...",
+					"menteur": "Pfft. Liar. He handed off that job to Bao!",
+					"voyage": "Hey, I had a hard time getting this!",
+					"bon": "(Let's see what happens...)",
+					"good": "Ooft, we're getting there..."
 				}
 			},
 			"villeLechton": {

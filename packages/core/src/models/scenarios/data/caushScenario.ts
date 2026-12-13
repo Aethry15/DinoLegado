@@ -52,6 +52,16 @@ export const CaushProgression = {
 	COLOSSI_DEFEATED: 31,
 	/** Sofía confiesa que busca a su marido, Mandrágora. */
 	FIND_MANDRAGORE: 32,
+	/** Mandrágora pierde el combate y acompaña al Dino hacia Caushemesh. */
+	MANDRAGORE_COMING: 33,
+	/** Ante la pirámide, Mandrágora quiere un regalo para Sofía. */
+	MANDRAGORE_AT_PYRAMID: 34,
+	/** Hay que llevarle una flaureola (flor de Nimbao). */
+	FIND_FLOWER: 35,
+	/** El reencuentro con Sofía en la sala del trono. */
+	REUNION: 36,
+	/** Sofía y Mandrágora juntos de nuevo; la parte 5 empieza al día siguiente. */
+	REUNITED: 37,
 	/** Final de la búsqueda (colección `caush`). */
 	COMPLETED: 44
 } as const;

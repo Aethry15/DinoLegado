@@ -158,7 +158,8 @@ export const monsterKeys = [
 	'behem2',
 	'behemu',
 	'serpe',
-	'arcadu'
+	'arcadu',
+	'mandr3'
 ] as const;
 
 export type MonsterKey = (typeof monsterKeys)[number];

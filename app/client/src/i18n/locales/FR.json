@@ -4034,7 +4034,8 @@
 			"behem2": "Behemotin",
 			"behemu": "Behemotin",
 			"serpe": "Serpether",
-			"arcadu": "Archelion adulte nain"
+			"arcadu": "Archelion adulte nain",
+			"mandr3": "Mandragore"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -7848,7 +7849,8 @@
 				"chrysanthe": "Chrysanthe",
 				"sofia": "Sofia",
 				"egard": "Vieillard égard",
-				"master": "Maître déchu"
+				"master": "Maître déchu",
+				"mandragore": "Mandragore"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8303,6 +8305,96 @@
 					"choc": "Qui est l'heureux veinard ? (haha)",
 					"obvious": "Je vois ça...",
 					"ouch": "!..."
+				}
+			},
+			"mandraVilla": {
+				"dialog": {
+					"caush": "Ha tu as enfin pu y mettre les pieds, je te félicite. Ce n'est pas donné à n'importe qui !\n\nTu as vu du beau monde la-bas ?",
+					"gloup": "_(Flotch, Mandragore renverse son verre.)_\n\nTu as rencontré Sofia ?...\n\n...Gloups... Et... Elle va bien ?\n\nElle a parlé de moi ?",
+					"letsgo": "Alors là c'est hors de question !\n\nJe ne peux pas m'attacher à une femme, j'ai besoin de liberté, j'ai besoin de parcourir le monde...\n\nQuoique, j'ai déjà fait le tour du monde... Là j'ai surtout besoin de tranquilité, et je suis sûr qu'elle a encore son fichu caractère.",
+					"bienvu": "Non, vraiment, je n'irais pas.\n\nEt s'il le faut, il faudra me passer sur le corps !",
+					"fight": "Ok, ok, j'abandonne. Tu as gagné.",
+					"fond": "HAHAHA, tu as du flair...\n\nTu as touché la corde sensible en réveillant la nostalgie enfouie en moi...\n\nNotre combat m'a rappelé mes disputes avec Sofia, on se battait à en faire trembler la terre aux alentours...\n\nC'était pas si mal finalement...\n\nOk, je viens avec toi.",
+					"go": "Mandragore vous accompagne, en route vers Caushemesh. Mais le connaissant, il est presque sûr qu'il va s'arrêter en chemin !"
+				},
+				"choice": {
+					"caush": "Je reviens de Caushemesh.",
+					"gloup": "J'ai rencontré la gardienne...",
+					"letsgo": "Elle m'a chargé de vous emmener.",
+					"bienvu": "C'est pas faux...",
+					"fight": "S'il faut en arriver là !",
+					"fond": "Vous n'y êtes pas allé à fond !",
+					"go": "c'est parti !"
+				}
+			},
+			"mandraGate": {
+				"dialog": {
+					"begin": "He ben, tu n'y es pas allé avec le dos de la cuillère !\n\nEt tu comptes réparer ça comment ?",
+					"paf": "On verra, si nos retrouvailles ne se passe pas bien, tu voudras de toi-même fermer à jamais l'accès à Caushemesh...\n\nElle est coriace la poulette quand même..."
+				},
+				"choice": {
+					"paf": "Ha, il faut la réparer ?"
+				}
+			},
+			"mandraGift": {
+				"dialog": {
+					"begin": "Attend, attend un peu !\n\nJe le sens pas...\n\nCa fait quand même 50 ans que je ne l'ai pas vu...\n\nJe pense pas qu'elle m'accueille les bras ouverts !\n\n...\n\nIl me faut un cadeau ! Voilà la solution !",
+					"cadeau": "Pfiou, he bien, peut-être que si je lui offrais une fleur de nimbao ?\n\nPeux-tu aller chercher ça pour moi ?\n\n...Tu ne veux pas ? Ok, je retourne à ma villa...",
+					"idee": "Vous êtes à la recherche d'une fleur de Nimbao... Qui aurait cru que l'avenir de Caushemesh allait se jouer sur les retrouvailles d'un vieux couple..."
+				},
+				"choice": {
+					"cadeau": "Quel genre de cadeau ?",
+					"idee": "D'accoooord, je vais en chercher une !"
+				}
+			},
+			"mandraFlower": {
+				"dialog": {
+					"begin": "Vous trouvez Mandragore en pleine conversation avec les deux amazones, l'une d'elle glousse bêtement et l'autre semble s'ennuyer...",
+					"nofound": "Allez, il faut y aller, je compte sur toi, ne me déçoit pas !\n\n_(Mandragore se retourne vers une des amazones)_\n\nHaha, ce petit gars, je lui ai tout appris, sans moi, il serait encore à chercher son premier dinoz...",
+					"moue": "Mais si voyons, haha, qu'il est taquin ce maître dinoz\n\n_(Mandragore Marmonne)_\n\n(Tu veux que j'appelle Lucette ?)",
+					"resigne": "HAHAHA, qu'est ce que je vous avais dit !\n\nAllez, ramène à ton maître ce qu'il t'a demandé !",
+					"snif": "OUI QUI ?",
+					"tss": "Mandragore abuse de sa situation, mais comment lui en vouloir, il vous a tiré d'affaire trop souvent...",
+					"found": "Bravo petit gars !\n\nBon, y'a plus qu'à, comme on dit...",
+					"motiv": "Mandragore pénètre dans le palais, la fleur à la main, un sourire crispé sur le visage. Ses pas sont de plus en plus lent, l'atmosphère devient glaciale..."
+				},
+				"choice": {
+					"found": "J'en ai trouvé une !",
+					"nofound": "Je cherche encore.",
+					"moue": "Ce n'est pas vrai du tout !",
+					"resigne": "Gloups, euh... Il dit la vérité...",
+					"snif": "Oui...",
+					"tss": "Oui, Maître... Snif...",
+					"motiv": "C'est si émouvant !"
+				}
+			},
+			"sofiaReunion": {
+				"dialog": {
+					"begin": "Que me veux-tu maître dinoz ?\n\nJ'espère que tu as une raison valable pour m'avoir réveillée !\n\nTu sais ce qu'il en coûte de venir sans raison !",
+					"pouf": "......\n\n...\n\n..",
+					"joke": "Je n'apprécie pas du tout ton humour.\n\nVeux tu que je te donne une correction ?",
+					"la": ".....\n\nPoupougnette ?\n\nC'est moi...",
+					"poupougne": "Mandrachou ?\n\nC'est bien toi ?",
+					"raison": "...",
+					"heure": "C'est à ce jour-ci que tu rentres ?\n\nTu t'es pt-être perdu en chemin !\n\nTu pensais me faire attendre encore combien d'année ?\n\nMari indigne, époux absent, homme au rabais !\n\n_(Les verres de coktail font de bonnes munitions, mieux vaut se mettre à l'abris)_",
+					"dsl": "Mais... Poupougne, tu sais bien que j'ai la responsabilité de la faille des îles Atlantéinées. Ca fait beaucoup de boulot tu sais !",
+					"menteur": "Je sais très bien que tu ne gardes plus la faille depuis longtemps !\n\nTu m'as laissé pour partir à l'aventure !\n\nEt tu crois qu'une misérable petite fleur de rien du tout va pardonner ton absence !",
+					"voyage": "Bon, écoute, ça suffit maintenant !\n\nJe suis là, c'est le principal, alors arrête de chouiner !",
+					"bon": "...\n\nGrand fou va, j'aime quand tu es en colère...\n\nViens là tout de suite ! Et ne t'avise plus de me laisser en plan, je te garde à l'oeil !",
+					"good": "Vous les laissez ensemble, ils ont surement des tas de choses à se dire et à faire... Et vous ne voulez sûrement pas voir ça... Il vaux mieux revenir demain..."
+				},
+				"choice": {
+					"pouf": "J'ai retrouvé Mandragore !",
+					"joke": "Ouak, où est-il ?",
+					"la": "(Sortir Mandragore de sa cachette)",
+					"poupougne": "(Poupougnette ? Mouarf...)",
+					"raison": "(C'est beau l'amour... Mandrachou haha)",
+					"heure": "(Gloups, ça va péter...)",
+					"dsl": "Ouille...",
+					"menteur": "Bouh le menteur, il a refilé la tâche à Bao !",
+					"voyage": "hé, j'ai eu du mal à l'avoir !",
+					"bon": "(Voyons voir ce que ça donne...)",
+					"good": "Ouf, on y arrive..."
 				}
 			},
 			"villeLechton": {

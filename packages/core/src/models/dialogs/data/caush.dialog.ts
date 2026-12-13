@@ -933,6 +933,160 @@ export const caushSofiaDoneDialog = defineDialog({
 	inject: [{ dialogId: 'caush_sofia', phaseId: 'begin', linkIds: ['done'] }]
 });
 
+/*
+ * Parte 4: pasos 32 a 37. Mandrágora, la flaureola y el reencuentro con Sofía (caushemesh.xml,
+ * «Partie 4 Mandragore et la gardienne de Caushemesh Sofia»).
+ * - En la villa, el original inyectaba la conversación en el diálogo de siempre de Mandrágora. Aquí
+ *   un combate no puede vivir en un diálogo inyectado (no habría vuelta a `fight_win`), así que en los
+ *   pasos 32 y 33 Mandrágora tiene una conversación propia y la de siempre se esconde (ver
+ *   nimba2_mandra_villa). Empieza con la misma frase de bienvenida.
+ * - `fruit4` del original es la flaureola.
+ */
+const MANDRAGORE_NAME = `${NAMES}.mandragore`;
+const MANDRAGORE = (frame: string, background: string): DialogPnj => pnj('mandragore', background, frame);
+const FLAUREOLE_INGREDIENT_ID = 31;
+
+// 32 → 33 — Villa: Mandrágora no quiere ver a Sofía... hasta que pierde el combate.
+export const caushMandraVillaDialog = defineDialog({
+	id: 'caush_mandra_villa',
+	place: PlaceEnum.VILLA,
+	name: MANDRAGORE_NAME,
+	cond: c('scenario(caush,32)|scenario(caush,33)'),
+	first: 'begin',
+	pnj: MANDRAGORE('glou', '5'),
+	phases: phases('mandraVilla', [
+		['begin', ['caush', 'fond'], { ...FAST, text: 'npc.nimbao.n2_mandraVilla.dialog.begin' }],
+		['caush', ['gloup'], { pnj: { frame: 'bla' } }],
+		['gloup', ['letsgo'], { pnj: { frame: 'bla' } }],
+		['letsgo', ['bienvu'], { pnj: { frame: 'bla' } }],
+		['bienvu', ['fight'], { pnj: { frame: 'bla' } }],
+		['fight', [], fight(['mandr3'])],
+		['fight_win', ['fond'], { textId: 'fight', pnj: { frame: 'bla' }, effects: [scenario(33)] }],
+		['fond', ['go'], { pnj: { frame: 'rire' } }],
+		['go', [], FAST]
+	]),
+	links: links('mandraVilla', [
+		['caush', undefined, 'scenario(caush,32)'],
+		['gloup'],
+		['letsgo'],
+		['bienvu'],
+		['fight'],
+		['fond', undefined, 'scenario(caush,33)'],
+		['go']
+	])
+});
+
+// 33 → 34 — Puertas de Caushemesh: Mandrágora ve la puerta derribada.
+export const caushMandraGateDialog = defineDialog({
+	id: 'caush_mandra_gate',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: MANDRAGORE_NAME,
+	cond: c('scenario(caush,33)'),
+	first: 'begin',
+	pnj: MANDRAGORE('glou', '11'),
+	phases: phases('mandraGate', [
+		['begin', ['paf']],
+		['paf', [], { effects: [scenario(34)] }]
+	]),
+	links: links('mandraGate', [['paf']])
+});
+
+// 34 → 35 — Ante la pirámide: hace falta un regalo, una flor de Nimbao.
+export const caushMandraGiftDialog = defineDialog({
+	id: 'caush_mandra_gift',
+	place: PlaceEnum.CPYRA1,
+	name: MANDRAGORE_NAME,
+	cond: c('scenario(caush,34)'),
+	first: 'begin',
+	pnj: MANDRAGORE('serieuxbla', '10'),
+	phases: phases('mandraGift', [
+		['begin', ['cadeau']],
+		['cadeau', ['idee']],
+		['idee', [], { ...FAST, pnj: { frame: 'glou' }, effects: [scenario(35)] }]
+	]),
+	links: links('mandraGift', [['cadeau'], ['idee']])
+});
+
+// 35 → 36 — Mandrágora presume ante las amazonas; con la flaureola entra al palacio.
+export const caushMandraFlowerDialog = defineDialog({
+	id: 'caush_mandra_flower',
+	place: PlaceEnum.CPYRA1,
+	name: MANDRAGORE_NAME,
+	cond: c('scenario(caush,35)'),
+	first: 'begin',
+	pnj: MANDRAGORE('rire', '10'),
+	phases: phases('mandraFlower', [
+		['begin', ['nofound', 'found'], FAST],
+		['nofound', ['moue'], { pnj: { frame: 'bla' } }],
+		['moue', ['resigne'], { pnj: { frame: 'bla' } }],
+		['resigne', ['snif'], { pnj: { frame: 'bla' } }],
+		['snif', ['tss'], { pnj: { frame: 'bla' } }],
+		['tss', [], { ...FAST, pnj: { frame: 'glou' } }],
+		['found', ['motiv'], { pnj: { frame: 'serieuxbla' } }],
+		// La flor se entrega en la última fase, junto con el avance (el original lo hacía en `found`).
+		[
+			'motiv',
+			[],
+			{
+				...FAST,
+				pnj: { frame: 'glou' },
+				special: [{ type: 'useIngredient', ingredientId: FLAUREOLE_INGREDIENT_ID, count: 1 }],
+				effects: [scenario(36)]
+			}
+		]
+	]),
+	links: links('mandraFlower', [
+		['nofound', undefined, '!hasingr(flaureole)'],
+		['found', undefined, 'hasingr(flaureole)'],
+		['moue'],
+		['resigne'],
+		['snif'],
+		['tss'],
+		['motiv', undefined, 'hasingr(flaureole)']
+	])
+});
+
+// 36 → 37 — Sala del trono: «¿Poupougnette?»... «¿Mandrachou?». Sofía y Mandrágora, juntos otra vez.
+const MANDRAGORE_THRONE = (frame: string): Partial<DialogPhaseDefinition> => ({
+	name: MANDRAGORE_NAME,
+	pnj: MANDRAGORE(frame, '9')
+});
+export const caushSofiaReunionDialog = defineDialog({
+	id: 'caush_sofia_reunion',
+	place: PlaceEnum.CPYRA2,
+	name: SOFIA_NAME,
+	cond: c('scenario(caush,36)'),
+	first: 'begin',
+	pnj: pnj('sofia', '1', 'fixe'),
+	phases: phases('sofiaReunion', [
+		['begin', ['pouf']],
+		['pouf', ['joke'], { name: `${NAMES}.dots`, pnj: MANDRAGORE('parti', '9') }],
+		['joke', ['la']],
+		['la', ['poupougne'], MANDRAGORE_THRONE('serieuxbla')],
+		['poupougne', ['raison'], { pnj: SOFIA('happy') }],
+		['raison', ['heure']],
+		['heure', ['dsl'], { pnj: SOFIA('silence') }],
+		['dsl', ['menteur'], MANDRAGORE_THRONE('serieuxbla')],
+		['menteur', ['voyage']],
+		['voyage', ['bon'], MANDRAGORE_THRONE('serieuxbla')],
+		['bon', ['good'], { pnj: SOFIA('happy') }],
+		['good', [], { ...FAST, effects: [scenario(37)] }]
+	]),
+	links: links('sofiaReunion', [
+		['pouf'],
+		['joke'],
+		['la'],
+		['poupougne'],
+		['raison'],
+		['heure'],
+		['dsl'],
+		['menteur'],
+		['voyage'],
+		['bon'],
+		['good']
+	])
+});
+
 export const caushDialogs = [
 	caushKingFogDialog,
 	caushSteppesFogDialog,
@@ -975,5 +1129,10 @@ export const caushDialogs = [
 	caushFallenMasterDialog,
 	caushSofiaColossiDialog,
 	caushKingPeaceDialog,
-	caushSofiaDoneDialog
+	caushSofiaDoneDialog,
+	caushMandraVillaDialog,
+	caushMandraGateDialog,
+	caushMandraGiftDialog,
+	caushMandraFlowerDialog,
+	caushSofiaReunionDialog
 ];
