@@ -78,7 +78,8 @@ export enum Boss {
 	MONSTER_HUNT_MIMIC = 'MONSTER_HUNT_MIMIC',
 	MONSTER_HUNT_MEGA_WOLF = 'MONSTER_HUNT_MEGA_WOLF',
 	MONSTER_HUNT_WEREZORE = 'MONSTER_HUNT_WEREZORE',
-	LUCETTE = 'LUCETTE'
+	LUCETTE = 'LUCETTE',
+	STRANGE_PROWLER = 'STRANGE_PROWLER'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1580,6 +1581,32 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		gold: 0,
 		odds: 100,
 		skills: [Skill.FOCUS, Skill.CELERITE],
+		zones: [],
+		canBeCaptured: false
+	},
+	/**
+	 * Merodeador Extraño de Caushemesh (paso 6, con darki1 y darki4).
+	 * MT monsters.xml: rodeur level="50" elts="70:30" life="400" xp="0" gold="0" balance="1" boss="1".
+	 */
+	[Boss.STRANGE_PROWLER]: {
+		id: Boss.STRANGE_PROWLER,
+		boss: true,
+		name: 'rodeur',
+		level: 50,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 70,
+		bonus_defense: 30,
+		resilience: 40,
+		hp: 400,
+		xp: 0,
+		gold: 0,
+		odds: 100,
 		zones: [],
 		canBeCaptured: false
 	}

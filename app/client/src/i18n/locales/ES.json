@@ -1537,7 +1537,9 @@
 			"opened": "¡Recibiste {potions} Pociones de la Bruja Lola por completar todas las misiones de {npc}!",
 			"inventoryFull": "No tienes espacio para 300 Pociones de la Bruja Lola (máximo 999). El cofre te esperará.",
 			"unavailable": "Este cofre ya no está disponible."
-		}
+		},
+		"caushUnionStopped": "Tu Dino ha salido de las filas.",
+		"caushDoorEntered": "Tu Dino ha cruzado la puerta, ¡qué misterios encontrará?..."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -3688,7 +3690,9 @@
 			"stop_concen": "Tu Dino puede intentar dejar de concentrarse en cualquier momento.",
 			"enter_portal": "Prepárate bien: ¡nadie sabe qué peligros te esperan al otro lado!",
 			"tower_attack": "Para tomar el control de la Devorosa hay que combatir contra sus defensores actuales. ¿Quieres continuar?",
-			"stop_defend_tower": "Tus dinos dejarán de defender la Devorosa. ¡Otra persona podría tomar el control! ¿Seguro que quieres continuar?"
+			"stop_defend_tower": "Tus dinos dejarán de defender la Devorosa. ¡Otra persona podría tomar el control! ¿Seguro que quieres continuar?",
+			"stop_union": "Tu Dino puede, en todo momento, salir del grupo que quiere abrir la puerta.",
+			"enter_door": "¡Prepárate bien, nadie sabe qué peligros te esperan detrás de esa puerta!"
 		},
 		"description": {
 			"fight": "Busca un monstruo con el que combatir en este lugar.",
@@ -3736,7 +3740,9 @@
 			"dungeon_status": "Tu Dino está explorando una zona...",
 			"npc_mission_chest": "¡Tu cuenta completó todas las misiones de {npc}! Abre el cofre para recibir 300 Pociones de la Bruja Lola.",
 			"demon_shop": "Consulta los demonios disponibles e invoca uno con tickets.",
-			"sneak": "Atraviesa la zona sin que te vean los guardias de Grizorg."
+			"sneak": "Atraviesa la zona sin que te vean los guardias de Grizorg.",
+			"stop_union": "Tu Dino espera refuerzos frente a la puerta de Caushemesh. Hacen falta 14 Dinos para derribarla.",
+			"enter_door": "¡14 Dinos se han reunido para derribar la puerta que lleva a Caushemesh!"
 		},
 		"name": {
 			"fight": "Combatir",
@@ -3783,7 +3789,9 @@
 			"dungeon": "Acceder al plano",
 			"npc_mission_chest": "Recompensa por completar por 1.ª vez",
 			"demon_shop": "Tienda Demonio",
-			"sneak": "Infiltrarse"
+			"sneak": "Infiltrarse",
+			"stop_union": "Salir de las filas",
+			"enter_door": "Atravesar la puerta"
 		}
 	},
 	"fight": {
@@ -3962,7 +3970,18 @@
 			"grizo3": "Grizorg supremo",
 			"mandra": "Mandrágora",
 			"doro2": "Dorogón",
-			"dorolu": "Doroloup"
+			"dorolu": "Doroloup",
+			"rodeur": "Merodeador Extraño",
+			"darki4": "Pteroz Oscuro",
+			"darki5": "Hippoclamp Oscuro",
+			"darkia": "Rocky Oscuro",
+			"darkib": "Gorilloz Oscuro",
+			"roking": "Roking",
+			"cranit": "Cranite",
+			"crokoc": "Crokocroc",
+			"groule": "Groulem",
+			"chima": "Chimachouille",
+			"serpe2": "Serpether"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -7770,6 +7789,385 @@
 				},
 				"choice": {}
 			}
+		},
+		"caush": {
+			"names": {
+				"dots": "...",
+				"lechton": "Pepe Lechuga",
+				"agathe": "Cruji Chocota"
+			},
+			"kingFog": {
+				"dialog": {
+					"begin": "¡Qué tal, amigo mío!\n\nHmm... ¿Has notado esa espesa bruma proveniente de los confines de las estepas?\n\nEso me tiene muy preocupado. Nunca antes la bruma había tenido semejantes proporciones.\n\nEs muy raro. Por favor, investiga eso de inmediato.",
+					"noquest": "Lo que suceda en las estepas te tiene sin cuidado, después de todo, una simple bruma no podría ser tan peligrosa.",
+					"quest": "Caminas en dirección a los confines de las estepas, te da mucha curiosidad saber lo que sucede allá..."
+				},
+				"choice": {
+					"quest": "Voy ahora mismo.",
+					"noquest": "Estoy muy ocupado en este momento."
+				}
+			},
+			"steppesFog": {
+				"dialog": {
+					"begin": "Te encuentras con una bruma opaca. No la habias visto la última vez que estuviste por aquí... Aquí hay gato encerrado...",
+					"zarbe": "Esta bruma es misteriosa, ya que estás aquí será mejor investigar a fondo. Quizás las personas que viven por el lugar tengan alguna información."
+				},
+				"choice": {
+					"zarbe": "Debo seguir investigando."
+				}
+			},
+			"captain": {
+				"dialog": {
+					"begin": "El capitán del Equipo-W observa la bruma desde lejos. Se le ve preocupado, dando vueltas en círculos y murmurando a solas.",
+					"info": "Hola Maestro de Dinos.\n\nNo solo me preocupa, sino que ella anuncia acontecimientos terribles en un futuro no muy lejano.",
+					"plus": "Siempre ha estado presente en las fronteras de las estepas, cubría Caushemesh para ocultar su faz a los habitantes de Dinoland.\n\nRecientemente, su densidad ha aumentado y ha comenzado a cubrir poco a poco el resto de las estepas.\n\nSi sigue así, se convertirá en una espesa nube que cubrirá todo, no veremos la luz del día y... será el fin.",
+					"retour": "Exactamente, después de las estepas, la jungla, después las islas, hasta llegar a Dinovilla...\n\nHay que hacer algo para evitar este cataclismo, nuestro frágil mundo no debe sufrir un desastre tan violento.\n\nDebes hablar con el Rey, ¡dile que todos los habitantes de Dinoland deben movilizarse ante esta amenaza!"
+				},
+				"choice": {
+					"info": "¿Es esa bruma lo que te preocupa tanto?",
+					"plus": "¿Qué sabes acerca de esa bruma?",
+					"retour": "¡El fin de Dinoland!"
+				}
+			},
+			"kingInventor": {
+				"dialog": {
+					"begin": "Le cuentas al Rey lo que averiguaste sobre la misteriosa bruma. Él, afligido, se golpea la frente con el puño...",
+					"joke": "¡Eso es muy grave Maestro de Dinos!\n\nImagino que habrás encontrado una manera de salvar a nuestro mundo...",
+					"action": "Todo esto se me escapa de las manos. Nada en las antiguas escrituras nos había preparado para algo así.\n\nNo tengo manera de actuar, no lo resolveremos con un ejército, ni con todo el oro de Dinoland.",
+					"broc": "Necesitamos una solución y rápido. Desconcertado, sales de la ciudadela."
+				},
+				"choice": {
+					"joke": "¡Vaya, qué cabeza dura!",
+					"action": "¡Ejemm! No, todavía no... Lo siento.",
+					"broc": "¿Quién podrá ayudarnos?"
+				}
+			},
+			"bob": {
+				"dialog": {
+					"rien": "Desgraciadamente no puedo ayudarte.\n\nNo puedo luchar contra todas las amenazas de Dinoland, y tengo mucho que hacer en el Mundo Sombra.\n\nFelizmente, conozco a un Maestro de Dinos que siempre ha dado muestras de coraje y sabiduría en estos casos.",
+					"qui": "...\n\nPues, tú, joven guerrero.\n\nEstoy seguro que hallarás la manera de salvar a tu pueblo."
+				},
+				"choice": {
+					"rien": "¡Bao! ¡La situación es crítica!",
+					"qui": "¿De veras? ¡Dime, quién!"
+				}
+			},
+			"papy": {
+				"dialog": {
+					"rien": "¡Lo sabía!\n\nEra esa humedad lo que estaba empeorando mi reumatismo.\n\nPero creo que no puedo ayudarte muchacho.\n\nTal vez si dominas esa nueva magia de la que todos hablan...\n\n¡Ante la naturaleza nada podemos!"
+				},
+				"choice": {
+					"rien": "¡Papy Jose! ¡La situación es crítica!"
+				}
+			},
+			"broc": {
+				"dialog": {
+					"id": "¡Hoooola! ¿Qué sucede?\n\n¿Que una bruma cubre las estepas, dices?\n\nEs curioso, justamente había inventado una máquina para crear nubes que llueven sobre mi huertita. Te explico cómo funciona...",
+					"mais": "¡Pero mira!, giras esa manivela, y ¡puf! una nube sale de ella.\n\n¿Qué te parece?",
+					"doute": "...\n\nJaja, ¿qué dices muchacho? ¡en absoluto!\n\nRealmente crees que yo..., bueno..., quizás si la máquina se haya vuelto loca en mi ausencia... Hmmm...\n\nEn fin, ¿dices que esa bruma podría cubrir todo Dinoland? ¡Eso es gravísimo! Se me ocurre algo: ¡yo puedo invertir el mecanismo de mi máquina para que absorba esa bruma! ¡Tenemos que ponerla en marcha allá mismo!\n\nNecesitaremos ayuda, mucha gente, para lograr bombear toda esa masa de aire y vapor.",
+					"engin": "¡Yo te sigo!\n\n(...Mi querida maquinilla, te habrás portado bien, ¿verdad?, no sería la primera vez que...)",
+					"fin": "Broc camina detrás de ti, llevando la máquina entre sus brazos. Bastará con llegar a las estepas, hacerle un pequeño ajuste y activarla."
+				},
+				"choice": {
+					"id": "¡Broc! ¡La situación es crítica!",
+					"mais": "¡No hay tiempo para eso!",
+					"doute": "¡Broc! ¿Todo esto no será culpa tuya?",
+					"engin": "¡Pues, vamos!",
+					"fin": "¿Dijiste algo?"
+				}
+			},
+			"brocPump": {
+				"dialog": {
+					"begin": "Ya llegamos.\n\nDéjame instalar mi máquina, mientras tanto, pide ayuda a tus amigos y a los miembros de tu clan. ¡Necesitaremos brazos fuertes para bombear toda esa bruma!"
+				},
+				"choice": {}
+			},
+			"brocDone": {
+				"dialog": {
+					"begin": "¡Enhorabuena!\n\nAl fin podemos respirar tranquilos, la bruma se desvaneció.\n\nAhora puedes incluso ir más allá de las estepas.",
+					"ombre": "Mientras os felicitáis, ves una sombra que desplaza sobre las dunas. Esa silueta te parece conocida..."
+				},
+				"choice": {
+					"ombre": "¡Genial!"
+				}
+			},
+			"kingThanks": {
+				"dialog": {
+					"begin": "Gracias a ti, amigo mío.\n\nHas salvado a las estepas de un peligro mortal. No olvidemos que hay que llegar a la raíz de esa amenaza. De todos modos, todo Dinoland te agradece por tu valentía y tu astucia."
+				},
+				"choice": {}
+			},
+			"prowlerFight": {
+				"dialog": {
+					"begin": "El Merodeador Extraño se encuentra frente a un inmenso edificio. Una inmensa y antiguísima puerta se impone ante él. Remueve todo y vocifera levantando una gran cantidad de arena... A pesar de sus gritos, solo el aire y la arena se mueven, pero la puerta, permanece firme y cerrada.",
+					"rod": "Esa bruma proveniente de Caushemesh es la señal que esperaba para entrar, ¡estoy seguro!\n\nLlevo mucho tiempo esperando, ¡y ahora la maldita puerta está cerrada!",
+					"infos": "Grrr...\n\n¡Pero quien fue el idiota que la cerró, debo presentar mis informes a mis amos!\n\n...\n\nYa han pasado 50 años desde que me fui, espero que no me castiguen por no llegar a tiempo con mis investigaciones sobre Dinoland. Pfff...",
+					"but": "Me gustaría darme un baño, mis calcetines están llenos de agujeros... y mi capa solo sirve para esconder mi pestilencia...\n\nSnif...\n\nSi tan solo tuviera una magnetita en mis manos, podría abrir esta maldita puerta... ¡Buaaah!",
+					"noeclat": "Es mejor dejarle solo, quién sabe lo que esté tramando...",
+					"eclat": "¿Quién está ahi?\n\n¿Otra vez tú? Me has seguido hasta las puertas de Caushemesh. No quieres que presente mi informe, ¿verdad?\n\nDe todos modos es imposible abrir esta puerta...\n\nEspera, ¿qué tienes en la mano?",
+					"close": "¿La misma de la que quise apoderarme?\n\nSi hubiera sabido que el Rey Rokky se la daría al primer tonto en pasar, se la habría pedido amablemente en lugar de destrozar todo...\n\nAl grano... ¡DÁMELA, AHORA!",
+					"baston": "Auch... Ay...\n\nGrrr... Se nota que has ganado fuerza desde la última vez que nos vimos...\n\nBasta, me rindo, no tengo otra opción...",
+					"ouch": "Veremos si sigues diciendo eso cuando te enfrentes a los poderosos amos de Caushemesh...\n\n¡Sufrirás!, jinjinjinnn..."
+				},
+				"choice": {
+					"rod": "(Observar al Merodeador...)",
+					"infos": "(Seguir observándole...)",
+					"but": "Eehhh...",
+					"eclat": "Mostrarle tu esquirla de magnetita",
+					"noeclat": "Dejarle solo con sus problemas",
+					"close": "La esquirla de magnetita.",
+					"baston": "¡Ni en tus sueños!",
+					"ouch": "Haces bien, soy invencible."
+				}
+			},
+			"prowlerBracelet": {
+				"dialog": {
+					"begin": "Hmmm. ¿De verdad no te gustaría usar tu esquirla de magnetita para abrir la puerta?",
+					"open": "Nada extraordinario, solo liberarás el poder de Caushemesh sobre las pobres tierras indefensas de Dinoland.\n\nPero no te preocupes, cerraré la puerta detrás de mí. La invasión comenzará solo cuando haya presentado mi informe.\n\nComo ves, ¡YO soy alguien importante!",
+					"nopen": "Veo que no quieres cooperar...\n\nEn ese caso...",
+					"tik": "Bueno, tú te lo pierdes...\n\n...¡Oh! Se me cayó un 2do Brazalete de Tik en la arena, ¡el primero que lo encuentre se lo queda!",
+					"creuse": "Hay que escarbar por allá, no recuerdo exactamente dónde lo dejé caer...",
+					"novol": "No tengo ni un pelo de tonto, jaja, un segundo brazalete de Tik, ¿quién va a creer eso?\n\n... ¿Y si fuera cierto?",
+					"vol": "Empiezas a escarbar en la arena como un loco. Un segundo brazalete de Tik, ¡es algo valiosísimo! ¡Necesitarás al menos una hora para remover toda la zona!"
+				},
+				"choice": {
+					"open": "Y si acepto, ¿qué pasará?",
+					"nopen": "¡De ninguna manera!",
+					"mefie": "¿Con qué truco me vas a salir ahora, eh?",
+					"hum": "Bueno, en general, no es bueno abrir una puerta desconocida...",
+					"creuse": "¿Un brazalete? ¿Dónde? ¡¿Dónde?!",
+					"vol": "Buscar el brazalete",
+					"novol": "No buscar el brazalete"
+				}
+			},
+			"prowlerGone": {
+				"dialog": {
+					"begin": "Has rebuscado todo lo largo y ancho del lugar, pero no has encontrado nada, ni el brazalete de Tik, ni tesoro alguno...\n\n¡Me vieron la cara de tonto!... ¡Ese merodeador se las va a ver conmigo!",
+					"pigeon": "No hay nadie...\n\nUn momento... ¡tu esquirla de magnetita!\n\n¡Ha desaparecido!",
+					"note": "La pesada puerta de Caushemesh está entreabierta, una ráfaga de viento de los montes Caushemeshianos azota tu cuerpo. Puedes ver al Merodeador a lo lejos. Será imposible alcanzarlo, ¡la puerta se está cerrando!"
+				},
+				"choice": {
+					"pigeon": "¿Adónde se fue?",
+					"note": "¡Mi magnetita!"
+				}
+			},
+			"prowlerNote": {
+				"dialog": {
+					"begin": "Llegas demasiado tarde... La inmensa puerta se cerró con un estruendo ensordecedor. Tú te quedas sin poder hacer nada, el merodeador ha ingresado...",
+					"eclat": "_Una nota está tirada en el suelo que dice:_\n\nMuchas gracias Maestro de Dinos. Te lo aseguro, con tu ingenuidad, no hubieras sobrevivido mucho tiempo en mi mundo.\n\nVamos, sin rencores. Te devuelvo tu esquirla de magnetita, ya no me sirve de nada. Ni a ti tampoco, ¡he consumido toda su energía!\n\n¡Jinjinjin!",
+					"note": "La esquirla ya no podrá abrir la puerta, ¿habrá una forma de recargarla? Solo una persona puede ayudarme a saberlo..."
+				},
+				"choice": {
+					"eclat": "¡GGGRRRRR! Sabía que no podía confiar en él...",
+					"note": "¡El brillo de mi magnetita ha desaparecido!"
+				}
+			},
+			"kingRecharge": {
+				"dialog": {
+					"begin": "¡Querido amigo! ¿Cómo estás?\n\nParece que hubieras visto a un fantasma...",
+					"recharge": "¿Solo eso?\n\nNo te preocupes, ¡basta con esperar una buena centena de años para que vuelva a estar como nueva!",
+					"else": "Vosostros los Maestros de Dinos sóis muy impacientes...\n\nDeja que la vida te lleve, su largo camino te llevará a la sabiduría.",
+					"ben": "Basta de lamentos, mira, no está completamente descargada.\n\nLa prueba: Has podido cruzar el sifón de las estepas. Si la esquirla no te hubiese protegido, ¡no estarías vivo!",
+					"action": "Hay un modo, ¿pero por qué tanto interés en ir a Caushemesh?\n\n¿Crees tener el nivel necesario para desafiar a los monstruos de esas tierras lejanas?",
+					"baston": "En ese caso, déjame ponerte a prueba.\n\nHemos capturado a un Rokky del Mundo Sombra y necesitamos calmarlo un poco. Si logras vencerlo, nos encargaremos de regargar tu magnetita.",
+					"nogo": "El Rey te deja prepararte para ese combate. Tu venganza contra el Merodeador deberá esperar.",
+					"go": "Bravo, has vencido a tu violento adversario.\n\nNo olvides que ese Rokky no representa ni una mínima parte de lo que te espera.",
+					"ouep": "Y no lo dudo... Bien, ¡pasemos a lo que nos interesa!"
+				},
+				"choice": {
+					"recharge": "La... La magnetita ha perdido su brillo",
+					"else": "¿100 años?",
+					"ben": "Pero son 100 años...",
+					"action": "¿Hay algo que se pueda hacer?",
+					"baston": "¡Haré lo que sea para llegar!",
+					"go": "¡Estoy listo, quiero enfrentarme a ese Rokky!",
+					"nogo": "Aún no estoy listo",
+					"ouep": "No tengo miedo."
+				}
+			},
+			"kingPylons": {
+				"dialog": {
+					"begin": "Debemos encontrar el modo de recargar esa esquirla de magnetita.\n\nVa a ser muy, pero muy difícil. Y aunque la recarguemos un poco, y tomando en cuenta el tamaño de la puerta de Caushemesh, habrá que reunir una gran fuerza. No podrás hacerlo solo.",
+					"how": "Primero, debes ir a los Pilares de Magnetita y colocar allí tu esquirla. Espera al menos un día para que se recargue un poco.\n\nEnseguida, ve a las puertas de Caushemesh, usa la fuerza almacenada para desbloquear la cerradura. Necesitarás la fuerza de otros Maestros de Dinos para empujar y abrir la puerta hasta que tu cuerpo logre pasar.",
+					"pylone": "Ahora, adelante.\n\nQue el valor te acompañe Maestro de Dinos."
+				},
+				"choice": {
+					"how": "¿Por dónde debo empezar?",
+					"pylone": "Es una tarea difícil..."
+				}
+			},
+			"pylons": {
+				"dialog": {
+					"begin": "Has colocado la esquirla sobre un zócalo constantemente golpeado por un rayo. Ahora a esperar...",
+					"syph": "Más vale esperar pacientemente a que se recargue."
+				},
+				"choice": {
+					"syph": "Sin la esquirla, es mejor evitar el sifón..."
+				}
+			},
+			"pylonsWait": {
+				"dialog": {
+					"begin": "Le echas un ojo a tu esquirla. A pesar de haber sido golpeada varias veces por el rayo, su brillo no se asemeja al de antes.",
+					"porte": "Ajustando fuertemente la esquirla en tus manos, esperas que esté suficientemente recargada."
+				},
+				"choice": {
+					"porte": "Ahora vamos a abrir esa puerta."
+				}
+			},
+			"gate": {
+				"dialog": {
+					"begin": "Llegas al fin a tu destino. Nada ha cambiado desde tu última visita, las puertas siguen inmóviles, la arena transportada por el viento azota tu rostro y el de tu Dino. ¿Qué pasará cuando uses la magnetita?...",
+					"nouvre": "Quizás sea mejor esperar un poco antes de hacer alguna tontería...",
+					"ouvre": "Alzas la magnetita y esta comienza a liberar su poder. Un ruidoso estruendo sacude el desierto, las estructuras del edificio empiezan a temblar. La puerta se abre algunos milímetros...",
+					"clan": "Todo se detiene de golpe, el ruido también, las puerta deja de moverse... La magnetita ha agotado sus fuerzas.",
+					"force": "La magnetita ya no sirve de nada y ha quedado muy frágil. Sería inútil volver a recargarla, y es poco probable que pueda moverla los centímetros que necesitas."
+				},
+				"choice": {
+					"ouvre": "Usar la esquirla de magnetita.",
+					"nouvre": "Dejar la esquirla en tu bolsillo.",
+					"clan": "¡Eso es, pronto podré pasar!",
+					"force": "¿Y ahora?"
+				}
+			},
+			"kingForce": {
+				"dialog": {
+					"begin": "¡Hola querido amigo!\n\nEntonces la magnetita ha vuelto a perder su brillo...",
+					"soluce": "¿Además de esperar un siglo?\n\nNo veo otra cosa... ¡La fuerza bruta!\n\nLa fuerza de varios Maestros de Dinos puede ser colosal, reúnelos y la puerta no resistirá...",
+					"brute": "Reúne en el mismo lugar 14 Dinos.\n\nCon sus fuerzas reunidas, esa puerta cederá."
+				},
+				"choice": {
+					"soluce": "¿Qué tengo que hacer para terminar de abrir esa puerta?",
+					"brute": "¡Por la razón o por la fuerza!"
+				}
+			},
+			"union": {
+				"dialog": {
+					"begin": "Manos a la obra. Ahora toca reunir 14 Dinos.",
+					"ko": "¡Convoca a tus amigos y compañeros de clan para unir fuerzas!",
+					"ok": "¡Tu Dino se prepara para empujar la puerta de Caushemesh!"
+				},
+				"choice": {
+					"ko": "Ahora no me animo, se me romperán las uñas.",
+					"ok": "¡La unión hace la fuerza!"
+				}
+			},
+			"gateOpen": {
+				"dialog": {
+					"begin": "La puerta se movió. Se cayó para ser más precisos, ya no será un obstáculo. Dudamos que alguien pueda volver a colocarla. La fuerza fue descomunal. ¿Pero qué consecuencias traerá eso?"
+				},
+				"choice": {}
+			},
+			"lechton": {
+				"dialog": {
+					"ville": "...Shhht...¡No hagas ruido!\n\n¿Acaso estás loco?, vas a atraer a los monstruos Colosos si sigues gritando así.",
+					"titan": "Claro, los Colosos, ¡¿de qué mundo vienes para no saber que son los Colosos quienes imponen su ley en Caushemesh?!\n\nSeguro que no eres de aquí, nunca te he visto en la entrega de víveres allá abajo.\n\nDesde la catástrofe en el complejo de extracción, nadie se atreve a salir de su casa.\n\nEstamos obligados a vivir ocultos, la vida al aire libre nos ha sido negada.",
+					"peur": "¡Todos los Caushemeshianos conocen esta historia!\n\nHace mucho tiempo, una explosión transformó Caushemesh en esta gigantesco charco de éter, No se qué experimentos realizaban nuestros amos, pero algo no salió bien...\n\nDesde entonces, monstruos gigantes siembran el terror aquí.",
+					"heros": "Es el caos total, no tenemos noticias del palacio desde hace mucho tiempo.\n\nDe todos modos, la vida en Caushemesh nunca fue fácil, antes éramos oprimidos por nuestros amos, ahora que ya no están aquí, los monstruos ocupan su lugar...\n\nNo podemos huir, la puerta de Caushemesh está cerrada desde hace mucho, y no sabemos qué hay más allá...",
+					"door": "¿La puerta fue abierta? Es increíble, ¿entonces vienes del exterior?\n\n¡Entonces puedes ser tú quien llegó a liberarnos de esos monstruos!\n\nSi es así, ¿puedo pedirte un favor?",
+					"notache": "Siento haberte importunado con mis historias, te deseo mucha suerte si te cruzas con uno de los Colosos.",
+					"tache": "Muchas gracias.\n\nNo encuentro a mi hija pequeñita, ella salió a buscar medicamentos fuera de la acrópolis hace varios días, y no ha vuelto. Te lo ruego, tráemela, temo mucho por su vida.",
+					"count": "Será motivo para dar una vuelta por este mundo fascinante invadido por el caos. ¿Dónde puede encontrarse esa niña?..."
+				},
+				"choice": {
+					"ville": "Disculpa, ¿qué pasó aquí?",
+					"titan": "¿Los Colosos?",
+					"peur": "¿Qué catástrofe?",
+					"heros": "¿Y nadie se atreve a hacerles frente?",
+					"door": "Eeehh... La puerta ahora está abierta.",
+					"tache": "Por supuesto",
+					"notache": "Lo siento pero tengo otras cosas qué hacer",
+					"count": "¡Puedes contar conmigo!"
+				}
+			},
+			"agatheCporte": {
+				"dialog": {
+					"begin": "Esto parece un pueblo fantasma, no hay nadie aquí...",
+					"plus": "Nada de nada. Será mejor no perderse y toparse con uno esos Colosos antes de tiempo."
+				},
+				"choice": {
+					"plus": "Buscar en todos los rincones."
+				}
+			},
+			"agatheCtecno": {
+				"dialog": {
+					"begin": "Nadie en los alrededores...",
+					"plus": "Nada. Aquí suceden cosas extrañas..."
+				},
+				"choice": {
+					"plus": "Buscar por todas partes."
+				}
+			},
+			"agatheCcrane": {
+				"dialog": {
+					"begin": "Nada por aquí tampoco...",
+					"plus": "Caushemesh es más grande de lo que pensaba. ¡Pero qué cráneo tan grande! ¿Habrá existido realmente un demon de ese tamaño?"
+				},
+				"choice": {
+					"plus": "Seguir buscando."
+				}
+			},
+			"agatheCpuits": {
+				"dialog": {
+					"begin": "¿Y por aquí?...NADA.\n\n...",
+					"plus": "Esta manzana es más extensa que las demás, la búsqueda va a durar más tiempo. Esperemos que un monstruo no se aparezca."
+				},
+				"choice": {
+					"plus": "Intensificar la búsqueda."
+				}
+			},
+			"agatheFound": {
+				"dialog": {
+					"begin": "Abandonas tus esperanzas. Sientes que no hay ni un alma en estos lugares. ¿Y haciendo algo de ruido?",
+					"voila": "Mientras esperas una respuesta, ¡un soplo ácido detrás de ti congela la atmósfera! Una sombra amenazante se acerca a ti. Quizás hubiese sido mejor no hacer ese ruido...",
+					"gaaah": "Tras un combate agotador, has repelido a esos monsturos, pero sabes que volverás a encontrarte con ellos.",
+					"alors": "Eh...\n\nPerdona... Te he visto pelear. Eres muy fuerte y me inspiras confianza.\n\nEstoy lejos de la acrópolis, ¿podrías llevarme allá?",
+					"fille": "La niña está muy contenta. Ahora te sigue hasta su casa."
+				},
+				"choice": {
+					"voila": "HEY, ¿ALGUIEN ANDA AHÍ?",
+					"gaaah": "¡HAAAAAA!",
+					"alors": "Entonces \"eso\" es un Coloso...",
+					"fille": "¡Pero si vine aquí para eso!"
+				}
+			},
+			"lechtonThanks": {
+				"dialog": {
+					"merci": "¡Shhht!...\n\n¿Un encuentro con un Coloso no te bastó?\n\nTe agradezco por socorrer a mi pequeña. Por favor ya no corras peligros.",
+					"chut": "¡Estás muy satisfecho! ¿Listo para continiar la aventura en Caushemesh?"
+				},
+				"choice": {
+					"merci": "¡Misión cumplida!",
+					"chut": "Trataré."
+				}
+			},
+			"villeLechton": {
+				"dialog": {
+					"begin": "La acrópolis está silenciosa. Las puertas y ventanas de las casas están clausuradas. Una atmósfera pesada domina el lugar. A pesar de eso sientes miradas hostiles alrededor de ti. Distingues a un hombre mayor escondiéndose en una calle oscura, temeroso, no se atreve a venir hacia ti."
+				},
+				"choice": {}
+			},
+			"villeAgathe": {
+				"dialog": {
+					"begin": "La niña a la que salvaste se queda cerca a su abuelo, ella te saluda con la mano y no quiere mostrarse. Pasará mucho tiempo antes de poder conversar abiertamente con los autóctonos de esta ciudad."
+				},
+				"choice": {}
+			},
+			"villeLechtonAfter": {
+				"dialog": {
+					"begin": "La acrópolis ha recuperado sus colores, sus habitantes comienzan a salir de sus casas. Una generación de personas que pasó su vida escondiéndose no puede cambiar de la noche a la mañana. Aunque el anciano sigue siendo desconfiado, pero te saluda.",
+					"salut": "Sí. Nunca te agradeceremos lo suficiente por todo lo que has hecho por nosotros. Las cicatrices se cerrarán en algún tiempo, pero recuperaremos las fuerzas para reconstruir nuestro pueblo."
+				},
+				"choice": {
+					"salut": "¿Todo estará mejor?"
+				}
+			},
+			"villeAgatheAfter": {
+				"dialog": {
+					"begin": "La niña ha recuperado la sonrisa. Y hasta comienza a jugar con otros niños de la acrópolis. El peligro parece tan lejano cuando se ven estas escenas."
+				},
+				"choice": {}
+			},
+			"enteredDoor": "Tu Dino ha cruzado la puerta, ¡qué misterios encontrará?..."
 		}
 	},
 	"missions": {
@@ -10035,6 +10433,9 @@
 				"dig_salt": "Tu Dino ha excavado sal de lava de Fosalava. Solo falta el hielo de las Gargantas Profundas.",
 				"dig_ice": "Tu Dino ha excavado hielo de las Gargantas Profundas. ¡Ya tienes todo lo que pidió Don Fuego!"
 			}
+		},
+		"caush": {
+			"name": "La era de Caushemesh"
 		}
 	},
 	"reportModal": {

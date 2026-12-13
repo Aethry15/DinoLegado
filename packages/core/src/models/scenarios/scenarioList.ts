@@ -1,3 +1,4 @@
+import { caushScenario } from './data/caushScenario.js';
 import { clinicScenario } from './data/clinicScenario.js';
 import { dojoScenario } from './data/dojoScenario.js';
 import { introScenario } from './data/introScenario.js';
@@ -22,7 +23,8 @@ export const scenarioList = {
 	kabegg: kabukiEggScenario,
 	mbegin: mbeginScenario,
 	clinik: clinicScenario,
-	nimbao: nimbaoScenario
+	nimbao: nimbaoScenario,
+	caush: caushScenario
 } as const;
 
 export type ScenarioKey = keyof typeof scenarioList;

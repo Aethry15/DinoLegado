@@ -1521,7 +1521,9 @@
 			"opened": "You received {potions} Madam Irma's Potions for completing all of {npc}'s missions!",
 			"inventoryFull": "You have no room for 300 Madam Irma's Potions (maximum 999). The chest will wait for you.",
 			"unavailable": "This chest is no longer available."
-		}
+		},
+		"caushUnionStopped": "Your Dinoz has left the formation.",
+		"caushDoorEntered": "Your Dinoz has opened the door... what mysteries are to be found behind it?"
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -3666,7 +3668,9 @@
 			"stop_concen": "Your Dinoz may try to stop concentrating at any time.",
 			"enter_portal": "Prepare yourself well; no one knows what dangers await you on the other side!",
 			"tower_attack": "Taking control of the Devourer requires fighting its current defenders. Do you want to continue?",
-			"stop_defend_tower": "Your Dinoz will stop defending the Devourer. Someone else could take control of it! Are you sure you want to continue?"
+			"stop_defend_tower": "Your Dinoz will stop defending the Devourer. Someone else could take control of it! Are you sure you want to continue?",
+			"stop_union": "Your Dinoz can leave the group trying to open the gate at any time.",
+			"enter_door": "Get ready: nobody knows what dangers await you on the other side!"
 		},
 		"description": {
 			"fight": "Search for a monster to fight at this location.",
@@ -3714,7 +3718,9 @@
 			"dungeon_status": "Your Dinoz is currently exploring an area...",
 			"npc_mission_chest": "Your account has completed all of {npc}'s missions! Open the chest to receive 300 Madam Irma's Potions.",
 			"demon_shop": "Browse the available demons and summon one with tickets.",
-			"sneak": "Cross the area without being seen by Grizorg's guards."
+			"sneak": "Cross the area without being seen by Grizorg's guards.",
+			"stop_union": "Your Dinoz is waiting for reinforcements in front of the gate of Caushemesh. It takes 14 Dinoz to break it down.",
+			"enter_door": "14 Dinoz have gathered to break down the gate leading to Caushemesh!"
 		},
 		"name": {
 			"fight": "Fight",
@@ -3761,7 +3767,9 @@
 			"dungeon": "Check the Map",
 			"npc_mission_chest": "First-completion reward",
 			"demon_shop": "Demon Shop",
-			"sneak": "Infiltrate"
+			"sneak": "Infiltrate",
+			"stop_union": "Leave the formation",
+			"enter_door": "Go through the gate"
 		}
 	},
 	"fight": {
@@ -3932,7 +3940,18 @@
 			"grizo3": "Ultimate Grizorg",
 			"mandra": "Mandragore",
 			"doro2": "Dorogon",
-			"dorolu": "Dorowolf"
+			"dorolu": "Dorowolf",
+			"rodeur": "Strange Prowler",
+			"darki4": "Dark Pteroz",
+			"darki5": "Dark Hippoclamp",
+			"darkia": "Dark Rocky",
+			"darkib": "Dark Gorilloz",
+			"roking": "Rokking",
+			"cranit": "Cranite",
+			"crokoc": "Crokocroc",
+			"groule": "Groulem",
+			"chima": "Chimcheree",
+			"serpe2": "Serpether"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -7631,6 +7650,385 @@
 				},
 				"choice": {}
 			}
+		},
+		"caush": {
+			"names": {
+				"dots": "...",
+				"lechton": "Ivan Tocry",
+				"agathe": "Crousti Chocotte"
+			},
+			"kingFog": {
+				"dialog": {
+					"begin": "Dear friend! Hmmm...\n\nHave you noticed that thick fog coming from the Steppes?\n\nI'm really worried about it. There has never been so much of it before.\n\nCould you go and investigate the area as soon as possible?",
+					"noquest": "Unfortunately you simply don't have the time to worry about what is happening at the Steppes, after all, the fog may not even be dangerous.",
+					"quest": "You set out in the direction of the deepest confines of the Steppes, we absolutely must know what is going on over there..."
+				},
+				"choice": {
+					"quest": "I'll go there right now.",
+					"noquest": "I'm too busy at the moment."
+				}
+			},
+			"steppesFog": {
+				"dialog": {
+					"begin": "You are faced with an opaque fog. It wasn't there the last time you passed through these parts... What could be going on...",
+					"zarbe": "This fog is worrying, the best idea is to gather as much information as possible on the subject. Maybe you'll get more information by asking the people who live around here."
+				},
+				"choice": {
+					"zarbe": "Continue investigating."
+				}
+			},
+			"captain": {
+				"dialog": {
+					"begin": "The captain of W-Team silently observes the fog from a distance. Looking worried, he is shuffling around, mumbling.",
+					"info": "Hello Dinoz Master.\n\nIt doesn't just worry me, but it also heralds the imminent arrival of difficult times.",
+					"plus": "It has always been present at the border to the Steppes, it covered Caushemesh to hide it from the citizens of Dinoland.\n\nLately its density has been increasing, and little by lttle it is starting to cover the Steppes.\n\nSoon a thick cloud will cover the desert, we'll no longer see the light of day, and that will be the end of the Steppes.",
+					"retour": "Exactly! After the Steppes, the forest would be affected, then the islands, and finally Dinotown...\n\nWe must react to avoid this cataclysm, we cannot allow our world to be destroyed by such a violent disaster.\n\nGo back to the King, and tell him that all of Dinoland's residents must mobilize to stop this!"
+				},
+				"choice": {
+					"info": "Does this fog really worry you that much?",
+					"plus": "What do you know about the fog?",
+					"retour": "That would be the end of Dinoland!"
+				}
+			},
+			"kingInventor": {
+				"dialog": {
+					"begin": "You recount the fruits of your investigation to the King. His face hardens...",
+					"joke": "What did you say Dinoz master?\n\nThat you have found a way to save our world?",
+					"action": "I am sad to say that I am overwhelmed by these events. Nothing in the ancient writings prepared us for this menace.\n\nWe'll no doubt have to turn to the younger generation for a solution, we should make the most of the new ideas and perspectives that are available to us.",
+					"broc": "Who could have a solution for this serious problem... You leave the citadel perplexed."
+				},
+				"choice": {
+					"joke": "It's difficult to make things harder for a Rocky!",
+					"action": "Haha, erm no, not yet.",
+					"broc": "Who could come and help us?"
+				}
+			},
+			"bob": {
+				"dialog": {
+					"rien": "Unfortunately I can't help you.\n\nI can't fight all the menaces in Dinoland, I've already enough to do in the Dark World.\n\nFortunately I know a Dinoz Master who knows no fear, and who has already demonstrated their courage and determination throughout their adventures.",
+					"qui": "...\n\nIt's you, young master.\n\nI'm sure that you'll find the solution for yourself."
+				},
+				"choice": {
+					"rien": "Bao! The situation is serious!",
+					"qui": "Really? Who's that?"
+				}
+			},
+			"papy": {
+				"dialog": {
+					"rien": "I felt it.\n\nMy rheumatism is making a martyr of me.\n\nUnfortunately I can't help you.\n\nMaybe you'd have more luck getting involved with this new magic everyone is talking about...\n\nThis technology just might save us all!"
+				},
+				"choice": {
+					"rien": "Papy Joe! The situation is serious!"
+				}
+			},
+			"broc": {
+				"dialog": {
+					"id": "Erm, Hi. What's going on?\n\nFog is covering the steps you say?\n\nThat's funny, I've just invented a machine to make clouds and make them rain on my vegetable patch. Do you want me to tell you how it wo...",
+					"mais": "That's a shame, look, you press this button here and FROMPPP! A cloud comes out.\n\n...\n\nwhat are you looking at me like that for?",
+					"doute": "...\n\nWhat? No! Of course not!\n\nAlthough..., erm..., although, I guess if the machine jammed...\n\nYou reckon that the fog could cover all of Dinoland? That's serious! Fortunately I can reverse the machine, which would turn it into a fog pump! However, I'll need to install it over there!\n\nThen we'll need some help, we'll need some serious backup if we want to suck up all that fog!",
+					"engin": "I'm right behind you!\n\n(...If I had known, I wouldn't have left it running overnight...)",
+					"fin": "Klutz has set off in front, carrying the machine. All he needs to do is to go back to the Steppes and switch it on. Job done."
+				},
+				"choice": {
+					"id": "Klutz! The situation is serious!",
+					"mais": "There's no time for that!",
+					"doute": "Are you sure it's not your fault?",
+					"engin": "Let's get to it!",
+					"fin": "Did you say something?"
+				}
+			},
+			"brocPump": {
+				"dialog": {
+					"begin": "Here we are.\n\nGive me a minute to get the machine set up, during that time, you can ask your friends or clan members to lend a hand. We're going to need more strong arms to help with the pumping!"
+				},
+				"choice": {}
+			},
+			"brocDone": {
+				"dialog": {
+					"begin": "Congratulations!\n\nYou can breathe again, the fog has been lifted.\n\nYou can now go beyond the Steppes if you ever feel the need...",
+					"ombre": "While you're busy congratulating yourself, you notice a shadow moving in the dunes. The silhouette looks all too familiar..."
+				},
+				"choice": {
+					"ombre": "Awesome!"
+				}
+			},
+			"kingThanks": {
+				"dialog": {
+					"begin": "Thank you my friend.\n\nThanks to you, the Steppes have been saved, the danger has subsided. You must however go to the source to put an end to this menace. In any case, Dinoland thanks you for your courage and willingness to help!"
+				},
+				"choice": {}
+			},
+			"prowlerFight": {
+				"dialog": {
+					"begin": "The Strange Prowler is facing an imposing edifice, a door which is clearly centuries old. He gesticulates wildly and shouts loudly, causing the sand around him to rise into the air... Despite his cries, only the wind and the sand are moving, the door remains closed.",
+					"rod": "This fog emanating from Caushemesh is the signal I've been waiting for to return, I'm sure of it!\n\nI couldn't cross it for the longest time, and now I can finally get back here, I'm stuck. Typical!",
+					"infos": "Grrr...\n\nBut what idiot closed the doors, it is imperative that I report back to my masters!\n\n...\n\nIt's been 50 years since I left, they must be asking questions... I really hope they don't punish me after all the time and effort I've gone to to collect all this information on Dinoland!",
+					"but": "I want to go home, I have holes in my shoes... and my cape smells funky...\n\nsniff...\n\nIf only I'd been able to get my hands on some lodestone, I could have opened these wretched doors...",
+					"noeclat": "It's best to leave him alone, who knows what heinous plan he has in mind...",
+					"eclat": "Who's there?\n\nYou again? You followed me all the way to the gates to Caushemesh, are you not going to let me hand in my report?\n\nIn any case, it's impossible to open the doors.\n\n...What's that in your hand?",
+					"close": "That's exactly what I'm looking for...\n\nIf I had known that the Rockies King was going to give it to the first person to come along, I would have probably been nicer to him rather that trying to con him...\n\n...Long story short... Give me it now!",
+					"baston": "Ouch... Aah...\n\nGrrr...You, you're a tough one... You've improved since the last time we met...\n\nFine, I give up, I know I've got no chance against you...",
+					"ouch": "We'll test that theory when you find yourself facing the powerful masters of Caushemesh...\n\nYou'll laugh less then, hahahahaha..."
+				},
+				"choice": {
+					"rod": "(Watch the prowler...)",
+					"infos": "(Continue to watch...)",
+					"but": "Humm...Excuse me...?",
+					"eclat": "Show him a lodestone shard",
+					"noeclat": "Leave him alone",
+					"close": "A lodestone shard.",
+					"baston": "Not even in your wildest dreams!",
+					"ouch": "I'm invincible."
+				}
+			},
+			"prowlerBracelet": {
+				"dialog": {
+					"begin": "Hmmm, you wouldn't, by any chance, wish to use your lodestone shard to open the doors - would you?",
+					"open": "Nothing special, you will just set all of the power of Caushemesh free to access the defenceless kingdom of Dinoland.\n\nBut don't worry, I'll close them behind me. The invasion won't begin until I've given my report.\n\nYes, I'm kind of a big deal around here!",
+					"nopen": "I can tell that you don't want to listen...\n\nIn which case, I have no other choice...",
+					"tik": "OK, you leave me no choice...\n\n...Oh no! I've mislaid a Tik Bracelet in the sand. If you find it you can keep it!",
+					"creuse": "You'll have to dig around over there, I can't remember exactly where I lost it...",
+					"novol": "As if you were going to fall for that... a SECOND Tik Bracelet, who would believe that?\n\n...and if it was true?",
+					"vol": "You start digging in the sand like a maniac, a second Tik Bracelet - what an unexpected stroke of good fortune! You're going to need a good hour to search the area!"
+				},
+				"choice": {
+					"open": "If I do, what will happen?",
+					"nopen": "No way!",
+					"mefie": "What scheme are you going to come up with this time?",
+					"hum": "Well, the long and the short of it is that opening the doors would be a spectacular lapse of judgement on my part...",
+					"creuse": "A bracelet? Where? Where is it?",
+					"vol": "Look for the bracelet",
+					"novol": "Don't look for the bracelet"
+				}
+			},
+			"prowlerGone": {
+				"dialog": {
+					"begin": "You have searched the length and breadth of the area, but found nothing, no Tik Bracelet, in fact, no treasure at all... How frustrating... The prowler only helped for about a paltry quarter of an hour!",
+					"pigeon": "There's nobody there...\n\nBut... your lodestone shard!\n\nIt's gone!",
+					"note": "The heavy doors of Caushemesh are ajar, a violent wind coming from the peaks of the Caushemesh mountains whips your face. You make out the prowler in the distance. It's not possible to catch up with him though, the doors are already closing!"
+				},
+				"choice": {
+					"pigeon": "Speaking of which, where's he gone?",
+					"note": "My lodestone!"
+				}
+			},
+			"prowlerNote": {
+				"dialog": {
+					"begin": "You get there a fraction too late... The doors slammed shut with a deafening bang. You are stuck outside, the prowler is clearly on his way home...",
+					"eclat": "_(You see a note lying on the ground :)_\n\nThank you kindly Dinoz master, I assure you though, with your naivety, you wouldn't have lasted long in my world.\n\nIn fact, joking aside, I'll even give you back your lodestone shard - I have no more use for it. Then again, neither do you, I've used up all its energy!\n\nHahaha!",
+					"note": "The lodestone shard can no longer open the doors, is there some way to recharge it? There's only one person who will definitely be able to help..."
+				},
+				"choice": {
+					"eclat": "Damn! I knew I couldn't trust him...",
+					"note": "The glow has disappeared from the lodestone!"
+				}
+			},
+			"kingRecharge": {
+				"dialog": {
+					"begin": "Dear friend! How are you?\n\nYou look crestfallen to say the least...",
+					"recharge": "Is that all?\n\nDon't worry about it, just wait a hundred years or so and it'll be as good as new!",
+					"else": "You Dinoz masters are all so impatient nowadays...\n\nLife is a long and winding trail, which through the years leads to the treacherous path of learning, up and over the clifftop walk of experience, back down through the avenue of disappointment onto the highway of self-discovery. From there you take a left onto the corridor of uncertainty, over the bridge of indifference, along the highway of empathy, changing onto the avenue of elation at junction 42 and before you know it young dinoz master, you're on the road to wisdom and enlightenment.",
+					"ben": "You're beating yourself up over nothing though, the shard is not completely discharged.\n\nThe proof is there to see. If the shard hadn't protected you, you would have ended up underwater!",
+					"action": "There is a way, but why are you so determined to go to Caushemesh?\n\nAre you sure you have the necessary level to go to this cruel faraway land?",
+					"baston": "In that case, allow me to test your readiness.\n\nWe captured a Rocky from the Dark World and we are trying to save it from its terrible curse. If you manage to defeat it, we'll find a way to recharge your lodestone shard for you.",
+					"nogo": "The King leaves you to prepare for battle. The prowler's butt-kicking will have to wait for now...",
+					"go": "Well done, you have managed to defeat your adversary in spite of its level.\n\nDon't forget that this Rocky is but an infini'tesimally small taste of what awaits you when you arrive in that land, which for many, many generations has been cut-off from Dinoland.",
+					"ouep": "I don't doubt it... OK, let's get serious!"
+				},
+				"choice": {
+					"recharge": "The lodestone shard shines no more...",
+					"else": "100 years?",
+					"ben": "100 years though? Really?",
+					"action": "So is there anything I can do to recharge it?",
+					"baston": "I'll give my all to get there!",
+					"go": "Bring it on!",
+					"nogo": "I'm not ready yet",
+					"ouep": "I'm not afraid."
+				}
+			},
+			"kingPylons": {
+				"dialog": {
+					"begin": "You need to find a way to recharge the lodestone shard.\n\nIt's going to be very dificult to do. Even if you manage to charge it a little, given the state of the gate to Caushemesh, it's probably going to require some brute force afterwards. That part you're going to need help for.",
+					"how": "First of all you should go to the lodestone pylons, and leave the lodestone shard there for at least a day, to give it time to recharge a little.\n\nThen you should go to the gates of Caushemesh, use what little energy is contained within to force the doors to open a little. You'll need help from all your clan members in order to force the doors sufficiently to allow you and your dinoz to enter the mysterious world.",
+					"pylone": "Yes. I guess. Now, be on your way.\n\nFortune favours the brave, Dinoz master."
+				},
+				"choice": {
+					"how": "What should I do first?",
+					"pylone": "So it's like Mission: Tricky..."
+				}
+			},
+			"pylons": {
+				"dialog": {
+					"begin": "You place the shard on a pillar which is constantly being struck by lightning. All that remains now is to wait...",
+					"syph": "It's wiser to wait patiently for a full day while the shard recharges."
+				},
+				"choice": {
+					"syph": "Without the shard, maybe I should avoid the syphon..."
+				}
+			},
+			"pylonsWait": {
+				"dialog": {
+					"begin": "You have retrieved your lodestone shard. Despite it being struck by lightning many times, the glow emanating from the stone doesn't have the same intensity as before.",
+					"porte": "Well, we're on our way to the gates now, let's just hope the shard is sufficiently charged!"
+				},
+				"choice": {
+					"porte": "Let's head for the gates."
+				}
+			},
+			"gate": {
+				"dialog": {
+					"begin": "You find yourself facing a gigantic gate. Nothing has changed since your last visit, the gates are still seized, the sand being carried in the wind claws at your face and those of your Dinoz. What's going to happen when you use the lodestone...",
+					"nouvre": "Maybe it's best to wait a while and not do anything stupid...",
+					"ouvre": "You grab the shard, and you begin to feel the power. Grating noise from a huge mechanism echoes through the desert, the whole facade of the structure begins tio shake. Les portes s'enfoncent lourdement de quelques centimètres...",
+					"clan": "Everything suddenly halts, the noise dies away, and the gates seize... The power of the lodestone has been exhausted.",
+					"force": "The lodestone will be of no more use to you now. Even if you were to recharge it again, it's unlikely that it would store enough energy to move a structure of this magnitude."
+				},
+				"choice": {
+					"ouvre": "Use the lodestone shard.",
+					"nouvre": "Don't use the shard yet.",
+					"clan": "A little bit more and I...shall...pass!",
+					"force": "What do we do now?"
+				}
+			},
+			"kingForce": {
+				"dialog": {
+					"begin": "Good day, dear friend!\n\nSo, the lodestone has lost its spark once more...",
+					"soluce": "Aside from waiting for a century?\n\nI only see one option... brute force and ignorance!\n\nif several dinoz masters work together, they'll be able to force the door...",
+					"brute": "Gather 14 dinoz here.\n\nWith their combined strength, you'll be able to open the gates."
+				},
+				"choice": {
+					"soluce": "What can I do to finish opening the door?",
+					"brute": "Nothing beats a bit of brute force!"
+				}
+			},
+			"union": {
+				"dialog": {
+					"begin": "It is time to get to work. We need to get 14 dinoz here to be able to force the door.",
+					"ko": "To complete this task you will need to call upon all your friends and clan members!",
+					"ok": "Your Dinoz is ready to try to open the gates to Caushemesh!"
+				},
+				"choice": {
+					"ko": "It doesn't feel like the right time",
+					"ok": "Oh it is on like donkey kong - strength through union!"
+				}
+			},
+			"gateOpen": {
+				"dialog": {
+					"begin": "The gate is finally open, well, destroyed might be more accurate. It won't be getting closed again any time soon. The mechanism which controls the gates finally gave up after constant assault from the dinoz. What unforeseen consequences could this bring about in the future though?"
+				},
+				"choice": {}
+			},
+			"lechton": {
+				"dialog": {
+					"ville": "...Shhh...Make less noise!\n\nYou know you're a lunatic, right? You're going to attract the Colossi if you keep shouting like that.",
+					"titan": "Yes, the Colossi, what world did you fall off when you didn't know that the Colossi make the laws on Caushemesh!\n\nI know you're not from here, because I've never seen you stocking up at the underground store beneath the Acropolis.\n\nSince the catastrophe at the extraction plant, nobody dares leave their home.\n\nWe're forced to live imprisoned in out own homes, without hope of ever seeing life as it was before in our beautiful Acropolis...",
+					"peur": "All Caushemesh people have heard this story!\n\nA long, long time ago, an explosion transformed Caushemesh into a gigantic sea of ether, I don't know what manner of experiments our Masters were attempting, but something went wrong...\n\nSince then, gigantic monsters have reigned over us, and everyone lives in hiding in permanent terror.",
+					"heros": "It's complete chaos, we haven't had any word from the palace in several years.\n\nIn any case, life on Caushemesh has never been simple. Beforehand we were rules by our masters, and now they're no longer here, the monsters have taken over...\n\nWe can't even flee, the gates of Caushemesh have been closed for such a long time, we can't even remember what exists on the other side...",
+					"door": "The gates are open? That's incredible! Did you come from another world?\n\nMaybe you are the one who will rid us of these monsters!\n\nIf that's the case, maybe I could ask you for some help?",
+					"notache": "Sorry to have delayed you with my storytelling, I wish you all the best, and good luck should you happen to come across a Colossus.",
+					"tache": "Thank you.\n\nI can't find my daughter, she went to find some medicine for me at the Acropolis, but she hasn't been home in days. I beg you, could you bring her home? I'm ever so worried about her.",
+					"count": "This is a great opportunity to have a look round this fasinating world while it's in the grip of chaos. Where could that little girl be hiding..."
+				},
+				"choice": {
+					"ville": "Excuse me, what's going on here?",
+					"titan": "The Colossi?",
+					"peur": "What catastrophe?",
+					"heros": "And nobody has restored order?",
+					"door": "Euh... The gates are open now.",
+					"tache": "Of course",
+					"notache": "Sorry, I'm too busy right now.",
+					"count": "You can count on me!"
+				}
+			},
+			"agatheCporte": {
+				"dialog": {
+					"begin": "There was nobody there the last time you checked...",
+					"plus": "Still not seeing anything. It'd be wise to not spend forever here, we could do without bumping into a Colossus at this stage."
+				},
+				"choice": {
+					"plus": "Search every nook and cranny."
+				}
+			},
+			"agatheCtecno": {
+				"dialog": {
+					"begin": "There's not a living soul round here...",
+					"plus": "Nothing. Less, even. Something weird has been going on here though..."
+				},
+				"choice": {
+					"plus": "Look everywhere."
+				}
+			},
+			"agatheCcrane": {
+				"dialog": {
+					"begin": "Not the slightest hint of life around here...",
+					"plus": "Caushemesh is much bigger than I'd ever imagined Have you seen this skull? A demon of this size actually existed?"
+				},
+				"choice": {
+					"plus": "Continue to search."
+				}
+			},
+			"agatheCpuits": {
+				"dialog": {
+					"begin": "Nothing around here either...\n\n...",
+					"plus": "This island is much bigger than the others, searching it will take longer. Let's hope that no monsters choose now to make an appearance."
+				},
+				"choice": {
+					"plus": "Search harder."
+				}
+			},
+			"agatheFound": {
+				"dialog": {
+					"begin": "You don't give up hope. You sense a presence in the area. maybe if you make some noise?",
+					"voila": "While awaiting a response, a sharp whistle freezes the atmosphere with a single blast! A menacing shadow is heading towards you. It seems that perhaps making all that noise wasn't the best idea you've ever had...",
+					"gaaah": "After a tiring battle, you succeeded in repelling the monstruous assault, but you know you're going to meet again.",
+					"alors": "Euh...\n\nExcuse me, but I saw you fight. You are strong.\n\nI'm so far from the Acropolis, perhaps you could accompany me?",
+					"fille": "The little girl is thrilled by your agreement. She will follow you back to her house."
+				},
+				"choice": {
+					"voila": "HEY, IS SOMEBODY THERE?",
+					"gaaah": "HAAAAAA!",
+					"alors": "So, THAT is a Colossus...",
+					"fille": "That's what i'm here for!"
+				}
+			},
+			"lechtonThanks": {
+				"dialog": {
+					"merci": "Dammit!...\n\nOne fight with a Colossus isn't enough for you?\n\nIn any case, thank you for bringing my daughter home safely. But please, don't go making a habit of it.",
+					"chut": "Well that's another good job done. Maybe you can continue your tour of Caushemesh now?"
+				},
+				"choice": {
+					"merci": "Mission accomplished!",
+					"chut": "Sorry."
+				}
+			},
+			"villeLechton": {
+				"dialog": {
+					"begin": "The Acropolis is silent. The doors and windows of every room are boarded up. There is a dismal atmosphere looming over the town. In spite of the emptiness you feel evil eyes watching your every move. You can barely make out a man of considerable years hiding in a dark alley, afraid, he doesn't dare make a move towards you."
+				},
+				"choice": {}
+			},
+			"villeAgathe": {
+				"dialog": {
+					"begin": "The little girl that you saved is staying at her grand-father's side, she waves to you, but she clearly doesn't want to be seen. It's going to take a little more time before you can discuss matters openly with the denizens of this town."
+				},
+				"choice": {}
+			},
+			"villeLechtonAfter": {
+				"dialog": {
+					"begin": "The Acropolis is starting to look more like it used to, the residents are starting to leave their homes, at least a little. Even a whole generation who spent their lives in hiding couln't have been wiped out in this short time. The old man remains guarded, and distrusting, but he waves to you nonetheless.",
+					"salut": "Yes, we will never be able to thank you enough for what you have done for us. The wounds of the past will take some time to heal, but once again we have the hope, the hope that will allow us to rebuild our country."
+				},
+				"choice": {
+					"salut": "Are things getting better?"
+				}
+			},
+			"villeAgatheAfter": {
+				"dialog": {
+					"begin": "The young girl has found her smile. She is no longer paying you any attention and is now playing with the other children in the square in front of the Acropolis. Danger seems so far away when you are watching a scene such as this."
+				},
+				"choice": {}
+			},
+			"enteredDoor": "Your Dinoz has opened the door... what mysteries are to be found behind it?"
 		}
 	},
 	"missions": {
@@ -9895,6 +10293,9 @@
 				"dig_salt": "Your Dinoz dug up lava salt from Fosselave. Only the ice from the Deep Gorges is missing.",
 				"dig_ice": "Your Dinoz dug up ice from the Deep Gorges. You have everything Don Fuego asked for!"
 			}
+		},
+		"caush": {
+			"name": "The Nightmare era"
 		}
 	},
 	"reportModal": {

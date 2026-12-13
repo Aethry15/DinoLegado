@@ -39,8 +39,14 @@ const INTRO_FIGHT_DIALOG_IDS = new Set(['intro_port', 'intro_waikiki', 'intro_sw
  * Combates guionizados de Nimbao: en el original la historia sigue aunque se pierdan
  * (Lucette no se puede vencer; Morg deja al Venerable envenenado; Grizorg expulsa al Dino de la isla).
  * Siguen a fight_win con cualquier resultado, no dan experiencia y el Dinoz no muere (queda con 1 PV).
+ * Caushemesh: el Coloso del Pozo (serpe2, skills="grizou:nodead" en MT) no se puede matar, solo repeler.
  */
-const SCRIPTED_OUTCOME_FIGHTS = new Set(['nimbao_villa_man:fight', 'nimbao_vener_morg:fight', 'nimba2_grizorg:fight']);
+const SCRIPTED_OUTCOME_FIGHTS = new Set([
+	'nimbao_villa_man:fight',
+	'nimbao_vener_morg:fight',
+	'nimba2_grizorg:fight',
+	'caush_agathe_found:fight'
+]);
 
 function getDialogFightPhase(dialog: RuntimeDialog, phaseId: string): RuntimeDialogPhase {
 	const phase = dialog.phases[phaseId];

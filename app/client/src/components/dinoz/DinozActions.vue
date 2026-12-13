@@ -935,6 +935,31 @@ export default defineComponent({
 						errorHandler.handle(e, this.$toast);
 					}
 					break;
+				// Puerta de Caushemesh: la formación usa las mismas tablas que la concentración.
+				case Action.STOP_UNION:
+					try {
+						await DinozService.stopConcentration(this.dinozId);
+						this.$toast.open({
+							message: formatText(this.$t('toast.caushUnionStopped')),
+							type: 'success'
+						});
+						await this.refreshDinoz();
+					} catch (e) {
+						errorHandler.handle(e, this.$toast);
+					}
+					break;
+				case Action.ENTER_DOOR:
+					try {
+						await DinozService.enterCaushDoor(this.dinozId);
+						this.$toast.open({
+							message: formatText(this.$t('toast.caushDoorEntered')),
+							type: 'success'
+						});
+						await this.refreshDinoz();
+					} catch (e) {
+						errorHandler.handle(e, this.$toast);
+					}
+					break;
 				case Action.TOWER_ATTACK:
 					try {
 						const res = await DinozService.devourerAttack(this.dinozId);

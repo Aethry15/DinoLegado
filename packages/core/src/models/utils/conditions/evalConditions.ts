@@ -48,6 +48,31 @@ export function evalTimedRandomCondition(now: Date, max: number, subject: string
 	return seededRandom(seed, max) === 0;
 }
 
+/**
+ * Tirada con semilla de hourrand/dayrand para quien no tiene un ConditionsContext completo
+ * (las condiciones de diálogo del servidor). La base «dialog» necesita la semilla de la conversación: null.
+ */
+export function rollSeededRandom(params: {
+	now: Date;
+	basis: RandomBasis;
+	max: number;
+	dinozId: number;
+	userId: string;
+}): number | null {
+	switch (params.basis) {
+		case 'day':
+			return seededRandom(Math.floor(params.now.getTime() / (1000 * 60 * 60 * 24)), params.max);
+		case 'hour':
+			return seededRandom(Math.floor(params.now.getTime() / (1000 * 60 * 60)), params.max);
+		case 'dino':
+			return seededRandom(params.dinozId, params.max);
+		case 'user':
+			return seededRandom(hashString(params.userId), params.max);
+		case 'dialog':
+			return null;
+	}
+}
+
 function getRandomSeed(context: ConditionsContext, basis: RandomBasis): number {
 	switch (basis) {
 		case 'day':

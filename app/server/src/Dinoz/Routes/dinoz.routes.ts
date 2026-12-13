@@ -9,7 +9,11 @@ import {
 	updateDinozOrdersBodySchema
 } from '../Schema/dinoz.schema.js';
 import { changeLeaderDinozGroup } from '../Service/changeLeaderDinozGroup.service.js';
-import { enterDarkPortalHandler, stopDinozConcentrationHandler } from '../Service/concentrationDinoz.service.js';
+import {
+	enterCaushDoorHandler,
+	enterDarkPortalHandler,
+	stopDinozConcentrationHandler
+} from '../Service/concentrationDinoz.service.js';
 import { devourerAttackHandler, devourerDefendStopHandler } from '../Service/devourer.service.js';
 import { digWithDinozHandler } from '../Service/dig.service.js';
 import { disband } from '../Service/disbandDinozTeam.service.js';
@@ -309,5 +313,16 @@ export async function dinozRoutes(app: FastifyInstance) {
 			}
 		},
 		enterDarkPortalHandler
+	);
+	app.post(
+		'/:id/enter-caush-door',
+		{
+			preHandler: app.authenticate,
+			schema: {
+				tags: ['Dinoz'],
+				params: dinozIdParamsSchema
+			}
+		},
+		enterCaushDoorHandler
 	);
 }

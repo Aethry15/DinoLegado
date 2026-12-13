@@ -29,6 +29,9 @@ export enum Action {
 	CONCENTRATE = 'concentrate',
 	STOP_CONCEN = 'stop_concen',
 	ENTER_PORTAL = 'enter_portal',
+	/** Puerta de Caushemesh (MT actions.xml: stop_union, enter_door). */
+	STOP_UNION = 'stop_union',
+	ENTER_DOOR = 'enter_door',
 	MARKET = 'market',
 	FISH = 'fish',
 	CUEILLE = 'cueille',
@@ -161,6 +164,18 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 		imgName: 'act_default',
 		confirm: true,
 		confirmMessageKey: 'action.confirm.enter_portal'
+	},
+	[Action.STOP_UNION]: {
+		name: Action.STOP_UNION,
+		imgName: 'act_default',
+		confirm: true,
+		confirmMessageKey: 'action.confirm.stop_union'
+	},
+	[Action.ENTER_DOOR]: {
+		name: Action.ENTER_DOOR,
+		imgName: 'act_default',
+		confirm: true,
+		confirmMessageKey: 'action.confirm.enter_door'
 	},
 	[Action.MARKET]: {
 		name: Action.MARKET,

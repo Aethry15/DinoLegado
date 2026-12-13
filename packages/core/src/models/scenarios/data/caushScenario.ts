@@ -1,0 +1,48 @@
+import { defineScenario } from '../scenario.js';
+
+/**
+ * «L'ère de Caushemesh» (escenario `caush`), la continuación de la Magnetita.
+ * Motion Twin: DinoRPG/xml/<idioma>/dialogs/caushemesh.xml y scenarios.xml (WebGamesArchives 8b8e2f20).
+ */
+export const CAUSH_SCENARIO_KEY = 'caush';
+
+export const CaushProgression = {
+	/** El Rey de los Rokkys habla de la bruma (requiere magnet 13 e intro 6). */
+	START: 0,
+	STEPPES_FOG: 1,
+	TEAM_W_CAPTAIN: 2,
+	KING_FOG: 3,
+	/** Bao Bob, Papy Joe y Broc en su taller. */
+	FIND_INVENTOR: 4,
+	/** Broc instala la bomba: acción de clan `pompe`. */
+	PUMP_FOG: 5,
+	/** Puertas de Caushemesh: el Merodeador Extraño. */
+	PROWLER_GATE: 6,
+	PROWLER_BRACELET: 7,
+	/** El Merodeador se lleva la magnetita (1 h de espera). */
+	MAGNETITE_STOLEN: 8,
+	MAGNETITE_NOTE: 9,
+	KING_RECHARGE: 10,
+	KING_PYLONS: 11,
+	PYLONS: 12,
+	/** La esquirla se recarga en los pilones (24 h de espera). */
+	PYLONS_WAIT: 13,
+	OPEN_GATE: 14,
+	KING_FORCE: 15,
+	/** Hay que reunir 14 Dinos frente a la puerta (acción «union»). */
+	PUSH_GATE: 16,
+	/** La puerta cayó: Caushemesh queda abierta. */
+	GATE_OPEN: 17,
+	FIND_GIRL: 18,
+	GIRL_FOUND: 19,
+	LECHTON_THANKS: 20,
+	/** Final de la búsqueda (colección `caush`). */
+	COMPLETED: 44
+} as const;
+
+export const caushScenario = defineScenario({
+	key: CAUSH_SCENARIO_KEY,
+	sid: 13,
+	nameKey: 'scenarios.caush.name',
+	maxProgression: CaushProgression.COMPLETED
+});

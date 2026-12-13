@@ -97,7 +97,11 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 	// ni pendant une concentration (dont la liste d'actions est exclusive).
 	const inExclusiveActivity = ret.actions.some(
 		action =>
-			action.name === Action.DUNGEON || action.name === Action.ENTER_PORTAL || action.name === Action.STOP_CONCEN
+			action.name === Action.DUNGEON ||
+			action.name === Action.ENTER_PORTAL ||
+			action.name === Action.STOP_CONCEN ||
+			action.name === Action.ENTER_DOOR ||
+			action.name === Action.STOP_UNION
 	);
 	if (!inExclusiveActivity && myDinoz.state === null) {
 		ret.actions.push(...(await getAvailableClanActionsForDinoz(authedId, myDinoz.placeId)));

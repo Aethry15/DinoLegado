@@ -1,0 +1,624 @@
+import { PlaceEnum } from '../../enums/PlaceEnum.js';
+import { parseCondition } from '../../utils/conditions/parseConditions.js';
+import { defineDialog } from '../defineDialog.js';
+import type { DialogLinkDefinition, DialogPhaseDefinition, DialogPnj } from '../dialog.js';
+import type { DialogEffect } from '../dialogEffect.js';
+
+/**
+ * Búsqueda de Caushemesh, «L'ère de Caushemesh» (escenario `caush`), parte 1: pasos 0 a 20.
+ * La bruma de las estepas, la bomba de Broc (acción de clan `pompe`), el Merodeador Extraño y la
+ * esquirla de magnetita, los pilones, la puerta que se derriba entre 14 Dinos y la acrópolis
+ * (Gégé Lechton y su nieta Agathe).
+ * Motion Twin: DinoRPG/xml/<idioma>/dialogs/caushemesh.xml y caushville.xml (WebGamesArchives 8b8e2f20).
+ * Textos: npc.caush.* generados desde esos XML por qa/prueba-0195-juego/caush/generar-textos-caush.mjs.
+ *
+ * Diferencias con el original:
+ * - Los avances de escenario van en la última fase de cada conversación, porque aquí la condición
+ *   del diálogo se vuelve a comprobar en cada respuesta.
+ * - El Rey da las gracias en los pasos 6 a 8: el original pedía los tres pasos a la vez
+ *   (`scenario(caush,6)+scenario(caush,7)+scenario(caush,8)`) y nunca se mostraba.
+ * - La puerta (paso 16, `/act/union` en el original) es el efecto `caushUnion`: el Dino se pone en
+ *   formación frente a la puerta y, con 14 Dinos, puede atravesarla (ver caushUnion del servidor).
+ * - Bao Bob usa su retrato de siempre (`bob`, idéntico al `baobob` del original).
+ */
+
+const c = (source: string) => parseCondition(source);
+const NAMES = 'npc.caush.names';
+const scenario = (phase: number): DialogEffect => ({ type: 'scenario', scenario: 'caush', phase });
+const MAGNET = 'magnet';
+
+function phases(
+	dialogKey: string,
+	list: Array<[id: string, next: string[], extra?: Partial<DialogPhaseDefinition> & { textId?: string }]>
+): Record<string, DialogPhaseDefinition> {
+	const result: Record<string, DialogPhaseDefinition> = {};
+	for (const [id, next, extra = {}] of list) {
+		const { textId, ...rest } = extra;
+		result[id] = { id, text: `npc.caush.${dialogKey}.dialog.${textId ?? id}`, next, ...rest };
+	}
+	return result;
+}
+
+function links(
+	dialogKey: string,
+	list: Array<[id: string, target?: string, cond?: string, textId?: string]>
+): Record<string, DialogLinkDefinition> {
+	const result: Record<string, DialogLinkDefinition> = {};
+	for (const [id, target, cond, textId] of list) {
+		result[id] = {
+			id,
+			text: `npc.caush.${dialogKey}.choice.${textId ?? id}`,
+			target: target ?? id,
+			...(cond ? { cond: c(cond) } : {})
+		};
+	}
+	return result;
+}
+
+const pnj = (gfx: string, background = '1', frame = 'speak'): DialogPnj => ({ image: false, gfx, frame, background });
+const KING = pnj('rocking');
+const KING_NAME = 'npc.rockyKing.name';
+const NOBODY = (place: string = '1') => pnj('rodeur3', place, 'gone');
+const FAST = { fast: true };
+const fight = (monsters: string[]): Partial<DialogPhaseDefinition> => ({
+	text: '',
+	special: [{ type: 'fightGroup', monsters, friends: [] }]
+});
+
+// 0 — Ciudadela: el Rey de los Rokkys se preocupa por la bruma de los confines.
+export const caushKingFogDialog = defineDialog({
+	id: 'caush_king_fog',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(magnet,13)+scenario(caush,0)+scenario(intro,6)+(admin()|active(caush))'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingFog', [
+		['begin', ['quest', 'noquest']],
+		['noquest', [], FAST],
+		['quest', [], { ...FAST, effects: [scenario(1)] }]
+	]),
+	links: links('kingFog', [['quest'], ['noquest']])
+});
+
+// 1 — Confines de las estepas: la bruma opaca.
+export const caushSteppesFogDialog = defineDialog({
+	id: 'caush_steppes_fog',
+	place: PlaceEnum.CONFINS_DES_STEPPES,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,1)'),
+	first: 'begin',
+	pnj: NOBODY('6'),
+	phases: phases('steppesFog', [
+		['begin', ['zarbe']],
+		['zarbe', [], { ...FAST, effects: [scenario(2)] }]
+	]),
+	links: links('steppesFog', [['zarbe']])
+});
+
+// 2 — Guarida del Equipo W: el Capitán anuncia el fin de Dinoland.
+export const caushCaptainDialog = defineDialog({
+	id: 'caush_captain',
+	place: PlaceEnum.REPAIRE_DE_LA_TEAM_W,
+	name: 'npc.teamWCaptain.name',
+	cond: c('scenario(caush,2)'),
+	first: 'begin',
+	pnj: pnj('wteamc'),
+	phases: phases('captain', [
+		['begin', ['info'], FAST],
+		['info', ['plus']],
+		['plus', ['retour']],
+		['retour', [], { effects: [scenario(3)] }]
+	]),
+	links: links('captain', [['info'], ['plus'], ['retour']])
+});
+
+// 3 — El Rey no sabe qué hacer: hace falta un inventor.
+export const caushKingInventorDialog = defineDialog({
+	id: 'caush_king_inventor',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(caush,3)'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingInventor', [
+		['begin', ['joke'], FAST],
+		['joke', ['action']],
+		['action', ['broc']],
+		['broc', [], { ...FAST, effects: [scenario(4)] }]
+	]),
+	links: links('kingInventor', [['joke'], ['action'], ['broc']])
+});
+
+// 4 — Bao Bob no puede luchar contra la bruma.
+export const caushBobDialog = defineDialog({
+	id: 'caush_bob',
+	place: PlaceEnum.BAO_BOB,
+	name: 'npc.baoBob.name',
+	cond: c('scenario(caush,4)'),
+	pnj: pnj('bob'),
+	phases: phases('bob', [
+		['rien', ['qui']],
+		['qui', []]
+	]),
+	links: links('bob', [['rien'], ['qui']]),
+	inject: [{ dialogId: 'bao_bob', phaseId: 'begin', linkIds: ['rien'] }]
+});
+
+// 4 — Papy Joe y su reumatismo.
+export const caushPapyDialog = defineDialog({
+	id: 'caush_papy',
+	place: PlaceEnum.PAPY_JOE,
+	name: 'npc.papyJoe.name',
+	cond: c('scenario(caush,4)'),
+	pnj: pnj('papy'),
+	phases: phases('papy', [['rien', []]]),
+	links: links('papy', [['rien']]),
+	inject: [{ dialogId: 'papy_joe', phaseId: 'begin', linkIds: ['rien'] }]
+});
+
+// 4 — Taller de Broc (no siempre está): su máquina de nubes.
+export const caushBrocDialog = defineDialog({
+	id: 'caush_broc',
+	place: PlaceEnum.ATELIER_BROC,
+	name: 'npc.broc.name',
+	cond: c('scenario(caush,4)+hourrand(24,4+)'),
+	pnj: pnj('broc', '5'),
+	phases: phases('broc', [
+		['id', ['mais']],
+		['mais', ['doute']],
+		['doute', ['engin']],
+		['engin', ['fin']],
+		['fin', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(5)] }]
+	]),
+	links: links('broc', [['id'], ['mais'], ['doute'], ['engin'], ['fin']]),
+	inject: [{ dialogId: 'broc', phaseId: 'begin', linkIds: ['id'] }]
+});
+
+// 5 — Confines: Broc instala la bomba; el clan tiene que accionarla (acción de clan «pompe»).
+export const caushBrocPumpDialog = defineDialog({
+	id: 'caush_broc_pump',
+	place: PlaceEnum.CONFINS_DES_STEPPES,
+	name: 'npc.broc.name',
+	cond: c('scenario(caush,5)+!clanact(pompe)'),
+	first: 'begin',
+	pnj: pnj('broc', '8'),
+	phases: phases('brocPump', [['begin', []]]),
+	links: {}
+});
+
+// 5 — La bruma se disipa: una sombra se escapa por las dunas.
+export const caushBrocDoneDialog = defineDialog({
+	id: 'caush_broc_done',
+	place: PlaceEnum.CONFINS_DES_STEPPES,
+	name: 'npc.broc.name',
+	cond: c('scenario(caush,5)+clanact(pompe)'),
+	first: 'begin',
+	pnj: pnj('broc', '8'),
+	phases: phases('brocDone', [
+		['begin', ['ombre']],
+		['ombre', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(6)] }]
+	]),
+	links: links('brocDone', [['ombre']])
+});
+
+// 6 a 8 — El Rey da las gracias.
+export const caushKingThanksDialog = defineDialog({
+	id: 'caush_king_thanks',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(caush,6)|scenario(caush,7)|scenario(caush,8)'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingThanks', [['begin', []]]),
+	links: {}
+});
+
+// 6 — Puertas de Caushemesh: el Merodeador Extraño y sus amigos oscuros.
+export const caushProwlerFightDialog = defineDialog({
+	id: 'caush_prowler_fight',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: 'npc.rodeur.name',
+	cond: c('scenario(caush,6)'),
+	first: 'begin',
+	pnj: pnj('rodeur3', '1', 'wrap'),
+	phases: phases('prowlerFight', [
+		['begin', ['rod', 'ouch'], FAST],
+		['rod', ['infos']],
+		['infos', ['but']],
+		['but', ['eclat', 'noeclat']],
+		['noeclat', []],
+		['eclat', ['close']],
+		['close', ['baston']],
+		['fight', [], fight(['rodeur', 'darki1', 'darki4'])],
+		['fight_win', ['ouch'], { textId: 'baston', effects: [{ type: 'tag', name: 'baston' }] }],
+		['ouch', [], { effects: [scenario(7)] }]
+	]),
+	links: links('prowlerFight', [
+		['rod', 'rod', '!tag(baston)'],
+		['infos'],
+		['but'],
+		['eclat'],
+		['noeclat'],
+		['close'],
+		['baston', 'fight'],
+		['ouch', 'ouch', 'tag(baston)']
+	])
+});
+
+// 7 — El Merodeador quiere la esquirla: el falso brazalete de Tik.
+export const caushProwlerBraceletDialog = defineDialog({
+	id: 'caush_prowler_bracelet',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: 'npc.rodeur.name',
+	cond: c('scenario(caush,7)'),
+	first: 'begin',
+	pnj: pnj('rodeur3', '1', 'wrap'),
+	phases: phases('prowlerBracelet', [
+		['begin', ['open', 'nopen']],
+		['open', ['hum']],
+		['nopen', ['mefie']],
+		['tik', ['creuse']],
+		['creuse', ['vol', 'novol']],
+		['novol', []],
+		['vol', [], { ...FAST, effects: [{ type: 'removeCollection', collection: MAGNET }, scenario(8)] }]
+	]),
+	links: links('prowlerBracelet', [
+		['open'],
+		['nopen'],
+		['mefie', 'tik'],
+		['hum', 'tik'],
+		['creuse'],
+		['vol'],
+		['novol']
+	])
+});
+
+// 8 — Una hora después: el Merodeador y la esquirla han desaparecido.
+export const caushProwlerGoneDialog = defineDialog({
+	id: 'caush_prowler_gone',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,8)+(swait(caush,1)|admin())'),
+	first: 'begin',
+	pnj: NOBODY(),
+	phases: phases('prowlerGone', [
+		['begin', ['pigeon'], FAST],
+		['pigeon', ['note']],
+		['note', [], { ...FAST, effects: [scenario(9)] }]
+	]),
+	links: links('prowlerGone', [['pigeon'], ['note']])
+});
+
+// 9 — La puerta se cerró: la nota del Merodeador y la esquirla apagada.
+export const caushProwlerNoteDialog = defineDialog({
+	id: 'caush_prowler_note',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,9)'),
+	first: 'begin',
+	pnj: NOBODY(),
+	phases: phases('prowlerNote', [
+		['begin', ['eclat'], FAST],
+		['eclat', ['note'], { effects: [{ type: 'collection', collection: MAGNET }] }],
+		['note', [], { ...FAST, effects: [scenario(10)] }]
+	]),
+	links: links('prowlerNote', [['eclat'], ['note']])
+});
+
+// 10 — El Rey pone a prueba al Dino contra un Rokky oscuro.
+export const caushKingRechargeDialog = defineDialog({
+	id: 'caush_king_recharge',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(caush,10)'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingRecharge', [
+		['begin', ['recharge']],
+		['recharge', ['else']],
+		['else', ['ben']],
+		['ben', ['action']],
+		['action', ['baston']],
+		['baston', ['go', 'nogo']],
+		['nogo', []],
+		['fight', [], fight(['darkia'])],
+		['fight_win', ['ouep'], { textId: 'go' }],
+		['ouep', [], { effects: [scenario(11)] }]
+	]),
+	links: links('kingRecharge', [
+		['recharge'],
+		['else'],
+		['ben'],
+		['action'],
+		['baston'],
+		['go', 'fight'],
+		['nogo'],
+		['ouep']
+	])
+});
+
+// 11 — Hay que recargar la esquirla en los Pilones de Magnetita.
+export const caushKingPylonsDialog = defineDialog({
+	id: 'caush_king_pylons',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(caush,11)'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingPylons', [
+		['begin', ['how']],
+		['how', ['pylone']],
+		['pylone', [], { effects: [scenario(12)] }]
+	]),
+	links: links('kingPylons', [['how'], ['pylone']])
+});
+
+// 12 — Pilones: la esquirla se queda sobre el zócalo (sin ella, mejor evitar el sifón).
+export const caushPylonsDialog = defineDialog({
+	id: 'caush_pylons',
+	place: PlaceEnum.PYLONES_DE_MAGNETITES,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,12)'),
+	first: 'begin',
+	pnj: NOBODY('2'),
+	phases: phases('pylons', [
+		['begin', ['syph'], FAST],
+		['syph', [], { effects: [{ type: 'removeCollection', collection: MAGNET }, scenario(13)] }]
+	]),
+	links: links('pylons', [['syph']])
+});
+
+// 13 — Un día después: la esquirla vuelve a brillar.
+export const caushPylonsWaitDialog = defineDialog({
+	id: 'caush_pylons_wait',
+	place: PlaceEnum.PYLONES_DE_MAGNETITES,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,13)+(swait(caush,24)|admin())'),
+	first: 'begin',
+	pnj: NOBODY('2'),
+	phases: phases('pylonsWait', [
+		['begin', ['porte'], FAST],
+		['porte', [], { effects: [{ type: 'collection', collection: MAGNET }, scenario(14)] }]
+	]),
+	links: links('pylonsWait', [['porte']])
+});
+
+// 14 — La esquirla entreabre la puerta... y se apaga otra vez.
+export const caushGateDialog = defineDialog({
+	id: 'caush_gate',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,14)'),
+	first: 'begin',
+	pnj: NOBODY(),
+	phases: phases('gate', [
+		['begin', ['ouvre', 'nouvre'], FAST],
+		['nouvre', [], FAST],
+		['ouvre', ['clan'], FAST],
+		['clan', ['force'], FAST],
+		['force', [], { ...FAST, effects: [scenario(15)] }]
+	]),
+	links: links('gate', [['ouvre'], ['nouvre'], ['clan'], ['force']])
+});
+
+// 15 — La fuerza bruta: hay que reunir 14 Dinos.
+export const caushKingForceDialog = defineDialog({
+	id: 'caush_king_force',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(caush,15)'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingForce', [
+		['begin', ['soluce']],
+		['soluce', ['brute']],
+		['brute', [], { effects: [scenario(16)] }]
+	]),
+	links: links('kingForce', [['soluce'], ['brute']])
+});
+
+// 16 — La unión hace la fuerza: el Dino se pone en formación frente a la puerta.
+export const caushUnionDialog = defineDialog({
+	id: 'caush_union',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,16)'),
+	first: 'begin',
+	pnj: NOBODY(),
+	phases: phases('union', [
+		['begin', ['ok', 'ko']],
+		['ko', [], FAST],
+		['ok', [], { ...FAST, effects: [{ type: 'caushUnion' }] }]
+	]),
+	links: links('union', [['ko'], ['ok']])
+});
+
+// 17+ — La puerta cayó.
+export const caushGateOpenDialog = defineDialog({
+	id: 'caush_gate_open',
+	place: PlaceEnum.PORTES_DE_CAUSHEMESH,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,17+)'),
+	first: 'begin',
+	pnj: NOBODY(),
+	phases: phases('gateOpen', [['begin', [], FAST]]),
+	links: {}
+});
+
+// Acrópolis: Gégé Lechton y su nieta (caushville.xml). Las conversaciones de la búsqueda se inyectan aquí.
+const LECHTON_NAME = `${NAMES}.lechton`;
+const AGATHE_NAME = `${NAMES}.agathe`;
+export const caushVilleLechtonDialog = defineDialog({
+	id: 'caush_ville_lechton',
+	place: PlaceEnum.CACROP,
+	name: LECHTON_NAME,
+	cond: c('scenario(caush,42-)'),
+	first: 'begin',
+	pnj: pnj('lechton'),
+	phases: phases('villeLechton', [['begin', [], FAST]]),
+	links: {}
+});
+
+export const caushVilleAgatheDialog = defineDialog({
+	id: 'caush_ville_agathe',
+	place: PlaceEnum.CACROP,
+	name: AGATHE_NAME,
+	cond: c('scenario(caush,19+)+scenario(caush,42-)'),
+	first: 'begin',
+	pnj: pnj('agathe'),
+	phases: phases('villeAgathe', [['begin', [], FAST]]),
+	links: {}
+});
+
+export const caushVilleLechtonAfterDialog = defineDialog({
+	id: 'caush_ville_lechton_after',
+	place: PlaceEnum.CACROP,
+	name: LECHTON_NAME,
+	cond: c('scenario(caush,43+)'),
+	first: 'begin',
+	pnj: pnj('lechton', '1', 'sour'),
+	phases: phases('villeLechtonAfter', [
+		['begin', ['salut'], FAST],
+		['salut', []]
+	]),
+	links: links('villeLechtonAfter', [['salut']])
+});
+
+export const caushVilleAgatheAfterDialog = defineDialog({
+	id: 'caush_ville_agathe_after',
+	place: PlaceEnum.CACROP,
+	name: AGATHE_NAME,
+	cond: c('scenario(caush,43+)'),
+	first: 'begin',
+	pnj: pnj('agathe', '1', 'normal'),
+	phases: phases('villeAgatheAfter', [['begin', [], FAST]]),
+	links: {}
+});
+
+const lechtonInject = (linkId: string) => [{ dialogId: 'caush_ville_lechton', phaseId: 'begin', linkIds: [linkId] }];
+
+// 16 — Gégé Lechton cuenta la historia de los Colosos y pide buscar a su nieta.
+export const caushLechtonDialog = defineDialog({
+	id: 'caush_lechton',
+	place: PlaceEnum.CACROP,
+	name: LECHTON_NAME,
+	cond: c('scenario(caush,16)'),
+	pnj: pnj('lechton'),
+	phases: phases('lechton', [
+		['ville', ['titan']],
+		['titan', ['peur']],
+		['peur', ['heros']],
+		['heros', ['door']],
+		['door', ['tache', 'notache']],
+		['notache', []],
+		['tache', ['count']],
+		['count', [], { ...FAST, effects: [scenario(17)] }]
+	]),
+	links: links('lechton', [['ville'], ['titan'], ['peur'], ['heros'], ['door'], ['tache'], ['notache'], ['count']]),
+	inject: lechtonInject('ville')
+});
+
+// 17 — Buscar a la niña por la ciudad: el Pozo es el único sitio que hace avanzar.
+const AGATHE_SEARCH: Array<[id: string, key: string, place: PlaceEnum, background: string]> = [
+	['caush_agathe_cporte', 'agatheCporte', PlaceEnum.CPORTE, '4'],
+	['caush_agathe_ctecno', 'agatheCtecno', PlaceEnum.CTECNO, '5'],
+	['caush_agathe_ccrane', 'agatheCcrane', PlaceEnum.CCRANE, '3']
+];
+export const caushAgatheSearchDialogs = AGATHE_SEARCH.map(([id, key, place, background]) =>
+	defineDialog({
+		id,
+		place,
+		name: `${NAMES}.dots`,
+		cond: c('scenario(caush,17)'),
+		first: 'begin',
+		pnj: pnj('agathe', background, 'hide'),
+		phases: phases(key, [
+			['begin', ['plus'], FAST],
+			['plus', [], FAST]
+		]),
+		links: links(key, [['plus']])
+	})
+);
+
+export const caushAgatheCpuitsDialog = defineDialog({
+	id: 'caush_agathe_cpuits',
+	place: PlaceEnum.CPUITS,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,17)'),
+	first: 'begin',
+	pnj: pnj('agathe', '2', 'hide'),
+	phases: phases('agatheCpuits', [
+		['begin', ['plus'], FAST],
+		['plus', [], { ...FAST, effects: [scenario(18)] }]
+	]),
+	links: links('agatheCpuits', [['plus']])
+});
+
+// 18 — Un Coloso (Serpether) ataca en el Pozo; la niña aparece.
+export const caushAgatheFoundDialog = defineDialog({
+	id: 'caush_agathe_found',
+	place: PlaceEnum.CPUITS,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,18)'),
+	first: 'begin',
+	pnj: pnj('agathe', '2', 'hide'),
+	phases: phases('agatheFound', [
+		['begin', ['voila'], FAST],
+		['voila', ['gaaah']],
+		['fight', [], fight(['serpe2'])],
+		['fight_win', ['alors'], { ...FAST, textId: 'gaaah' }],
+		['alors', ['fille'], { name: AGATHE_NAME, pnj: { frame: 'peur' } }],
+		['fille', [], { ...FAST, pnj: { frame: 'peur' }, effects: [scenario(19)] }]
+	]),
+	links: links('agatheFound', [['voila'], ['gaaah', 'fight'], ['alors'], ['fille']])
+});
+
+// 19 — Lechton recupera a su nieta.
+export const caushLechtonThanksDialog = defineDialog({
+	id: 'caush_lechton_thanks',
+	place: PlaceEnum.CACROP,
+	name: LECHTON_NAME,
+	cond: c('scenario(caush,19)'),
+	pnj: pnj('lechton'),
+	phases: phases('lechtonThanks', [
+		['merci', ['chut']],
+		['chut', [], { ...FAST, effects: [scenario(20)] }]
+	]),
+	links: links('lechtonThanks', [['merci'], ['chut']]),
+	inject: lechtonInject('merci')
+});
+
+export const caushDialogs = [
+	caushKingFogDialog,
+	caushSteppesFogDialog,
+	caushCaptainDialog,
+	caushKingInventorDialog,
+	caushBobDialog,
+	caushPapyDialog,
+	caushBrocDialog,
+	caushBrocPumpDialog,
+	caushBrocDoneDialog,
+	caushKingThanksDialog,
+	caushProwlerFightDialog,
+	caushProwlerBraceletDialog,
+	caushProwlerGoneDialog,
+	caushProwlerNoteDialog,
+	caushKingRechargeDialog,
+	caushKingPylonsDialog,
+	caushPylonsDialog,
+	caushPylonsWaitDialog,
+	caushGateDialog,
+	caushKingForceDialog,
+	caushUnionDialog,
+	caushGateOpenDialog,
+	caushVilleLechtonDialog,
+	caushVilleAgatheDialog,
+	caushVilleLechtonAfterDialog,
+	caushVilleAgatheAfterDialog,
+	caushLechtonDialog,
+	...caushAgatheSearchDialogs,
+	caushAgatheCpuitsDialog,
+	caushAgatheFoundDialog,
+	caushLechtonThanksDialog
+];
