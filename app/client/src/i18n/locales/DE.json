@@ -10040,6 +10040,7 @@
 		"continue": "Weiter",
 		"discovery": "Entdeckung",
 		"encounterTitle": "Begegnung",
+		"pendingCombat": "Ein Kampf steht noch aus. Schließe ihn ab, um weiterzuerkunden.",
 		"readCollect": "Lesen / einsammeln",
 		"fight": "Kämpfen",
 		"later": "Später",

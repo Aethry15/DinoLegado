@@ -10183,6 +10183,7 @@
 		"continue": "Continue",
 		"discovery": "Discovery",
 		"encounterTitle": "Encounter",
+		"pendingCombat": "A fight is pending. Resolve it to continue exploring.",
 		"readCollect": "Read / collect",
 		"fight": "Fight",
 		"later": "Later",

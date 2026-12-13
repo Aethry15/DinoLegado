@@ -59,7 +59,9 @@
 					:variant="
 						activeMessage.kind === 'entry' || activeMessage.kind === 'irma' || activeMessage.kind === 'pickup'
 							? 'notice'
-							: 'story'
+							: activeMessage.kind === 'combat'
+								? 'dialog'
+								: 'story'
 					"
 					:title="activeMessage.title"
 					:text="activeMessage.text"
@@ -300,7 +302,7 @@ const stairDirections = computed(() => {
 		.map(f => (f.kind === 'stair' ? (isTowerDungeon.value ? (f.up ? 'up' : 'down') : f.up ? 'down' : 'up') : ''));
 });
 
-type MtNarrativeKind = 'entry' | 'scenario' | 'scenario-combat' | 'irma' | 'pickup';
+type MtNarrativeKind = 'entry' | 'scenario' | 'combat' | 'irma' | 'pickup';
 type MtNarrative = {
 	kind: MtNarrativeKind;
 	title: string;
@@ -309,6 +311,10 @@ type MtNarrative = {
 	cancelLabel?: string;
 	icon?: string | null;
 };
+const pendingCombat = computed(() => {
+	if (suspended.value || !partyActionsLoaded.value || partyLeaderDead.value || partyNeedsIrma.value) return null;
+	return mtDungeonCombatTrigger(session.value?.pending ?? null, encounter.value);
+});
 const activeMessage = computed((): MtNarrative | null => {
 	if (session.value && originalEntryText.value && !entryDismissed.value) {
 		return {
@@ -330,25 +336,23 @@ const activeMessage = computed((): MtNarrative | null => {
 		return { kind: 'irma', title: '', text: irmaMessage.value, confirmLabel: t('dungeon.continue') };
 	const run = session.value;
 	const current = encounter.value;
-	if (run?.pending?.kind === 'scenario' && current?.text) {
-		if (current.kind === 'scenario') {
-			return {
-				kind: 'scenario',
-				title: t('dungeon.discovery'),
-				text: current.text,
-				icon: current.messageIcon,
-				confirmLabel: t('dungeon.readCollect')
-			};
-		}
-		if (current.kind === 'scenario-combat' && current.status === 'ready-for-combat') {
-			return {
-				kind: 'scenario-combat',
-				title: t('dungeon.encounterTitle'),
-				text: current.text,
-				icon: current.messageIcon,
-				confirmLabel: t('dungeon.fight')
-			};
-		}
+	if (pendingCombat.value) {
+		return {
+			kind: 'combat',
+			title: t('dungeon.encounterTitle'),
+			text: current?.text || t('dungeon.pendingCombat'),
+			icon: current?.messageIcon,
+			confirmLabel: t('dungeon.fight')
+		};
+	}
+	if (run?.pending?.kind === 'scenario' && current?.kind === 'scenario' && current.text) {
+		return {
+			kind: 'scenario',
+			title: t('dungeon.discovery'),
+			text: current.text,
+			icon: current.messageIcon,
+			confirmLabel: t('dungeon.readCollect')
+		};
 	}
 	return null;
 });
@@ -370,7 +374,11 @@ function confirmMessage(): void {
 	if (kind === 'irma') irmaMessage.value = null;
 	if (kind === 'entry') entryDismissed.value = true;
 	if (kind === 'scenario') resolveScenario();
-	if (kind === 'scenario-combat') fight();
+	if (kind === 'combat' && session.value && pendingCombat.value) {
+		const { revision } = session.value;
+		const combat = pendingCombat.value;
+		void execute(() => prepareAndOpenDungeonFight(combat, revision));
+	}
 }
 async function showOriginalEntryText(): Promise<void> {
 	try {
@@ -393,7 +401,7 @@ function formatError(error: unknown): string {
 		if (code === 'review-required') return t('fight.playerRecovery.receiptReview');
 		if (code === 'monisl-disabled') return t('dungeon.suspended');
 		if (code === 'conflict' || code === 'stale-revision' || code === 'stale-run') return t('dungeon.sessionOutdated');
-		if (code === 'actions-exhausted') return t('dungeon.actionUnavailable');
+		if (code === 'actions-exhausted' || code === 'group-unavailable') return t('dungeon.actionUnavailable');
 		if (code === 'maxQuantityInventory') return t('dungeon.inventoryLimit');
 		if (code && import.meta.env.DEV) return `MT: ${code}`;
 		return t('dungeon.requestFailed', { status: error.response?.status ?? t('dungeon.network') });
@@ -560,14 +568,8 @@ async function move(direction: MoveDirection): Promise<void> {
 					: collectedKeys.map(id => mtDungeonKeyPickupMessage(leaderId, result.session.mapId, id, t)).join('\n');
 		}
 		if (suspended.value || (await settleMtBoundary(result.session))) return;
-		if (mtDungeonCombatTrigger(result.session.pending, encounter.value) === 'guardian') {
-			const { token } = await MtDungeonService.prepareGuardianFight(leaderId, result.session.revision);
-			await openPreparedDungeonFight('guardian', token);
-			return;
-		}
-		if (mtDungeonCombatTrigger(result.session.pending, encounter.value) === 'scenario') {
-			const { token } = await MtDungeonService.prepareFight(leaderId, result.session.revision);
-			await openPreparedDungeonFight('scenario', token);
+		if (pendingCombat.value) {
+			await prepareAndOpenDungeonFight(pendingCombat.value, result.session.revision);
 			return;
 		}
 		if (typeof result.goldAwarded === 'number') {
@@ -652,13 +654,12 @@ async function openPreparedDungeonFight(kind: 'guardian' | 'scenario', token: st
 	});
 }
 
-function fight() {
-	if (encounter.value?.kind !== 'scenario-combat' || encounter.value.status !== 'ready-for-combat' || !session.value)
-		return;
-	void execute(async () => {
-		const { token } = await MtDungeonService.prepareFight(leaderId, session.value!.revision);
-		await openPreparedDungeonFight('scenario', token);
-	});
+async function prepareAndOpenDungeonFight(kind: 'guardian' | 'scenario', revision: number): Promise<void> {
+	const { token } =
+		kind === 'guardian'
+			? await MtDungeonService.prepareGuardianFight(leaderId, revision)
+			: await MtDungeonService.prepareFight(leaderId, revision);
+	await openPreparedDungeonFight(kind, token);
 }
 function leaveSuspended(): void {
 	const runId = suspendedRunId.value;

@@ -10318,6 +10318,7 @@
 		"continue": "Continuer",
 		"discovery": "Découverte",
 		"encounterTitle": "Rencontre",
+		"pendingCombat": "Un combat est en attente. Terminez-le pour poursuivre l’exploration.",
 		"readCollect": "Lire / récupérer",
 		"fight": "Combattre",
 		"later": "Plus tard",
