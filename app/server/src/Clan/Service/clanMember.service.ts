@@ -103,27 +103,22 @@ export async function setClanMemberOfficer(req: FastifyRequest, reply: FastifyRe
 	const { clanId, memberId } = clanIdParamSchema.merge(clanMemberIdSchema).parse(req.params);
 	const { officer } = clanMemberOfficerBodySchema.parse(req.body);
 
-	if (!(await isLeader(req.user.id, clanId))) {
-		throw new ExpectedError('Permission denied');
-	}
-
-	const target = await prisma.clanMember.findUnique({
-		where: { id: memberId },
-		select: { clanId: true, userId: true, officer: true, user: { select: { name: true } } }
-	});
-	if (!target || target.clanId !== clanId) {
-		throw new ExpectedError('Member not found');
-	}
-	if (target.userId === req.user.id) {
-		throw new ExpectedError('The leader cannot be an officer');
-	}
-	if (target.officer === officer) {
-		return reply.send({ success: true, officer });
-	}
-
 	await prisma.$transaction(async tx => {
+		// A leader transfer updates the same clan row before changing its members.
+		const [clan] = await tx.$queryRaw<{ leaderId: string }[]>`
+			SELECT "leaderId" FROM "Clan" WHERE "id" = ${clanId} FOR UPDATE`;
+		if (clan?.leaderId !== req.user.id) throw new ExpectedError('Permission denied');
+
+		const target = await tx.clanMember.findUnique({
+			where: { id: memberId, clanId },
+			select: { userId: true, officer: true, user: { select: { name: true } } }
+		});
+		if (!target) throw new ExpectedError('Member not found');
+		if (target.userId === req.user.id) throw new ExpectedError('The leader cannot be an officer');
+		if (target.officer === officer) return;
+
 		await tx.clanMember.update({
-			where: { id: memberId },
+			where: { id: memberId, clanId },
 			data: {
 				officer,
 				rights: officer ? Object.values(ClanMemberRight) : []
