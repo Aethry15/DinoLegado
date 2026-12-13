@@ -4036,7 +4036,10 @@
 			"behemu": "Behemotin",
 			"serpe": "Serpether",
 			"arcadu": "Archelión enano adulto",
-			"mandr3": "Mandrágora"
+			"mandr3": "Mandrágora",
+			"belius": "Belius",
+			"beliu2": "Belius",
+			"tauru2": "Taurus"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -7855,7 +7858,8 @@
 				"sofia": "Sofía",
 				"egard": "Viejo Moncho",
 				"master": "Amo Poray",
-				"mandragore": "Mandrágora"
+				"mandragore": "Mandrágora",
+				"belius": "Belius"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8402,6 +8406,102 @@
 					"good": "Uf, ya casi..."
 				}
 			},
+			"cassandreNight": {
+				"dialog": {
+					"super": "Para qué te cuento. No pegué un ojo en toda la noche.\n\n¡Tremendo jaleo!...\n\nY ahora hay que poner todo en orden...\n\n¡Espero que no me salgan ojeras!"
+				},
+				"choice": {
+					"super": "¿Qué pasó?"
+				}
+			},
+			"chrysantheNight": {
+				"dialog": {
+					"super": "Un ruido que llegó a niveles insoportables.\n\nYa estoy pensando en cambiar de oficio."
+				},
+				"choice": {
+					"super": "¿Qué pasó?"
+				}
+			},
+			"mandraHangover": {
+				"dialog": {
+					"begin": "Encuentras a los dos enamorados compartiendo una copa, sentados el uno junto al otro. Mandrágora parece tener chichones en la cabeza, y Sofía está toda despeinada... La noche debió ser muy agitada...",
+					"love": "¡Hola muchacho!\n\n¡Ni te cuento nuestra noche de locura!\n\nNo dormimos y nos acabamos hasta la última gota del bar...\n\n¡Nos reímos mucho! Hasta me duelen las costillas.",
+					"oeil": "Bueno, puesto que no hay nada que beber, ¡yo me regreso a casa!",
+					"hep": "¡Tú no te mueves de aquí!\n\nComo si no me diera cuenta...\n\nPara que dejes de decir tonterías, te voy a poner este collar.\n\n_(Sofía saca un collar de Nimbao)_",
+					"collier": "Ah, ¡ese collar no!\n\n¡Socorro!",
+					"chien": "Mandrágora está condenado a quedarse con su mujer, ¿realmente le hiciste un favor?"
+				},
+				"choice": {
+					"love": "¡Hola!",
+					"oeil": "Se nota...",
+					"hep": "¿Estás seguro?",
+					"collier": "¡Eso es!",
+					"chien": "..."
+				}
+			},
+			"sofiaParty": {
+				"dialog": {
+					"love": "Querido, ¿puedes darle una lección a ese pretencioso?\n\nA mí me da flojera.\n\nY cuando hayas terminado, ¡tráeme un vaso de Manzágora!",
+					"but": "Hmm... Estás haciendo méritos...\n\nEn realidad, caes en buena hora.\n\nSiento ondas negativas... SÍ, más negativas que las mías... que vienen desde Caushemesh.\n\n¡Vé a averiguar y vuelve con información!",
+					"faille": "Ten cuidado, esas ondas provienen de un ser poderosísimo.\n\n¿No quieres que te acompañe? ¡Podrías necesitar mi ayuda!",
+					"courage": "¡Tú no te mueves de aquí, he dicho!\n\nÉl es suficientemente grandecito para arreglárselas solo, y no tengo ganas de ir tan lejos.",
+					"demerde": "Mandrágora te ve partir, con lágrimas en los ojos, le hubiera gustado divertirse como tú. Ahora vamos hacia el complejo de extracción de éter..."
+				},
+				"choice": {
+					"love": "¿Qué tal la fiesta?",
+					"but": "...¿Puedo hacer otra cosa por usted, señora?",
+					"faille": "Ahora mismo.",
+					"courage": "Sí, estaría bien.",
+					"demerde": "¡Bueno, allá voy!"
+				}
+			},
+			"beliusRise": {
+				"dialog": {
+					"begin": "Un monstruo gigantesco, que parece un Polvorón infernal surge de la falla, un aura oscura rodea su cuerpo tenebroso.",
+					"monstre": "Por fin, el aire de la superficie...\n\nGofofofo....\n\nTaurus tenía razón, es hora de invadir este mundo. Estoy harto de nuestro mundo oscuro...\n\nLas puertas de Caushemesh han sido abiertas, el camino a Dinoland está libre.\n\nGofofofo....\n\n¿Quién anda ahí? ¿Qué clase de insecto quiere morir aplastado por mí?",
+					"moi": "No puedes hacer nada contra Belius, el Polvorón infernal.\n\nGofofofo....\n\n¡Tu ignorancia te costará muy cara!",
+					"baston": "Keuf...\n\n¿Cómo un simple habitante de la superficie puede ser tan poderoso?...",
+					"surprise": "Gufufufu...\n\n¿Necesitas ayuda Belius?",
+					"aide": "Un segundo monstruo infernal aparece... Cómo vencer a dos seres tan abominables..."
+				},
+				"choice": {
+					"monstre": "Qué aura tan poderosa...",
+					"moi": "¡Estoy aquí para detenerte!",
+					"baston": "¡No conoces mi fuerza!",
+					"surprise": "¡Vuelve a tu infierno!",
+					"aide": "¡Esa voz!"
+				}
+			},
+			"beliusTaurus": {
+				"dialog": {
+					"begin": "Dos Dinos infernales emergen frente a ti. Sus risas resuenan entre las paredes del complejo de extracción.",
+					"combat": "Gufufufu...\n\nMe acuerdo de ti, estabas en las islas la última vez que estuve en la superficie...\n\nVeo que estás solo esta vez... sin tu ángel guardián no tienes salvación...\n\nGufufufu...",
+					"mandra": "¿Qué pasó muchacho, ya te hiciste en los pantalones?\n\n¡No te preocupes de esto me encargo yo!",
+					"help": "Pfff, ¡temblar ante dos dinitos un poco oscuros!\n\nMe pregunto para qué vine...\n\nSeguramente porque las ondas negativas no me dejaban maquillarme.",
+					"petage": "¡Ya está hecho!\n\n¿Y si volviéramos a Dinoplaza?\n\nTengo un almacén de bebidas por allá.",
+					"villa": "No es mala idea, ya me harté de este agujero.\n\nPasamos antes por el palacio y vamos.\n\nLlama a tu Dino para que no tenga que caminar.",
+					"heben": "Erk, no cantéis victoria tan fácilmente...\n\nLa invasión de vuestro mundo no hace más que comenzar.\n\nSomos muchos en el Mundo Sombra.\n\nNadie escapará a nosotros...\n\nGufufufu...\n\n...\n\nErk....\n\n_(Belius y Taurus caen a las profundidades. ¿Estarán completamente vencidos?)_",
+					"gone": "El Mundo Sombra no volverá a molestarnos por un buen tiempo. ¡Aprovechemos para ir en busca de nuevas aventuras!"
+				},
+				"choice": {
+					"combat": "Esto no empieza nada bien...",
+					"mandra": "Grrr... No puedo huir...",
+					"help": "¡Mandrágora!",
+					"petage": "¿Sofía?",
+					"villa": "¿Se acabó?",
+					"heben": "Impresionante...",
+					"gone": "¡Eso es terrible!"
+				}
+			},
+			"caushEnd": {
+				"dialog": {
+					"begin": "El silencio reina en la sala del trono... Podemos adivinar el humor de su habitante con solo ver el estado del lugar...",
+					"recomp": "Encuentras debajo de un montón de objetos la recompensa prometida por Sofía. Al fin comprendes lo que quiso decir con encontrar el \"verdadero\"...\n\nAparte de servir como antistress, este objeto parece no servir para nada..."
+				},
+				"choice": {
+					"recomp": "Veamos esa recompensa..."
+				}
+			},
 			"villeLechton": {
 				"dialog": {
 					"begin": "La acrópolis está silenciosa. Las puertas y ventanas de las casas están clausuradas. Una atmósfera pesada domina el lugar. A pesar de eso sientes miradas hostiles alrededor de ti. Distingues a un hombre mayor escondiéndose en una calle oscura, temeroso, no se atreve a venir hacia ti."
@@ -8536,6 +8636,37 @@
 					"no": "No gracias, no deseo que mi Dino pase del nivel 50.",
 					"newskill": "Estoy seguro, ¡mi Dino quiere aprender nuevas competencias!",
 					"no2": "No gracias, ¡mi Dino prefiere seguir aprendiendo las antiguas competencias!"
+				}
+			},
+			"sofiaVilla": {
+				"dialog": {
+					"begin": "Recostada en la tumbona de Mandrágora, Sofía bebe un cóctel. Disfruta del sol y se broncea en la playa...",
+					"slurp": "Slurpp....",
+					"nouvelle": "Sluuuuuuuuurpp....\n\nNo me puedo quejar, pero estaba bastante tranquila hasta que llegaste.\n\n¿Por qué no vas a jugar por otro lugar?\n\nSlurpp....\n\nY no molestes a mi marido, no le vayas a dar ideas extrañas...",
+					"bien": "Es mejor dejarla tranquila, si ni siquiera el mismísimo Mandrágora no se atreve a contrariarla, ¿quién sería tan tonto para hacerlo?",
+					"troph": "Slurpp....\n\nCaushemesh no le teme a nada...\n\nLe encargué a las chicas vigilar la grieta del Mundo Sombra.\n\nEn caso de problemas, enviaré a mi esposo a hacerse cargo.",
+					"palais": "De todos modos no hay nada interesante por allá... Excepto por un objeto.\n\nHmm... No tengo ganas de ir a buscarlo... ¿Sabes qué?, te lo doy, ya no lo necesito, ahora que tengo el \"verdadero\", jeje...\n\nPuedes quedarte con el como recompensa por haberme devuelto a mi marido.",
+					"retour": "Ahora puedes irte, tengo asuntos pendientes...\n\n...\n\n¡¡Mandrichúúú!! Ven a masajearme...\n\n¡RÁPIDO!",
+					"niveau": "Es cierto que con tu nivel actual no llegarás muy lejos, y me parece que deberé esperar largas lunas para que pongas orden por aquí...\n\nBueno, soy capaz de romper el límite del nivel máximo de tu Dino, pero cuidado, ¡esta decisión será IRREVERSIBLE!\n\nCuando rompamos este límite, ¡podrás evolucionar hasta el nivel 60!",
+					"yes": "¡Que así sea!\n\n_(Sofía se levanta de un salto, concentra su energía... ¡y proyecta una enorme descarga sobre tu Dino!)_ _(Tu Dino parece sufrir y su organismo se transforma. Desarrolla una nueva fuerza, capaz de superar las duras pruebas que le esperan.)_\n\nYa está, he elevado el tope de niveles que tu Dino puede alcanzar. Ese límite fue impuesto para evitar la superpoblación de Dinos demasiado poderosos...\n\n_(Tu Dino ha cambiado, ahora puede ser aún más fuerte, ¿pero cómo va a evolucionar?)_",
+					"ether": "Pues sin duda morirá... Pero si se expone por un corto periodo al éter, ¡podrá desarrollar nuevas competencias que aumentarán su fuerza!\n\nPero cuidado, ya no tendrás acceso al antiguo árbol de competencias, por lo tanto no podrás aprender las competencias que te faltaban... Antes de exponer tu Dino al éter, asegúrate de haber optimizado su árbol de competencias...",
+					"newskill": "¡Que así sea!\n\n_(Sofía hace traer una cuba llena de éter ¡y sumerge a tu Dino de un tirón!)_ _(Fastidiado por la violencia de la acción, tu Dino emerge con un aire salvaje...)_\n\nYa está. Tu Dino comprenderá pronto el porqué de este rito.\n\n_(Te acercas y miras a tu Dino con asombro, su pupila es más verde que antes. ¿Qué habrá pasado en su interior?)_",
+					"no": "Bueno, si cambias de opinión, puedes venir a verme.\n\nTambién puedes traerme cualquier Dino que haya alcanzado el nivel 50.",
+					"no2": "Bueno, si cambias de opinión, puedes venir a verme.\n\nTambién puedes traerme cualquier Dino que haya sobrepasado el nivel 50."
+				},
+				"choice": {
+					"slurp": "¡Buenos días!",
+					"nouvelle": "¿Todo va bien?",
+					"troph": "¿Y Caushemesh?",
+					"bien": "Eh... Por supuesto...",
+					"palais": "¿Y el palacio?",
+					"retour": "Bueno, gracias.",
+					"niveau": "¿Podrías hacer que mi Dino sea más poderoso?",
+					"ether": "¡Me gustaría sumergir a mi Dino en el éter!",
+					"yes": "¡Acepto, mi Dino quiere evolucionar!",
+					"no": "No gracias, mi Dino no necesita sobrepasar el nivel 50.",
+					"newskill": "Estoy seguro, ¡mi Dino quiere aprender nuevas competencias!",
+					"no2": "No gracias, mi Dino quiere seguir aprendiendo las antiguas competencias."
 				}
 			},
 			"enteredDoor": "Tu Dino ha cruzado la puerta, ¡qué misterios encontrará?..."

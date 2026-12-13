@@ -1087,6 +1087,209 @@ export const caushSofiaReunionDialog = defineDialog({
 	])
 });
 
+/*
+ * Parte 5: pasos 37 a 44. La reconciliación, Belius y Taurus en el Complejo de Extracción y el final
+ * (caushemesh.xml, «Partie 5 La réconciliation» y «Fin de la quête»; sofia.xml, Sofía en la Villa).
+ * - El original subía de paso al vencer cada combate. Aquí el paso 41 va en la última fase (la
+ *   conversación de Belius es solo del paso 40) y el 42 sigue en `fight_win` (la de los dos admite 41 y 42).
+ * - La recompensa final (`collec(caush)`) es la colección `caush`, el Muñeco Mandrágora.
+ * - Belius no tenía retrato en el juego: es el SWF original (public/swf/belius.swf).
+ * - Taurus usa los nombres que ya tenía en la introducción (npc.intro.names.taurus y .unknown).
+ */
+const BELIUS_NAME = `${NAMES}.belius`;
+const TAURUS_NAME = 'npc.intro.names.taurus';
+const BELIUS = (frame: string): DialogPnj => pnj('belius', '1', frame);
+const TAURUS = (frame: string): Partial<DialogPnj> => ({ gfx: 'taurus', frame, background: '1' });
+
+// 37 → 38 — Al día siguiente, las amazonas cuentan la noche de jaleo en el palacio.
+const NIGHT_COND = '(scenario(caush,37)|scenario(caush,38))+(swait(caush,24)|admin())';
+export const caushCassandreNightDialog = defineDialog({
+	id: 'caush_cassandre_night',
+	place: PlaceEnum.CPYRA1,
+	name: CASSANDRE_NAME,
+	cond: c(NIGHT_COND),
+	pnj: pnj('cassandre'),
+	phases: phases('cassandreNight', [
+		['super', [], { pnj: { gfx: 'cassandre', frame: 'speak', background: '1' }, effects: [scenario(38)] }]
+	]),
+	links: links('cassandreNight', [['super']]),
+	inject: [{ dialogId: 'caush_cassandre', phaseId: 'begin', linkIds: ['super'] }]
+});
+
+export const caushChrysantheNightDialog = defineDialog({
+	id: 'caush_chrysanthe_night',
+	place: PlaceEnum.CPYRA1,
+	name: CHRYSANTHE_NAME,
+	cond: c(NIGHT_COND),
+	pnj: pnj('chrysanthe'),
+	phases: phases('chrysantheNight', [
+		['super', [], { pnj: { gfx: 'chrysanthe', frame: 'speak', background: '1' }, effects: [scenario(38)] }]
+	]),
+	links: links('chrysantheNight', [['super']]),
+	inject: [{ dialogId: 'caush_chrysanthe', phaseId: 'begin', linkIds: ['super'] }]
+});
+
+// 38 → 39 — Sala del trono: la resaca de los enamorados; Sofía le pone un collar a Mandrágora.
+export const caushMandraHangoverDialog = defineDialog({
+	id: 'caush_mandra_hangover',
+	place: PlaceEnum.CPYRA2,
+	name: MANDRAGORE_NAME,
+	cond: c('scenario(caush,38)'),
+	first: 'begin',
+	pnj: MANDRAGORE('glou', '9'),
+	phases: phases('mandraHangover', [
+		['begin', ['love'], FAST],
+		['love', ['oeil']],
+		['oeil', ['hep']],
+		['hep', ['collier'], { name: SOFIA_NAME, pnj: SOFIA('fixe') }],
+		['collier', ['chien']],
+		['chien', [], { ...FAST, effects: [scenario(39)] }]
+	]),
+	links: links('mandraHangover', [['love'], ['oeil'], ['hep'], ['collier'], ['chien']])
+});
+
+// 39 → 40 — Sofía siente ondas negativas que vienen de Caushemesh y manda al Dino a mirar.
+const MANDRAGORE_PARTY = (frame: string): Partial<DialogPhaseDefinition> => ({
+	name: MANDRAGORE_NAME,
+	pnj: MANDRAGORE(frame, '9')
+});
+export const caushSofiaPartyDialog = defineDialog({
+	id: 'caush_sofia_party',
+	place: PlaceEnum.CPYRA2,
+	name: SOFIA_NAME,
+	cond: c('scenario(caush,39)'),
+	pnj: pnj('sofia', '1', 'fixe'),
+	// Fases inyectadas en la conversación de siempre de Sofía: cada una lleva su retrato.
+	phases: phases('sofiaParty', [
+		['love', ['but'], { pnj: SOFIA('fixe') }],
+		['but', ['faille'], { pnj: SOFIA('fixe') }],
+		['faille', ['courage'], MANDRAGORE_PARTY('serieuxbla')],
+		['courage', ['demerde'], { pnj: SOFIA('fixe') }],
+		['demerde', [], { ...FAST, ...MANDRAGORE_PARTY('glou'), effects: [scenario(40)] }]
+	]),
+	links: links('sofiaParty', [['love'], ['but'], ['faille'], ['courage'], ['demerde']]),
+	inject: [{ dialogId: 'caush_sofia', phaseId: 'begin', linkIds: ['love'] }]
+});
+
+// 40 → 41 — Complejo de Extracción: Belius sale de la grieta; tras vencerlo aparece Taurus.
+export const caushBeliusDialog = defineDialog({
+	id: 'caush_belius',
+	place: PlaceEnum.CEXTRA,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,40)'),
+	first: 'begin',
+	pnj: BELIUS('blabla'),
+	phases: phases('beliusRise', [
+		['begin', ['monstre'], { ...FAST, pnj: { frame: 'stop' } }],
+		['monstre', ['moi']],
+		['moi', ['baston']],
+		['fight', [], fight(['belius'])],
+		['fight_win', ['surprise'], { textId: 'baston' }],
+		['surprise', ['aide'], { name: 'npc.intro.names.unknown', pnj: TAURUS('gone') }],
+		// El original subía al paso 41 al vencer: aquí va al final, porque la condición es el paso 40.
+		['aide', [], { ...FAST, name: TAURUS_NAME, pnj: TAURUS('stop'), effects: [scenario(41)] }]
+	]),
+	links: links('beliusRise', [['monstre'], ['moi'], ['baston', 'fight'], ['surprise'], ['aide']])
+});
+
+// 41 → 43 — Belius y Taurus contra el Dino; llegan Mandrágora y Sofía. Colección `belius`.
+const ALLY = (name: string, gfx: string, frame: string, background: string): Partial<DialogPhaseDefinition> => ({
+	name,
+	pnj: { gfx, frame, background }
+});
+export const caushBeliusTaurusDialog = defineDialog({
+	id: 'caush_belius_taurus',
+	place: PlaceEnum.CEXTRA,
+	name: BELIUS_NAME,
+	cond: c('scenario(caush,41)|scenario(caush,42)'),
+	first: 'begin',
+	pnj: BELIUS('blabla'),
+	phases: phases('beliusTaurus', [
+		['begin', ['combat'], { ...FAST, pnj: { frame: 'stop' } }],
+		['combat', ['mandra'], { name: TAURUS_NAME, pnj: TAURUS('blabla') }],
+		['mandra', ['help'], ALLY(MANDRAGORE_NAME, 'mandragore', 'serieuxbla', '12')],
+		['help', ['petage'], ALLY(SOFIA_NAME, 'sofia', 'fixe', '3')],
+		// MT: fightgroup="tauru2:beliu2|mandra:sofia".
+		[
+			'fight',
+			[],
+			{ text: '', special: [{ type: 'fightGroup', monsters: ['tauru2', 'beliu2'], friends: ['mandra', 'sofia'] }] }
+		],
+		[
+			'fight_win',
+			['villa'],
+			{ ...ALLY(MANDRAGORE_NAME, 'mandragore', 'bla', '12'), textId: 'petage', effects: [scenario(42)] }
+		],
+		['villa', ['heben'], ALLY(SOFIA_NAME, 'sofia', 'fixe', '3')],
+		['heben', ['gone']],
+		[
+			'gone',
+			[],
+			{
+				...FAST,
+				...ALLY(MANDRAGORE_NAME, 'mandragore', 'parti', '12'),
+				effects: [{ type: 'collection', collection: 'belius' }, scenario(43)]
+			}
+		]
+	]),
+	links: links('beliusTaurus', [['combat'], ['mandra'], ['help'], ['petage', 'fight'], ['villa'], ['heben'], ['gone']])
+});
+
+// 43 → 44 — Villa: Sofía toma el sol y regala el objeto del palacio. También rompe el límite del nivel 50.
+const SOFIA_BEACH: DialogPnj = pnj('sofia', '2', 'plage');
+export const caushSofiaVillaDialog = defineDialog({
+	id: 'caush_sofia_villa',
+	place: PlaceEnum.VILLA,
+	name: SOFIA_NAME,
+	cond: c('scenario(caush,43+)'),
+	first: 'begin',
+	pnj: SOFIA_BEACH,
+	phases: phases('sofiaVilla', [
+		['begin', ['slurp'], FAST],
+		['slurp', ['troph', 'nouvelle', 'niveau', 'ether']],
+		['nouvelle', ['bien']],
+		['bien', [], FAST],
+		['troph', ['palais']],
+		['palais', ['retour']],
+		['retour', [], { effects: [scenario(44)] }],
+		['niveau', ['yes', 'no']],
+		['yes', ['ether'], { effects: [{ type: 'effect', effect: 'lvlup1' }] }],
+		['ether', ['newskill', 'no2']],
+		['newskill', [], { effects: [{ type: 'effect', effect: 'newski' }] }],
+		['no', []],
+		['no2', []]
+	]),
+	links: links('sofiaVilla', [
+		['slurp'],
+		['nouvelle'],
+		['troph', undefined, 'scenario(caush,43)'],
+		['bien'],
+		['palais'],
+		['retour'],
+		['niveau', undefined, '!fx(lvlup1)+level(50)'],
+		['ether', undefined, 'fx(lvlup1)+!fx(newski)+level(50)'],
+		['yes', undefined, undefined, undefined, true],
+		['no', undefined, undefined, undefined, true],
+		['newskill', undefined, undefined, undefined, true],
+		['no2', undefined, undefined, undefined, true]
+	])
+});
+
+// 44+ — Sala del trono vacía: la recompensa prometida (colección `caush`, el Muñeco Mandrágora).
+export const caushEndDialog = defineDialog({
+	id: 'caush_end',
+	place: PlaceEnum.CPYRA2,
+	name: `${NAMES}.dots`,
+	cond: c('scenario(caush,44+)'),
+	first: 'begin',
+	pnj: pnj('sofia', '1', 'gone'),
+	phases: phases('caushEnd', [
+		['begin', ['recomp']],
+		['recomp', [], { effects: [{ type: 'collection', collection: 'caush' }] }]
+	]),
+	links: links('caushEnd', [['recomp', undefined, '!collec(caush)']])
+});
+
 export const caushDialogs = [
 	caushKingFogDialog,
 	caushSteppesFogDialog,
@@ -1134,5 +1337,13 @@ export const caushDialogs = [
 	caushMandraGateDialog,
 	caushMandraGiftDialog,
 	caushMandraFlowerDialog,
-	caushSofiaReunionDialog
+	caushSofiaReunionDialog,
+	caushCassandreNightDialog,
+	caushChrysantheNightDialog,
+	caushMandraHangoverDialog,
+	caushSofiaPartyDialog,
+	caushBeliusDialog,
+	caushBeliusTaurusDialog,
+	caushSofiaVillaDialog,
+	caushEndDialog
 ];

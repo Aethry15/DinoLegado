@@ -3906,7 +3906,10 @@
 			"behemu": "Behemotin",
 			"serpe": "Serpether",
 			"arcadu": "Adult Dwarf Archelion",
-			"mandr3": "Mandragore"
+			"mandr3": "Mandragore",
+			"belius": "Belius",
+			"beliu2": "Belius",
+			"tauru2": "Taurus"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -7589,7 +7592,8 @@
 				"sofia": "Sofia",
 				"egard": "Verwirrter Greis",
 				"master": "Gefallener Meister",
-				"mandragore": "Mandragore"
+				"mandragore": "Mandragore",
+				"belius": "Belius"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8136,6 +8140,102 @@
 					"good": "Ooft, we're getting there..."
 				}
 			},
+			"cassandreNight": {
+				"dialog": {
+					"super": "Haha. We didn't get so much as a wink of sleep.\n\nThey made a hell of a racket...\n\nNow we have to tidy everything up...\n\nIf this type of thing continues I could end up breaking a nail!"
+				},
+				"choice": {
+					"super": "How did it go?"
+				}
+			},
+			"chrysantheNight": {
+				"dialog": {
+					"super": "My ears almost started to bleed with the noise they were making.\n\nI think I might have to look for a new position."
+				},
+				"choice": {
+					"super": "How did it go?"
+				}
+			},
+			"mandraHangover": {
+				"dialog": {
+					"begin": "You find the two lovers sitting side by side, glass in hand... Mandragore seems to have a couple of bumps on his head, and Sofia's hair is a riot... Both have bags under their eyes... It must have been an eventful night...",
+					"love": "Hi little guy!\n\nI'm not even going to tell you about that crazy night!\n\nWe didn't sleep at all, and I've exhausted my cocktail supply...\n\nWe had fun though!",
+					"oeil": "Well, seeing as I have nothing left to drink, I may as well go home...!",
+					"hep": "You! Don't move!\n\nAs if i didn't see you... you're going nowhere.\n\nOtherwise you'll wear this collar.\n\n_(Sofia takes out a collar from Nimbao)_",
+					"collier": "HA, no - not that collar!\n\nHelp!",
+					"chien": "Mandragore is henceforth at the mercy of his wife, did he really manage to help you out?"
+				},
+				"choice": {
+					"love": "Hey!",
+					"oeil": "I can see that...",
+					"hep": "Are you sure?",
+					"collier": "Harsh!",
+					"chien": "..."
+				}
+			},
+			"sofiaParty": {
+				"dialog": {
+					"love": "Darling, do you want to teach this kid a lesson?\n\nI can't be bothered.\n\nWhen you're done, bring me a glass of Manzagora!",
+					"but": "Hmm... you catch up quickly...\n\nAnd you're in luck!\n\nI feel negative energies... YES, even more negative than my own... coming from the breach at Caushemesh.\n\nGo and find out what's going on and report back here!",
+					"faille": "Pay attention, because this energy is coming from an extremely powerful being.\n\nAre you sure you don't want me to go with the little guy? He might need my help!",
+					"courage": "You're going nowhere!\n\nHe's big enough to deal with it, and I don't really want to go that far.",
+					"demerde": "Mandragore watches you go with a tear in his eye, he wanted to have some fun too. Let's go - to the ether extraction facility..."
+				},
+				"choice": {
+					"love": "So, how was Cloud 9?",
+					"but": "...Maybe I can do something for you mistress?",
+					"faille": "I'm all over it.",
+					"courage": "I wouldn't say no.",
+					"demerde": "OK then, I'm off!"
+				}
+			},
+			"beliusRise": {
+				"dialog": {
+					"begin": "A gigantic monster, resembling an infernal Santaz emerges from the breach, an evil aura emanating from its dark body.",
+					"monstre": "Finally, fresh air from the surface...\n\nGofofofo....\n\nTaurus was right, now is the time to invade this world. I'm through with the dark world...\n\nThe gate to Caushemesh is well and truly open, the route to Dinoland lies wide open.\n\nGofofofo....\n\nWho is there? What manner of insect dares oppose me?",
+					"moi": "What can you do against Belius, the infernal Santaz?\n\nGofofofo....\n\nYou will regret your arrogance!",
+					"baston": "Cough...\n\nHow can a simple surface-dweller be so powerful...",
+					"surprise": "Gufufufu...\n\nDo you need help Belius?",
+					"aide": "A second infernal monster makes its entrance... How are you going to get rid of these infernal monsters..."
+				},
+				"choice": {
+					"monstre": "What a powerful aura...",
+					"moi": "I am here to stop you!",
+					"baston": "I won't allow it!",
+					"surprise": "Go back to the hole you crawled out from!",
+					"aide": "That voice!"
+				}
+			},
+			"beliusTaurus": {
+				"dialog": {
+					"begin": "You are faced with two infernal monsters. Their noisy laughter covers the noise from the extraction facility.",
+					"combat": "Gufufufu...\n\nI remember you, you were at the falls the last time I came to the surface...\n\nI see you are alone this time... Without your guardian angel, you'll be easy pickings...\n\nGufufufu...",
+					"mandra": "So little guy, filled your pants yet?\n\npanic ye not - we'll take this from here!",
+					"help": "Pfff, trembling facing two darkish dinoz!\n\nI'm wondering what I bothered getting up...\n\nSurely because these negative energy waves were stirring my beverage.",
+					"petage": "There you go.\n\nWhat if we go back to Dinoplaza?\n\nMy stock of cocktails is there...",
+					"villa": "Not a bad idea... I'm fed up with this hole anyway.\n\nWe'll pop past the palace then get over there.\n\nCall your dinoz - I don't want to walk.",
+					"heben": "Erk, don't celebrate just yet...\n\nThe invasion of your world has only just begun.\n\nLots of us rule the dark world.\n\nYou will not escape...\n\nGufufufu...\n\n...\n\nErk....\n\n_(Belius and Taurus fall into the depths of the breach leading to the dark world. Are we really rid of them?)_",
+					"gone": "In any case, the two guardians left some time ago... Is there any chance of listening to me a occasionally? Well in any case, the threat from the dark world has been thwarted for the time being. We should make the most of this peace and calm to set off on adventures!"
+				},
+				"choice": {
+					"combat": "This isn't going to be covered by my travel insurance...",
+					"mandra": "Grrr... I cannot flee...",
+					"help": "Mandragore!",
+					"petage": "Sofia?",
+					"villa": "Is it over?",
+					"heben": "Impressive...",
+					"gone": "Well that's terrific!"
+				}
+			},
+			"caushEnd": {
+				"dialog": {
+					"begin": "Silence reigns in the throne room... It is easy to judge the character of the last tenant by taking a quick look around...",
+					"recomp": "You find a bunch of uninteresting baubles left by Sofia by means of reward. Now you know what she meant by \"she had found the real one\"...\n\nAside from taking your frustrations out on the object, it seems pretty useless..."
+				},
+				"choice": {
+					"recomp": "Let's see this reward..."
+				}
+			},
 			"villeLechton": {
 				"dialog": {
 					"begin": "L'acropole est silencieuse. Les portes et fenêtres de chaque habitat sont condamnées. Il règne une atmosphère lourde sur la ville. Vous sentez malgré tout des regards hostiles sur vous. Vous distinguez un homme d'âge mûr se cachant dans une ruelle sombre, apeuré, il n'ose pas venir vers vous."
@@ -8266,6 +8366,37 @@
 					"mais": "Je le plains déjà !",
 					"ouille": "...",
 					"pouf": "Bon débarras...",
+					"yes": "Je suis sûr de moi, mon dinoz veut évoluer !",
+					"no": "Non merci, mon dinoz n'a pas besoin de surpasser le niveau 50 !",
+					"newskill": "Je suis sûr de moi, mon dinoz veut apprendre de nouvelles compétences !",
+					"no2": "Non merci, mon dinoz préfère continuer d'apprendre les anciennes compétences !"
+				}
+			},
+			"sofiaVilla": {
+				"dialog": {
+					"begin": "Allongée sur le transat de Mandragore, Sofia sirote un cocktail. Elle profite allégrement du soleil et se laisse bronzer sur la plage...",
+					"slurp": "Slurpp....",
+					"nouvelle": "Sluuuuuuuuurpp....\n\nCa va pas trop mal, j'étais plutôt tranquille avant que tu n'arrives.\n\nSi tu allais jouer ailleurs ?\n\nSlurpp....\n\nEt ne dérange pas mon mari, je ne voudrais pas que tu lui donnes des idées suspectes...",
+					"bien": "Il vaut mieux la laisser tranquille, si même Mandragore n'ose pas la contrarier, alors qui serait assez fou pour le faire...?",
+					"troph": "Slurpp....\n\nCaushemesh ne craint rien...\n\nJ'ai chargé les filles de surveiller la brêche du monde sombre.\n\nEn cas de problème, j'enverrai mon mari faire mon boulot.",
+					"palais": "Il n'y a rien d'intéressant de toute façon là-bas... Hormis peut-être un objet.\n\nHumm... Je n'ai pas envie d'aller le chercher... Ecoute, je te le donne, je n'en ai plus besoin de toute façon, maintenant que j'ai le vrai, héhé...\n\nPrend le donc en guise de récompense pour avoir retrouvé mon mari.",
+					"retour": "Maintenant laisse moi, j'ai des affaires urgentes à traiter...\n\n...\n\nMandrachou !!!! Viens me masser...\n\nVITE !",
+					"niveau": "C'est bien vrai qu'avec ton niveau actuel, tu ne vas pas aller très loin...\n\nBon, je suis capable de briser la limite du niveau maximal de ton dinoz, mais prend garde, cette décision est IRREVOCABLE !\n\nUne fois la limite brisée, tu pourras évoluer jusqu'au niveau 60 !",
+					"yes": "Qu'il en soit ainsi !\n\n_(Sofia se lève d'un seul coup, concentre son énergie... et projette une décharge intense sur votre dinoz !)_ _(Au travers de sa souffrance, son organisme réagit. Il développe une nouvelle force, capable de surmonter les dures épreuves qui lui feront face !)_\n\nBien, j'ai levé le seau qui empêchait ton dinoz d'évoluer. Cette sécurité avait été apposée il y a longtemps pour éviter une surpopulation de dinoz aussi puissant...\n\n_(Votre dinoz a changé, il peut dorénavant dépasser ses limites, comment va t'il évoluer ? )_",
+					"ether": "Oula, il en mourra sûrement... Cependant, s'il est exposé un temps très court à l'éther, il pourrait développer de nouvelles compétences qui le rendrait surement plus fort !\n\nMais attention, tu n'aurais plus accès à l'ancien arbre de compétences, tu ne pourrais donc pas apprendre les dernières compétences qu'il te manquait... Avant d'exposer ton dinoz à l'ether, sois sûr de bien avoir optimisé son choix de compétences...",
+					"newskill": "Qu'il en soit ainsi !\n\n_(Sofia fait amener une cuve remplie d'ether, et y plonge votre dinoz d'un coup !)_ _(Peu content d'être malmené, votre dinoz en ressort très vite en boudant...)_\n\nVoilà, ton dinoz va petit à petit comprendre la portée de cet acte quand il gagnera des niveaux supplémentaires.\n\n_(Vous regardez votre dinoz avec interrogation, sa pupille est plus verte qu'avant. Que vous réserve-t'il ?)_",
+					"no": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant atteint le niveau 50.",
+					"no2": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant dépassé le niveau 50."
+				},
+				"choice": {
+					"slurp": "Bonjour !",
+					"nouvelle": "Tout va bien ?",
+					"troph": "Et Caushemesh ?",
+					"bien": "Euh... Bien sûr...",
+					"palais": "Et le palais ?",
+					"retour": "euh merci ?",
+					"niveau": "Pourriez vous rendre mon dinoz plus fort ?",
+					"ether": "Je ferais bien tremper mon dinoz dans de l'éther !",
 					"yes": "Je suis sûr de moi, mon dinoz veut évoluer !",
 					"no": "Non merci, mon dinoz n'a pas besoin de surpasser le niveau 50 !",
 					"newskill": "Je suis sûr de moi, mon dinoz veut apprendre de nouvelles compétences !",

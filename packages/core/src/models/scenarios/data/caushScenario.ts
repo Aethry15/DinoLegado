@@ -62,7 +62,19 @@ export const CaushProgression = {
 	REUNION: 36,
 	/** Sofía y Mandrágora juntos de nuevo; la parte 5 empieza al día siguiente. */
 	REUNITED: 37,
-	/** Final de la búsqueda (colección `caush`). */
+	/** Las amazonas cuentan la noche de jaleo (24 h de espera desde el paso 37). */
+	NIGHT_AFTER: 38,
+	/** Sofía le pone un collar de Nimbao a Mandrágora. */
+	MANDRAGORE_COLLARED: 39,
+	/** Sofía siente ondas negativas: hay que ir al Complejo de Extracción. */
+	DARK_WAVES: 40,
+	/** Belius vencido; aparece Taurus. */
+	BELIUS_BEATEN: 41,
+	/** Belius y Taurus vencidos con Mandrágora y Sofía. */
+	BELIUS_TAURUS_BEATEN: 42,
+	/** Caushemesh a salvo (colección `belius`): Sofía se va a la Villa. */
+	CAUSHEMESH_SAVED: 43,
+	/** Final de la búsqueda: Sofía regala el objeto del palacio (colección `caush`). */
 	COMPLETED: 44
 } as const;
 

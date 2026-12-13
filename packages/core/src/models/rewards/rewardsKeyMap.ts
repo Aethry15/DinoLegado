@@ -19,6 +19,8 @@ export const rewardIdByKey: Record<string, Reward> = {
 	magnet: Reward.MAGNET,
 	kaura: Reward.KAURA,
 	taurus: Reward.TAURUS,
+	belius: Reward.BELIUS,
+	caush: Reward.CAUSH,
 	tid: Reward.TID1,
 	demon: Reward.DEMON
 };
@@ -42,6 +44,8 @@ export const statTrackingByCollectionKey: Partial<Record<string, StatTracking>> 
 	magnet: StatTracking.MAGNET,
 	kaura: StatTracking.KAURA,
 	taurus: StatTracking.TAURUS,
+	belius: StatTracking.BELIUS,
+	caush: StatTracking.CAUSH,
 	tid: StatTracking.TID1,
 	demon: StatTracking.DEMON
 };
