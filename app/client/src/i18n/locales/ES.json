@@ -3075,7 +3075,17 @@
 			"gotow": "Entrar en la Torre Sombra",
 			"rechut": "Regresar a la superficie",
 			"itlost": "Lanzarse a la búsqueda de Igor",
-			"itotem": "Isla del Tótem"
+			"itotem": "Isla del Tótem",
+			"sporte": "Puertas de Caushemesh",
+			"cporte": "Umbral de Caushemesh",
+			"cacrop": "Acrópolis de Caushemesh",
+			"cgrav": "Peñasco de la Gravedad",
+			"cpuits": "Pozo Etéreo",
+			"ctecno": "Tecnodomo Sumergido",
+			"ccrane": "Isla del Cráneo del Demonio",
+			"cextra": "Complejo de Extracción",
+			"cpyra1": "Entrada de la Pirámide",
+			"cpyra2": "Interior de la Pirámide"
 		},
 		"description": {
 			"port": "Fundado por unos monjes hace algunas décadas, el Puerto de Santa Moría prosperó rápidamente gracias al comercio con las Islas Atlanteínas. Como allí abunda el pescado, nunca hay un barco disponible para llevar a los Dinos hasta la primera isla. Así que tendrás que enseñar a nadar a tu Dino o, al menos, conseguirle un flotador antes de poder cruzar.",
@@ -3175,7 +3185,16 @@
 			"fake2": "Una isla desierta conocida como la isla de los fuegos fatuos: estos espíritus errantes siembran la desesperación y la muerte. Aquí está especialmente oscuro...",
 			"rechut": "Gracias al trozo de Orbe Oscuro que tiene tu Dino, puedes volver a la superficie. La luz omnipresente te ciega unos minutos: más vale no quedarse demasiado tiempo en el Mundo Oscuro.",
 			"itlost": "Gracias al Aura de Yakuzi puedes volver a las Minas de Coral. ¡Rápido! ¡Esta vez hay que llegar a la Isla del Tótem!",
-			"itotem": "La Isla del Tótem es un lugar donde sobrevive un grupo de Kabukis que fueron salvados milagrosamente por un hombre extraño durante el Gran Cataclismo. Después, su benefactor levantó un inmenso Tótem en el centro de la isla, que impide entrar a quienes no tienen el Aura Kabuki..."
+			"itotem": "La Isla del Tótem es un lugar donde sobrevive un grupo de Kabukis que fueron salvados milagrosamente por un hombre extraño durante el Gran Cataclismo. Después, su benefactor levantó un inmenso Tótem en el centro de la isla, que impide entrar a quienes no tienen el Aura Kabuki...",
+			"cporte": "Por fin, el rostro de Caushemesh, esa nación tan misteriosa. Cuesta imaginar que esto fue una vez el estado más poderoso de Dinoland. Caushemesh parece ahora un cráter reventado, bañado en éter, la fuente de energía infinita que lo llevó a la catástrofe y le dio a este mundo su aspecto actual.",
+			"cacrop": "Una ciudad se alza sobre una fosa gigantesca llena de éter. La Acrópolis está desierta y todas las casas están tapiadas; sin embargo, de los muros cerrados escapan ruidos sospechosos, señal de que aún vive gente aquí.",
+			"cgrav": "Hubo un tiempo en que en una fábrica de esta isla se hacían investigaciones. Un pequeño accidente pulverizó la superficie del islote y, con el condensador de gravedad fuera de control, se formó un núcleo que creó una nueva gravedad artificial. Redonda como un pequeño planeta, la isla flota a merced de las corrientes de éter; tarda una hora en pasar por todos sus destinos posibles.",
+			"cpuits": "Esta instalación, que ahora funciona sola, bombea el éter y lo transforma en energía. Mediante gruesas tuberías, el éter recogido abastece a los distintos complejos de Caushemesh, entre ellos el palacio, que consume por sí solo más del 80% del éter extraído.",
+			"ctecno": "Aquí se investigaban mutaciones quiméricas. Cruzar monstruos y dinoz para obtener una fuerza capaz de hacer temblar Dinoland no fue la mejor de las ideas. Hoy en ruinas, la fábrica se hunde sin remedio en el mar de éter, sin duda para que este lugar prohibido desaparezca de una vez por todas.",
+			"ccrane": "Algunos habitantes de Caushemesh creen que este cráneo perteneció a un antiguo demonio que quiso calentarse los pies en el éter. Por desgracia, se quedó dormido durante ese rato de descanso, quedó atrapado en la roca y murió de aburrimiento... Este trozo de roca flota ahora para siempre sobre el mar de éter.",
+			"cextra": "La gran catástrofe empezó en este lugar. Queriendo absorber la mayor cantidad posible de éter del mundo oscuro, los científicos de Caushemesh se lanzaron a sobreexplotarlo abriendo una brecha. Incapaz de controlar el caudal cada vez mayor de éter que llegaba del mundo oscuro, el laboratorio explotó y abrió la primera grieta hacia el mundo oscuro.",
+			"cpyra1": "Desde aquí se ve que Caushemesh, por muy avanzado que esté en tecnología, es un mundo en agonía. Ciudades destruidas, fábricas hundidas, un laboratorio en ruinas... ¿Qué sorpresas guardará el interior del palacio?",
+			"cpyra2": "El mantenimiento de este palacio deja mucho que desear: los pasillos están desiertos y no hay ni un alma. Las salas están ricamente decoradas y, bajo la gruesa capa de polvo, se adivina la extraordinaria belleza del lugar. Una belleza que, por lo visto, fue muy efímera. Solo la sala del trono está iluminada..."
 		},
 		"hint": {
 			"marais": {
@@ -4011,7 +4030,8 @@
 			"crokoc": "Crokocroc",
 			"groule": "Groulem",
 			"chima": "Chimachouille",
-			"serpe2": "Serpether"
+			"serpe2": "Serpether",
+			"sofia": "Sofía"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -7824,7 +7844,10 @@
 			"names": {
 				"dots": "...",
 				"lechton": "Pepe Lechuga",
-				"agathe": "Cruji Chocota"
+				"agathe": "Cruji Chocota",
+				"cassandre": "Cassandra",
+				"chrysanthe": "Chrysantina",
+				"sofia": "Sofía"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8170,6 +8193,34 @@
 					"chut": "Trataré."
 				}
 			},
+			"sofiaAnswers": {
+				"dialog": {
+					"mdone": "Ah, eres tú... Me has hecho varios favores... Te concedo una audiencia para recompensarte.\n\n¡Pregunta rápido lo que quieras, que quiero volver a mi siesta!",
+					"story": "Sofía, la guardiana de fuerte carácter, está dispuesta a responder tus preguntas, aprovecha para que te revele algunos misterios de Caushemesh.",
+					"cata": "Humpf, si supieras... ¡y no me mires así que no ha sido mi culpa!\n\nLos amos de Caushemesh estaban en guerra con la isla de Nimbao.\n\nCrearon un laboratorio secreto para dar vida a monstruos superpoderosos y así vencer a los Dorogones.\n\nDesaparecieron con la catástrofe que abrió las puertas del Mundo Sombra.",
+					"ether": "Esos locos quisieron explotar los recursos infinitos del Mundo Sombra creando un portal entre los dos mundos...\n\nComo era de esperarse, sus ambiciones se volvieron contra ellos, y no pudieron controlar esa fuerza desconocida...\n\nUna explosión sin precedentes destruyó el laboratorio, agrandó la falla del Mundo Sombra y vertieron este lago de éter sobre Caushemesh.\n\nDesde entonces el suelo ha engullido varias manzanas, solo pocas han sobrevivido, y ahora están suspendidas en el aire, ya que el éter modificó las propiedades del subsuelo.",
+					"colosse": "Los monstruos drogados por el éter, saquearon el laboratorio y se escaparon.\n\nHoy se pasean por todas partes, pero yo he aprendido a evitarlos. No me gusta que interrumpan cuando salgo de compras.\n\nDesde que abriste las puertas, no me sorprendería que hayan salido de Caushemesh.\n\n¡Qué ironía! En su locura, los amos de Caushemesh pensaron al menos en cerrar las puertas para no borrar a Dinoland del mapa.",
+					"sofia": "Después de la gran explosión, grietas de diferentes tamaños han aparecido en Dinoland.\n\nUn consejo de viejos decrépitos ha designado arbitrariamente a poderosos personajes de Dinoland y les ha confiado la tarea de vigilar esas grietas.\n\nAhora que recuerdo, yo soy uno de esos guardianes... Pero ya no importa, tengo otras cosas que hacer...",
+					"palais": "Como yo debía pasar más tiempo en Caushemesh y ya que el palacio estaba vacío, me instalé aquí.\n\nLos antiguos amos de Caushemesh no son un obstáculo, ellos son historia...",
+					"brume": "La bruma que cubre las estepas proviene del Tecnódromo.\n\nTal vez algún espíritu retorcido se aloja allí... Como verás, Caushemesh está lleno de gente rara.",
+					"maitre": "Son los primeros habitantes Caushemeshianos, cuando se desplomó la isla de Jazz, creyeron que el mundo se les venía encima.\n\nUna banda de paranóicos, diría yo...\n\nEn fin, dudo que quede uno vivo, si fuese así, estarían reclamando el trono. Si quieres saber más, te recomiendo ir a la fábrica de monstruos. Verás que no es un lugar para ir de vacaciones...",
+					"fin": "Ya no tengo más que decir.\n\nDéjame ahora, esta charla me ha agotado.",
+					"avant": "Si quieres saber más, encuentra a los amos de Caushemesh. ¡Vamos al Complejo de Extracción!..."
+				},
+				"choice": {
+					"mdone": "¡Señora!",
+					"story": "Está bien.",
+					"cata": "¿Qué pasó aquí?",
+					"colosse": "¿De dónde vienen esos monstruos superpoderosos?",
+					"sofia": "¿Cómo llegaste aquí?",
+					"brume": "¿De dónde viene esa bruma?",
+					"maitre": "¿Quienes son los amos de Caushemesh?",
+					"fin": "Gracias por las respuestas.",
+					"ether": "¿El Mundo Sombra?",
+					"palais": "¿Y este palacio?",
+					"avant": "De acuerdo."
+				}
+			},
 			"villeLechton": {
 				"dialog": {
 					"begin": "La acrópolis está silenciosa. Las puertas y ventanas de las casas están clausuradas. Una atmósfera pesada domina el lugar. A pesar de eso sientes miradas hostiles alrededor de ti. Distingues a un hombre mayor escondiéndose en una calle oscura, temeroso, no se atreve a venir hacia ti."
@@ -8197,7 +8248,119 @@
 				},
 				"choice": {}
 			},
-			"enteredDoor": "Tu Dino ha cruzado la puerta. ¿Qué misterios encontrará?..."
+			"chrysanthe": {
+				"dialog": {
+					"begin": "Mi vida está vacía, me aburro, no tengo ganas de nada.\n\nDéjame así. ¿Qué pasaría si me dejo caer en ese lago de éter?\n\nQue la vida es sueño, y los sueños, sueños son...",
+					"hein": "Nadie puede entrar, la guardiana está en plena siesta.\n\nY tiene razón. No sirve de nada estar despierto en un mundo tan triste.\n\nOjalá esté soñando con su amor perdido y sobre todo...",
+					"sieste": "¡Sobre todo que no se despierte con un humor de los mil demonios!\n\n...\n\n¿Sigues aquí?",
+					"nobon": "La amazona ya no te mira, está deprimida sentada en las escaleras. Nada de lo que puedas decir le hará sonreir.",
+					"bon": "El invierno va y viene pero el frío ya reina en mi corazón.\n\n¿Quieres que tu orgullo termine por los suelos? Adelante.\n\nAl menos no seré yo...\n\nEntra rápido, antes que me arrepienta.",
+					"comin": "El invierno va y viene, pero el frío ya reina en mi corazón.\n\n¿Quieres que tu orgullo termine por los suelos? Adelante.\n\nAl menos no seré yo...\n\nEntra rápido, antes que me arrepieenta."
+				},
+				"choice": {
+					"hein": "...Eh...Hola...",
+					"sieste": "¿Sobre todo qué?",
+					"bon": "Quisiera entrar...",
+					"nobon": "Quisiera entrar...",
+					"mission": "¿Tienes una misión para mí?",
+					"comin": "¿Puedo entrar?"
+				}
+			},
+			"cassandre": {
+				"dialog": {
+					"begin": "¡OH DIOS MÍO!",
+					"quoi": "¡He perdido mi pendiente ultra-archi-caro!",
+					"chic": "¿Cómo?\n\n¡Oye, se nota que vosotros siempre acomañados de bestias salvajes no sabéis nada de la moda!\n\nEs suuuuuper importante, mi look debe ser im-pe-ca-ble, ¿cómo crees que conseguí este trabajo?",
+					"dodo": "Oye oye, francamente, qué pena me das, no sabes reconocer el buen gusto cuando está frente a ti...\n\n...\n\nBueno, ¿para qué viniste?",
+					"bribe": "Nuestra señora se ha despertado... Ya se le oye gritar...\n\nPero no has hecho nada para ganarte ese privilegio.\n\n¡Tráeme una joya chic y te dejaré entrar! ¿Entiendes?",
+					"nogot": "Pfff ¡Nada, eso tienes, eso vales!\n\n¡Vuelve cuando tengas algo bueno, bonito y caro para mí!\n\n...Bssss",
+					"nobribe": "JIJIJI, ¡estás soñando!\n\nEn primer lugar estás muy mal vestido, haces demasiado ruido, y para colmo no sabes nada de las tendencias Caushemeshianas.\n\nMi señora no quiere ser molestada.\n\nY yo no quiero tener que soportar sus gritos.\n\nEntonces, bzzzz, bzzzz, ¡desaparece!",
+					"nan": "¡Bzzzz!",
+					"got1": "La arisca amazona solo tiene ojos para la joya que le acabas de regalar. Ahora solo queda convencer a la otra amazona para poder entrar al palacio.",
+					"got2": "La arisca amazona solo tiene ojos para la joya que le acabas de regalar. Ahora solo queda convencer a la otra amazona para poder entrar al palacio.",
+					"got3": "La arisca amazona solo tiene ojos para la joya que le acabas de regalar. Ahora solo queda convencer a la otra amazona para poder entrar al palacio.",
+					"cadeau": "Acabas de ver a la guardiana y aún estás entero...\n\n¡Puedes considerarte afortunado!\n\nSe dice que es muy poderosa en Dinoland.",
+					"easy": "¡Pero qué pesado eres!.\n\nAl menos no eres tonto. Efectivamente, ella es la mejor persona para informarte.\n\nMira, hagamos algo, te voy a dar una pequeña lista de misiones a cumplir y yo le daré los regalos que traigas uno a uno.\n\nCon un poco de suerte te va a recibir.",
+					"comin": "¡Pero qué pesado eres!.\n\n¿No te das cuenta que el camino está libre?, deja de hacerme perder el tiempo.\n\n¡BZZZZZZ!"
+				},
+				"choice": {
+					"quoi": "¿Qué sucede?",
+					"chic": "¿Eso es todo?",
+					"dodo": "Pues no sé.",
+					"bribe": "Quisiera entrar...",
+					"nobribe": "Quisiera entrar...",
+					"cadeau": "¿Hay manera de caerle bien a la guardiana?",
+					"got1": "Darle un Anillo Valioso",
+					"got2": "Darle un Cáliz Cincelado.",
+					"got3": "Darle un Collar Karat.",
+					"nogot": "No tienes nada que le pueda gustar.",
+					"nan": "Pero...",
+					"easy": "¡Quisiera saber más sobre Caushemesh!",
+					"mission": "¡Consultar la lista de misiones!",
+					"comin": "¿Puedo entrar?"
+				}
+			},
+			"chrysantheAfter": {
+				"dialog": {
+					"begin": "Nuestra señora nos ha dejado solas aquí. Estoy entre la alegría de no verla más, y el aburrimiento de este trabajo...\n\n¿Qué quieres Maestro de Dinos?"
+				},
+				"choice": {
+					"mission": "Consultar la lista de misiones."
+				}
+			},
+			"cassandreAfter": {
+				"dialog": {
+					"begin": "Vaya vaya.\n\nAhora que los colosos ya no rondan por aquí, recibimos cada vez más visitas de habitantes de la acrópolis.\n\nLos comerciantes de Caushemesh deberían pensar en renovar sus productos. ¡Ya no sé qué ponerme!\n\n¿Querías darme algo?\n\n...\n\n¿No? Qué lástima..."
+				},
+				"choice": {
+					"mission": "Consultar la lista de misiones."
+				}
+			},
+			"sofia": {
+				"dialog": {
+					"begin": "A medida que ingresas al palacio, una onda maléfica se hace sentir cada vez más fuerte, los rincones tenebrosos te ponen la piel de gallina... Hay gritos al fondo del palacio, ¿qué será? ¿Un ogro?",
+					"rah": "Rrrrahhhh...\n\nGrrrr, ¡estoy rodeada de incompetentes!\n\n¿Dónde está mi licor favorito?, acabo de levantarme y no tengo lo que necesito, ¡es inaceptable! ¡Inconcebible! ¡Intolerable!",
+					"dsl": "SILENCIO!",
+					"pardon": "Y para colmo estoy despeinada, que nadie me vea en estas fachas, ¿quién te dejó entrar?\n\n¡Ya no se puede confiar en nadie!\n\n...\n\nNo tengo ni fuerzas para patearte el trasero.\n\nTienes suerte que no te haga nada, pero ni te atrevas a molestarme o a hablarme.",
+					"norod": "Mejor dejarla tranquila por ahora. Esperemos que más tarde se le quite el mal humor... ¿Misión imposible?",
+					"rod": "Mientras te preparas a volver sobre tus pasos, fuertes ruidos escapan del pasillo que lleva hacia la sala del trono.",
+					"tg": "¡Amos, amos!\n\n¡Estoy de vuelta!\n\n¡Aaaaaaamoooooos!",
+					"oups": "¡SILENCIO!",
+					"degage": "Pero..., soy yo, vuestro seguro servidor ¡Rodrigo Tortilla!\n\n¿No me reconoce?...\n\n¿Pero quién eres?",
+					"mais": "¡Ahora desaparece de mi vista!",
+					"ouille": "Pero...\n\n¿Qué les pasó a mis amos?\n\nTodo está diferente, ¡ya no reconozco este lugar!\n\n¡Me siento perdido!\n\n¡Debo encontrar a mis amos!",
+					"pouf": "A ti también, ¡déjame con mis cosas y lárgate!\n\nCuando tengas algo interesante que decirme estaré dispuesta a escucharte.\n\nMientras tanto, ¡fuera de mi vista!",
+					"niveau": "Es cierto que con tu nivel actual no llegarás muy lejos, y me parece que deberé esperar largas lunas para que pongas orden por aquí...\n\nBueno, soy capaz de romper el límite del nivel máximo de tu Dino, pero cuidado, ¡esta decisión será IRREVERSIBLE!\n\nCuando rompamos este límite, ¡podrás evolucionar hasta el nivel 60!",
+					"yes": "¡Que así sea!\n\n_(Sofía se levanta de un salto, concentra su energía... ¡y proyecta una enorme descarga sobre tu Dino!)_ _(Tu Dino parece sufrir y su organismo se transforma. Desarrolla una nueva fuerza, capaz de superar las duras pruebas que le esperan.)_\n\nYa está, he elevado el tope de niveles que tu Dino puede alcanzar. Ese límite fue impuesto para evitar la superpoblación de Dinos demasiado poderosos...\n\n_(Tu Dino ha cambiado, ahora puede ser aún más fuerte, ¿pero cómo va a evolucionar?)_",
+					"ether": "Seguramente morirá... Sin embargo, si se expone por un corto periodo al éter, ¡podrá desarrollar nuevas competencias que aumentarán su fuerza!\n\nPero cuidado, ya no tendrás acceso al antiguo árbol de competencias, por lo tanto no podrás aprender las competencias que te faltaban... Antes de exponer tu Dino al éter, asegúrate de haber optimizado su árbol de competencias...",
+					"newskill": "¡Que así sea!\n\n_(Sofía hace traer una cuba llena de éter ¡y sumerge a tu Dino de un tirón!)_ _(Fastidiado por la violencia de la acción, tu Dino emerge con un aire salvaje...)_\n\nYa está. Tu Dino comprenderá pronto el porqué de este rito.\n\n_(Te acercas y miras a tu Dino con asombro, su pupila es más verde que antes. ¿Qué habrá pasado en su interior?)_",
+					"no": "Bueno, si cambias de opinión, puedes venir a verme.\n\nTambién puedes traerme cualquier Dino que haya alcanzado el nivel 50.",
+					"no2": "Bueno, si cambias de opinión, puedes venir a verme.\n\nTambién puedes traerme cualquier Dino que haya sobrepasado el nivel 50."
+				},
+				"choice": {
+					"rah": "Glups...",
+					"niveau": "¿Puedes hacer que mi Dino sea más fuerte?",
+					"ether": "¿Qué pasaría si mi Dino cae en el lago de éter?",
+					"dsl": "Eh, disculpe...",
+					"pardon": "...perdón, lo siento...",
+					"norod": "¡De acuerdo señora!",
+					"rod": "¡De acuerdo señora!",
+					"tg": "Ohoh eso me da mala espina...",
+					"oups": "Ay, qué feo...",
+					"degage": "Ya se veía venir...",
+					"mais": "¡Siento lástima por ti!",
+					"ouille": "...",
+					"pouf": "Adiós y buen viaje...",
+					"yes": "Claro que estoy seguro, ¡mi Dino quiere evolucionar!",
+					"no": "No gracias, no deseo que mi Dino pase del nivel 50.",
+					"newskill": "Estoy seguro, ¡mi Dino quiere aprender nuevas competencias!",
+					"no2": "No gracias, ¡mi Dino prefiere seguir aprendiendo las antiguas competencias!"
+				}
+			},
+			"enteredDoor": "Tu Dino ha cruzado la puerta, ¡qué misterios encontrará?..."
+		},
+		"amazon": {
+			"name": "Las amazonas"
 		}
 	},
 	"missions": {
@@ -10346,6 +10509,121 @@
 				"standUp": {
 					"name": "Levantarse",
 					"text": "¡Es increíble! El objeto se ha vuelto tan ligero que caíste de espaldas. Vaya, ahora sólo te queda llevárselo al minero."
+				}
+			}
+		},
+		"amazon": {
+			"npc": {
+				"acropMerchant": "Mercader de la acrópolis",
+				"fosseMerchant": "Mercader de Fosalava",
+				"wineMerchant": "Mercader de vino"
+			},
+			"gift1": {
+				"name": "Primer favor",
+				"begin": "El pozo de éter atrae muchos monstruos. La energía del palacio proviene de los pozos. ¿Podrías eliminar algunos mostruos que andan por allí?<br>Aprovecharás para activar la bomba que permite extraer el éter y convertirla en energía.",
+				"end": "Bien, el jacuzzi va a poder funcionar algunos días más. ¡Gracias!",
+				"pump": {
+					"name": "Reactivar la bomba",
+					"text": "Necesitarás algo de tiempo para reiniciar el mecanismo. Esperemos que esta acción no atraiga a monstruos más poderosos..."
+				},
+				"kill1": "Groulem o Roking",
+				"kill2": "Groulem o Roking"
+			},
+			"gift2": {
+				"name": "Segundo favor",
+				"begin": "Los Dinos sombra provenientes del tecnódromo siguen aterrorizando nuestros días. Es imposible detener la invasión de esos Dinos, por suerte, no llegan en grandes grupos.<br>Si eliminas algunos, tendremos suficiente tiempo para ir de compras a la acrópolis.",
+				"end": "Perfecto, ¡hoy los monstruos nos dejaron en paz!",
+				"kill1": "Pteroz Oscuro o Hippoclamp Oscuro",
+				"kill2": "Rocky Oscuro o Gorilloz Oscuro",
+				"winks": {
+					"name": "Combatir contra Winks Oscuro"
+				}
+			},
+			"gift3": {
+				"name": "Tercer favor",
+				"begin": "Tenemos un poco de tiempo, pero preferimos ir al jacuzzi.<br>¿Puedes ir a hacer algunas compras para nosotros? Ya que vienes desde lejos, ¿puedes traernos objetos del Gran Todo-Quema? Y un poco de vino de Dinovilla. Te estoy haciendo una lista.<br>¡Y de prisa por favor!",
+				"end": "¿Me trajiste todo? Te felicito. ¡Pero olvidé darte el dinero para pagar las compras!... Ten, puedes quedarte con el cambio.",
+				"sort": {
+					"name": "Mirar entre los objetos",
+					"text": "Tomas la situación con mucha paciencia, entre los objetos hay desde un simple peine hasta calzones de lujo... ¿Quién necesita todas esas cosas?"
+				},
+				"acrop": {
+					"text": "Hola, ¿vienes por el pedido del palacio? ¡Son 2000 monedas de oro por favor!"
+				},
+				"fosse": {
+					"text": "Buenos días, veamos esa lista... Muy bien, ¡Todo eso hace 4000 monedas de oro!"
+				},
+				"wine": {
+					"text": "Hola, ¿buscas buen vino? Veamos, oh, muy buena elección, tienes un gusto exquisito... Chic, chic, chic... Son 5000 monedas de oro, señor."
+				},
+				"pay1": {
+					"name": "Pagar 2000 monedas de oro"
+				},
+				"pay2": {
+					"name": "Pagar 4000 monedas de oro"
+				},
+				"pay3": {
+					"name": "Pagar 5000 monedas de oro"
+				}
+			},
+			"gift4": {
+				"name": "Cuarto favor",
+				"begin": "Tenemos un gravísimo problema que resolver. ¡La batería que calentaba el agua de la piscina está vacía!<br>Contamos contigo para extraerla y encontrar un lugar para recargarla.",
+				"end": "Muchas gracias, ¡ahora podremos seguir dándonos esos deliciosos chapuzones!",
+				"take": {
+					"name": "Extraer la batería",
+					"text": "Mientras sacabas la batería del generador, hiciste un gran esfuerzo para que la guardiana no te vea."
+				},
+				"charge1": {
+					"name": "Dejar cargar la batería",
+					"text": "Así como la magnetita, ¡nada mejor que una pequeña tormenta electromagnética para recargar cualquier fuente de energía!"
+				},
+				"charge2": {
+					"name": "Dejar la batería recargarse de nuevo",
+					"text": "Así como la magnetita, ¡nada mejor que una pequeña tormenta electromagnética para recargar cualquier fuente de energía!"
+				},
+				"put": {
+					"name": "Colocar la batería",
+					"text": "Vuelves a colocar la batería en el generador de agua caliente."
+				},
+				"protect": {
+					"name": "Proteger la batería",
+					"begin": "Danos ese objeto brillante, ¡en este mismo instante!",
+					"win": "Esos bribones ya no te molestarán más.",
+					"lose": "Bah, es una baratija sin importancia. ¡Dejemos a este pobre diablo y vayamos a buscar otro \"cliente\"!"
+				}
+			},
+			"gift5": {
+				"name": "Quinto favor",
+				"begin": "No hemos tenido tiempo de darnos un chapuzón, ¿puedes reemplazarnos durante algunas horas? Necesitamos un descanso.",
+				"end": "Haaaa, ese baño estuvo muy relajante, ¿puedes reemplazarnos más seguido?",
+				"guard1": {
+					"name": "Montar la guardia",
+					"text": "Sin quererlo te encuentras realizando el trabajo de otros. Parece que los demás ya se están acostumbrando..."
+				},
+				"guard2": {
+					"name": "Volver a montar la guardia",
+					"text": "Otra vez haciendo el trabajo de otros. Felizmente el relevo llega pronto, o al menos eso esperas..."
+				},
+				"guardFight": {
+					"name": "Hacer el trabajo de un guardián..."
+				}
+			},
+			"gifta": {
+				"name": "Sexto favor",
+				"begin": "¡Necesitamos algunos ingredientes para preparar un elixir indispensable para nuestra supervivencia!<br>Para encontrarlos deberas explorar nuestro mundo. Solo en Caushemesh se encuentran esporas etéreas y rocas radioactivas.",
+				"end": "Estupendo, gracias a ti, podemos preparar el perfume especial de Caushemesh. ¡Es imposible salir de casa sin unas gotas de ese magnífico aroma! La vida no sería igual...",
+				"orchid": {
+					"name": "Dar 1 × Orquídea Caprichosa"
+				},
+				"air": {
+					"name": "Dar 1 × Energía Aire"
+				},
+				"rock": {
+					"name": "Dar 2 × Roca radiactiva"
+				},
+				"spore": {
+					"name": "Dar 5 × Espora etérea"
 				}
 			}
 		}

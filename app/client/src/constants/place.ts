@@ -1323,5 +1323,29 @@ export const placeList: Array<PlaceDisplayed> = [
 		map: MapZone.ILES,
 		xFactor: 10,
 		yFactor: 10
-	}
+	},
+	// Ciudad de Caushemesh: posiciones e iconos del original (fr/map.xml, inf="x:y:icono"), menos 8 px como el resto.
+	...(
+		[
+			[134, 'cporte', 722, 522, PlaceIcon.DOOR],
+			[135, 'cacrop', 642, 442, PlaceIcon.HOUSE],
+			[136, 'cgrav', 437, 347, PlaceIcon.DEFAULT],
+			[137, 'cpuits', 360, 467, PlaceIcon.DEFAULT],
+			[138, 'ctecno', 502, 242, PlaceIcon.CHURCH],
+			[139, 'ccrane', 587, 142, PlaceIcon.DEFAULT],
+			[140, 'cextra', 412, 162, PlaceIcon.DEFAULT],
+			[141, 'cpyra1', 322, 267, PlaceIcon.DEFAULT],
+			[142, 'cpyra2', 257, 162, PlaceIcon.CASTLE]
+		] as const
+	).map(([placeId, name, posLeft, posTop, icon]) => ({
+		placeId,
+		name,
+		hidden: false,
+		posLeft,
+		posTop,
+		icon,
+		map: MapZone.CAUSHEMESH,
+		xFactor: 10,
+		yFactor: 10
+	}))
 ];

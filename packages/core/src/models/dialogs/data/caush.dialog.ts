@@ -589,6 +589,201 @@ export const caushLechtonThanksDialog = defineDialog({
 	inject: lechtonInject('merci')
 });
 
+/*
+ * Parte 2: pasos 20 a 26. Las amazonas de la Pirámide (amazones.xml), Sofía (sofia.xml) y las
+ * respuestas de Sofía cuando las seis misiones de las amazonas están hechas (caushemesh.xml).
+ * - «No tienes nada que la satisfaga» se muestra si no se tiene ninguna de las tres joyas: el
+ *   original solo miraba el anillo (`!hasingr(art1)`).
+ * - Las opciones de Sofía para romper el límite de nivel y bañar al Dino en éter (pasos 28+) llegan
+ *   en la parte 3.
+ */
+const CASSANDRE_NAME = `${NAMES}.cassandre`;
+const CHRYSANTHE_NAME = `${NAMES}.chrysanthe`;
+const SOFIA_NAME = `${NAMES}.sofia`;
+const MISSIONS: Partial<DialogPhaseDefinition> = { text: '', special: [{ type: 'missions', group: 'amazon' }] };
+/** Joyas que acepta Cassandra (MT art1, art2, art3), con su id de ingrediente. */
+const JEWELS: Array<[link: string, ingredient: string, ingredientId: number]> = [
+	['got1', 'vieil_anneau_precieux', 20],
+	['got2', 'calice_cisele', 21],
+	['got3', 'collier_karat', 22]
+];
+
+// 21 → 22 — Crisantina deja entrar en el palacio cuando Cassandra ya tiene su joya.
+export const caushChrysantheDialog = defineDialog({
+	id: 'caush_chrysanthe',
+	place: PlaceEnum.CPYRA1,
+	name: CHRYSANTHE_NAME,
+	cond: c('scenario(caush,42-)'),
+	first: 'begin',
+	pnj: pnj('chrysanthe'),
+	phases: phases('chrysanthe', [
+		['begin', ['hein', 'mission', 'comin']],
+		['hein', ['sieste']],
+		['sieste', ['bon', 'nobon', 'mission']],
+		['nobon', [], FAST],
+		['bon', [], { effects: [scenario(22)] }],
+		['comin', []],
+		['mission', [], MISSIONS]
+	]),
+	links: links('chrysanthe', [
+		['hein', undefined, 'scenario(caush,25-)'],
+		['sieste'],
+		['bon', undefined, 'scenario(caush,21)'],
+		['nobon', undefined, '!scenario(caush,21)'],
+		['mission', undefined, 'scenario(caush,25+)'],
+		['comin', undefined, 'scenario(caush,25+)']
+	])
+});
+
+// 20 → 21 — Cassandra quiere una joya; 24 → 25 — da la lista de misiones de las amazonas.
+export const caushCassandreDialog = defineDialog({
+	id: 'caush_cassandre',
+	place: PlaceEnum.CPYRA1,
+	name: CASSANDRE_NAME,
+	cond: c('scenario(caush,42-)'),
+	first: 'begin',
+	pnj: pnj('cassandre'),
+	phases: phases('cassandre', [
+		['begin', ['quoi']],
+		['quoi', ['chic', 'mission', 'comin']],
+		['chic', ['dodo']],
+		['dodo', ['bribe', 'nobribe', 'cadeau', 'mission']],
+		['bribe', ['got1', 'got2', 'got3', 'nogot']],
+		['nogot', []],
+		['nobribe', ['nan']],
+		['nan', []],
+		...JEWELS.map(([id, , ingredientId]): [string, string[], Partial<DialogPhaseDefinition> & { textId?: string }] => [
+			id,
+			[],
+			{ ...FAST, special: [{ type: 'useIngredient', ingredientId, count: 1 }], effects: [scenario(21)] }
+		]),
+		['cadeau', ['easy']],
+		['easy', ['mission'], { effects: [scenario(25)] }],
+		['comin', []],
+		['mission', [], MISSIONS]
+	]),
+	links: links('cassandre', [
+		['quoi'],
+		['chic', undefined, 'scenario(caush,25-)'],
+		['dodo'],
+		['bribe', undefined, 'scenario(caush,20)'],
+		['nobribe', undefined, '!scenario(caush,20)'],
+		['cadeau', undefined, 'scenario(caush,24)'],
+		...JEWELS.map(([id, ingredient]): [string, string, string] => [id, id, `hasingr(${ingredient})`]),
+		['nogot', undefined, JEWELS.map(([, ingredient]) => `!hasingr(${ingredient})`).join('+')],
+		['nan'],
+		['easy'],
+		['mission', undefined, 'scenario(caush,25+)'],
+		['comin', undefined, 'scenario(caush,25+)']
+	])
+});
+
+// 43+ — Las amazonas se quedan solas en la Pirámide y siguen dando misiones.
+export const caushChrysantheAfterDialog = defineDialog({
+	id: 'caush_chrysanthe_after',
+	place: PlaceEnum.CPYRA1,
+	name: CHRYSANTHE_NAME,
+	cond: c('scenario(caush,43+)'),
+	first: 'begin',
+	pnj: pnj('chrysanthe'),
+	phases: phases('chrysantheAfter', [
+		['begin', ['mission']],
+		['mission', [], MISSIONS]
+	]),
+	links: links('chrysantheAfter', [['mission']])
+});
+
+export const caushCassandreAfterDialog = defineDialog({
+	id: 'caush_cassandre_after',
+	place: PlaceEnum.CPYRA1,
+	name: CASSANDRE_NAME,
+	cond: c('scenario(caush,43+)'),
+	first: 'begin',
+	pnj: pnj('cassandre'),
+	phases: phases('cassandreAfter', [
+		['begin', ['mission']],
+		['mission', [], MISSIONS]
+	]),
+	links: links('cassandreAfter', [['mission']])
+});
+
+// 22 → 24 — Sofía, la guardiana, despierta; el Merodeador vuelve y ella lo echa a golpes.
+const SOFIA = (frame: string): Partial<DialogPnj> => ({ gfx: 'sofia', frame, background: '1' });
+const PROWLER = (frame: string): Partial<DialogPnj> => ({ gfx: 'rodeur3', frame, background: '3' });
+export const caushSofiaDialog = defineDialog({
+	id: 'caush_sofia',
+	place: PlaceEnum.CPYRA2,
+	name: SOFIA_NAME,
+	cond: c('!scenario(caush,36)+!scenario(caush,37)+!scenario(caush,38)+scenario(caush,42-)'),
+	first: 'begin',
+	pnj: pnj('sofia', '1', 'nocare'),
+	phases: phases('sofia', [
+		['begin', ['rah'], FAST],
+		['rah', ['dsl']],
+		['dsl', ['pardon'], { pnj: SOFIA('silence') }],
+		['pardon', ['rod', 'norod', 'ouille']],
+		['norod', [], FAST],
+		['rod', ['tg'], FAST],
+		['tg', ['oups'], { name: 'npc.rodeur.name', pnj: PROWLER('wrap') }],
+		['oups', ['degage'], { pnj: SOFIA('silence') }],
+		['degage', ['mais'], { name: 'npc.rodeur.name', pnj: PROWLER('unwrap') }],
+		// Sofía pelea al lado del Dino contra el Merodeador (MT: fight="rodeur|sofia").
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['rodeur'], friends: ['sofia'] }] }],
+		['fight_win', ['ouille'], { textId: 'mais', effects: [scenario(23)] }],
+		['ouille', ['pouf'], { name: 'npc.rodeur.name', pnj: PROWLER('stun') }],
+		['pouf', [], { effects: [scenario(24)] }]
+	]),
+	links: links('sofia', [
+		['rah'],
+		['dsl'],
+		['pardon'],
+		['rod', undefined, 'scenario(caush,22)'],
+		['norod', undefined, '!scenario(caush,22)'],
+		['tg'],
+		['oups'],
+		['degage'],
+		['mais', 'fight'],
+		['ouille', undefined, 'scenario(caush,23)'],
+		['pouf']
+	])
+});
+
+// 25 → 26 — Con las seis misiones hechas, Sofía responde a las preguntas sobre Caushemesh.
+export const caushSofiaAnswersDialog = defineDialog({
+	id: 'caush_sofia_answers',
+	place: PlaceEnum.CPYRA2,
+	name: SOFIA_NAME,
+	cond: c('scenario(caush,25)+mission(gifta)'),
+	pnj: pnj('sofia', '1', 'fixe'),
+	phases: phases('sofiaAnswers', [
+		['mdone', ['story']],
+		['story', ['cata', 'colosse', 'sofia', 'brume', 'maitre', 'fin']],
+		['cata', ['ether']],
+		['ether', ['cata', 'colosse', 'sofia', 'brume', 'maitre', 'fin']],
+		['colosse', ['cata', 'colosse', 'sofia', 'brume', 'maitre', 'fin']],
+		['sofia', ['palais']],
+		['palais', ['cata', 'colosse', 'sofia', 'brume', 'maitre', 'fin']],
+		['brume', ['cata', 'colosse', 'sofia', 'brume', 'maitre', 'fin']],
+		['maitre', ['cata', 'colosse', 'sofia', 'brume', 'maitre', 'fin'], { effects: [{ type: 'tag', name: 'qte5' }] }],
+		['fin', ['avant'], { pnj: { frame: 'nocare' } }],
+		['avant', [], { ...FAST, pnj: { frame: 'nocare' }, effects: [scenario(26)] }]
+	]),
+	links: links('sofiaAnswers', [
+		['mdone'],
+		['story'],
+		['cata'],
+		['ether'],
+		['colosse'],
+		['sofia'],
+		['palais'],
+		['brume'],
+		['maitre'],
+		['fin', undefined, 'tag(qte5)'],
+		['avant']
+	]),
+	inject: [{ dialogId: 'caush_sofia', phaseId: 'begin', linkIds: ['mdone'] }]
+});
+
 export const caushDialogs = [
 	caushKingFogDialog,
 	caushSteppesFogDialog,
@@ -620,5 +815,11 @@ export const caushDialogs = [
 	...caushAgatheSearchDialogs,
 	caushAgatheCpuitsDialog,
 	caushAgatheFoundDialog,
-	caushLechtonThanksDialog
+	caushLechtonThanksDialog,
+	caushChrysantheDialog,
+	caushCassandreDialog,
+	caushChrysantheAfterDialog,
+	caushCassandreAfterDialog,
+	caushSofiaDialog,
+	caushSofiaAnswersDialog
 ];

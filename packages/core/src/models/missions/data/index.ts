@@ -1,4 +1,5 @@
 import type { MissionDefinition } from '../mission.js';
+import { amazonMissions } from './amazon.missions.js';
 import { baoBobMissions } from './baoBob.missions.js';
 import { brocMissions } from './broc.missions.js';
 import { dianKorgseyMissions } from './dianKorgsey.missions.js';
@@ -30,5 +31,6 @@ export const missionList: MissionDefinition[] = [
 	...guideMichelMissions,
 	...pepperMissions,
 	...infirmiereMissions,
-	...brocMissions
+	...brocMissions,
+	...amazonMissions
 ];

@@ -2,6 +2,7 @@ import { CompareMode, Condition, RandomBasis } from '../../conditions/conditions
 import { ConditionsContext } from '../../conditions/conditionsContext.js';
 import { dinozStatusIdByKey } from '../../dinoz/statusKeyMap.js';
 import { DayKey } from '../../enums/DayType.js';
+import { getCaushRockDirection } from '../../place/caushRock.js';
 
 function compare(left: number, right: number, mode: CompareMode): boolean {
 	switch (mode) {
@@ -131,7 +132,7 @@ export function evalCondition(context: ConditionsContext, condition: Condition):
 		case 'day':
 			return normalize(getDayKey(context.now)) === normalize(condition.key);
 		case 'caushrock':
-			return compare(context.world.rockDirectionIndex ?? -1, condition.direction, 'eq');
+			return compare(context.world.rockDirectionIndex ?? getCaushRockDirection(context.now), condition.direction, 'eq');
 		case 'level':
 			return context.dinoz.level >= condition.value;
 		case 'effect': {

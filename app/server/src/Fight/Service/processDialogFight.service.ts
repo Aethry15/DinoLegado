@@ -45,7 +45,9 @@ const SCRIPTED_OUTCOME_FIGHTS = new Set([
 	'nimbao_villa_man:fight',
 	'nimbao_vener_morg:fight',
 	'nimba2_grizorg:fight',
-	'caush_agathe_found:fight'
+	'caush_agathe_found:fight',
+	// Caushemesh paso 22: Sofía echa al Merodeador; la búsqueda sigue gane quien gane.
+	'caush_sofia:fight'
 ]);
 
 function getDialogFightPhase(dialog: RuntimeDialog, phaseId: string): RuntimeDialogPhase {

@@ -50,6 +50,22 @@ const legacyMonsterDisplays = new Map(
 	})
 );
 
+/**
+ * Los lugares de la ciudad de Caushemesh guardan el nombre del decorado del mapa (cpuits...), que no es
+ * un fondo de combate. Cada uno usa el fondo de combate original de la librería que le corresponde.
+ */
+const CAUSHEMESH_FIGHT_BACKGROUNDS: Readonly<Record<string, string>> = {
+	cporte: 'c_porte',
+	cacrop: 'c_ville',
+	cgrav: 'c_rocher',
+	cpuits: 'c_reacteur',
+	ctecno: 'c_usine',
+	ccrane: 'c_skull',
+	cextra: 'c_labo',
+	cpyra1: 'c_palais',
+	cpyra2: 'c_trone'
+};
+
 export function resolveFightingPlace(placeId: number, background?: string) {
 	const place = Object.values(placeListv2).find(p => p.placeId === placeId);
 	if (!place) return;
@@ -58,6 +74,10 @@ export function resolveFightingPlace(placeId: number, background?: string) {
 	// Backward compatibility: map specific devoreuse backgrounds to the one bundled in the animation library
 	if (bg && ['stowr1', 'stowr2', 'stowr3'].includes(bg)) {
 		bg = 's_devor';
+	}
+	// Sin esto los combates de la ciudad de Caushemesh se dibujan sobre una escena vacía.
+	if (bg && CAUSHEMESH_FIGHT_BACKGROUNDS[bg]) {
+		bg = CAUSHEMESH_FIGHT_BACKGROUNDS[bg];
 	}
 
 	return {
