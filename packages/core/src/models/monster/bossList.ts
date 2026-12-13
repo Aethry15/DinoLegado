@@ -1169,8 +1169,6 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.GRIZOU,
 		boss: true,
 		name: 'grizou',
-		// MT monsters.xml: <m id="grizou" frame="grizor">; smonster.js no tiene dibujo «grizou».
-		display: 'grizor',
 		level: 80,
 		elements: {
 			fire: 0,
