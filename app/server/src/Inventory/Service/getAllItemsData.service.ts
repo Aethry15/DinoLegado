@@ -1,5 +1,4 @@
-import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
-import { ItemFiche } from '@dinorpg/core/models/items/itemFiche.js';
+import { getStandardItemMaxQuantity, type ItemFiche } from '@dinorpg/core/models/items/itemFiche.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import {
@@ -25,10 +24,7 @@ export const getItemMaxQuantity = (userInventory: ItemMaxQuantityUser, item: Ite
 			return userInventory.shopKeeper ? MERGUEZ_SHOPKEEPER_MAX_QUANTITY : MERGUEZ_CARD_MAX_QUANTITY;
 		}
 	}
-	if (userInventory.shopKeeper && item.itemType !== ItemType.MAGICAL) {
-		return Math.round(item.maxQuantity * 1.5);
-	}
-	return item.maxQuantity;
+	return getStandardItemMaxQuantity(item, userInventory.shopKeeper);
 };
 
 export async function getAllItemsData(req: FastifyRequest, reply: FastifyReply) {

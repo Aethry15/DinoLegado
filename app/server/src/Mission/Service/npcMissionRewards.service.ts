@@ -1,14 +1,15 @@
 import type { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { getStandardItemMaxQuantity } from '@dinorpg/core/models/items/itemFiche.js';
 import { itemList } from '@dinorpg/core/models/items/itemList.js';
 import {
 	completesNpcMissionList,
 	NPC_MISSION_LISTS,
 	NPC_MISSIONS_ACCOUNT_POTIONS,
-	npcMissionsDinozPotions,
 	NPC_MISSIONS_REWARD_ITEM,
+	type NpcMissionList,
 	npcMissionListsAt,
-	potionsThatFit,
-	type NpcMissionList
+	npcMissionsDinozPotions,
+	potionsThatFit
 } from '@dinorpg/core/models/missions/npcMissionRewards.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -23,12 +24,12 @@ type Db = Prisma.TransactionClient;
 
 const potion = itemList[NPC_MISSIONS_REWARD_ITEM];
 
-async function heldPotions(db: Db, userId: string): Promise<number> {
-	const held = await db.userItems.findUnique({
-		where: { itemId_userId: { itemId: potion.itemId, userId } },
-		select: { quantity: true }
+async function getPotionStock(db: Db, userId: string) {
+	const user = await db.user.findUniqueOrThrow({
+		where: { id: userId },
+		select: { shopKeeper: true, items: { where: { itemId: potion.itemId }, select: { quantity: true } } }
 	});
-	return held?.quantity ?? 0;
+	return { held: user.items[0]?.quantity ?? 0, maxQuantity: getStandardItemMaxQuantity(potion, user.shopKeeper) };
 }
 
 /** Marks the account's one-time reward of an NPC as given; false when it already was. */
@@ -51,12 +52,18 @@ export async function rewardNpcMissionListTx(db: Db, params: { dinozId: number; 
 		where: { dinozId: params.dinozId, isCompleted: true, missionKey: { in: list.missionKeys } },
 		select: { missionKey: true }
 	});
-	if (!completesNpcMissionList(list.group, completed.map(mission => mission.missionKey))) return;
+	if (
+		!completesNpcMissionList(
+			list.group,
+			completed.map(mission => mission.missionKey)
+		)
+	)
+		return;
 
 	const dinoz = await db.dinoz.findUnique({ where: { id: params.dinozId }, select: { name: true, level: true } });
 	if (!dinoz) return;
 	await lockUserGameplayTransaction(db, params.userId);
-	let held = await heldPotions(db, params.userId);
+	const { held, maxQuantity } = await getPotionStock(db, params.userId);
 	let accountPotions = 0;
 	const alreadyRewarded = await db.userNpcMissionReward.findUnique({
 		where: { userId_group: { userId: params.userId, group: list.group } },
@@ -64,14 +71,13 @@ export async function rewardNpcMissionListTx(db: Db, params: { dinozId: number; 
 	});
 	if (
 		!alreadyRewarded &&
-		potionsThatFit(NPC_MISSIONS_ACCOUNT_POTIONS, held, potion.maxQuantity) === NPC_MISSIONS_ACCOUNT_POTIONS &&
+		potionsThatFit(NPC_MISSIONS_ACCOUNT_POTIONS, held, maxQuantity) === NPC_MISSIONS_ACCOUNT_POTIONS &&
 		(await markAccountRewarded(db, params.userId, list.group))
 	) {
 		await addItemToInventory(params.userId, potion.itemId, NPC_MISSIONS_ACCOUNT_POTIONS, db);
-		held += NPC_MISSIONS_ACCOUNT_POTIONS;
 		accountPotions = NPC_MISSIONS_ACCOUNT_POTIONS;
 	}
-	const dinozPotions = potionsThatFit(npcMissionsDinozPotions(dinoz.level), held, potion.maxQuantity);
+	const dinozPotions = potionsThatFit(npcMissionsDinozPotions(dinoz.level), held + accountPotions, maxQuantity);
 	if (dinozPotions > 0) await addItemToInventory(params.userId, potion.itemId, dinozPotions, db);
 
 	await newNotif(
@@ -118,8 +124,8 @@ export async function claimNpcMissionChest(userId: string, dinozId: number, grou
 		if (!dinoz) throw new ExpectedError('dinozNotFound', { statusCode: 404 });
 		const chest = (await npcMissionChestsAt(tx, userId, dinoz.placeId)).find(list => list.group === group);
 		if (!chest) throw new ExpectedError('npcMissionChest.unavailable', { statusCode: 400 });
-		const held = await heldPotions(tx, userId);
-		if (potionsThatFit(NPC_MISSIONS_ACCOUNT_POTIONS, held, potion.maxQuantity) < NPC_MISSIONS_ACCOUNT_POTIONS) {
+		const { held, maxQuantity } = await getPotionStock(tx, userId);
+		if (potionsThatFit(NPC_MISSIONS_ACCOUNT_POTIONS, held, maxQuantity) < NPC_MISSIONS_ACCOUNT_POTIONS) {
 			throw new ExpectedError('npcMissionChest.inventoryFull', { statusCode: 400 });
 		}
 		if (!(await markAccountRewarded(tx, userId, group))) {

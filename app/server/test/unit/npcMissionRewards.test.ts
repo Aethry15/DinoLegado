@@ -1,11 +1,8 @@
-import { NPC_MISSION_LISTS } from '@dinorpg/core/models/missions/npcMissionRewards.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { NPC_MISSION_LISTS } from '@dinorpg/core/models/missions/npcMissionRewards.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-	npcMissionChestsAt,
-	rewardNpcMissionListTx
-} from '../../src/Mission/Service/npcMissionRewards.service.js';
+import { npcMissionChestsAt, rewardNpcMissionListTx } from '../../src/Mission/Service/npcMissionRewards.service.js';
 
 const mocks = vi.hoisted(() => ({ addItem: vi.fn(), notify: vi.fn() }));
 vi.mock('../../src/prisma.js', () => ({ prisma: {} }));
@@ -15,10 +12,21 @@ vi.mock('../../src/Notification/Service/notification.service.js', () => ({ newNo
 const papyKeys = NPC_MISSION_LISTS.get('papy_joe')!.missionKeys;
 
 /** A database holding the account's potions, its one-time rewards and its Dinoz's completed missions. */
-function db(state: { potions: number; rewarded: string[]; completed: Record<number, string[]>; level?: number }) {
+function db(state: {
+	potions: number;
+	rewarded: string[];
+	completed: Record<number, string[]>;
+	level?: number;
+	shopKeeper?: boolean;
+}) {
 	return {
 		$executeRaw: vi.fn().mockResolvedValue(undefined),
-		userItems: { findUnique: vi.fn(async () => ({ quantity: state.potions })) },
+		user: {
+			findUniqueOrThrow: vi.fn(async () => ({
+				shopKeeper: state.shopKeeper ?? false,
+				items: [{ quantity: state.potions }]
+			}))
+		},
 		userNpcMissionReward: {
 			findUnique: vi.fn(async ({ where }: { where: { userId_group: { group: string } } }) =>
 				state.rewarded.includes(where.userId_group.group) ? { id: 1 } : null
@@ -37,7 +45,9 @@ function db(state: { potions: number; rewarded: string[]; completed: Record<numb
 				Object.entries(state.completed)
 					.filter(([dinozId]) => where.dinozId === undefined || Number(dinozId) === where.dinozId)
 					.flatMap(([dinozId, keys]) =>
-						keys.filter(key => where.missionKey.in.includes(key)).map(missionKey => ({ dinozId: Number(dinozId), missionKey }))
+						keys
+							.filter(key => where.missionKey.in.includes(key))
+							.map(missionKey => ({ dinozId: Number(dinozId), missionKey }))
 					)
 			)
 		},
@@ -55,7 +65,12 @@ describe('rewards for completing an NPC mission list', () => {
 		await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group: 'papy_joe' });
 		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([300, 50]);
 		expect(state.rewarded).toEqual(['papy_joe']);
-		expect(lastNotice()).toMatchObject({ dinozName: 'Trueno', dinozPotions: 50, accountPotions: 300, chestWaiting: false });
+		expect(lastNotice()).toMatchObject({
+			dinozName: 'Trueno',
+			dinozPotions: 50,
+			accountPotions: 300,
+			chestWaiting: false
+		});
 	});
 
 	it('gives only the Dinoz potions once the account was rewarded for that NPC', async () => {
@@ -71,6 +86,14 @@ describe('rewards for completing an NPC mission list', () => {
 		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([19]);
 		expect(state.rewarded).toEqual([]);
 		expect(lastNotice()).toMatchObject({ dinozPotions: 19, accountPotions: 0, chestWaiting: true });
+	});
+
+	it('uses the ShopKeeper capacity for both rewards without exceeding 1499 potions', async () => {
+		const state = { potions: 1190, rewarded: [] as string[], completed: { 7: papyKeys }, shopKeeper: true };
+		await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group: 'papy_joe' });
+		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([300, 9]);
+		expect(state.rewarded).toEqual(['papy_joe']);
+		expect(lastNotice()).toMatchObject({ dinozPotions: 9, accountPotions: 300, chestWaiting: false });
 	});
 
 	it('gives nothing while the Dinoz still has missions left with the NPC', async () => {

@@ -7,7 +7,7 @@ import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { URMA_EGG_REWARDS, URMA_EGG_TOTAL_WEIGHT } from '@dinorpg/core/models/events/easter/urmaEggRewards.js';
 import { ItemFeedBack, SpecialItemResult, UseItemResult } from '@dinorpg/core/models/items/itemFeedback.js';
-import { ItemFiche } from '@dinorpg/core/models/items/itemFiche.js';
+import { getStandardItemMaxQuantity, type ItemFiche } from '@dinorpg/core/models/items/itemFiche.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { SWAMP_FLOODED_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
 import { STAR_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/starScenario.js';
@@ -494,7 +494,7 @@ async function useSpecialItem(
 			};
 		}
 		case 'box': {
-			const userId = dinoz.user.id;
+			const { id: userId, shopKeeper } = dinoz.user;
 			const result = await prisma.$transaction<SpecialItemResult | null>(async tx => {
 				const [pending] = await tx.$queryRaw<{ itemId: number | null; quantity: number }[]>`
 					SELECT "itemId", "quantity" FROM "PendingBoxOpening"
@@ -509,7 +509,11 @@ async function useSpecialItem(
 					const stock = await tx.userItems.findUnique({
 						where: { itemId_userId: { userId, itemId: rewardItem.itemId } }
 					});
-					if ((stock?.quantity ?? 0) + reward.quantity > rewardItem.maxQuantity) {
+					const maxQuantity =
+						rewardItem.itemId === Item.POTION_IRMA
+							? getStandardItemMaxQuantity(rewardItem, shopKeeper)
+							: rewardItem.maxQuantity;
+					if ((stock?.quantity ?? 0) + reward.quantity > maxQuantity) {
 						if (!pending) {
 							await tx.$executeRaw`
 								INSERT INTO "PendingBoxOpening" ("userId", "boxId", "itemId", "quantity")

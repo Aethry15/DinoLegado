@@ -26,6 +26,7 @@ import {
 } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightRewardOptions } from '@dinorpg/core/models/fight/fightReward.js';
 import { ActiveGameEvent, GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
+import { getStandardItemMaxQuantity } from '@dinorpg/core/models/items/itemFiche.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { MissionKillGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import { isAuthorizedCaptureSpecies } from '@dinorpg/core/models/monster/captureCatalog.js';
@@ -805,10 +806,17 @@ async function settleFightRewards(
 				case GameEvent.VALENTINE:
 					if (monster.id !== Monster.FEBREZA) break;
 					for (const reward of drawValentineRewards()) {
-						const stock = await (db ?? prisma).userItems.findUnique({
+						const inventoryDb = db ?? prisma;
+						const stock = await inventoryDb.userItems.findUnique({
 							where: { itemId_userId: { userId, itemId: reward.itemId } }
 						});
-						if ((stock?.quantity ?? 0) + reward.quantity > itemList[reward.itemId].maxQuantity) continue;
+						const item = itemList[reward.itemId];
+						let maxQuantity = item.maxQuantity;
+						if (reward.itemId === Item.POTION_IRMA) {
+							const user = await inventoryDb.user.findUnique({ where: { id: userId }, select: { shopKeeper: true } });
+							maxQuantity = getStandardItemMaxQuantity(item, user?.shopKeeper ?? false);
+						}
+						if ((stock?.quantity ?? 0) + reward.quantity > maxQuantity) continue;
 						await addItemToInventory(userId, reward.itemId, reward.quantity, db);
 						eventItemCounts.set(reward.itemId, (eventItemCounts.get(reward.itemId) ?? 0) + reward.quantity);
 					}

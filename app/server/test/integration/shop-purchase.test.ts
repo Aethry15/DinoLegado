@@ -12,7 +12,7 @@ import buildServer from '../../src/server.js';
 import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createTestUser, TEST_USER_PASSWORD } from '../helpers/factories/user.factory.js';
 
 let server: FastifyInstance;
 
@@ -670,6 +670,44 @@ describe('location-restricted shop purchases', () => {
 });
 
 describe('ShopKeeper inventory capacity', () => {
+	it.each([
+		{ shopKeeper: false, maxQuantity: 999 },
+		{ shopKeeper: true, maxQuantity: 1499 }
+	])('reports and enforces the Irma potion capacity of $maxQuantity', async ({ shopKeeper, maxQuantity }) => {
+		const user = await createTestUser({ shopKeeper });
+		const { shopId, itemId, price } = getFlyingShopTestItem();
+		const itemWhere = { itemId_userId: { itemId, userId: user.id } };
+		const walletWhere = { userId_type: { userId: user.id, type: 'GOLD' as const } };
+		await prisma.userItems.create({ data: { itemId, userId: user.id, quantity: maxQuantity - 1 } });
+		const login = await server.inject({
+			method: 'POST',
+			url: '/api/users/login',
+			payload: { name: user.name, password: TEST_USER_PASSWORD }
+		});
+		expect(login.statusCode).toBe(200);
+		const accessCookie = login.cookies.find(cookie => cookie.name === 'access_token');
+		expect(accessCookie).toBeDefined();
+		const headers = { cookie: `access_token=${accessCookie!.value}` };
+		const initialGold = (await prisma.userWallet.findUniqueOrThrow({ where: walletWhere })).amount;
+
+		for (const url of ['/api/inventory/all/items', `/api/shop/getshop/${shopId}`]) {
+			const stock = await server.inject({ method: 'GET', url, headers });
+			expect(stock.statusCode).toBe(200);
+			expect(stock.json()).toEqual(
+				expect.arrayContaining([expect.objectContaining({ id: itemId, quantity: maxQuantity - 1, maxQuantity })])
+			);
+		}
+		const buyPotion = () =>
+			server.inject({ method: 'PUT', url: `/api/shop/buyitem/${shopId}`, headers, payload: { itemId, quantity: 1 } });
+		expect((await buyPotion()).statusCode).toBe(200);
+		const rejected = await buyPotion();
+		expect(rejected.statusCode).toBe(400);
+		expect(rejected.json()).toEqual({ error: 'maxQuantityInventory' });
+		expect((await prisma.userItems.findUniqueOrThrow({ where: itemWhere })).quantity).toBe(maxQuantity);
+		expect((await prisma.userWallet.findUniqueOrThrow({ where: walletWhere })).amount).toBe(initialGold - price);
+		await waitForPurchaseLogs(user.id);
+	});
+
 	it('allows a ShopKeeper to exceed the normal inventory limit', async () => {
 		const user = await createTestUser({
 			name: 'ShopKeeperBuyer',

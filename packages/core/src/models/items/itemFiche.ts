@@ -41,3 +41,7 @@ export interface ItemFicheDTO {
 	quantity: number;
 	maxQuantity: number;
 }
+
+export function getStandardItemMaxQuantity(item: ItemFiche, shopKeeper: boolean): number {
+	return shopKeeper && item.itemType !== ItemType.MAGICAL ? Math.round(item.maxQuantity * 1.5) : item.maxQuantity;
+}
