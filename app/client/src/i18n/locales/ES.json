@@ -612,7 +612,8 @@
 		"icons": {
 			"members": "Número de miembros",
 			"crown": "Líder del Clan",
-			"eventRank": "Clasificación del evento"
+			"eventRank": "Clasificación del evento",
+			"officer": "Oficial del Clan"
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -664,7 +665,8 @@
 				},
 				"nickname": "Apodo del jugador",
 				"save": "Guardar",
-				"saved": "¡Modificaciones guardadas con éxito!"
+				"saved": "¡Modificaciones guardadas con éxito!",
+				"officerRights": "Este jugador es oficial: tiene todos los permisos del clan salvo disolverlo, cambiar el líder y nombrar oficiales. Solo puedes cambiar su apodo."
 			},
 			"request": {
 				"title": "Solicitudes pendientes",
@@ -675,7 +677,9 @@
 			"action": {
 				"edit": "Editar",
 				"exclude": "Expulsar",
-				"leave": "Salir del clan"
+				"leave": "Salir del clan",
+				"makeOfficer": "Nombrar oficial",
+				"removeOfficer": "Quitar el cargo de oficial"
 			},
 			"stat": {
 				"last_login": "Última conexión el {date}.",
@@ -683,6 +687,16 @@
 				"last_login_one_day": "Última conexión: hace 1 día",
 				"last_login_days": "Última conexión: hace {count} días",
 				"last_login_never": "Última conexión: desconocida"
+			},
+			"rank": {
+				"leader": "Líder",
+				"officer": "Oficial"
+			},
+			"officer": {
+				"confirmMake": "¿Nombrar a {name} oficial del clan? Tendrá todos los permisos salvo disolver el clan, cambiar el líder y nombrar oficiales.",
+				"confirmRemove": "¿Quitar a {name} el cargo de oficial? Volverá a ser un miembro sin permisos.",
+				"made": "{name} ahora es oficial del clan.",
+				"removed": "{name} ya no es oficial del clan."
 			}
 		},
 		"ingredients": {
@@ -723,7 +737,9 @@
 				"PLAYER_LEAVE": "Este jugador decidió dejar el clan.",
 				"PLAYER_EXCLUSION": "El jugador {msg} ha sido expulsado del clan.",
 				"NEW_LEADER": "El líder del clan ha cambiado.",
-				"NEW_NAME": "El nombre del clan {msg} ha cambiado."
+				"NEW_NAME": "El nombre del clan {msg} ha cambiado.",
+				"OFFICER_APPOINTED": "{msg} ha sido nombrado oficial del clan.",
+				"OFFICER_REMOVED": "{msg} ya no es oficial del clan."
 			}
 		},
 		"settings": {
@@ -746,6 +762,16 @@
 			"action": {
 				"delete": "Eliminar clan"
 			}
+		},
+		"homeImage": {
+			"alt": "Imagen del clan {name}",
+			"title": "Imagen de la página principal",
+			"none": "La página principal aún no tiene imagen.",
+			"upload": "Subir una imagen",
+			"change": "Cambiar la imagen",
+			"remove": "Quitar la imagen",
+			"info": "PNG, JPG, WEBP o GIF de hasta {size} MB. Se muestra encima de la descripción del clan.",
+			"saved": "¡Imagen del clan guardada!"
 		}
 	},
 	"clansList": {
@@ -1425,6 +1451,10 @@
 				"hasPendingRequest": "Ya tienes una solicitud de ingreso pendiente en un clan.",
 				"clanIsFull": "Este clan ha alcanzado el número máximo de miembros.",
 				"requestNotFound": "Esta solicitud de ingreso ya no existe."
+			},
+			"homeImage": {
+				"invalid": "Esta imagen no se puede usar. Elige un archivo PNG, JPG, WEBP o GIF.",
+				"tooLarge": "La imagen es demasiado pesada (máximo 1 MB)."
 			}
 		},
 		"basicError": "Se ha producido un error",
@@ -1539,7 +1569,7 @@
 			"unavailable": "Este cofre ya no está disponible."
 		},
 		"caushUnionStopped": "Tu Dino ha salido de las filas.",
-		"caushDoorEntered": "Tu Dino ha cruzado la puerta, ¡qué misterios encontrará?..."
+		"caushDoorEntered": "Tu Dino ha cruzado la puerta. ¿Qué misterios encontrará?..."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -8167,7 +8197,7 @@
 				},
 				"choice": {}
 			},
-			"enteredDoor": "Tu Dino ha cruzado la puerta, ¡qué misterios encontrará?..."
+			"enteredDoor": "Tu Dino ha cruzado la puerta. ¿Qué misterios encontrará?..."
 		}
 	},
 	"missions": {

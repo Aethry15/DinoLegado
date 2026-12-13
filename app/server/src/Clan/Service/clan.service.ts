@@ -9,7 +9,6 @@ import { MoneyType } from '../../../../prisma/index.js';
 import { getEventEdition } from '../../Events/Service/eventTracking.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../prisma.js';
-import { assertClanMembershipOpen } from './clanChampionship.service.js';
 import { getSpecificClanEventRank } from '../../Ranking/Controller/getEventRanking.controller.js';
 import { removeMoney, removeMoneyTx } from '../../User/Controller/money.controller.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
@@ -21,6 +20,7 @@ import {
 	searchClansSchema,
 	updateClanLangsSchema
 } from '../Schema/clan.schema.js';
+import { assertClanMembershipOpen } from './clanChampionship.service.js';
 
 export async function createClan(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
@@ -150,6 +150,7 @@ export async function getClan(req: FastifyRequest, reply: FastifyReply) {
 				creationDate: true,
 				langs: true,
 				banner: true,
+				homeImageUpdatedAt: true,
 
 				members: {
 					select: { id: true }
@@ -187,7 +188,8 @@ export async function getClan(req: FastifyRequest, reply: FastifyReply) {
 			leader: clanData.leader,
 			banner: clanData.banner ?? undefined,
 			ingredients: clanData.ingredients,
-			eventRank
+			eventRank,
+			homeImageUpdatedAt: clanData.homeImageUpdatedAt
 		});
 	} catch (err) {
 		throw new ExpectedError('Invalid Request');
@@ -205,7 +207,8 @@ export async function updateClanLangs(req: FastifyRequest, reply: FastifyReply) 
 
 		const updatedClan = await prisma.clan.update({
 			where: { id: clanId },
-			data: { langs: languages }
+			data: { langs: languages },
+			select: { langs: true }
 		});
 		return reply.send({
 			success: true,
@@ -416,6 +419,16 @@ export async function updateClanName(req: FastifyRequest, reply: FastifyReply) {
 			},
 			data: {
 				name: body.name
+			},
+			// Never the banner or the home image: the answer would carry both pictures for nothing.
+			select: {
+				id: true,
+				name: true,
+				treasureValue: true,
+				creationDate: true,
+				leaderId: true,
+				langs: true,
+				homeImageUpdatedAt: true
 			}
 		});
 

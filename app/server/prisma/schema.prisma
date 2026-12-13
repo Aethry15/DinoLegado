@@ -1769,6 +1769,12 @@ model Clan {
 
   banner        Bytes?
 
+  /// Image shown on the clan's home page, always a WebP the server made itself.
+  homeImage          Bytes?
+
+  /// When the home image last changed; the client adds it to the image URL so a new one is not served from cache.
+  homeImageUpdatedAt DateTime?         @db.Timestamp(6)
+
   leaderId      String            @unique @db.Uuid
 
   langs         Language[]
@@ -1977,6 +1983,9 @@ model ClanMember {
   nickname String?
 
   rights   String[] @default([])
+
+  /// Named by the leader: holds every right, but cannot disband the clan, change its leader or name officers.
+  officer  Boolean  @default(false)
 
   donation Int      @default(0)
 

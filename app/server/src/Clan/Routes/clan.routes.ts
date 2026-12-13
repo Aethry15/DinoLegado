@@ -5,6 +5,7 @@ import {
 	clanHistoryPageSchema,
 	clanIdParamSchema,
 	clanMemberIdSchema,
+	clanMemberOfficerBodySchema,
 	clanMessagesQuerySchema,
 	clanNameSchema,
 	clanRightParamSchema,
@@ -42,6 +43,7 @@ import {
 	getClanMessagesCount
 } from '../Service/clanDiscussion.service.js';
 import { getClanHistory } from '../Service/clanHistory.service.js';
+import { deleteClanHomeImage, getClanHomeImage, updateClanHomeImage } from '../Service/clanHomeImage.service.js';
 import {
 	acceptJoinClanRequest,
 	denyJoinClanRequest,
@@ -55,6 +57,7 @@ import {
 	getClanMembersList,
 	getMemberHasRight,
 	leaveClanSelf,
+	setClanMemberOfficer,
 	updateClanLeader,
 	updateClanMember
 } from '../Service/clanMember.service.js';
@@ -136,6 +139,39 @@ export async function clanRoutes(app: FastifyInstance) {
 			}
 		},
 		updateClanBanner
+	);
+	app.get(
+		'/:clanId/home-image',
+		{
+			schema: {
+				tags: ['Clan'],
+				params: clanIdParamSchema
+			}
+		},
+		getClanHomeImage
+	);
+	app.put(
+		'/:clanId/edit/home-image',
+		{
+			preHandler: app.authenticate,
+			config: { rateLimit: { max: 12, timeWindow: '1 minute' } },
+			schema: {
+				tags: ['Clan'],
+				params: clanIdParamSchema
+			}
+		},
+		updateClanHomeImage
+	);
+	app.delete(
+		'/:clanId/edit/home-image',
+		{
+			preHandler: app.authenticate,
+			schema: {
+				tags: ['Clan'],
+				params: clanIdParamSchema
+			}
+		},
+		deleteClanHomeImage
 	);
 	app.put(
 		'/:clanId/edit/name',
@@ -227,6 +263,18 @@ export async function clanRoutes(app: FastifyInstance) {
 			}
 		},
 		updateClanLeader
+	);
+	app.put(
+		'/:clanId/member/:memberId/officer',
+		{
+			preHandler: app.authenticate,
+			schema: {
+				tags: ['Clan'],
+				params: clanIdParamSchema.merge(clanMemberIdSchema),
+				body: clanMemberOfficerBodySchema
+			}
+		},
+		setClanMemberOfficer
 	);
 	app.delete(
 		'/:clanId/member/:memberId',

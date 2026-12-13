@@ -201,7 +201,7 @@ export async function updateAdminClanLeaderHandler(request: FastifyRequest, repl
 		// Remove rights from the old leader
 		await tx.clanMember.update({
 			where: { userId: clan.leaderId },
-			data: { rights: [] }
+			data: { rights: [], officer: false }
 		});
 
 		// Update the clan's leaderId
@@ -210,10 +210,10 @@ export async function updateAdminClanLeaderHandler(request: FastifyRequest, repl
 			data: { leaderId: body.data.newLeaderId }
 		});
 
-		// Give all rights to the new leader
+		// Give all rights to the new leader, who is no longer an officer
 		await tx.clanMember.update({
 			where: { userId: body.data.newLeaderId },
-			data: { rights: Object.values(ClanMemberRight) }
+			data: { rights: Object.values(ClanMemberRight), officer: false }
 		});
 
 		return await tx.clan.findUnique({

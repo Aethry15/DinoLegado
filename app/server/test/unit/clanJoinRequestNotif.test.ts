@@ -56,6 +56,18 @@ describe('getClanJoinRequestNotificationRecipients', () => {
 		expect(recipients).toEqual(['member-1']);
 	});
 
+	it('should notify officers', () => {
+		const recipients = getClanJoinRequestNotificationRecipients({
+			leaderId: 'leader-123',
+			members: [
+				{ userId: 'officer-1', rights: [], officer: true },
+				{ userId: 'member-1', rights: [], officer: false }
+			]
+		});
+
+		expect(recipients).toEqual(['leader-123', 'officer-1']);
+	});
+
 	it('should return empty array if no leader and no authorized members', () => {
 		const recipients = getClanJoinRequestNotificationRecipients({
 			leaderId: null,
