@@ -72,7 +72,11 @@
 				<tr v-for="member in clanMembersList" :key="member.id" :class="(member.id + 1) % 2 === 0 ? 'even' : ''">
 					<td class="name-column">
 						<div class="name-container">
-							<div class="name"><DZUser :user="member.user" :leader="!!member.user.leaderOf?.id" /></div>
+							<div class="name">
+								<DZUser :user="member.user" :leader="isMemberLeader(member)" :officer="member.officer" />
+							</div>
+							<div class="rank" v-if="isMemberLeader(member)">{{ $t('clan.members.rank.leader') }}</div>
+							<div class="rank officer" v-else-if="member.officer">{{ $t('clan.members.rank.officer') }}</div>
 							<div class="nickname">{{ member.nickname }}</div>
 						</div>
 					</td>
@@ -111,7 +115,7 @@
 							<img
 								:src="getImgURL('icons', 'edit')"
 								alt="edit"
-								v-if="hasEditRight && !member.user?.leaderOf?.id && member.user.id !== userStore.id"
+								v-if="hasEditRight && canManage(member)"
 								@click="goToMemberEdit(member.id)"
 								v-tippy="{
 									content: $t('clan.members.action.edit'),
@@ -121,10 +125,23 @@
 							<img
 								:src="getImgURL('icons', 'small_delete')"
 								alt="exclude"
-								v-if="hasExcludeRight && !member.user?.leaderOf?.id && member.user.id !== userStore.id"
+								v-if="hasExcludeRight && canManage(member)"
 								@click="excludeMember(member.id)"
 								v-tippy="{
 									content: $t('clan.members.action.exclude'),
+									theme: 'small'
+								}"
+							/>
+							<img
+								:src="getImgURL('icons', 'small_mode')"
+								:class="['officer-toggle', { 'not-officer': !member.officer }]"
+								:alt="member.officer ? $t('clan.members.action.removeOfficer') : $t('clan.members.action.makeOfficer')"
+								v-if="viewerIsLeader && !isMemberLeader(member)"
+								@click="toggleOfficer(member)"
+								v-tippy="{
+									content: member.officer
+										? $t('clan.members.action.removeOfficer')
+										: $t('clan.members.action.makeOfficer'),
 									theme: 'small'
 								}"
 							/>
@@ -172,9 +189,48 @@ export default defineComponent({
 	computed: {
 		hasActiveEvent(): boolean {
 			return gameConfigStore().activeEvents.length > 0;
+		},
+		viewerIsLeader(): boolean {
+			return !!this.selfMember && this.isMemberLeader(this.selfMember);
 		}
 	},
 	methods: {
+		isMemberLeader(member: ClanMember): boolean {
+			return member.user?.leaderOf?.id === +this.$route.params.id;
+		},
+		/** Nobody manages themselves or the leader, and only the leader manages an officer. */
+		canManage(member: ClanMember): boolean {
+			if (member.user.id === this.userStore.id || this.isMemberLeader(member)) return false;
+			return !member.officer || this.viewerIsLeader;
+		},
+		async toggleOfficer(member: ClanMember): Promise<void> {
+			const res: boolean = await this.$confirm({
+				message: this.$t(member.officer ? 'clan.members.officer.confirmRemove' : 'clan.members.officer.confirmMake', {
+					name: member.user.name
+				}),
+				header: this.$t('popup.attention'),
+				acceptLabel: this.$t('popup.accept'),
+				rejectLabel: this.$t('popup.reject'),
+				icon: 'pi pi-exclamation-triangle'
+			});
+			if (!res) return;
+			try {
+				const { officer } = await ClanService.setClanMemberOfficer(
+					Number(this.$route.params.id),
+					member.id,
+					!member.officer
+				);
+				member.officer = officer;
+				this.$toast.open({
+					message: this.$t(officer ? 'clan.members.officer.made' : 'clan.members.officer.removed', {
+						name: member.user.name
+					}),
+					type: 'success'
+				});
+			} catch (err) {
+				errorHandler.handle(err, this.$toast);
+			}
+		},
 		moneyLint(quantity: number): string {
 			return beautifulNumber(quantity);
 		},
@@ -188,7 +244,9 @@ export default defineComponent({
 			}
 			return (
 				member.clan.id === +this.$route.params.id &&
-				(member.rights.includes(ClanMemberRight[right]) || member.user.leaderOf?.id === +this.$route.params.id)
+				(member.officer ||
+					member.rights.includes(ClanMemberRight[right]) ||
+					member.user.leaderOf?.id === +this.$route.params.id)
 			);
 		},
 		dateToString(date: Date | string) {
@@ -393,6 +451,15 @@ export default defineComponent({
 							color: #a07031;
 							font-size: 10px;
 						}
+						.rank {
+							font-size: 8pt;
+							font-weight: bold;
+							font-variant: small-caps;
+							color: #9a4029;
+							&.officer {
+								color: #4a7a2c;
+							}
+						}
 					}
 				}
 				&.other {
@@ -411,6 +478,12 @@ export default defineComponent({
 
 						img {
 							cursor: pointer;
+						}
+						.officer-toggle.not-officer {
+							filter: grayscale(1) opacity(0.6);
+							&:hover {
+								filter: none;
+							}
 						}
 					}
 				}

@@ -5,11 +5,16 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../prisma.js';
-import { assertClanMembershipOpen } from './clanChampionship.service.js';
 import { isLeader } from '../Controller/isLeader.controller.js';
 import { isMember } from '../Controller/isMember.controller.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
-import { clanIdParamSchema, updateClanMemberRequestBodySchema } from '../Schema/clan.schema.js';
+import {
+	clanIdParamSchema,
+	clanMemberIdSchema,
+	clanMemberOfficerBodySchema,
+	updateClanMemberRequestBodySchema
+} from '../Schema/clan.schema.js';
+import { assertClanMembershipOpen } from './clanChampionship.service.js';
 
 export async function getMemberHasRight(req: FastifyRequest, reply: FastifyReply) {
 	try {
@@ -21,7 +26,7 @@ export async function getMemberHasRight(req: FastifyRequest, reply: FastifyReply
 }
 
 export async function getClanMember(req: FastifyRequest, reply: FastifyReply) {
-	const { clanId, memberId } = req.params as { clanId: number; memberId: number };
+	const { clanId, memberId } = clanIdParamSchema.merge(clanMemberIdSchema).parse(req.params);
 
 	if (!(await isMember(req.user.id, clanId))) {
 		throw new ExpectedError('Access denied');
@@ -31,8 +36,10 @@ export async function getClanMember(req: FastifyRequest, reply: FastifyReply) {
 		where: { id: memberId },
 		select: {
 			id: true,
+			clanId: true,
 			nickname: true,
 			rights: true,
+			officer: true,
 			user: {
 				select: {
 					name: true,
@@ -42,11 +49,12 @@ export async function getClanMember(req: FastifyRequest, reply: FastifyReply) {
 		}
 	});
 
-	if (!member) {
+	if (!member || member.clanId !== clanId) {
 		throw new ExpectedError('Member not found');
 	}
 
-	return reply.send(member);
+	const { clanId: _clanId, ...response } = member;
+	return reply.send(response);
 }
 
 export async function updateClanMember(req: FastifyRequest, reply: FastifyReply) {
@@ -57,18 +65,80 @@ export async function updateClanMember(req: FastifyRequest, reply: FastifyReply)
 		throw new ExpectedError('Permission denied');
 	}
 
+	const target = await prisma.clanMember.findUnique({
+		where: { id: body.clanMember.id },
+		select: { clanId: true, userId: true, rights: true, officer: true, clan: { select: { leaderId: true } } }
+	});
+	if (!target || target.clanId !== params.clanId) {
+		throw new ExpectedError('Member not found');
+	}
+
+	const actorIsLeader = target.clan.leaderId === req.user.id;
+	const targetIsLeader = target.clan.leaderId === target.userId;
+	// Only the leader may touch the leader or an officer.
+	if (!actorIsLeader && (targetIsLeader || target.officer)) {
+		throw new ExpectedError('Permission denied');
+	}
+
+	// The leader and the officers always hold every right, and nobody but the leader can change their own.
+	let rights: string[] = body.clanMember.rights;
+	if (targetIsLeader || target.officer) {
+		rights = Object.values(ClanMemberRight);
+	} else if (target.userId === req.user.id) {
+		rights = target.rights;
+	}
+
 	await prisma.clanMember.update({
 		where: { id: body.clanMember.id },
 		data: {
 			nickname: body.clanMember.nickname,
-			rights: body.clanMember.rights
+			rights
 		}
 	});
 	return reply.send({ success: true });
 }
 
+/** Names a member officer, or takes the post away. Only the leader may do it. */
+export async function setClanMemberOfficer(req: FastifyRequest, reply: FastifyReply) {
+	const { clanId, memberId } = clanIdParamSchema.merge(clanMemberIdSchema).parse(req.params);
+	const { officer } = clanMemberOfficerBodySchema.parse(req.body);
+
+	await prisma.$transaction(async tx => {
+		// A leader transfer updates the same clan row before changing its members.
+		const [clan] = await tx.$queryRaw<{ leaderId: string }[]>`
+			SELECT "leaderId" FROM "Clan" WHERE "id" = ${clanId} FOR UPDATE`;
+		if (clan?.leaderId !== req.user.id) throw new ExpectedError('Permission denied');
+
+		const target = await tx.clanMember.findUnique({
+			where: { id: memberId, clanId },
+			select: { userId: true, officer: true, user: { select: { name: true } } }
+		});
+		if (!target) throw new ExpectedError('Member not found');
+		if (target.userId === req.user.id) throw new ExpectedError('The leader cannot be an officer');
+		if (target.officer === officer) return;
+
+		await tx.clanMember.update({
+			where: { id: memberId, clanId },
+			data: {
+				officer,
+				rights: officer ? Object.values(ClanMemberRight) : []
+			}
+		});
+		await tx.clanHistory.create({
+			data: {
+				clanId,
+				authorId: req.user.id,
+				type: officer ? ClanHistoryType.OFFICER_APPOINTED : ClanHistoryType.OFFICER_REMOVED,
+				authorMessage: target.user.name
+			}
+		});
+	});
+
+	return reply.send({ success: true, officer });
+}
+
 export async function excludeClanMember(req: FastifyRequest, reply: FastifyReply) {
-	const { clanId, memberId } = req.params as { clanId: number; memberId: number };
+	const { clanId, memberId } = clanIdParamSchema.merge(clanMemberIdSchema).parse(req.params);
 
 	if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.MEMBER_EXCLUDE))) {
 		throw new ExpectedError('Permission denied');
@@ -77,18 +147,25 @@ export async function excludeClanMember(req: FastifyRequest, reply: FastifyReply
 	const member = await prisma.clanMember.findUnique({
 		where: { id: memberId },
 		select: {
+			clanId: true,
 			userId: true,
+			officer: true,
 			user: { select: { name: true } },
 			clan: { select: { leaderId: true } }
 		}
 	});
 
-	if (!member) {
+	if (!member || member.clanId !== clanId) {
 		throw new ExpectedError('Member not found');
 	}
 
 	if (member.clan.leaderId === member.userId) {
 		throw new ExpectedError('Cannot exclude the leader');
+	}
+
+	// Officers answer only to the leader.
+	if (member.officer && member.clan.leaderId !== req.user.id) {
+		throw new ExpectedError('Permission denied');
 	}
 	await assertClanMembershipOpen([Number(clanId)]);
 
@@ -168,6 +245,7 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 			id: true,
 			nickname: true,
 			rights: true,
+			officer: true,
 			donation: true,
 			userId: true,
 			user: {
@@ -210,6 +288,11 @@ export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply)
 		throw new ExpectedError('Permission denied');
 	}
 
+	const futureLeader = await prisma.clanMember.findUnique({ where: { userId }, select: { clanId: true } });
+	if (!futureLeader || futureLeader.clanId !== clanId || userId === req.user.id) {
+		throw new ExpectedError('Member not found');
+	}
+
 	const newLeader = await prisma.$transaction(async tx => {
 		await tx.clan.update({
 			where: {
@@ -225,7 +308,8 @@ export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply)
 				userId: req.user.id
 			},
 			data: {
-				rights: []
+				rights: [],
+				officer: false
 			}
 		});
 
@@ -234,7 +318,8 @@ export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply)
 				userId: userId
 			},
 			data: {
-				rights: Object.values(ClanMemberRight)
+				rights: Object.values(ClanMemberRight),
+				officer: false
 			}
 		});
 

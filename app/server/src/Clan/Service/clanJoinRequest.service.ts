@@ -8,10 +8,10 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import { isEventEndingInDays } from '../../GameEvent/Service/gameEvent.service.js';
 import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
-import { assertClanMembershipOpen } from './clanChampionship.service.js';
 import { removeMoney } from '../../User/Controller/money.controller.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import { clanIdParamSchema, joinRequestIdParamSchema } from '../Schema/clan.schema.js';
+import { assertClanMembershipOpen } from './clanChampionship.service.js';
 
 export async function getJoinRequestslist(req: FastifyRequest, reply: FastifyReply) {
 	const params = clanIdParamSchema.parse(req.params);
@@ -90,6 +90,7 @@ export async function acceptJoinClanRequest(req: FastifyRequest, reply: FastifyR
 				dateJoin: true,
 				nickname: true,
 				rights: true,
+				officer: true,
 				donation: true,
 				userId: true,
 				user: {
@@ -166,14 +167,17 @@ export async function denyJoinClanRequest(req: FastifyRequest, reply: FastifyRep
 
 export function getClanJoinRequestNotificationRecipients(clan: {
 	leaderId?: string | null;
-	members: Array<{ userId: string; rights: unknown }>;
+	members: Array<{ userId: string; rights: unknown; officer?: boolean }>;
 }): string[] {
 	const recipientUserIds = new Set<string>();
 	if (clan.leaderId) {
 		recipientUserIds.add(clan.leaderId);
 	}
 	for (const member of clan.members) {
-		if (Array.isArray(member.rights) && member.rights.includes(ClanMemberRight.MEMBER_ACCEPT_AND_DENY_REQUESTS)) {
+		if (
+			member.officer ||
+			(Array.isArray(member.rights) && member.rights.includes(ClanMemberRight.MEMBER_ACCEPT_AND_DENY_REQUESTS))
+		) {
 			recipientUserIds.add(member.userId);
 		}
 	}
@@ -233,7 +237,8 @@ export async function joinClan(req: FastifyRequest, reply: FastifyReply) {
 					members: {
 						select: {
 							userId: true,
-							rights: true
+							rights: true,
+							officer: true
 						}
 					}
 				}
@@ -270,7 +275,8 @@ export async function getSelfJoinRequest(req: FastifyRequest, reply: FastifyRepl
 					members: {
 						select: {
 							userId: true,
-							rights: true
+							rights: true,
+							officer: true
 						}
 					}
 				}

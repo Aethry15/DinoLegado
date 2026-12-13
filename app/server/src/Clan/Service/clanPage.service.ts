@@ -54,33 +54,56 @@ export async function createClanPage(req: FastifyRequest, reply: FastifyReply) {
 	return reply.send(newPage);
 }
 
+const clanPageParamsSchema = clanIdParamSchema.merge(pageIdParamSchema);
+
+/**
+ * Loads a page only if it belongs to the given clan, so that a member with
+ * PAGE_MANAGE in one clan cannot reach the pages of another clan.
+ */
+async function findClanOwnedPage(clanId: number, pageId: number) {
+	const page = await prisma.clanPage.findFirst({
+		where: { id: pageId, clanId: clanId },
+		select: { id: true, home: true }
+	});
+	if (!page) {
+		throw new ExpectedError('Page not found');
+	}
+	return page;
+}
+
 export async function updateClanPage(req: FastifyRequest, reply: FastifyReply) {
-	const { clanId, pageId } = req.params as { clanId: number; pageId: number };
+	const { clanId, pageId } = clanPageParamsSchema.parse(req.params);
 	const body = updateClanPageSchema.parse(req.body);
 
 	if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.PAGE_MANAGE))) {
 		throw new ExpectedError('Permission denied');
 	}
+	await findClanOwnedPage(clanId, pageId);
+
 	const updatedPage = await prisma.clanPage.update({
-		where: { id: pageId },
+		where: { id: pageId, clanId: clanId },
 		data: {
 			name: body.name,
 			content: body.content,
-			public: body.isPublic,
-			clanId: clanId
+			public: body.isPublic
 		}
 	});
 	return reply.send(updatedPage);
 }
 
 export async function deleteClanPage(req: FastifyRequest, reply: FastifyReply) {
-	const { clanId, pageId } = req.params as { clanId: number; pageId: number };
+	const { clanId, pageId } = clanPageParamsSchema.parse(req.params);
 
 	if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.PAGE_MANAGE))) {
 		throw new ExpectedError('Permission denied');
 	}
-	await prisma.clanPage.delete({
-		where: { id: pageId }
+	const page = await findClanOwnedPage(clanId, pageId);
+	if (page.home) {
+		throw new ExpectedError('Cannot delete home page');
+	}
+
+	await prisma.clanPage.deleteMany({
+		where: { id: pageId, clanId: clanId, home: false }
 	});
 	return reply.send({ success: true });
 }
