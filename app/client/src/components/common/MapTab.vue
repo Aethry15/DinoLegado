@@ -128,6 +128,9 @@ export default defineComponent({
 			const today = this.changeTimezone(new Date(), 'GMT');
 			if (place.placeId === PlaceEnum.MARAIS_COLLANT) {
 				if (this.dinozData.swampMovementBlocked) return 'marais_flood';
+				if (this.dinozData.swampFightBlocked !== undefined) {
+					return this.dinozData.swampFightBlocked ? 'marais_fog' : 'marais';
+				}
 				const day = today.getDay();
 				switch (day) {
 					case 1:

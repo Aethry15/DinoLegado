@@ -15,7 +15,7 @@ import { getDinozFicheRequest } from '../Controller/getDinozFiche.controller.js'
 import { applyRestIfNeeded } from '../Controller/getRestDinoz.controller.js';
 import { applyUnfreezeIfNeeded } from '../Controller/getUnfreezeDinoz.controller.js';
 import { getAvailableActions } from './getDinozActions.service.js';
-import { isSwampMovementBlocked } from './swampMovement.service.js';
+import { isSwampFightBlocked, isSwampMovementBlocked } from './swampMovement.service.js';
 
 type Params = { id: string };
 
@@ -91,7 +91,11 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 	// Create the answer that will be sent back
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
 	const ret = toDinozFiche(playerData, dinozId, ficheRest, currentTournament, completedClanActionKeys);
-	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) ret.swampMovementBlocked = await isSwampMovementBlocked();
+	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) {
+		const now = new Date();
+		ret.swampMovementBlocked = await isSwampMovementBlocked(prisma, now);
+		ret.swampFightBlocked = await isSwampFightBlocked(prisma, now);
+	}
 	ret.actions = await getAvailableActions({ ...myDinoz, tournament: ret.tournament }, playerData);
 	// Les actions de chantier ne doivent pas être proposées à l'intérieur d'un donjon
 	// ni pendant une concentration (dont la liste d'actions est exclusive).

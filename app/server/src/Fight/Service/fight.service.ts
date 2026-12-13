@@ -32,7 +32,7 @@ import { isAuthorizedCaptureSpecies } from '@dinorpg/core/models/monster/capture
 import { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
-import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
+import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getCombatZoneXpMultiplier, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
@@ -48,6 +48,7 @@ import { createCatch, removeCatch, updateCatch } from '../../Dinoz/Controller/di
 import { addStatusToDinoz, removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
 import { updateDinoz, useStoredAction } from '../../Dinoz/Controller/updateDinoz.controller.js';
+import { isSwampFightBlocked } from '../../Dinoz/Service/swampMovement.service.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { boostChristmasEncounter } from '../../Events/Service/christmasEncounter.service.js';
 import { getUserEventTracking, incrementUserEventProgression } from '../../Events/Service/eventTracking.service.js';
@@ -163,11 +164,7 @@ async function readDirectFight(userId: string, dinozId: number, tx?: Prisma.Tran
 	if (!active) throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	if (tx) await assertDinozNotConcentratingTx(tx, dinozId);
 	else await assertDinozNotConcentrating(dinozId);
-	if (
-		gameConfig.world.disableSwampFightRules &&
-		SWAMP_FOG_DAYS.includes(new Date().getDay()) &&
-		active.placeId === PlaceEnum.MARAIS_COLLANT
-	)
+	if (active.placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampFightBlocked(tx ?? prisma)))
 		throw new ExpectedError('noFight');
 	if (active.canRename) throw new ExpectedError('Dinoz has to be named.');
 	if (active.state !== null) throw new ExpectedError('Dinoz is not able to fight.');
@@ -325,16 +322,10 @@ export async function fightMonstersAtPlace(
 	options: FightMonstersAtPlaceOptions = {},
 	tx?: Prisma.TransactionClient
 ) {
-	const dayOfWeek = new Date().getDay();
-	let monsters = await generateMonsterList(team, placeId, options.missionSourceDinozId, undefined, tx);
-	// Marais Collant - No fights days.
-	if (
-		gameConfig.world.disableSwampFightRules &&
-		SWAMP_FOG_DAYS.includes(dayOfWeek) &&
-		placeId === PlaceEnum.MARAIS_COLLANT
-	) {
-		monsters = [];
-	}
+	const swampFightBlocked = placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampFightBlocked(tx ?? prisma));
+	let monsters = swampFightBlocked
+		? []
+		: await generateMonsterList(team, placeId, options.missionSourceDinozId, undefined, tx);
 	let monislOutpostGuardCount = 0;
 	// The patrol reacts to fighting at its outpost. A battle en route starts before the group is there.
 	if (
