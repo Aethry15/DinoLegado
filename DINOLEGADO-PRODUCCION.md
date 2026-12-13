@@ -1,6 +1,6 @@
 # DinoLegado · Fuente de producción 0.19.8
 
-Esta versión del código oficial incluye las 119 migraciones, el historial del clan, el catálogo de Fuerza Bruta, las misiones de Broc y las dos búsquedas de Nimbao. Conserva los avisos de `LICENSE` y `NOTICE.md`. Para desplegar el servicio utiliza la distribución privada y su procedimiento de Ubuntu.
+Esta versión del código oficial incluye las 120 migraciones, el historial y la gestión de clanes, el catálogo de Fuerza Bruta, las misiones de Broc, las dos búsquedas de Nimbao y las esperas de 30 minutos de Madame X. Conserva los avisos de `LICENSE` y `NOTICE.md`. Para desplegar el servicio utiliza la distribución privada y su procedimiento de Ubuntu.
 
 ## Entorno de desarrollo
 
