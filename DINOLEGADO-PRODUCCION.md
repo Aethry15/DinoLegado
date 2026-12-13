@@ -1,6 +1,6 @@
-# DinoLegado · Fuente de producción 0.19.8 con historial del clan
+# DinoLegado · Fuente de producción 0.19.8
 
-Esta rama consolida el código oficial, las pruebas y las 119 migraciones. Incluye el historial del clan, el catálogo oficial de Fuerza Bruta y la traducción en español de la pantalla de desafío. Conserva los avisos de `LICENSE` y `NOTICE.md`. El parche de Nimbao queda fuera de esta revisión. Para desplegar el servicio utiliza la distribución privada y su procedimiento de Ubuntu.
+Esta versión del código oficial incluye las 119 migraciones, el historial del clan, el catálogo de Fuerza Bruta, las misiones de Broc y las dos búsquedas de Nimbao. Conserva los avisos de `LICENSE` y `NOTICE.md`. Para desplegar el servicio utiliza la distribución privada y su procedimiento de Ubuntu.
 
 ## Entorno de desarrollo
 
