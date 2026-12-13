@@ -4,6 +4,9 @@ import type { MissionValidateGoal } from '../missionGoal.js';
 
 const MADAMEX_GROUP = 'mmex';
 
+/** Every wait in Madame X's missions lasts half an hour (originally from 45 min to 7 h 30). */
+export const MADAMEX_MAX_WAIT_SECONDS = 1800;
+
 const MamadeXValidateGoal = (): MissionValidateGoal => ({
 	type: 'VALIDATE',
 	npcKey: 'madameX',
@@ -161,7 +164,7 @@ export const madameXMissions: MissionDefinition[] = [
 			},
 			{
 				type: 'WAIT',
-				duration: 2700
+				duration: MADAMEX_MAX_WAIT_SECONDS
 			},
 			{
 				type: 'ACTION',
@@ -273,7 +276,7 @@ export const madameXMissions: MissionDefinition[] = [
 			},
 			{
 				type: 'WAIT',
-				duration: 27000
+				duration: MADAMEX_MAX_WAIT_SECONDS
 			},
 			{
 				type: 'TALK',
@@ -316,7 +319,7 @@ export const madameXMissions: MissionDefinition[] = [
 			},
 			{
 				type: 'WAIT',
-				duration: 9000
+				duration: MADAMEX_MAX_WAIT_SECONDS
 			},
 			{
 				type: 'ACTION',
@@ -388,7 +391,7 @@ export const madameXMissions: MissionDefinition[] = [
 			},
 			{
 				type: 'WAIT',
-				duration: 4500
+				duration: MADAMEX_MAX_WAIT_SECONDS
 			},
 			{
 				type: 'ACTION',
