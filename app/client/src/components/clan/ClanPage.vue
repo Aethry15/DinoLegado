@@ -33,8 +33,14 @@ export default defineComponent({
 	},
 	methods: {
 		async getClanPage() {
+			// Without a page number (/clan/:id/page) ClanPages redirects to the home page,
+			// which remounts this component: asking the API for /clan/page/NaN would only fail.
+			const pageId = Number(this.$route.params.pageId);
+			if (!Number.isInteger(pageId) || pageId <= 0) {
+				return;
+			}
 			try {
-				this.page = await ClanService.getClanPage(Number(this.$route.params.pageId));
+				this.page = await ClanService.getClanPage(pageId);
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
 				return;
