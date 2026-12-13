@@ -19,9 +19,15 @@
 			:content="$t('clan.members.edit.disclaimer', { name: clanMember.user.name })"
 		/>
 		<div class="panel dz-box">
-			<div class="right-line" v-for="right in rights" :key="right.name">
-				<DZCheckbox :id="right.name" :label="$t(`clan.members.edit.right.${right.name}`)" v-model="right.selected" />
-			</div>
+			<p v-if="clanMember?.officer" class="officer-note">
+				<img :src="getImgURL('icons', 'small_mode')" alt="" />
+				{{ $t('clan.members.edit.officerRights') }}
+			</p>
+			<template v-else>
+				<div class="right-line" v-for="right in rights" :key="right.name">
+					<DZCheckbox :id="right.name" :label="$t(`clan.members.edit.right.${right.name}`)" v-model="right.selected" />
+				</div>
+			</template>
 			<DZInput
 				v-if="clanMember"
 				id="nickname"
@@ -113,6 +119,13 @@ export default defineComponent({
 		color: #ffee92;
 		.right-line {
 			margin-bottom: 5px;
+		}
+		.officer-note {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin: 0 0 8px;
+			font-size: 9pt;
 		}
 	}
 }

@@ -612,7 +612,8 @@
 		"icons": {
 			"members": "Nombre de membres",
 			"crown": "Chef du Clan",
-			"eventRank": "Classement à l'événement"
+			"eventRank": "Classement à l'événement",
+			"officer": "Officier du Clan"
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -664,7 +665,8 @@
 				},
 				"nickname": "Surnom du joueur",
 				"save": "Enregistrer",
-				"saved": "Modifications enregistrées avec succès !"
+				"saved": "Modifications enregistrées avec succès !",
+				"officerRights": "Ce joueur est officier : il a tous les droits du clan sauf le dissoudre, changer de chef et nommer des officiers. Tu peux seulement changer son surnom."
 			},
 			"request": {
 				"title": "Adhésions en attente",
@@ -675,7 +677,9 @@
 			"action": {
 				"edit": "Éditer",
 				"exclude": "Exclure",
-				"leave": "Quitter le clan"
+				"leave": "Quitter le clan",
+				"makeOfficer": "Nommer officier",
+				"removeOfficer": "Retirer le grade d’officier"
 			},
 			"stat": {
 				"last_login": "Dernière connexion le {date}.",
@@ -683,6 +687,16 @@
 				"last_login_one_day": "Dernière connexion : il y a 1 jour",
 				"last_login_days": "Dernière connexion : il y a {count} jours",
 				"last_login_never": "Dernière connexion : inconnue"
+			},
+			"rank": {
+				"leader": "Chef",
+				"officer": "Officier"
+			},
+			"officer": {
+				"confirmMake": "Nommer {name} officier du clan ? Il aura tous les droits sauf dissoudre le clan, changer de chef et nommer des officiers.",
+				"confirmRemove": "Retirer le grade d’officier à {name} ? Il redeviendra un membre sans droits.",
+				"made": "{name} est maintenant officier du clan.",
+				"removed": "{name} n’est plus officier du clan."
 			}
 		},
 		"ingredients": {
@@ -723,7 +737,9 @@
 				"PLAYER_LEAVE": "Un joueur a quitté le clan.",
 				"PLAYER_EXCLUSION": "Le joueur {msg} a été exclu du clan.",
 				"NEW_LEADER": "Le chef du clan a changé.",
-				"NEW_NAME": "Le nom du clan {msg} a changé."
+				"NEW_NAME": "Le nom du clan {msg} a changé.",
+				"OFFICER_APPOINTED": "{msg} a été nommé officier du clan.",
+				"OFFICER_REMOVED": "{msg} n’est plus officier du clan."
 			}
 		},
 		"settings": {
@@ -746,6 +762,16 @@
 			"action": {
 				"delete": "Supprimer le clan"
 			}
+		},
+		"homeImage": {
+			"alt": "Image du clan {name}",
+			"title": "Image de la page d’accueil",
+			"none": "La page d’accueil n’a pas encore d’image.",
+			"upload": "Envoyer une image",
+			"change": "Changer l’image",
+			"remove": "Retirer l’image",
+			"info": "PNG, JPG, WEBP ou GIF jusqu’à {size} Mo. Elle s’affiche au-dessus de la description du clan.",
+			"saved": "Image du clan enregistrée !"
 		}
 	},
 	"clansList": {
@@ -1429,6 +1455,10 @@
 				"hasPendingRequest": "Vous avez déjà une demande d'adhésion en cours vers un clan.",
 				"clanIsFull": "Ce clan a atteint le nombre maximum de membres.",
 				"requestNotFound": "Cette demande d'adhésion n'existe plus."
+			},
+			"homeImage": {
+				"invalid": "Cette image ne peut pas être utilisée. Choisis un fichier PNG, JPG, WEBP ou GIF.",
+				"tooLarge": "L’image est trop lourde (1 Mo maximum)."
 			}
 		},
 		"basicError": "Une erreur est survenue",

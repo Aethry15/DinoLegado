@@ -1,22 +1,22 @@
 import {
 	CLAN_CHAMPIONSHIP_BYE_POINTS,
-	CLAN_CHAMPIONSHIP_PRIZES,
-	FIRST_CLAN_CHAMPIONSHIP_CUPS,
 	CLAN_CHAMPIONSHIP_GROUP_ROUNDS,
+	CLAN_CHAMPIONSHIP_PRIZES,
+	clanChampionshipBracket,
 	type ClanChampionshipMatchView,
 	type ClanChampionshipOverview,
 	type ClanChampionshipPhase,
-	type ClanChampionshipTie,
-	type ClanChampionshipView,
-	clanChampionshipBracket,
 	clanChampionshipPlacements,
 	clanChampionshipPodium,
-	clanChampionshipPrizeClans,
-	type ClanMembershipEvent,
-	isClanChampionshipShown,
 	clanChampionshipPoints,
+	clanChampionshipPrizeClans,
 	clanChampionshipStage,
+	type ClanChampionshipTie,
+	type ClanChampionshipView,
+	type ClanMembershipEvent,
 	drawClanChampionshipRound,
+	FIRST_CLAN_CHAMPIONSHIP_CUPS,
+	isClanChampionshipShown,
 	nextClanChampionshipRoundStart,
 	nextClanChampionshipTies,
 	nextClanChampionshipWindow,
@@ -32,8 +32,8 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import type { ClanChampionship, Prisma } from '../../../../prisma/index.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
-import { newNotif } from '../../Notification/Service/notification.service.js';
 import { publishClanChampionshipNews } from '../../News/Service/clanChampionshipNews.service.js';
+import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
 import { addTreasureTicketTx } from '../../User/Controller/money.controller.js';
 import { openClanBattle } from './clanBattle.service.js';
@@ -117,7 +117,11 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 			rewards.push({ rewardType: RewardEnum.ITEM, value: napodino.itemId, quantity: napodinos });
 		}
 		await addTreasureTicketTx(tx, userId, prize.treasureTickets);
-		rewards.push({ rewardType: RewardEnum.TREASURE_TICKET, value: prize.treasureTickets, quantity: prize.treasureTickets });
+		rewards.push({
+			rewardType: RewardEnum.TREASURE_TICKET,
+			value: prize.treasureTickets,
+			quantity: prize.treasureTickets
+		});
 		const cup = firstToEnd ? FIRST_CLAN_CHAMPIONSHIP_CUPS[placement] : null;
 		if (cup !== null) {
 			const { count } = await tx.userRewards.createMany({ data: { userId, rewardId: cup }, skipDuplicates: true });
@@ -132,7 +136,10 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
  * Members cannot join, leave, be excluded from or delete a clan registered in a championship from the
  * start of its final phases to its end: the prizes follow the clans as they stood then.
  */
-export async function assertClanMembershipOpen(clanIds: (number | null | undefined)[], db: Pick<Tx, 'clanChampionshipEntry'> = prisma) {
+export async function assertClanMembershipOpen(
+	clanIds: (number | null | undefined)[],
+	db: Pick<Tx, 'clanChampionshipEntry'> = prisma
+) {
 	const ids = clanIds.filter((clanId): clanId is number => Number.isInteger(clanId));
 	if (ids.length === 0) return;
 	const locked = await db.clanChampionshipEntry.findFirst({
@@ -175,7 +182,9 @@ async function openGroupRound(tx: Tx, championshipId: number, round: number, now
 	const draw = drawClanChampionshipRound(
 		entries.map(entry => entry.clanId),
 		earlier.flatMap(match =>
-			match.leftClanId !== null && match.rightClanId !== null ? [[match.leftClanId, match.rightClanId] as [number, number]] : []
+			match.leftClanId !== null && match.rightClanId !== null
+				? [[match.leftClanId, match.rightClanId] as [number, number]]
+				: []
 		),
 		earlier.flatMap(match => (match.rightClanId === null && match.leftClanId !== null ? [match.leftClanId] : [])),
 		Math.random
@@ -292,14 +301,17 @@ export async function advanceClanChampionships(): Promise<void> {
 	}
 }
 
-/** Who may register a clan: its leader and the members who hold any right in it (its officers). */
+/** Who may register a clan: its leader, its officers and the members who hold any right in it. */
 async function viewerClan(userId: string) {
 	const member = await prisma.clanMember.findUnique({
 		where: { userId },
-		select: { clanId: true, rights: true, clan: { select: { leaderId: true } } }
+		select: { clanId: true, rights: true, officer: true, clan: { select: { leaderId: true } } }
 	});
 	if (!member) return null;
-	return { clanId: member.clanId, officer: member.clan.leaderId === userId || member.rights.length > 0 };
+	return {
+		clanId: member.clanId,
+		officer: member.clan.leaderId === userId || member.officer || member.rights.length > 0
+	};
 }
 
 const registrationOpen = (championship: { phase: string; registrationAt: Date; registrationEndAt: Date }, now: Date) =>
@@ -374,7 +386,11 @@ export async function getClanChampionship(req: FastifyRequest, reply: FastifyRep
 			canRegister: !!viewer?.officer && !registered && registrationOpen(championship, now)
 		}
 	};
-	return reply.send({ ...overview, championship: view, visible: isClanChampionshipShown(championship.finishedAt, now) });
+	return reply.send({
+		...overview,
+		championship: view,
+		visible: isClanChampionshipShown(championship.finishedAt, now)
+	});
 }
 
 /** Registers the viewer's clan in the championship whose registration is open. */

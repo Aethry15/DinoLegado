@@ -53,6 +53,10 @@ export const clanStore = defineStore('clanStore', {
 			if (!this.clan) return;
 			this.clan.banner = banner;
 		},
+		updateHomeImage(updatedAt: Date | string | null): void {
+			if (!this.clan) return;
+			this.clan.homeImageUpdatedAt = updatedAt;
+		},
 		updateName(name: string): void {
 			if (!this.clan) return;
 			this.clan.name = name;

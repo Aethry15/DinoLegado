@@ -11,7 +11,7 @@ import type { ClanPage } from '@dinorpg/core/models/clan/clanPage.js';
 import { Language } from '@dinorpg/core/models/config/language.js';
 import type { ShopDTO } from '@dinorpg/core/models/shop/shopFiche.js';
 
-import { api } from '../utils/http';
+import { api, API_BASE } from '../utils/http';
 
 export type ClanActionResult = {
 	clanId: number;
@@ -63,6 +63,16 @@ export const ClanService = {
 	async updateClanName(clanId: number, name: string): Promise<void> {
 		return api.put<void>(`/clan/${clanId}/edit/name`, { name });
 	},
+	/** Uploads the picture for the clan's home page; the server keeps its own WebP copy of it. */
+	async updateClanHomeImage(clanId: number, data: FormData): Promise<{ homeImageUpdatedAt: string | null }> {
+		return api.put<{ homeImageUpdatedAt: string | null }>(`/clan/${clanId}/edit/home-image`, data);
+	},
+	async deleteClanHomeImage(clanId: number): Promise<{ homeImageUpdatedAt: null }> {
+		return api.delete<{ homeImageUpdatedAt: null }>(`/clan/${clanId}/edit/home-image`);
+	},
+	clanHomeImageUrl(clanId: number, updatedAt: Date | string): string {
+		return `${API_BASE}/clan/${clanId}/home-image?v=${encodeURIComponent(new Date(updatedAt).getTime())}`;
+	},
 
 	//Clan History
 	async getClanHistory(id: number, page: number): Promise<ClanHistoryPage> {
@@ -75,6 +85,9 @@ export const ClanService = {
 	},
 	async updateClanMember(clanId: number, clanMember: UpdateClanMemberRequestBody['clanMember']): Promise<void> {
 		return api.put<void>(`/clan/${clanId}/member`, { clanMember: clanMember });
+	},
+	async setClanMemberOfficer(clanId: number, memberId: number, officer: boolean): Promise<{ officer: boolean }> {
+		return api.put<{ officer: boolean }>(`/clan/${clanId}/member/${memberId}/officer`, { officer });
 	},
 	async updateClanLeader(clanId: number, userId: string): Promise<void> {
 		return api.put<void>(`/clan/${clanId}/leader/${userId}`);

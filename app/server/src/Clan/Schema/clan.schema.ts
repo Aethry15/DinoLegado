@@ -114,6 +114,10 @@ export const updateClanMemberRequestBodySchema = z.object({
 	clanMember: clanMemberLiteSchema
 });
 
+export const clanMemberOfficerBodySchema = z.strictObject({
+	officer: z.boolean()
+});
+
 export const clanMemberSchema = z.object({
 	id: z.number().int().positive(),
 	clanId: z.number().int().positive(),
