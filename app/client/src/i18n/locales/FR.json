@@ -4030,7 +4030,11 @@
 			"groule": "Groulem",
 			"chima": "Chimachouille",
 			"serpe2": "Serpether",
-			"sofia": "Sofia"
+			"sofia": "Sofia",
+			"behem2": "Behemotin",
+			"behemu": "Behemotin",
+			"serpe": "Serpether",
+			"arcadu": "Archelion adulte nain"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -7842,7 +7846,9 @@
 				"agathe": "Crousti Chocotte",
 				"cassandre": "Cassandre",
 				"chrysanthe": "Chrysanthe",
-				"sofia": "Sofia"
+				"sofia": "Sofia",
+				"egard": "Vieillard égard",
+				"master": "Maître déchu"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8214,6 +8220,89 @@
 					"ether": "le monde sombre ?",
 					"palais": "Et ce palais ?",
 					"avant": "Très bien !"
+				}
+			},
+			"egard": {
+				"dialog": {
+					"begin": "Une personne étrange, les cheveux hérissés sur la tête, vous fait face. Il vous fixe d'un air béat, aucune émotion ne se lit sur son visage. Son regard vitreux vous donne la chair de poule. Qui peut-être ce vieil homme...",
+					"brume": "Bahhhh, beuh.... bi bo bu.",
+					"bah": "BAAAhhhhh !\n\nHAHAHAHA, paf, CRASH !",
+					"rodeur": "Maître ! Maître !\n\nEnfin je vous retrouve !\n\nVous êtes seul ? Où sont les autres éminences ?",
+					"arf": "BAAAAAHHHHH !",
+					"fou": "Les yeux perdus, une perte de la parole, des propos incompréhensibles...\n\nNe me dîtes pas que vous avez été exposé à de l'éther pur !",
+					"ether": "POUEEERK !",
+					"ben": "Imbibé serait plus juste...\n\nEt vous faîtes quoi maintenant ?\n\n...Vous vous servez de la machine d'extraction pour vaporiser l'éther et le répandre sur Dinoland sous forme de brume ?\n\nOuah, même fou, vous avez gardé un petit côté espiègle...\n\nCela dit, je ne suis pas sûr que ça plaise à beaucoup de monde là-bas...",
+					"war": "Bon, qu'est ce que je suis sensé faire maintenant ? J'imagine que vous êtes le seul survivant ? A qui je vais faire mon rapport moi...\n\nMais... Une minute... S'il n'y a plus personne à qui faire mon rapport... Ca veut dire que je suis libre !\n\nMa mission est terminée, et je n'aurais plus jamais mes maîtres derrière moi !\n\nGénial, je retourne à Dinoville, je vais me chercher un petit endroit calme près de la mer, ce sera parfait !\n\nYAhoooooo !",
+					"fight": "Le maître de Caushemesh retourne près de la machine et augmente le débit du nuage d'éther ! Il faut absolument le stopper !"
+				},
+				"choice": {
+					"brume": "Monsieur ?",
+					"bah": "Pardon ?",
+					"rodeur": "Mais il est complétement fou !",
+					"arf": "...",
+					"fou": "...He ben...",
+					"ether": "Lors de l'explosion peut-être ?",
+					"ben": "On est pas sorti de l'auberge...",
+					"war": "Il faut l'arrêter !",
+					"fight": "Y'en a au moins un de content..."
+				}
+			},
+			"fallenMaster": {
+				"dialog": {
+					"begin": "GNAGNAGNAGNA !\n\nHuhu, Gros PAF !\n\nGROOOOOS PAFFFFF !",
+					"stop": "Vous avez réussi à surivre à l'attaque du Monstre. Malheureusement, le maître n'a pas eu cette chance. Lui et sa machine ont été écrasés d'un coup. C'est triste, mais au moins il ne fera plus de mal à personne..."
+				},
+				"choice": {
+					"stop": "C'est quoi un paf ? euh... HAAAAAA !"
+				}
+			},
+			"sofiaColossi": {
+				"dialog": {
+					"master": "Haha, bon débarras...\n\nPar contre, je ne te félicite pas, tu as fait fuir un deuxième colosse hors de Caushemesh...\n\nTu as intérêt à réparer tes bêtises !",
+					"tout": "SILENCE !\n\nJe t'ordonne de pourchasser les 3 colosses qui se balladent dans Dinoland.\n\nHop ! Execution !",
+					"colosse": "Décidemment, tu ne peux rien faire sans mon aide !\n\nLe Serpether se nourrit d'éther, tu aurais pu le deviner tout seul, il doit donc toujours être à Caushemesh.\n\nLe Behemotin vient de fuir en direction des steppes, tu le trouveras surement là-bas.\n\nPour fini, l'Archelion a du revenir à ses origines, si tu connais bien le monde dans lequel tu vis, tu sauras de quoi je parle...\n\nMaintenant va ! Accomplis ta mission !\n\nEt fiche moi la paix...",
+					"autaf": "Vous voilà parti à la recherche des colosses, il vous faudra beaucoup de patience pour les combattre. Ils sont dur à débusquer et ne reste jamais longtemps au même endroit..."
+				},
+				"choice": {
+					"master": "Le dernier maître a fini écrasé...",
+					"tout": "Mais je fais déjà tout ici !",
+					"colosse": "Où sont les colosses ?",
+					"autaf": "Bien Madame !"
+				}
+			},
+			"kingPeace": {
+				"dialog": {
+					"begin": "Vous êtes dans la salle du trône du Roi des Rockies, il semble très occupé à sa tache : empiler des petits cubes sur d'autres...",
+					"gg": "Félicitation mon cher ami !\n\nGrâce à toi, la paix repose à nouveau à Dinoland.\n\nMais d'après ce que tu viens de me raconter, les Caushemeshens ont encore besoin de toi.\n\nEux aussi ont droit à la paix. Je te le demande, viens leur en aide !",
+					"paix": "Il faut s'occuper de ces pauvres Caushemeshens, que pourrait-on faire pour les aider... Peut-être demander au gardien de faire son boulot ? Malheureusement, elle ne veut rien entendre...",
+					"caushdone": "Félicitation cher ami.\n\nDécidément, tu résouds tous les problèmes autour de toi !\n\nTu mérites ton titre de maître dinoz !\n\nJe te souhaite une longue et heureuse aventure !"
+				},
+				"choice": {
+					"gg": "Lui raconter toute l'histoire",
+					"caushdone": "Caushemesh est sauvé !",
+					"paix": "Je vais faire de mon mieux."
+				}
+			},
+			"sofiaDone": {
+				"dialog": {
+					"done": "Tu me surprends, jeune maître dinoz\n\nJe ne te pensais pas aussi capable. Tu ferais un bon serviteur...\n\nJ'aime que les gens qui travaillent à ma place soient compétents.",
+					"chien": "Maintenant que la menace des colosses est écartée, que dirais tu de continuer à me ramener des choses de Dinoville ?\n\nJe n'ai déjà plus de parfum, et la nourriture d'ici est fade.",
+					"end": "Prenant votre courage à deux mains, vous vous éclipsez du palais le plus vite possible ! Les colosses et la brume d'éther ne menacent plus Dinoland. Mais peut-on dire que tout va bien à Caushemesh pour autant...",
+					"job": "Et voilà, tu deviens rasoir...\n\nJe ne veux pas faire ce boulot, je n'ai jamais voulu et ça ne m'intéresse pas.\n\nCombattre des monstres à longueur de journée c'est trop fatiguant, et je ne me fais plus toute jeune.\n\nTout ce que je voudrais c'est retrouver mon mari...",
+					"mandra": "... Mince, j'ai trop parlé...\n\nBon oui, voilà, je suis mariée, mais cet énergumène m'a abandonné le jour de nos noces pour partir à l'aventure !\n\nQuand je vais le retrouver, il va passer un sale quart d'heure !",
+					"choc": "Tu ne dois pas le connaître, il n'est jamais deux fois au même endroit, il s'amuse à me fuir depuis longtemps.\n\nJe suis si malheureuse sans lui. Je suis obligée de dépenser tout mon argent pour compenser le manque affectif !",
+					"obvious": "Si tu arrives à le retrouver et à ramener son fessier ici, j'envisagerai peut-être de faire mon boulot de gardienne.\n\nJe te souhaite bon courage pour le retrouver, il s'appelle Mandragore.",
+					"ouch": "De toutes les personnes, ce sera le plus difficile à convaincre... On peut dire qu'ils se sont bien trouvés, ce sont deux caractères bien trempés..."
+				},
+				"choice": {
+					"done": "Les colosses ne sont plus !",
+					"chien": "Euh non merci...",
+					"job": "Si vous voulez, mais... et votre travail de gardien ?",
+					"end": "Fuyons discrètement...",
+					"mandra": "Vous êtes mariée ?",
+					"choc": "Qui est l'heureux veinard ? (haha)",
+					"obvious": "Je vois ça...",
+					"ouch": "!..."
 				}
 			},
 			"villeLechton": {
@@ -10738,7 +10827,21 @@
 			}
 		},
 		"caush": {
-			"name": "L'ère de Caushemesh"
+			"name": "L'ère de Caushemesh",
+			"colossus": {
+				"arcadu": {
+					"fled": "Archelion adulte nain s'enfuit, grièvement blessé ! Il n'est pas encore vaincu : il reviendra...",
+					"eradicated": "Archelion adulte nain est tombé pour de bon ! Un Colosse de moins en liberté dans Dinoland."
+				},
+				"behemu": {
+					"fled": "Behemotin s'enfuit, grièvement blessé ! Il n'est pas encore vaincu : il reviendra...",
+					"eradicated": "Behemotin est tombé pour de bon ! Un Colosse de moins en liberté dans Dinoland."
+				},
+				"serpe": {
+					"fled": "Serpether s'enfuit, grièvement blessé ! Il n'est pas encore vaincu : il reviendra...",
+					"eradicated": "Serpether est tombé pour de bon ! Un Colosse de moins en liberté dans Dinoland."
+				}
+			}
 		}
 	},
 	"reportModal": {

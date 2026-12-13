@@ -79,7 +79,10 @@ export enum Boss {
 	MONSTER_HUNT_MEGA_WOLF = 'MONSTER_HUNT_MEGA_WOLF',
 	MONSTER_HUNT_WEREZORE = 'MONSTER_HUNT_WEREZORE',
 	LUCETTE = 'LUCETTE',
-	STRANGE_PROWLER = 'STRANGE_PROWLER'
+	STRANGE_PROWLER = 'STRANGE_PROWLER',
+	// Colosos de Caushemesh que andan sueltos por Dinoland (pasos 28 a 30).
+	BEHEMOTIN = 'BEHEMOTIN',
+	DWARF_ARCHELION = 'DWARF_ARCHELION'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1607,6 +1610,55 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		xp: 0,
 		gold: 0,
 		odds: 100,
+		zones: [],
+		canBeCaptured: false
+	},
+	/**
+	 * Colosos sueltos (pasos 28 a 30): aparecen al azar en su zona, ver caushColossus.ts.
+	 * MT monsters.xml: behemu level="75" elts="90:100" skills="celer:sdevie:double" life="1000" xp="500".
+	 */
+	[Boss.BEHEMOTIN]: {
+		id: Boss.BEHEMOTIN,
+		boss: true,
+		name: 'behemu',
+		level: 75,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 90,
+		bonus_defense: 100,
+		resilience: 0,
+		hp: 1000,
+		xp: 500,
+		odds: 100,
+		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
+		zones: [],
+		canBeCaptured: false
+	},
+	/** MT monsters.xml: arcadu level="75" skills="celer:sdevie:double" elts="80:120" life="1000" xp="500". */
+	[Boss.DWARF_ARCHELION]: {
+		id: Boss.DWARF_ARCHELION,
+		boss: true,
+		name: 'arcadu',
+		level: 75,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 80,
+		bonus_defense: 120,
+		resilience: 0,
+		hp: 1000,
+		xp: 500,
+		odds: 100,
+		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
 		zones: [],
 		canBeCaptured: false
 	}

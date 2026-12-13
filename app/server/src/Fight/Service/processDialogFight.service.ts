@@ -47,7 +47,9 @@ const SCRIPTED_OUTCOME_FIGHTS = new Set([
 	'nimba2_grizorg:fight',
 	'caush_agathe_found:fight',
 	// Caushemesh paso 22: Sofía echa al Merodeador; la búsqueda sigue gane quien gane.
-	'caush_sofia:fight'
+	'caush_sofia:fight',
+	// Caushemesh paso 27: el Behemotin (behem2, «nodead») aplasta al maestro y a su máquina y se va.
+	'caush_fallen_master:fight'
 ]);
 
 function getDialogFightPhase(dialog: RuntimeDialog, phaseId: string): RuntimeDialogPhase {

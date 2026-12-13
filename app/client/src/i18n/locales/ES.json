@@ -4031,7 +4031,11 @@
 			"groule": "Groulem",
 			"chima": "Chimachouille",
 			"serpe2": "Serpether",
-			"sofia": "Sofía"
+			"sofia": "Sofía",
+			"behem2": "Behemotin",
+			"behemu": "Behemotin",
+			"serpe": "Serpether",
+			"arcadu": "Archelión enano adulto"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -7847,7 +7851,9 @@
 				"agathe": "Cruji Chocota",
 				"cassandre": "Cassandra",
 				"chrysanthe": "Chrysantina",
-				"sofia": "Sofía"
+				"sofia": "Sofía",
+				"egard": "Viejo Moncho",
+				"master": "Amo Poray"
 			},
 			"kingFog": {
 				"dialog": {
@@ -8219,6 +8225,89 @@
 					"ether": "¿El Mundo Sombra?",
 					"palais": "¿Y este palacio?",
 					"avant": "De acuerdo."
+				}
+			},
+			"egard": {
+				"dialog": {
+					"begin": "Una persona extraña con peinado estrafalario, se para frente a ti. Te mira con ojos plácidos, sin ninguna emoción nítida en su rostro. Su aspecto fuera de órbita te pone la piel de gallina. ¿Quién es ese anciano?",
+					"brume": "Bahhhh, boooh.... bi bo buhh.",
+					"bah": "¡BAAAhhhhh!\n\nHAHAHAHA, paf, ¡KASH!",
+					"rodeur": "¡Mi amo!\n\n¡Te encontré!\n\n¿Qué pasó? ¿Dónde están las otras eminencias?",
+					"arf": "¡BAAAAAHHHHH!",
+					"fou": "Ojos perdidos, totalmente incomprensible...\n\n¡No me diga que ha estado expuesto al éter puro!",
+					"ether": "¡PUEEERK!",
+					"ben": "Embebido para ser más exacto...\n\n¿Y qué haces ahora?\n\n...¿Usas la máquina de extracción para vaporizar el éter y esparcirlo en Dinoland en forma de bruma?\n\nEl mismo loco de siempre...\n\nA propósito, dudo que eso le guste a la gente allá...",
+					"war": "Bueno, ¿qué debo hacer ahora? Imagino que eres el único sobreviviente. ¿A quién voy a informar?...\n\nPero, un momento... Si no tengo a nadie a quien informar... ¡Eso quiere decir que soy libre!\n\nMi misión ha terminado, ¡y no tendré que trabajar!\n\n¡Estupendo! Me regreso a Dinovilla, voy a buscarme un lugarcillo agradable para relajarme, ¡será perfecto!\n\n¡Yajúúúú!",
+					"fight": "El amo de Caushemesh vuelve a la máquina ¡y aumenta el chorro de éter! ¡Eso no puede continuar!"
+				},
+				"choice": {
+					"brume": "¿Señor?",
+					"bah": "¿Perdón?",
+					"rodeur": "¡Este está loco de remate!",
+					"arf": "...",
+					"fou": "...Ehh pues...",
+					"ether": "¿Tal vez en la explosión?",
+					"ben": "No salimos del albergue...",
+					"war": "¡Hay que detenerlo!",
+					"fight": "Al menos alguien está contento..."
+				}
+			},
+			"fallenMaster": {
+				"dialog": {
+					"begin": "¡ÑAAAÑAAÑAAAÑA!\n\nHuhu, ¡Paaaaff!\n\nOh, oh paaaaaff...",
+					"stop": "Lograste sobrevivir al ataque del monstruo. Por desgracia, el amo no corrió la misma suerte. Él y su máquina fueron aplastados. Es triste pero ya no le harán daño a nadie..."
+				},
+				"choice": {
+					"stop": "¿Qué es un paaaaf? Eh... ¡HAAAAAA!"
+				}
+			},
+			"sofiaColossi": {
+				"dialog": {
+					"master": "Jajaa, buen trabajo...\n\nPero no te felicito, porque dejaste huir a un Coloso...\n\n¡Será mejor que enmiendes tu error!",
+					"tout": "¡SILENCIO!\n\nTe ordeno cazar a los 3 Colosos que andan sueltos por Dinoland.\n\n[¡Ejecución!",
+					"colosse": "¡Ya parece que no puedes hacer nada sin mí!\n\nEl Serpether se nutre de éter, eso lo hubieras podido adivinar, entonces debe estar aún en Caushemesh.\n\nEl Behemotin acaba de huir hacia las estepas.\n\nY para terminar, el Archelion ha vuelto seguramente a sus orígenes, si conoces bien el mundo donde vives, sabrás a qué me refiero...\n\n¡Ahora adelante, a cumplir tu misión!\n\nY déjame en paz...",
+					"autaf": "Partes en busca de los colosos, tendrás que armarte de paciencia y constancia. Son difíciles de encontrar y nunca permanecen en un mismo lugar..."
+				},
+				"choice": {
+					"master": "El último amo terminó aplastado...",
+					"tout": "¡Pero yo ya hago todo aquí!",
+					"colosse": "¿Dónde están los colosos?",
+					"autaf": "¡De acuerdo señora!"
+				}
+			},
+			"kingPeace": {
+				"dialog": {
+					"begin": "Estás en la sala del trono del Rey de los Rokkys, y parece muy ocupado: Se pasa el día apilando cubos...",
+					"gg": "¡Felicitaciones amigo mío!\n\nGracias a ti, la paz ha vuelto a Dinoland.\n\nPor lo que acabas de contarme, los Caushemeshianos aún necesitan de ti.\n\nEllos también merecen la paz. ¡Te lo pido, vé a ayudarles!",
+					"paix": "¿Qué podemos hacer por esos pobres Caushemeshianos? ¿Pedirle a su guardián que haga su trabajo? Por desgracia, ellos no quieren saber nada de nada...",
+					"caushdone": "Felicitaciones amigo mío.\n\n¡Tú lo resuelves todo!\n\nMereces tu título de Maestro.\n\n¡Te deseo una larga y dichosa vida!"
+				},
+				"choice": {
+					"gg": "Contarle toda la historia",
+					"caushdone": "¡Caushemesh está a salvo!",
+					"paix": "Haré todo lo que pueda."
+				}
+			},
+			"sofiaDone": {
+				"dialog": {
+					"done": "Me sorprendes Maestro de Dinos.\n\nNo te imaginaba tan hábil. Serías un buen sirviente...\n\nMe agrada que la gente haga las cosas bien.",
+					"chien": "Ahora que la amenaza de los colosos ha sido eliminada, ¿qué te parece si me traes cosas de Dinovilla?\n\nYa no tengo perfumes y la comida aquí no tiene sabor.",
+					"end": "Cogiendo tu valor con ambas manos, ¡sales del palacio como un rayo! Los colosos y el éter ya no son una amenaza para Dinoland. Pero Caushemesh...",
+					"job": "Qué pesado te pones...\n\nNo quiero este trabajo, nunca lo quise y no me interesa.\n\nCombatir monstruos todo el santo día es muy cansado, y ya no soy un tan joven.\n\nTodo lo que quiero es encontra a mi marido...",
+					"mandra": "... Diablos, hablé más de la cuenta...\n\n¡Pues sí, estoy casada pero el energúmeno de mi esposo se marchó en la noche de bodas!\n\nSoy aventurero decía, un alma libre, ¡pero cuando le encuentre...!",
+					"choc": "No creo que le conozcas, nunca vuelve al mismo lugar y se entretiene huyendo de mí todo el tiempo.\n\nSoy tan desdichada sin él. ¡Para compensar mi soledad, paso mi tiempo haciendo compras!",
+					"obvious": "Si llegas a traérmelo, tal vez considere retomar mi trabajo de guardián.\n\nTe deseo buena suerte, su nombre es... Mandrágora.",
+					"ouch": "De todas las personas, será el más difícil de convencer... Son tal para cual, ambos tienen temperamentos muy difíciles..."
+				},
+				"choice": {
+					"done": "¡Los colosos ya no existen!",
+					"chien": "No gracias...",
+					"job": "Si, ¿por qué no?... pero ¿y el trabajo de guardián?",
+					"end": "Huyes discretamente...",
+					"mandra": "¿Estás casada?",
+					"choc": "¿Quién es el dichoso aventurero? (jaja)",
+					"obvious": "Ya veo...",
+					"ouch": "!..."
 				}
 			},
 			"villeLechton": {
@@ -10743,7 +10832,21 @@
 			}
 		},
 		"caush": {
-			"name": "La era de Caushemesh"
+			"name": "La era de Caushemesh",
+			"colossus": {
+				"arcadu": {
+					"fled": "¡Archelión enano adulto huye malherido! Todavía no está vencido: volverá a aparecer...",
+					"eradicated": "¡Archelión enano adulto ha caído para siempre! Un Coloso menos suelto por Dinoland."
+				},
+				"behemu": {
+					"fled": "¡Behemotin huye malherido! Todavía no está vencido: volverá a aparecer...",
+					"eradicated": "¡Behemotin ha caído para siempre! Un Coloso menos suelto por Dinoland."
+				},
+				"serpe": {
+					"fled": "¡Serpether huye malherido! Todavía no está vencido: volverá a aparecer...",
+					"eradicated": "¡Serpether ha caído para siempre! Un Coloso menos suelto por Dinoland."
+				}
+			}
 		}
 	},
 	"reportModal": {

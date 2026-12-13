@@ -171,6 +171,10 @@ export const monsterIdByKey: Readonly<Record<MonsterKey, MonsterLikeId>> = {
 	crokoc: Monster.CROKOCROC,
 	serpe2: Boss.SERPETHER_2,
 	sofia: Boss.SOFIA,
+	behem2: Boss.BEHEMOUNT,
+	behemu: Boss.BEHEMOTIN,
+	serpe: Boss.SERPETHER,
+	arcadu: Boss.DWARF_ARCHELION,
 	any: Monster.ANY
 };
 

@@ -36,6 +36,22 @@ export const CaushProgression = {
 	FIND_GIRL: 18,
 	GIRL_FOUND: 19,
 	LECHTON_THANKS: 20,
+	/** Cassandra ya tiene su joya; Chrysantina deja pasar. */
+	JEWEL_GIVEN: 21,
+	PALACE_OPEN: 22,
+	PROWLER_BEATEN: 23,
+	SOFIA_MET: 24,
+	/** Las seis misiones de las amazonas. */
+	AMAZON_MISSIONS: 25,
+	/** Complejo de Extracción: el Viejo Égard. */
+	FIND_MASTER: 26,
+	/** El Maestro caído sube el caudal de la bruma: combate contra el Behemotin. */
+	FALLEN_MASTER: 27,
+	/** Tres Colosos sueltos: cada uno que cae suma un paso (28, 29, 30). Ver caushColossus.ts. */
+	HUNT_COLOSSI: 28,
+	COLOSSI_DEFEATED: 31,
+	/** Sofía confiesa que busca a su marido, Mandrágora. */
+	FIND_MANDRAGORE: 32,
 	/** Final de la búsqueda (colección `caush`). */
 	COMPLETED: 44
 } as const;

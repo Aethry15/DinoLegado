@@ -41,15 +41,16 @@ function phases(
 
 function links(
 	dialogKey: string,
-	list: Array<[id: string, target?: string, cond?: string, textId?: string]>
+	list: Array<[id: string, target?: string, cond?: string, textId?: string, confirm?: boolean]>
 ): Record<string, DialogLinkDefinition> {
 	const result: Record<string, DialogLinkDefinition> = {};
-	for (const [id, target, cond, textId] of list) {
+	for (const [id, target, cond, textId, confirm] of list) {
 		result[id] = {
 			id,
 			text: `npc.caush.${dialogKey}.choice.${textId ?? id}`,
 			target: target ?? id,
-			...(cond ? { cond: c(cond) } : {})
+			...(cond ? { cond: c(cond) } : {}),
+			...(confirm ? { confirm: true } : {})
 		};
 	}
 	return result;
@@ -594,8 +595,6 @@ export const caushLechtonThanksDialog = defineDialog({
  * respuestas de Sofía cuando las seis misiones de las amazonas están hechas (caushemesh.xml).
  * - «No tienes nada que la satisfaga» se muestra si no se tiene ninguna de las tres joyas: el
  *   original solo miraba el anillo (`!hasingr(art1)`).
- * - Las opciones de Sofía para romper el límite de nivel y bañar al Dino en éter (pasos 28+) llegan
- *   en la parte 3.
  */
 const CASSANDRE_NAME = `${NAMES}.cassandre`;
 const CHRYSANTHE_NAME = `${NAMES}.chrysanthe`;
@@ -718,7 +717,7 @@ export const caushSofiaDialog = defineDialog({
 	first: 'begin',
 	pnj: pnj('sofia', '1', 'nocare'),
 	phases: phases('sofia', [
-		['begin', ['rah'], FAST],
+		['begin', ['rah', 'niveau', 'ether'], FAST],
 		['rah', ['dsl']],
 		['dsl', ['pardon'], { pnj: SOFIA('silence') }],
 		['pardon', ['rod', 'norod', 'ouille']],
@@ -731,10 +730,23 @@ export const caushSofiaDialog = defineDialog({
 		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['rodeur'], friends: ['sofia'] }] }],
 		['fight_win', ['ouille'], { textId: 'mais', effects: [scenario(23)] }],
 		['ouille', ['pouf'], { name: 'npc.rodeur.name', pnj: PROWLER('stun') }],
-		['pouf', [], { effects: [scenario(24)] }]
+		['pouf', [], { effects: [scenario(24)] }],
+		// 28+ — Sofía rompe el límite del nivel 50 (fx lvlup1) y, después, baña al Dino en éter (fx newski).
+		['niveau', ['yes', 'no'], { pnj: SOFIA('fixe') }],
+		['yes', ['ether'], { pnj: SOFIA('fixe'), effects: [{ type: 'effect', effect: 'lvlup1' }] }],
+		['ether', ['newskill', 'no2'], { pnj: SOFIA('fixe') }],
+		['newskill', [], { pnj: SOFIA('fixe'), effects: [{ type: 'effect', effect: 'newski' }] }],
+		['no', [], { pnj: SOFIA('fixe') }],
+		['no2', [], { pnj: SOFIA('fixe') }]
 	]),
 	links: links('sofia', [
 		['rah'],
+		['niveau', undefined, `!fx(lvlup1)+level(50)+scenario(caush,28+)`],
+		['ether', undefined, `fx(lvlup1)+!fx(newski)+level(50)+scenario(caush,28+)`],
+		['yes', undefined, undefined, undefined, true],
+		['no', undefined, undefined, undefined, true],
+		['newskill', undefined, undefined, undefined, true],
+		['no2', undefined, undefined, undefined, true],
 		['dsl'],
 		['pardon'],
 		['rod', undefined, 'scenario(caush,22)'],
@@ -784,6 +796,143 @@ export const caushSofiaAnswersDialog = defineDialog({
 	inject: [{ dialogId: 'caush_sofia', phaseId: 'begin', linkIds: ['mdone'] }]
 });
 
+/*
+ * Parte 3: pasos 26 a 32. El último maestro de Caushemesh en el Complejo de Extracción, el
+ * Behemotin que lo aplasta, la caza de los tres Colosos y la confesión de Sofía (caushemesh.xml).
+ * - El maestro (`gfx="master"`) no tiene SWF en el original: es un retrato fijo (img/pnj/master.webp),
+ *   así que sus `frame` no cambian la imagen.
+ * - Los pasos 29, 30 y 31 no son diálogo: cada Coloso eliminado suma uno (ver caushColossus.ts).
+ * - El Rey felicita a cualquier Dino: el original lo escondía a los Rocky (`!race(rocky)`), una
+ *   condición que el servidor todavía no evalúa.
+ * - El baño de éter solo pone el estado `newski`: aquí el árbol de habilidades depende de ese
+ *   estado, no de la habilidad marcadora `lvlup` del original.
+ */
+const MASTER: DialogPnj = { image: true, gfx: 'master', frame: '', background: '' };
+const PROWLER_LAB = (frame: string): Partial<DialogPnj> => ({ image: false, gfx: 'rodeur3', frame, background: '4' });
+const PROWLER_TALKS = (frame: string): Partial<DialogPhaseDefinition> => ({
+	name: 'npc.rodeur.name',
+	pnj: PROWLER_LAB(frame)
+});
+
+// 26 → 27 — El Viejo Égard, empapado de éter; el Merodeador descubre que ya no tiene amos.
+export const caushEgardDialog = defineDialog({
+	id: 'caush_egard',
+	place: PlaceEnum.CEXTRA,
+	name: `${NAMES}.egard`,
+	cond: c('scenario(caush,26)'),
+	first: 'begin',
+	pnj: MASTER,
+	phases: phases('egard', [
+		['begin', ['brume'], FAST],
+		['brume', ['bah']],
+		['bah', ['rodeur']],
+		['rodeur', ['arf'], PROWLER_TALKS('fixe')],
+		['arf', ['fou']],
+		['fou', ['ether'], PROWLER_TALKS('susp')],
+		['ether', ['ben']],
+		['ben', ['war'], PROWLER_TALKS('stun')],
+		['war', ['machine'], PROWLER_TALKS('stun')],
+		// En el original esta fase se llama «fight», pero es solo texto: el combate es el del paso 27.
+		['machine', [], { ...FAST, textId: 'fight', effects: [scenario(27)] }]
+	]),
+	links: links('egard', [
+		['brume'],
+		['bah'],
+		['rodeur'],
+		['arf'],
+		['fou'],
+		['ether'],
+		['ben'],
+		['war'],
+		['machine', 'machine', undefined, 'fight']
+	])
+});
+
+// 27 → 28 — El Maestro caído sube el caudal; un Behemotin (behem2, «nodead») lo aplasta todo.
+export const caushFallenMasterDialog = defineDialog({
+	id: 'caush_fallen_master',
+	place: PlaceEnum.CEXTRA,
+	name: `${NAMES}.master`,
+	cond: c('scenario(caush,27)'),
+	first: 'begin',
+	pnj: MASTER,
+	phases: phases('fallenMaster', [
+		['begin', ['stop']],
+		['fight', [], fight(['behem2'])],
+		['fight_win', [], { ...FAST, textId: 'stop', effects: [scenario(28)] }]
+	]),
+	links: links('fallenMaster', [['stop', 'fight']])
+});
+
+// 28 a 31 — Sofía manda cazar a los tres Colosos y dice dónde están.
+export const caushSofiaColossiDialog = defineDialog({
+	id: 'caush_sofia_colossi',
+	place: PlaceEnum.CPYRA2,
+	name: SOFIA_NAME,
+	cond: c('scenario(caush,28+)+scenario(caush,31-)'),
+	pnj: pnj('sofia', '1', 'fixe'),
+	// Las fases inyectadas no heredan el retrato de este diálogo: cada una lleva el suyo.
+	phases: phases('sofiaColossi', [
+		['master', ['tout'], { pnj: SOFIA('fixe') }],
+		['tout', ['colosse'], { pnj: SOFIA('silence'), effects: [{ type: 'tag', name: 'jump' }] }],
+		['colosse', ['autaf'], { pnj: SOFIA('fixe') }],
+		['autaf', [], { ...FAST, pnj: SOFIA('fixe') }]
+	]),
+	links: links('sofiaColossi', [['master'], ['tout'], ['colosse', undefined, 'tag(jump)'], ['autaf']]),
+	inject: [{ dialogId: 'caush_sofia', phaseId: 'begin', linkIds: ['master', 'colosse'] }]
+});
+
+// 31+ — El Rey de los Rokkys felicita al Dino (y, con Caushemesh a salvo, otra vez).
+export const caushKingPeaceDialog = defineDialog({
+	id: 'caush_king_peace',
+	place: PlaceEnum.CITADELLE_DU_ROI,
+	name: KING_NAME,
+	cond: c('scenario(caush,31+)'),
+	first: 'begin',
+	pnj: KING,
+	phases: phases('kingPeace', [
+		['begin', ['gg', 'caushdone'], FAST],
+		['gg', ['paix']],
+		['paix', [], FAST],
+		['caushdone', []]
+	]),
+	links: links('kingPeace', [
+		['gg', undefined, 'scenario(caush,42-)'],
+		['caushdone', undefined, 'scenario(caush,43+)'],
+		['paix']
+	])
+});
+
+// 31 → 32 — Sin Colosos, Sofía confiesa que busca a su marido: Mandrágora (hace falta la colección `quetzu`).
+export const caushSofiaDoneDialog = defineDialog({
+	id: 'caush_sofia_done',
+	place: PlaceEnum.CPYRA2,
+	name: SOFIA_NAME,
+	cond: c('scenario(caush,31)'),
+	pnj: pnj('sofia', '1', 'fixe'),
+	phases: phases('sofiaDone', [
+		['done', ['chien'], { pnj: SOFIA('fixe') }],
+		['chien', ['job', 'end'], { pnj: SOFIA('fixe') }],
+		['end', [], { ...FAST, pnj: SOFIA('fixe') }],
+		['job', ['mandra'], { pnj: SOFIA('fixe') }],
+		['mandra', ['choc'], { pnj: SOFIA('fixe') }],
+		['choc', ['obvious'], { pnj: SOFIA('fixe') }],
+		['obvious', ['ouch'], { pnj: SOFIA('fixe') }],
+		['ouch', [], { ...FAST, pnj: SOFIA('fixe'), effects: [scenario(32)] }]
+	]),
+	links: links('sofiaDone', [
+		['done'],
+		['chien'],
+		['job', undefined, 'collec(quetzu)'],
+		['end'],
+		['mandra'],
+		['choc'],
+		['obvious'],
+		['ouch']
+	]),
+	inject: [{ dialogId: 'caush_sofia', phaseId: 'begin', linkIds: ['done'] }]
+});
+
 export const caushDialogs = [
 	caushKingFogDialog,
 	caushSteppesFogDialog,
@@ -821,5 +970,10 @@ export const caushDialogs = [
 	caushChrysantheAfterDialog,
 	caushCassandreAfterDialog,
 	caushSofiaDialog,
-	caushSofiaAnswersDialog
+	caushSofiaAnswersDialog,
+	caushEgardDialog,
+	caushFallenMasterDialog,
+	caushSofiaColossiDialog,
+	caushKingPeaceDialog,
+	caushSofiaDoneDialog
 ];

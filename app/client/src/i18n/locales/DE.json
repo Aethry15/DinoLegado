@@ -3901,7 +3901,11 @@
 			"groule": "Groulem",
 			"chima": "Chimcheree",
 			"serpe2": "Serpether",
-			"sofia": "Sofia"
+			"sofia": "Sofia",
+			"behem2": "Behemot",
+			"behemu": "Behemotin",
+			"serpe": "Serpether",
+			"arcadu": "Adult Dwarf Archelion"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -7581,7 +7585,9 @@
 				"agathe": "Crousti Chocotte",
 				"cassandre": "Cassandra",
 				"chrysanthe": "Chrysanth",
-				"sofia": "Sofia"
+				"sofia": "Sofia",
+				"egard": "Verwirrter Greis",
+				"master": "Gefallener Meister"
 			},
 			"kingFog": {
 				"dialog": {
@@ -7953,6 +7959,89 @@
 					"ether": "The dark world?",
 					"palais": "And this palace?",
 					"avant": "Great!"
+				}
+			},
+			"egard": {
+				"dialog": {
+					"begin": "A strange person with spiky hair is facing you. He seems blissfully vacant, no emotion showing on his face. His transparent gaze gives you goosebumps. Who could this old man be...",
+					"brume": "Bahhhh, buh.... bee bo boo.",
+					"bah": "BAAAhhhhh!\n\nHAHAHAHA, paf, CRASH!",
+					"rodeur": "Master! Master!\n\nI've finally found you!\n\nAre you alone? Where are the other Eminencies?",
+					"arf": "AAAAAHHHHH!",
+					"fou": "Wandering eyes, loss of speech, mumbling gobbledygook...\n\nDon't tell me you've been exposed to pure ether!",
+					"ether": "BRAAAAAK!",
+					"ben": "Ingested might be more appropriate...\n\nWhat are you doing now?\n\n...You're using the extraction machine to vaporize the ether and spread it to Dinoland as a fog?\n\nWow, even as a lunatic, you still have that mischievous side...\n\nThat said, I'm not sure that many people will be happy with your work over there...",
+					"war": "OK, what am I supposed to do now? I imagine you're the only survivor? To whom should I submit my report...\n\nBut... One minute... If there is nobody to submit my report too... that must mean that I'm free!\n\nMy mission is over, and I'll never have my masters on my back again!\n\nAwesome, I'm going back to Dinotown, find me a little place by the sea, it's going to be perfect!\n\nYouhouuu!",
+					"fight": "The Caushemesh master returns to the machine and increases the output of ether clouds! He must be stopped!"
+				},
+				"choice": {
+					"brume": "Sir?",
+					"bah": "Sorry, what?",
+					"rodeur": "But he's completely insane!",
+					"arf": "...",
+					"fou": "...So yeah...",
+					"ether": "During the explosion maybe?",
+					"ben": "We're not out the woods yet...",
+					"war": "We must stop it!",
+					"fight": "At least someone's happy..."
+				}
+			},
+			"fallenMaster": {
+				"dialog": {
+					"begin": "GNAGNAGNAGNA!\n\nHuhu, Big Brak!\n\nBIIIIG BRAAAAK!",
+					"stop": "You have managed to survive the monster's attack. Unfortunately, the master wasn't so lucky. He was crushed in one blow, along with his machine. It's sad, but at least he won't do any harm to anyone else..."
+				},
+				"choice": {
+					"stop": "What is a brak? euh... HAAAAAA!"
+				}
+			},
+			"sofiaColossi": {
+				"dialog": {
+					"master": "Haha, good riddance...\n\nHowever, I'm not going to congratulate you, as you made another Colossus flee Caushemesh...\n\nYou probably want to make amends for your stupidity!",
+					"tout": "SILENCE!\n\nI command you to track down the 3 colossi who have escaped to Dinoland.\n\nNow! Do it!",
+					"colosse": "Clearly you can't do anything on your own!\n\nThe Serpether feeds on the ether, which you could probably have guessed on your own, which means it must remain on Caushemesh.\n\nThe Behemonk was just seen fleeing in the direction of the Steppes, you'll probably find it there.\n\nLas but not least, the Archlion must have gone back to its roots, if you know the world in which you live well, you'll know what i'm talking about...\n\nNow go! Finish your mission!\n\nAnd leave me in peace...",
+					"autaf": "You set out in the search for the colossi, you'll need a lot of patience to defeat them. They're hard to find and they never stay in the same place for long..."
+				},
+				"choice": {
+					"master": "The last master was crushed in the end...",
+					"tout": "But I already do everything around here!",
+					"colosse": "Where are the colossi?",
+					"autaf": "As you wish, madame!"
+				}
+			},
+			"kingPeace": {
+				"dialog": {
+					"begin": "You are in the King of the Rockies' throne room, he seems very busy with the task at hand: piling small cubes on top of one another...",
+					"gg": "Congratulations my dear friend!\n\nThanks to you, peace has been restored to Dinoland.\n\nBut after what you've just told me, the Caushemeshiens still nees your help.\n\nThey, too, have the right to peace. I ask you to go to their aid!",
+					"paix": "We have to take care of the poor Caushemeshiens, what can we do to help them... maybe ask the guardian to do his job? Unfortunately she doesn't want to hear it...",
+					"caushdone": "Congratulations my friend.\n\nYou clearly just solve any and all problems around you!\n\nYou definitely deserve the title of dinoz master!\n\nI wish you a long and happy adventure!"
+				},
+				"choice": {
+					"gg": "Tell him the whole story",
+					"caushdone": "Caushemesh is saved!",
+					"paix": "I'll do my best."
+				}
+			},
+			"sofiaDone": {
+				"dialog": {
+					"done": "You surprise me, young dinoz master\n\nI didn't think you were that capable. You'd make a good servant...\n\nI like to have competent people working for me.",
+					"chien": "Now the threat from the Colossi has passed, what would you say to bringing me back some bits and pieces from Dinotown?\n\nI have no perfume left and the food here is bland.",
+					"end": "Plucking up your courage, you get out of the castle as quickly as you can! The Colossi and the ether fog no longer threaten Dinoland. Would it however be fair to say that everything is well in Caushemesh...",
+					"job": "You're bored then...\n\nI don't want to do this job, I never wanted to do it - it has never interested me.\n\nFighting monsters all day long is really tiring, and I'm not as young as I used to be.\n\nAll I want to do is to find my husband...",
+					"mandra": "... Dammit, I've said too much...\n\nYes, ok then, I'm married but the wretched individual abandoned me on our wedding day to go adventuring!\n\nWhen I catch up with him he's going to have a rough time of it!",
+					"choc": "You won't know him, he's never in the same place twice, he's been hiding from me for a long time.\n\nI'm so unhappy without him. I have to spend all my money to make up for the lack of affection!",
+					"obvious": "If you manage to find him and bring his butt back here, I'd maybe consider carrying out my duties as guardian.\n\nI wish you good luck with finding him, he's called Mandragore.",
+					"ouch": "of all the people it could have been, he'll be the toughest to convince... It could be said that they're right for each other, they're both tough characters..."
+				},
+				"choice": {
+					"done": "The Colossi are no more!",
+					"chien": "Ermm no thanks...",
+					"job": "If you wish, but... what about your guardian job?",
+					"end": "Sneak out discretely...",
+					"mandra": "You're married?",
+					"choc": "Who is the lucky devil? (haha)",
+					"obvious": "So I see...",
+					"ouch": "!..."
 				}
 			},
 			"villeLechton": {
@@ -10476,7 +10565,21 @@
 			}
 		},
 		"caush": {
-			"name": "Die Ära von Caushemesh"
+			"name": "Die Ära von Caushemesh",
+			"colossus": {
+				"arcadu": {
+					"fled": "Adult Dwarf Archelion flieht schwer verwundet! Noch ist er nicht besiegt: Er kommt wieder...",
+					"eradicated": "Adult Dwarf Archelion ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
+				},
+				"behemu": {
+					"fled": "Behemotin flieht schwer verwundet! Noch ist er nicht besiegt: Er kommt wieder...",
+					"eradicated": "Behemotin ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
+				},
+				"serpe": {
+					"fled": "Serpether flieht schwer verwundet! Noch ist er nicht besiegt: Er kommt wieder...",
+					"eradicated": "Serpether ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
+				}
+			}
 		}
 	},
 	"reportModal": {
