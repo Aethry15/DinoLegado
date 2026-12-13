@@ -207,7 +207,8 @@ export async function updateClanLangs(req: FastifyRequest, reply: FastifyReply) 
 
 		const updatedClan = await prisma.clan.update({
 			where: { id: clanId },
-			data: { langs: languages }
+			data: { langs: languages },
+			select: { langs: true }
 		});
 		return reply.send({
 			success: true,
@@ -418,6 +419,16 @@ export async function updateClanName(req: FastifyRequest, reply: FastifyReply) {
 			},
 			data: {
 				name: body.name
+			},
+			// Never the banner or the home image: the answer would carry both pictures for nothing.
+			select: {
+				id: true,
+				name: true,
+				treasureValue: true,
+				creationDate: true,
+				leaderId: true,
+				langs: true,
+				homeImageUpdatedAt: true
 			}
 		});
 
