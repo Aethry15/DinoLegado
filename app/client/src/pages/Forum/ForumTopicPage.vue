@@ -37,10 +37,12 @@
 						</DZButton>
 					</div>
 					<div
-						v-if="playerModeration && !result.topic.isClosed"
+						v-if="playerModeration && (!result.topic.isClosed || result.topic.messageCount < maxMessages)"
 						class="forum-toolbar__group forum-toolbar__group--moderation"
 					>
-						<DZButton @click="closeAsPlayerModerator">{{ $t('forum.actions.close') }}</DZButton>
+						<DZButton @click="togglePlayerClosed">
+							{{ result.topic.isClosed ? $t('forum.actions.reopen') : $t('forum.actions.close') }}
+						</DZButton>
 					</div>
 				</div>
 				<section v-if="legacyModeration && moderationHistoryVisible" class="forum-moderation-history">
@@ -727,10 +729,13 @@ async function toggleClosed(): Promise<void> {
 	result.value.topic.isClosed = !result.value.topic.isClosed;
 }
 
-async function closeAsPlayerModerator(): Promise<void> {
-	if (!playerModeration.value || !result.value || result.value.topic.isClosed) return;
+async function togglePlayerClosed(): Promise<void> {
+	if (!playerModeration.value || !result.value) return;
+	const { isClosed, messageCount } = result.value.topic;
+	if (isClosed && messageCount >= maxMessages) return;
 	try {
-		await ForumService.closeAsPlayerModerator(topicId());
+		if (isClosed) await ForumService.reopenAsPlayerModerator(topicId());
+		else await ForumService.closeAsPlayerModerator(topicId());
 		await load();
 	} catch {
 		error.value = t('forum.errors.moderateMessage');

@@ -1,0 +1,64 @@
+import { expect, it } from 'vitest';
+import { forumRoutes } from '../../src/Forum/Routes/forum.routes.js';
+import { prisma } from '../../src/prisma.js';
+import buildServer from '../../src/server.js';
+import { assertTestDatabase } from '../helpers/assert-test-database.js';
+import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
+
+it('reopens manual closures only within the current player scope', async () => {
+	await assertTestDatabase();
+	const server = await buildServer({ startBackgroundJobs: false });
+	let installed = false;
+	try {
+		server.register(forumRoutes, { prefix: '/qa/forum', playerModeration: true });
+		await server.ready();
+		const admin = await createTestUser({ name: 'QA' + crypto.randomUUID().replaceAll('-', '').slice(0, 12) }),
+			mod = await createTestUser({ name: 'QA' + crypto.randomUUID().replaceAll('-', '').slice(0, 12) }),
+			player = await createTestUser({ name: 'QA' + crypto.randomUUID().replaceAll('-', '').slice(0, 12) });
+		const [a, m, p] = await Promise.all([admin, mod, player].map(u => createFixturePlayerSession(u.id)));
+		const topic = (title: string, category: 'GAME' | 'CLANS' = 'GAME', messageCount = 2) =>
+			prisma.forumTopic.create({ data: { category, title, authorName: player.name, isClosed: true, messageCount } });
+		const own = await topic('[ES] Prueba'),
+			other = await topic('[FR] Test'),
+			clan = await topic('[ES] Clan', 'CLANS'),
+			full = await topic('[ES] Completo', 'GAME', 500);
+		// Stand-in for the external permissions schema in a disposable test database only.
+		await prisma.$transaction(async tx => {
+			await tx.$executeRaw`CREATE TABLE qa_reopen_scope (player uuid PRIMARY KEY, administrator boolean)`;
+			await tx.$executeRaw`INSERT INTO qa_reopen_scope VALUES (${admin.id}::uuid,true),(${mod.id}::uuid,false)`;
+			await tx.$executeRaw`CREATE FUNCTION public.player_forum_can_moderate(uuid,integer) RETURNS boolean LANGUAGE sql STABLE AS $$
+ SELECT EXISTS(SELECT FROM public.forum_topic t JOIN qa_reopen_scope s ON s.player=$1 WHERE t.id=$2 AND (s.administrator OR (t.category='GAME' AND t.title LIKE '[ES] %'))) $$`;
+		});
+		installed = true;
+		const open = (id: number, cookie?: string) =>
+			server.inject({
+				method: 'POST',
+				url: '/qa/forum/topics/' + id + '/player-moderation/reopen',
+				headers: cookie ? { cookie } : {}
+			});
+		const read = (id: number) => prisma.forumTopic.findUniqueOrThrow({ where: { id } });
+		expect((await open(own.id)).statusCode).toBe(401);
+		expect((await open(own.id, p)).statusCode).toBe(403);
+		expect((await open(other.id, m)).statusCode).toBe(403);
+		expect((await open(clan.id, m)).statusCode).toBe(403);
+		expect((await read(clan.id)).isClosed).toBe(true);
+		expect((await open(full.id, a)).statusCode).toBe(409);
+		expect((await read(full.id)).isClosed).toBe(true);
+		expect((await open(other.id, a)).statusCode).toBe(200);
+		expect((await read(other.id)).isClosed).toBe(false);
+		const responses = await Promise.all([open(own.id, m), open(own.id, m)]);
+		expect(responses.map(r => r.statusCode)).toEqual([200, 200]);
+		expect(await read(own.id)).toMatchObject({ ...own, updatedAt: expect.any(Date), isClosed: false });
+		await prisma.forumTopic.update({ where: { id: own.id }, data: { isClosed: true } });
+		await prisma.$executeRaw`DELETE FROM qa_reopen_scope WHERE player=${mod.id}::uuid`;
+		expect((await open(own.id, m)).statusCode).toBe(403);
+		expect((await read(own.id)).isClosed).toBe(true);
+	} finally {
+		if (installed) {
+			await prisma.$executeRaw`DROP FUNCTION public.player_forum_can_moderate(uuid,integer)`;
+			await prisma.$executeRaw`DROP TABLE qa_reopen_scope`;
+		}
+		await server.close();
+	}
+}, 45000);

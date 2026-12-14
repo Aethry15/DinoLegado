@@ -26,6 +26,7 @@ import {
 	listForumTopicsHandler,
 	markForumTopicReadHandler,
 	moderateMessageAsPlayerHandler,
+	reopenTopicAsPlayerHandler,
 	searchForumTopicsHandler,
 	toggleForumFavoriteHandler,
 	toggleForumSubscriptionHandler,
@@ -41,6 +42,11 @@ export async function forumRoutes(app: FastifyInstance, { playerModeration }: { 
 			'/topics/:topicId/player-moderation/close',
 			{ preHandler: [app.authenticate], schema: { params: forumTopicParamSchema } },
 			closeTopicAsPlayerHandler
+		);
+		app.post(
+			'/topics/:topicId/player-moderation/reopen',
+			{ preHandler: [app.authenticate], schema: { params: forumTopicParamSchema } },
+			reopenTopicAsPlayerHandler
 		);
 		app.post(
 			'/topics/:topicId/messages/:messageId/player-moderation/delete',

@@ -268,15 +268,31 @@ export const forumService = {
 		`;
 		return matches.map(match => match.playerId);
 	},
-	async playerCanModerate(userId: string, topicId: number) {
-		const [status] = await prisma.$queryRaw<{ installed: boolean }[]>`
+	async playerCanModerate(userId: string, topicId: number, db: Prisma.TransactionClient = prisma) {
+		const [status] = await db.$queryRaw<{ installed: boolean }[]>`
 			SELECT to_regprocedure('public.player_forum_can_moderate(uuid,integer)') IS NOT NULL AS installed
 		`;
 		if (!status?.installed) return false;
-		const [result] = await prisma.$queryRaw<{ allowed: boolean }[]>`
+		const [result] = await db.$queryRaw<{ allowed: boolean }[]>`
 			SELECT public.player_forum_can_moderate(${userId}::uuid, ${topicId}::integer) AS allowed
 		`;
 		return result?.allowed === true;
+	},
+	async reopenAsPlayer(userId: string, topicId: number) {
+		return prisma.$transaction(async tx => {
+			// Lock the topic before checking permissions so a category change cannot race the decision.
+			const [topic] = await tx.$queryRaw<{ isClosed: boolean; messageCount: number }[]>`
+				SELECT "isClosed", "messageCount" FROM public.forum_topic WHERE id = ${topicId} FOR UPDATE
+			`;
+			if (!topic || !(await this.playerCanModerate(userId, topicId, tx))) {
+				throw forumError('forum.message.forbidden', 403);
+			}
+			if (topic.messageCount >= FORUM_MAX_MESSAGES) throw forumError('forum.topic.full', 409);
+			if (topic.isClosed) {
+				await tx.forumTopic.update({ where: { id: topicId }, data: { isClosed: false } });
+			}
+			return { success: true as const };
+		});
 	},
 	async moderateAsPlayer(userId: string, topicId: number, messageId: number | null) {
 		if (!(await this.playerCanModerate(userId, topicId))) throw forumError('forum.message.forbidden', 403);

@@ -78,6 +78,9 @@ export const ForumService = {
 			isClosed
 		});
 	},
+	reopenAsPlayerModerator(topicId: number): Promise<{ success: true }> {
+		return api.post<{ success: true }>(`/forum/topics/${topicId}/player-moderation/reopen`);
+	},
 	closeAsPlayerModerator(topicId: number): Promise<{ success: true }> {
 		return api.post<{ success: true }>(`/forum/topics/${topicId}/player-moderation/close`);
 	},
