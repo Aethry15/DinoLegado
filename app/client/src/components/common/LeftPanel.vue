@@ -198,7 +198,9 @@ export default defineComponent({
 			if (place === 'marais' && !(today === 1 || today === 2 || today === 5)) {
 				return new URL(`/src/assets/place/marais_fog.webp`, import.meta.url).toString();
 			}
-			return new URL(`/src/assets/place/${place}.webp`, import.meta.url).toString();
+			// El taller destruido de Broc no tiene ilustración propia: usa la del taller.
+			const image = place === 'chbro2' ? 'broc' : place;
+			return new URL(`/src/assets/place/${image}.webp`, import.meta.url).toString();
 		}
 	}
 });

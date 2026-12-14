@@ -1324,6 +1324,18 @@ export const placeList: Array<PlaceDisplayed> = [
 		xFactor: 10,
 		yFactor: 10
 	},
+	// Taller de Broc destruido (nimba2, pasos 38 a 49): mismo punto del mapa que el taller normal.
+	{
+		placeId: 123,
+		name: 'chbro2',
+		posLeft: 259,
+		posTop: 219,
+		icon: PlaceIcon.DEFAULT,
+		map: MapZone.ILES,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 10
+	},
 	// Ciudad de Caushemesh: posiciones e iconos del original (fr/map.xml, inf="x:y:icono"), menos 8 px como el resto.
 	...(
 		[
