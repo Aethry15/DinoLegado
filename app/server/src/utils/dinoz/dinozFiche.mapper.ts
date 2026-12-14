@@ -1,15 +1,17 @@
+import { isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { Condition } from '@dinorpg/core/models/conditions/conditions.js';
 import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/defaultConditionKeyMaps.js';
-import { isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozFiche, DinozFicheLite, DinozPublicFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DinozRestInfos } from '@dinorpg/core/models/dinoz/dinozRest.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { DinozCurrentMission } from '@dinorpg/core/models/missions/missionCurrent.js';
 import { getClinicDisplayPlaceId } from '@dinorpg/core/models/place/clinicPlace.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
+import { getZoneMapImage } from '@dinorpg/core/models/place/zoneMapImage.js';
 import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { evalCondition } from '@dinorpg/core/models/utils/conditions/evalConditions.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -38,6 +40,14 @@ type Config = {
 	dinoz: {
 		maxLevel: number;
 	};
+};
+
+/** Solo se envía cuando la zona usa otra imagen por lo que construyó el clan (la Torre de Karinbao). */
+const zoneMapImageField = (placeId: number, completedClanActionKeys: readonly string[]) => {
+	const map = placeListv2[placeId as PlaceEnum]?.map;
+	if (!map) return {};
+	const image = getZoneMapImage(map, completedClanActionKeys);
+	return image === map ? {} : { mapImage: image };
 };
 
 export type UserForDinozFiche = Parameters<typeof toDinozFiche>[0];
@@ -115,6 +125,7 @@ export const toDinozFiche = (
 		race: getRace(dinoz.raceId),
 		placeId: dinoz.placeId,
 		displayPlaceId: getClinicDisplayPlaceId(dinoz.placeId, completedClanActionKeys),
+		...zoneMapImageField(dinoz.placeId, completedClanActionKeys),
 		items: dinoz.items?.map(item => item.itemId),
 		lockedMagicItems: dinoz.items
 			?.filter(item => {
