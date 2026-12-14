@@ -1152,7 +1152,8 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.GRIZORG,
 		boss: true,
 		name: 'grizor',
-		level: 80,
+		// DinoLegado: bajado a nivel 50 en proporción (antes nivel 80, 700 PV, +65 / +90).
+		level: 50,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1160,10 +1161,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 65,
-		bonus_defense: 90,
+		bonus_attack: 40,
+		bonus_defense: 56,
 		resilience: 0,
-		hp: 700,
+		hp: 440,
 		xp: 0,
 		gold: 0,
 		odds: 100,
@@ -1206,7 +1207,8 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.MUTATED_GRIZORG,
 		boss: true,
 		name: 'grizo2',
-		level: 90,
+		// DinoLegado: bajado a nivel 50 en proporción (antes nivel 90, 1200 PV, +120 / +150).
+		level: 50,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1214,10 +1216,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 120,
-		bonus_defense: 150,
+		bonus_attack: 67,
+		bonus_defense: 83,
 		resilience: 0,
-		hp: 1200,
+		hp: 670,
 		xp: 0,
 		gold: 0,
 		odds: 100,
@@ -1232,7 +1234,8 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.ULTIMATE_GRIZORG,
 		boss: true,
 		name: 'grizo3',
-		level: 99,
+		// DinoLegado: bajado a nivel 50 en proporción (antes nivel 99, 1800 PV, +150 / +150).
+		level: 50,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1240,10 +1243,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 150,
-		bonus_defense: 150,
+		bonus_attack: 76,
+		bonus_defense: 76,
 		resilience: 0,
-		hp: 1800,
+		hp: 910,
 		xp: 0,
 		gold: 0,
 		odds: 100,
