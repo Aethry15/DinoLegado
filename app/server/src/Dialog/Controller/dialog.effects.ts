@@ -37,6 +37,7 @@ import {
 	URMA_EGG_PURCHASE_LIMIT
 } from '../../Events/Service/easterUrma.service.js';
 import { unlockDoubleSkills } from '../../Level/Controller/unlockDoubleSkills.controller.js';
+import { unlockSkillsFrom } from '../../Level/Controller/unlockSkillsFrom.controller.js';
 import { unlockDinozMission } from '../../Mission/Controller/mission.progress.js';
 import {
 	incrementUserScenarioProgression,
@@ -748,6 +749,10 @@ async function applyDialogEffect(
 			await addSkillToDinoz(context.dinoz.id, effect.skillid, true, tx);
 			if (effect.skillid === skillList[Skill.COMPETENCE_DOUBLE].id) {
 				await unlockDoubleSkills(context.dinoz.id, tx);
+			}
+			// Invocador (NPC de cada raza): su invocación queda desbloqueada si ya tiene las otras competencias.
+			if (effect.skillid === skillList[Skill.INVOCATEUR].id) {
+				await unlockSkillsFrom(context.dinoz.id, effect.skillid, tx);
 			}
 			return;
 		case 'startConcentration':

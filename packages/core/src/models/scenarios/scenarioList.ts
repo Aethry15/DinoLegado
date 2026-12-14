@@ -2,6 +2,7 @@ import { caushScenario } from './data/caushScenario.js';
 import { clinicScenario } from './data/clinicScenario.js';
 import { dojoScenario } from './data/dojoScenario.js';
 import { introScenario } from './data/introScenario.js';
+import { invocScenario } from './data/invocScenario.js';
 import { jeromeTraderScenario } from './data/jeromeTraderScenario.js';
 import { kabukiEggScenario, kabukiScenario } from './data/kabukiScenario.js';
 import { magnetiteScenario } from './data/magnetiteScenario.js';
@@ -24,7 +25,8 @@ export const scenarioList = {
 	mbegin: mbeginScenario,
 	clinik: clinicScenario,
 	nimbao: nimbaoScenario,
-	caush: caushScenario
+	caush: caushScenario,
+	invoc: invocScenario
 } as const;
 
 export type ScenarioKey = keyof typeof scenarioList;

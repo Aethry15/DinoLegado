@@ -1,4 +1,5 @@
 import { CompareMode, Condition, MissionConditionStatus } from '@dinorpg/core/models/conditions/conditions.js';
+import { matchesRaceCondition } from '@dinorpg/core/models/conditions/raceConditionKeys.js';
 import { dinozStatusIdByKey } from '@dinorpg/core/models/dinoz/statusKeyMap.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
@@ -175,12 +176,13 @@ export function checkDialogCondition(condition: Condition | null | undefined, co
 		}
 		case 'event':
 			return context.world.activeEvents.has(condition.key.toUpperCase());
+		case 'race':
+			return matchesRaceCondition(condition.key, context.dinoz.raceId);
 		case 'date':
 		case 'day':
 		case 'caushrock':
 		case 'canfight':
 		case 'gvar':
-		case 'race':
 		case 'dungeon':
 		case 'friend':
 		case 'promo':

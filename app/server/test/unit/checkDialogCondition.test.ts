@@ -1,6 +1,7 @@
 import type { Condition } from '@dinorpg/core/models/conditions/conditions.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { Ingredient, ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
@@ -51,6 +52,7 @@ function createContext(): DialogContext {
 			id: 1,
 			userId: 'user-1',
 			placeId: PlaceEnum.DINOVILLE,
+			raceId: RaceEnum.CASTIVORE,
 			level: 12,
 			life: 80,
 			maxLife: 100,
@@ -575,13 +577,23 @@ describe('checkDialogCondition', () => {
 		).toBe(false);
 	});
 
+	it('evaluates race conditions with Motion Twin keys and full race names', () => {
+		const context = createContext();
+		expect(check(context, parseCondition('race(casti)'))).toBe(true);
+		expect(check(context, parseCondition('race(castivore)'))).toBe(true);
+		expect(check(context, parseCondition('race(moueffe)'))).toBe(false);
+		expect(() => check(context, parseCondition('race(nada)'))).toThrow('Unknown race key "nada"');
+	});
+
 	it('throws explicitly for unsupported dialog conditions', () => {
 		const context = createContext();
 		expect(() =>
 			check(context, {
-				type: 'race',
-				key: 'moueffe'
+				type: 'gvar',
+				key: 'anything',
+				value: 1,
+				compare: 'gte'
 			})
-		).toThrow('Dialog condition "race" is not implemented yet');
+		).toThrow('Dialog condition "gvar" is not implemented yet');
 	});
 });
