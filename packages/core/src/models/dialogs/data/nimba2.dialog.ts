@@ -255,9 +255,10 @@ export const nimba2FuegoMeetDialog = defineDialog({
 		['affaire', ['haha', 'yes']],
 		['haha', ['ouch']],
 		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['gang1', 'gang2', 'gang3'], friends: [] }] }],
-		['fight_win', ['battle'], { textId: 'ouch' }],
+		// El avance va en fight_win: se guarda al ganar aunque el Dino caiga o se cierre la conversación.
+		['fight_win', ['battle'], { textId: 'ouch', effects: [scenario(8)] }],
 		['battle', ['ok']],
-		['ok', [], { ...FAST, pnj: { frame: 'stop' }, effects: [scenario(8)] }]
+		['ok', [], { ...FAST, pnj: { frame: 'stop' } }]
 	]),
 	links: links('fuegoMeet', [
 		['don'],
@@ -441,20 +442,13 @@ export const nimba2FuegoCaughtDialog = defineDialog({
 	phases: phases('fuegoCaught', [
 		['begin', ['hm'], { ...FAST, pnj: { frame: 'stop' } }],
 		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['gang4'], friends: [] }] }],
-		['fight_win', ['livre'], { textId: 'hm' }],
+		// El avance va en fight_win: se guarda al ganar aunque el Dino caiga o se cierre la conversación.
+		// El original también ponía uvar dicarb:1; los diálogos que lo miran (boulo, etre, saul, palmier, pin)
+		// usarán la condición collec(dicarb), que dice lo mismo: ya sabes leer el arborisiano.
+		['fight_win', ['livre'], { textId: 'hm', effects: [scenario(21), { type: 'collection', collection: 'dicarb' }] }],
 		['livre', ['first']],
 		['first', ['cool']],
-		[
-			'cool',
-			[],
-			{
-				...FAST,
-				pnj: { frame: 'out' },
-				// El original también ponía uvar dicarb:1; los diálogos que lo miran (boulo, etre, saul, palmier, pin)
-				// usarán la condición collec(dicarb), que dice lo mismo: ya sabes leer el arborisiano.
-				effects: [scenario(21), { type: 'collection', collection: 'dicarb' }]
-			}
-		]
+		['cool', [], { ...FAST, pnj: { frame: 'out' } }]
 	]),
 	links: links('fuegoCaught', [['hm', 'fight'], ['livre'], ['first'], ['cool']])
 });
@@ -1070,8 +1064,18 @@ export const nimba2MorgSummitDialog = defineDialog({
 		['begin', ['last'], { pnj: { frame: 'parti' } }],
 		['last', ['fight']],
 		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg2'], friends: [] }] }],
-		['fight_win', ['adieu'], { textId: 'garde', name: `${NAMES}.morg`, pnj: { frame: 'hurt', gfx: 'morg_hurt' } }],
-		['adieu', [], { ...FAST, pnj: { frame: 'parti' }, effects: [scenario(47)] }]
+		// El avance va en fight_win: se guarda al ganar aunque el Dino caiga o se cierre la conversación.
+		[
+			'fight_win',
+			['adieu'],
+			{
+				textId: 'garde',
+				name: `${NAMES}.morg`,
+				pnj: { frame: 'hurt', gfx: 'morg_hurt' },
+				effects: [scenario(47)]
+			}
+		],
+		['adieu', [], { ...FAST, pnj: { frame: 'parti' } }]
 	]),
 	links: links('morgSummit', [['last'], ['fight', 'fight', undefined, 'garde'], ['adieu']])
 });
@@ -1079,6 +1083,10 @@ export const nimba2MorgSummitDialog = defineDialog({
 // 47 — Infiltración del palacio (`sneakk`, nivel 11): lleva ante Grizorg (paso 48).
 
 // 48 — Grizorg, y luego Grizorg transmutado con Mandrágora como aliado.
+// Los dos combates van en la misma conversación y el paso 49 llega al ganar el segundo. Para no repetir
+// el primero si el Dino cae en el segundo, la victoria queda en la etiqueta de la cuenta `grizor1` y,
+// al volver a hablarle, Grizorg pasa directo a la llegada de Mandrágora.
+export const GRIZORG_FIRST_WIN_TAG = 'grizor1';
 export const nimba2GrizorgFinalDialog = defineDialog({
 	id: 'nimba2_grizorg_final',
 	place: PlaceEnum.PALAIS_DE_L_ARCHIDOROGON,
@@ -1087,10 +1095,10 @@ export const nimba2GrizorgFinalDialog = defineDialog({
 	first: 'begin',
 	pnj: GRIZORG,
 	phases: phases('grizorgFinal', [
-		['begin', ['mandra']],
+		['begin', ['mandra', 'duel2']],
 		['mandra', ['fight'], { name: `${NAMES}.pistache`, pnj: PISTACHE_AT('6') }],
 		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizor'], friends: [] }] }],
-		['fight_win', ['duel2'], { textId: 'battle' }],
+		['fight_win', ['duel2'], { textId: 'battle', effects: [{ type: 'tag', name: GRIZORG_FIRST_WIN_TAG }] }],
 		['duel2', ['combat'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
 		// En el original, Mandrágora se une como escolta (friend="mandra") solo durante este combate.
 		['combat', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizo2'], friends: ['mandra'] }] }],
@@ -1102,14 +1110,14 @@ export const nimba2GrizorgFinalDialog = defineDialog({
 				textId: 'duel3',
 				name: `${NAMES}.grizorg`,
 				pnj: { frame: 'hurt', gfx: 'grizorg_hurt' },
-				effects: [scenario(49)]
+				effects: [{ type: 'removeTag', name: GRIZORG_FIRST_WIN_TAG }, scenario(49)]
 			}
 		]
 	]),
 	links: links('grizorgFinal', [
-		['mandra'],
+		['mandra', 'mandra', `!tag(${GRIZORG_FIRST_WIN_TAG})`],
 		['fight', 'fight', undefined, 'battle'],
-		['duel2'],
+		['duel2', 'duel2', `tag(${GRIZORG_FIRST_WIN_TAG})`],
 		['combat', 'combat', undefined, 'duel3']
 	])
 });

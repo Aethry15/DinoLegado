@@ -14,7 +14,8 @@ import type { DialogEffect } from '../dialogEffect.js';
  *
  * Diferencias con el original:
  * - Los avances de escenario van en la última fase de cada conversación, porque aquí la condición
- *   del diálogo se vuelve a comprobar en cada respuesta.
+ *   del diálogo se vuelve a comprobar en cada respuesta. Excepción: tras un combate el avance va en
+ *   `fight_win`, que el servidor guarda al ganar y que sirve de prueba para seguir la conversación.
  * - El Rey da las gracias en los pasos 6 a 8: el original pedía los tres pasos a la vez
  *   (`scenario(caush,6)+scenario(caush,7)+scenario(caush,8)`) y nunca se mostraba.
  * - La puerta (paso 16, `/act/union` en el original) es el efecto `caushUnion`: el Dino se pone en
@@ -326,8 +327,9 @@ export const caushKingRechargeDialog = defineDialog({
 		['baston', ['go', 'nogo']],
 		['nogo', []],
 		['fight', [], fight(['darkia'])],
-		['fight_win', ['ouep'], { textId: 'go' }],
-		['ouep', [], { effects: [scenario(11)] }]
+		// El avance va en fight_win: se guarda al ganar aunque el Dino caiga o se cierre la conversación.
+		['fight_win', ['ouep'], { textId: 'go', effects: [scenario(11)] }],
+		['ouep', []]
 	]),
 	links: links('kingRecharge', [
 		['recharge'],
@@ -570,9 +572,10 @@ export const caushAgatheFoundDialog = defineDialog({
 		['begin', ['voila'], FAST],
 		['voila', ['gaaah']],
 		['fight', [], fight(['serpe2'])],
-		['fight_win', ['alors'], { ...FAST, textId: 'gaaah' }],
+		// El avance va en fight_win: se guarda al terminar el combate aunque el Dino caiga o se cierre la conversación.
+		['fight_win', ['alors'], { ...FAST, textId: 'gaaah', effects: [scenario(19)] }],
 		['alors', ['fille'], { name: AGATHE_NAME, pnj: { frame: 'peur' } }],
-		['fille', [], { ...FAST, pnj: { frame: 'peur' }, effects: [scenario(19)] }]
+		['fille', [], { ...FAST, pnj: { frame: 'peur' } }]
 	]),
 	links: links('agatheFound', [['voila'], ['gaaah', 'fight'], ['alors'], ['fille']])
 });
@@ -1092,8 +1095,8 @@ export const caushSofiaReunionDialog = defineDialog({
 /*
  * Parte 5: pasos 37 a 44. La reconciliación, Belius y Taurus en el Complejo de Extracción y el final
  * (caushemesh.xml, «Partie 5 La réconciliation» y «Fin de la quête»; sofia.xml, Sofía en la Villa).
- * - El original subía de paso al vencer cada combate. Aquí el paso 41 va en la última fase (la
- *   conversación de Belius es solo del paso 40) y el 42 sigue en `fight_win` (la de los dos admite 41 y 42).
+ * - Como en el original, cada combate sube de paso al vencer (`fight_win`): así la victoria no se pierde
+ *   si el Dino cae o se cierra la conversación antes de terminarla.
  * - La recompensa final (`collec(caush)`) es la colección `caush`, el Muñeco Mandrágora.
  * - Belius no tenía retrato en el juego: es el SWF original (public/swf/belius.swf).
  * - Taurus usa los nombres que ya tenía en la introducción (npc.intro.names.taurus y .unknown).
@@ -1186,10 +1189,10 @@ export const caushBeliusDialog = defineDialog({
 		['monstre', ['moi']],
 		['moi', ['baston']],
 		['fight', [], fight(['belius'])],
-		['fight_win', ['surprise'], { textId: 'baston' }],
+		// Como en el original, el paso 41 llega al vencer: se guarda aunque el Dino caiga o se cierre la conversación.
+		['fight_win', ['surprise'], { textId: 'baston', effects: [scenario(41)] }],
 		['surprise', ['aide'], { name: 'npc.intro.names.unknown', pnj: TAURUS('gone') }],
-		// El original subía al paso 41 al vencer: aquí va al final, porque la condición es el paso 40.
-		['aide', [], { ...FAST, name: TAURUS_NAME, pnj: TAURUS('stop'), effects: [scenario(41)] }]
+		['aide', [], { ...FAST, name: TAURUS_NAME, pnj: TAURUS('stop') }]
 	]),
 	links: links('beliusRise', [['monstre'], ['moi'], ['baston', 'fight'], ['surprise'], ['aide']])
 });
