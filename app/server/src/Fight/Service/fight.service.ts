@@ -32,6 +32,7 @@ import { isAuthorizedCaptureSpecies } from '@dinorpg/core/models/monster/capture
 import { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
+import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
 import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getCombatZoneXpMultiplier, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
@@ -1145,8 +1146,8 @@ export async function generateMonsterList(
 		if (monster.events && monster.events.length > 0 && !monster.events.some(event => activeEventNames.has(event))) {
 			return false;
 		}
-		// Natural monster spawn zone.
-		if (monster.zones.includes(place.map)) {
+		// Natural monster spawn: by zone, or place by place on Nimbao.
+		if (monsterLivesAt(monster, place)) {
 			return true;
 		}
 		// Only geographically restricted missions may override

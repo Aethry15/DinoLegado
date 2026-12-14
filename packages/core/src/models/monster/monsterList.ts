@@ -116,6 +116,7 @@ export enum Monster {
 	SOLDIER = 'SOLDIER',
 	CAPITAIN = 'CAPITAIN',
 	DOROGON = 'DOROGON',
+	WILD_DOROGON = 'WILD_DOROGON',
 	DOROLOUP = 'DOROLOUP',
 	ECURENNE = 'ECURENNE',
 	GROMSTER = 'GROMSTER',
@@ -2422,6 +2423,30 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		canBeCaptured: false,
 		display: 'doro'
 	},
+	// The Dorogon met in the wild around the gate and Arboris city. MT monsters.xml: doro.
+	[Monster.WILD_DOROGON]: {
+		id: Monster.WILD_DOROGON,
+		name: 'doro',
+		level: 45,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 70,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 120,
+		xp: 15,
+		xpBonus: 5,
+		odds: 50,
+		skills: [Skill.BOULE_DE_FEU, Skill.PERCEPTION],
+		zones: [],
+		places: [PlaceEnum.PORTE_DE_NIVEAU_SUPERIEUR, PlaceEnum.CITE_ARBORIS],
+		canBeCaptured: false
+	},
 	// MT monsters.xml: dorolu (Doroloup).
 	[Monster.DOROLOUP]: {
 		id: Monster.DOROLOUP,
@@ -2553,7 +2578,9 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			PlaceEnum.CHUTES_DE_NIRVANA,
 			PlaceEnum.LAC_CELESTE,
 			PlaceEnum.AILE_OUEST_DU_DRAGON,
-			PlaceEnum.SOMMET_DU_MONT_SACRE
+			PlaceEnum.SOMMET_DU_MONT_SACRE,
+			// Not in the original (the temple had no monsters): every place of Nimbao has some.
+			PlaceEnum.TEMPLE
 		],
 		canBeCaptured: true
 	},
@@ -2581,7 +2608,9 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			PlaceEnum.MONT_SACRE_D_EVEROUEST,
 			PlaceEnum.SOMMET_DU_MONT_SACRE,
 			PlaceEnum.BOIS_GIVRES,
-			PlaceEnum.PLAINES_ENNEIGEES
+			PlaceEnum.PLAINES_ENNEIGEES,
+			// Not in the original (the temple had no monsters): every place of Nimbao has some.
+			PlaceEnum.TEMPLE
 		],
 		canBeCaptured: false
 	},
@@ -2645,7 +2674,9 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			PlaceEnum.BOIS_GIVRES,
 			PlaceEnum.SOMMET_DU_MONT_SACRE,
 			PlaceEnum.CHEMIN_OBSERVATOIRE,
-			PlaceEnum.OBSERVATOIRE
+			PlaceEnum.OBSERVATOIRE,
+			// Not in the original (the temple had no monsters): every place of Nimbao has some.
+			PlaceEnum.TEMPLE
 		],
 		canBeCaptured: true
 	},

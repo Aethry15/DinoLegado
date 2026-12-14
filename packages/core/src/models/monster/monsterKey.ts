@@ -83,6 +83,7 @@ export const monsterKeys = [
 	'grizo3',
 	'mandra',
 	'doro2',
+	'doro',
 	'dorolu',
 	'suspc',
 	'suspc1',
