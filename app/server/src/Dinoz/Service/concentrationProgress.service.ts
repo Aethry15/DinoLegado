@@ -2,10 +2,11 @@ import type { DinozConcentrationProgress } from '@dinorpg/core/models/dinoz/dino
 
 import { DinozConcentrationState } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
-import { CAUSH_UNION_REQUIRED_DINOZ, isCaushUnionScope } from '../Controller/caushUnion.controller.js';
 import { REQUIRED_DINOZ_COUNT } from '../Controller/concentrationDinoz.controller.js';
 
 type ConcentrationProgressDb = Pick<typeof prisma, 'dinozConcentration'>;
+const CAUSH_UNION_SCOPE = 'caush:door';
+const CAUSH_UNION_REQUIRED_DINOZ = 14;
 
 /**
  * How many Dinoz are in the concentration of this Dinoz (its clan, or the player without a clan):
@@ -30,7 +31,7 @@ export async function getDinozConcentrationProgress(
 	});
 	if (!concentration) return null;
 	const { session } = concentration;
-	const caush = isCaushUnionScope(session.scopeKey);
+	const caush = session.scopeKey === CAUSH_UNION_SCOPE;
 	return {
 		kind: caush ? 'caush' : 'shadow',
 		participants: session._count.participants,
