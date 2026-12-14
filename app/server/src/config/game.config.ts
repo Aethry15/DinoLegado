@@ -74,7 +74,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'katatombs',
 				'nimbao',
 				'nimba2',
-				'caush'
+				'caush',
+				'invoc'
 			]
 		},
 		general: {
@@ -106,7 +107,18 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 			disableSwampMovementBlock: false,
 			disableSwampFightRules: true,
 			allowNewInterdojoEditions: false,
-			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik', 'nimbao', 'nimba2', 'caush']
+			activeFeatures: [
+				'starquest',
+				'dojo',
+				'intro',
+				'cavmagnet',
+				'kabuki',
+				'clinik',
+				'nimbao',
+				'nimba2',
+				'caush',
+				'invoc'
+			]
 		},
 		general: {
 			initialMoney: INITIAL_GOLD,

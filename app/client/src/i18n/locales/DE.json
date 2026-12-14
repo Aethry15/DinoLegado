@@ -8417,6 +8417,381 @@
 		},
 		"amazon": {
 			"name": "Die Amazonen"
+		},
+		"invoc": {
+			"names": {
+				"isabella": "Isabella"
+			},
+			"zenit": {
+				"dialog": {
+					"suite": "Wir sind was wir denken. Unsere Gedanken sind es, was uns ausmacht. Mit unseren Gedanken errichten wir Welten.",
+					"suite2": "Zeit ist ein großer Meister. Leider tötet er seine Schüler.",
+					"suite3": "Selbstverwirklichung beginnt mit Training.",
+					"suite4": "Eines Tages lehrete mich mein Meister folgendes: \"Stelle alles in Zweifel. Vor allem das, was ich dir sage.\"\n\nDie Ausbildung ist schwierig. Und einfach ist der Pfad der Uniformität. Die Suche nach der inneren Wahrheit wird dich leiten. Merke dir: \"Wer Meister über sich selbst ist, der ist größer als der Meister der Welt.\"\n\n(er atmet tief und ruhig)\n\nDu musst bereit sein, dich und dein Wissen ständig zu hinterfragen. Natur und Geschichte halten viele Überraschungen bereit. Versuche, sie zu entschlüsseln.\n\nUnsere geliebten Dinoz halten viele Geheimnisse für ihre Meister bereit. Einmal aufgedeckt, helfen sie dir, deine Dinoz zu führen. Versuche, sie zu ihren Wurzeln zurückzuführen - du könntest sie so \"erwecken\".",
+					"suite5": "Du verbeugst dich vor Meister Zenit und gehst wieder deiner Wege. Was hat er versucht, dir zu sagen? Geschichte entdecken? Zur Natur zurückkehren... Schön und gut, aber was heißt das genau? \"Erweckung\"... Was soll das alles... Du beschließt, mehr darüber herauszufinden und dich zuerst mit den Sagen & Legenden von Dinoville zu beschäftigen. Sie sollten dir mehr über diese Dinge verraten können."
+				},
+				"choice": {
+					"suite": "Es fehlt mir an Inspiration...",
+					"suite2": "Äh... stimmt etwas mit meinen Gedanken nicht?",
+					"suite3": "Aber wie komme ich schneller voran?",
+					"suite4": "Was denn aber noch trainieren? Ich habe doch schon alles versucht?",
+					"suite5": "Ich danke euch."
+				}
+			},
+			"rocky": {
+				"dialog": {
+					"begin": "Ihr seid wieder im Thronsaal des Königs der Rockys. Er scheint sehr beschäftigt zu sein: er stapelt lauter Würfeltürme übereinander...",
+					"il": "Unser Dinozmeister kehrt zurück... Wir hoffen, dass deine bisherige Reise angenehm war und wir eine Weile das Vergnügen deiner Anwesenheit haben!\n\nSieh da, was für ein strahlender Rocky, außerordentlich gut ausgebildet. Ein würdiger Vertreter unserer Rasse.",
+					"est": "Wusstest du, dass die feinsten Vertreter unserer Rasse ihre alten Meister aus den Steppen herbeirufen können, auf dass sie ihnen im Kampf beistehen?\n\nLeider können nur wenige Auserwählte diese außerordentlichen Fähigkeiten nutzen.\n\nEin heiliges Ritual wurde vollzogen, um den Pakt mit den Geistern ihrer alten, mächtigen Vorfahren zu besiegeln.",
+					"bo": "Bedauerlicherweise, mein lieber Dinozmeister, ging dieses Wissen bereits vor Jahrzehnten verloren.\n\nIch glaube aber, dass ich mich noch an Bruchstücke dieses Rituals erinnern kann... Mal sehen...\n\n(Der König der Rockys nähert sich deinem Dinoz und BANG!!! haut ihn mit einem heftigen Kopfstupser um! Als dein Dinoz wieder zu sich kommt, hat er einen schwachen Schimmer in seinen Augen.)\n\nAh, wie befürchtet ist das Ritual noch nicht vollendet...\n\nTut mir leid. Du musst selber die Fähigkeiten entdecken, wie man einen solchen Pakt schließt.",
+					"mon": "Gib gut auf deinen Rocky acht. Ein gut ausgebildeteter Rocky ist ein wertvoller Begleiter in allen Lebenslagen.",
+					"rocky": "Seite an Seite mit deinem Rocky setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Rocky scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Eure Majestät!",
+					"est": "Vielen Dank!",
+					"bo": "Unglaublich! Erzählt mir mehr über dieses Ritual!",
+					"mon": "Ich verspreche, ich werde das ganze Ritual vollziehen!",
+					"rocky": "Ich danke Euch, Majestät!"
+				}
+			},
+			"castivore": {
+				"dialog": {
+					"begin": "Grüß dich! Na wie geht's? Mir geht's gut! Ich habe eine Methode gefunden, mit der ich ganz viele Goldmünzen verdienen kann! Hast du daran Interesse?",
+					"no": "Das Mädchen geht in eine andere Richtung auf und davon. Offensichtlich mag sie lieber gut gelaunte Menschen...",
+					"il": "Du hast einen Castivore? Sie sind ja so niedlich. Riesige Fellbündel, das sind sie. Ich LIEBE es, sie zu knuddeln und mit Küssen zu überschütten!",
+					"est": "Wusstest du, dass Castivore einst extrem aggressiv waren? ...also ehe ehe sie so liebenswerte Begeleiter wurden.\n\nMan erzählt sich, dass sie von hoch oben von einer Art Monstergott beschützt wurden!\n\nIch frage mich oft, ob sie diesen Schutz immer noch haben und mit dieser Gottheit eine Art Pakt oder so schließen können?",
+					"bo": "Vielleicht reicht es ja... wenn ich ihm nur einen dicken Kuss gebe...\n\nEs gibt nur einen Weg, das herauszufinden...\n\n(Isabella küsst den Castivore und sofort erscheint ein schwaches Leuchten in seinen Augen)\n\nHach, das scheint noch nicht gereicht zu haben. Vielleicht muss dein Dinoz vorher ja einige spezielle Fähigkeiten erlernen...",
+					"mon": "Viel Glück! Denke daran - wenn du deinen Castivore immer gut behandelst, wird er ein wirklich eindrucksvoller Dinoz werden!",
+					"casti": "Seite an Seite mit deinem Castivore setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Castivore scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Ich suche jemanden, um meinen Castivore richtig aufzuziehen!",
+					"est": "Ach wirklich... ?",
+					"bo": "Das wäre super!",
+					"mon": "Ich denke, das hat schon einiges bewirkt. Es kann nicht mehr viel fehlen!",
+					"casti": "Auf geht's!",
+					"no": "Na ja, nicht wirklich, ich habe eh schon zu viele davon..."
+				}
+			},
+			"sirain": {
+				"dialog": {
+					"il": "Deinem Sirain scheint es gut zu gehen. Er wird einmal groß und stark werden.\n\nWie ich sehe, lieben es diese kleinen Strolche, im Wasser zu spielen!\n\nIch frage mich, ob sie jemals die Wassergöttin getroffen haben.",
+					"est": "Eine Gottheit, die über die Wasser von Dinoland wacht.\n\nMan sagt, dass sie die Gestalt einer Sirene annimmt. Und dass sie Elektrizität gegen die Feinde aller Lebewesen des Wassers einsetzt!",
+					"bo": "Ich bin sicher, dass sie sich eines Tages deinem Dinoz zeigen wird.\n\nFalls dein Sirain nur ein oder zwei besondere Fähigkeiten erlernen würde, dann würde sie sie sicher sehen können.\n\n(Anna streichelt deinen Sirain und in den Augen deines Begleiters erscheint sofort ein schwaches Leuchten.)\n\nDein Sirain ist zu niedlich.",
+					"mon": "Sei auf deinen Reisen vorsichtig und gib immer gut auf deinen Sirain acht. Er hat sein ganzes Potential noch nicht entfaltet!",
+					"sirain": "Seite an Seite mit deinem Sirain setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Sirain scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Kannst du einen Blick auf meinen Sirain werfen?",
+					"est": "Die Wassergöttin?",
+					"bo": "In dem Fall würde mein Sirain es lieben, sie zu treffen.",
+					"mon": "Ich glaube, das hat schon einiges bewirkt. Was nur in seinem Kopf vorgeht?",
+					"sirain": "Auf geht's!"
+				}
+			},
+			"feross": {
+				"dialog": {
+					"il": "Ah, mein geliebter Feross. Ich habe ihn eine ganze Weile großgezogen und er ist wirklich riesig geworden! Wann immer ich Zeit frei habe, widme ich mich seiner Ausbildung. Bei all den Besuchern, die ständig an meine Tür klopfen, ist das wirklich nicht einfach...\n\nKeine Sorge, hie und da eine Beschwörung und schon kann ich zum Predigerhafen aufbrechen.",
+					"est": "Mein Dinoz gehört zu den wenigen Auserwählten seiner Rasse und kann eine besondere Fähigkeit einsetzen, die er von einem Feuergott erlernt hat.\n\nEs hat mich freilich einige Mühe und Anläufe gekostet, bis ich das Ritual beherrschte, das den Pakt besiegelt. Mein Meister wollte mir nicht helfen. Er sagte, dass uns erst solche Mühen auf den Pfad des wahren Abenteuers führen!\n\nDeswegen werde ich dir auch keine Details verraten... Nein, danke mir nicht. Nicht der Rede wert.",
+					"bo": "Etwas enttäuscht, wendest du dich ab zum Gehen... Aber als du rüber zum Gehege von Bao Bob schaust, siehst du wie dein Feross und Baos Feross eine Art Tanz abhalten... Sie verziehen sich in ihre Panzer und drehen sich immer wieder im Kreis... Du bemerkst sogleich ein schwaches Leuchten in den Augen deines Begleiters...",
+					"mon": "Tanz? Was für ein Tanz...\n\nAlso gut, ich sollte dir wohl sagen, dass du nicht weiter nach diesem Ritual suchen musst.\n\nDu musst allerdings noch die Fähigkeiten aufdecken, die es deinem Feross ermöglichen, einen Pakt mit einer Gottheit zu schließen, damit sie dir im Notfall beisteht!",
+					"feross": "Seite an Seite mit deinem Feross setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Feross scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Einen beeindruckenden Feross führst du da mit dir!",
+					"est": "Eine Beschwörung?",
+					"bo": "Verstehe. Also dann, nichts für ungut...",
+					"mon": "Dieser seltsame Tanz, ist das normal?",
+					"feross": "Ich werde sie finden!"
+				}
+			},
+			"moueffe": {
+				"dialog": {
+					"il": "HAHAHA, GRAAAROUURARGHHH Dein Moueffe ist nicht mehr als ein Schatten der großen Dorogons der Vergangenheit. Aber du hast Glück, dein Moueffe hat viel von ihrer alten Stärke und Energie. Damit enden aber auch schon die Gemeinsamkeiten.",
+					"est": "HAHAHAHAHA, wenn er wenigstens in der Lage wäre, einen Pakt mit einem Vulkangott einzugehen... Dann, und zwar nur dann, würde ich die Stärke deines Dinoz anerkennen.",
+					"bo": "Glaubst du wirklich, dass ich dir dabei helfen würde, so stark zu werden, dass ich vielleicht eines Tages gegen deinen Moueffe verliere?\n\nDu denkst nicht geradeaus. Ich ziehe es vor, ihn mit meinem mächtigen Atem zu grillen und so loszuwerden.\n\n(Ohne zu zögern, schleudert der Ehrwürdige einen mächtigen Feuerball auf deinen Dinoz. Der Feuerball trifft deinen Dinoz mit voller Wucht ins Gesicht. Doch anstatt zu verbrennen, bemerkst du nur ein schwaches Leuchten in den Augen deines Begleiters!)",
+					"mon": "Und jetzt geh mir aus den Augen. Niemand stört den Ehrwürdigen bei seinem Mittagsschlaf...\n\nVergiss nicht, ihm noch einige Fähigkeiten beizubrigen, damit er eines Tages göttliche Hilfe herbeirufen kann.",
+					"moueffe": "Seite an Seite mit deinem Moueffe setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Moueffe scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Ich habe kein Angst. Mein Moueffe wird mich beschützen!",
+					"est": "Mein Moueffe ist der beste!",
+					"bo": "Wie schließt man so einen Pakt?",
+					"mon": "Alles in Ordnung?!",
+					"moueffe": "Ich komme wieder."
+				}
+			},
+			"kabuki": {
+				"dialog": {
+					"elle": "Pass gut auf ihn auf. Er wird dir ein treuer und wertvoller Begleiter sein! Bis bald!",
+					"il": "Kabukis sind schon so extrem mächtig. Aber sie wären noch viel mächtiger, wenn sie auf die Hilfe ihrer Vorfahren zählen könnten. Hier auf der Totem-Insel haben sie einen Weg gefunden, ihre Feinde zurückzuschlagen. Leider weiß ich nicht mehr darüber.",
+					"est": "Dein Kabuki wandert herum, ohne dass du es bemerkst. Er läuft in Richtung Totem, der auf dem Gipfel der Insel errichtet ist.",
+					"bo": "(Dein Dinoz scheint vor dem Totem etwas zu flüstern, als ein grelles Licht aufblitzt und gleich wieder verschwindet. Du bemerkst, wie die Augen deines Begleiters schwach zu leuchten beginnen.)",
+					"mon": "Du bist ein echter Glückspilz. Dein Dinoz kann von nun Kontakt zu seinen Vorfahren aufnehmen. Er ist einer der wenigen Auserwählten, die sie im Notfall herbeirufen können.\n\nAber vielleicht ist dein Kabuki noch nicht bereit... Dein Dinoz muss noch ein oder zwei Fähigkeiten erlernen, ehe er sein volles Potential entfalten kann.",
+					"kabuki": "Seite an Seite mit deinem Kabuki setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Kabuki scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Mein Kabuki ist über-mächtig!",
+					"elle": "Das ist einer meiner Lieblingsdinoz!",
+					"est": "Ach was?",
+					"bo": "Was machst du da?",
+					"mon": "Alles in Ordnung?",
+					"kabuki": "Ich werde danach suchen."
+				}
+			},
+			"nuagoz": {
+				"dialog": {
+					"il": "Dein Wolkoz ist witzig. Er schwebt die ganze Zeit um dich herum...\n\nEntschuldige, ich habe sonst keine Zeit für Smalltalk. Ich muss über die Bewohner von Dinoville wachen, das ist meine Mission!",
+					"est": "Führe mich nicht in Versuchung. Ich kann allem widerstehen, nur nicht der Versuchung!\n\nWusstest du, dass Wolkoz Meister des Luftelements sind?\n\nJedenfalls scheinen sie die Gunst der Göttin der Lüfte zu haben. Denn ohne sie könnten sie wohl kaum so frei herumfliegen!",
+					"bo": "Aber ja, sie steuert die Luftströme in unserer Welt. Sie kann so gewaltige Stürme und Windböen herbeirufen, dass selbst die mächtigsten Wolkoz von ganz Dinoland vor ihr zittern.",
+					"mon": "Wer weiß, diese Kreaturen sind so geheimnisvoll und undurchsichtig wie eine Wolke!\n\nSieh dir nur an, wie aufgeregt dein Wolkoz ist. Er scheint unser Gespräch gehört zu haben!\n\n(Dein Wolkoz beginnt, sich immer schneller um sich selbst zu drehen und schießt schließlich wie eine Rakete nach oben. Irgendwo im Himmel faucht ein Blitz und dein Dinoz kehrt zur Erde zurück. Du bemerkst ein schwaches Leuchten in seinen Augen. Das war vorher noch nicht da...)",
+					"jolie": "Meiner Meinung nach hat dein Dinoz eine Überraschung für dich!\n\nEr weiß jetzt, wie er mit der Göttin in Kontakt tritt und kann sie von nun an um Hilfe rufen. ...zumindest wenn dein Wolkoz noch ein oder zwei Fähigkeiten erlernt, wird sie ihn mit Sicherheit unterstützen.",
+					"nuagoz": "Seite an Seite mit deinem Wolkoz setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Wolkoz scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Psst, hierher.",
+					"est": "Willst du mit ihm spielen?",
+					"bo": "Die Göttin der Lüfte",
+					"mon": "Könnte mein Wolkoz sie um Hilfe rufen?",
+					"jolie": "Was ist hier passiert?",
+					"nuagoz": "Wir werden sehen."
+				}
+			},
+			"wanwan": {
+				"dialog": {
+					"il": "Eine in Pergament eingerollte Haselnuss fällt auf deinen Kopf, darauf steht geschrieben:\n\n\"Sag deinem Wanwan, dass er sein Geschäft nicht in meine Stiefel machen soll.\"",
+					"est": "Eine weitere Nuss fällt dir auf den Kopf.\n\n\"Es wäre auch zauberhaft, wenn er seine Krallen nicht an meiner Rinde schärfen würde...\"",
+					"bo": "(Diesmal fällt die Nuss auf den Kopf des Wanwan. Er hält kurz inne. Irgendwie paralysiert, murmelt es etwas vor sich hin, und in dem Moment bemerkst du ein schwaches Leuchten in seinen Augen)",
+					"mon": "Ein Nuss fällt auf deinen Kopf (das passiert hier sehr oft):\n\n\"Es ging nicht anders, es ist nicht zu stoppen. Du musst wissen: Jeder Wanwan, dem man eine Nuss eines gesegneten Baumes gibt, kann ab dem Moment den mächtigen Geist des Waldes rufen. Es klingt vielleicht seltsam, aber so ist es nun mal... Dein Wanwan muss natürlich erst noch einiges dazulernen!\"",
+					"wanwan": "Seite an Seite mit deinem Wanwan setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Wanwan scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Sprich zum Waldwächter.",
+					"est": "Hoppla, entschuldige!",
+					"bo": "Es tut mir so leid!",
+					"mon": "Was ist denn da gerade passiert?",
+					"wanwan": "Oh, na dann ist ja gut."
+				}
+			},
+			"pigmou": {
+				"dialog": {
+					"il": "Hey, das Biest ist bissig. Sein Anblick macht mich trotzdem müde...\n\nIch mag mir gar nicht ausmalen, was aus deinem Pigmou geworden wäre, wenn er unseren Schamanengott getroffen hätte... Durchgeknallter Typ... Hat nie 'nen Mittagschlaf gemacht oder so! Einfach unglaublich...",
+					"next": "Du kennst ihn doch? Du hast soviel Zeit hier oben verbracht und da hast du nicht einmal meine Basalt-Skulpturen gecheckt?\n\nDas ist unser Feuergott, der Typ konnte alles und jeden in Flammen setzen. Selbst der Ehrwürdige wäre bloß noch'n Haufen Asche, wäre er zu der Zeit hier gewesen.\n\nSein Geist kann von Schamane zu Schamane übertragen werden. Wir alle haben seinen Geist irgendwo in uns drin. Selbst ich kann jeden Tage Dinge entflammen - um nahe bei meinen Ahnen zu sein.",
+					"suite": "Beweg dich nicht. Ich werde die Feuerschamanen rufen... Ganz so wie es der Vater an seinen Sohn weitergibt... Ich weiß, mein kleiner Pigmou, du bist nicht mein Sohn. Aber ich spüre, dass auch du die Anzeichen eines Champions in dir hast. Dieser strahlende Blick - da steh ich drauf.\n\nEr nimmt einen tiefen Zug aus seiner Pfeiffe .... ZZZZzzzzzz...\n\n... Ok, das war's. Du bist nun so hart wie ein Stein.",
+					"fin": "Ach das. So ist das eben, wenn man den Atem der Schamanen einatmet... Ein kleines Nickerchen und er ist wieder oben auf.\n\nVergiss nicht, ihm wenigstens noch ein, zwei Fähigkeiten beizubringen, die den Pakt betreffen.",
+					"pigmou": "Seite an Seite mit deinem Pigmou setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Pigmou scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Würdest du einen Blick auf meinen Pigmou werfen?",
+					"next": "Der Schamanengott?",
+					"suite": "Denkst du, du kannst seinen Geist auf meinen Pigmou übertragen?",
+					"fin": "He, mein Pigmou ist völlig... also, er ist... stoned!!??",
+					"pigmou": "Alles klar, danke nochmal."
+				}
+			},
+			"planaille": {
+				"dialog": {
+					"il": "Oje. Es gibt so viele Speichellecker... Ah, der Flügelsegler des Meisters scheint in ziemlich gutem Zustand zu sein. Ich mag es, wenn all blitzenden Dinge gut versorgt sind...\n\nIch spiele oft mit dem lässigen Schamanen auf der Tamburin, aber so jemand kann einfach nicht verstehen, warum ich so etwas tue. Ich könnte wetten, er hat noch nie vom Donnergott gehört... wie enttäuschend.",
+					"quoi": "Das kann ich alles sehen... Traurige Kindheit, kein Respekt für Geschichte. Bilden einfach diese wunderbaren Dinoz aus, ohne auch nur einmal über ihre Wurzeln oder die wichtigsten Personen ihrer Geschichte nachzudenken...",
+					"plus": "Er scheinet Willens genug... Vielleicht kann ich ihm einen Teil der Geschichte erzählen.\n\nVor langer Zeit waren unsere Vorfahren mit der Erde und ihren Elementen verbunden. Sie hatten eine Verbindung zur Natur und versuchten unermüdlich, eins mit ihr zu werden. Um all die Geheimnisse der Dinge um sie herum zu lernen.\n\nEines Tages gelang es einem von ihnen, die \"12 Tamburin\"-Technik zu perfektionieren... Ich weiß gar nicht, warum ich diese Geschichte so einem Cretin erzähle, der ja doch nicht versteht, wovon ich rede...",
+					"suite2": "Aber versteht er denn wirklich, wovon ich rede? Das ist schwer zu beurteilen aus der Perspektive eines Flügelseglers... Nun, es ist zumindest gut, diese Geschichte zu teilen, auch wenn der Dummkopf sich nicht mehr daran erinnern wird.\n\nIn der Tat. Durch die Klänge des Tamburins wurde er eins mit den Sturmelementen um uns herum. Und durch die Beherrschung dieses Rythmus erwarb er totale Kontrolle über Blitz und Donner.\n\nWer nach ebensoviel Ansehen wie dieser Krieger strebt, muss sich auf die Suche begeben... Einige sagen, dass die, denen das gelingt, sogar mit den Göttern reden können... Aber das ist einer Elite vorbehalten. Nur wenige können hoffen, alle dafür nötigen Fähigkeiten zu erlernen.",
+					"suite3": "Hmmm (prüfender Blick)... Dein Flügelsegler ist noch nicht soweit... Eine Beschwörung birgt zahlreiche Risiken. Und falls dein Flügelsegler das weiß, riskiert er, in Panik zu verfallen und seine 2 Neuronen zu verlieren...\n\nAndererseits, ich habe nichts zu verlieren und ein Leben lang geübt... Nun gut, schick deinen Dinoz hierher.\n\nDer Meister der Elemente beginnt, mehrere Tamburin gleichzeitig zu spielen - ein seltsamer und eher schräg klingender Rythmus. Aber plötzlich, stellt sich die Tamburin-Symbiose ein und ein konstanter Rhythmus erklingt... und dann...\n\nBBZZZZZIIITTTTT\n\nEin Blitz schießt aus dem Boden und zwirbelt um deinen Flügelsegler herum.\n\nWas für eine würdige Beschwörung... Welch Meisterwerk! Man kann sagen, dass sich dieser Jungspund glücklich schätzen sollte, dass er mich getroffen hat. Nun ist da Hoffnung, dass er eines Tages stark genug ist, den Donnergott zu beschwören. Obwohl ich ehrlich gesagt überrascht wäre, wenn ihm das gelingen würde.",
+					"fin": "Seite an Seite mit deinem Flügelsegler setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Flügelsegler scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Meister, wie könnt ihr nur so cool sein? Was ist euer Geheimnis?",
+					"quoi": "Dem Donnergot?",
+					"plus": "Ich will mehr wissen!",
+					"suite2": "Doch, doch, ich verstehe. Er fand einen Rythmus, der mit dem Donner harmonierte!",
+					"suite3": "Kannst du meinem Flügelsegler helfen, die Götter anzurufen?",
+					"fin": "Danke Meister!"
+				}
+			},
+			"winks": {
+				"dialog": {
+					"il": "Ich bin doch nicht der Bademeister. Dein Wink scheint mir aber kräftig genug für einen Versuch... Die Legende vom \"Heiligen Wal\" erschreckt heute wirklich nur noch Kinder.",
+					"suite": "Aber ja. Die Legende erzählt von einem Wesen aus dem Meer, das sie den \"Heiligen Wal\" nannten. Es heißt, er stecke hinter dem furchtbaren Tsunami nach dem Untergang der Jazz-Insel.\n\nEinige sagen, dass der Heilige Wal aber auch eine beschützende Seite hat...",
+					"suite2": "Ich weiß nicht. Ich höre oft, wie Meister Hydargol von einem Reinheits-Ritual spricht, bei dem man in die tiefsten Tiefen des Meeres taucht, dorthin wo gerade noch Licht ist.\n\nDemnach können nur die auf seine Hilfe hoffen, die das Ritual vollziehen und weitere Fähigkeiten erlernen.",
+					"suite3": "(PLATSCH! Du schubst deinen Wink sanft in das kalte, unruhige Wasser... und wartest...)\n\n(Warten....)\n\n(Warten....)\n\n(Warten....)\n\n(War da was? Nein....)\n\n(Warten....)\n\n(Langsam nervt es. Was treibt mein Super-Mega-Wink da eigentlich...)\n\n(Laaaaagweilig)\n\n(....)\n\n(Schließlich siehst du, wie dein Wink aus dem Wasser herausschießt. Sein Körper glänzt und er ist sichtlich erschöpft... Mission erfüllt?)\n\n(In jedem Fall sieht er irgendwie anders aus. Aber wie kannst du dir da sicher sein...)",
+					"suite4": "Nachdem du dem Wächter gedankt hast, sieht er dir hinterher und macht eine neckische Geste... Macht er sich etwa über dich lustig? Seite an Seite mit deinem Wink setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Wink scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Dürfen Dinoz hier schwimmen?",
+					"suite": "Der Heilige Wal?",
+					"suite2": "Und wie ruft man ihn herbei, damit er einen beschützt?",
+					"suite3": "In Ordnung, ab ins Wasser mit dir!",
+					"suite4": "(dem Wächter danken)"
+				}
+			},
+			"gorilloz": {
+				"dialog": {
+					"il": "Es ist absolut logisch! Alle männlichen Gorilloz träumen von Feen... Das ist seit Anbeginn der Zeit so. Die Fee repräsentiert den weiblichen Geist des Waldes.",
+					"suite": "Es gibt verschiedene Lösungen. Du könntest z.B. die Phantasie deines Dinoz aufgreifen und ihn so davon überzeugen, dass Feen eine rein mystische Erscheinung sind. Dafür müsstest du dich freilich als Fee verkleiden...",
+					"suite2": "Eine andere Lösung besteht darin, deinen Gorilloz von den Feen segnen zu lassen. Dafür musst du deinem Dinoz ein antikes Buch zu Lesen geben, das du in der Bibliothek findest.",
+					"suite3": "(Guide Michel ist einverstanden und verschwindet für eine Viertel Stunde. Als er zurückkehrt, bemerkst du ein kleines, zerschlissenes Buch bei ihm. Sollte das das fragliche Buch sein?)\n\nDa bist du ja!\n\n(Guide Michel liest laut und deutlich die Geschichte von den Feenschwestern vor. Um die Wahrheit zu sagen, eine ziemlich ungewöhnliche Geschichte, aber die Bilder lassen die Augen deines Gorilloz aufleuchten.)\n\n(Weitere Leseminuten vergehen....)\n\nDas war's - Ende.",
+					"suite4": "Du verlässt einen zufrieden dreinblickenden Guide Michel und kehrst zurück zur Bibliothek. Was deinen Dinoz betrifft, so versucht dein Gorilloz tapfer, seine Gefühle zu verbergen. Er springt auf jeden kleinen Erdhügel und sabbert dabei aus dem Mundwinkel... Was da nicht alles passieren kann."
+				},
+				"choice": {
+					"il": "Mein Dinoz träumt manchmal von Feen. Weißt du warum?",
+					"suite": "Verstehe. Kann ich da irgendwas machen?",
+					"suite2": "Äh... und sonst?",
+					"suite3": "Klingt schon besser. Kannst du mir dieses Buch besorgen?",
+					"suite4": "Also, nun... danke!"
+				}
+			},
+			"hippoclamp": {
+				"dialog": {
+					"il": ".... Ja .... Mein Körper .... ist hier .... aber .... mein Geist .... reist umher ....",
+					"suite": "...Möglich... Ich habe einen Kurs in Wiedererweckung belegt... Ich bin nun auf Stufe 3... Aber...\n\n....rrrhhoooonnn...pffftttt....rhooooonnnn.....pffffttttttt....\n\nHäh?... Ach so... Nun... Aber ich weiß nicht, was dein Dinoz auf seiner Reise finden wird...\n\n... Ich werde deinen Dinoz auf der Reise begleiten... Es gibt viele Dämonen... Dein Dinoz... findet... seine ... Stiefel...",
+					"suite2": "OK, nimm... dieses... Lilien... Brett...\n\nGut... entspann dich... schließe deine Augen... ruhig... und trink einen Schluck Wassergetrockneten Algensaft... ein Rezept meiner Vorfahren.\n\n(Dein Hippoclamp stellt sich auf das Lilienbrett, das Wasser ist ruhig, das Lilienbrett setzt sich in Bewegung, dein Dinoz nimmt gierig einen Schluck...)\n\nHummmmmm... Langsam atmen... Stell dir vor, du wärst so leicht wie Luft... Sieh in deine Vergangenheit... besuche den hintersten Punkt deines Bewusstseins... entspann dich...",
+					"suite3": "(Als dein Dinoz den Anweisungen von Meister Hydargol folgen will, wird er ganz bleich, als würde er plötzlich krank werden.)\n\nTauche weiter ein in die Tiefen deines Bewusstseins... auf dass du findest... den... zzzzzhhhh.... Schlaf... aaahh Ruhe... inneren Frieden...\n\n(Dein Hippoclamp beginnt immer mehr zu schaukeln und mit einem letzten Ruck... ZACK... fällt er ins Wasser)\n\n(Du eilst deinem Dinoz zuhilfe bevor die See ihn fortspült!)",
+					"suite4": "Du hörst die Stimme von Meister Hydargol... Er spricht davon, seinen Weg zu finden, vom eigenen Training auf dass der wahre Pfad gefunden wird... Wovon um alles in der Welt redet er eigentlich? Ob Algensaft, Seekrankheit oder die Reise ins Innere... du wirst wohl nie herausfinden, was deinem Hippoclamp mehr zugesetzt hat. Aber du beschließt, diesen Ort für die nächsten Tage erst einmal zu meiden.",
+					"go": "Seite an Seite mit deinem Hippoclamp setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Hippoclamp scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Verlässt du diesen Ort eigentlich nie?",
+					"suite": "Das ist cool. Könntest du das auch meinem Hippoclamp beibringen?",
+					"suite2": "Einverstanden. Mein Dinoz ist tapfer, ich traue es ihm zu!",
+					"suite3": "Aber... äh... er ist ja ganz hellgrün?!!",
+					"suite4": "Das war eher eine...",
+					"go": "Na dann gutes Nickerchen... äh Meditation, Meister. Bis bald."
+				}
+			},
+			"pteroz": {
+				"dialog": {
+					"il": "Wirklich? Wie seltsam. Aber vielleicht weniger ungewöhnlich, dass das einem Pteroz passiert.",
+					"suite": "So steht es in unserer Geschichte geschrieben. Es gibt viele Sagen und Legenden über ein Wesen, das vom Feuergott erschaffen wurde.\n\nSie alle handeln vom mächtigsten Gegner, dem der Feuermeister jemals gegenüberstand. Obwohl er siegreich blieb, überlebte der Geist seines Gegners, gefangen in feinen Rauchpartikeln in unserer Luft.\n\nEs heißt, dass der Geist überlebte, obwohl er in alle Richtigungen verstreut wurde. Und dass Kämpfer, die eins sind mit dem Luftelement und bestimmte Fähigkeiten haben, ihn sehen können.",
+					"suite2": "Wir wissen es nicht. Einige wollen seltsamen Erscheinungen in Schlachten gesehen haben. Sie sprechen von einer Wiedererweckung des Luftmeisters.\n\nEr ist verpflichtet, jedem im Notfall beizustehen, der ihn sehen kann.",
+					"suite3": "Du musst deine Luft-Fähigkeiten deutlich steigern. Von einem rein hypothetischen Standpunkt aus, würde ich sagen, dass dein Dinoz so eng wie möglich mit dem Luftelement verbunden sein sollte.\n\nZolle dem Luftmeister Respekt. Vertraue ihm.\n\n(Dein Pteroz schießt wie eine Rakete nach oben, gewinnt schnell an Höhe, keinen Gedanken daran verschwendend, noch Energie aufzuheben.)",
+					"suite4": "Der Pteroz setzt seinen Aufstieg fort... dann scheint er etwas zu spüren und wird langsamer... langsamer... ... NEIN!!!... der Pteroz saust im freien Fall nach unten und beschleunigt auf ein mörderisches Tempo. Heiliger Bimbam, pass bloß auf dich auf!!! RUMMMS! Dein Pteroz konnte nicht mehr rechtzeitig die Kontrolle zurückgewinnen und stürzt auf die Erde. Fast außer Sichtweite und unfähig, diese Tragödie abzuwenden.",
+					"suite5": "Eine Staubwolke löst sich allmählich auf als du dich näherst. Unglaublich... (Dein Pteroz ist noch am Leben. Schwankend steht er auf und - wenig überraschend - hat er keine Ahnung wo er ist.) (Du nimmst deinen Begleiter in deine Arme und hilfst ihm auf. ...unter den wachsamen Augen von Professor Eugen, der nicht verstanden zu haben scheint, was die Aktion deines Begleiters zu bedeuten hat.) (Du hingegen kennst deinen Dinoz ganz genau. Du weißt warum er das getan hat... Hoffen wir nur, dass er sich wieder erholt und das alles nicht für die Katz war.)",
+					"go": "Seite an Seite mit deinem Pteroz setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Pteroz scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Professor, mein Pteroz sieht unsichtbare Dinge...",
+					"suite": "Wirklich? Warum denn?",
+					"suite2": "Unglaublich! Und was ist aus ihm geworden?",
+					"suite3": "Und wie funktioniert diese Wiedererweckung?",
+					"suite4": "Hey, komm zurück!!!",
+					"suite5": "Ha... hallo?",
+					"go": "Danke für euren Rat, Professor!"
+				}
+			},
+			"santaz": {
+				"dialog": {
+					"il": "Hallo und einen guten Tag.\n\nNein, nichts Neues. Aber letzten Monat - da hab ich ein Projekt fertiggestellt, das mir sehr am Herzen lag. Aber ich habe Schwierigkeiten, einen Freiwilligen zum Testen zu finden.\n\nSelbst letzte Nacht in der Bar habe ich niemanden auftreiben können. Das ist wirklich tragisch, denn es könnte Auswirkungen auf unser gesamtes Weltbild haben.",
+					"suite": "Es handelt sich um einen Hirnstromverstärker. Es verstärkt die Wahrnehmung äußerer Reize. Ich hoffe, damit neue Erkenntnisse über Daten in Hochfrequenzbereichen und Lichtspektren zu gewinnen. Diese Kanäle sind mit unserer heutigen Technik noch ganz und gar unerreichbar...",
+					"suite2": "Falls meine Annahmen richtig sind, könnten wir sogar mit Parallel-Dimensionen kommunizieren.\n\nEs gibt da diese Theorie, die besagt dass der Tod in Wirklichkeit ein Portal zu einer Dimension ist, in der Zeit langsamer vergeht. Hätten wir nur die Fähigkeit, dieses Universum zu erreichen, wir könnten... mit den Toten reden!",
+					"suite3": "Tja... Ich habe halt eine Vergangenheit... Ich mache nicht mehr so viele Fehler wie in meiner Jugend. Aber die Leute sind nicht mehr geneigt mir zu helfen, weil jeder meine kleinen Schnitzer kennt.\n\nIch brauche jemanden, der meine Arbeit absolut nicht in Frage stellt. Jemanden, der... jemand wie dein Santaz zum Beispiel.",
+					"suite4": "Du schaust zu deinem Begleiter... Zu dieser Kreatur, die dir überallhin folgt und die du jeden Tag trainierst, damit sie einmal ein großer Krieger wird. Aber als du so darüber nachdenkst... Vielleicht ist das ja der Schlüssel zu den verborgenen Fähigkeiten seiner Rasse. Er könnte eine neue Ebene erreichen, lernen wie man noch mächtigere Gegner zu Boden wirft... Ein Lächeln umspielt deine Lippen... Aber du kannst nicht riskieren, dass dein Santaz verletzt wird... oder? ... Nun ... Vielleicht ist es ja gar nicht so riskant.",
+					"suite5": "Jippieh, endlich glaubt mal jemand an mich!\n\n(Toll Patsch setzt deinem Santaz einen Helm auf, aus dem 1000 Kabel führen. Dann - nach einer langen Pause - sieht er dich an und legt einen Schalter um...)\n\nSCHPAF!\n\n(Ein seltsames Geräusch ertönt und ein stechender Gestank kommt aus dem halb geschmolzenem Helm auf dem Kopf deines Begleiters. Wie muss es ihm erst gehen???)\n\n(Dein Santaz, jedoch, scheint von all dem nichts mitzubekommen. Er blickt allerdings starr geradeaus, so als würde er sich auf etwas konzentrieren.)\n\n(Eines ist sicher: Es war richtig, dass nicht du deinen Kopf unter diesen Helm gesteckt hast. Du beschließt, diesen Ort sofort zu verlassen..)",
+					"suite6": "Du fliehst aus Toll Patschs Werkstatt und vor ihrem Besitzer. Dieser elende Trottel hätte deinen Santaz wirklich verletzen können..."
+				},
+				"choice": {
+					"il": "Ich hab heute noch nichts zu tun... Du hast nicht zufällig eine neue Maschine bei dir, die getestet werden muss?",
+					"suite": "Was macht die Maschine denn genau?",
+					"suite2": "Ist das alles...",
+					"suite3": "Hmmmm... und für so etwas Dum.... Bahnbrechendes findet sich kein Freiwilliger?",
+					"suite4": "Häh? Mein Santaz? Das finde ich nicht so toll!",
+					"suite5": "Einverstanden!",
+					"suite6": "Ähm... das ist ja alles... hochinteressant, aber mein Santaz ist spät dran... Machs gut!"
+				}
+			},
+			"mahamuti": {
+				"dialog": {
+					"il": "Ja, wie's aussieht ist aus dem kleinen Junge ein großer Dinozüchter geworden.\n\nAber wusstest du, dass dieser Dinoz noch etliche Geheimnisse in sich birgt?\n\nHast du zum Beispiel schon einmal von seiner Beschwörungsfähigkeit gehört?",
+					"suite": "Nun, einige Mahamutis haben die Gabe, einen Pakt mit einer unvorstellbaren Gottheit einzugehen. Einer Gottheit, deren Macht angeblich so groß ist, dass sie zum Untergang der Jazz-Insel führte.\n\nDas ist freilich nur eine Legende. Aber nachdem was ich auf meinen langen Reisen gesehen habe, hale ich es für möglich, dass der Geist dieses Gottes noch immer unter uns weilt. Nur ein Mahamuti hat diese Gabe.\n\nDarüberhinaus sind noch zwei Fähigkeiten nötig, um eine solche BeschWôrung auszusprechen...",
+					"suite2": "Verflixt, ich habe nicht die geringste Ahnung.\n\nNun... Sag mal, du kommst mich ja nicht mehr häufig besuchen. Bleib doch noch ein wenig und erzähl mir von deinen letzten Abenteuern.",
+					"suite3": "Du bist ein guter Junge. Komm, ich schenke dir dazu einen richtigen Abenteuer-Trank ein: Drachenlikör, nach einem alten Familienrezept.\n\n(Papy Joe geht kurz in die Küche und kommt mit einer seltsam gewundenen Flasche zurück. Ihr Glas ist fast völlig trüb. Das wenige Licht, das hindurchdringt verleiht ihr einen orange-farbenen Schimmer.)\n\nWie du siehst, habe ich nicht jeden Tag Gelegenheit, einen Schluck mit einem anderen Abenteurer zu teilen. Ich weiß das wirklich zu schätzen!\n\n(Du versuchst Papy Joe zaghaft zu erklären, dass es noch etwas früh für Selbstgebranntes ist und dass auch noch eine Menge Monster auf dich warten. Aber schließlich willigst du ein und tust ihm den Gefallen.)\n\nProst! Auf dich, mein junger Freund!\n\n(GLUCK-GLUCK! ARGH!! Der Alkohol raubt dir fast die Sprache... Du musst dringend an die Luft!!! ..... pffff)\n\nDa geht ein wahrer Abenteurer!",
+					"suite4": "(Papy Joe scheint auf den Geschmack gekommen zu sein... Er gibt dir ein neues Glas und schenkt sich auch selber nochmal nach.)\n\n(Du musst irgendwie diesen Drachenlikör loswerden...)\n\nGLUCK Ein Glas in Ehren, kann niemand verwehren....! (Papy Joe scheint schon etwas angeschlagen zu sein. Du witterst deine Chance und hältst das Glas deinem Mahamuti unter die Nase.)\n\n(Geschafft! Der Inhalt deines Glases verschwindet im Rachen deines Dinos. Erst überrascht, scheint deinem Mahamuti der Drachenlikör gut zu schmecken. Das Leuchten in seinen Augen beunruhigt dich zwar ein wenig, aber es scheint ihm gut zu gehen.)\n\n..)",
+					"suite5": "Seite an Seite mit deinem Mahamuti setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Mahamuti scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Sieh nur! Ist mein Mahamuti nicht prächtig?",
+					"suite": "Beschwörungsfähigkeit? Was denn beschwören?",
+					"suite2": "Und wie erlangt man die?",
+					"suite3": "Also... aber sehr gerne doch!",
+					"suite4": "(HILFE!)",
+					"suite5": "Nochmal danke, Papy Joe. Ich werde bald wieder vorbeischauen!"
+				}
+			},
+			"toufufu": {
+				"dialog": {
+					"il": "Die Straße ist lang und dein Begleiter auf dem richtigen Pfad, einer der mächtigsten Kämpfer der Gegenwart zu werden.\n\nKennst du eigentlich die Legende vom Großen Gesegneten Affen, dem König der Krallenaffen, dem berühmten Urahn der Tofufus. Man sagt, er war so schnell, dass seine Feinde ihn niemals zu fassen kriegten.",
+					"suite": "Schlachten waren für ihn nur ein Spielplatz. Jeder Kampf war für ihn nur Gelegenheit, seinen Gegner öffentlich lächerlich zu machen.\n\nSeine Herrschaft dauert bis zu dem Tage, an dem er spurlos verschwand.\n\nDoch selbst heute ist seine Aura noch in der Seele seiner Nachfahren präsent...",
+					"suite2": "Ach, diese kleinen symphatischen Kreaturen können keine so große Macht mehr erlangen.\n\nMan sagt aber, dass der Große Gott noch immer über seine Kinder wacht. Falls dein Tofufu nur lange genug meditiert, kann er vielleicht seinen mächtigen Geist herbeirufen!",
+					"suite3": "Er muss 50 Jahre lang meditieren und dabei an den Großen Gesegneten Affen denken. Er darf in dieser Zeit aber keinen Zeh bewegen...",
+					"suite4": "Glücklicherweise gefällt mir dein Tofufu. Ich beherrsche die Hand des Tigers - eine Technik, die unter den großen Meistern der Kampfkunst von einer Generationen zur nächsten vermittelt wird. Damit werde ich deinem Tofufu die göttliche Erweckung lehren.\n\n(Meister Zenit vollführt eine hypnotische Tao-Figur und nähert sich dabei immer mehr deinem Tufuf. BAMM! Mit einem Mal schlägt ihm Meister Zenit mit seiner Hand auf den Kopf. Sämtliche Pflanzen in der Nähe biegen sich unter der Druckwelle. Dein Tofufu bleibt unbeweglich, den Bick fest zur Sonne gerichtet.)\n\nIch habe die Tore seiner Seele geöffnet. Er sollte nun mit dem Großen Gesegneten Affen in Kontakt treten können. Wenn dein Tofufu noch ein, zwei Fähigkeiten erlernt, wird er ihm seine Hilfe gewähren...",
+					"suite5": "Seite an Seite mit deinem Tofufu setzt du deinen Weg fort. Eine seltsame Kraft scheint in seinem Inneren zu pulsieren... Dein Tofufu scheint nun in der Lage zu sein, göttliche Hilfe herbeizurufen!"
+				},
+				"choice": {
+					"il": "Mein Tofufu ist ein stolzer Krieger geworden!",
+					"suite": "Unglaublich!",
+					"suite2": "Kann mein Tofufu genauso mächtig werden?",
+					"suite3": "Meditieren?",
+					"suite4": "50 Jahre? Das ist wirklich lange!",
+					"suite5": "Danke Meister!"
+				}
+			},
+			"soufflet": {
+				"dialog": {
+					"il": "Außergewöhnlich, ich habe seit gut einem Jahrhundert keinen Soufflet mehr gesehen!\n\nEs gibt nur noch sehr wenige davon, ich rate dir, gut auf ihn aufzupassen!",
+					"est": "Ich glaube mich zu erinnern, dass manche Soufflets während ihrer Kämpfe den Geist der Insekten rufen konnten.\n\nDieser Geist erlaubte ihnen, die Lage zu beherrschen, indem er ihren Gegnern jeden Willen raubte.\n\nIch muss ein Buch über dieses Thema haben, ich glaube, es sprach von einem Ritual...",
+					"bo": "Warte einen Moment...\n\n..........\n\nSo, man muss nur hier ziehen, ihn hier leicht kratzen, dort kitzeln, und fertig, er ist bereit!\n\nJetzt muss er nur noch zwei Fähigkeiten lernen, um den Geist der Insekten zu Hilfe rufen zu können!",
+					"mon": "Pass gut auf deinen Soufflet auf, er wird dir unter allen Umständen treu dienen.",
+					"soufle": "Du entfernst dich mit deinem Soufflet. Eine geheimnisvolle Kraft geht von ihm aus, er scheint bereit, die Himmel anzurufen!"
+				},
+				"choice": {
+					"il": "Ich habe ein Soufflet-Ei ausgebrütet!",
+					"est": "Natürlich!",
+					"bo": "Unglaublich, worin bestand dieses Ritual?",
+					"mon": "Ich werde das Ritual vollenden!",
+					"soufle": "Danke!"
+				}
+			},
+			"smog": {
+				"dialog": {
+					"il": "......\n\n..Bzziiiii...\n\nKönnten Sie Ihren Dinoz bitten, aufzuhören, mich anzupinkeln....?\n\nMeine Leiterplatten mögen keine Feuchtigkeit...\n\nKzzzzzzzz....",
+					"smog": "Kzzzzi...\n\nNiedlich, dieser Dinoz...\n\nIch habe schon lange keinen Smog mehr in der Gegend gesehen.",
+					"oups": "Kzzz...\n\nJa, das muss einige Jahre her sein... Damals, als meine Artgenossen noch in Betrieb waren, spielten viele Smogs im Schnee...\n\nDie Kälte störte sie nicht besonders...\n\nWir Roboter dagegen sind mit dem Frost nicht gerade befreundet...",
+					"grant": "....Kzzz, das nehme ich als Kompliment...\n\nIch sehe, dass dein Dinoz seine Beschwörung noch nicht rufen kann... Ich zähle schon nicht mehr, wie oft diese Kreaturen unsere Produktionsanlagen zerstört haben...",
+					"antique": "Das ist ganz einfach, mal sehen....\n\nBZIIIIIII....KIITTTZZZZZZ....\n\n(Eine Klappe öffnet sich an der Brust des alten Roboters, ein kleiner mechanischer Arm kneift deinem Smog in die Schwarte.) (Er reagiert sofort und knabbert den Roboter an.)\n\nKlassische Reaktion...",
+					"skill": "Um seine Beschwörung zu beherrschen, muss er zwei ganz bestimmte Fähigkeiten lernen.\n\nEr muss seinen Körper thermochemisch reagieren lassen können; indem er ihn seinem Willen unterwirft, kann sich sein Geist weiterentwickeln.\n\nEr muss sich jedoch vor der Erosion seines Körpers hüten: Die Poren seiner Haut sollen ein Gift freisetzen, das empfindliche Materialien schmelzen lassen könnte, wie unsere kostbaren Leiterplatten.",
+					"go": "Du entfernst dich mit deinem Smog. Eine geheimnisvolle Kraft geht von ihm aus, er scheint bereit, die Himmel anzurufen!"
+				},
+				"choice": {
+					"il": "...",
+					"smog": "Ups, Verzeihung! Er ist noch nicht sehr gut erzogen!",
+					"oups": "Lange? Aber ich dachte, diese Rasse sei seit Jahrtausenden völlig ausgestorben!",
+					"grant": "Unglaublich, Sie sind sehr robust für eine Antiquität!",
+					"antique": "Genau, ich suche einen Weg, ihn stärker zu machen, damit er seinen Platz in unserer Zeit findet.",
+					"skill": "Oha, er sieht aus, als wolle er kämpfen!",
+					"go": "Danke!"
+				}
+			},
+			"triceragnon": {
+				"dialog": {
+					"yo": "......\n\nDas ist ja interessant. So einen kleinen habe ich noch nie gesehen.",
+					"quoi": "Eigentlich ist es das erste Mal, dass ich einen außerhalb der Bücher über Spélélologie an der Universität von Dinoville sehe, damals, als ich das Wahlfach „Magie & Spélélologie“ belegte.\n\nSo stolz du auch auf deinen Dinoz sein magst, er bleibt doch nur ein bescheidener Nachfahre einer majestätischen, ausgestorbenen Dinoz-Rasse.",
+					"oh": "Wir Spélélologen haben im Eis erhaltene, ganz erstaunliche Gegenstände gefunden.\n\nEinen davon habe ich sogar hier, wir lassen ihn im Relativen Nullpunkt aufbewahren.\n\nDie Entdeckung dieser Gegenstände lässt vermuten, dass diese Art mit ihren Vorfahren in Kontakt treten konnte.",
+					"ance": "Ja. Nach dem, was wir heute aus kladistischen Studien wissen, käme diese Fähigkeit von der Freischaltung bestimmter Gehirnbereiche nach einem ziemlich starken Reiz.",
+					"magie": "Seine Hörner bilden ein charakteristisches Triptychon, auf das man diesen dreieckigen Gegenstand legen kann. Er ist so kalt, dass er die Hörner anregt und dort eine neue Art von Nervenzellen entstehen lässt, die die Fähigkeit des Sinnesgewebes steigern.\n\n(Mit einer langen Zange holt er einen seltsamen Gegenstand vom Grund der Spalte, aus der diese schreckliche Kälte strömt)\n\nSehen Sie, man müsste ihn nur genau hierhin legen... so...",
+					"aie": "Na bitte!\n\nDein Tricéragnon scheint nicht so begeistert zu sein wie der Wissenschaftler, den er am liebsten in Häppchen verwandeln würde... Doch die Pupillen des Dinoz weiten sich, und ein frischer Hauch geht von seinem ganzen Körper aus\n\nEine höchst interessante Reaktion! Ich würde gern eine Probe nehmen, um den Anteil weißer Substanz in seinem peripheren Nervensystem zu messen; es ist selten, einen so gut erhaltenen Hyponeurier untersuchen zu können.",
+					"skill": "Aber das ist unerlässlich... Wie sonst sollte ich seine Fähigkeit verstehen, die Geister der Vorfahren zu beschwören?\n\n(Dein Tricéragnon beginnt, mit der linken Vorderpfote am Boden zu scharren, bereit zum Angriff)\n\nOh... na ja, das kann sicher warten. Wie man an der Universität sagt: „Geduld bringt Wissenschaft.“\n\nUm seine Beschwörung zu beherrschen, braucht er laut den Büchern mindestens 2 ganz bestimmte Fähigkeiten, aber mehr weiß ich nicht: Der Professor an der Universität wurde mitten im Studienjahr von einem Rapacarapace angegriffen...",
+					"go": "Du entfernst dich mit deinem Tricéragnon. Eine geheimnisvolle Kraft geht von ihm aus, er scheint bereit, seine majestätischen Vorfahren zu beschwören!"
+				},
+				"choice": {
+					"yo": "Haben Sie meinen Tricéragnon gesehen?",
+					"quoi": "Was? So einen kleinen?",
+					"oh": "Was hat das mit Magie zu tun?",
+					"ance": "Unglaublich...",
+					"magie": "Ein Reiz?",
+					"aie": "...Schreckliches Knurren deines Tricéragnon...",
+					"skill": "Halt, halt, halt! Was für eine schlechte Idee!",
+					"go": "Einverstanden, danke!"
+				}
+			}
 		}
 	},
 	"missions": {
@@ -10813,6 +11188,9 @@
 					"eradicated": "Serpether ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
 				}
 			}
+		},
+		"invoc": {
+			"name": "Die Beschwörungen"
 		}
 	},
 	"reportModal": {

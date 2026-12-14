@@ -44,6 +44,7 @@ export type DialogContext = {
 		id: number;
 		userId: string;
 		placeId: number;
+		raceId: number;
 		level: number;
 		life: number;
 		maxLife: number;
@@ -77,6 +78,7 @@ export const dialogContextDinozSelect = {
 	id: true,
 	userId: true,
 	placeId: true,
+	raceId: true,
 	level: true,
 	life: true,
 	maxLife: true,
@@ -368,6 +370,7 @@ export function buildDialogDinozContext(
 		id: dinoz.id,
 		userId: dinoz.userId,
 		placeId: dinoz.placeId,
+		raceId: dinoz.raceId,
 		level: dinoz.level,
 		life: dinoz.life,
 		maxLife: dinoz.maxLife,

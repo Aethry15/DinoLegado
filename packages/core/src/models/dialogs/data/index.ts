@@ -34,6 +34,7 @@ import {
 	introSwampDialog,
 	introWaikikiDialog
 } from './intro.dialog.js';
+import { invocationDialogs } from './invoc.dialog.js';
 import { jeromeKDinovilleDialog, jeromeKSteppesDialog } from './jeromeTrader.dialog.js';
 import { jovebozeDialog, jovebozeIslandDialog } from './joveboze.dialog.js';
 import { madameXDialog } from './madameX.dialog.js';
@@ -214,5 +215,7 @@ export const dialogDefinitions = [
 	// Segunda búsqueda de Nimbao (nimba2)
 	...nimba2Dialogs,
 	// Búsqueda de Caushemesh (caush), parte 1
-	...caushDialogs
+	...caushDialogs,
+	// Invocaciones (invoc): el Maestro Zenit y los NPC de cada raza
+	...invocationDialogs
 ];
