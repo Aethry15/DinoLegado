@@ -15,6 +15,7 @@ import TournamentManager from '../../utils/tournamentManager.js';
 import { getDinozFicheRequest } from '../Controller/getDinozFiche.controller.js';
 import { applyRestIfNeeded } from '../Controller/getRestDinoz.controller.js';
 import { applyUnfreezeIfNeeded } from '../Controller/getUnfreezeDinoz.controller.js';
+import { getDinozConcentrationProgress } from './concentrationProgress.service.js';
 import { getAvailableActions } from './getDinozActions.service.js';
 import { isSwampMovementBlocked } from './swampMovement.service.js';
 
@@ -120,5 +121,6 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 		myDinoz.state === DinozState.clinic
 			? ((await getActiveClinicStatuses(authedId, [dinozId])).get(dinozId) ?? null)
 			: null;
+	ret.concentration = await getDinozConcentrationProgress(dinozId);
 	return reply.send(ret);
 }

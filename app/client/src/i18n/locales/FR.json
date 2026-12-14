@@ -521,6 +521,20 @@
 			"baseValue": "Valeur de base",
 			"criticalHitChance": "Chance de coup critique",
 			"criticalHitBonus": "Bonus de coup critique"
+		},
+		"concentration": {
+			"title": {
+				"shadow": "Concentration",
+				"caush": "Formation"
+			},
+			"missing": {
+				"shadow": "Il manque {count} Dinoz de votre clan pour ouvrir le portail du Monde des Ombres.",
+				"caush": "Il manque {count} Dinoz pour enfoncer la porte de Caushemesh."
+			},
+			"open": {
+				"shadow": "Le portail du Monde des Ombres est ouvert !",
+				"caush": "La porte de Caushemesh est tombée !"
+			}
 		}
 	},
 	"pageTitle": {

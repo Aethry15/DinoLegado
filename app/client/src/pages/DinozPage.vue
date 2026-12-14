@@ -32,7 +32,7 @@
 		<DinozActions :dinoz="dinozData" :refreshDinoz="refreshDinoz" />
 		<TabPanels :key="dinozData.id" :dinozData="dinozData" />
 		<div class="mobile-only mobile-dinoz-details" v-if="isMobileDetailsDown">
-			<DinozStatus :dinozStatus="dinozData.status" />
+			<DinozStatus :dinozStatus="dinozData.status" :concentration="dinozData.concentration" />
 			<DinozElements :dinozData="dinozData" />
 		</div>
 		<div class="footer" />
