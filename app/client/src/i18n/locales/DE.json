@@ -516,6 +516,20 @@
 			"baseValue": "Basiswert",
 			"criticalHitChance": "Chance auf kritischen Treffer",
 			"criticalHitBonus": "Schadensbonus kritischer Treffer"
+		},
+		"concentration": {
+			"title": {
+				"shadow": "Konzentration",
+				"caush": "Formation"
+			},
+			"missing": {
+				"shadow": "Es fehlen noch {count} Dinoz deines Clans, um das Portal zur Schattenwelt zu öffnen.",
+				"caush": "Es fehlen noch {count} Dinoz, um das Tor von Caushemesh einzureißen."
+			},
+			"open": {
+				"shadow": "Das Portal zur Schattenwelt ist offen!",
+				"caush": "Das Tor von Caushemesh ist gefallen!"
+			}
 		}
 	},
 	"pageTitle": {

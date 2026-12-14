@@ -22,6 +22,15 @@ import { DinozState } from './dinozState.js';
 import { DinozStatusDTO } from './dinozStatus.js';
 
 // This is the model to use to communicate with the front
+export type DinozConcentrationProgress = {
+	/** `shadow`: portal to the Shadow World at Bao Bob's (7 Dinoz); `caush`: the gate of Caushemesh (14 Dinoz). */
+	kind: 'shadow' | 'caush';
+	participants: number;
+	required: number;
+	/** All the Dinoz are there: the portal (or the gate) is open. */
+	open: boolean;
+};
+
 export interface DinozFiche {
 	id: number;
 	name: string;
@@ -63,6 +72,8 @@ export interface DinozFiche {
 	rest?: DinozRestInfos | null;
 	stateTimer?: string;
 	clinic?: ClinicActivityStatus | null;
+	/** While the Dinoz concentrates: how many Dinoz of its clan (or of the player) are in that concentration. */
+	concentration?: DinozConcentrationProgress | null;
 	tournament: { id: string; levelLimit: number } | null;
 }
 

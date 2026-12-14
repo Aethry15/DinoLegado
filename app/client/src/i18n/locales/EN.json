@@ -521,6 +521,20 @@
 			"baseValue": "Base value",
 			"criticalHitChance": "Critical Hit Chance",
 			"criticalHitBonus": "Critical Hit Bonus"
+		},
+		"concentration": {
+			"title": {
+				"shadow": "Concentration",
+				"caush": "Formation"
+			},
+			"missing": {
+				"shadow": "{count} more Dinoz of your clan are needed to open the portal to the Shadow World.",
+				"caush": "{count} more Dinoz are needed to break down the gate of Caushemesh."
+			},
+			"open": {
+				"shadow": "The portal to the Shadow World is open!",
+				"caush": "The gate of Caushemesh has fallen!"
+			}
 		}
 	},
 	"pageTitle": {
