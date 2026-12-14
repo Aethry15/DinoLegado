@@ -71,7 +71,7 @@
 					<line :x1="line.x1" :y1="line.y1" :x2="line.x2" :y2="line.y2" :id="line.name" class="svgLine" />
 				</template>
 			</svg>
-			<img class="map-img" ref="carte" :src="getImgURL('map/map', getPlaceMap() ?? '')" :alt="getPlaceMap()" />
+			<img class="map-img" ref="carte" :src="getImgURL('map/map', getMapImage())" :alt="getPlaceMap()" />
 		</div>
 	</div>
 </template>
@@ -194,6 +194,10 @@ export default defineComponent({
 		},
 		getPlaceMap() {
 			return placeList.find(place => place.placeId === this.dinozData.placeId)?.map;
+		},
+		/** El servidor manda otra imagen cuando el clan cambió la zona (el volcán con la Torre de Karinbao). */
+		getMapImage(): string {
+			return this.dinozData.mapImage ?? this.getPlaceMap() ?? '';
 		},
 		centerPos(mapImage: DOMRect) {
 			const rect = document.querySelector('.map_container')?.getBoundingClientRect(); // taille du wrapper (250*300)
@@ -402,7 +406,7 @@ export default defineComponent({
 		waitForImageToLoad(): void {
 			const img = new Image();
 			const map = placeList.find(p => p.placeId === this.dinozData.placeId)?.map;
-			img.src = this.getImgURL('map/map', map ?? '');
+			img.src = this.getImgURL('map/map', this.getMapImage());
 			//console.log(img);
 			img.onload = () => {
 				// We only keep places that belong to the current map and places that dinoz can reach (useful for hidden ones)
