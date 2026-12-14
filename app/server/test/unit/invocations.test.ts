@@ -130,6 +130,13 @@ describe('invocaciones', () => {
 		expect(texts).not.toMatch(/\b(the|your|vous|votre)\b/i);
 	});
 
+	it('los textos no llevan marcas de formato: la página de diálogos las mostraría tal cual', () => {
+		for (const name of LOCALES) {
+			const texts = JSON.stringify(translate(readLocale(name), 'npc.invoc'));
+			expect(texts, name).not.toMatch(/[*_]/);
+		}
+	});
+
 	it('el escenario invoc va de 0 (hablar con Zenit) a 1 (despertar)', () => {
 		expect(scenarioList.invoc).toMatchObject({ key: 'invoc', maxProgression: 1 });
 		const sids = Object.values(scenarioList).map(scenario => scenario.sid);
