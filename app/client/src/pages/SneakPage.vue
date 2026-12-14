@@ -31,6 +31,7 @@
 					<div v-if="dinozDisplay" class="sneak-dino" :style="dinoStyle">
 						<DinozMini :display="dinozDisplay" :width="DINO_SIZE" :height="DINO_SIZE" :flip="facingLeft" />
 					</div>
+					<canvas ref="roofCanvas" class="sneak-roof" :width="VIEW_W" :height="VIEW_H" />
 				</div>
 			</div>
 			<p class="sneak-help">{{ $t('sneak.help') }}</p>
@@ -85,6 +86,8 @@ const VIEW_W = 15 * T;
 const VIEW_H = 10 * T;
 const SCALE = 1;
 const DINO_SIZE = 56;
+/** How far the rounded end of a guard's cone of vision bulges past its straight sides. */
+const CONE_BULGE = T * 0.6;
 const TICK_MS = 1000 / 30;
 /** Columns of the original tilesets. */
 const TILESET_COLUMNS = 8;
@@ -108,6 +111,8 @@ const sneakKey = ref<string>('');
 const dinozDisplay = ref('');
 const stage = ref<HTMLDivElement>();
 const canvas = ref<HTMLCanvasElement>();
+/** The roof layer has its own canvas above the Dino: under a roof the Dino is hidden, as in the original. */
+const roofCanvas = ref<HTMLCanvasElement>();
 
 const map = shallowRef<SneakMap>();
 const run = shallowRef<SneakRun>();
@@ -119,6 +124,8 @@ const facingLeft = ref(false);
 let ground: HTMLCanvasElement | undefined;
 let roof: HTMLCanvasElement | undefined;
 let guardImage: HTMLImageElement | undefined;
+/** Side each guard last looked at, by guard index (kept while it walks up or down). */
+const guardLooksRight: boolean[] = [];
 let frame = 0;
 let lastTime = 0;
 let pending = 0;
@@ -238,6 +245,7 @@ function loadImage(src: string) {
 }
 
 async function loadGuard(type: string) {
+	guardLooksRight.length = 0;
 	try {
 		const { smonster } = await loadAnimations();
 		const sprite = new smonster({ type, autoUpdate: false }) as unknown as {
@@ -438,8 +446,8 @@ function render() {
 	const poses = r.guardPoses();
 	for (const pose of poses) {
 		if (!pose) continue;
-		// The cone is a smooth triangle of shade opening ahead of the guard, as in the original; it is
-		// only cut at the walls, which stay unshaded.
+		// The shade opens ahead of the guard like a cone: straight sides and a rounded far end, not a
+		// flat-based triangle. It is only cut at the walls, which stay unshaded.
 		ctx.save();
 		ctx.beginPath();
 		for (let dy = -SNEAK_VIEW_DISTANCE - 1; dy <= SNEAK_VIEW_DISTANCE + 1; dy++)
@@ -461,8 +469,9 @@ function render() {
 		ctx.fillStyle = 'rgba(15, 10, 30, 0.42)';
 		ctx.beginPath();
 		ctx.moveTo(ox, oy);
-		ctx.lineTo(fx - uy * half, fy + ux * half);
 		ctx.lineTo(fx + uy * half, fy - ux * half);
+		// The rounded end bulges past the detection range, so the shade never hides a watched tile.
+		ctx.ellipse(fx, fy, CONE_BULGE, half, Math.atan2(uy, ux), -Math.PI / 2, Math.PI / 2);
 		ctx.closePath();
 		ctx.fill();
 		ctx.restore();
@@ -478,7 +487,10 @@ function render() {
 			const scale = Math.min(1, (1.6 * T) / Math.max(w, h));
 			ctx.save();
 			ctx.translate(x + T / 2, y + T);
-			if (pose.dir[0] < 0) ctx.scale(-1, 1);
+			// The monster sprites are drawn facing left (they stand on the right side of a fight), so the
+			// image is mirrored when the guard looks right. Walking up or down keeps the last side.
+			if (pose.dir[0] !== 0) guardLooksRight[g] = pose.dir[0] > 0;
+			if (guardLooksRight[g]) ctx.scale(-1, 1);
 			ctx.drawImage(guardImage, (-w * scale) / 2, -h * scale, w * scale, h * scale);
 			ctx.restore();
 		} else {
@@ -492,7 +504,9 @@ function render() {
 			ctx.fillText('!', x + T / 2, y - T * 0.7);
 		}
 	}
-	ctx.drawImage(roof, cx, cy, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
+	const top = roofCanvas.value?.getContext('2d') ?? ctx;
+	if (top !== ctx) top.clearRect(0, 0, VIEW_W, VIEW_H);
+	top.drawImage(roof, cx, cy, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
 }
 
 function onKeyDown(e: KeyboardEvent) {
@@ -585,6 +599,12 @@ async function backToDinoz() {
 }
 .sneak-dino {
 	position: absolute;
+	pointer-events: none;
+}
+.sneak-roof {
+	position: absolute;
+	top: 0;
+	left: 0;
 	pointer-events: none;
 }
 .sneak-card {
