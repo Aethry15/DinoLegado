@@ -2117,6 +2117,7 @@
 			"LastBreath": "Last Breath",
 			"Untouchable": "Intangibility",
 			"HealGroup": "Group Heal",
+			"FrukopterFlight": "Frukopter Flight",
 			"Grizou": ""
 		},
 		"description": {
@@ -3841,6 +3842,7 @@
 			"open": "Look up receipt"
 		},
 		"playerRecovery": {
+			"graphicsUnavailable": "The browser could not start the fight renderer. You can still view the summary.",
 			"receiptReview": "The result could not be verified. This lookup neither starts nor settles a fight.",
 			"error": "The battle animation could not load. You can view the summary.",
 			"retry": "Retry the animation",

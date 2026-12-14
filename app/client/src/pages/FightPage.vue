@@ -27,12 +27,16 @@
 			@animation-failed="onPlayerError('mount', $event)"
 		/>
 		<div v-if="playerError" class="fight-player-recovery">
-			<p role="alert">{{ $t('fight.playerRecovery.error') }}</p>
-			<div v-if="!showResultFromStart" class="fight-player-actions">
+			<p role="alert">
+				{{ $t(playerGraphicsUnavailable ? 'fight.playerRecovery.graphicsUnavailable' : 'fight.playerRecovery.error') }}
+			</p>
+			<div v-if="fightTransformed || !showResultFromStart" class="fight-player-actions">
 				<DZButton v-if="fightTransformed" class="button--wrap" @click="retryAnimation">
 					{{ $t('fight.playerRecovery.retry') }}
 				</DZButton>
-				<DZButton class="button--wrap" @click="returnToDinoz">{{ $t('fight.playerRecovery.returnToDinoz') }}</DZButton>
+				<DZButton v-if="!showResultFromStart" class="button--wrap" @click="returnToDinoz">
+					{{ $t('fight.playerRecovery.returnToDinoz') }}
+				</DZButton>
 			</div>
 		</div>
 		<FightBounce
@@ -89,7 +93,8 @@ export default defineComponent({
 			fightTransformed: null as preFightLoader | null,
 			animationComponent: null as Component | null,
 			playerLoading: false,
-			playerError: null as PlayerError | null
+			playerError: null as PlayerError | null,
+			playerGraphicsUnavailable: false
 		};
 	},
 	methods: {
@@ -103,6 +108,10 @@ export default defineComponent({
 			console.error('[fight] Animation failed', stage, error);
 			this.animationComponent = null;
 			this.playerError = stage;
+			this.playerGraphicsUnavailable =
+				stage === 'mount' &&
+				error instanceof Error &&
+				/does not support WebGL|unable to auto-detect a suitable renderer/i.test(error.message);
 			this.showFightSummary = true;
 		},
 		async showFight(): Promise<void> {

@@ -1,6 +1,7 @@
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, loadEnv } from 'vite';
 import VueDevTools from 'vite-plugin-vue-devtools';
+import { animationRendererFallback } from './animationRendererFallback.ts';
 import { stripAnimationFonts } from './build/stripAnimationFonts.ts';
 
 const STATIC_DIR = 'public';
@@ -8,7 +9,7 @@ const STATIC_DIR = 'public';
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd());
 	return {
-		plugins: [stripAnimationFonts(), vue(), VueDevTools()],
+		plugins: [stripAnimationFonts(), animationRendererFallback(), vue(), VueDevTools()],
 		publicDir: STATIC_DIR,
 		server: {
 			port: 8080,

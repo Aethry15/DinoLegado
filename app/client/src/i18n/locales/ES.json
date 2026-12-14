@@ -2135,6 +2135,7 @@
 			"LastBreath": "Último aliento",
 			"Untouchable": "Intangibilidad",
 			"HealGroup": "Curación de grupo",
+			"FrukopterFlight": "Vuelo del Frukóptero",
 			"Grizou": ""
 		},
 		"description": {
@@ -3863,6 +3864,7 @@
 			"open": "Consultar recibo"
 		},
 		"playerRecovery": {
+			"graphicsUnavailable": "El navegador no pudo iniciar el motor gráfico del combate. Puedes consultar el resumen.",
 			"receiptReview": "No se pudo verificar el resultado. Esta consulta no inicia ni liquida un combate.",
 			"error": "No se pudo cargar la animación del combate. Puedes consultar el resumen.",
 			"retry": "Reintentar la animación",

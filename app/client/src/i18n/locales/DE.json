@@ -2027,6 +2027,7 @@
 			"LastBreath": "Letzter Atemzug",
 			"Untouchable": "Unantastbarkeit",
 			"HealGroup": "Gruppenheilung",
+			"FrukopterFlight": "Flug des Frukopters",
 			"Grizou": ""
 		},
 		"description": {
@@ -3748,6 +3749,7 @@
 			"open": "Beleg abrufen"
 		},
 		"playerRecovery": {
+			"graphicsUnavailable": "Der Browser konnte den Kampf-Renderer nicht starten. Du kannst die Zusammenfassung ansehen.",
 			"receiptReview": "Das Ergebnis konnte nicht bestätigt werden. Diese Abfrage startet keinen Kampf und rechnet keinen ab.",
 			"error": "Die Kampfanimation konnte nicht geladen werden. Du kannst die Zusammenfassung ansehen.",
 			"retry": "Animation erneut laden",

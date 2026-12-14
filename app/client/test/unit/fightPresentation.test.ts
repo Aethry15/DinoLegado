@@ -4,8 +4,10 @@ import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
 import { AuraFxType, DinoAction, LifeEffect, StatusEffect } from '@dinorpg/core/models/fight/transpiler.js';
+import { Item } from '@dinorpg/core/models/items/itemList.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
+import { createPinia, setActivePinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 import { createI18n } from 'vue-i18n';
 
@@ -17,6 +19,7 @@ import {
 	resolveMonsterName,
 	transpileFight
 } from '../../src/fight/transpileFight';
+import translateFightStep from '../../src/fight/translateFightStep';
 import DE from '../../src/i18n/locales/DE.json';
 import EN from '../../src/i18n/locales/EN.json';
 import ES from '../../src/i18n/locales/ES.json';
@@ -410,6 +413,115 @@ describe('Monster Island fight presentation', () => {
 		expect(i18n.global.te('fight.step.capture')).toBe(true);
 		expect(i18n.global.te('npc.monislWar.grotoxStart')).toBe(true);
 	});
+
+	it.each(Object.entries({ DE, EN, ES, FR }))('renders tie and timeout explicitly in %s', (locale, messages) => {
+		const i18n = createI18n({ legacy: false, locale, messages: { [locale]: messages }, missingWarn: false });
+		const translate = (key: string) => i18n.global.t(key);
+		for (const outcome of ['tie', 'timeout'] as const) {
+			const key = `fight.outcome.${outcome}`;
+			expect(i18n.global.te(key)).toBe(true);
+			const expected = { action: DinoAction.TEXT, message: translate(key) };
+			const animation = transpileFight([], [], translate, false, undefined, undefined, undefined, outcome);
+			expect(animation?.at(-2)).toEqual(expected);
+			expect(animation?.at(-1)).toMatchObject({ action: DinoAction.FINISH });
+		}
+		expect(translate('fight.outcome.tie')).not.toBe(translate('fight.outcome.timeout'));
+		expect(translate('fight.outcome.legacy')).not.toBe(translate('fight.lose'));
+	});
+
+	it('continues the cartela after regeneration of a withdrawn fighter, without altering the receipt', () => {
+		const history: FightStep[] = [
+			{ action: 'arrive', fid: owner.id },
+			{ action: 'arrive', fid: caught.id },
+			{ action: 'heal', fighter: owner, hp: 2, fx: LifeEffect.Heal },
+			{ action: 'leave', fighter: owner },
+			{ action: 'heal', fighter: owner, hp: 1, fx: LifeEffect.Heal },
+			{ action: 'heal', fighter: owner, hp: 0, fx: LifeEffect.Heal },
+			{ action: 'heal', fighter: caught, hp: 3, fx: LifeEffect.Heal },
+			{ action: 'fightText', text: { type: 'message', text: 'fight.testEnding' } }
+		];
+		const original = structuredClone(history);
+		const animation = transpileFight([recap(), recap({ id: caught.id })], history, t, false);
+		expect(
+			animation
+				?.filter(step => step.action !== DinoAction.ENERGY && step.action !== DinoAction.MAXENERGY)
+				.map(step => step.action)
+		).toEqual([
+			DinoAction.ADD,
+			DinoAction.ADD,
+			DinoAction.REGEN,
+			DinoAction.ESCAPE,
+			DinoAction.REGEN,
+			DinoAction.TEXT,
+			DinoAction.FINISH
+		]);
+		expect(animation?.filter(step => step.action === DinoAction.REGEN)).toMatchObject([
+			{ fid: owner.id, amount: 2 },
+			{ fid: caught.id, amount: 3 }
+		]);
+		expect(animation?.at(-2)).toEqual({ action: DinoAction.TEXT, message: 'fight.testEnding' });
+		expect(history).toEqual(original);
+	});
+
+	it('keeps visual regeneration for revival and for a withdrawn fighter explicitly added again', () => {
+		const history: FightStep[] = [
+			{ action: 'arrive', fid: owner.id },
+			{ action: 'death', fighter: owner },
+			{ action: 'revive', fighter: owner },
+			{ action: 'heal', fighter: owner, hp: 15, fx: LifeEffect.Heal },
+			{ action: 'leave', fighter: owner },
+			{ action: 'arrive', fid: owner.id },
+			{ action: 'heal', fighter: owner, hp: 2, fx: LifeEffect.Heal }
+		];
+		const animation = transpileFight([recap()], history, t, false);
+		expect(animation?.filter(step => step.action === DinoAction.REGEN)).toMatchObject([
+			{ fid: owner.id, amount: 0 },
+			{ fid: owner.id, amount: 15 },
+			{ fid: owner.id, amount: 2 }
+		]);
+		expect(animation?.map(step => step.action)).toContain(DinoAction.DEAD);
+	});
+
+	it('preserves historical replay timing and the original victory cartela', () => {
+		const old = transpileFight([], [], t, false);
+		expect(old?.some(step => step.action === DinoAction.TEXT)).toBe(false);
+		const win = transpileFight([], [], t, true, undefined, { text: 'fight.testVictory' }, undefined, 'victory');
+		expect(win?.at(-2)).toEqual({ action: DinoAction.TEXT, message: 'fight.testVictory' });
+		expect(win?.at(-1)).toMatchObject({ action: DinoAction.FINISH });
+	});
+
+	it.each([
+		['frking', '', 'frking'],
+		['frutox', '', 'frutox'],
+		['muking', undefined, 'muking'],
+		['mugard', '', 'mugard'],
+		['veginf', '', 'mugard'],
+		['singm2', 'singm2', 'singmu'],
+		['cuzbos', 'singmu', 'singmu'],
+		['minimo', '', 'mosqui'],
+		['minim2', 'minimo', 'mosqui'],
+		['mosqui', '', 'mosqui'],
+		['mantoo', '', 'mantoo'],
+		['goupignon', 'goupi', 'goupi'],
+		['pira', '', 'pira']
+	])('uses the authorized animation for %s with legacy display %s', (name, display, expected) => {
+		const fighter = recap({ name, display, type: FighterType.MONSTER });
+		expect(resolveFighterDisplay(fighter)).toBe(expected);
+		expect(transpileFight([fighter], [{ action: 'arrive', fid: fighter.id }], t, false)).toContainEqual(
+			expect.objectContaining({ action: DinoAction.ADD, fighter: expect.objectContaining({ gfx: expected }) })
+		);
+	});
+
+	it.each([50, 100, 200, 300, 500, 1000, 2500])(
+		'uses %i max HP regardless of current HP or side and keeps the independent Demyom size',
+		maxHp => {
+			for (const attacker of [false, true]) {
+				expect(resolveFighterSize(recap({ maxHp, startingHp: maxHp, attacker }))).toBe(maxHp / 100);
+				expect(resolveFighterSize(recap({ maxHp, startingHp: 1, attacker }))).toBe(maxHp / 100);
+			}
+			expect(resolveFighterSize(recap({ name: 'cuzbos', type: FighterType.BOSS, maxHp: 300, size: 500 }))).toBe(5);
+		}
+	);
 
 	it.each([false, true])('plays capture from the capturer for a legacy receipt = %s', legacy => {
 		const steps: FightStep[] = [

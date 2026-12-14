@@ -17,12 +17,11 @@ import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { BadFightStatus, GoodFightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
-import { itemNameList } from '@dinorpg/core/models/items/itemNameList.js';
 import { skillList } from '@dinorpg/core/models/skills/skillList.js';
 
 import { sessionStore } from '../store/sessionStore';
 import { formatText } from '../utils/formatText';
-import { getSkillEnergy, resolveMonsterName } from './transpileFight';
+import { getSkillEnergy, resolveItemName, resolveMonsterName } from './transpileFight';
 
 export type TFunction = (key: string, data?: Record<string, string | number>) => string;
 
@@ -278,7 +277,7 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 			return [
 				t(`fight.step.${fightStep.action}`, {
 					fighter: getFighterName(fightStep.fighter, t),
-					item: t(`item.name.${itemNameList[fightStep.itemId]}`)
+					item: resolveItemName(fightStep.itemId, t)
 				})
 			];
 		case 'hypnotize':

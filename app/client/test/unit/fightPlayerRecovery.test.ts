@@ -96,6 +96,7 @@ function renderPage({
 	const replace = vi.fn().mockResolvedValue(undefined);
 	const toast = vi.fn();
 	const wrapper = mount(FightPage, {
+		attachTo: document.body,
 		global: {
 			plugins: [pinia],
 			mocks: {
@@ -240,18 +241,32 @@ describe('fight player recovery', () => {
 		expect(session.getFightResult).toBeDefined();
 	});
 
-	it('honors the skip setting and permits a one-time visual retry after a full reload', async () => {
-		const skipped = renderPage({ skip: true });
-		expect(skipped.wrapper.getComponent(FightBounce).props('canShowAnimation')).toBe(true);
-		expect(skipped.wrapper.find('.spinner').exists()).toBe(false);
-		skipped.wrapper.unmount();
-
-		window.sessionStorage.setItem('fightAnimationRetry', route.fullPath);
-		const resumed = renderPage({ skip: true });
-		expect(window.sessionStorage.getItem('fightAnimationRetry')).toBeNull();
+	it('shows the settled summary while the normal animation plays in results mode', async () => {
+		const { wrapper, session } = renderPage({ skip: true });
+		expect(wrapper.getComponent(FightBounce).props('directResult')).toBe(true);
+		expect(wrapper.getComponent(FightBounce).props('fight')).toBe(session.getFightResult);
 		await waitForMount();
-		expect(resumed.wrapper.find('#pixiCanvas canvas').exists()).toBe(true);
-		expect(resumed.wrapper.getComponent(FightBounce).props('canShowAnimation')).toBe(false);
-		resumed.wrapper.unmount();
+		expect(wrapper.find('#pixiCanvas canvas').exists()).toBe(true);
+		expect(wrapper.find('.fight-player-actions').exists()).toBe(false);
+		wrapper.unmount();
+	});
+
+	it('identifies a WebGL failure and permits retry without replacing the settled result', async () => {
+		renderer.getDisplay.mockImplementationOnce(() => {
+			throw new Error('This browser does not support WebGL. Try using the canvas renderer');
+		});
+		const { wrapper, session } = renderPage({ skip: true });
+		const receipt = session.getFightResult;
+		await waitForMount();
+		expect(wrapper.get('[role="alert"]').text()).toBe('fight.playerRecovery.graphicsUnavailable');
+		expect(wrapper.getComponent(FightBounce).props('fight')).toBe(receipt);
+		expect(wrapper.findAll('.fight-player-actions button')).toHaveLength(1);
+
+		await wrapper.get('.fight-player-actions button').trigger('click');
+		await waitForMount();
+		expect(wrapper.find('#pixiCanvas canvas').exists()).toBe(true);
+		expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+		expect(wrapper.getComponent(FightBounce).props('fight')).toBe(receipt);
+		wrapper.unmount();
 	});
 });
