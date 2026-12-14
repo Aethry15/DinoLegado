@@ -8683,6 +8683,381 @@
 		},
 		"amazon": {
 			"name": "Las amazonas"
+		},
+		"invoc": {
+			"names": {
+				"isabella": "Isabella"
+			},
+			"zenit": {
+				"dialog": {
+					"suite": "Te diré algo: Somos lo que pensamos, joven Maestro de Dinos. Por naturaleza somos seres perfectos, solo que con el tiempo tendemos a olvidarlo.",
+					"suite2": "Tus resultados hablan por sí solos. Si no estás conforme, es porque requieres más práctica y conocimientos.",
+					"suite3": "¡Silencio! Domina tu impaciencia. ¡La ansiedad te aleja de la sabiduría!",
+					"suite4": "Cuando era joven como tú, mi Maestro me dijo lo siguente: «La verdad está en el origen de las cosas».\n\nEl aprendizaje es complejo, y es muy fácil dejarse engañar por una idea falsa del poder. Recuerda: «El Maestro más poderoso es aquel que logra dominarse a sí mismo».\n\n_(Respira profundamente cerrando los ojos)_\n\nLa naturaleza y la historia guardan muchas enseñanzas, haz de ellas tu principal fuente de sabiduría.\n\nNuestros Dinos son producto de una larga evolución y guardan muchos misterios. Encontrando sus raices y comunicándote con ellas, podrías llevarlos a su **«despertar»**.",
+					"suite5": "Te inclinas respetuosamente ante él y sigues tu camino. ¿Qué quiso decirte? Acercarse a la naturaleza, a la historia... Todo eso suena muy bonito, claro. ¿Y? «El despertar»... ¿Qué puede ser eso?... Decides partir en búsqueda de los sabios del pueblo, a ver si resuelven tus dudas."
+				},
+				"choice": {
+					"suite": "Quiero ser poderoso, guíame.",
+					"suite2": "¿Acaso no he estado haciendo lo correcto?",
+					"suite3": "¿Aún más? ¡Ya no puedo esperar!",
+					"suite4": "¡Pero, ya lo he intentado todo!",
+					"suite5": "Le agradezco mucho, Maestro Zenit."
+				}
+			},
+			"rocky": {
+				"dialog": {
+					"begin": "Te encuentras de nuevo en la sala del trono del Rey de los Rokkys, se le ve bastante ocupado... haciendo una torre de cubos.",
+					"il": "¡Nuestro Maestro de Dinos ha vuelto! Esperamos que hayas tenido un buen viaje y que te quedes más tiempo entre nosotros.\n\nY vienes con tu magnífico Rokky, se nota que ha sido bien criado, ¡es un digno ejemplar de nuestra raza!",
+					"est": "¿Sabías tú que los mejores exponentes de nuestra especie son capaces de pedir ayuda a los antiguos maestros de las estepas durante los combates?\n\nPor desgracia, solo unos pocos pudieron perfecccionar ese poder.\n\nLlevaban a cabo un ritual sagrado para establecer contacto.",
+					"bo": "Mi estimado Maestro, esos conocimientos se perdieron hace siglos.\n\nSolo recuerdo una parte del ritual... Veamos...\n\n_(El Rey Rokky coje un palo, se acerca a tu Dino y... _(PUMMM)_ ¡le da un tremendo golpe en la cabeza! Cuando la criatura vuelve en sí, un raro brillo recorre sus ojos)._\n\nMmmm... recuerdo que mi abuelo empezaba haciendo algo así.\n\nEn fin, tal vez a tu Dino le falte una que otra competencia... ¡Eso deberás averiguarlo tú mismo!",
+					"mon": "Cuida mucho a tu Rokky, te será fiel en todo momento.",
+					"rocky": "Te alejas junto a tu Rokky. Una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "¡Su Majestad!",
+					"est": "¡Gracias!",
+					"bo": "¡Increíble! ¿Y en qué consiste ese ritual?",
+					"mon": "¡Le prometo que completaré el ritual!",
+					"rocky": "¡Gracias su Majestad!"
+				}
+			},
+			"castivore": {
+				"dialog": {
+					"begin": "¡Oye tú! ¿Cómo te va?",
+					"no": "La chica se va, parece que hay otros Maestros queriendo hablar con ella.",
+					"il": "¿Tienes un Casti? Son tan lindos, con sus mechas de pelos, ¡me encanta abrazarlos y llenarlos de besos!",
+					"est": "¿Sabías que antes de ser así, eran salvajemente temibles y agresivos?\n\nSe dice incluso que gozaban de una poderosa protección divina.\n\nMe pregunto si son aún capaces de invocar a esos dioses.",
+					"bo": "¿Será como en los cuentos de hadas? ¿Bastará con que le dé un beso?\n\nVeamos...\n\n_(Isabella besa en la frente al Castivore y una rara luz aparece en sus ojos)._\n\nQué penita. Parece que no fue suficiente. Tal vez tu Dino requiera algunas competencias más...",
+					"mon": "Buena suerte, y sobre todo sé bueno con tu Casti, ¡verás que un día te lo agredecerá!",
+					"casti": "Te marchas junto a tu Castivore. Una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "¡Te necesito para mejorar mi Castivore!",
+					"est": "¿E... en serio?",
+					"bo": "¡Sería genial!",
+					"mon": "Yo lo veo diferente, ¡no debe faltar mucho!",
+					"casti": "Gracias Isabella. ¡En marcha!",
+					"no": "Lo siento, mi Dino está muy ansioso por jugar, debo irme."
+				}
+			},
+			"sirain": {
+				"dialog": {
+					"il": "Tu Sirain parece estar evolucionando con éxito, será muy grande y fuerte.\n\n¡Veo que le sigue gustando jugar en el agua! Hablando de eso, me pregunto si conoce a la Diosa de la Aguas.",
+					"est": "Una divinidad que dio vida a los ríos, lagos y mares de Dinoland.\n\n¡Se dice que tiene forma de sirena, y que usaría las corrientes contra los enemigos de las criaturas acuáticas!",
+					"bo": "Tal vez tu Sirain pueda verla.\n\n¡Deben existir competencias que le ayuden a invocarla!\n\n_(Anna acaricia tu Sirain, y una rara luz aparece en sus ojos)._\n\nEs realmente una criatura magnífica.",
+					"mon": "Mucha suerte en tu camino y cuida mucho a tu buen Sirain, ¡tiene un gran potencial!",
+					"sirain": "Te marchas junto a tu Sirain. Una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "¿Podrías echarle un vistazo a mi Sirain?",
+					"est": "¿La Diosa de las Aguas?",
+					"bo": "¡En ese caso mi Sirain la necesita!",
+					"mon": "Yo lo veo diferente, ¿qué será?",
+					"sirain": "¡En marcha!"
+				}
+			},
+			"feross": {
+				"dialog": {
+					"il": "Ah, mi querido Feros, lo estoy criando con mucho esmero. Creo que por eso se está poniendo tan gordo...\n\nYa vuelvo, le haré practicar una invocación y me iré a dar una vuelta por la taberna del Puerto de Santa Moría.",
+					"est": "Mi Dino es uno de esos raros ejemplares que saben utilizar los poderes de la Divinidad del Fuego.\n\nHe debido pasar muchas pruebas antes de dominar bien las invocaciones. ¡Ni mi maestro quería ayudarme!\n\nNunca divulgaré los secretos del ritual, no. Jamás lo haré.",
+					"bo": "Te alejas decepcionado... Al voltear la cabeza, ves que tu Feros y el de Bao hacen una especie de danza. Entran en su caparazón, giran y ruedan sobre el suelo... Notas un brillo especial en los ojos de tu Dino.",
+					"mon": "¿Qué? ¿Una danza?\n\nBueno, bueno, parece ahora sabes más sobre el famoso ritual.\n\n¡Pero le queda aún obtener las competencias que le permitirán invocar a los dioses!",
+					"feross": "Te marchas junto a tu Feros, una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "¡He visto que tienes un estupendo Feros!",
+					"est": "¿Una invocación dijiste?",
+					"bo": "Bueno, qué lástima...",
+					"mon": "¿Esa danza es normal?",
+					"feross": "¡Completaré el ritual!"
+				}
+			},
+			"moueffe": {
+				"dialog": {
+					"il": "HAHAHA, GRAAAROUURARGHHH. Tu Moueffe no es ni la sombra de nuestros ancestros, los grandes y antiguos dorogones. Aunque se le ve fuerte, no es digno de estar frente a mí.",
+					"est": "JAJAJAJAJAA, si tan solo conociera el ritual que le permite invocar el poder de la divinidad del fuego Vulcain, entonces le tendría un poco de respeto, pero no es el caso.",
+					"bo": "¿Crees que te ayudaría a hacerlo más fuerte?\n\nEstás loco, prefiero divertirme carbonizándolo con mi aliento de fuego.\n\n_(Sin dudarlo, El Venerable sopla una gran llama de fuego sobre tu Moueffe, quien sin defensas, recibe toda esa carga de fuego sobre él.\n\nAl recuperarse y abrir los ojos, ¡una extraña luz brilla en ellos!)_",
+					"mon": "Desaparece ahora mismo de mi vista, nadie viene a molestarme antes de la siesta...\n\nLo que tu Dino debería hacer es aprender las competencias que necesita, si un día quiere comunicarse con los dioses.",
+					"moueffe": "Te marchas junto a tu Moueffe. Una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "¡No te tengo miedo, mi Moueffe me protege!",
+					"est": "¡Mi Moueffe es el mejor!",
+					"bo": "¿En qué consite ese ritual de invocación?",
+					"mon": "¿Qué pasó?",
+					"moueffe": "Volveré."
+				}
+			},
+			"kabuki": {
+				"dialog": {
+					"elle": "¡Lo cuidas eh! Te será muy útil. ¡Hasta la próxima!",
+					"il": "Efectivamente, los Kabukis son muy poderosos, pero lo serían aún más con la ayuda de sus ancestros. La Isla del Tótem es un lugar sagrado para ellos. Es todo lo que sé.",
+					"est": "Tu Kabuki se aleja lentamente sin que te des cuenta. Se dirige hacia el tótem que se encuentra en la cima de la isla.",
+					"bo": "_(Frente al tótem, murmura algo y un aura luminosa le rodea fugazmente. De pronto ves un brillo extraño en sus ojos)._",
+					"mon": "¡Qué suerte tienes!, tu Dino parece haberse comunicado con sus ancestros, ahora forma parte de los elegidos que conocen este poder.\n\nPero aún no está listo. Aún le falta dominar las competencias necesarias.",
+					"kabuki": "Te marchas junto a tu Kabuki. Una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "Bien. ¡Mi kabuki es muy poderoso!",
+					"elle": "Bien. ¡Mi kabuki es uno de mis Dinos favoritos!",
+					"est": "¿De verdad?",
+					"bo": "¿Qué hace?",
+					"mon": "¿Qué fue eso?",
+					"kabuki": "Me ocuparé de eso."
+				}
+			},
+			"nuagoz": {
+				"dialog": {
+					"il": "Tu Nubeis está juguetón, no deja de girar....\n\nNo debo desconcentrarme, mi misión es cuidar de los habitantes de Dinovilla.",
+					"est": "¡No me tientes!\n\n¿Sabías que los Nubeis son los amos del aire?\n\nY todo se lo deben a la Diosa de los Vientos, pues sin ella, ¡no podrían volar!",
+					"bo": "Sí, ella controla todas las corrientes de aire que circulan en este mundo, si se enfurece puede provocar tormentas y huracanes devastadores.",
+					"mon": "Quién sabe, esas criaturillas son tan misteriosas... ¡tan volátiles!\n\nMira,¡parece que sabe de lo que estamos hablando!\n\n_(Tu Nubeis gira cada vez más rápido, ¡y sube al cielo con una velocidad increíble! Ingresa en una gran nube de la que sale un rayo. Al volver, tu Dino lleva un brillo especial en sus ojos...)_",
+					"jolie": "¡Ese pequeño Nubeis parece estar listo para sorprenderte!\n\nHa logrado establecer contacto con la divinidad del viento, ahora solo falta que adquiera las competencias para ganar su confianza.",
+					"nuagoz": "Te marchas junto a tu Nubeis. Una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "Saludarla con la mano.",
+					"est": "¿Quieres jugar con él?",
+					"bo": "¿La Diosa de los Vientos?",
+					"mon": "¿Y pueden invocarla si necesitan su ayuda?",
+					"jolie": "¿Qué pasó?",
+					"nuagoz": "Nos ocuparemos de eso."
+				}
+			},
+			"wanwan": {
+				"dialog": {
+					"il": "Una gran nuez cae sobre tu cabeza. Al romperse, encuentras en ella un papiro que lleva escrito:\n\n\"Dile a tu Wanwan que deje de hacer sus necesidades sobre mis raíces.\"",
+					"est": "Otra nuez cae:\n\n\"...y si pudiera dejar de arañar mi corteza con sus garras...\"",
+					"bo": "_(Esta vez, la nuez cae sobre tu Wanwan mientras éste escapaba. Un poco aturdido, un escalofrío le hace abrir sus ojos. Ves en ellos un brillo fuera de lo común)._",
+					"mon": "Otra nuez cae sobre tu cabeza (esto ya empieza a molestarte):\n\n\"No tenía otra opción, debía detenerlo. ¡Ah! Debes saber que todo Wanwan que reciba una nuez sagrada en la cabeza recibe también el poder de invocar a los dioses de la jungla. Pero antes debe probar que es digno de él. Lo sé, es una manera tonta de dar poderes... ¡pero al menos permanece secreta!\"",
+					"wanwan": "Te marchas junto a tu Wanwan. una extraña fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "Hablar al Árbol Sagrado.",
+					"est": "¡Ay, lo siento!",
+					"bo": "¡Oh, perdone!",
+					"mon": "¿Qué sucede?",
+					"wanwan": "De acuerdo."
+				}
+			},
+			"pigmou": {
+				"dialog": {
+					"il": "¡'sta bestia 's fuertísima! De solo verlo ya 'stoy cansado...\n\nNo quiero im'ginar su fuerza si hubiese conocido al Dios d' los Ch'manes... un tipo a-lu-ci-nan-te te lo digo yo... Nunca l' vi echarse una siest'cita, ¡nada! Increíble...",
+					"next": "¿No l' conoces? ¡Con todo 'l tiempo q' pasas aquí, no te enteras d' nada!\n\nEs nuestro campeón del fuego, ese tío es capaz de encender cualquier cosa. Hasta el m'smísimo Venerable acabaría como 'na salchicha 'n barbacoa.\n\nSu 'spíritu s' transmite d' chamán 'n chamán. Todos llevamos algo d' él, yo mismo m' pongo a prenderl' fuego a cuanta ramita 'ncuentro. Njé.",
+					"suite": "No te muevas, voy a maravillart' con la magia de los Ch'manes del Fuego... Una tradición familiar... Sée, séee, no eres m'hijo pequeño Pigmou, pero veo q' tien's la sangre c'liente com' yo, la mirada de fuego, eso es.\n\n_No t' muevas. Ahora te echo un .... fffFFFffff...\n\n... Ya está, listo, eres de los nuestros.",
+					"fin": "No t' preocup's, he soplado sobr' él el espíritu de los ch'manes... Una siestita le hará bien, nada mejor q' eso.\n\n¡N'olvides de h'cerle aprender las competencias n'cesarias para hacer el ritual!",
+					"pigmou": "Te marchas junto a tu Pigmou. Una fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "¿Podrías echarle un vistazo a mi Pigmou?",
+					"next": "¿El Dios de los Chamanes?",
+					"suite": "¿Crees que que puedas darle ese poder a mi Pigmou?",
+					"fin": "Oye, pero mi Pigmou... ¡¡está desmayado!!",
+					"pigmou": "Bueno, gracias."
+				}
+			},
+			"planaille": {
+				"dialog": {
+					"il": "Pero qué adulador es este... Su Planeala será muy fuerte, pero eso no le quita lo ridículo...\n\nMe imagino que nunca en su vida ha oído hablar del Dios del Rayo...",
+					"quoi": "Ejemmm... del desmayo, dijo, des-ma-yo... Pobre juventud, no conoce nada de historia. Crían Dinos fantásticos sin saber nada de nada...",
+					"plus": "Vale, vale, déjame instruirte. Escucha:\n\nHubo un tiempo en el que los ancestros hablaban con los elementos que componen este mundo. Conectados a la naturaleza, vivían en armonía perfecta con ella.\n\nUn sabio logró un día dominar el poder del rayo practicando la técnica de los **12 tambores**... ¡Pero para qué te cuento esto! si no lo vas a entender...",
+					"suite2": "...¿Será que este Maestro es realmente inteligente? Con la cara que tiene... En fín, por qué no. Se lo diré, no creo que logre nada.\n\nSí, con los tambores logró emitir ondas que provocaban truenos en el cielo, dominando la técnica llegó a controlar la fuerza de los rayos.\n\nDesgraciadamente, para que un guerrero alcance esa habilidad... se necesitan competencias particulares que tú, no tienes.",
+					"suite3": "Iniciar a su Dino... Su Planeala no tiene ni el peso requerido, hasta un pollo estaría más apto... Y no sabe que es peligroso, su Planeala puede perder el conocimiento...\n\nPor otro lado, yo no corro ningún riesgo y hace tiempo que no lo hago... ¡Que venga tu Dino!\n\n_El Maestro Elemental comienza a tocar los tambores en diferentes ritmos, hasta provocar un sonido estridente, cada vez más ràpido, cada vez más fuerte, el sonido se estabiliza, y de pronto... _\n\n**FFRRRZZZZ... ¡ZZZZZUUUUMMMM!**\n\n_Un rayo cae sobre tu Planeala, atravesándolo completamente._\n\nEso es una iniciación... ¡Qué talento! Este joven tiene suerte de haberme conocido. Ahora sabe que la fuerza del rayo existe, aunque dudo que pueda dominarla...",
+					"fin": "Te marchas junto a tu Planeala, una fuerza parece brotar de él..."
+				},
+				"choice": {
+					"il": "Maestro, ¿cuál es su secreto para ser tan guapo?",
+					"quoi": "¿Qué? ¿El Dios del Rayo?",
+					"plus": "¡No trates de confundirme!",
+					"suite2": "¡Sigue! Sí estoy entendiendo. ¡Encontró un sonido semejante al del rayo! ¿Y...?",
+					"suite3": "¿Puedes iniciar a mi Planeala?",
+					"fin": "¡Gracias Maestro!"
+				}
+			},
+			"winks": {
+				"dialog": {
+					"il": "De poder, se puede. Pero muchos no se atreven. Tu Winks parece aguerrido... la leyenda de la Diosa del Mar tal vez no le asuste.",
+					"suite": "Afirmativo. La leyenda habla de una antigua criatura marina llamada \"La Diosa del Mar\", a quien se le atribuye un tsunami que acabó por destruir la Isla de Jazz.\n\nPero esta diosa tendría también una función protectora de ciertas criaturas, según algunos.",
+					"suite2": "No lo sé. El Maestro Hydargol suele hablar de una purificación que se hace sumergiéndose en lo más profundo del mar.\n\nSegún él, solo quienes lo consigan y posean ciertas competencias pueden aspirar a esa protección.",
+					"suite3": "_(¡Splashhh! Empujas a tu Winks a esas aguas glaciales... Y esperas...)_\n\n_(Esperas....)_\n\n_(Esperas....)_\n\n_(Esperas....)_\n\n_(¡Salió! Ah no, no es él...)_\n\n_(Y esperas....)_\n\n_(Y empiezas a perder la paciencia, ¿¡Qué diablos hace mi campeón!?)_\n\n_(Y ahora empiezas a preocuparte...)_\n\n_(....)_\n\n_(¡Por fin! Ves salir a tu Winks, con el caparazón resplandeciente pero agotado por el esfuerzo... ¿Lo habrá logrado?)_\n\n_(En todo caso parece cambiado...)_",
+					"suite4": "Mientras te marchas con tu Dino, el guardia suelta una risa con gesto burlón... ¿Se burla de mí?"
+				},
+				"choice": {
+					"il": "¿Los Dinos pueden bañarse aquí?",
+					"suite": "¿Diosa del Mar?",
+					"suite2": "¿Qué tipo de protección?",
+					"suite3": "Gracias. ¡Vamos, al agua!",
+					"suite4": "(Agradeces al guardia)"
+				}
+			},
+			"gorilloz": {
+				"dialog": {
+					"il": "¡Es lógico! A una cierta edad, todo Gorilos sueña con hadas... Siempre fue así, el hada representa la jungla.",
+					"suite": "Hay varias soluciones: Una es cristalizar esa fantasía, como las hadas no existen en este mundo, tendrás que disfrazarte de una...",
+					"suite2": "La otra consiste en que reciba la bendición de las hadas. Para ello necesitas un libro antiguo, que se halla en mi biblioteca mística.",
+					"suite3": "_(El Guía Michel acepta, y se ausenta por un momento. Le ves venir con un librito bastante viejo y polvoriento, ¿será el libro de las hadas?)_\n\n**¡Aquí tienes!**\n\n_(El Guía Michel lee en voz alta la historia de las hadas, un relato común, sin nada en particular. Pero al voltear las páginas, las ilustraciones parecen provocar un movimiento extraño en los ojos de tu Gorilos)._\n\n_(Después de algunos minutos de lectura...)_\n\n¡Fin de la historia!",
+					"suite4": "Te alejas del Guía Michel quien vuelve a la biblioteca para colocar el libro, satisfecho por haberte ayudado. Por su parte, tu compañero Gorilos sigue agitado, jadeando y tropezándose con cualquier hoja o piedrita en su camino,... ¿Qué le sucede?"
+				},
+				"choice": {
+					"il": "A mi Dino se le ha dado por soñar con hadas, ¿sabes por qué?",
+					"suite": "Hmm ok, ¿y qué puedo hacer?",
+					"suite2": "Hmmm, ¿y la otra?",
+					"suite3": "Eso me parece mejor. ¿Podrías traerme ese libro?",
+					"suite4": "¡Ah bueno... pues, gracias!"
+				}
+			},
+			"hippoclamp": {
+				"dialog": {
+					"il": "Mi cuerpo... está aquí... pero... mi espíritu... viaja, lejos, leeeeejos...",
+					"suite": "...Me acabas de hacer regresar del tercer nivel...\n\n_....jjohhmm...pffftttt....jooohhhmmm.....pffffttttttt...._\n\n¿En serio?... No sabemos lo que encuentre en su viaje interior...\n\n... Al encontrarse con su yo interior... es posible que tenga que enfrentarse a sus propios demonios... aunque también puede entrar en contacto... con... sus... orígenes...",
+					"suite2": "Ayúdame a colocar... este... nenúfar... sobre el agua.\n\nVen Dino... acomódate... cierra los ojos... relájate... y bebe esta poción de algas, receta de mis ancestros...\n\n_(Tu Hippoclamp bebe la poción y se recuesta sobre el nenúfar, que se balancea lentamente sobre las aguas tranquilas...)_\n\nHummmmmm... Respira profundamente... Imagínate flotar... Visita tu pasado... viaja a lo más profundo de tu conciencia... Reláaaajate...",
+					"suite3": "_(Mientras que tu Dino sigue las instrucciones del Maestro Hydargol, su piel palidece súbitamente, como si estuviera muy enfermo)._\n\nContinúa descenso... hasta encontrar... el ... zzzzzhhhh... sueño... el descanso... la paz interior...\n\n_(Es entonces cuando tu Hippoclamp se pone a cabecear, y en sin más fuerzas... PLAFF... cae al agua)._\n\n_(¡Saltas al agua para salvarlo!)_",
+					"suite4": "Mientras tanto el Maestro habla de encontrar el camino, de entrenarse para encontrarse a sí mismo... ¿Qué querrá decir? Bebida de algas, mareos, un viaje interior, no sabes lo que ha podido perturbar tanto a tu Hippoclamp.",
+					"go": "Te marchas junto a tu Hippoclamp, ¡una fuerza extraña parece salir de él!"
+				},
+				"choice": {
+					"il": "¿Nunca te mueves de aquí?",
+					"suite": "¡Es genial! ¿Puedes enseñarle eso a mi Hippoclamp?",
+					"suite2": "Me gustaría intentarlo, él es fuerte, ¡y confío en él!",
+					"suite3": "Pero... ehh... ¡Se está poniendo pálido!",
+					"suite4": "¡Por poco...!",
+					"go": "Al menos fue un sueño \"profundo\"... La sesión ha terminado. Hasta pronto Maestro."
+				}
+			},
+			"pteroz": {
+				"dialog": {
+					"il": "¿Ah sí? Vaya, eso es extraño, pero quizás no lo sea tanto para un Teroz.",
+					"suite": "Existen varias leyendas sobre un ser capaz de crear inmensos huracanes destructores.\n\nHabría sido uno de los guerreros más poderosos, hasta que fue vencido por el Dios del Fuego, y su espíritu quedó atrapado en las partículas del aire.\n\nDesde entonces, se dice que su espíritu vaga con el viento, y que solo algunos guerreros del elemento aire dotados de ciertas competencias pueden ver.",
+					"suite2": "Nada en concreto. Algunos dicen haber visto cosas raras durante los combates. Se habla incluso de una **Invocación al Maestro del Aire**...\n\n...que suele venir a ayudar a los guerreros que logran establecer contacto con él.",
+					"suite3": "Se requiere comprender el elemento aire.\n\nEl espíritu exige respeto para otorgar su protección.\n\n_(Tu Teroz sale disparado hacia el cielo, llegando a una altura considerable)._",
+					"suite4": "El Teroz sigue su ascenso hasta agotarse, de pronto su velocidad disminuye... ¡¡¡NO!!! Sus fuerzas le abandonan y comienza a descender en caída libre. ¡Por Dinoland, reacciona! ¡PLAFFF! Tu Teroz no logró recuperar sus fuerzas antes de estrellarse contra el suelo.",
+					"suite5": "_(La nube de polvo comienza a disiparse y te acercas)._\n\nEs increíble...\n\n_(Tu Teroz está vivo. Se levanta con dificultad, y parece no saber ni dónde está parado)._ _(Coges a tu compañero entre tus brazos y te lo llevas, mientras que el Profesor se muestra intrigado por tan extraño comportamiento)._ _(¿Sabes por qué hizo eso? Esperemos que se recupere)._",
+					"go": "Te marchas junto a tu Teroz. Una fuerza extraña parece brotar de él."
+				},
+				"choice": {
+					"il": "Profesor, mi Teroz cree ver fantasmas...",
+					"suite": "¿Qué quiere decir?",
+					"suite2": "¡Increíble! ¿Y se sabe algo más de él?",
+					"suite3": "¿Y cómo funciona esa invocación?",
+					"suite4": "¡¡Vuelve!!",
+					"suite5": "Glup...",
+					"go": "¡Muchas gracias profesor!"
+				}
+			},
+			"santaz": {
+				"dialog": {
+					"il": "Hey, ¿qué tal, jovencillo?\n\nMira, hace un mes terminé un proyecto muy interesante pero me costó mucho conseguir voluntarios.\n\nLlegué incluso a buscar muy tarde en los bares, pero no logré convencer a nadie. A pesar de que les dije que el invento podría cambiar su manera de mirar el mundo, ¡nada!",
+					"suite": "Es un amplificador de estímulos cerebrales. Lo que hace es amplificar las percepciones de nuestros sentidos, con el fin de obtener datos científicos que circulan en medios no convencionales: hiperfrecuencia, espectros de luz invisibles para nuestras tecnologías, etc...",
+					"suite2": "Según mis estimaciones, sería posible también establecer contacto con dimensiones paralelas.\n\nSi fuese cierta la teoría que sostiene que la muerte no es más que una transición hacia otra dimensión, ¡se podría incluso dialogar con... los muertos!",
+					"suite3": "Es porque... la gente se hace ideas sobre mí... A pesar de que ya no hago los mismos errores de antaño, la gente se resiste a confiar en mis máquinas.\n\nLo que necesito, es alguien que no tenga prejuicios sobre mí y mi trabajo. Alguien como... ¡tu Polvorón por ejemplo!",
+					"suite4": "Miras a tu compañero... Esa criatura que te sigue a todas partes y te obedece sin refunfuñar. Pero pensándolo bien, eso podría servirle para llegar a niveles de poder insospechados, ¡hasta Dinos más grandes le tendría miedo! Ese pensamiento te dibuja una sonrisa... ¿y si tu Dino resulta herido? Pero el que no arriesga no gana, ¿verdad?",
+					"suite5": "**¡Eso es, al fin alguien confía en mí!**\n\n_(Broc coloca un casco en la cabeza del Polvorón y le conecta una serie de cables de colores primarios. Después de un breve momento de duda, suspira, te mira y activa el interruptor...)_\n\n_**SHLAF!**_\n\n_(Un ruido eléctrico te provoca un sobresalto, y un olor extraño sale del casco medio carbonizado del Polvorón. ¿¿Estará bien??)_\n\n_(Tu Polvorón parece no haberse dado cuenta de nada, pero tiene la mirada perdida, estuviera recorriendo su mente)._\n\n_(Te consuela no haber sido tú quien metió la cabeza en esa cosa. En todo caso es mejor salir de ese lugar rápidamente)._",
+					"suite6": "Te marchas del taller. ¡Pero qué chiflado está Broc! pudo haber herido irremediablemente a tu compañero..."
+				},
+				"choice": {
+					"il": "No sé qué hacer hoy, ¿no tendrás una nueva máquina que probar?",
+					"suite": "¿Qué aparato es ese?",
+					"suite2": "Entiendo...",
+					"suite3": "Hum... ¿Y por qué razón nadie quiso ser voluntario?",
+					"suite4": "¿Ah? ¿Mi Polvorón? ¿Estás loco no?",
+					"suite5": "¡De acuerdo, hagámoslo!",
+					"suite6": "Ejemm... Eso fue... muy... interesante, ¡pero tengo que llevar a mi Polvorón al peluquero!"
+				}
+			},
+			"mahamuti": {
+				"dialog": {
+					"il": "¡Pero muchacho, te has vuelto un excelente criador de Dinos!\n\n¿Sabías que este Dino guarda muchos secretos? ¿Has oído hablar de su poder de invocación?",
+					"suite": "Sí, algunos Mahamuti tienen la capacidad de establecer contacto con una divinidad poderosísima, a la que se le atribuye el cataclismo que borró del mapa la isla de Jazz.\n\nLeyendas o no, ese espíritu parece existir realmente según gente digna de confianza.\n\nQueda por ver si tu Mahamuti es capaz de realizar esa invocación...",
+					"suite2": "Por desgracia, no sé nada más que eso.\n\nEn fin,... dime, ya no vienes a verme tan seguido como antes. ¿Te quedas para contarme tus aventuras?",
+					"suite3": "Qué gentil eres. Toma, prueba esta bebida para aventureros: el licor del dragón, destilado por generaciones.\n\n_(Papy José trae de su cocina una botella de forma ondulada conteniendo líquido anaranjado)._\n\nAh, hace mucho tiempo que no he tenido la oportunidad de compartir esta bebida con un aventurero. ¡Seguro que te va a gustar!\n\n_(Tratas de explicarle de alguna manera a Papy José que es muy temprano para comenzar a degustar licores artesanales, y que tienes monstruos esperando afuera. Como ninguna excusa parece servir, no te queda más que aceptar)._\n\n**¡A tu salud, aventurero!**\n\n_(GLU-GLU... ¡¡Puajjjj!! Ese horrible alcohol casi desintegra tu lengua... ¡¡¡Necesitas tomar aire!!! Pffffff)_\n\n¡Ja! ¡Eso es ser un verdadero aventurero!",
+					"suite4": "_(Papy José ya le cogió el gusto y prepara una segunda vuelta)._\n\n_(Buscas una salida)._\n\n_GLU..._ **Una vez al año no hace daño!** _Mientras Papy José está distraído, aprovechas para darle tu vaso al Mahamuti._\n\n_(Hop, sin tener tiempo para pensarlo, tu compañero traga el licor del dragón y parece agraderle, al punto de beberse todo el vaso sin dejar una gota. Un brillo en los ojos del Dino te preocupa, pero parece alegre...)_",
+					"suite5": "Te marchas junto a tu Mahamuti, una fuerza misteriosa emana de él, ¡parece listo a invocar a los cielos!"
+				},
+				"choice": {
+					"il": "¿Qué te parece, mi Mahamuti está espectacular, eh?",
+					"suite": "¿Su poder de invocación?",
+					"suite2": "¿Y cómo puedo saber más?",
+					"suite3": "Yo... eh... con mucho gusto.",
+					"suite4": "(¡Socorro!)",
+					"suite5": "Bueno, muchas gracias Papy José, ¡volveremos pronto!"
+				}
+			},
+			"toufufu": {
+				"dialog": {
+					"il": "Esas criaturas tienen un destino excepcional.\n\nExiste una leyenda sobre el Gran Simio Sagrado, Rey de los Wistitis, ilustres ancestros de los Tufufus. Se dice que era tan rápido que ningún adversario podía alcanzarlo.",
+					"suite": "Las batallas eran para él un terreno de juego, cada combate era la ocasión de ridiculizar a sus adversarios.\n\nSu reino no duró mucho. Un día desapareció sin dejar rastro alguno.\n\nNo creo que haya abandonado del todo a su pueblo...",
+					"suite2": "No lo sé, estas pequeñas criaturas son demasiado pequeñas para tener tal fuerza.\n\nPero la leyenda también dice que el Gran Simio protege a sus descendientes, ¡si tu tufufu medita y aprende a invocarlo, todo su poder vendría en su ayuda!",
+					"suite3": "¡Tendría que meditar durante 50 años sin mover ni un dedo!",
+					"suite4": "Tu tufufu me cae bien, voy a transmitirle el despertar divino de la garra del tigre, según las enseñanzas de mis antiguos maestros.\n\n_(El Maestro Zenit inicia un tao hipnótico frente al tufufu, que curioso se acerca a él. ¡BAMM! El Maestro Zenit le da un golpe seco en la frente con la palma de su mano, toda la vegetación alrededor se dobla por la onda de viento provocada y tu tufufu cae al suelo)._\n\nHe abierto las puertas de su alma, ahora debe ser capaz de comunicarse con el Rey Simio. Si aprende algunas competencias más, podría incluso obtener su ayuda.",
+					"suite5": "Te marchas junto a tu compañero tufufu. Una extraña fuerza parece brotar de él."
+				},
+				"choice": {
+					"il": "¡Mi Tufufu se ha convertido en un feroz guerrero!",
+					"suite": "¡Increíble!",
+					"suite2": "¿Mi tufufu podría entonces tener sus poderes?",
+					"suite3": "¿Meditar?",
+					"suite4": "¿50 años? ¡Es demasiado!",
+					"suite5": "¡Gracias Maestro!"
+				}
+			},
+			"soufflet": {
+				"dialog": {
+					"il": "¡Es extraordinario, no había visto un Visper desde hace más de un siglo!\n\nHay muy pocos, te recomiendo cuidarlo mucho.",
+					"est": "Creo recordar que ciertos Vispers podían invocar al espíritu de los insectos durante sus combates.\n\nEse espíritu les daba el poder de dominar el duelo quitando toda voluntad a sus adversarios.\n\nDebo tener un libro al respecto, hablaba de un ritual...",
+					"bo": "Espera un momento...\n\n..........\n\nEso es, hay que jalar un poco por aquí, una patadita por allá, hacerle cosquillas aquí, ¡y ya está listo!\n\n¡Solo le queda aprender 2 competencias para poder llamar al espíritu de los insectos!",
+					"mon": "Cuida mucho a tu Visper, te acompañará en todo momento.",
+					"soufle": "Te marchas junto a tu Visper, una extraña fuerza emana de él y parece tener un aura mística..."
+				},
+				"choice": {
+					"il": "¡He abierto un huevo de Visper!",
+					"est": "¡Por supuesto!",
+					"bo": "Increíble, ¿y en qué consistía ese ritual?",
+					"mon": "¡Completaré el ritual!",
+					"soufle": "¡Gracias!"
+				}
+			},
+			"smog": {
+				"dialog": {
+					"il": "......\n\n..Bzziiiii...\n\n¿Poder tú decir a tu Dino que dejar de orinar sobre mí?\n\nA mis circuitos no gustarles la humedad.\n\nKzzzzzzzz....",
+					"smog": "Kzzzzi...\n\nBueno Dino, bueno...\n\nHace mucho tiempo yo no ver un Smog por aquí.",
+					"oups": "Kzzz...\n\nRegistros decir que en otros tiempos haber muchos Smogs jugando en la nieve...\n\nSer muy poderosos y divertidos...\n\nNosotros robots no aguantar el invierno...",
+					"grant": "....Kzzz, voy a tomar eso como un cumplido...\n\nYo ver que tu Dino no puede hacer aún su invocación... Yo tener miedo, ellos siempre romper robots...",
+					"antique": "Ser simple.\n\nBZIIIIIII....KIITTTZZZZZZ....\n\n_(Se abre una compuerta en el tórax del robot, un brazo mecánico sale de allí y pellizca la piel del Smog.)_ _(El Dino reacciona mordisqueando al robot.)_\n\nEra de esperarse...",
+					"skill": "Para dominar su invocación, deber aprender competencias específicas.\n\nDeber ser capaz de calentar su cuerpo y contorsionarse hasta liberar su espíritu.\n\nSer algo peligroso, su piel liberar también toxinas capaces de fundir materiales. Espero que haber funcionado.",
+					"go": "Te marchas con tu Smog, una extraña fuerza emana de él, ¡ahora está listo para invocar a los dioses!"
+				},
+				"choice": {
+					"il": "...",
+					"smog": "¡Oh, disculpa! Es que aún no está muy bien educado.",
+					"oups": "¡No sabía que eran tan famosos!",
+					"grant": "Parece increíble, se te ve bastante robusto para ser tan viejo.",
+					"antique": "Justamente, busco una manera de hacer que mi Dino sea más fuerte, para que recupere su esplendor.",
+					"skill": "¡Vaya, parece entusiasmado!",
+					"go": "¡Gracias!"
+				}
+			},
+			"triceragnon": {
+				"dialog": {
+					"yo": "......\n\nEsto sí que es interesante. Nunca había visto uno tan pequeño.",
+					"quoi": "En realidad, es la primera vez que veo uno fuera de los libros de Espeleleleología de la Universidad de Dinoville, cuando estudiaba la especialidad «Magia y Espeleleleología».\n\nPor muy orgulloso que estés de tu Dino, no deja de ser un modesto descendiente de una majestuosa raza de Dinos desaparecida.",
+					"oh": "Nosotros, los Espeleleleólogos, hemos encontrado objetos realmente asombrosos conservados en el hielo.\n\nDe hecho, tengo uno aquí mismo, que dejamos conservar en el Cero Relativo.\n\nEl descubrimiento de estos objetos hace pensar que esta especie era capaz de comunicarse con sus ancestros.",
+					"ance": "Sí. Según lo que hoy sabemos por los estudios cladísticos, esa capacidad vendría del desbloqueo de ciertas zonas del cerebro tras un estímulo bastante fuerte.",
+					"magie": "Sus cuernos forman un tríptico característico sobre el que se puede colocar este objeto triangular. Es tan frío que estimulará los cuernos y hará crecer en ellos un nuevo tipo de células neuronales que aumentan la capacidad del tejido sensorial.\n\n_(Con unas pinzas largas, saca un objeto extraño del fondo de la grieta de donde sale ese frío terrible)_\n\nMira, bastaría con ponerlo justo aquí... así...",
+					"aie": "**¡Listo!**\n\n_Tu Tricerithumps no parece tan entusiasmado como el científico, al que con gusto convertiría en tapitas de aperitivo... Sin embargo, las pupilas del Dino se dilatan y un aire fresco brota de todo su cuerpo_\n\n¡Qué reacción tan interesante! Me encantaría tomar una muestra para medir la cantidad de sustancia blanca de su sistema nervioso periférico; es raro poder estudiar un hiponeuriano tan bien conservado.",
+					"skill": "Pero es esencial... Si no, ¿cómo podría entender su capacidad de invocar a los espíritus ancestrales?\n\n_(Tu Tricerithumps empieza a rascar el suelo con la pata delantera izquierda, listo para embestir)_\n\nOh... bueno, seguramente puede esperar. Como se dice en la universidad: «Con paciencia se gana la ciencia».\n\nPara dominar su invocación, los libros dicen que deberá tener al menos 2 competencias muy específicas, pero no sé más: al profesor de la universidad lo atacó un Rapacarapace a mitad de curso...",
+					"go": "Te alejas junto a tu Tricerithumps. Una fuerza misteriosa emana de él, ¡parece listo para invocar a sus majestuosos ancestros!"
+				},
+				"choice": {
+					"yo": "¿Ha visto mi Tricerithumps?",
+					"quoi": "¿Qué? ¿Tan pequeño?",
+					"oh": "¿Y eso qué tiene que ver con la magia?",
+					"ance": "Increíble...",
+					"magie": "¿Un estímulo?",
+					"aie": "...Gruñido terrible de tu Tricerithumps...",
+					"skill": "¡Eh, eh, eh, eh! ¡Qué mala idea!",
+					"go": "¡De acuerdo, gracias!"
+				}
+			}
 		}
 	},
 	"missions": {
@@ -11080,6 +11455,9 @@
 					"eradicated": "¡Serpether ha caído para siempre! Un Coloso menos suelto por Dinoland."
 				}
 			}
+		},
+		"invoc": {
+			"name": "Las invocaciones"
 		}
 	},
 	"reportModal": {

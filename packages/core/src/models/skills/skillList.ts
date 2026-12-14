@@ -978,7 +978,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [Skill.COULEE_DE_LAVE, Skill.PUREE_SALVATRICE, Skill.INVOCATEUR],
+		unlockedFrom: [Skill.COULEE_DE_LAVE, Skill.CROCS_DIAMANT, Skill.INVOCATEUR],
 		raceId: [RaceEnum.MOUEFFE, RaceEnum.MOUEFFE_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
