@@ -30,7 +30,7 @@
 					{{ $t(`accountPage.dinoz`) }}
 				</dt>
 				<dd>
-					{{ userDinozCount !== null ? userDinozCount : '-' }}
+					{{ profile.dinoz.length }}
 				</dd>
 				<dt>
 					{{ $t(`common.ranking`) }}
@@ -165,7 +165,6 @@ export default defineComponent({
 			customTextEdit: this.profile?.customText ?? '',
 			userPosition: null as number | null,
 			userPoints: null as number | null,
-			userDinozCount: null as number | null,
 			option: false as boolean,
 			//localStore: localStore(),
 			//dinozStore: dinozStore()
@@ -214,11 +213,9 @@ export default defineComponent({
 				//console.log('API ranking response =', res);
 				this.userPosition = res.position ?? null;
 				this.userPoints = res.points ?? null;
-				this.userDinozCount = res.dinozCount ?? null;
 			} catch (err) {
 				this.userPosition = null;
 				this.userPoints = null;
-				this.userDinozCount = null;
 				errorHandler.handle(err, this.$toast);
 			}
 		},

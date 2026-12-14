@@ -58,6 +58,9 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 			}
 		});
 	}
+	if (targetDinoz.state === DinozState.sacrificed) {
+		throw new ExpectedError('dinozSacrificed', { statusCode: 404 });
+	}
 	// 1) apply resting and check if mission wait time is over
 	const restInfos = await prisma.$transaction(async tx => {
 		await applyUnfreezeIfNeeded(tx, dinozId);
@@ -87,6 +90,9 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 				userId: authedId
 			}
 		});
+	}
+	if (myDinoz.state === DinozState.sacrificed) {
+		throw new ExpectedError('dinozSacrificed', { statusCode: 404 });
 	}
 	const currentTournament = await TournamentManager.getCurrentTournamentState(prisma);
 	// Create the answer that will be sent back

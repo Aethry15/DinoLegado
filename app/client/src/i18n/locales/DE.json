@@ -1,5 +1,6 @@
 {
 	"demonShop": {
+		"life": "Leben {life}/{max}",
 		"offersTab": "Angebote",
 		"sacrificedTab": "Geopferte Dinoz",
 		"noSacrificed": "Du hast noch keine geopferten Dinoz.",

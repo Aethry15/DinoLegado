@@ -3,10 +3,12 @@ import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import type { DemonShopInventory, DemonShopRecovery } from '@dinorpg/core/models/shop/demonShop.js';
+import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import gameConfig from '../../src/config/game.config.js';
+import { getActiveDinozCount } from '../../src/Dinoz/Controller/getActiveDinoz.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { cleanDatabase } from '../helpers/database.js';
@@ -27,6 +29,7 @@ beforeAll(async () => {
 
 beforeEach(async () => {
 	await cleanDatabase();
+	await prisma.secret.create({ data: { key: 'itinerant', value: String(PlaceEnum.NOWHERE) } });
 	await prisma.demonShopProfile.upsert({
 		where: { raceId: RaceEnum.GORILLOZ_DEMON },
 		update: { enabled: true },
@@ -118,10 +121,29 @@ describe('Demon shop sacrifices', () => {
 
 	it('recovers the last Dinoz for the exact amount and preserves its skills and progress', async () => {
 		const player = await fixture();
+		await prisma.dinozSkills.create({ data: { dinozId: player.dinoz.id, skillId: Skill.COLERE } });
+		const portrait = {
+			id: player.dinoz.id,
+			name: player.dinoz.name,
+			price: 14,
+			display: player.dinoz.display,
+			raceId: player.dinoz.raceId,
+			life: player.dinoz.life,
+			maxLife: player.dinoz.maxLife,
+			elements: {
+				fire: player.dinoz.nbrUpFire,
+				wood: player.dinoz.nbrUpWood,
+				water: player.dinoz.nbrUpWater,
+				lightning: player.dinoz.nbrUpLightning,
+				air: player.dinoz.nbrUpAir
+			},
+			skillIds: [Skill.COLERE]
+		};
+		expect((await player.read()).json<DemonShopInventory>().sacrifice).toMatchObject(portrait);
 		expect((await player.action('sacrifice', quote(0))).statusCode).toBe(200);
 		expect((await player.list()).json<DemonShopRecovery>()).toMatchObject({
 			tickets: 14,
-			sacrificed: [{ id: player.dinoz.id, price: 14 }]
+			sacrificed: [portrait]
 		});
 		const otherPlayer = await fixture();
 		const unauthorized = await server.inject({
@@ -144,6 +166,44 @@ describe('Demon shop sacrifices', () => {
 			experience: player.dinoz.experience,
 			seed: player.dinoz.seed
 		});
+	});
+
+	it('removes the sacrifice from the menu, profiles and active capacity until it is recovered', async () => {
+		const player = await fixture();
+		const frozen = await createTestDinoz({ userId: player.user.id });
+		await prisma.dinoz.update({ where: { id: frozen.id }, data: { state: 'frozen' } });
+		await prisma.userRewards.create({ data: { userId: player.user.id, rewardId: Reward.PDA } });
+		const viewer = await fixture();
+		const own = (url: string) => server.inject({ method: 'GET', url, headers: { cookie: player.cookie } });
+		const publicProfile = () =>
+			server.inject({
+				method: 'GET',
+				url: '/api/users/' + player.user.id + '/profile',
+				headers: { cookie: viewer.cookie }
+			});
+		const ficheUrl = '/api/dinoz/fiche/' + player.dinoz.id;
+
+		expect(await getActiveDinozCount(player.user.id)).toBe(1);
+		expect((await player.action('sacrifice', quote(0))).statusCode).toBe(200);
+		expect(await getActiveDinozCount(player.user.id)).toBe(0);
+		for (const url of ['/api/dinoz/menu', '/api/dinoz/manage']) {
+			const visible = await own(url);
+			expect(visible.statusCode).toBe(200);
+			expect(visible.json<{ id: number }[]>().map(dino => dino.id)).toEqual([frozen.id]);
+		}
+		for (const profile of [await own('/api/users/me/profile'), await publicProfile()]) {
+			expect(profile.statusCode).toBe(200);
+			expect(profile.json<{ dinoz: { id: number }[] }>().dinoz.map(dino => dino.id)).toEqual([frozen.id]);
+		}
+		const hidden = await own(ficheUrl);
+		expect(hidden.statusCode).toBe(404);
+		expect(hidden.json()).toMatchObject({ code: 'dinozSacrificed' });
+		expect((await player.action('recover', quote(1))).statusCode).toBe(200);
+		expect(await getActiveDinozCount(player.user.id)).toBe(1);
+		expect((await own(ficheUrl)).statusCode).toBe(200);
+		expect((await publicProfile()).json<{ dinoz: { id: number }[] }>().dinoz.map(dino => dino.id)).toEqual(
+			expect.arrayContaining([player.dinoz.id, frozen.id])
+		);
 	});
 
 	it('rejects a sale that exceeds the ticket cap or has no verified price', async () => {

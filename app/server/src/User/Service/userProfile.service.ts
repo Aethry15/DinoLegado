@@ -1,5 +1,6 @@
 import { prisma } from '../../prisma.js';
 import { toDinozPublicFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
+import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 import { UpdateUserProfileInput } from '../Schema/user.schema.js';
 
 export async function getOwnProfileService(userId: string) {
@@ -13,6 +14,7 @@ export async function getOwnProfileService(userId: string) {
 				}
 			},
 			dinoz: {
+				where: rosterDinozWhere,
 				select: {
 					id: true,
 					name: true,
@@ -84,6 +86,7 @@ export async function getUserProfileService(id: string) {
 				}
 			},
 			dinoz: {
+				where: rosterDinozWhere,
 				select: {
 					id: true,
 					name: true,

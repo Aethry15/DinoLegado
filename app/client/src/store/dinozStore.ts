@@ -34,6 +34,10 @@ export const dinozStore = defineStore('dinozStore', {
 		setDinozList(dinozList: DinozFiche[]): void {
 			this.dinozList = [...dinozList];
 		},
+		removeDinoz(dinozId: number): void {
+			this.dinozList = this.dinozList.filter(dinoz => dinoz.id !== dinozId);
+			if (this.currentDinozId === dinozId) this.currentDinozId = undefined;
+		},
 		async refreshDinozMenu(config?: AxiosRequestConfig, options: { force?: boolean } = {}): Promise<void> {
 			const now = Date.now();
 			if (!options.force && now - lastDinozMenuRefreshAt < DINOZ_MENU_REFRESH_TTL_MS) {

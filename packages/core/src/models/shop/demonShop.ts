@@ -1,11 +1,8 @@
 import type { RaceEnum } from '../enums/Race.js';
 
-export interface DemonShopOffer {
-	id: number;
+export interface DemonShopDino {
 	raceId: RaceEnum;
 	display: string;
-	price: number;
-	invoked: boolean;
 	level: number;
 	elements: {
 		fire: number;
@@ -17,6 +14,12 @@ export interface DemonShopOffer {
 	skillIds: number[];
 }
 
+export interface DemonShopOffer extends DemonShopDino {
+	id: number;
+	price: number;
+	invoked: boolean;
+}
+
 export interface DemonShopInventory {
 	day: string;
 	tickets: number;
@@ -25,10 +28,11 @@ export interface DemonShopInventory {
 	sacrificed: DemonShopTrade[];
 }
 
-export interface DemonShopTrade {
+export interface DemonShopTrade extends DemonShopDino {
 	id: number;
 	name: string;
-	level: number;
+	life: number;
+	maxLife: number;
 	price: number;
 	version: number;
 }

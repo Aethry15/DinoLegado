@@ -7,6 +7,7 @@ import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActi
 import { finishReadyClinicOperations, getActiveClinicStatuses } from '../../Clinic/Service/clinicActivity.service.js';
 import { prisma } from '../../prisma.js';
 import { toDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
+import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 import TournamentManager from '../../utils/tournamentManager.js';
 import { getDinozMenuRequest } from '../Controller/getDinozMenu.controller.js';
 import { applyRestIfNeeded } from '../Controller/getRestDinoz.controller.js';
@@ -21,7 +22,8 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 	const authedId = req.user.id;
 	const dinozIds = await prisma.dinoz.findMany({
 		where: {
-			userId: authedId
+			userId: authedId,
+			...rosterDinozWhere
 		},
 		select: {
 			id: true,

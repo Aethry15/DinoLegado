@@ -26,7 +26,47 @@ import { createDemonStartingProfile } from './demonStartingProfile.js';
 const dailyOfferCount = 6;
 const shopPlace = PlaceEnum.CIMETIERE;
 const maxTickets = itemList[Item.DEMON_TICKET].maxQuantity;
-const tradeDinozSelect = { id: true, name: true, level: true } as const;
+const tradeDinozSelect = {
+	id: true,
+	name: true,
+	level: true,
+	raceId: true,
+	display: true,
+	life: true,
+	maxLife: true,
+	nbrUpFire: true,
+	nbrUpWood: true,
+	nbrUpWater: true,
+	nbrUpLightning: true,
+	nbrUpAir: true,
+	skills: { select: { skillId: true }, orderBy: { id: 'asc' } }
+} as const satisfies Prisma.DinozSelect;
+
+function formatTradeDinoz(
+	dinoz: Prisma.DinozGetPayload<{ select: typeof tradeDinozSelect }>,
+	price: number,
+	version: number
+): DemonShopTrade {
+	return {
+		id: dinoz.id,
+		name: dinoz.name,
+		level: dinoz.level,
+		raceId: dinoz.raceId as RaceEnum,
+		display: dinoz.display,
+		life: dinoz.life,
+		maxLife: dinoz.maxLife,
+		price,
+		version,
+		elements: {
+			fire: dinoz.nbrUpFire,
+			wood: dinoz.nbrUpWood,
+			water: dinoz.nbrUpWater,
+			lightning: dinoz.nbrUpLightning,
+			air: dinoz.nbrUpAir
+		},
+		skillIds: dinoz.skills.map(skill => skill.skillId)
+	};
+}
 
 function isDemonShopEnabled(): boolean {
 	return gameConfig.world.activeFeatures.includes('katatombs') && gameConfig.world.activeFeatures.includes('demonShop');
@@ -99,7 +139,7 @@ async function listSacrificed(tx: Prisma.TransactionClient, userId: string): Pro
 		select: { price: true, version: true, dinoz: { select: tradeDinozSelect } },
 		orderBy: { dinozId: 'asc' }
 	});
-	return sales.map(({ price, version, dinoz }) => ({ ...dinoz, price, version }));
+	return sales.map(({ price, version, dinoz }) => formatTradeDinoz(dinoz, price, version));
 }
 
 export async function getSacrificedDinoz(userId: string): Promise<DemonShopRecovery> {
@@ -175,13 +215,12 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 			where: { id: dinozId, userId },
 			select: { ...tradeDinozSelect, demonSacrifice: { select: { version: true } } }
 		});
-		const { demonSacrifice, ...tradeDinoz } = target;
 		const price = demonSacrificePrices[target.level];
 		return {
 			day: label,
 			tickets: await countTickets(tx, userId),
 			sacrificed: await listSacrificed(tx, userId),
-			sacrifice: price === undefined ? null : { ...tradeDinoz, price, version: demonSacrifice?.version ?? 0 },
+			sacrifice: price === undefined ? null : formatTradeDinoz(target, price, target.demonSacrifice?.version ?? 0),
 			offers: offers.flatMap(({ id, raceId, display, price, invokedDinozId }) => {
 				const definition = profilesByRaceId.get(raceId);
 				if (!definition) return [];

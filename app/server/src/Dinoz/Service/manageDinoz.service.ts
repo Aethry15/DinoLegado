@@ -5,6 +5,7 @@ import { getMaxXp, orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { prisma } from '../../prisma.js';
+import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 import type { UpdateDinozOrdersInput } from '../Schema/dinoz.schema.js';
 
 type UpdateDinozOrdersRequest = FastifyRequest<{
@@ -30,7 +31,8 @@ async function getDinozToManage(userId: string): Promise<ManageDinozPageData> {
 	await assertCanManageDinozOrder(userId);
 	const dinozList = await prisma.dinoz.findMany({
 		where: {
-			userId
+			userId,
+			...rosterDinozWhere
 		},
 		select: {
 			id: true,
@@ -74,7 +76,8 @@ async function updateDinozOrders(userId: string, dinozIds: number[]): Promise<Ma
 	}
 	const ownedDinoz = await prisma.dinoz.findMany({
 		where: {
-			userId
+			userId,
+			...rosterDinozWhere
 		},
 		select: {
 			id: true
@@ -88,7 +91,9 @@ async function updateDinozOrders(userId: string, dinozIds: number[]): Promise<Ma
 		dinozIds.map((id, index) =>
 			prisma.dinoz.update({
 				where: {
-					id
+					id,
+					userId,
+					...rosterDinozWhere
 				},
 				data: {
 					order: index
