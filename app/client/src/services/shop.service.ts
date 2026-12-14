@@ -13,6 +13,12 @@ export const ShopService = {
 	invokeDemon(dinozId: number, offerId: number): Promise<{ dinozId: number }> {
 		return api.post<{ dinozId: number }>('/shop/demon/' + dinozId + '/buy/' + offerId);
 	},
+	sellDinozForTickets(visitorId: number, targetId: number, version: string): Promise<{ tickets: number; refreshed: boolean }> {
+		return api.post<{ tickets: number; refreshed: boolean }>(`/shop/demon/${visitorId}/sell/${targetId}`, { version });
+	},
+	recoverDinozForTickets(visitorId: number, receiptId: number): Promise<{ dinozId: number }> {
+		return api.post<{ dinozId: number }>(`/shop/demon/${visitorId}/recover/${receiptId}`);
+	},
 	getDinozFromDinozShop(): Promise<DinozShopFicheLite[]> {
 		return api.get<DinozShopFicheLite[]>('/shop/dinoz');
 	},

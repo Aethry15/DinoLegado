@@ -112,6 +112,7 @@ model Dinoz {
   clinicTreatments   ClinicTreatment[]
   surgery            DinozSurgery?
   clanBattles        ClanBattleDinoz[]
+  demonTicketSale    DemonTicketSale?
 
   @@index([userId])
   @@index([leaderId])
@@ -1177,6 +1178,8 @@ model User {
 
   dinozShop UserDinozShop[]
   demonShopOffers DemonShopOffer[]
+  demonTicketSales DemonTicketSale[]
+  demonShopDailyRefreshes DemonShopDailyRefresh[]
 
 
 
@@ -4131,4 +4134,25 @@ model UserNpcMissionReward {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, group])
+}
+
+model DemonTicketSale {
+  id Int @id @default(autoincrement())
+  dinozId Int @unique
+  userId String @db.Uuid
+  level Int
+  tickets Int
+  soldAt DateTime @default(now()) @db.Timestamptz(3)
+  dinoz Dinoz @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model DemonShopDailyRefresh {
+  userId String @db.Uuid
+  day DateTime @db.Date
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, day])
 }

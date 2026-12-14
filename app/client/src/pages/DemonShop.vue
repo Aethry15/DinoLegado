@@ -9,7 +9,8 @@
 					<strong>{{ $t('demonShop.tickets', { count: $n(inventory.tickets) }) }}</strong>
 				</p>
 			</header>
-			<p v-if="error" role="alert">{{ $t(error) }}</p>
+			<p v-if="error" role="alert">{{ error.startsWith('demonSale.') ? t(error) : $t(error) }}</p>
+			<p v-if="saleNotice" role="status">{{ t(saleNotice) }}</p>
 			<p v-if="invokedId !== null" role="status">
 				{{ $t('demonShop.success') }}
 				<RouterLink v-if="store.getDinoz(invokedId)" :to="{ name: 'DinozPage', params: { id: invokedId } }">
@@ -82,6 +83,34 @@
 					</div>
 				</li>
 			</ul>
+			<section class="ticket-sales">
+				<h2>{{ t('demonSale.heading') }}</h2>
+				<p>{{ t(inventory.refreshAvailable ? 'demonSale.refreshAvailable' : 'demonSale.refreshUsed') }}</p>
+				<p>{{ t('demonSale.conditions') }}</p>
+				<p v-if="!inventory.saleCandidates.length">{{ t('demonSale.noCandidates') }}</p>
+				<ul class="sales-list">
+					<li v-for="candidate in inventory.saleCandidates" :key="candidate.id">
+						<span>{{ candidate.name }} — {{ $t('demonShop.level', { level: candidate.level }) }}</span>
+						<strong>{{ $t('demonShop.tickets', { count: $n(candidate.tickets) }) }}</strong>
+						<DZButton size="small" :disabled="busy || inventory.tickets + candidate.tickets > ticketCap" @click="sell(candidate)">
+							{{ t('demonSale.sell') }}
+						</DZButton>
+					</li>
+				</ul>
+				<p v-if="inventory.saleCandidates.some(candidate => (inventory?.tickets ?? 0) + candidate.tickets > ticketCap)">
+					{{ t('demonSale.ticketCap') }}
+				</p>
+				<h2 v-if="inventory.soldDinoz.length">{{ t('demonSale.recoverHeading') }}</h2>
+				<ul class="sales-list">
+					<li v-for="receipt in inventory.soldDinoz" :key="receipt.id">
+						<span>{{ receipt.name }} — {{ $t('demonShop.level', { level: receipt.level }) }}</span>
+						<strong>{{ $t('demonShop.tickets', { count: $n(receipt.tickets) }) }}</strong>
+						<DZButton size="small" :disabled="busy || inventory.tickets < receipt.tickets" @click="recover(receipt)">
+							{{ t('demonSale.recover') }}
+						</DZButton>
+					</li>
+				</ul>
+			</section>
 		</section>
 		<p v-else-if="error" role="alert">{{ $t(error) }}</p>
 	</div>
@@ -90,13 +119,15 @@
 <script setup lang="ts">
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { ElementNames, ElementType } from '@dinorpg/core/models/enums/ElementType.js';
+import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { skillList, type Skill } from '@dinorpg/core/models/skills/skillList.js';
-import type { DemonShopInventory, DemonShopOffer } from '@dinorpg/core/models/shop/demonShop.js';
+import type { DemonSaleCandidate, DemonSaleReceipt, DemonShopInventory, DemonShopOffer } from '@dinorpg/core/models/shop/demonShop.js';
 import { isAxiosError } from 'axios';
 import { defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
+import { demonSaleMessages } from '../i18n/demonSaleMessages.js';
 import ticketIcon from '../assets/item/item_demon_ticket.webp';
 import Elements from '../components/dinoz/Elements.vue';
 import DZButton from '../components/utils/DZButton.vue';
@@ -111,7 +142,9 @@ import { getImgURL } from '../utils/getImgURL.js';
 const DinozAnimation = defineAsyncComponent(() => import('../components/dinoz/DinozAnimation.vue'));
 const route = useRoute();
 const store = dinozStore();
-const { t } = useI18n();
+const { t } = useI18n({ useScope: 'local', messages: demonSaleMessages });
+const ticketCap = itemList[Item.DEMON_TICKET].maxQuantity;
+const saleNotice = ref('');
 const inventory = ref<DemonShopInventory>();
 const expandedOfferId = ref<number | null>(null);
 const invokedId = ref<number | null>(null);
@@ -127,6 +160,8 @@ function getOfferSkills(offer: DemonShopOffer) {
 function showError(cause: unknown) {
 	const code = isAxiosError<{ code?: string }>(cause) ? cause.response?.data?.code : undefined;
 	switch (code) {
+		case 'demonSale.unavailable':
+		case 'demonSale.ticketCap':
 		case 'demonShop.unavailable':
 		case 'demonShop.offerExpired':
 		case 'demonShop.insufficientTickets':
@@ -180,11 +215,51 @@ async function buy(offer: DemonShopOffer) {
 	}
 }
 
+async function exchangeDinoz(action: () => Promise<unknown>, message: string, id: number) {
+	if (busy.value) return;
+	busy.value = true;
+	error.value = '';
+	saleNotice.value = '';
+	try {
+		const accepted = await confirm({
+			message, header: t('demonSale.heading'), acceptLabel: t('popup.accept'), rejectLabel: t('popup.reject')
+		});
+		if (!accepted || Number(route.params.id) !== id) return;
+		await action();
+		if (Number(route.params.id) !== id) return;
+		saleNotice.value = 'demonSale.success';
+		await Promise.allSettled([load(id), store.refreshDinozMenu(undefined, { force: true })]);
+	} catch (cause) {
+		if (cause === false || Number(route.params.id) !== id) return;
+		showError(cause);
+		await load(id);
+	} finally {
+		busy.value = false;
+	}
+}
+
+async function sell(candidate: DemonSaleCandidate) {
+	const id = Number(route.params.id);
+	await exchangeDinoz(
+		() => ShopService.sellDinozForTickets(id, candidate.id, candidate.version),
+		t('demonSale.confirmSale', { name: candidate.name, count: candidate.tickets }), id
+	);
+}
+
+async function recover(receipt: DemonSaleReceipt) {
+	const id = Number(route.params.id);
+	await exchangeDinoz(
+		() => ShopService.recoverDinozForTickets(id, receipt.id),
+		t('demonSale.confirmRecover', { name: receipt.name, count: receipt.tickets }), id
+	);
+}
+
 watch(
 	() => route.params.id,
 	id => {
 		inventory.value = undefined;
 		expandedOfferId.value = null;
+		saleNotice.value = '';
 		invokedId.value = null;
 		error.value = '';
 		if (id) void load(Number(id));
@@ -302,5 +377,23 @@ watch(
 		justify-items: start;
 		text-align: start;
 	}
+}
+.ticket-sales {
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #9a572c;
+}
+.sales-list {
+	padding: 0;
+	list-style: none;
+}
+.sales-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	border-bottom: 1px solid #c38a55;
 }
 </style>
