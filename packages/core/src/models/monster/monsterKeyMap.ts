@@ -97,6 +97,7 @@ export const monsterIdByKey: Readonly<Record<MonsterKey, MonsterLikeId>> = {
 	grizo3: Boss.ULTIMATE_GRIZORG,
 	mandra: Boss.MANDRAGORE,
 	doro2: Monster.DOROGON,
+	doro: Monster.WILD_DOROGON,
 	dorolu: Monster.DOROLOUP,
 	suspc: Monster.SUSPECT,
 	suspc1: Monster.SUSPECT_1,
