@@ -9,7 +9,12 @@ import {
 } from '../Schema/shop.schema.js';
 import { buyDinoz } from '../Service/buyDinoz.service.js';
 import { buyItemHandler } from '../Service/buyItems.service.js';
-import { getDemonShop, invokeDemon } from '../Service/demonShop.service.js';
+import {
+	getDemonShop,
+	invokeDemon,
+	recoverDinozForTickets,
+	sellDinozForTickets
+} from '../Service/demonShop.service.js';
 import { getDinozFromDinozShop } from '../Service/getDinozFromDinozShop.service.js';
 import { getIngredientsFromItinerantShop } from '../Service/getIngredientsFromItinerantShop.service.js';
 import { getItemsFromShopHandler } from '../Service/getItemsFromShop.service.js';
@@ -31,6 +36,23 @@ export async function shopRoutes(app: FastifyInstance) {
 		'/demon/:dinozId/buy/:offerId',
 		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonPurchaseParams } },
 		async req => invokeDemon(req.user.id, req.params.dinozId, req.params.offerId)
+	);
+
+	const demonSaleParams = demonShopParams.extend({ targetId: dinozId });
+	const demonRecoveryParams = demonShopParams.extend({ receiptId: dinozId });
+	const demonSaleBody = z.object({ version: z.iso.datetime({ precision: 3 }) });
+	app.post<{ Params: z.infer<typeof demonSaleParams>; Body: z.infer<typeof demonSaleBody> }>(
+		'/demon/:dinozId/sell/:targetId',
+		{
+			preHandler: app.authenticate,
+			schema: { tags: ['Shop'], params: demonSaleParams, body: demonSaleBody }
+		},
+		async req => sellDinozForTickets(req.user.id, req.params.dinozId, req.params.targetId, req.body.version)
+	);
+	app.post<{ Params: z.infer<typeof demonRecoveryParams> }>(
+		'/demon/:dinozId/recover/:receiptId',
+		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonRecoveryParams } },
+		async req => recoverDinozForTickets(req.user.id, req.params.dinozId, req.params.receiptId)
 	);
 
 	// Shop Dinoz

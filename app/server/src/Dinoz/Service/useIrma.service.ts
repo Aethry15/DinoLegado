@@ -83,6 +83,9 @@ async function useWorldIrma(userId: string, dinozId: number, batchTx?: Prisma.Tr
 		throw new ExpectedError('dinozDoesNotBelongToUser', { params: { dinozId, userId } });
 	}
 	await assertNoActiveMtDungeon(userId, batchTx ? team.map(member => member.id) : [dinozId], db, 'useDungeonIrma');
+	if (team.some(member => member.state === DinozState.sacrificed)) {
+		throw new ExpectedError('invalidDinozState', { statusCode: 409 });
+	}
 	if (team.some(member => member.state === DinozState.clinic)) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}

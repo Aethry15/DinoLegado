@@ -110,7 +110,10 @@ export async function computeUSkillsForUser(userId: string, db: Pick<typeof pris
 	}
 	// Get player dinoz list
 	const dinozList = await getAllDinozFromAccount(userId, db);
-	const skills = dinozList.flatMap(dinoz => dinoz.skills).map(skill => skill.skillId);
+	const skills = dinozList
+		.filter(dinoz => dinoz.state !== 'sacrificed')
+		.flatMap(dinoz => dinoz.skills)
+		.map(skill => skill.skillId);
 	// Compute player U skills using dinoz skills
 	computeUSkillEffects(user, skills);
 	await setUser(userId, user, db);

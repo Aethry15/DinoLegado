@@ -42,6 +42,7 @@ export async function resurrectDinoz(req: FastifyRequest<{ Params: Params }>, _r
 		if (dinoz.userId !== user.id) {
 			throw new ExpectedError('dinozDoesNotBelongToUser', { params: { dinozId, userId: user.id } });
 		}
+		if (dinoz.state === DinozState.sacrificed) throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 		if (dinoz.state === DinozState.selling) throw new ExpectedError('dinozAlreadySelling');
 		if (dinoz.life > 0) throw new ExpectedError(`${dinoz.name} is not dead`);
 		await assertNoActiveMtDungeon(user.id, [dinozId], tx, 'dungeonHealingBlocked', 403);

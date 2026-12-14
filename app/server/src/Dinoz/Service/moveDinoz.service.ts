@@ -43,7 +43,9 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 	// Decision 330B: a Dinoz put up for sale stays where it is listed. Checked under the gameplay
 	// lock (moveDinozHandler) on fresh data and before any side effect (follower release, fights,
 	// movement events, Syphon, missions, stats or logs). Publication takes the same lock.
-	if (dinoz.state === DinozState.selling) throw new ExpectedError('invalidDinozState');
+	if (dinoz.state === DinozState.selling || dinoz.state === DinozState.sacrificed) {
+		throw new ExpectedError('invalidDinozState');
+	}
 	if (dinoz.canRename) throw new ExpectedError(`Dinoz has to be named`);
 	if (dinoz.leaderId) {
 		throw new ExpectedError('notLeader', { params: { dinozId } });

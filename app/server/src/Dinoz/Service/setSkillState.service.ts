@@ -31,6 +31,7 @@ export async function setSkillStateHandler(req: FastifyRequest<{ Params: Params;
 		where: { id: dinozId },
 		select: {
 			id: true,
+			state: true,
 			user: { select: { id: true } },
 			skills: { select: { skillId: true } },
 			status: { select: { statusId: true } }
@@ -52,6 +53,7 @@ export async function setSkillStateHandler(req: FastifyRequest<{ Params: Params;
 			}
 		});
 	}
+	if (dinoz.state === 'sacrificed') throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	// 4) Status allows changing skill state
 	if (!canChangeSkillState(dinoz)) {
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't have the right status`);

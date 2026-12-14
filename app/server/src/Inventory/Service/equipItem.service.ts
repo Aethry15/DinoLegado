@@ -40,6 +40,7 @@ async function equipItemUnlocked(
 	if (!dinoz) {
 		throw new ExpectedError(`Player ${dinozId} doesn't exist.`);
 	}
+	if (dinoz.state === DinozState.sacrificed) throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	if (dinoz.state === DinozState.selling) {
 		throw new ExpectedError('cannotEquipSellingDinoz');
 	}

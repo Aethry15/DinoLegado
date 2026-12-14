@@ -17,8 +17,27 @@ export interface DemonShopOffer {
 	skillIds: number[];
 }
 
+export interface DemonSaleCandidate {
+	id: number;
+	name: string;
+	level: number;
+	tickets: number;
+	version: string;
+}
+
+export interface DemonSaleReceipt {
+	id: number;
+	dinozId: number;
+	name: string;
+	level: number;
+	tickets: number;
+}
+
 export interface DemonShopInventory {
 	day: string;
 	tickets: number;
 	offers: DemonShopOffer[];
+	saleCandidates: DemonSaleCandidate[];
+	soldDinoz: DemonSaleReceipt[];
+	refreshAvailable: boolean;
 }
