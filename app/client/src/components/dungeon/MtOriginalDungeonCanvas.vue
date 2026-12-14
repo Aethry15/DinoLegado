@@ -44,6 +44,7 @@ import {
 } from './mtDungeonOriginalFog.js';
 
 import { loadMtDungeonActorFrames } from './mtDungeonActorFrames.js';
+import { MT_DUNGEON_STEP_MS } from './mtDungeonWalkable.js';
 import {
 	loadMtDungeonGuardianFrames,
 	mtRegisteredGuardianGraphic,
@@ -184,7 +185,14 @@ interface ActorState {
 	targetX: number;
 	targetY: number;
 	progress: number;
+	/** Time since it reached its cell; the walk animation only stops after a short pause. */
+	idleMs: number;
 }
+
+/** Time to walk one cell, at a constant speed so consecutive steps join into one walk. */
+const STEP_MS = MT_DUNGEON_STEP_MS;
+/** A new step arriving within this time keeps the walk animation playing. */
+const WALK_GRACE_MS = 180;
 
 const actorNodes = new Map<number, ActorState>();
 const actorsLoading = ref(false);
@@ -295,7 +303,8 @@ function syncActors(snap = false): void {
 				startY: y,
 				targetX: x,
 				targetY: y,
-				progress: 1
+				progress: 1,
+				idleMs: WALK_GRACE_MS
 			};
 			actorNodes.set(actor.id, state);
 		} else if (state.targetX !== x || state.targetY !== y) {
@@ -307,6 +316,7 @@ function syncActors(snap = false): void {
 			state.targetX = x;
 			state.targetY = y;
 			state.progress = instant ? 1 : 0;
+			state.idleMs = 0;
 			if (state.progress === 1) {
 				state.x = x;
 				state.y = y;
@@ -339,13 +349,19 @@ function animate(deltaMS: number): void {
 		);
 	}
 	for (const state of actorNodes.values()) {
-		if (state.progress >= 1) continue;
-		state.progress = Math.min(1, state.progress + deltaMS / 220);
-		const k = state.progress * state.progress * (3 - 2 * state.progress);
-		state.x = state.startX + (state.targetX - state.startX) * k;
-		state.y = state.startY + (state.targetY - state.startY) * k;
+		if (state.progress >= 1) {
+			// Stop walking only once no new step came during a short pause.
+			if (state.idleMs < WALK_GRACE_MS) {
+				state.idleMs += deltaMS;
+				if (state.idleMs >= WALK_GRACE_MS && state.visual instanceof AnimatedSprite) state.visual.gotoAndStop(0);
+			}
+			continue;
+		}
+		// Constant speed (no ease in and out at every cell), so a held key gives one continuous walk.
+		state.progress = Math.min(1, state.progress + deltaMS / STEP_MS);
+		state.x = state.startX + (state.targetX - state.startX) * state.progress;
+		state.y = state.startY + (state.targetY - state.startY) * state.progress;
 		state.visual.position.set(state.x, state.y);
-		if (state.progress === 1 && state.visual instanceof AnimatedSprite) state.visual.gotoAndStop(0);
 	}
 }
 
