@@ -1,7 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import sharp from 'sharp';
 
 import { updateUserProfileSchema } from '../Schema/user.schema.js';
+import { encodeAvatar } from '../Service/encodeAvatar.js';
 import {
 	getOwnProfileService,
 	getUserProfileService,
@@ -38,14 +38,13 @@ export async function uploadAvatarController(req: FastifyRequest, reply: Fastify
 	const file = await req.file();
 	if (!file) return reply.code(400).send({ message: 'No file uploaded' });
 	const input = await file.toBuffer();
-	// Compression WebP
-	let quality = 70;
-	let output = await sharp(input).resize(300, 300, { fit: 'cover' }).webp({ quality }).toBuffer();
-	// Limite 150 KB
-	while (output.length > 150 * 1024 && quality > 20) {
-		quality -= 10;
-		output = await sharp(input).resize(300, 300, { fit: 'cover' }).webp({ quality }).toBuffer();
+	let output: Buffer | null;
+	try {
+		output = await encodeAvatar(input);
+	} catch {
+		return reply.code(400).send({ message: 'Invalid avatar image' });
 	}
+	if (!output) return reply.code(413).send({ message: 'Avatar exceeds size or animation limits' });
 	await updateAvatarService(req.user.id, output);
 	reply.send({ success: true });
 }
