@@ -594,6 +594,14 @@
 	font-size: 10px;
 	line-height: 1.2;
 }
+.forum-game-moderator {
+	background: #d7f5e3;
+	border-color: #35805d;
+	color: #125237;
+}
+.forum-game-moderator img {
+	filter: hue-rotate(-58deg);
+}
 .forum-game-administrator img {
 	flex: 0 0 auto;
 	object-fit: contain;

@@ -70,6 +70,7 @@ export interface ForumTopicViewResponse {
 	messages: ForumMessageView[];
 	playerModeration?: boolean;
 	gameAdministratorAuthorIds?: string[];
+	moderatorAuthorIds?: string[];
 	isSubscribed: boolean;
 	page: number;
 	pageCount: number;

@@ -56,11 +56,16 @@ export async function getForumTopicHandler(req: FastifyRequest, reply: FastifyRe
 	const viewer = optionalUserId(req);
 	const result = await forumService.getTopic(topicId, page, viewer, ordinaryOnly ? undefined : optionalUserRole(req));
 	if (!ordinaryOnly) return reply.send(result);
-	const [playerModeration, gameAdministratorAuthorIds] = await Promise.all([
-		viewer ? forumService.playerCanModerate(viewer, topicId) : false,
+	const [moderators, gameAdministratorAuthorIds] = await Promise.all([
+		forumService.topicModerators(topicId, result.messages, viewer),
 		forumService.findGameAdministratorAuthors(result.messages)
 	]);
-	return reply.send({ ...result, playerModeration, gameAdministratorAuthorIds });
+	const playerModeration = viewer ? moderators.has(viewer) : false;
+	const authors = new Set(result.messages.map(message => message.authorId));
+	const moderatorAuthorIds = [...moderators].filter(id => authors.has(id) && !gameAdministratorAuthorIds.includes(id));
+	return reply
+		.header('Cache-Control', 'private, no-store')
+		.send({ ...result, playerModeration, gameAdministratorAuthorIds, moderatorAuthorIds });
 }
 
 export async function closeTopicAsPlayerHandler(req: FastifyRequest, reply: FastifyReply) {

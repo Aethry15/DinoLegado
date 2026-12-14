@@ -31,6 +31,20 @@ it('reopens manual closures only within the current player scope', async () => {
  SELECT EXISTS(SELECT FROM public.forum_topic t JOIN qa_reopen_scope s ON s.player=$1 WHERE t.id=$2 AND (s.administrator OR (t.category='GAME' AND t.title LIKE '[ES] %'))) $$`;
 		});
 		installed = true;
+		await prisma.forumMessage.createMany({
+			data: [own, other, clan].flatMap(t =>
+				[mod, player].map(user => ({ topicId: t.id, authorId: user.id, authorName: user.name, content: 'Test' }))
+			)
+		});
+		const badges = async (id: number) => {
+			const response = await server.inject({ method: 'GET', url: '/qa/forum/topics/' + id, headers: { cookie: p } });
+			expect(response.statusCode, response.body).toBe(200);
+			expect(response.json().playerModeration).toBe(false);
+			return response.json().moderatorAuthorIds;
+		};
+		expect(await badges(own.id)).toEqual([mod.id]);
+		expect(await badges(other.id)).toEqual([]);
+		expect(await badges(clan.id)).toEqual([]);
 		const open = (id: number, cookie?: string) =>
 			server.inject({
 				method: 'POST',
@@ -53,6 +67,7 @@ it('reopens manual closures only within the current player scope', async () => {
 		await prisma.forumTopic.update({ where: { id: own.id }, data: { isClosed: true } });
 		await prisma.$executeRaw`DELETE FROM qa_reopen_scope WHERE player=${mod.id}::uuid`;
 		expect((await open(own.id, m)).statusCode).toBe(403);
+		expect(await badges(own.id)).toEqual([]);
 		expect((await read(own.id)).isClosed).toBe(true);
 	} finally {
 		if (installed) {

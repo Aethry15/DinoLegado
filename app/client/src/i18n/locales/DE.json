@@ -1064,7 +1064,7 @@
 			"automatic": "Sujet fermé automatiquement après {count} messages."
 		},
 		"roles": {
-			"moderator": "Modérateur",
+			"moderator": "Moderator",
 			"admin": "Administrateur",
 			"gameAdministration": "Administration"
 		},

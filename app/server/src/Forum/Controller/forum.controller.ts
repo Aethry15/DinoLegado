@@ -268,6 +268,20 @@ export const forumService = {
 		`;
 		return matches.map(match => match.playerId);
 	},
+	async topicModerators(topicId: number, messages: ForumMessageView[], viewer?: string) {
+		const ids = new Set(messages.flatMap(message => (message.authorId ? [message.authorId] : [])));
+		if (viewer) ids.add(viewer);
+		if (!ids.size) return new Set<string>();
+		const [status] = await prisma.$queryRaw<{ installed: boolean }[]>`
+			SELECT to_regprocedure('public.player_forum_can_moderate(uuid,integer)') IS NOT NULL AS installed
+		`;
+		if (!status?.installed) return new Set<string>();
+		const matches = await prisma.$queryRaw<{ id: string }[]>`
+			SELECT id FROM unnest(ARRAY[${Prisma.join([...ids].map(id => Prisma.sql`${id}::uuid`))}]) AS authors(id)
+			WHERE public.player_forum_can_moderate(id, ${topicId}::integer)
+		`;
+		return new Set(matches.map(match => match.id));
+	},
 	async playerCanModerate(userId: string, topicId: number, db: Prisma.TransactionClient = prisma) {
 		const [status] = await db.$queryRaw<{ installed: boolean }[]>`
 			SELECT to_regprocedure('public.player_forum_can_moderate(uuid,integer)') IS NOT NULL AS installed

@@ -108,13 +108,18 @@
 										<img :src="brandGem" alt="" width="14" height="16" />
 										{{ $t('forum.roles.gameAdministration') }}
 									</span>
-									<img
-										v-else-if="message.authorRole === 'MODERATOR'"
-										class="forum-staff-badge forum-staff-badge--moderator"
-										:src="getImgURL('icons', 'small_mode')"
-										:title="$t('forum.roles.moderator')"
-										:aria-label="$t('forum.roles.moderator')"
-									/>
+									<span
+										v-else-if="
+											message.authorId &&
+											(result.moderatorAuthorIds
+												? moderatorAuthors.has(message.authorId)
+												: message.authorRole === 'MODERATOR')
+										"
+										class="forum-game-administrator forum-game-moderator"
+									>
+										<img :src="brandGem" alt="" width="14" height="16" />
+										{{ $t('forum.roles.moderator') }}
+									</span>
 									<img
 										v-else-if="message.authorRole === 'ADMIN' || message.authorRole === 'SUPER_ADMIN'"
 										class="forum-staff-badge forum-staff-badge--admin"
@@ -317,6 +322,7 @@ const { t, locale } = useI18n();
 const user = userStore();
 
 const result = ref<ForumTopicViewResponse | null>(null);
+const moderatorAuthors = computed(() => new Set(result.value?.moderatorAuthorIds));
 const gameAdministratorAuthors = computed(() => new Set(result.value?.gameAdministratorAuthorIds));
 const playerModeration = computed(() => user.isLogged && result.value?.playerModeration === true);
 const legacyModeration = computed(() => user.isModerator && result.value?.playerModeration === undefined);
