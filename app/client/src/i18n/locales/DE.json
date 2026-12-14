@@ -3618,7 +3618,23 @@
 			"success": "Danke für deine Hilfe! Noch {remaining} Aktionen fehlen.",
 			"finished": "Das Bauprojekt ist abgeschlossen! Dein Clan hat es geschafft.",
 			"noAction": "Dieses Dinoz kann gerade nicht handeln. Stelle seine Aktion wieder her, um mitzuhelfen.",
-			"working": "Beitrag wird ausgeführt…"
+			"working": "Beitrag wird ausgeführt…",
+			"batchNames": {
+				"hopita": "Klinik bauen x{count}",
+				"tour": "Turm bauen x{count}",
+				"pompe": "Nebel abpumpen x{count}",
+				"labora": "Labor bauen x{count}"
+			},
+			"batchDescription": "Leiste mit diesem Dinoz {count} Beiträge auf einmal. Verbraucht {cost}.",
+			"confirmBatch": "{count} Beiträge zu diesem Bauprojekt leisten? Insgesamt werden {cost} verbraucht.",
+			"batchSuccess": "Danke für deine Hilfe! {count} Beiträge mit {cost} geleistet. Noch {remaining} Aktionen fehlen.",
+			"batchCost": {
+				"oneAction": "die Aktion deines Dinoz",
+				"actions": "{actions} Aktionen deines Dinoz",
+				"onePotion": "1 Trank von Madame Irma",
+				"potions": "{potions} Tränke von Madame Irma",
+				"and": " und "
+			}
 		},
 		"recoverDirectFight": "Ausstehenden Kampf wiederherstellen",
 		"popupConfirm": "Confirmez-vous l'action {action} pour votre Dinoz ?",

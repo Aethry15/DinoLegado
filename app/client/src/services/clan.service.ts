@@ -23,6 +23,9 @@ export type ClanActionResult = {
 	completed: boolean;
 };
 
+/** The x10 option also says how many contributions it made and how many potions it used. */
+export type ClanActionBatchResult = ClanActionResult & { contributions: number; potions: number };
+
 export type ClanActionSummary = ClanActionResult & {
 	placeId: number;
 	available: boolean;
@@ -37,6 +40,12 @@ export const ClanService = {
 		return api.post<ClanActionResult>(`/clan/${clanId}/actions/${encodeURIComponent(actionKey)}/contribute`, {
 			dinozId
 		});
+	},
+	async contributeClanActionBatch(clanId: number, actionKey: string, dinozId: number): Promise<ClanActionBatchResult> {
+		return api.post<ClanActionBatchResult>(
+			`/clan/${clanId}/actions/${encodeURIComponent(actionKey)}/contribute-batch`,
+			{ dinozId }
+		);
 	},
 
 	//Clan

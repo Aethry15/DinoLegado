@@ -210,10 +210,12 @@
 					class="action"
 					:class="{
 						'long-text': isLongAction(action),
-						'clan-action': action.name === Action.CLAN_ACTION,
+						'clan-action': action.name === Action.CLAN_ACTION || action.name === Action.CLAN_ACTION_BATCH,
 						'disabled-action':
-							action.name === Action.CLAN_ACTION &&
-							(action.clanAction?.completed || !dinoz.fight || dinoz.state !== null || dinoz.life <= 0)
+							(action.name === Action.CLAN_ACTION &&
+								(action.clanAction?.completed || !dinoz.fight || dinoz.state !== null || dinoz.life <= 0)) ||
+							(action.name === Action.CLAN_ACTION_BATCH &&
+								(action.clanAction?.completed || dinoz.state !== null || dinoz.life <= 0))
 					}"
 					:id="action.imgName"
 					:data-tutorial-action="getTutorialActionKey(action)"
@@ -227,7 +229,12 @@
 					<p v-else-if="action.name === Action.MISSION">
 						{{ getMissionActionName(action) }}
 					</p>
-					<p v-else-if="action.name === Action.CLAN_ACTION && action.clanAction" class="clan-action-label">
+					<p
+						v-else-if="
+							(action.name === Action.CLAN_ACTION || action.name === Action.CLAN_ACTION_BATCH) && action.clanAction
+						"
+						class="clan-action-label"
+					>
 						{{ getActionLabel(action) }}
 						<small>{{
 							$t('action.clanAction.count', { progress: action.clanAction.progress, total: action.clanAction.total })
@@ -248,7 +255,9 @@
 						<h1 v-else-if="action.name === Action.MISSION">
 							{{ getMissionActionName(action) }}
 						</h1>
-						<h1 v-else-if="action.name === Action.CLAN_ACTION">{{ getActionLabel(action) }}</h1>
+						<h1 v-else-if="action.name === Action.CLAN_ACTION || action.name === Action.CLAN_ACTION_BATCH">
+							{{ getActionLabel(action) }}
+						</h1>
 						<h1 v-else v-html="formatContent($t(`action.name.${action.name}`))" />
 						<!-- DESCRIPTION ACTIONS -->
 						<p
@@ -261,6 +270,14 @@
 							v-else-if="action.name === Action.NPC_MISSION_CHEST"
 							v-html="formatContent($t('action.description.npc_mission_chest', { npc: $t(action.label ?? '') }))"
 						/>
+						<p v-else-if="action.name === Action.CLAN_ACTION_BATCH && action.clanAction?.batch">
+							{{
+								$t('action.clanAction.batchDescription', {
+									count: action.clanAction.batch.contributions,
+									cost: batchCost(action.clanAction.batch.contributions, action.clanAction.batch.potions)
+								})
+							}}
+						</p>
 						<p v-else-if="action.name === Action.CLAN_ACTION && action.clanAction">
 							{{
 								$t('action.clanAction.description', {
@@ -489,10 +506,25 @@ export default defineComponent({
 			}
 			return `${follower}${label}`;
 		},
+		/** What the x10 option uses: the actions of the Dinoz (stored ones included) and the potions, never more than `count` in all. */
+		batchCost(count: number, potions: number): string {
+			const actions = count - potions;
+			const parts: string[] = [];
+			if (actions === 1) parts.push(this.$t('action.clanAction.batchCost.oneAction').toString());
+			else if (actions > 1) parts.push(this.$t('action.clanAction.batchCost.actions', { actions }).toString());
+			if (potions === 1) parts.push(this.$t('action.clanAction.batchCost.onePotion').toString());
+			else if (potions > 1) parts.push(this.$t('action.clanAction.batchCost.potions', { potions }).toString());
+			return parts.join(this.$t('action.clanAction.batchCost.and').toString());
+		},
 		getActionLabel(action: ActionFiche): string {
 			if (action.name === Action.CLAN_ACTION && action.clanAction) {
 				return this.$t(`action.clanAction.names.${action.clanAction.actionKey}`, {
 					percentage: action.clanAction.percentage
+				}).toString();
+			}
+			if (action.name === Action.CLAN_ACTION_BATCH && action.clanAction?.batch) {
+				return this.$t(`action.clanAction.batchNames.${action.clanAction.actionKey}`, {
+					count: action.clanAction.batch.contributions
 				}).toString();
 			}
 			if (action.name === 'shop') {
@@ -697,12 +729,25 @@ export default defineComponent({
 					return;
 				}
 			}
+			if (action.name === Action.CLAN_ACTION_BATCH) {
+				if (!action.clanAction?.batch || action.clanAction.completed || this.clanActionBusy) return;
+				if (this.dinoz.state !== null || this.dinoz.life <= 0) {
+					this.$toast.open({ message: this.$t('action.clanAction.noAction'), type: 'warning' });
+					return;
+				}
+			}
 			if (action.confirm) {
-				const message = action.confirmMessageKey
-					? this.$t(action.confirmMessageKey)
-					: this.$t('action.popupConfirm', {
-							action: this.$t(`action.name.${action.name}`)
-						});
+				const message =
+					action.name === Action.CLAN_ACTION_BATCH && action.clanAction?.batch
+						? this.$t('action.clanAction.confirmBatch', {
+								count: action.clanAction.batch.contributions,
+								cost: this.batchCost(action.clanAction.batch.contributions, action.clanAction.batch.potions)
+							})
+						: action.confirmMessageKey
+							? this.$t(action.confirmMessageKey)
+							: this.$t('action.popupConfirm', {
+									action: this.$t(`action.name.${action.name}`)
+								});
 				const res = await this.$confirm({
 					message,
 					header:
@@ -722,6 +767,28 @@ export default defineComponent({
 						const result = await ClanService.contributeClanAction(info.clanId, info.actionKey, this.dinozId);
 						this.$toast.success(
 							this.$t(result.completed ? 'action.clanAction.finished' : 'action.clanAction.success', {
+								remaining: result.remaining
+							}).toString()
+						);
+						await this.refreshDinoz();
+					} catch (error) {
+						errorHandler.handle(error, this.$toast);
+						await this.refreshDinoz();
+					} finally {
+						this.clanActionBusy = false;
+					}
+					break;
+				}
+				case Action.CLAN_ACTION_BATCH: {
+					const info = action.clanAction;
+					if (!info || this.clanActionBusy) break;
+					this.clanActionBusy = true;
+					try {
+						const result = await ClanService.contributeClanActionBatch(info.clanId, info.actionKey, this.dinozId);
+						this.$toast.success(
+							this.$t(result.completed ? 'action.clanAction.finished' : 'action.clanAction.batchSuccess', {
+								count: result.contributions,
+								cost: this.batchCost(result.contributions, result.potions),
 								remaining: result.remaining
 							}).toString()
 						);

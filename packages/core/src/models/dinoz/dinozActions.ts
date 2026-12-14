@@ -63,6 +63,8 @@ export enum Action {
 	DUNGEON_ENTER = 'dungeon_enter',
 	DUNGEON = 'dungeon',
 	CLAN_ACTION = 'clan_action',
+	/** The same collective work, ten contributions at once (actions of the Dinoz, then Potions of the Bruja Lola). */
+	CLAN_ACTION_BATCH = 'clan_action_batch',
 	/** Chest of an NPC's mission list completed by the account: `prop` is the group, `label` the NPC's name. */
 	NPC_MISSION_CHEST = 'npc_mission_chest',
 	DEMON_SHOP = 'demon_shop',
@@ -72,6 +74,49 @@ export enum Action {
 
 /** Potions of the Bruja Lola used at once by the x5 option, per Dinoz. */
 export const IRMA_BATCH = 5;
+
+/** Contributions to a collective work (the bricks of the clinic) made at once by the x10 option. */
+export const CLAN_ACTION_BATCH = 10;
+
+export type ClanActionBatchPlan = {
+	/** Contributions that will be made: ten, or fewer if the work needs fewer to be finished. */
+	contributions: number;
+	/** Potions of the Bruja Lola that will be used. */
+	potions: number;
+	/** The Dinoz once the contributions are made. */
+	fight: boolean;
+	gather: boolean;
+	remaining: number;
+};
+
+/**
+ * The x10 option does what ten clicks in a row would do, in one go. Each contribution uses the action of
+ * the Dinoz; when it has none left, a stored action is used (the hourglass of the x5 potions) and then a
+ * Potion of the Bruja Lola, which gives it back. After each contribution a stored action takes over at
+ * once, as after a single contribution (useStoredAction).
+ */
+export function planClanActionBatch(
+	dinoz: { fight: boolean; gather: boolean; remaining: number },
+	contributions: number
+): ClanActionBatchPlan {
+	let { fight, gather, remaining } = dinoz;
+	let potions = 0;
+	for (let i = 0; i < contributions; i++) {
+		if (!fight) {
+			if (remaining > 0) remaining--;
+			else potions++;
+			fight = true;
+			gather = true;
+		}
+		fight = false;
+		if (remaining > 0) {
+			remaining--;
+			fight = true;
+			gather = true;
+		}
+	}
+	return { contributions, potions, fight, gather, remaining };
+}
 
 export interface ActionFiche {
 	name: Action | GatherType;
@@ -95,6 +140,8 @@ export interface ActionFiche {
 		total: number;
 		percentage: number;
 		completed: boolean;
+		/** Only on CLAN_ACTION_BATCH: what the ten contributions will cost. */
+		batch?: ClanActionBatchPlan;
 	};
 }
 
@@ -322,5 +369,11 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 		imgName: 'act_construct',
 		confirm: true,
 		confirmMessageKey: 'action.clanAction.confirm'
+	},
+	[Action.CLAN_ACTION_BATCH]: {
+		name: Action.CLAN_ACTION_BATCH,
+		imgName: 'act_construct',
+		confirm: true,
+		confirmMessageKey: 'action.clanAction.confirmBatch'
 	}
 };
