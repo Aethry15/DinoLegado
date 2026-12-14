@@ -1508,6 +1508,7 @@
 		"unknownMission": "Unknown mission: {missionKey}.",
 		"offerInProgress": "You cannot cancel a bid with an offer pending.",
 		"noDinozAtMarket": "You have no Dinoz at the market.",
+		"tooMuchIngredient": "Receiving this offer would exceed an ingredient limit. Make room in your inventory to receive the ingredients.",
 		"alreadyOffer": "You already have an active sale.",
 		"bidsOngoing": "You already have pending bids.",
 		"dinozLevelCapReached": "Your Dinoz has reached level {level}. You must unlock the next level before proceeding.",

@@ -1519,6 +1519,7 @@
 		"unknownMission": "Misión desconocida: {missionKey}.",
 		"offerInProgress": "No puedes cancelar una subasta que tenga al menos una oferta.",
 		"noDinozAtMarket": "No tienes ningún Dino en el mercado.",
+		"tooMuchIngredient": "La devolución superaría el límite de un ingrediente. Libera espacio en el inventario para recibir los ingredientes de esta oferta.",
 		"alreadyOffer": "Ya tienes una oferta en curso.",
 		"bidsOngoing": "Aún tienes subastas en curso.",
 		"dinozLevelCapReached": "Tu Dino ha llegado al tope del nivel {level}. Debes desbloquear el límite de nivel antes de continuar.",
