@@ -23,7 +23,7 @@ import {
 } from 'fastify-type-provider-zod';
 
 import { adminRoutes } from './Admin/Routes/admin.routes.js';
-import type { AdmissionQaPolicy, OfficialAdmissionPolicy } from './Admission/admission.js';
+import { type AdmissionQaPolicy, hasAdmissionChallenge, type OfficialAdmissionPolicy } from './Admission/admission.js';
 import { admissionQaRoutes, officialAdmissionRoutes } from './Admission/routes.js';
 import { bankRoutes } from './Bank/Routes/bank.routes.js';
 import { clanRoutes } from './Clan/Routes/clan.routes.js';
@@ -86,6 +86,7 @@ import { tutorialRoutes } from './Tutorial/Routes/tutorial.routes.js';
 import { userRoutes } from './User/Routes/user.routes.js';
 import type { AccountMail } from './User/Service/accountRecovery.service.js';
 import { resolveOrdinarySession } from './User/Service/accountSession.service.js';
+import { originSecretGuardFromEnv } from './utils/originSecret.js';
 import { TournamentManager } from './utils/tournamentManager.js';
 import version from './utils/version.js';
 import { versionRoutes } from './Version/Routes/version.routes.js';
@@ -114,7 +115,8 @@ async function buildServer(options: BuildServerOptions = {}) {
 			staffQa ||
 			!accountMail ||
 			cfg.selfUrl.origin !== official.origin ||
-			(official.registrationEnabled && (!/^[a-f\d]{64}$/u.test(official.documentsSha256 ?? '') || !official.siteKey))
+			(official.registrationEnabled &&
+				(!/^[a-f\d]{64}$/u.test(official.documentsSha256 ?? '') || !hasAdmissionChallenge(official)))
 		)
 			throw new Error('Invalid official production options');
 		await verifyOfficialDeployment(official.origin);
@@ -148,6 +150,9 @@ async function buildServer(options: BuildServerOptions = {}) {
 		}),
 		trustProxy: true
 	}).withTypeProvider<ZodTypeProvider>();
+	// First check of every request: when the origin secret is set, only Bunny gets an answer.
+	const originGuard = originSecretGuardFromEnv();
+	if (originGuard) server.addHook('onRequest', originGuard);
 	server.addHook('onResponse', async (request, reply) => {
 		const statusCode = reply.statusCode;
 		const responseTime = Math.round(reply.elapsedTime);

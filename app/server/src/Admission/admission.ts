@@ -18,6 +18,7 @@ import {
 	findOpenBetaInvitation,
 	openBetaInvitationForRequest
 } from './pilotInvitation.js';
+import type { ProofOfWork } from './proofOfWork.js';
 import {
 	issueRegistrationCode,
 	REGISTRATION_CODE_LENGTH,
@@ -46,17 +47,27 @@ export type AdmissionQaPolicy = {
 	}) => Promise<void>;
 	allowedEmail?: (email: string) => boolean;
 	invitationKey?: Uint8Array;
-	publicBeta?: { siteKey: string; verifyChallenge: (token: string, ip: string) => Promise<boolean> };
+	publicBeta?: AdmissionChallenge;
 	testClock?: (tx: Tx) => Promise<Date>;
 	testAfterProvision?: (name: string) => void;
 };
 
+/**
+ * Anti-bot check of the registration form: the game's own proof of work (no third party,
+ * reachable from Spain) or, until the launcher switches, Cloudflare Turnstile.
+ */
+export type AdmissionChallenge =
+	| { proofOfWork: ProofOfWork; siteKey?: undefined; verifyChallenge?: undefined }
+	| { proofOfWork?: undefined; siteKey: string; verifyChallenge: (token: string, ip: string) => Promise<boolean> };
+
+export function hasAdmissionChallenge(challenge: Partial<AdmissionChallenge> | undefined): boolean {
+	return Boolean(challenge?.proofOfWork || (challenge?.siteKey && challenge.verifyChallenge));
+}
+
 export type OfficialAdmissionPolicy = Pick<AdmissionQaPolicy, 'origin' | 'attemptKey' | 'limits' | 'mail'> & {
 	registrationEnabled: boolean;
 	documentsSha256?: string;
-	siteKey: string;
-	verifyChallenge: (token: string, ip: string) => Promise<boolean>;
-};
+} & AdmissionChallenge;
 
 type Application = {
 	name: string;
@@ -152,7 +163,7 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 				policy.publicBeta)) ||
 		policy.attemptKey.byteLength !== 32 ||
 		(policy.invitationKey !== undefined && policy.invitationKey.byteLength !== 32) ||
-		(policy.publicBeta && (policy.allowedEmail || policy.invitationKey || !policy.publicBeta.siteKey)) ||
+		(policy.publicBeta && (policy.allowedEmail || policy.invitationKey || !hasAdmissionChallenge(policy.publicBeta))) ||
 		!Object.values(policy.limits).every(value => Number.isSafeInteger(value) && value > 0) ||
 		policy.limits.windowMs > DAY_MS
 	)

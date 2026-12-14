@@ -3,11 +3,15 @@
 		<p v-if="message" role="status">{{ t(message) }}</p>
 		<div
 			v-if="
-				docs?.challengeSiteKey &&
+				needsChallenge &&
 				((!official && step === 'documents') || step === 'requirements' || (step === 'code' && handle))
 			"
 			ref="challengeBox"
-		/>
+		>
+			<p v-if="docs?.proofOfWork" class="beta-admission__check" role="status">
+				{{ t(challenge ? 'betaAdmission.verifiedHuman' : 'betaAdmission.verifyingHuman') }}
+			</p>
+		</div>
 		<form v-if="step === 'documents' && docs" @submit.prevent="continueRegistration">
 			<label v-if="docs.invitationRequired">
 				{{ t('betaAdmission.invitationCode') }}
@@ -67,7 +71,7 @@
 					<RouterLink :to="{ name: 'RulesPage' }" target="_blank">{{ GAME_RULES_VERSION }}</RouterLink>
 				</label>
 			</fieldset>
-			<button type="submit" :disabled="busy || (!official && !!docs.challengeSiteKey && !challenge)">
+			<button type="submit" :disabled="busy || (!official && needsChallenge && !challenge)">
 				{{ t('betaAdmission.request') }}
 			</button>
 		</form>
@@ -85,13 +89,13 @@
 				<input v-model="acceptRules" type="checkbox" required /> {{ t('gameRules.registration.link') }}
 				<RouterLink :to="{ name: 'RulesPage' }" target="_blank" rel="noopener">{{ GAME_RULES_VERSION }}</RouterLink>
 			</label>
-			<button type="submit" :disabled="busy || (!!docs.challengeSiteKey && !challenge)">
+			<button type="submit" :disabled="busy || (needsChallenge && !challenge)">
 				{{ t('betaAdmission.request') }}
 			</button>
 			<button type="button" :disabled="busy" @click="step = 'documents'">{{ t('common.back') }}</button>
 		</form>
 		<button v-if="!official && step === 'documents'" type="button" :disabled="busy" @click="step = 'code'">
-			{{ t(docs?.challengeSiteKey ? 'betaAdmission.haveVerificationCode' : 'betaAdmission.haveCode') }}
+			{{ t(needsChallenge ? 'betaAdmission.haveVerificationCode' : 'betaAdmission.haveCode') }}
 		</button>
 		<form v-if="step === 'code'" @submit.prevent="confirm">
 			<label>
@@ -107,7 +111,7 @@
 				/>
 			</label>
 			<button type="submit" :disabled="busy">{{ t('betaAdmission.confirm') }}</button>
-			<button v-if="handle" type="button" :disabled="busy || (!!docs?.challengeSiteKey && !challenge)" @click="reissue">
+			<button v-if="handle" type="button" :disabled="busy || (needsChallenge && !challenge)" @click="reissue">
 				{{ t('betaAdmission.reissue') }}
 			</button>
 			<button v-if="official" type="button" :disabled="busy" @click="leaveCodeStep">
@@ -119,8 +123,10 @@
 
 <script setup lang="ts">
 import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
-import { onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+
+import { type ProofOfWorkChallenge, solveProofOfWork } from '../../utils/proofOfWorkSolver.js';
 
 const { t, locale } = useI18n();
 const official = import.meta.env.VITE_OFFICIAL_PRODUCTION === true;
@@ -134,7 +140,10 @@ type Documents = {
 	beta: string;
 	invitationRequired?: boolean;
 	minimumAge?: number;
+	/** Cloudflare Turnstile, only while the server launcher still uses it. */
 	challengeSiteKey?: string;
+	/** The game's own proof of work: nothing is loaded from Cloudflare. */
+	proofOfWork?: boolean;
 	codeLength?: 6;
 };
 type Turnstile = {
@@ -164,10 +173,36 @@ const acceptTerms = ref(false);
 const acceptPrivacy = ref(false);
 const acceptBeta = ref(false);
 const acceptRules = ref(false);
+const needsChallenge = computed(() => Boolean(docs.value?.proofOfWork || docs.value?.challengeSiteKey));
+
+/** Each solved puzzle is single use: a new one is fetched and solved after every attempt. */
+let proofRun = 0;
+function startProofOfWork() {
+	const run = ++proofRun;
+	challenge.value = '';
+	void (async () => {
+		try {
+			const puzzle = await json<ProofOfWorkChallenge>('/challenge');
+			const solution = await solveProofOfWork(puzzle, () => run !== proofRun);
+			if (run === proofRun && solution) challenge.value = solution;
+		} catch {
+			if (run === proofRun) message.value = 'betaAdmission.unavailable';
+		}
+	})();
+}
+function stopProofOfWork() {
+	proofRun++;
+	challenge.value = '';
+}
 
 watch(
 	challengeBox,
 	(element, _oldValue, cleanup) => {
+		if (element && docs.value?.proofOfWork) {
+			startProofOfWork();
+			cleanup(stopProofOfWork);
+			return;
+		}
 		const sitekey = docs.value?.challengeSiteKey;
 		if (!element || !sitekey) return;
 		const scriptUrl = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -209,6 +244,10 @@ watch(
 
 function resetChallenge() {
 	challenge.value = '';
+	if (docs.value?.proofOfWork) {
+		if (challengeBox.value) startProofOfWork();
+		return;
+	}
 	if (widget) turnstile()?.reset(widget);
 }
 
@@ -308,7 +347,7 @@ function request() {
 		!acceptPrivacy.value ||
 		!acceptBeta.value ||
 		!acceptRules.value ||
-		(current.challengeSiteKey && !challenge.value)
+		(needsChallenge.value && !challenge.value)
 	)
 		return;
 	return run(async () => {
@@ -323,7 +362,7 @@ function request() {
 			language: language(),
 			...(current.invitationRequired ? { invitationCode: invitationCode.value } : {}),
 			...(current.minimumAge ? { confirmAdult: true } : {}),
-			...(current.challengeSiteKey ? { challenge: challenge.value } : {}),
+			...(needsChallenge.value ? { challenge: challenge.value } : {}),
 			acceptTerms: true,
 			acceptPrivacy: true,
 			acceptBeta: true,
@@ -346,11 +385,11 @@ function request() {
 }
 
 function reissue() {
-	if (docs.value?.challengeSiteKey && !challenge.value) return;
+	if (needsChallenge.value && !challenge.value) return;
 	return run(async () => {
 		await json('/reissue', {
 			handle: handle.value,
-			...(docs.value?.challengeSiteKey ? { challenge: challenge.value } : {})
+			...(needsChallenge.value ? { challenge: challenge.value } : {})
 		}).finally(resetChallenge);
 		message.value = 'betaAdmission.sent';
 	});
@@ -386,6 +425,11 @@ watch(locale, () => {
 }
 .beta-admission details p {
 	white-space: pre-line;
+}
+.beta-admission__check {
+	margin: 0;
+	font-size: 0.9em;
+	font-style: italic;
 }
 .official-admission a {
 	color: inherit;
