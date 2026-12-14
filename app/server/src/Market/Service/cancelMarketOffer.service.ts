@@ -37,11 +37,18 @@ export async function cancelMarketOffer(req: FastifyRequest, reply: FastifyReply
 			const ingredients = currentOffer.items
 				.filter(item => item.isIngredient)
 				.map(item => ({ ingredientId: item.itemId, quantity: item.quantity }));
-			await assertUserCanReceiveOfferContent(
-				userId,
-				{ items, ingredients, dinozId: currentOffer.dinozId, originalOwnerId: currentOffer.dinoz?.userId ?? null },
-				tx
-			);
+			if (currentOffer.dinozId) {
+				await assertUserCanReceiveOfferContent(
+					userId,
+					{
+						items: [],
+						ingredients: [],
+						dinozId: currentOffer.dinozId,
+						originalOwnerId: currentOffer.dinoz?.userId ?? null
+					},
+					tx
+				);
+			}
 			const deleted = await tx.offer.deleteMany({
 				where: { id: currentOffer.id, sellerId: userId, status: OfferStatus.ONGOING, bids: { none: {} } }
 			});
@@ -57,6 +64,7 @@ export async function cancelMarketOffer(req: FastifyRequest, reply: FastifyReply
 				});
 				if (restored.count !== 1) throw new ExpectedError('invalidDinozState');
 			}
+			// Returning the seller's escrow may exceed inventory limits; purchases still check those limits.
 			await addOfferContentToInventoryTx(tx, userId, items, ingredients);
 			await createGameLog(
 				{

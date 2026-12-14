@@ -117,12 +117,13 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 			const ingredients = offer.items
 				.filter(item => item.isIngredient)
 				.map(item => ({ ingredientId: item.itemId, quantity: item.quantity }));
-			if (!missingAdvertisedDinoz) {
+			const returnsUnbidOffer = isSeller && winnerBid === null;
+			if (!missingAdvertisedDinoz && (!returnsUnbidOffer || offer.dinozId)) {
 				await assertUserCanReceiveOfferContent(
 					targetUserId,
 					{
-						items,
-						ingredients,
+						items: returnsUnbidOffer ? [] : items,
+						ingredients: returnsUnbidOffer ? [] : ingredients,
 						dinozId: offer.dinozId,
 						originalOwnerId: offer.dinoz?.userId ?? null
 					},
