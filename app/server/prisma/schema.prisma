@@ -1352,6 +1352,8 @@ model DemonShopSacrifice {
   dinozId Int @id
   price Int
   version Int
+  withheldRankingPoints Int?
+  withheldRankingDinoz Int?
   dinoz Dinoz @relation(fields: [dinozId], references: [id], onDelete: Cascade)
 }
 
