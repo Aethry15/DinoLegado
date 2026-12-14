@@ -14,7 +14,8 @@ import type { DialogEffect } from '../dialogEffect.js';
  * - Los avances de escenario van en la última fase de cada conversación, porque aquí la condición
  *   del diálogo se vuelve a comprobar en cada respuesta.
  * - Mandrágora no acompaña al Dinoz hasta la Guarida (efecto `friend`, sin soporte): se reúne allí con él.
- * - Lucette y la emboscada de Morg son combates guionizados: la historia sigue ganes o pierdas.
+ * - Lucette y la emboscada de Morg (el combate contra el Venerable debilitado) son combates guionizados:
+ *   la historia sigue ganes o pierdas.
  * - El despegue del Flying Broky se sortea en el servidor (efecto `brocFlight`).
  */
 
@@ -346,23 +347,30 @@ export const nimbaoBobQuarrelDialog = defineDialog({
 });
 
 // 12 — Guarida: emboscada de Morg (retrato original morg.jpg).
+// Original (nimbao.xml): la conversación va inyectada en la del Venerable («Creo que estoy viendo algo raro»)
+// y el combate es `fight="vener3"`: el Dino contra el Venerable debilitado, que es la paliza que le da Morg.
+// Aquí un combate no puede ir en un diálogo inyectado (no volvería a `fight_win`), así que es una conversación
+// propia que empieza con el saludo de siempre del Venerable; la de siempre se esconde en los pasos 12 y 13.
 export const nimbaoVenerableMorgDialog = defineDialog({
 	id: 'nimbao_vener_morg',
 	place: PlaceEnum.REPAIRE_DU_VENERABLE,
-	name: `${NAMES}.morg`,
+	name: 'npc.venerable.name',
 	cond: c('scenario(nimbao,12)|scenario(nimbao,13)'),
 	first: 'begin',
-	pnj: { image: true, gfx: 'morg', frame: 'speak', background: '1' },
-	phases: phases('venerMorg', [
-		['begin', ['fight'], { textId: 'morg' }],
-		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg'], friends: ['vener3'] }] }],
-		['fight_win', ['haha'], { textId: 'fight', name: `${NAMES}.venerable`, pnj: VENER_HURT, effects: [scenario(13)] }],
-		['haha', ['aide'], { pnj: MORG }],
-		['aide', ['grr'], { pnj: MORG }],
-		['grr', ['fin'], { name: `${NAMES}.venerable`, pnj: VENER_HURT }],
-		['fin', [], { fast: true, name: `${NAMES}.venerable`, pnj: VENER_HURT, effects: [scenario(14)] }]
-	]),
-	links: links('venerMorg', [['fight'], ['haha'], ['aide'], ['grr'], ['fin']])
+	pnj: pnj('vener'),
+	phases: {
+		begin: { id: 'begin', text: 'npc.venerable.intro.dialog.begin', next: ['morg'] },
+		...phases('venerMorg', [
+			['morg', ['fight'], { name: `${NAMES}.morg`, pnj: MORG }],
+			['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['vener3'], friends: [] }] }],
+			['fight_win', ['haha'], { textId: 'fight', pnj: VENER_HURT, effects: [scenario(13)] }],
+			['haha', ['aide'], { name: `${NAMES}.morg`, pnj: MORG }],
+			['aide', ['grr'], { name: `${NAMES}.morg`, pnj: MORG }],
+			['grr', ['fin'], { pnj: VENER_HURT }],
+			['fin', [], { fast: true, pnj: VENER_HURT, effects: [scenario(14)] }]
+		])
+	},
+	links: links('venerMorg', [['morg'], ['fight'], ['haha'], ['aide'], ['grr'], ['fin']])
 });
 
 // 13 — La Villa: avisar a Mandrágora.

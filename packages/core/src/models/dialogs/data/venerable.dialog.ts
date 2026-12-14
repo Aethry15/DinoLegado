@@ -16,7 +16,9 @@ export const venerableDialog = defineDialog({
 	place: PlaceEnum.REPAIRE_DU_VENERABLE,
 	name: 'npc.venerable.name',
 	pnj: venerablePnj,
-	cond: parseCondition('!(scenario(nimbao,14+)+scenario(nimbao,41-))'),
+	// Original: escondida del paso 14 al 41 de Nimbao (el Venerable está herido). Aquí también en los pasos 12 y 13:
+	// la emboscada de Morg, que el original inyectaba en esta conversación, tiene la suya (nimbao_vener_morg).
+	cond: parseCondition('!(scenario(nimbao,12+)+scenario(nimbao,41-))'),
 	first: 'begin',
 	phases: {
 		begin: {
