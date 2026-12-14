@@ -52,11 +52,11 @@ describe('Caushemesh parte 5: Belius, Taurus y el final', () => {
 		]);
 	});
 
-	it('Belius se pelea solo y Taurus aparece al final (paso 40 a 41)', () => {
+	it('Belius se pelea solo y el paso 41 se guarda al vencerlo (antes de que aparezca Taurus)', () => {
 		const belius = byId.get('caush_belius')!;
 		expect(belius.phases.fight.special).toEqual([{ type: 'fightGroup', monsters: ['belius'], friends: [] }]);
-		expect(effectsOf('caush_belius', 'fight_win')).toEqual([]);
-		expect(scenarioOf('caush_belius', 'aide')?.phase).toBe(41);
+		expect(scenarioOf('caush_belius', 'fight_win')?.phase).toBe(41);
+		expect(effectsOf('caush_belius', 'aide')).toEqual([]);
 	});
 
 	it('Mandrágora y Sofía pelean al lado del Dino contra Taurus y Belius (pasos 41 a 43)', () => {
