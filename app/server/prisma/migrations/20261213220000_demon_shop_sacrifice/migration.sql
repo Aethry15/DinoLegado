@@ -1,3 +1,5 @@
+BEGIN;
+
 ALTER TABLE "DemonShopOffer" ADD COLUMN "generation" INTEGER NOT NULL DEFAULT 0;
 CREATE UNIQUE INDEX "DemonShopOffer_userId_day_slot_generation_key"
   ON "DemonShopOffer" ("userId", "day", "slot", "generation");
@@ -46,3 +48,5 @@ CREATE TRIGGER "dinoz_require_demon_shop_recovery"
 BEFORE UPDATE OF state, "userId", level, "placeId", following ON public."Dinoz"
 FOR EACH ROW WHEN (OLD.state = 'sacrificed')
 EXECUTE FUNCTION public.require_demon_shop_recovery();
+
+COMMIT;
