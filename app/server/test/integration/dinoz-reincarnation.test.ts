@@ -272,18 +272,23 @@ describe('Dinoz reincarnation', () => {
 		expect(ranking.average).toBe(0);
 	});
 
-	it.each([false, true])('keeps the demon form of a shop Wanwan at level 1 (keepSeed: %s)', async keepSeed => {
+	it.each([false, true])('keeps the form and Demon status of a Wanwan at level 1 (keepSeed: %s)', async keepSeed => {
 		const user = await createTestUser({ name: 'DemonReincarnationOwner', withTutorial: false });
 		await prepareRanking(user.id, 40);
 		const race = raceList[RaceEnum.WANWAN_DEMON];
 		const display = race.swfLetter + '12345678901234';
 		const dinoz = await createTestDinoz({ userId: user.id, raceId: race.raceId, display, level: 40 });
 		await addReincarnationSkill(dinoz.id);
+		await prisma.secret.create({ data: { key: 'itinerant', value: String(PlaceEnum.NOWHERE) } });
+		if (!keepSeed) {
+			await prisma.dinozStatus.create({ data: { dinozId: dinoz.id, statusId: DinozStatusId.DEMON } });
+		}
+		const cookie = await createPlayerSessionCookie(user.id);
 
 		const response = await server.inject({
 			method: 'PUT',
 			url: `/api/dinoz/reincarnate/${dinoz.id}`,
-			headers: { cookie: await createPlayerSessionCookie(user.id) },
+			headers: { cookie },
 			payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
 		});
 
@@ -299,9 +304,19 @@ describe('Dinoz reincarnation', () => {
 			level: 1,
 			placeId: PlaceEnum.DINOVILLE
 		});
-		expect(reincarnated.status.map(status => status.statusId)).toEqual([
+		const expectedStatuses = [
+			DinozStatusId.DEMON,
 			keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION
-		]);
+		];
+		expect(reincarnated.status.map(status => status.statusId).sort()).toEqual(expectedStatuses.sort());
+
+		const fiche = await server.inject({
+			method: 'GET',
+			url: `/api/dinoz/fiche/${dinoz.id}`,
+			headers: { cookie }
+		});
+		expect(fiche.statusCode, fiche.body).toBe(200);
+		expect(fiche.json().status.map((status: { statusId: number }) => status.statusId).sort()).toEqual(expectedStatuses);
 	});
 
 	it('prevents a player from reincarnating another player Dinoz', async () => {

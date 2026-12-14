@@ -78,6 +78,7 @@ export async function resetDinozProgressionTx(
 		if (unlockables.length > 0) await addMultipleUnlockableSkills(unlockables, tx);
 	}
 	for (const status of options.statuses) await addStatusToDinoz(dinoz.id, status, tx);
+	if (race.isDemon) await addStatusToDinoz(dinoz.id, DinozStatusId.DEMON, tx);
 	await updatePoints(dinoz.userId, -dinoz.level, tx);
 	await computeUSkillsForUser(dinoz.userId, tx);
 }
