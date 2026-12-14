@@ -2,11 +2,15 @@ import { Action } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
-import { beforeEach, describe, expect, it } from 'vitest';
+import type { FastifyInstance } from 'fastify';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { contributeToClanActionBatch } from '../../src/Clan/Service/clanAction.service.js';
 import { getAvailableClanActionsForDinoz } from '../../src/Clan/Service/clanActionDinoz.service.js';
+import { ACCESS_TOKEN_COOKIE } from '../../src/config/cookie.js';
 import { prisma } from '../../src/prisma.js';
+import buildServer from '../../src/server.js';
+import { createAccountSessionTx } from '../../src/User/Service/accountSession.service.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -15,6 +19,38 @@ const IRMA = itemList[Item.POTION_IRMA].itemId;
 
 beforeEach(async () => {
 	await cleanDatabase();
+});
+
+describe('Clínica: ruta autenticada de ladrillos x10', () => {
+	let server: FastifyInstance;
+	beforeAll(async () => {
+		server = await buildServer({ startBackgroundJobs: false });
+		await server.ready();
+	});
+	afterAll(async () => {
+		await server.close();
+	});
+
+	it('requiere una sesión y dos solicitudes concurrentes solo gastan el saldo disponible', async () => {
+		const { user, clan, dinoz } = await setup({ potions: 10 });
+		const request = {
+			method: 'POST' as const,
+			url: `/api/clan/${clan.id}/actions/hopita/contribute-batch`,
+			payload: { dinozId: dinoz.id }
+		};
+		expect((await server.inject(request)).statusCode).toBe(401);
+		expect(await state(user.id, clan.id, dinoz.id)).toMatchObject({ progress: 0, potions: 10 });
+
+		const token = await prisma.$transaction(tx => createAccountSessionTx(tx, user.id));
+		const submit = () => server.inject({ ...request, headers: { cookie: `${ACCESS_TOKEN_COOKIE}=${token}` } });
+		const responses = await Promise.all([submit(), submit()]);
+		expect(responses.map(response => response.statusCode).sort()).toEqual([200, 400]);
+		expect(responses.find(response => response.statusCode === 200)?.json()).toMatchObject({
+			contributions: 10,
+			potions: 10
+		});
+		expect(await state(user.id, clan.id, dinoz.id)).toMatchObject({ progress: 10, potions: 0 });
+	});
 });
 
 type TestUser = Awaited<ReturnType<typeof createTestUser>>;
