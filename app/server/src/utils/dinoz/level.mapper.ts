@@ -162,12 +162,10 @@ export const reincarnateDinoz = (
 	seed: string,
 	/** Life a rank egg gave the Dinoz: it stays after the reincarnation. */
 	lifeBonus = 0,
-	/** A Dinoz of rank S or above stays a demon, with its own palette. */
-	keepDemon = false,
 	bonusPoints = 5
 ) => {
 	const fullDisplay = [...display];
-	fullDisplay[1] = keepDemon ? race.swfLetter[1] : '0';
+	fullDisplay[1] = race.isDemon ? race.swfLetter[1] : '0';
 
 	let fire = 0;
 	let water = 0;

@@ -1,4 +1,4 @@
-import { CLAN_EGG_DEMON_RANKS, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
+import { clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
@@ -34,7 +34,6 @@ export async function resetDinozProgressionTx(
 		options.keepSeed,
 		dinoz.seed,
 		clanEggLifeBonus(dinoz.clanEggRank),
-		CLAN_EGG_DEMON_RANKS.some(rank => rank === dinoz.clanEggRank) && race.isDemon,
 		options.bonusPoints
 	);
 	const retainedSkill = options.retainedSkillId === undefined ? undefined : skillList[options.retainedSkillId];

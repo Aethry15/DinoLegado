@@ -272,6 +272,38 @@ describe('Dinoz reincarnation', () => {
 		expect(ranking.average).toBe(0);
 	});
 
+	it.each([false, true])('keeps the demon form of a shop Wanwan at level 1 (keepSeed: %s)', async keepSeed => {
+		const user = await createTestUser({ name: 'DemonReincarnationOwner', withTutorial: false });
+		await prepareRanking(user.id, 40);
+		const race = raceList[RaceEnum.WANWAN_DEMON];
+		const display = race.swfLetter + '12345678901234';
+		const dinoz = await createTestDinoz({ userId: user.id, raceId: race.raceId, display, level: 40 });
+		await addReincarnationSkill(dinoz.id);
+
+		const response = await server.inject({
+			method: 'PUT',
+			url: `/api/dinoz/reincarnate/${dinoz.id}`,
+			headers: { cookie: await createPlayerSessionCookie(user.id) },
+			payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
+		});
+
+		expect(response.statusCode, response.body).toBe(200);
+		const reincarnated = await prisma.dinoz.findUniqueOrThrow({
+			where: { id: dinoz.id },
+			include: { status: true }
+		});
+		expect(reincarnated).toMatchObject({
+			raceId: RaceEnum.WANWAN_DEMON,
+			display,
+			clanEggRank: null,
+			level: 1,
+			placeId: PlaceEnum.DINOVILLE
+		});
+		expect(reincarnated.status.map(status => status.statusId)).toEqual([
+			keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION
+		]);
+	});
+
 	it('prevents a player from reincarnating another player Dinoz', async () => {
 		const owner = await createTestUser({
 			name: 'ReincarnationRealOwner',
