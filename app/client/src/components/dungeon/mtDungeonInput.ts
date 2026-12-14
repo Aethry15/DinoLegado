@@ -11,39 +11,44 @@ const movementKeys = new Map([
 	['d', 'east']
 ] as const);
 
-const interactive = [
+export type MtDungeonKeyDirection = ReturnType<typeof movementKeys.get>;
+
+/**
+ * Controls that keep their own use of the arrow keys (typing, choosing a value, reading a dialog).
+ * Buttons and links are not in the list: after clicking an arrow button of the board the arrow
+ * keys must still move the Dinoz instead of scrolling the page.
+ */
+const keepsArrowKeys = [
 	'input',
 	'textarea',
 	'select',
-	'button',
-	'a[href]',
-	'summary',
 	'[contenteditable]:not([contenteditable="false"])',
 	'dialog',
 	'[role="dialog"]',
 	'[role="alertdialog"]',
-	'[role="button"]',
 	'[role="textbox"]',
 	'[role="combobox"]',
 	'[role="slider"]',
 	'[role="listbox"]',
-	'[role="menu"]',
-	'[tabindex]'
+	'[role="menu"]'
 ].join(',');
 
-export function mtDungeonKeyboardDirection(event: KeyboardEvent) {
-	if (
-		event.defaultPrevented ||
-		event.repeat ||
-		event.isComposing ||
-		event.altKey ||
-		event.ctrlKey ||
-		event.metaKey ||
-		event.shiftKey
-	)
+/** Direction of a movement key, whatever the modifiers: used to know which keys are held. */
+export function mtDungeonKeyDirection(key: string): MtDungeonKeyDirection {
+	return movementKeys.get(key.toLowerCase() as Parameters<typeof movementKeys.get>[0]);
+}
+
+/**
+ * Direction of a key press meant for the board, repeats of a held key included (the page cancels
+ * them so they never scroll it). Undefined for other keys, modified or composing input, and keys
+ * typed in a control that uses them itself.
+ */
+export function mtDungeonKeyboardDirection(event: KeyboardEvent): MtDungeonKeyDirection {
+	if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
 		return undefined;
-	if (event.composedPath().some(target => target instanceof Element && target.closest(interactive))) return undefined;
-	return movementKeys.get(event.key.toLowerCase() as Parameters<typeof movementKeys.get>[0]);
+	if (event.composedPath().some(target => target instanceof Element && target.closest(keepsArrowKeys)))
+		return undefined;
+	return mtDungeonKeyDirection(event.key);
 }
 
 export function preventMtButtonRepeat(event: KeyboardEvent): void {

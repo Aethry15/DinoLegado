@@ -161,9 +161,14 @@ import { useI18n } from 'vue-i18n';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import DZDisclaimer from '../components/utils/DZDisclaimer.vue';
 import { useRoute, useRouter } from 'vue-router';
-import { mtDungeonKeyboardDirection, preventMtButtonRepeat } from '../components/dungeon/mtDungeonInput.js';
+import {
+	mtDungeonKeyboardDirection,
+	mtDungeonKeyDirection,
+	preventMtButtonRepeat
+} from '../components/dungeon/mtDungeonInput.js';
 import { mtDungeonCombatTrigger } from '../components/dungeon/mtDungeonCombatTrigger.js';
 import MtOriginalDungeonCanvas from '../components/dungeon/MtOriginalDungeonCanvas.vue';
+import { MT_DUNGEON_STEP_MS } from '../components/dungeon/mtDungeonWalkable.js';
 import MtDungeonMessageBox from '../components/dungeon/MtDungeonMessageBox.vue';
 import { mtDungeonKeyPickupMessage, mtDungeonLockedDoorMessage } from '../components/dungeon/mtDungeonKeyNames.js';
 import { mtDungeonBoundaryAction } from '../components/dungeon/mtDungeonBoundaryAction.js';
@@ -182,6 +187,7 @@ import { userStore } from '../store/userStore.js';
 import { fightReceiptHash, rememberFightReceipt } from '../utils/fightReceiptRecovery.js';
 import type { DungeonCommand } from '@dinorpg/core/models/dungeon/dungeon.types.js';
 import { shouldShowMtDungeonHealNotice } from '../components/dungeon/mtDungeonHealNotice.js';
+import { mtDungeonStepIsOpen } from '../components/dungeon/mtDungeonWalkable.js';
 
 const { locale, t } = useI18n();
 const route = useRoute();
@@ -207,6 +213,8 @@ const busy = ref(false);
 type MoveDirection = 'north' | 'south' | 'west' | 'east' | 'up' | 'down';
 const moving = ref(false);
 let queuedDirection: MoveDirection | undefined;
+/** Movement keys held down, the last one pressed at the end: holding a key keeps the Dinoz walking. */
+const heldDirections: MoveDirection[] = [];
 const visualMembers = ref<{ id: number; display: string; life: number; fight: boolean; remaining: number }[]>([]);
 const partyActionsLoaded = ref(false);
 const movementTrail = ref<MtTrailPoint[]>([]);
@@ -461,7 +469,11 @@ async function refresh(): Promise<void> {
 		loading.value = false;
 	}
 }
-async function afterMutation(next: MtDungeonPublicSession, discoveryChanged = false): Promise<void> {
+async function afterMutation(
+	next: MtDungeonPublicSession,
+	discoveryChanged = false,
+	reloadParty = true
+): Promise<void> {
 	const latestView = await MtDungeonService.getView(leaderId);
 	if (latestView.revision !== next.revision || latestView.mapId !== next.mapId)
 		throw new DungeonActionError(t('dungeon.sessionOutdated'));
@@ -472,7 +484,7 @@ async function afterMutation(next: MtDungeonPublicSession, discoveryChanged = fa
 	session.value = next;
 	view.value = latestView;
 	encounter.value = latestEncounter;
-	await loadVisualParty();
+	if (reloadParty) await loadVisualParty();
 	if (journalChanged) await loadJournal();
 }
 async function execute(action: () => Promise<void>, allowSuspendedAction = false): Promise<void> {
@@ -510,10 +522,23 @@ async function move(direction: MoveDirection): Promise<void> {
 	if (cannotMove.value || !session.value) return;
 	if ((direction === 'up' || direction === 'down') && !stairDirections.value.includes(direction)) return;
 	if (moving.value) {
+		// Checked when the step in progress ends, from its new position.
 		queuedDirection = direction;
 		return;
 	}
+	const flat = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] } as const;
+	if (direction in flat && view.value) {
+		const [sx, sy] = flat[direction as keyof typeof flat];
+		const here = session.value.position;
+		// A wall: the Dinoz only turns towards it, without a request the server would refuse.
+		if (!mtDungeonStepIsOpen(view.value.scene, here.x + sx, here.y + sy)) {
+			if (direction === 'west') facingRight.value = false;
+			if (direction === 'east') facingRight.value = true;
+			return;
+		}
+	}
 	moving.value = true;
+	const startedAt = performance.now();
 	let canContinue = false;
 	await execute(async () => {
 		const previous = session.value!;
@@ -536,7 +561,8 @@ async function move(direction: MoveDirection): Promise<void> {
 		if (result.blockedDoor === 'missing-key') {
 			pickupIcon.value = null;
 			// Consume the revision, but do not animate a fake movement.
-			await afterMutation(result.session);
+			await afterMutation(result.session, false, false);
+			heldDirections.length = 0;
 			pickupMessage.value = Number.isInteger(result.requiredKey)
 				? mtDungeonLockedDoorMessage(leaderId, result.session.mapId, result.requiredKey!, t)
 				: t('dungeon.missingDoorKey');
@@ -550,7 +576,9 @@ async function move(direction: MoveDirection): Promise<void> {
 			asTrailPoint(result.session),
 			Math.max(0, visualMembers.value.length - 1)
 		);
-		await afterMutation(result.session);
+		// A plain step changes no Dinoz sheet: only a pending encounter or a new stage re-reads the party.
+		const stageChanged = previous.mapId !== result.session.mapId || previous.position.l !== result.session.position.l;
+		await afterMutation(result.session, false, !!result.session.pending || stageChanged);
 		const collectedKeys = result.session.keyIds.filter(id => !previous.keyIds.includes(id));
 		if (collectedKeys.length > 0) {
 			pickupIcon.value = 'key';
@@ -590,8 +618,13 @@ async function move(direction: MoveDirection): Promise<void> {
 			previous.position.l === result.session.position.l &&
 			!result.session.pending;
 	});
+	// Chain the next step once this one is drawn (MT_DUNGEON_STEP_MS), so a fast server
+	// never makes the Dinoz jump cells and a held key gives one steady walk.
+	const wait = MT_DUNGEON_STEP_MS - (performance.now() - startedAt);
+	if (canContinue && wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
 	moving.value = false;
-	const next = queuedDirection;
+	// A key pressed during the step goes first; otherwise a key still held keeps the Dinoz walking.
+	const next = queuedDirection ?? heldDirections.at(-1);
 	queuedDirection = undefined;
 	if (canContinue && next) void move(next);
 }
@@ -688,11 +721,24 @@ function evacuateDefeated(): void {
 	}, true);
 }
 function onKeyDown(event: KeyboardEvent): void {
-	if (cannotMove.value) return;
 	const direction = mtDungeonKeyboardDirection(event);
-	if (!direction) return;
+	if (!direction || !view.value) return;
+	// While the board is shown its keys never scroll the page: not even repeats or a key pressed
+	// while the Dinoz cannot move (step in progress, message open).
 	event.preventDefault();
+	const index = heldDirections.indexOf(direction);
+	if (index >= 0) heldDirections.splice(index, 1);
+	heldDirections.push(direction);
+	if (event.repeat || cannotMove.value) return;
 	void move(direction);
+}
+function onKeyUp(event: KeyboardEvent): void {
+	const direction = mtDungeonKeyDirection(event.key);
+	const index = direction ? heldDirections.indexOf(direction) : -1;
+	if (index >= 0) heldDirections.splice(index, 1);
+}
+function releaseHeldKeys(): void {
+	heldDirections.length = 0;
 }
 async function loadIntroduction(): Promise<void> {
 	if (!session.value) return;
@@ -727,6 +773,8 @@ watch(language, async (requested, _, onCleanup) => {
 
 onMounted(() => {
 	window.addEventListener('keydown', onKeyDown);
+	window.addEventListener('keyup', onKeyUp);
+	window.addEventListener('blur', releaseHeldKeys);
 	void (async () => {
 		await refresh();
 		await loadIntroduction();
@@ -740,7 +788,10 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
 	queuedDirection = undefined;
+	releaseHeldKeys();
 	window.removeEventListener('keydown', onKeyDown);
+	window.removeEventListener('keyup', onKeyUp);
+	window.removeEventListener('blur', releaseHeldKeys);
 });
 </script>
 
@@ -873,7 +924,8 @@ onBeforeUnmount(() => {
 .mt-test__viewport {
 	position: relative;
 	container-type: inline-size;
-	width: 100%;
+	/* The original djview.swf stage is 360x360 px (plus this 5px frame): shown at that size, never stretched. */
+	width: min(370px, 100%);
 	max-width: 100%;
 	min-width: 0;
 	box-sizing: border-box;

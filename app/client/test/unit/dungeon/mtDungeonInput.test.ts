@@ -1,6 +1,10 @@
 import { afterEach, expect, it } from 'vitest';
 
-import { mtDungeonKeyboardDirection, preventMtButtonRepeat } from '../../../src/components/dungeon/mtDungeonInput.js';
+import {
+	mtDungeonKeyboardDirection,
+	mtDungeonKeyDirection,
+	preventMtButtonRepeat
+} from '../../../src/components/dungeon/mtDungeonInput.js';
 
 afterEach(() => document.body.replaceChildren());
 
@@ -34,22 +38,40 @@ it.each([
 	expect(from(document.body, key!)).toBe(expected);
 });
 
-it.each(['input', 'button', 'a', '[contenteditable]', '[role=slider]', '[role=dialog]'])(
-	'does not intercept movement keys within %s controls',
+const fixture =
+	'<input><textarea></textarea><select></select><button><span></span></button><a href="#fixture"></a><div contenteditable></div><div role="slider"></div><div role="dialog"><span></span></div>';
+
+it.each(['input', 'textarea', 'select', '[contenteditable]', '[role=slider]', '[role=dialog]'])(
+	'leaves the movement keys to %s controls',
 	selector => {
-		document.body.innerHTML =
-			'<input><button><span></span></button><a href="#fixture"></a><div contenteditable></div><div role="slider"></div><div role="dialog"><span></span></div>';
+		document.body.innerHTML = fixture;
 		const el = document.querySelector(selector)!;
 		expect(from(el.firstElementChild ?? el, 'ArrowLeft')).toBeUndefined();
 	}
 );
 
-it.each([{ repeat: true }, { isComposing: true }, { ctrlKey: true }, { shiftKey: true }])(
-	'ignores repeating, composing or modified movement',
+it.each(['button', 'a'])('keeps moving after a click on a %s (it never scrolls the page)', selector => {
+	document.body.innerHTML = fixture;
+	const el = document.querySelector(selector)!;
+	expect(from(el.firstElementChild ?? el, 'ArrowLeft')).toBe('west');
+});
+
+it('reports the repeats of a held key, so the page can cancel their scrolling', () => {
+	expect(from(document.body, 'ArrowDown', { repeat: true })).toBe('south');
+});
+
+it.each([{ isComposing: true }, { ctrlKey: true }, { shiftKey: true }])(
+	'ignores composing or modified movement',
 	init => {
 		expect(from(document.body, 'ArrowLeft', init)).toBeUndefined();
 	}
 );
+
+it('names the direction of a released key whatever its case', () => {
+	expect(mtDungeonKeyDirection('ArrowUp')).toBe('north');
+	expect(mtDungeonKeyDirection('D')).toBe('east');
+	expect(mtDungeonKeyDirection('Enter')).toBeUndefined();
+});
 
 it('cancels only repeated native button activation', () => {
 	const button = document.createElement('button');
