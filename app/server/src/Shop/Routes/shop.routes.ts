@@ -9,7 +9,12 @@ import {
 } from '../Schema/shop.schema.js';
 import { buyDinoz } from '../Service/buyDinoz.service.js';
 import { buyItemHandler } from '../Service/buyItems.service.js';
-import { getDemonShop, invokeDemon, recoverDinozForTickets, sellDinozForTickets } from '../Service/demonShop.service.js';
+import {
+	getDemonShop,
+	invokeDemon,
+	recoverDinozForTickets,
+	sellDinozForTickets
+} from '../Service/demonShop.service.js';
 import { getDinozFromDinozShop } from '../Service/getDinozFromDinozShop.service.js';
 import { getIngredientsFromItinerantShop } from '../Service/getIngredientsFromItinerantShop.service.js';
 import { getItemsFromShopHandler } from '../Service/getItemsFromShop.service.js';

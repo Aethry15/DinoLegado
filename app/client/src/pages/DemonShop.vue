@@ -48,11 +48,7 @@
 							{{ $t('demonShop.invoke') }}
 						</DZButton>
 					</div>
-					<div
-						:id="`demon-details-${offer.id}`"
-						v-show="expandedOfferId === offer.id"
-						class="offer-skill-details"
-					>
+					<div :id="`demon-details-${offer.id}`" v-show="expandedOfferId === offer.id" class="offer-skill-details">
 						<DZTable class="demon-skills-table" :aria-label="$t('demonShop.attacks')">
 							<tr>
 								<th scope="col">{{ $t('dinozPage.details.th.comp') }}</th>
@@ -92,7 +88,11 @@
 					<li v-for="candidate in inventory.saleCandidates" :key="candidate.id">
 						<span>{{ candidate.name }} — {{ $t('demonShop.level', { level: candidate.level }) }}</span>
 						<strong>{{ $t('demonShop.tickets', { count: $n(candidate.tickets) }) }}</strong>
-						<DZButton size="small" :disabled="busy || inventory.tickets + candidate.tickets > ticketCap" @click="sell(candidate)">
+						<DZButton
+							size="small"
+							:disabled="busy || inventory.tickets + candidate.tickets > ticketCap"
+							@click="sell(candidate)"
+						>
 							{{ t('demonSale.sell') }}
 						</DZButton>
 					</li>
@@ -121,7 +121,12 @@ import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { ElementNames, ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { skillList, type Skill } from '@dinorpg/core/models/skills/skillList.js';
-import type { DemonSaleCandidate, DemonSaleReceipt, DemonShopInventory, DemonShopOffer } from '@dinorpg/core/models/shop/demonShop.js';
+import type {
+	DemonSaleCandidate,
+	DemonSaleReceipt,
+	DemonShopInventory,
+	DemonShopOffer
+} from '@dinorpg/core/models/shop/demonShop.js';
 import { isAxiosError } from 'axios';
 import { defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -152,9 +157,12 @@ const busy = ref(false);
 const error = ref('');
 
 function getOfferSkills(offer: DemonShopOffer) {
-	return offer.skillIds.map(id => skillList[id as Skill]).sort(
-		(first, second) => Number(first.element.includes(ElementType.VOID)) - Number(second.element.includes(ElementType.VOID))
-	);
+	return offer.skillIds
+		.map(id => skillList[id as Skill])
+		.sort(
+			(first, second) =>
+				Number(first.element.includes(ElementType.VOID)) - Number(second.element.includes(ElementType.VOID))
+		);
 }
 
 function showError(cause: unknown) {
@@ -222,7 +230,10 @@ async function exchangeDinoz(action: () => Promise<unknown>, message: string, id
 	saleNotice.value = '';
 	try {
 		const accepted = await confirm({
-			message, header: t('demonSale.heading'), acceptLabel: t('popup.accept'), rejectLabel: t('popup.reject')
+			message,
+			header: t('demonSale.heading'),
+			acceptLabel: t('popup.accept'),
+			rejectLabel: t('popup.reject')
 		});
 		if (!accepted || Number(route.params.id) !== id) return;
 		await action();
@@ -242,7 +253,8 @@ async function sell(candidate: DemonSaleCandidate) {
 	const id = Number(route.params.id);
 	await exchangeDinoz(
 		() => ShopService.sellDinozForTickets(id, candidate.id, candidate.version),
-		t('demonSale.confirmSale', { name: candidate.name, count: candidate.tickets }), id
+		t('demonSale.confirmSale', { name: candidate.name, count: candidate.tickets }),
+		id
 	);
 }
 
@@ -250,7 +262,8 @@ async function recover(receipt: DemonSaleReceipt) {
 	const id = Number(route.params.id);
 	await exchangeDinoz(
 		() => ShopService.recoverDinozForTickets(id, receipt.id),
-		t('demonSale.confirmRecover', { name: receipt.name, count: receipt.tickets }), id
+		t('demonSale.confirmRecover', { name: receipt.name, count: receipt.tickets }),
+		id
 	);
 }
 

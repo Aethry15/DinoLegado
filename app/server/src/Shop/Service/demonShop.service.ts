@@ -5,15 +5,15 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
-import { demonTicketValue } from '@dinorpg/core/models/shop/demonTicketValues.js';
 import type { DemonShopInventory } from '@dinorpg/core/models/shop/demonShop.js';
+import { demonTicketValue } from '@dinorpg/core/models/shop/demonTicketValues.js';
 import { uSkillsToPlayerFieldMap } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { type Dinoz, DinozState, GameLogType, type Prisma } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
-import { getActiveDinozCount, getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
 import { addMultipleUnlockableSkills } from '../../Dinoz/Controller/addMultipleSkill.controller.js';
+import { getActiveDinozCount, getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { computeUSkillsForUser } from '../../Level/Controller/applySkillEffect.controller.js';
@@ -103,7 +103,7 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 			});
 			offers = await findOffers();
 		}
-		const invokedIds = offers.flatMap(offer => offer.invokedDinozId === null ? [] : [offer.invokedDinozId]);
+		const invokedIds = offers.flatMap(offer => (offer.invokedDinozId === null ? [] : [offer.invokedDinozId]));
 		const dinoz = await tx.dinoz.findMany({
 			where: { userId, id: { in: invokedIds } },
 			select: {
@@ -129,22 +129,24 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 				const { stats, skillIds } = purchased
 					? { stats: purchased, skillIds: purchased.skills.map(skill => skill.skillId) }
 					: createDemonStartingProfile(definition, display);
-				return [{
-					id,
-					raceId,
-					display,
-					price,
-					invoked: invokedDinozId !== null,
-					level: stats.level,
-					elements: {
-						fire: stats.nbrUpFire,
-						wood: stats.nbrUpWood,
-						water: stats.nbrUpWater,
-						lightning: stats.nbrUpLightning,
-						air: stats.nbrUpAir
-					},
-					skillIds: invokedDinozId === null || purchased ? skillIds : []
-				}];
+				return [
+					{
+						id,
+						raceId,
+						display,
+						price,
+						invoked: invokedDinozId !== null,
+						level: stats.level,
+						elements: {
+							fire: stats.nbrUpFire,
+							wood: stats.nbrUpWood,
+							water: stats.nbrUpWater,
+							lightning: stats.nbrUpLightning,
+							air: stats.nbrUpAir
+						},
+						skillIds: invokedDinozId === null || purchased ? skillIds : []
+					}
+				];
 			})
 		};
 	});
@@ -174,17 +176,25 @@ export async function invokeDemon(userId: string, dinozId: number, offerId: numb
 		const race = raceList[offer.raceId as RaceEnum];
 		const profile = createDemonStartingProfile(definition, offer.display);
 		const created = await registerPurchasedDinoz(
-			tx, userId, race, offer.display, { ...profile.stats, placeId: shopPlace }, profile.skillIds
+			tx,
+			userId,
+			race,
+			offer.display,
+			{ ...profile.stats, placeId: shopPlace },
+			profile.skillIds
 		);
 		if (profile.unlockableSkillIds.length) {
 			await addMultipleUnlockableSkills(
-				profile.unlockableSkillIds.map(skillId => ({ skillId, dinozId: created.id })), tx
+				profile.unlockableSkillIds.map(skillId => ({ skillId, dinozId: created.id })),
+				tx
 			);
 		}
-		const accountSkills = Object.fromEntries(profile.learnedSkillIds.flatMap(skillId => {
-			const field = uSkillsToPlayerFieldMap.get(skillId);
-			return field ? [[field, true]] : [];
-		}));
+		const accountSkills = Object.fromEntries(
+			profile.learnedSkillIds.flatMap(skillId => {
+				const field = uSkillsToPlayerFieldMap.get(skillId);
+				return field ? [[field, true]] : [];
+			})
+		);
 		if (Object.keys(accountSkills).length) await tx.user.update({ where: { id: userId }, data: accountSkills });
 		await discoverUserSkillsTx(tx, { userId, skillIds: profile.learnedSkillIds });
 		await tx.demonShopOffer.update({ where: { id: offer.id }, data: { invokedDinozId: created.id } });
@@ -247,12 +257,24 @@ async function getSaleInventory(tx: Prisma.TransactionClient, userId: string, vi
 	return {
 		saleCandidates: candidates.flatMap(dinoz => {
 			const tickets = demonTicketValue(dinoz.level);
-			return tickets === undefined ? [] : [{
-				id: dinoz.id, name: dinoz.name, level: dinoz.level, tickets, version: dinoz.updatedDate.toISOString()
-			}];
+			return tickets === undefined
+				? []
+				: [
+						{
+							id: dinoz.id,
+							name: dinoz.name,
+							level: dinoz.level,
+							tickets,
+							version: dinoz.updatedDate.toISOString()
+						}
+					];
 		}),
 		soldDinoz: sales.map(sale => ({
-			id: sale.id, dinozId: sale.dinozId, name: sale.dinoz.name, level: sale.level, tickets: sale.tickets
+			id: sale.id,
+			dinozId: sale.dinozId,
+			name: sale.dinoz.name,
+			level: sale.level,
+			tickets: sale.tickets
 		})),
 		refreshAvailable: refresh === null
 	};
@@ -291,7 +313,8 @@ export async function sellDinozForTickets(userId: string, visitorId: number, tar
 		});
 		const credited = await tx.userItems.updateMany({
 			where: {
-				userId, itemId: Item.DEMON_TICKET,
+				userId,
+				itemId: Item.DEMON_TICKET,
 				quantity: { lte: itemList[Item.DEMON_TICKET].maxQuantity - tickets }
 			},
 			data: { quantity: { increment: tickets } }
@@ -306,7 +329,7 @@ export async function sellDinozForTickets(userId: string, visitorId: number, tar
 		await adjustRanking(tx, userId, target.level, -1);
 		await computeUSkillsForUser(userId, tx);
 		const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { leader: true, messie: true } });
-		if (await getActiveDinozCount(userId, tx) > getUserMaxDinoz(user)) {
+		if ((await getActiveDinozCount(userId, tx)) > getUserMaxDinoz(user)) {
 			throw new ExpectedError('tooManyActiveDinoz', { statusCode: 409 });
 		}
 		const claimed = await tx.demonShopDailyRefresh.createMany({
@@ -314,9 +337,10 @@ export async function sellDinozForTickets(userId: string, visitorId: number, tar
 			skipDuplicates: true
 		});
 		// Purchased slots/receipts survive. Only available offers are replenished.
-		if (claimed.count === 1) await tx.demonShopOffer.deleteMany({
-			where: { userId, day: day.date, invokedDinozId: null }
-		});
+		if (claimed.count === 1)
+			await tx.demonShopOffer.deleteMany({
+				where: { userId, day: day.date, invokedDinozId: null }
+			});
 		return { tickets, refreshed: claimed.count === 1 };
 	});
 }

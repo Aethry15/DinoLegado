@@ -74,6 +74,7 @@ export async function useItemUnlocked(
 	if (dinoz.user.id !== authed.id) {
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't belong to player.`, { statusCode: 403 });
 	}
+	if (dinoz.state === DinozState.sacrificed) throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	if (dinoz.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}

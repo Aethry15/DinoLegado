@@ -17,7 +17,17 @@ describe('DinoLegado demon ticket valuation', () => {
 		}
 	});
 	it('preserves documented anchors and identifies design estimates', () => {
-		for (const [level, value] of [[1, 1], [10, 14], [30, 120], [50, 608], [54, 830], [60, 1320], [64, 1795], [70, 2842], [80, 6113]]) {
+		for (const [level, value] of [
+			[1, 1],
+			[10, 14],
+			[30, 120],
+			[50, 608],
+			[54, 830],
+			[60, 1320],
+			[64, 1795],
+			[70, 2842],
+			[80, 6113]
+		]) {
 			expect(demonTicketValue(level)).toBe(value);
 		}
 		expect(DEMON_TICKET_ESTIMATED_LEVELS).toHaveLength(19);

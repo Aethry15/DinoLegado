@@ -9,8 +9,8 @@ import { getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
 import { GameLogType } from '../../../../prisma/index.js';
-import gameConfig from '../../config/game.config.js';
 import { assertCanLevelUpInChampionship } from '../../Clan/Service/clanBattle.service.js';
+import gameConfig from '../../config/game.config.js';
 import { addMultipleUnlockableSkills } from '../../Dinoz/Controller/addMultipleSkill.controller.js';
 import { addSkillToDinoz } from '../../Dinoz/Controller/addSkillToDinoz.controller.js';
 import { getFollowingDinoz } from '../../Dinoz/Controller/getFollowingDinoz.controller.js';
@@ -61,6 +61,7 @@ export async function learnSkillUnlocked(req: LearnSkillReq, _reply: FastifyRepl
 	if (!dinozSkills.user || dinozSkills.user.id !== authed.id) {
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't belong to player ${authed.id}`, { statusCode: 403 });
 	}
+	if (dinozSkills.state === 'sacrificed') throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	// --- Tournament / canLevelUp ---
 	let canLevelUp = false;
 	const tournament = await TournamentManager.getCurrentTournamentState(prisma);
@@ -194,6 +195,7 @@ export async function addSkillToDinozWithEffects(params: {
 	if (!dinozSkills.user || dinozSkills.user.id !== userId) {
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't belong to player ${userId}`, { statusCode: 403 });
 	}
+	if (dinozSkills.state === 'sacrificed') throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	const alreadyHasSkill = dinozSkills.skills.some(ds => ds.skillId === skillId);
 	if (alreadyHasSkill) {
 		throw new ExpectedError(`Dinoz ${dinozId} already has skill ${skillId}`, { statusCode: 400 });

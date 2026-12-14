@@ -197,6 +197,7 @@ export async function assertDialogAvailability(
 	now?: Date
 ) {
 	const dinoz = await tx.dinoz.findUnique({ where: { id: dinozId }, select: { state: true } });
+	if (dinoz?.state === DinozState.sacrificed) throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	if (dinoz?.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}

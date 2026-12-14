@@ -63,6 +63,7 @@ export async function getLearnableAndUnlockableSkills(
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't belong to player ${authed.id}`, { statusCode: 403 });
 	}
 
+	if (dinozSkills.state === 'sacrificed') throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	if (dinozSkills.canRename) {
 		throw new ExpectedError(`Dinoz has to be named.`, { statusCode: 400 });
 	}

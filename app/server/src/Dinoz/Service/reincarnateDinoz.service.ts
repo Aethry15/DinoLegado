@@ -66,6 +66,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	}
 	await assertNoDemyomCurseTx(tx, authed.id, 'reincarnate', dinozId);
 	const currentState = await tx.dinoz.findUnique({ where: { id: dinozId }, select: { state: true } });
+	if (currentState?.state === DinozState.sacrificed) throw new ExpectedError('invalidDinozState', { statusCode: 409 });
 	if (currentState?.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}
