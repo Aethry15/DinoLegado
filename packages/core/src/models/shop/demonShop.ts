@@ -21,4 +21,16 @@ export interface DemonShopInventory {
 	day: string;
 	tickets: number;
 	offers: DemonShopOffer[];
+	sacrifice: DemonShopTrade | null;
+	sacrificed: DemonShopTrade[];
 }
+
+export interface DemonShopTrade {
+	id: number;
+	name: string;
+	level: number;
+	price: number;
+	version: number;
+}
+
+export type DemonShopRecovery = Pick<DemonShopInventory, 'tickets' | 'sacrificed'>;

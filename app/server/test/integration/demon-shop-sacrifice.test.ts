@@ -1,0 +1,158 @@
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
+import { Item } from '@dinorpg/core/models/items/itemList.js';
+import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
+import type { DemonShopInventory, DemonShopRecovery } from '@dinorpg/core/models/shop/demonShop.js';
+import type { FastifyInstance } from 'fastify';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+
+import gameConfig from '../../src/config/game.config.js';
+import { prisma } from '../../src/prisma.js';
+import buildServer from '../../src/server.js';
+import { cleanDatabase } from '../helpers/database.js';
+import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
+import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
+
+let server: FastifyInstance;
+const activeFeatures = [...gameConfig.world.activeFeatures];
+const walletKey = (userId: string) => ({ itemId_userId: { userId, itemId: Item.DEMON_TICKET } });
+const quote = (version: number, price = 14) => ({ version, price });
+
+beforeAll(async () => {
+	gameConfig.world.activeFeatures = [...new Set([...activeFeatures, 'katatombs', 'demonShop'])];
+	server = await buildServer({ startBackgroundJobs: false });
+	await server.ready();
+});
+
+beforeEach(async () => {
+	await cleanDatabase();
+	await prisma.demonShopProfile.upsert({
+		where: { raceId: RaceEnum.GORILLOZ_DEMON },
+		update: { enabled: true },
+		create: {
+			raceId: RaceEnum.GORILLOZ_DEMON,
+			enabled: true,
+			price: 700,
+			fire: 1,
+			wood: 8,
+			water: 1,
+			lightning: 1,
+			air: 0,
+			racialSkillIds: [61111],
+			skillRolls: []
+		}
+	});
+});
+
+afterAll(async () => {
+	gameConfig.world.activeFeatures = activeFeatures;
+	await server.close();
+});
+
+async function fixture(level = 10, quantity = 0) {
+	const user = await createTestUser();
+	const dinoz = await createTestDinoz({ userId: user.id, level, placeId: PlaceEnum.CIMETIERE });
+	await prisma.userRewards.create({ data: { userId: user.id, rewardId: Reward.DEMON } });
+	await prisma.userItems.create({ data: { userId: user.id, itemId: Item.DEMON_TICKET, quantity } });
+	const cookie = await createFixturePlayerSession(user.id);
+	const url = '/api/shop/demon/' + dinoz.id;
+	return {
+		user,
+		dinoz,
+		cookie,
+		url,
+		read: () => server.inject({ method: 'GET', url, headers: { cookie } }),
+		action: (action: 'sacrifice' | 'recover', payload: ReturnType<typeof quote>) =>
+			server.inject({ method: 'POST', url: url + '/' + action, headers: { cookie }, payload }),
+		list: () => server.inject({ method: 'GET', url: '/api/shop/demon/sacrificed', headers: { cookie } })
+	};
+}
+
+describe('Demon shop sacrifices', () => {
+	it('pays once for concurrent confirmations and rotates only the first time for each Dinoz', async () => {
+		const player = await fixture();
+		const anchor = await createTestDinoz({ userId: player.user.id, placeId: PlaceEnum.CIMETIERE });
+		const before = (await player.read()).json<DemonShopInventory>();
+		expect(before.offers).toHaveLength(6);
+		expect(before.sacrifice?.price).toBe(14);
+		const purchased = before.offers[0];
+		await prisma.demonShopOffer.update({
+			where: { id: purchased.id },
+			data: { invokedDinozId: anchor.id }
+		});
+		const receipts = await Promise.all([player.action('sacrifice', quote(0)), player.action('sacrifice', quote(0))]);
+		expect(receipts.filter(response => response.statusCode === 200)).toHaveLength(1);
+		expect((await prisma.userItems.findUniqueOrThrow({ where: walletKey(player.user.id) })).quantity).toBe(14);
+		const after = await server.inject({
+			method: 'GET',
+			url: '/api/shop/demon/' + anchor.id,
+			headers: { cookie: player.cookie }
+		});
+		expect(after.statusCode).toBe(200);
+		const refreshed = after.json<DemonShopInventory>();
+		expect(refreshed.offers).toHaveLength(6);
+		expect(
+			refreshed.offers.filter(offer => before.offers.some(old => old.id === offer.id)).map(offer => offer.id)
+		).toEqual([purchased.id]);
+		expect(refreshed.offers.find(offer => offer.id === purchased.id)?.invoked).toBe(true);
+		const expired = await server.inject({
+			method: 'POST',
+			url: '/api/shop/demon/' + anchor.id + '/buy/' + before.offers[1].id,
+			headers: { cookie: player.cookie }
+		});
+		expect(expired.statusCode).toBe(409);
+		expect((await player.action('recover', quote(1))).statusCode).toBe(200);
+		expect((await player.action('sacrifice', quote(0))).statusCode).toBe(409);
+		expect((await player.action('sacrifice', quote(2))).statusCode).toBe(200);
+		expect((await player.action('recover', quote(1))).statusCode).toBe(409);
+		const noRefresh = await server.inject({
+			method: 'GET',
+			url: '/api/shop/demon/' + anchor.id,
+			headers: { cookie: player.cookie }
+		});
+		expect(noRefresh.json<DemonShopInventory>().offers.map(offer => offer.id)).toEqual(
+			refreshed.offers.map(offer => offer.id)
+		);
+	});
+
+	it('recovers the last Dinoz for the exact amount and preserves its skills and progress', async () => {
+		const player = await fixture();
+		expect((await player.action('sacrifice', quote(0))).statusCode).toBe(200);
+		expect((await player.list()).json<DemonShopRecovery>()).toMatchObject({
+			tickets: 14,
+			sacrificed: [{ id: player.dinoz.id, price: 14 }]
+		});
+		const otherPlayer = await fixture();
+		const unauthorized = await server.inject({
+			method: 'POST',
+			url: player.url + '/recover',
+			headers: { cookie: otherPlayer.cookie },
+			payload: quote(1)
+		});
+		expect(unauthorized.statusCode).toBe(409);
+		await expect(prisma.dinoz.update({ where: { id: player.dinoz.id }, data: { state: null } })).rejects.toThrow();
+		expect((await player.action('recover', quote(1, 13))).statusCode).toBe(409);
+		expect((await player.action('recover', quote(1))).statusCode).toBe(200);
+		expect((await player.list()).json<DemonShopRecovery>()).toEqual({ tickets: 0, sacrificed: [] });
+		expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: player.dinoz.id } })).toMatchObject({
+			id: player.dinoz.id,
+			state: null,
+			level: player.dinoz.level,
+			life: player.dinoz.life,
+			placeId: player.dinoz.placeId,
+			experience: player.dinoz.experience,
+			seed: player.dinoz.seed
+		});
+	});
+
+	it('rejects a sale that exceeds the ticket cap or has no verified price', async () => {
+		const full = await fixture(10, 7990);
+		const missing = await fixture(71);
+		expect((await full.action('sacrifice', quote(0))).statusCode).toBe(400);
+		expect((await missing.action('sacrifice', quote(0))).statusCode).toBe(400);
+		expect((await prisma.userItems.findUniqueOrThrow({ where: walletKey(full.user.id) })).quantity).toBe(7990);
+		expect(await prisma.demonShopSacrifice.count()).toBe(0);
+		expect(await prisma.dinoz.count({ where: { state: 'sacrificed' } })).toBe(0);
+	});
+});

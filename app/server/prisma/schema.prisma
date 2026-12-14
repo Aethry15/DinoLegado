@@ -113,6 +113,7 @@ model Dinoz {
   clinicTreatments   ClinicTreatment[]
   surgery            DinozSurgery?
   clanBattles        ClanBattleDinoz[]
+  demonSacrifice     DemonShopSacrifice?
 
   @@index([userId])
   @@index([leaderId])
@@ -1337,13 +1338,21 @@ model DemonShopOffer {
   userId String @db.Uuid
   day DateTime @db.Date
   slot Int @db.SmallInt
+  generation Int @default(0)
   raceId Int
   display String
   price Int
   invokedDinozId Int?
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, day, slot])
+  @@unique([userId, day, slot, generation])
+}
+
+model DemonShopSacrifice {
+  dinozId Int @id
+  price Int
+  version Int
+  dinoz Dinoz @relation(fields: [dinozId], references: [id], onDelete: Cascade)
 }
 
 model UserDinozShop {

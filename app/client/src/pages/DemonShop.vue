@@ -3,85 +3,119 @@
 		<TitleHeader :title="$t('action.name.demon_shop')" :header="$t('action.name.demon_shop')" />
 		<section v-if="inventory" class="demon-shop">
 			<header>
-				<p>{{ $t('demonShop.description') }}</p>
+				<p v-if="!recoveryOnly">{{ $t('demonShop.description') }}</p>
 				<p class="balance">
 					<img :src="ticketIcon" alt="" width="24" height="24" />
 					<strong>{{ $t('demonShop.tickets', { count: $n(inventory.tickets) }) }}</strong>
 				</p>
 			</header>
+			<nav v-if="!recoveryOnly" class="shop-tabs" :aria-label="$t('action.name.demon_shop')">
+				<DZButton size="small" :aria-pressed="!showSacrificed" @click="showSacrificed = false">
+					{{ $t('demonShop.offersTab') }}
+				</DZButton>
+				<DZButton size="small" :aria-pressed="showSacrificed" @click="showSacrificed = true">
+					{{ $t('demonShop.sacrificedTab') }}
+				</DZButton>
+			</nav>
+			<p v-else-if="cemeteryDino">
+				<RouterLink :to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }">
+					{{ $t('demonShop.offersTab') }}
+				</RouterLink>
+			</p>
 			<p v-if="error" role="alert">{{ $t(error) }}</p>
+			<p v-if="tradeStatus" role="status">{{ $t(tradeStatus) }}</p>
 			<p v-if="invokedId !== null" role="status">
 				{{ $t('demonShop.success') }}
 				<RouterLink v-if="store.getDinoz(invokedId)" :to="{ name: 'DinozPage', params: { id: invokedId } }">
 					{{ $t('demonShop.openDino') }}
 				</RouterLink>
 			</p>
-			<ul class="offers">
-				<li v-for="offer in inventory.offers" :key="offer.id" class="offer-row">
-					<div class="offer-portrait">
-						<DinozAnimation :display="offer.display" :life="1" />
-					</div>
-					<div class="offer-details">
-						<h2>
-							{{ $t(`race.name.${raceList[offer.raceId].name}`) }}
-							<span class="offer-level">{{ $t('demonShop.level', { level: offer.level }) }}</span>
-						</h2>
-						<Elements v-bind="offer.elements" />
-					</div>
-					<div class="offer-buy">
-						<span class="price">
-							<img :src="ticketIcon" alt="" width="18" height="18" />
-							{{ $t('demonShop.tickets', { count: $n(offer.price) }) }}
-						</span>
-						<DZButton
-							v-if="offer.skillIds.length"
-							size="small"
-							:aria-expanded="expandedOfferId === offer.id"
-							:aria-controls="`demon-details-${offer.id}`"
-							@click="expandedOfferId = expandedOfferId === offer.id ? null : offer.id"
-						>
-							{{ $t(expandedOfferId === offer.id ? 'demonShop.hideDetails' : 'demonShop.details') }}
+			<div v-if="showSacrificed">
+				<h2>{{ $t('demonShop.sacrificedTab') }}</h2>
+				<p v-if="!inventory.sacrificed.length">{{ $t('demonShop.noSacrificed') }}</p>
+				<ul v-else class="offers">
+					<li v-for="dino in inventory.sacrificed" :key="dino.id" class="trade-row">
+						<span>{{ dino.name }} · {{ $t('demonShop.level', { level: dino.level }) }}</span>
+						<span>{{ $t('demonShop.tickets', { count: $n(dino.price) }) }}</span>
+						<DZButton size="small" :disabled="busy || inventory.tickets < dino.price" @click="trade(dino, true)">
+							{{ $t('demonShop.recover') }}
 						</DZButton>
-						<span v-if="offer.invoked">{{ $t('demonShop.invoked') }}</span>
-						<DZButton v-else size="small" :disabled="busy || inventory.tickets < offer.price" @click="buy(offer)">
-							{{ $t('demonShop.invoke') }}
-						</DZButton>
-					</div>
-					<div
-						:id="`demon-details-${offer.id}`"
-						v-show="expandedOfferId === offer.id"
-						class="offer-skill-details"
-					>
-						<DZTable class="demon-skills-table" :aria-label="$t('demonShop.attacks')">
-							<tr>
-								<th scope="col">{{ $t('dinozPage.details.th.comp') }}</th>
-								<th scope="col" class="skill-type">{{ $t('common.type') }}</th>
-							</tr>
-							<tr v-for="skill in getOfferSkills(offer)" :key="skill.id">
-								<td>
-									<details>
-										<summary class="skill-label">
-											<img
-												v-for="element in skill.element"
-												:key="element"
-												:src="getImgURL('elements', `elem_${ElementNames[element]}`)"
-												alt=""
-												width="20"
-												height="20"
-											/>
-											{{ $t(`skill.name.${skill.name}`) }}
-										</summary>
-										<p class="skill-description" v-html="formatText($t(`skill.description.${skill.name}`))" />
-									</details>
-								</td>
-								<td class="skill-type" :title="$t(`dinozPage.details.type.name.${skill.type}`)">
-									{{ skill.type }}
-								</td>
-							</tr>
-						</DZTable>
-					</div>
-				</li>
-			</ul>
+					</li>
+				</ul>
+			</div>
+			<div v-else>
+				<p v-if="inventory.sacrifice" class="trade-row">
+					<span>{{
+						$t('demonShop.saleQuote', { name: inventory.sacrifice.name, count: $n(inventory.sacrifice.price) })
+					}}</span>
+					<DZButton size="small" :disabled="busy" @click="trade(inventory.sacrifice, false)">
+						{{ $t('demonShop.sacrifice') }}
+					</DZButton>
+				</p>
+				<p v-else>{{ $t('demonShop.unknownPrice') }}</p>
+				<ul class="offers">
+					<li v-for="offer in inventory.offers" :key="offer.id" class="offer-row">
+						<div class="offer-portrait">
+							<DinozAnimation :display="offer.display" :life="1" />
+						</div>
+						<div class="offer-details">
+							<h2>
+								{{ $t(`race.name.${raceList[offer.raceId].name}`) }}
+								<span class="offer-level">{{ $t('demonShop.level', { level: offer.level }) }}</span>
+							</h2>
+							<Elements v-bind="offer.elements" />
+						</div>
+						<div class="offer-buy">
+							<span class="price">
+								<img :src="ticketIcon" alt="" width="18" height="18" />
+								{{ $t('demonShop.tickets', { count: $n(offer.price) }) }}
+							</span>
+							<DZButton
+								v-if="offer.skillIds.length"
+								size="small"
+								:aria-expanded="expandedOfferId === offer.id"
+								:aria-controls="`demon-details-${offer.id}`"
+								@click="expandedOfferId = expandedOfferId === offer.id ? null : offer.id"
+							>
+								{{ $t(expandedOfferId === offer.id ? 'demonShop.hideDetails' : 'demonShop.details') }}
+							</DZButton>
+							<span v-if="offer.invoked">{{ $t('demonShop.invoked') }}</span>
+							<DZButton v-else size="small" :disabled="busy || inventory.tickets < offer.price" @click="buy(offer)">
+								{{ $t('demonShop.invoke') }}
+							</DZButton>
+						</div>
+						<div :id="`demon-details-${offer.id}`" v-show="expandedOfferId === offer.id" class="offer-skill-details">
+							<DZTable class="demon-skills-table" :aria-label="$t('demonShop.attacks')">
+								<tr>
+									<th scope="col">{{ $t('dinozPage.details.th.comp') }}</th>
+									<th scope="col" class="skill-type">{{ $t('common.type') }}</th>
+								</tr>
+								<tr v-for="skill in getOfferSkills(offer)" :key="skill.id">
+									<td>
+										<details>
+											<summary class="skill-label">
+												<img
+													v-for="element in skill.element"
+													:key="element"
+													:src="getImgURL('elements', `elem_${ElementNames[element]}`)"
+													alt=""
+													width="20"
+													height="20"
+												/>
+												{{ $t(`skill.name.${skill.name}`) }}
+											</summary>
+											<p class="skill-description" v-html="formatText($t(`skill.description.${skill.name}`))" />
+										</details>
+									</td>
+									<td class="skill-type" :title="$t(`dinozPage.details.type.name.${skill.type}`)">
+										{{ skill.type }}
+									</td>
+								</tr>
+							</DZTable>
+						</div>
+					</li>
+				</ul>
+			</div>
 		</section>
 		<p v-else-if="error" role="alert">{{ $t(error) }}</p>
 	</div>
@@ -90,12 +124,13 @@
 <script setup lang="ts">
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { ElementNames, ElementType } from '@dinorpg/core/models/enums/ElementType.js';
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { skillList, type Skill } from '@dinorpg/core/models/skills/skillList.js';
-import type { DemonShopInventory, DemonShopOffer } from '@dinorpg/core/models/shop/demonShop.js';
+import type { DemonShopInventory, DemonShopOffer, DemonShopTrade } from '@dinorpg/core/models/shop/demonShop.js';
 import { isAxiosError } from 'axios';
-import { defineAsyncComponent, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 import ticketIcon from '../assets/item/item_demon_ticket.webp';
 import Elements from '../components/dinoz/Elements.vue';
@@ -110,6 +145,7 @@ import { getImgURL } from '../utils/getImgURL.js';
 
 const DinozAnimation = defineAsyncComponent(() => import('../components/dinoz/DinozAnimation.vue'));
 const route = useRoute();
+const router = useRouter();
 const store = dinozStore();
 const { t } = useI18n();
 const inventory = ref<DemonShopInventory>();
@@ -117,11 +153,20 @@ const expandedOfferId = ref<number | null>(null);
 const invokedId = ref<number | null>(null);
 const busy = ref(false);
 const error = ref('');
+const tradeStatus = ref('');
+const showSacrificed = ref(false);
+const recoveryOnly = computed(() => route.name === 'DemonShopSacrificed');
+const cemeteryDino = computed(() =>
+	store.getDinozList.find(dino => dino.placeId === PlaceEnum.CIMETIERE && dino.life > 0 && dino.state === null)
+);
 
 function getOfferSkills(offer: DemonShopOffer) {
-	return offer.skillIds.map(id => skillList[id as Skill]).sort(
-		(first, second) => Number(first.element.includes(ElementType.VOID)) - Number(second.element.includes(ElementType.VOID))
-	);
+	return offer.skillIds
+		.map(id => skillList[id as Skill])
+		.sort(
+			(first, second) =>
+				Number(first.element.includes(ElementType.VOID)) - Number(second.element.includes(ElementType.VOID))
+		);
 }
 
 function showError(cause: unknown) {
@@ -130,6 +175,10 @@ function showError(cause: unknown) {
 		case 'demonShop.unavailable':
 		case 'demonShop.offerExpired':
 		case 'demonShop.insufficientTickets':
+		case 'demonShop.ticketCapacity':
+		case 'demonShop.unknownPrice':
+		case 'demonShop.cannotSacrifice':
+		case 'demonShop.tradeChanged':
 			error.value = code;
 			break;
 		case 'tooManyActiveDinoz':
@@ -140,12 +189,57 @@ function showError(cause: unknown) {
 	}
 }
 
-async function load(id: number) {
+async function load(id?: number) {
+	const path = route.path;
 	try {
-		const current = await ShopService.getDemonShop(id);
-		if (Number(route.params.id) === id) inventory.value = current;
+		const current = id
+			? await ShopService.getDemonShop(id)
+			: {
+					...(await ShopService.getSacrificedDinoz()),
+					day: '',
+					offers: [],
+					sacrifice: null
+				};
+		if (route.path === path) inventory.value = current;
 	} catch (cause) {
-		if (Number(route.params.id) === id) showError(cause);
+		if (route.path === path) showError(cause);
+	}
+}
+
+async function trade(dino: DemonShopTrade, recovering: boolean) {
+	if (busy.value) return;
+	const path = route.path;
+	busy.value = true;
+	error.value = '';
+	tradeStatus.value = '';
+	invokedId.value = null;
+	try {
+		const accepted = await confirm({
+			message: t(recovering ? 'demonShop.confirmRecover' : 'demonShop.confirmSacrifice', {
+				name: dino.name,
+				count: dino.price
+			}),
+			header: t('action.name.demon_shop'),
+			acceptLabel: t('popup.accept'),
+			rejectLabel: t('popup.reject')
+		});
+		if (!accepted || route.path !== path) return;
+		if (recovering) {
+			await ShopService.recoverDinoz(dino);
+			await load(Number(route.params.id) || undefined);
+		} else {
+			await ShopService.sacrificeDinoz(dino);
+			if (route.path === path) await router.replace({ name: 'DemonShopSacrificed' });
+		}
+		tradeStatus.value = recovering ? 'demonShop.recovered' : 'demonShop.sold';
+		await store.refreshDinozMenu(undefined, { force: true });
+	} catch (cause) {
+		if (cause !== false && route.path === path) {
+			showError(cause);
+			await load(Number(route.params.id) || undefined);
+		}
+	} finally {
+		busy.value = false;
 	}
 }
 
@@ -181,13 +275,15 @@ async function buy(offer: DemonShopOffer) {
 }
 
 watch(
-	() => route.params.id,
-	id => {
+	() => route.path,
+	() => {
 		inventory.value = undefined;
 		expandedOfferId.value = null;
 		invokedId.value = null;
 		error.value = '';
-		if (id) void load(Number(id));
+		tradeStatus.value = '';
+		showSacrificed.value = recoveryOnly.value;
+		void load(Number(route.params.id) || undefined);
 	},
 	{ immediate: true }
 );
@@ -220,6 +316,18 @@ watch(
 	gap: 0.6rem;
 	padding: 0;
 	list-style: none;
+}
+.shop-tabs,
+.trade-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin: 0.65rem 0;
+}
+.shop-tabs [aria-pressed='true'] {
+	outline: 2px solid #713516;
+	outline-offset: 2px;
 }
 .offer-row {
 	display: grid;

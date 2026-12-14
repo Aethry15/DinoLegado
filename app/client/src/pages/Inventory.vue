@@ -1,6 +1,9 @@
 <template>
 	<TitleHeader :title="$t('pageTitle.items')" :header="$t(`common.inventory`)" />
 	<DZDisclaimer help round content="items.disclaimer" />
+	<p v-if="uStore.hasReward(demonScroll)">
+		<RouterLink :to="{ name: 'DemonShopSacrificed' }">{{ $t('demonShop.sacrificedTab') }}</RouterLink>
+	</p>
 	<DZTable>
 		<tr>
 			<th class="thIcon"></th>
@@ -36,6 +39,7 @@ import TitleHeader from '../components/utils/TitleHeader.vue';
 import { InventoryService } from '../services/inventory.service.js';
 import { errorHandler } from '../utils/errorHandler.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import { itemNameList } from '@dinorpg/core/models/items/itemNameList.js';
 import type { ItemFiche } from '@dinorpg/core/models/items/itemFiche.js';
 import { userStore } from '../store/userStore.js';
@@ -55,7 +59,8 @@ export default defineComponent({
 		return {
 			allItemsData: [] as Array<ItemFiche>,
 			itemNameList: itemNameList,
-			uStore: userStore()
+			uStore: userStore(),
+			demonScroll: Reward.DEMON
 		};
 	},
 	async mounted(): Promise<void> {

@@ -352,6 +352,12 @@ const routes: RouteRecord[] = [
 				meta: { auth: true }
 			},
 			{
+				path: '/shop/demon/sacrificed',
+				name: 'DemonShopSacrificed',
+				component: () => import('../pages/DemonShop.vue'),
+				meta: { auth: true }
+			},
+			{
 				path: '/shop/demon/:id',
 				name: 'DemonShop',
 				component: () => import('../pages/DemonShop.vue'),
