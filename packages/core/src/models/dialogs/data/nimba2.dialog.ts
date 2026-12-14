@@ -1151,15 +1151,16 @@ export const nimba2EpilogueDialog = defineDialog({
 });
 
 // 51 — Villa de Mandrágora: el Trofeo de los Quetzu (abre la compra de Quetzus en la tienda).
-// Como en el original, Mandrágora no está en casa durante los pasos 33 a 42 de Caushemesh. Además habla
-// del renacimiento a los Dinos con el límite de nivel 3 roto, de los trozos de Orbe Oscuro a quien lo lleva
-// y, desde el paso 43 de Caushemesh, de su vida con Sofía.
+// Como en el original, Mandrágora no está en casa durante los pasos 33 a 42 de Caushemesh. En el paso 32
+// tampoco: ahí habla de Sofía en su propia conversación (caush_mandra_villa, que trae un combate). Además
+// habla del renacimiento a los Dinos con el límite de nivel 3 roto, de los trozos de Orbe Oscuro a quien lo
+// lleva y, desde el paso 43 de Caushemesh, de su vida con Sofía.
 const VILLA_TOPICS = ['forme', 'orbe', 'caush', 'gardien', 'merci', 'quetza', 'sofia', 'rebirth'];
 export const nimba2MandraVillaDialog = defineDialog({
 	id: 'nimba2_mandra_villa',
 	place: PlaceEnum.VILLA,
 	name: `${NAMES}.mandragore`,
-	cond: c('scenario(nimba2,51+)+!(scenario(caush,33+)+scenario(caush,42-))'),
+	cond: c('scenario(nimba2,51+)+!(scenario(caush,32+)+scenario(caush,42-))'),
 	first: 'begin',
 	pnj: MANDRA('glou', '5'),
 	phases: phases('mandraVilla', [

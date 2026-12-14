@@ -27,6 +27,7 @@ import { Prisma } from '../../../../prisma/index.js';
 import { beginClinicSurgery } from '../../Clinic/Service/clinicSurgery.service.js';
 import { beginClinicTreatment } from '../../Clinic/Service/clinicTreatment.service.js';
 import { addSkillToDinoz } from '../../Dinoz/Controller/addSkillToDinoz.controller.js';
+import { startCaushUnion } from '../../Dinoz/Controller/caushUnion.controller.js';
 import { startDinozConcentration } from '../../Dinoz/Controller/concentrationDinoz.controller.js';
 import { addStatusToDinoz, removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
 import { assertNoMtDungeonHealing } from '../../Dungeon/mtDungeonHealingGuard.js';
@@ -751,6 +752,9 @@ async function applyDialogEffect(
 			return;
 		case 'startConcentration':
 			await startDinozConcentration(tx, context.user.id, context.dinoz.id);
+			return;
+		case 'caushUnion':
+			await startCaushUnion(tx, context.user.id, context.dinoz.id);
 			return;
 		case 'moveRandom':
 			await moveDialogDinoz(tx, context, effect.places, effect.all);

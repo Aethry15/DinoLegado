@@ -10,6 +10,7 @@ export const NPC_PORTRAIT_VERSIONS: Readonly<Record<string, string>> = Object.fr
 	antraxov: '2afdbaf3e3ba',
 	grotox: '080ec5bb361f',
 	indiana: '397b27d28a36',
+	master: '9a4b8ff209a3',
 	mayinca: '60ac2cba9ec7',
 	sgtpepper: 'c325a2adb6ee'
 });

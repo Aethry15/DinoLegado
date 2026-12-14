@@ -145,7 +145,25 @@ export const monsterKeys = [
 	'amanp3',
 	'mimic3',
 	'any',
-	'yakkb1'
+	'yakkb1',
+	'rodeur',
+	'darki4',
+	'darki5',
+	'darkia',
+	'darkib',
+	'roking',
+	'cranit',
+	'crokoc',
+	'serpe2',
+	'sofia',
+	'behem2',
+	'behemu',
+	'serpe',
+	'arcadu',
+	'mandr3',
+	'belius',
+	'beliu2',
+	'tauru2'
 ] as const;
 
 export type MonsterKey = (typeof monsterKeys)[number];

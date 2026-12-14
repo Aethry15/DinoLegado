@@ -41,6 +41,7 @@ import { canFreezeDinozAction, canStartUnfreezingDinozAction } from '../../utils
 import { canLevelUp, isAlive } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { type CompiledGatherData, getCompiledGather } from '../../utils/gather/gather.compiler.js';
 import { UserForConditionCheck } from '../../utils/user/userConditionCheck.js';
+import { isCaushUnionScope } from '../Controller/caushUnion.controller.js';
 import { getActiveDinozCount, getUserMaxDinoz } from '../Controller/getActiveDinoz.js';
 
 type GatherEntry = CompiledGatherData;
@@ -229,12 +230,19 @@ export async function getAvailableActions(
 		select: {
 			session: {
 				select: {
-					state: true
+					state: true,
+					scopeKey: true
 				}
 			}
 		}
 	});
 	if (concentration) {
+		// Formación frente a la puerta de Caushemesh (escenario caush, paso 16).
+		if (isCaushUnionScope(concentration.session.scopeKey)) {
+			return concentration.session.state === DinozConcentrationState.OPEN
+				? [actionList[Action.ENTER_DOOR]]
+				: [actionList[Action.STOP_UNION]];
+		}
 		if (concentration.session.state === DinozConcentrationState.OPEN) {
 			return [actionList[Action.ENTER_PORTAL]];
 		}

@@ -5,7 +5,7 @@ import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.
 import { resolveItemIdFromKey } from '@dinorpg/core/models/items/itemIdByKey.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { UserRole } from '@dinorpg/core/models/user/userRole.js';
-import { evalTimedRandomCondition } from '@dinorpg/core/models/utils/conditions/evalConditions.js';
+import { evalTimedRandomCondition, rollSeededRandom } from '@dinorpg/core/models/utils/conditions/evalConditions.js';
 
 import { Role } from '../../../../prisma/index.js';
 import {
@@ -159,13 +159,26 @@ export function checkDialogCondition(condition: Condition | null | undefined, co
 			return context.world.completedClanActionKeys.has(condition.key);
 		case 'hour':
 			return compareNumber(getGameHour(context.now), condition.value, condition.compare);
+		case 'random': {
+			// hourrand/dayrand (p. ej. Broc en su taller, caush paso 4): misma tirada que el núcleo.
+			const roll = condition.seeded
+				? rollSeededRandom({
+						now: context.now,
+						basis: condition.basis ?? 'dialog',
+						max: condition.max,
+						dinozId: context.dinoz.id,
+						userId: context.user.id
+					})
+				: null;
+			if (roll === null) return unsupportedCondition(condition);
+			return compareNumber(roll, condition.target, condition.compare);
+		}
 		case 'event':
 			return context.world.activeEvents.has(condition.key.toUpperCase());
 		case 'date':
 		case 'day':
 		case 'caushrock':
 		case 'canfight':
-		case 'random':
 		case 'gvar':
 		case 'race':
 		case 'dungeon':

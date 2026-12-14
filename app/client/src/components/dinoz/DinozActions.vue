@@ -314,6 +314,7 @@ import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { itemNameList } from '@dinorpg/core/models/items/itemNameList.js';
 import MissionTalkModal from '../modal/MissionTalkModal.vue';
 import { MissionService } from '../../services/mission.service';
+import axios from 'axios';
 import type {
 	MissionInteractionRewardModal,
 	MissionInteractionStartResponse,
@@ -576,11 +577,19 @@ export default defineComponent({
 							return;
 						}
 						if (!completion.completed && !result.pepperStep) {
-							const nextResult = await MissionService.startAction(
-								targetDinozId,
-								this.localStore.getAutoReequipItems,
-								this.uStore.id
-							);
+							let nextResult: MissionInteractionStartResponse;
+							try {
+								nextResult = await MissionService.startAction(
+									targetDinozId,
+									this.localStore.getAutoReequipItems,
+									this.uStore.id
+								);
+							} catch (error) {
+								// Se intenta encadenar el siguiente paso; si es «Ir a...» o una espera no hay nada que
+								// empezar y el servidor responde 400: no es un error para el jugador.
+								if (axios.isAxiosError(error) && error.response?.status === 400) return;
+								throw error;
+							}
 							await this.handleMissionInteractionResult(nextResult, targetDinozId);
 						}
 						return;
@@ -928,6 +937,31 @@ export default defineComponent({
 						await DinozService.enterPortal(this.dinozId);
 						this.$toast.open({
 							message: formatText(this.$t('toast.darkPortalEntered')),
+							type: 'success'
+						});
+						await this.refreshDinoz();
+					} catch (e) {
+						errorHandler.handle(e, this.$toast);
+					}
+					break;
+				// Puerta de Caushemesh: la formación usa las mismas tablas que la concentración.
+				case Action.STOP_UNION:
+					try {
+						await DinozService.stopConcentration(this.dinozId);
+						this.$toast.open({
+							message: formatText(this.$t('toast.caushUnionStopped')),
+							type: 'success'
+						});
+						await this.refreshDinoz();
+					} catch (e) {
+						errorHandler.handle(e, this.$toast);
+					}
+					break;
+				case Action.ENTER_DOOR:
+					try {
+						await DinozService.enterCaushDoor(this.dinozId);
+						this.$toast.open({
+							message: formatText(this.$t('toast.caushDoorEntered')),
 							type: 'success'
 						});
 						await this.refreshDinoz();

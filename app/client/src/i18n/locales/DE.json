@@ -1476,6 +1476,8 @@
 			"inventoryFull": "Du hast keinen Platz für 300 Tränke (Potion de Madame Irma) (maximal 999). Die Truhe wartet auf dich.",
 			"unavailable": "Diese Truhe ist nicht mehr verfügbar."
 		},
+		"caushUnionStopped": "Dein Dinoz hat die Formation verlassen.",
+		"caushDoorEntered": "Dein Dinoz hat die Tür geöffnet... welche Geheimnisse verbergen sich dahinter?",
 		"clan": {
 			"homeImage": {
 				"invalid": "Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPG-, WEBP- oder GIF-Datei.",
@@ -2960,7 +2962,17 @@
 			"fake": "???",
 			"fake2": "????",
 			"gotow": "Entrer dans la Tour Sombre",
-			"rechut": "Retourner vers la surface"
+			"rechut": "Retourner vers la surface",
+			"sporte": "Tore von Caushemesh",
+			"cporte": "Schwelle von Caushemesh",
+			"cacrop": "Akropolis von Caushemesh",
+			"cgrav": "Fels der Schwerkraft",
+			"cpuits": "Ätherbrunnen",
+			"ctecno": "Versunkener Technodom",
+			"ccrane": "Insel des Dämonenschädels",
+			"cextra": "Förderanlage",
+			"cpyra1": "Eingang der Pyramide",
+			"cpyra2": "Im Inneren der Pyramide"
 		},
 		"description": {
 			"port": "Mönche gründeten den Predigerhafen vor einigen Jahrzehnten. Der Handel mit den Atlantischen Inseln brachte ihm rasch Wohlstand. Wegen der reichen Fischgründe sind die Boote ständig unterwegs. Dein Dinoz braucht einen Schwimmreifen oder muss schwimmen lernen, um die erste Insel zu erreichen.",
@@ -3058,7 +3070,16 @@
 			"dktows": "Dernier donjon de la tour sombre, son accès vient de se révèler, le monde sombre est toujours en constante évolution...",
 			"fake": "Une île déserte communément appelé l'île de la damnation, où quelques âmes en peine viennent s'échouer. Il fait particulièrement sombre par ici...",
 			"fake2": "Une île déserte communément appelé l'île des feu-follets, ces esprits errants sèment le désespoir et la mort. Il fait particulièrement sombre par ici...",
-			"rechut": "Grâce au morceau d'Orbe Sombre que votre Dinoz possède, vous pouvez revenir à la surface. La lumière omniprésente vous aveugle quelques minutes, il vaut mieux ne pas rester trop longtemps dans le Monde Sombre."
+			"rechut": "Grâce au morceau d'Orbe Sombre que votre Dinoz possède, vous pouvez revenir à la surface. La lumière omniprésente vous aveugle quelques minutes, il vaut mieux ne pas rester trop longtemps dans le Monde Sombre.",
+			"cporte": "Endlich das Gesicht von Caushemesh, dieser so geheimnisvollen Nation. Kaum zu glauben, dass dies einst der mächtigste Staat Dinolands war. Caushemesh gleicht nun einem gesprengten Krater, getränkt in Äther – der unendlichen Energiequelle, die zur Katastrophe führte und dieser Welt ihr heutiges Gesicht gab.",
+			"cacrop": "Eine Stadt thront über einer riesigen, mit Äther gefüllten Grube. Die Akropolis ist verlassen, alle Häuser sind verrammelt, doch hinter den verschlossenen Mauern dringen verdächtige Geräusche hervor – ein Zeichen, dass hier noch jemand wohnt.",
+			"cgrav": "Einst wurde in einer Fabrik auf dieser Insel geforscht. Ein kleiner Unfall hat die Oberfläche des Eilands zerschmettert; da der Schwerkraftkondensator außer Kontrolle ist, hat sich ein Kern gebildet, der eine neue künstliche Schwerkraft erzeugt. Rund wie ein kleiner Planet treibt die Insel mit den Ätherströmen und braucht eine Stunde, um alle möglichen Ziele abzufahren.",
+			"cpuits": "Diese Anlage, die inzwischen von allein läuft, pumpt den Äther und wandelt ihn in Energie um. Über dicke Rohre versorgt der gesammelte Äther die verschiedenen Anlagen von Caushemesh, darunter den Palast, der allein mehr als 80 % des geförderten Äthers verbraucht.",
+			"ctecno": "Hier wurde an chimärischen Mutationen geforscht. Monster und Dinoz zu kreuzen, um eine Kraft zu erhalten, die Dinoland erzittern lässt, war nicht die beste Idee. Heute in Trümmern, versinkt die Fabrik unaufhaltsam im Äthermeer – wohl damit dieser verbotene Ort ein für alle Mal verschwindet.",
+			"ccrane": "Manche Bewohner von Caushemesh glauben, dieser Schädel habe einem uralten Dämon gehört, der sich die Füße im Äther wärmen wollte. Leider schlief er dabei ein, wurde im Fels eingeschlossen und starb vor Langeweile... Dieses Felsstück schwebt nun für immer über dem Äthermeer.",
+			"cextra": "Hier nahm die große Katastrophe ihren Anfang. Um so viel Äther wie möglich aus der dunklen Welt zu gewinnen, beuteten die Wissenschaftler von Caushemesh sie aus und rissen dabei eine Bresche. Dem stetig wachsenden Ätherstrom aus der dunklen Welt nicht gewachsen, explodierte das Labor und öffnete den ersten Riss zur dunklen Welt.",
+			"cpyra1": "Von hier aus erkennt man, dass Caushemesh trotz seiner Technik eine sterbende Welt ist. Zerstörte Städte, versunkene Fabriken, ein Labor in Trümmern... Welche Überraschungen hält wohl das Innere des Palastes bereit?",
+			"cpyra2": "Um die Pflege dieses Palastes steht es schlecht: Die Gänge sind verlassen, keine Menschenseele ist zu sehen. Die Säle sind prächtig geschmückt, und unter der dicken Staubschicht erahnt man die außergewöhnliche Schönheit des Ortes. Eine Schönheit, die offenbar nur kurz währte. Nur der Thronsaal ist beleuchtet..."
 		},
 		"hint": {
 			"marais": {
@@ -3603,7 +3624,9 @@
 			"stop_concen": "Votre Dinoz peut essayer d'arrêter de se concentrer à tout moment.",
 			"enter_portal": "Préparez-vous bien, personne ne sait quels dangers vous guettent de l'autre côté !",
 			"tower_attack": "Um die Verschlingerin zu erobern, musst du gegen ihre Verteidiger kämpfen. Möchtest du fortfahren?",
-			"stop_defend_tower": "Deine Dinoz werden die Verschlingerin nicht mehr verteidigen. Jemand anderes könnte die Kontrolle übernehmen! Möchtest du fortfahren?"
+			"stop_defend_tower": "Deine Dinoz werden die Verschlingerin nicht mehr verteidigen. Jemand anderes könnte die Kontrolle übernehmen! Möchtest du fortfahren?",
+			"stop_union": "Dein Dinoz kann die Gruppe, die das Tor öffnen will, jederzeit verlassen.",
+			"enter_door": "Mach dich bereit: Niemand weiß, welche Gefahren auf der anderen Seite lauern!"
 		},
 		"description": {
 			"fight": "Recherchez un monstre à combattre à cet endroit.",
@@ -3651,7 +3674,9 @@
 			"dungeon_status": "Dein Dinoz erkundet gerade ein Gebiet...",
 			"npc_mission_chest": "Dein Konto hat alle Missionen von {npc} abgeschlossen! Öffne die Truhe, um 300 Tränke (Potion de Madame Irma) zu erhalten.",
 			"demon_shop": "Sieh dir die verfügbaren Dämonen an und beschwöre einen mit Tickets.",
-			"sneak": "Durchquere das Gebiet, ohne von Grizorgs Wachen gesehen zu werden."
+			"sneak": "Durchquere das Gebiet, ohne von Grizorgs Wachen gesehen zu werden.",
+			"stop_union": "Dein Dinoz wartet vor dem Tor von Caushemesh auf Verstärkung. Es braucht 14 Dinoz, um es einzureißen.",
+			"enter_door": "14 Dinoz haben sich versammelt, um das Tor nach Caushemesh einzureißen!"
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3698,7 +3723,9 @@
 			"dungeon": "Karte ansehen",
 			"npc_mission_chest": "Belohnung für den ersten Abschluss",
 			"demon_shop": "Dämonenladen",
-			"sneak": "Infiltrieren"
+			"sneak": "Infiltrieren",
+			"stop_union": "Formation verlassen",
+			"enter_door": "Durch das Tor gehen"
 		}
 	},
 	"fight": {
@@ -3870,7 +3897,27 @@
 			"grizo3": "Ultimativer Grizorg",
 			"mandra": "Mandragore",
 			"doro2": "Dorogon",
-			"dorolu": "Dorowolf"
+			"dorolu": "Dorowolf",
+			"rodeur": "Strange Prowler",
+			"darki4": "Dark Pteroz",
+			"darki5": "Dark Hippoclamp",
+			"darkia": "Dark Rocky",
+			"darkib": "Dark Gorilloz",
+			"roking": "Rokking",
+			"cranit": "Cranite",
+			"crokoc": "Crokocroc",
+			"groule": "Groulem",
+			"chima": "Chimcheree",
+			"serpe2": "Serpether",
+			"sofia": "Sofia",
+			"behem2": "Behemot",
+			"behemu": "Behemotin",
+			"serpe": "Serpether",
+			"arcadu": "Adult Dwarf Archelion",
+			"mandr3": "Mandragore",
+			"belius": "Belius",
+			"beliu2": "Belius",
+			"tauru2": "Taurus"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -7542,6 +7589,832 @@
 				},
 				"choice": {}
 			}
+		},
+		"caush": {
+			"names": {
+				"dots": "...",
+				"lechton": "Gégé Lechton",
+				"agathe": "Crousti Chocotte",
+				"cassandre": "Cassandra",
+				"chrysanthe": "Chrysanth",
+				"sofia": "Sofia",
+				"egard": "Verwirrter Greis",
+				"master": "Gefallener Meister",
+				"mandragore": "Mandragore",
+				"belius": "Belius"
+			},
+			"kingFog": {
+				"dialog": {
+					"begin": "Dear friend! Hmmm...\n\nHave you noticed that thick fog coming from the Steppes?\n\nI'm really worried about it. There has never been so much of it before.\n\nCould you go and investigate the area as soon as possible?",
+					"noquest": "Unfortunately you simply don't have the time to worry about what is happening at the Steppes, after all, the fog may not even be dangerous.",
+					"quest": "You set out in the direction of the deepest confines of the Steppes, we absolutely must know what is going on over there..."
+				},
+				"choice": {
+					"quest": "I'll go there right now.",
+					"noquest": "I'm too busy at the moment."
+				}
+			},
+			"steppesFog": {
+				"dialog": {
+					"begin": "You are faced with an opaque fog. It wasn't there the last time you passed through these parts... What could be going on...",
+					"zarbe": "This fog is worrying, the best idea is to gather as much information as possible on the subject. Maybe you'll get more information by asking the people who live around here."
+				},
+				"choice": {
+					"zarbe": "Continue investigating."
+				}
+			},
+			"captain": {
+				"dialog": {
+					"begin": "The captain of W-Team silently observes the fog from a distance. Looking worried, he is shuffling around, mumbling.",
+					"info": "Hello Dinoz Master.\n\nIt doesn't just worry me, but it also heralds the imminent arrival of difficult times.",
+					"plus": "It has always been present at the border to the Steppes, it covered Caushemesh to hide it from the citizens of Dinoland.\n\nLately its density has been increasing, and little by lttle it is starting to cover the Steppes.\n\nSoon a thick cloud will cover the desert, we'll no longer see the light of day, and that will be the end of the Steppes.",
+					"retour": "Exactly! After the Steppes, the forest would be affected, then the islands, and finally Dinotown...\n\nWe must react to avoid this cataclysm, we cannot allow our world to be destroyed by such a violent disaster.\n\nGo back to the King, and tell him that all of Dinoland's residents must mobilize to stop this!"
+				},
+				"choice": {
+					"info": "Does this fog really worry you that much?",
+					"plus": "What do you know about the fog?",
+					"retour": "That would be the end of Dinoland!"
+				}
+			},
+			"kingInventor": {
+				"dialog": {
+					"begin": "You recount the fruits of your investigation to the King. His face hardens...",
+					"joke": "What did you say Dinoz master?\n\nThat you have found a way to save our world?",
+					"action": "I am sad to say that I am overwhelmed by these events. Nothing in the ancient writings prepared us for this menace.\n\nWe'll no doubt have to turn to the younger generation for a solution, we should make the most of the new ideas and perspectives that are available to us.",
+					"broc": "Who could have a solution for this serious problem... You leave the citadel perplexed."
+				},
+				"choice": {
+					"joke": "It's difficult to make things harder for a Rocky!",
+					"action": "Haha, erm no, not yet.",
+					"broc": "Who could come and help us?"
+				}
+			},
+			"bob": {
+				"dialog": {
+					"rien": "Unfortunately I can't help you.\n\nI can't fight all the menaces in Dinoland, I've already enough to do in the Dark World.\n\nFortunately I know a Dinoz Master who knows no fear, and who has already demonstrated their courage and determination throughout their adventures.",
+					"qui": "...\n\nIt's you, young master.\n\nI'm sure that you'll find the solution for yourself."
+				},
+				"choice": {
+					"rien": "Bao! The situation is serious!",
+					"qui": "Really? Who's that?"
+				}
+			},
+			"papy": {
+				"dialog": {
+					"rien": "I felt it.\n\nMy rheumatism is making a martyr of me.\n\nUnfortunately I can't help you.\n\nMaybe you'd have more luck getting involved with this new magic everyone is talking about...\n\nThis technology just might save us all!"
+				},
+				"choice": {
+					"rien": "Papy Joe! The situation is serious!"
+				}
+			},
+			"broc": {
+				"dialog": {
+					"id": "Erm, Hi. What's going on?\n\nFog is covering the steps you say?\n\nThat's funny, I've just invented a machine to make clouds and make them rain on my vegetable patch. Do you want me to tell you how it wo...",
+					"mais": "That's a shame, look, you press this button here and FROMPPP! A cloud comes out.\n\n...\n\nwhat are you looking at me like that for?",
+					"doute": "...\n\nWhat? No! Of course not!\n\nAlthough..., erm..., although, I guess if the machine jammed...\n\nYou reckon that the fog could cover all of Dinoland? That's serious! Fortunately I can reverse the machine, which would turn it into a fog pump! However, I'll need to install it over there!\n\nThen we'll need some help, we'll need some serious backup if we want to suck up all that fog!",
+					"engin": "I'm right behind you!\n\n(...If I had known, I wouldn't have left it running overnight...)",
+					"fin": "Klutz has set off in front, carrying the machine. All he needs to do is to go back to the Steppes and switch it on. Job done."
+				},
+				"choice": {
+					"id": "Klutz! The situation is serious!",
+					"mais": "There's no time for that!",
+					"doute": "Are you sure it's not your fault?",
+					"engin": "Let's get to it!",
+					"fin": "Did you say something?"
+				}
+			},
+			"brocPump": {
+				"dialog": {
+					"begin": "Here we are.\n\nGive me a minute to get the machine set up, during that time, you can ask your friends or clan members to lend a hand. We're going to need more strong arms to help with the pumping!"
+				},
+				"choice": {}
+			},
+			"brocDone": {
+				"dialog": {
+					"begin": "Congratulations!\n\nYou can breathe again, the fog has been lifted.\n\nYou can now go beyond the Steppes if you ever feel the need...",
+					"ombre": "While you're busy congratulating yourself, you notice a shadow moving in the dunes. The silhouette looks all too familiar..."
+				},
+				"choice": {
+					"ombre": "Awesome!"
+				}
+			},
+			"kingThanks": {
+				"dialog": {
+					"begin": "Thank you my friend.\n\nThanks to you, the Steppes have been saved, the danger has subsided. You must however go to the source to put an end to this menace. In any case, Dinoland thanks you for your courage and willingness to help!"
+				},
+				"choice": {}
+			},
+			"prowlerFight": {
+				"dialog": {
+					"begin": "The Strange Prowler is facing an imposing edifice, a door which is clearly centuries old. He gesticulates wildly and shouts loudly, causing the sand around him to rise into the air... Despite his cries, only the wind and the sand are moving, the door remains closed.",
+					"rod": "This fog emanating from Caushemesh is the signal I've been waiting for to return, I'm sure of it!\n\nI couldn't cross it for the longest time, and now I can finally get back here, I'm stuck. Typical!",
+					"infos": "Grrr...\n\nBut what idiot closed the doors, it is imperative that I report back to my masters!\n\n...\n\nIt's been 50 years since I left, they must be asking questions... I really hope they don't punish me after all the time and effort I've gone to to collect all this information on Dinoland!",
+					"but": "I want to go home, I have holes in my shoes... and my cape smells funky...\n\nsniff...\n\nIf only I'd been able to get my hands on some lodestone, I could have opened these wretched doors...",
+					"noeclat": "It's best to leave him alone, who knows what heinous plan he has in mind...",
+					"eclat": "Who's there?\n\nYou again? You followed me all the way to the gates to Caushemesh, are you not going to let me hand in my report?\n\nIn any case, it's impossible to open the doors.\n\n...What's that in your hand?",
+					"close": "That's exactly what I'm looking for...\n\nIf I had known that the Rockies King was going to give it to the first person to come along, I would have probably been nicer to him rather that trying to con him...\n\n...Long story short... Give me it now!",
+					"baston": "Ouch... Aah...\n\nGrrr...You, you're a tough one... You've improved since the last time we met...\n\nFine, I give up, I know I've got no chance against you...",
+					"ouch": "We'll test that theory when you find yourself facing the powerful masters of Caushemesh...\n\nYou'll laugh less then, hahahahaha..."
+				},
+				"choice": {
+					"rod": "(Watch the prowler...)",
+					"infos": "(Continue to watch...)",
+					"but": "Humm...Excuse me...?",
+					"eclat": "Show him a lodestone shard",
+					"noeclat": "Leave him alone",
+					"close": "A lodestone shard.",
+					"baston": "Not even in your wildest dreams!",
+					"ouch": "I'm invincible."
+				}
+			},
+			"prowlerBracelet": {
+				"dialog": {
+					"begin": "Hmmm, you wouldn't, by any chance, wish to use your lodestone shard to open the doors - would you?",
+					"open": "Nothing special, you will just set all of the power of Caushemesh free to access the defenceless kingdom of Dinoland.\n\nBut don't worry, I'll close them behind me. The invasion won't begin until I've given my report.\n\nYes, I'm kind of a big deal around here!",
+					"nopen": "I can tell that you don't want to listen...\n\nIn which case, I have no other choice...",
+					"tik": "OK, you leave me no choice...\n\n...Oh no! I've mislaid a Tik Bracelet in the sand. If you find it you can keep it!",
+					"creuse": "You'll have to dig around over there, I can't remember exactly where I lost it...",
+					"novol": "As if you were going to fall for that... a SECOND Tik Bracelet, who would believe that?\n\n...and if it was true?",
+					"vol": "You start digging in the sand like a maniac, a second Tik Bracelet - what an unexpected stroke of good fortune! You're going to need a good hour to search the area!"
+				},
+				"choice": {
+					"open": "If I do, what will happen?",
+					"nopen": "No way!",
+					"mefie": "What scheme are you going to come up with this time?",
+					"hum": "Well, the long and the short of it is that opening the doors would be a spectacular lapse of judgement on my part...",
+					"creuse": "A bracelet? Where? Where is it?",
+					"vol": "Look for the bracelet",
+					"novol": "Don't look for the bracelet"
+				}
+			},
+			"prowlerGone": {
+				"dialog": {
+					"begin": "You have searched the length and breadth of the area, but found nothing, no Tik Bracelet, in fact, no treasure at all... How frustrating... The prowler only helped for about a paltry quarter of an hour!",
+					"pigeon": "There's nobody there...\n\nBut... your lodestone shard!\n\nIt's gone!",
+					"note": "The heavy doors of Caushemesh are ajar, a violent wind coming from the peaks of the Caushemesh mountains whips your face. You make out the prowler in the distance. It's not possible to catch up with him though, the doors are already closing!"
+				},
+				"choice": {
+					"pigeon": "Speaking of which, where's he gone?",
+					"note": "My lodestone!"
+				}
+			},
+			"prowlerNote": {
+				"dialog": {
+					"begin": "You get there a fraction too late... The doors slammed shut with a deafening bang. You are stuck outside, the prowler is clearly on his way home...",
+					"eclat": "_(You see a note lying on the ground :)_\n\nThank you kindly Dinoz master, I assure you though, with your naivety, you wouldn't have lasted long in my world.\n\nIn fact, joking aside, I'll even give you back your lodestone shard - I have no more use for it. Then again, neither do you, I've used up all its energy!\n\nHahaha!",
+					"note": "The lodestone shard can no longer open the doors, is there some way to recharge it? There's only one person who will definitely be able to help..."
+				},
+				"choice": {
+					"eclat": "Damn! I knew I couldn't trust him...",
+					"note": "The glow has disappeared from the lodestone!"
+				}
+			},
+			"kingRecharge": {
+				"dialog": {
+					"begin": "Dear friend! How are you?\n\nYou look crestfallen to say the least...",
+					"recharge": "Is that all?\n\nDon't worry about it, just wait a hundred years or so and it'll be as good as new!",
+					"else": "You Dinoz masters are all so impatient nowadays...\n\nLife is a long and winding trail, which through the years leads to the treacherous path of learning, up and over the clifftop walk of experience, back down through the avenue of disappointment onto the highway of self-discovery. From there you take a left onto the corridor of uncertainty, over the bridge of indifference, along the highway of empathy, changing onto the avenue of elation at junction 42 and before you know it young dinoz master, you're on the road to wisdom and enlightenment.",
+					"ben": "You're beating yourself up over nothing though, the shard is not completely discharged.\n\nThe proof is there to see. If the shard hadn't protected you, you would have ended up underwater!",
+					"action": "There is a way, but why are you so determined to go to Caushemesh?\n\nAre you sure you have the necessary level to go to this cruel faraway land?",
+					"baston": "In that case, allow me to test your readiness.\n\nWe captured a Rocky from the Dark World and we are trying to save it from its terrible curse. If you manage to defeat it, we'll find a way to recharge your lodestone shard for you.",
+					"nogo": "The King leaves you to prepare for battle. The prowler's butt-kicking will have to wait for now...",
+					"go": "Well done, you have managed to defeat your adversary in spite of its level.\n\nDon't forget that this Rocky is but an infini'tesimally small taste of what awaits you when you arrive in that land, which for many, many generations has been cut-off from Dinoland.",
+					"ouep": "I don't doubt it... OK, let's get serious!"
+				},
+				"choice": {
+					"recharge": "The lodestone shard shines no more...",
+					"else": "100 years?",
+					"ben": "100 years though? Really?",
+					"action": "So is there anything I can do to recharge it?",
+					"baston": "I'll give my all to get there!",
+					"go": "Bring it on!",
+					"nogo": "I'm not ready yet",
+					"ouep": "I'm not afraid."
+				}
+			},
+			"kingPylons": {
+				"dialog": {
+					"begin": "You need to find a way to recharge the lodestone shard.\n\nIt's going to be very dificult to do. Even if you manage to charge it a little, given the state of the gate to Caushemesh, it's probably going to require some brute force afterwards. That part you're going to need help for.",
+					"how": "First of all you should go to the lodestone pylons, and leave the lodestone shard there for at least a day, to give it time to recharge a little.\n\nThen you should go to the gates of Caushemesh, use what little energy is contained within to force the doors to open a little. You'll need help from all your clan members in order to force the doors sufficiently to allow you and your dinoz to enter the mysterious world.",
+					"pylone": "Yes. I guess. Now, be on your way.\n\nFortune favours the brave, Dinoz master."
+				},
+				"choice": {
+					"how": "What should I do first?",
+					"pylone": "So it's like Mission: Tricky..."
+				}
+			},
+			"pylons": {
+				"dialog": {
+					"begin": "You place the shard on a pillar which is constantly being struck by lightning. All that remains now is to wait...",
+					"syph": "It's wiser to wait patiently for a full day while the shard recharges."
+				},
+				"choice": {
+					"syph": "Without the shard, maybe I should avoid the syphon..."
+				}
+			},
+			"pylonsWait": {
+				"dialog": {
+					"begin": "You have retrieved your lodestone shard. Despite it being struck by lightning many times, the glow emanating from the stone doesn't have the same intensity as before.",
+					"porte": "Well, we're on our way to the gates now, let's just hope the shard is sufficiently charged!"
+				},
+				"choice": {
+					"porte": "Let's head for the gates."
+				}
+			},
+			"gate": {
+				"dialog": {
+					"begin": "You find yourself facing a gigantic gate. Nothing has changed since your last visit, the gates are still seized, the sand being carried in the wind claws at your face and those of your Dinoz. What's going to happen when you use the lodestone...",
+					"nouvre": "Maybe it's best to wait a while and not do anything stupid...",
+					"ouvre": "You grab the shard, and you begin to feel the power. Grating noise from a huge mechanism echoes through the desert, the whole facade of the structure begins tio shake. Les portes s'enfoncent lourdement de quelques centimètres...",
+					"clan": "Everything suddenly halts, the noise dies away, and the gates seize... The power of the lodestone has been exhausted.",
+					"force": "The lodestone will be of no more use to you now. Even if you were to recharge it again, it's unlikely that it would store enough energy to move a structure of this magnitude."
+				},
+				"choice": {
+					"ouvre": "Use the lodestone shard.",
+					"nouvre": "Don't use the shard yet.",
+					"clan": "A little bit more and I...shall...pass!",
+					"force": "What do we do now?"
+				}
+			},
+			"kingForce": {
+				"dialog": {
+					"begin": "Good day, dear friend!\n\nSo, the lodestone has lost its spark once more...",
+					"soluce": "Aside from waiting for a century?\n\nI only see one option... brute force and ignorance!\n\nif several dinoz masters work together, they'll be able to force the door...",
+					"brute": "Gather 14 dinoz here.\n\nWith their combined strength, you'll be able to open the gates."
+				},
+				"choice": {
+					"soluce": "What can I do to finish opening the door?",
+					"brute": "Nothing beats a bit of brute force!"
+				}
+			},
+			"union": {
+				"dialog": {
+					"begin": "It is time to get to work. We need to get 14 dinoz here to be able to force the door.",
+					"ko": "To complete this task you will need to call upon all your friends and clan members!",
+					"ok": "Dein Dinoz is ready to try to open the gates to Caushemesh!"
+				},
+				"choice": {
+					"ko": "It doesn't feel like the right time",
+					"ok": "Oh it is on like donkey kong - strength through union!"
+				}
+			},
+			"gateOpen": {
+				"dialog": {
+					"begin": "The gate is finally open, well, destroyed might be more accurate. It won't be getting closed again any time soon. The mechanism which controls the gates finally gave up after constant assault from the dinoz. What unforeseen consequences could this bring about in the future though?"
+				},
+				"choice": {}
+			},
+			"lechton": {
+				"dialog": {
+					"ville": "...Shhh...Make less noise!\n\nYou know you're a lunatic, right? You're going to attract the Colossi if you keep shouting like that.",
+					"titan": "Yes, the Colossi, what world did you fall off when you didn't know that the Colossi make the laws on Caushemesh!\n\nI know you're not from here, because I've never seen you stocking up at the underground store beneath the Acropolis.\n\nSince the catastrophe at the extraction plant, nobody dares leave their home.\n\nWe're forced to live imprisoned in out own homes, without hope of ever seeing life as it was before in our beautiful Acropolis...",
+					"peur": "All Caushemesh people have heard this story!\n\nA long, long time ago, an explosion transformed Caushemesh into a gigantic sea of ether, I don't know what manner of experiments our Masters were attempting, but something went wrong...\n\nSince then, gigantic monsters have reigned over us, and everyone lives in hiding in permanent terror.",
+					"heros": "It's complete chaos, we haven't had any word from the palace in several years.\n\nIn any case, life on Caushemesh has never been simple. Beforehand we were rules by our masters, and now they're no longer here, the monsters have taken over...\n\nWe can't even flee, the gates of Caushemesh have been closed for such a long time, we can't even remember what exists on the other side...",
+					"door": "The gates are open? That's incredible! Did you come from another world?\n\nMaybe you are the one who will rid us of these monsters!\n\nIf that's the case, maybe I could ask you for some help?",
+					"notache": "Sorry to have delayed you with my storytelling, I wish you all the best, and good luck should you happen to come across a Colossus.",
+					"tache": "Thank you.\n\nI can't find my daughter, she went to find some medicine for me at the Acropolis, but she hasn't been home in days. I beg you, could you bring her home? I'm ever so worried about her.",
+					"count": "This is a great opportunity to have a look round this fasinating world while it's in the grip of chaos. Where could that little girl be hiding..."
+				},
+				"choice": {
+					"ville": "Excuse me, what's going on here?",
+					"titan": "The Colossi?",
+					"peur": "What catastrophe?",
+					"heros": "And nobody has restored order?",
+					"door": "Euh... The gates are open now.",
+					"tache": "Of course",
+					"notache": "Sorry, I'm too busy right now.",
+					"count": "You can count on me!"
+				}
+			},
+			"agatheCporte": {
+				"dialog": {
+					"begin": "There was nobody there the last time you checked...",
+					"plus": "Still not seeing anything. It'd be wise to not spend forever here, we could do without bumping into a Colossus at this stage."
+				},
+				"choice": {
+					"plus": "Search every nook and cranny."
+				}
+			},
+			"agatheCtecno": {
+				"dialog": {
+					"begin": "There's not a living soul round here...",
+					"plus": "Nothing. Less, even. Something weird has been going on here though..."
+				},
+				"choice": {
+					"plus": "Look everywhere."
+				}
+			},
+			"agatheCcrane": {
+				"dialog": {
+					"begin": "Not the slightest hint of life around here...",
+					"plus": "Caushemesh is much bigger than I'd ever imagined Have you seen this skull? A demon of this size actually existed?"
+				},
+				"choice": {
+					"plus": "Continue to search."
+				}
+			},
+			"agatheCpuits": {
+				"dialog": {
+					"begin": "Nothing around here either...\n\n...",
+					"plus": "This island is much bigger than the others, searching it will take longer. Let's hope that no monsters choose now to make an appearance."
+				},
+				"choice": {
+					"plus": "Search harder."
+				}
+			},
+			"agatheFound": {
+				"dialog": {
+					"begin": "You don't give up hope. You sense a presence in the area. maybe if you make some noise?",
+					"voila": "While awaiting a response, a sharp whistle freezes the atmosphere with a single blast! A menacing shadow is heading towards you. It seems that perhaps making all that noise wasn't the best idea you've ever had...",
+					"gaaah": "After a tiring battle, you succeeded in repelling the monstruous assault, but you know you're going to meet again.",
+					"alors": "Euh...\n\nExcuse me, but I saw you fight. You are strong.\n\nI'm so far from the Acropolis, perhaps you could accompany me?",
+					"fille": "The little girl is thrilled by your agreement. She will follow you back to her house."
+				},
+				"choice": {
+					"voila": "HEY, IS SOMEBODY THERE?",
+					"gaaah": "HAAAAAA!",
+					"alors": "So, THAT is a Colossus...",
+					"fille": "That's what i'm here for!"
+				}
+			},
+			"lechtonThanks": {
+				"dialog": {
+					"merci": "Dammit!...\n\nOne fight with a Colossus isn't enough for you?\n\nIn any case, thank you for bringing my daughter home safely. But please, don't go making a habit of it.",
+					"chut": "Well that's another good job done. Maybe you can continue your tour of Caushemesh now?"
+				},
+				"choice": {
+					"merci": "Mission accomplished!",
+					"chut": "Sorry."
+				}
+			},
+			"sofiaAnswers": {
+				"dialog": {
+					"mdone": "Haha it's you... You've already helped me out with a few tasks... By way of thanks, I'll speak with you briefly.\n\nAsk your questions quickly though, so we can get this over with, and that I can get back to my siesta!",
+					"story": "Sofia, the emotionally unhinged guardian, is willing to answer some of your questions, make the most of this opportunity to shed some light on the mystery surrounding the lands of Caushemesh.",
+					"cata": "Hmmm, I'd love to tell you. Don't look at me like that - it's not my fault!\n\nFor many years the Masters of Caushemesh were at war with the celestial island of Nimbao.\n\nThey built a secret laboratory which transformed their people into extremely powerful monsters to battle the Dorogons.\n\nThey disappeared following the catastrophe which opened the doors to the dark world.",
+					"ether": "The fools wanted to exploit the infinite resources of the dark world by creating a portal between the two worlds...\n\nClearly, their ambition was to be their downfall, as they couldn't master the dark forces...\n\nAn unprecedented explosion which destroyed the laboratory, widened the breach to the dark world discharged the lake of ether onto Caushemesh.\n\nSince then, the earth has been swallowed up leving only a few islands, suspended in the void, with the ether modifying the structure of the rock.",
+					"colosse": "The monsters, high on ether, destroyed the installations which extracted the ether flowing from the breach and escaped.\n\nThey now roam the wild, I see them from time to time, but they've learned to avoid me. I don't like to be disturbed when I'm doing my shopping.\n\nSince you opened the gates, it wouldn't surprise me if they've left Caushemesh.\n\nIronically, in their madness, the Masters of Caushemesh as least remembered to close the gates to save Dinoland from being wiped off the map!",
+					"sofia": "After the great explosion, various gorges and crevices opened up throughout Dinoland.\n\nA decrepit council arbitrarily designated the most powerful people in Dinoland and handed them the unenviable task of guarding the breaches.\n\nOh, hang on, that reminds me - they gave me that job... Not to worry, I've not been doing any of that for a while...",
+					"palais": "OK then, given that I was supposed to spend a while on Caushemesh and the palace was empty. I made it my home.\n\nThese are not the pseudo masters of Caushemesh, they've completely disappeared...",
+					"brume": "The fog which spread to the Steppes came from the Technodome, which is strange, because there wasn't a soul living there the last time I had enough free time to take a trip over there.\n\nWhat deranged mind still hides within the ruins... Clearly, Caushemesh is full of lunatics and incompetents.",
+					"maitre": "Since the fall of Jazz Island, the ancient Caushemeshiens believe that the rest of the world hates them.\n\nA crazy bunch of paranoid loons if you ask me...\n\nAnyway, I'd be surprised if there are any still alive, as over time, they would have come to reclaim their throne. If you want to know more, you should keep going to the monster factory. You'll soon see for yourself that it's no holiday resort...",
+					"fin": "I've nothing more to tell you.\n\nLeave me now, this conversation has exhausted me.",
+					"avant": "If you want to know more, you'll have to find one of the masters of Caushemesh. To the Extraction Facility..."
+				},
+				"choice": {
+					"mdone": "M'lady!",
+					"story": "I'll be quick!",
+					"cata": "What happened here?",
+					"colosse": "Where do the over-powered monsters come from?",
+					"sofia": "How did you get here?",
+					"brume": "Where does that fog come from?",
+					"maitre": "Who are the Masters of Caushemesh?",
+					"fin": "Thank you for all your help.",
+					"ether": "The dark world?",
+					"palais": "And this palace?",
+					"avant": "Great!"
+				}
+			},
+			"egard": {
+				"dialog": {
+					"begin": "A strange person with spiky hair is facing you. He seems blissfully vacant, no emotion showing on his face. His transparent gaze gives you goosebumps. Who could this old man be...",
+					"brume": "Bahhhh, buh.... bee bo boo.",
+					"bah": "BAAAhhhhh!\n\nHAHAHAHA, paf, CRASH!",
+					"rodeur": "Master! Master!\n\nI've finally found you!\n\nAre you alone? Where are the other Eminencies?",
+					"arf": "AAAAAHHHHH!",
+					"fou": "Wandering eyes, loss of speech, mumbling gobbledygook...\n\nDon't tell me you've been exposed to pure ether!",
+					"ether": "BRAAAAAK!",
+					"ben": "Ingested might be more appropriate...\n\nWhat are you doing now?\n\n...You're using the extraction machine to vaporize the ether and spread it to Dinoland as a fog?\n\nWow, even as a lunatic, you still have that mischievous side...\n\nThat said, I'm not sure that many people will be happy with your work over there...",
+					"war": "OK, what am I supposed to do now? I imagine you're the only survivor? To whom should I submit my report...\n\nBut... One minute... If there is nobody to submit my report too... that must mean that I'm free!\n\nMy mission is over, and I'll never have my masters on my back again!\n\nAwesome, I'm going back to Dinotown, find me a little place by the sea, it's going to be perfect!\n\nYouhouuu!",
+					"fight": "The Caushemesh master returns to the machine and increases the output of ether clouds! He must be stopped!"
+				},
+				"choice": {
+					"brume": "Sir?",
+					"bah": "Sorry, what?",
+					"rodeur": "But he's completely insane!",
+					"arf": "...",
+					"fou": "...So yeah...",
+					"ether": "During the explosion maybe?",
+					"ben": "We're not out the woods yet...",
+					"war": "We must stop it!",
+					"fight": "At least someone's happy..."
+				}
+			},
+			"fallenMaster": {
+				"dialog": {
+					"begin": "GNAGNAGNAGNA!\n\nHuhu, Big Brak!\n\nBIIIIG BRAAAAK!",
+					"stop": "You have managed to survive the monster's attack. Unfortunately, the master wasn't so lucky. He was crushed in one blow, along with his machine. It's sad, but at least he won't do any harm to anyone else..."
+				},
+				"choice": {
+					"stop": "What is a brak? euh... HAAAAAA!"
+				}
+			},
+			"sofiaColossi": {
+				"dialog": {
+					"master": "Haha, good riddance...\n\nHowever, I'm not going to congratulate you, as you made another Colossus flee Caushemesh...\n\nYou probably want to make amends for your stupidity!",
+					"tout": "SILENCE!\n\nI command you to track down the 3 colossi who have escaped to Dinoland.\n\nNow! Do it!",
+					"colosse": "Clearly you can't do anything on your own!\n\nThe Serpether feeds on the ether, which you could probably have guessed on your own, which means it must remain on Caushemesh.\n\nThe Behemonk was just seen fleeing in the direction of the Steppes, you'll probably find it there.\n\nLas but not least, the Archlion must have gone back to its roots, if you know the world in which you live well, you'll know what i'm talking about...\n\nNow go! Finish your mission!\n\nAnd leave me in peace...",
+					"autaf": "You set out in the search for the colossi, you'll need a lot of patience to defeat them. They're hard to find and they never stay in the same place for long..."
+				},
+				"choice": {
+					"master": "The last master was crushed in the end...",
+					"tout": "But I already do everything around here!",
+					"colosse": "Where are the colossi?",
+					"autaf": "As you wish, madame!"
+				}
+			},
+			"kingPeace": {
+				"dialog": {
+					"begin": "You are in the King of the Rockies' throne room, he seems very busy with the task at hand: piling small cubes on top of one another...",
+					"gg": "Congratulations my dear friend!\n\nThanks to you, peace has been restored to Dinoland.\n\nBut after what you've just told me, the Caushemeshiens still nees your help.\n\nThey, too, have the right to peace. I ask you to go to their aid!",
+					"paix": "We have to take care of the poor Caushemeshiens, what can we do to help them... maybe ask the guardian to do his job? Unfortunately she doesn't want to hear it...",
+					"caushdone": "Congratulations my friend.\n\nYou clearly just solve any and all problems around you!\n\nYou definitely deserve the title of dinoz master!\n\nI wish you a long and happy adventure!"
+				},
+				"choice": {
+					"gg": "Tell him the whole story",
+					"caushdone": "Caushemesh is saved!",
+					"paix": "I'll do my best."
+				}
+			},
+			"sofiaDone": {
+				"dialog": {
+					"done": "You surprise me, young dinoz master\n\nI didn't think you were that capable. You'd make a good servant...\n\nI like to have competent people working for me.",
+					"chien": "Now the threat from the Colossi has passed, what would you say to bringing me back some bits and pieces from Dinotown?\n\nI have no perfume left and the food here is bland.",
+					"end": "Plucking up your courage, you get out of the castle as quickly as you can! The Colossi and the ether fog no longer threaten Dinoland. Would it however be fair to say that everything is well in Caushemesh...",
+					"job": "You're bored then...\n\nI don't want to do this job, I never wanted to do it - it has never interested me.\n\nFighting monsters all day long is really tiring, and I'm not as young as I used to be.\n\nAll I want to do is to find my husband...",
+					"mandra": "... Dammit, I've said too much...\n\nYes, ok then, I'm married but the wretched individual abandoned me on our wedding day to go adventuring!\n\nWhen I catch up with him he's going to have a rough time of it!",
+					"choc": "You won't know him, he's never in the same place twice, he's been hiding from me for a long time.\n\nI'm so unhappy without him. I have to spend all my money to make up for the lack of affection!",
+					"obvious": "If you manage to find him and bring his butt back here, I'd maybe consider carrying out my duties as guardian.\n\nI wish you good luck with finding him, he's called Mandragore.",
+					"ouch": "of all the people it could have been, he'll be the toughest to convince... It could be said that they're right for each other, they're both tough characters..."
+				},
+				"choice": {
+					"done": "The Colossi are no more!",
+					"chien": "Ermm no thanks...",
+					"job": "If you wish, but... what about your guardian job?",
+					"end": "Sneak out discretely...",
+					"mandra": "You're married?",
+					"choc": "Who is the lucky devil? (haha)",
+					"obvious": "So I see...",
+					"ouch": "!..."
+				}
+			},
+			"mandraVilla": {
+				"dialog": {
+					"caush": "Ah so you finally got there, that's impressive! Congratulations. You can't be any geek off the street...\n\nDid you see some beautiful scenery over there?",
+					"gloup": "_(Splosh, Mandragore knocks over his glass.)_\n\nYou met Sofia?...\n\n...Glug... And... How is she doing?\n\nDid she mention me?",
+					"letsgo": "Well that's not happening!\n\nI can't be tied down, I need freedom, I need to travel the world...\n\nAlthough, I've already been around the world... Now I need peace and quiet, and I'm sure she's still got a rotten temper.",
+					"bienvu": "No, I know. I'm not going.\n\nAnd if I must go, it'll be over my dead body!",
+					"fight": "Ok, ok, I give up, you win.",
+					"fond": "HAHAHA, you have flair though...\n\nYou touched a nerve, you brought up old memories and made me all nostalgic...\n\nOur fight reminded me of the fights I used to have with Sofia, when we fought the ground would quake around us...\n\nIt sounds worse than it was though...\n\nOk, I'll go with you.",
+					"go": "Mandragore leaves with you on the road to Caushemesh!"
+				},
+				"choice": {
+					"caush": "I just got back from Caushemesh.",
+					"gloup": "I met the guardian...",
+					"letsgo": "She has given me the task of taking you back there.",
+					"bienvu": "You're not wrong...",
+					"fight": "Well if that's how it has to be!",
+					"fond": "You didn't give it your all!",
+					"go": "let's go!"
+				}
+			},
+			"mandraGate": {
+				"dialog": {
+					"begin": "Well you don't do things by halves, do you!\n\nHow do you plan on fixing that?",
+					"paf": "We'll see. If the reunion doesn't go to plan, you're going to want to shut the gate to Caushemesh for ever...\n\nThe little guy's tough..."
+				},
+				"choice": {
+					"paf": "It has to be repaired?"
+				}
+			},
+			"mandraGift": {
+				"dialog": {
+					"begin": "Wait, wait a minute!\n\nI don't feel it...\n\nI've not seen her in 50 years...\n\nI'm not convinced that she'll welcome me with open arms!\n\n...\n\nI need a gift! There's the solution!",
+					"cadeau": "Pffft, maybe if I give her a flmower from Nimbao?\n\nCould you go and find one for me?\n\n...You don't want to? Ok, I'm going back to my villa...",
+					"idee": "You set off to search for a flower from Nimbao... Who would have thought thet the future of Caushemesh would depend upon the reunification of an old couple..."
+				},
+				"choice": {
+					"cadeau": "What kind of gift?",
+					"idee": "OK then, I'll go and find one!"
+				}
+			},
+			"mandraFlower": {
+				"dialog": {
+					"begin": "You find Mandragore in the middle of a conversation with the two amazons, one of whom giggles infuriatingly and the other seems annoyed...",
+					"nofound": "Come on then, I'm counting on you, don't let me down!\n\n_(Mandragore turns back to one of the amazons)_\n\nHaha, that little guy... I taught him everything, without me he'd still be looking for his first dinoz...",
+					"moue": "Yes, look, he's teasing the dinoz master\n\n_(Mandragore mumbles)_\n\n(Do you want me to call Lucette ?)",
+					"resigne": "HAHAHA, what di I tell you!\n\nGo now, bring your master what he asked for!",
+					"snif": "Yes WHAT?",
+					"tss": "Mandragore abuses his position, but how can you hold it against him, he's gotten you out of trouble too often...",
+					"found": "Well done little guy!\n\nAll that remains is to go...",
+					"motiv": "Mandragore enters the palace, flower in hand, a smile etched on his face. His steps get ever slower, there's a chill in the air..."
+				},
+				"choice": {
+					"found": "I found one!",
+					"nofound": "I'm still looking.",
+					"moue": "That's not true at all!",
+					"resigne": "Glug, eh... It's all true...",
+					"snif": "yes...",
+					"tss": "Yes, master... Snif...",
+					"motiv": "It's been emotional!"
+				}
+			},
+			"sofiaReunion": {
+				"dialog": {
+					"begin": "What do you want from me dinoz master?\n\nI hope you have a good reason for waking me up!\n\nYou'll pay if you've come here for no reason!",
+					"pouf": "......\n\n...\n\n..",
+					"joke": "I don't appreciate your humour.\n\nDo you want to be punished?",
+					"la": "Pumpkinette?\n\nIt's me...",
+					"poupougne": "Mandrakins?\n\nIs it really you?",
+					"raison": "...",
+					"heure": "What kept you?\n\nDid you get lost en route maybe!\n\nHow many more years were you planning on making me wait?\n\nUnworthy husband, absent spouse, third-rate man!\n\n_(Cocktail glasses make good munitions, better take cover!)_",
+					"dsl": "But... Pumpkinette, you know that I'm responsible for the Atlanteid breach. That's a lot of work, you know!",
+					"menteur": "I know very well that you've not been guarding the breach for some time!\n\nYou left me to go adventuring!\n\nAnd to think you believe a pathetic worthless flower will make up for it!",
+					"voyage": "OK, listen, that's enough!\n\nI'm here, that's the most important thing - so stop whining!",
+					"bon": "...\n\nGo away you lunatic, I like it when you're angry...\n\nCome here immediately! I wouldn't recommend leaving me again, I've got my eye on you!",
+					"good": "You leave them together, they surely have a lot to talk about and much to do... And you definitely don't want to see that... It'd be better to come back tomorrow..."
+				},
+				"choice": {
+					"pouf": "I found Mandragore!",
+					"joke": "Well, where is he?",
+					"la": "(Get Mandragore out of his hiding place)",
+					"poupougne": "(Pumpkinette? Pfffft...)",
+					"raison": "(Isn't love grand... Mandrakins haha)",
+					"heure": "(Glug! This is going to hurt...)",
+					"dsl": "Yowch...",
+					"menteur": "Pfft. Liar. He handed off that job to Bao!",
+					"voyage": "Hey, I had a hard time getting this!",
+					"bon": "(Let's see what happens...)",
+					"good": "Ooft, we're getting there..."
+				}
+			},
+			"cassandreNight": {
+				"dialog": {
+					"super": "Haha. We didn't get so much as a wink of sleep.\n\nThey made a hell of a racket...\n\nNow we have to tidy everything up...\n\nIf this type of thing continues I could end up breaking a nail!"
+				},
+				"choice": {
+					"super": "How did it go?"
+				}
+			},
+			"chrysantheNight": {
+				"dialog": {
+					"super": "My ears almost started to bleed with the noise they were making.\n\nI think I might have to look for a new position."
+				},
+				"choice": {
+					"super": "How did it go?"
+				}
+			},
+			"mandraHangover": {
+				"dialog": {
+					"begin": "You find the two lovers sitting side by side, glass in hand... Mandragore seems to have a couple of bumps on his head, and Sofia's hair is a riot... Both have bags under their eyes... It must have been an eventful night...",
+					"love": "Hi little guy!\n\nI'm not even going to tell you about that crazy night!\n\nWe didn't sleep at all, and I've exhausted my cocktail supply...\n\nWe had fun though!",
+					"oeil": "Well, seeing as I have nothing left to drink, I may as well go home...!",
+					"hep": "You! Don't move!\n\nAs if i didn't see you... you're going nowhere.\n\nOtherwise you'll wear this collar.\n\n_(Sofia takes out a collar from Nimbao)_",
+					"collier": "HA, no - not that collar!\n\nHelp!",
+					"chien": "Mandragore is henceforth at the mercy of his wife, did he really manage to help you out?"
+				},
+				"choice": {
+					"love": "Hey!",
+					"oeil": "I can see that...",
+					"hep": "Are you sure?",
+					"collier": "Harsh!",
+					"chien": "..."
+				}
+			},
+			"sofiaParty": {
+				"dialog": {
+					"love": "Darling, do you want to teach this kid a lesson?\n\nI can't be bothered.\n\nWhen you're done, bring me a glass of Manzagora!",
+					"but": "Hmm... you catch up quickly...\n\nAnd you're in luck!\n\nI feel negative energies... YES, even more negative than my own... coming from the breach at Caushemesh.\n\nGo and find out what's going on and report back here!",
+					"faille": "Pay attention, because this energy is coming from an extremely powerful being.\n\nAre you sure you don't want me to go with the little guy? He might need my help!",
+					"courage": "You're going nowhere!\n\nHe's big enough to deal with it, and I don't really want to go that far.",
+					"demerde": "Mandragore watches you go with a tear in his eye, he wanted to have some fun too. Let's go - to the ether extraction facility..."
+				},
+				"choice": {
+					"love": "So, how was Cloud 9?",
+					"but": "...Maybe I can do something for you mistress?",
+					"faille": "I'm all over it.",
+					"courage": "I wouldn't say no.",
+					"demerde": "OK then, I'm off!"
+				}
+			},
+			"beliusRise": {
+				"dialog": {
+					"begin": "A gigantic monster, resembling an infernal Santaz emerges from the breach, an evil aura emanating from its dark body.",
+					"monstre": "Finally, fresh air from the surface...\n\nGofofofo....\n\nTaurus was right, now is the time to invade this world. I'm through with the dark world...\n\nThe gate to Caushemesh is well and truly open, the route to Dinoland lies wide open.\n\nGofofofo....\n\nWho is there? What manner of insect dares oppose me?",
+					"moi": "What can you do against Belius, the infernal Santaz?\n\nGofofofo....\n\nYou will regret your arrogance!",
+					"baston": "Cough...\n\nHow can a simple surface-dweller be so powerful...",
+					"surprise": "Gufufufu...\n\nDo you need help Belius?",
+					"aide": "A second infernal monster makes its entrance... How are you going to get rid of these infernal monsters..."
+				},
+				"choice": {
+					"monstre": "What a powerful aura...",
+					"moi": "I am here to stop you!",
+					"baston": "I won't allow it!",
+					"surprise": "Go back to the hole you crawled out from!",
+					"aide": "That voice!"
+				}
+			},
+			"beliusTaurus": {
+				"dialog": {
+					"begin": "You are faced with two infernal monsters. Their noisy laughter covers the noise from the extraction facility.",
+					"combat": "Gufufufu...\n\nI remember you, you were at the falls the last time I came to the surface...\n\nI see you are alone this time... Without your guardian angel, you'll be easy pickings...\n\nGufufufu...",
+					"mandra": "So little guy, filled your pants yet?\n\npanic ye not - we'll take this from here!",
+					"help": "Pfff, trembling facing two darkish dinoz!\n\nI'm wondering what I bothered getting up...\n\nSurely because these negative energy waves were stirring my beverage.",
+					"petage": "There you go.\n\nWhat if we go back to Dinoplaza?\n\nMy stock of cocktails is there...",
+					"villa": "Not a bad idea... I'm fed up with this hole anyway.\n\nWe'll pop past the palace then get over there.\n\nCall your dinoz - I don't want to walk.",
+					"heben": "Erk, don't celebrate just yet...\n\nThe invasion of your world has only just begun.\n\nLots of us rule the dark world.\n\nYou will not escape...\n\nGufufufu...\n\n...\n\nErk....\n\n_(Belius and Taurus fall into the depths of the breach leading to the dark world. Are we really rid of them?)_",
+					"gone": "In any case, the two guardians left some time ago... Is there any chance of listening to me a occasionally? Well in any case, the threat from the dark world has been thwarted for the time being. We should make the most of this peace and calm to set off on adventures!"
+				},
+				"choice": {
+					"combat": "This isn't going to be covered by my travel insurance...",
+					"mandra": "Grrr... I cannot flee...",
+					"help": "Mandragore!",
+					"petage": "Sofia?",
+					"villa": "Is it over?",
+					"heben": "Impressive...",
+					"gone": "Well that's terrific!"
+				}
+			},
+			"caushEnd": {
+				"dialog": {
+					"begin": "Silence reigns in the throne room... It is easy to judge the character of the last tenant by taking a quick look around...",
+					"recomp": "You find a bunch of uninteresting baubles left by Sofia by means of reward. Now you know what she meant by \"she had found the real one\"...\n\nAside from taking your frustrations out on the object, it seems pretty useless..."
+				},
+				"choice": {
+					"recomp": "Let's see this reward..."
+				}
+			},
+			"villeLechton": {
+				"dialog": {
+					"begin": "L'acropole est silencieuse. Les portes et fenêtres de chaque habitat sont condamnées. Il règne une atmosphère lourde sur la ville. Vous sentez malgré tout des regards hostiles sur vous. Vous distinguez un homme d'âge mûr se cachant dans une ruelle sombre, apeuré, il n'ose pas venir vers vous."
+				},
+				"choice": {}
+			},
+			"villeAgathe": {
+				"dialog": {
+					"begin": "La fillette que vous avez sauvé reste auprès de son grand-père, elle vous salue de la main mais ne veut surtout pas se montrer. Il va vous falloir encore un peu de temps avant de pouvoir pleinement discuter avec les autochtones de cette ville."
+				},
+				"choice": {}
+			},
+			"villeLechtonAfter": {
+				"dialog": {
+					"begin": "L'acropole a retrouvé ses couleurs, les habitants commencent petit à petit à sortir de chez eux. Même si une génération entière passée à se cacher ne peut être balayé en si peu de temps. Le vieil homme reste méfiant, mais vous salue tout de même.",
+					"salut": "Oui, nous ne te remercierons jamais assez pour ce que tu as fait pour nous tous. Les cicatrices du passé vont mettre du temps à se refermer, mais nous avons regagné l'espoir qui nous permettra de reconstruire notre pays."
+				},
+				"choice": {
+					"salut": "Tout va pour le mieux ?"
+				}
+			},
+			"villeAgatheAfter": {
+				"dialog": {
+					"begin": "La jeune fille a retrouvé son sourire. Elle ne fait plus attention à vous et joue avec les autres enfants sur la place de l'acropole. Le danger semble lointain quand on assiste à ce genre de scène."
+				},
+				"choice": {}
+			},
+			"chrysanthe": {
+				"dialog": {
+					"begin": "I feel so empty, nothing is happening, I can't go on.\n\nGO. Leave me. What if I just let myself fall into this lake of ether?\n\nWhat is love, what is life?",
+					"hein": "Noone may enter, the guardian is mid-siesta.\n\nShe's right. What is the point in staying awake in a world as sad as this.\n\nI hope she is dreaming of her lost love, and most of all, most of all...",
+					"sieste": "Most of all that she doesn't wake up like a bear with a sore head!\n\n...\n\nAre you still there?",
+					"nobon": "The Amazonian isn't even looking at you any more, she is too busy moping, sitting on the stairs. Nothing you can say to her will change anything.",
+					"bon": "Winter is coming but the cold still reigns in my heart.\n\nIf you wish to take some of the flak, I won't stand in your way.\n\nAt least for once it won't be me...\n\nGo ahead, before the ice in my heart tells me the opposite.",
+					"comin": "Winter is coming but the cold still reigns in my heart.\n\nIf you wish to take some of the flak, I won't stand in your way.\n\nAt least for once it won't be me...\n\nGo ahead, before the ice in my heart tells me the opposite."
+				},
+				"choice": {
+					"hein": "...Uuh...Hello...",
+					"sieste": "most of all?",
+					"bon": "I'd like to come in...",
+					"nobon": "I'd like to come in...",
+					"mission": "Do you have a mission for me?",
+					"comin": "May I enter?"
+				}
+			},
+			"cassandre": {
+				"dialog": {
+					"begin": "OH MY GOD!",
+					"quoi": "Oh no no, I've lost a priceless earring!",
+					"chic": "What do you mean?\n\nOh good grief, you just have to take one look at you and your entourage of Dinoz to know you're not cool!\n\nIt's really important, I must look perfect, how do you suppose I got this job in the first place?",
+					"dodo": "Oh dear, honestly, I feel sorry for you, not being able to recognize style and good taste when you see it...\n\n...\n\nANyway, what is it that you want anyway?",
+					"bribe": "Our mistress has awoken... Her yelling can be easilt heard from here...\n\nYou've not even done anything to merit seeing her.\n\nBring me a beautiful jewel and I may just let you pass!",
+					"nogot": "Oh no, you really have nothing of interest!\n\nCome back and see me when you deserve to stand before me!\n\n...Bzzzz",
+					"nobribe": "HIHIHIHI, you're dreaming!\n\nFirstly, you're badly dressed, secondly, you make too much noise, furthermore, you nothing of the latest Caushemeshian fashion.\n\nOh yes, and doesn't want to be bothered.\n\n...and I, I don't wan't to put up with this attitude.\n\nOK, bzzzz, disappear!",
+					"nan": "BZZZZZ !",
+					"got1": "The unsociable amazon is bored of you now, she only has eyes for the jewel which you gave her. You now have to convince the other amazon to let you in to the palace.",
+					"got2": "The unsociable amazon is bored of you now, she only has eyes for the jewel which you gave her. You now have to convince the other amazon to let you in to the palace.",
+					"got3": "The unsociable amazon is bored of you now, she only has eyes for the jewel which you gave her. You now have to convince the other amazon to let you in to the palace.",
+					"cadeau": "So you have met the other guardian and you're still standing...\n\nYou should count yourself lucky!\n\nThey say she is the most powerful sorceress in all of Dinoland. So if I were you, I'd tread carefully around her.",
+					"easy": "Seriously, you're a real pain.\n\nBut at least you're not completely inane. In fact it would appear that she is the best person to advise you.\n\nListen up. Here's what we're going to do. I'm going to give you a short list of missions to carry out, and I'll give her little presents from you as we go along.\n\nWith a little luck, she'll want to speak to you then...!",
+					"comin": "Oh good grief you're irritating.\n\nYou can clearly see which door lies open to you, so why waste my time asking me about it.\n\nBZZZZZZ!"
+				},
+				"choice": {
+					"quoi": "What's going on?",
+					"chic": "Is that it?",
+					"dodo": "I'd rather not think about it.",
+					"bribe": "I'd like to come in...",
+					"nobribe": "I'd like to come in...",
+					"cadeau": "Is there any way to please the guardian?",
+					"got1": "Give her a precious ring",
+					"got2": "Give her a carved chalice.",
+					"got3": "Give her a nice necklace.",
+					"nogot": "You have nothing that might satisfy her.",
+					"nan": "But...",
+					"easy": "I want to know more about Caushemesh!",
+					"mission": "Consult the list of missions!",
+					"comin": "May I come in?"
+				}
+			},
+			"chrysantheAfter": {
+				"dialog": {
+					"begin": "Our mistress abandoned us here, alone. I'm caught between the feeling of joy at not having to put up with her any more, and the extreme boredom afforded by the task I've been given...\n\nWhat do you want Dinoz master?"
+				},
+				"choice": {
+					"mission": "Consult the list of missions!"
+				}
+			},
+			"cassandreAfter": {
+				"dialog": {
+					"begin": "My, my, my...\n\nNow that the colossi are gone, we're getting more and more visites from the Acropolis.\n\nThe Caushemesh merchants should think about replenishing their stocks. I'm going round and round in circles here!\n\nYou wanted to give me something?\n\n...\n\nNo? Shame..."
+				},
+				"choice": {
+					"mission": "Consult the list of missions!"
+				}
+			},
+			"sofia": {
+				"dialog": {
+					"begin": "Au fur et à mesure que vous vous enfoncez dans le palais, une onde maléfique de plus en plus forte se fait sentir, une atmoshpère à vous glacer le sang... et des hurlements insoutenables, que peut-il bien y avoir au fond de ce palais ? Un ogre ?",
+					"rah": "Rahhhh...\n\nGrrrr, mais qu'est ce qui m'a fichu des empotés pareil !\n\nOù est mon alcool préféré, je viens de me réveiller et je n'ai pas ce que je veux, c'est intolérable ! Inacceptable ! Inconcevable !",
+					"dsl": "SILENCE !",
+					"pardon": "Et en plus je suis décoiffée, j'ai horreur qu'on me voit dans cet état, qui vous a laisser entrer, mais qui m'a fichu des incapables pareilles !\n\nJe dois tout faire toute seule ici !\n\n...\n\nJ'ai la flemme de vous botter moi-même les fesses.\n\nAlors je ne ferai rien, mais ne vous avisez pas de me déranger ou même de me parler.",
+					"norod": "Il vaut mieux la laisser tranquille pour le moment. Et attendre un éventuel moment où elle serait de meilleure humeur... Mission impossible ?",
+					"rod": "Alors que vous vous apprétiez à rebrousser chemin, des bruits de pas se font bruyamment entendre dans le couloir menant vers la salle du trône.",
+					"tg": "Maîtres, Maîtres !\n\nJe suis enfin de retour !\n\nMaaaaaaaaaîtres !",
+					"oups": "SILENCE !",
+					"degage": "Mais..., c'est moi votre fidèle serviteur Rodrigo Tortilla !\n\nVous ne me reconnaissez pas ?...\n\nMais au fait, qui êtes vous ?",
+					"mais": "Disparait de ma vue à présent !",
+					"ouille": "Mais...\n\nQue sont devenu mes maîtres ?\n\nTout a tellement changé depuis la dernière fois, je ne reconnais plus mon pays !\n\nJe suis choqué !\n\nIl faut que je retrouve mes maîtres !",
+					"pouf": "Toi aussi, laisse moi à mes affaires et disparaît !\n\nQuand tu auras quelque chose d'intéressant à me dire, je serai disposée à t'écouter.\n\nEn attendant, hors de ma vue !",
+					"niveau": "C'est bien vrai qu'avec ton niveau actuel, tu ne vas pas aller très loin, et je sens que je vais devoir attendre des lunes pour que tu remettes les choses en ordre...\n\nBon, je suis capable de briser la limite du niveau maximal de ton dinoz, mais prend garde, cette décision est IRREVOCABLE !\n\nUne fois la limite brisée, tu pourras évoluer jusqu'au niveau 60 !",
+					"yes": "Qu'il en soit ainsi !\n\n_(Sofia se lève d'un seul coup, concentre son énergie... et projette une décharge intense sur votre dinoz !)_ _(Au travers de sa souffrance, son organisme réagit. Il développe une nouvelle force, capable de surmonter les dures épreuves qui lui feront face !)_\n\nBien, j'ai levé le seau qui empêchait ton dinoz d'évoluer. Cette sécurité avait été apposée il y a longtemps pour éviter une surpopulation de dinoz aussi puissant...\n\n_(Votre dinoz a changé, il peut dorénavant dépasser ses limites, comment va t'il évoluer ?)_",
+					"ether": "Il en mourra sûrement... Cependant, s'il est exposé un temps très court à l'éther, il pourrait développer de nouvelles compétences qui le rendrait surement plus fort !\n\nMais attention, tu n'aurais plus accès à l'ancien arbre de compétences, tu ne pourrais donc pas apprendre les dernières compétences qu'il te manquait... Avant d'exposer ton dinoz à l'ether, sois sûr de bien avoir optimisé son choix de compétences...",
+					"newskill": "Qu'il en soit ainsi !\n\n_(Sofia fait amener une cuve remplie d'ether, et y plonge votre dinoz d'un coup !)_ _(Peu content d'être malmené, votre dinoz en ressort très vite en boudant...)_\n\nVoilà, ton dinoz va petit à petit comprendre la portée de cet acte quand il gagnera des niveaux supplémentaires.\n\n_(Vous regardez votre dinoz avec interrogation, sa pupille est plus verte qu'avant. Que vous réserve-t'il ?)_",
+					"no": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant atteint le niveau 50.",
+					"no2": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant dépassé le niveau 50."
+				},
+				"choice": {
+					"rah": "Gloups...",
+					"niveau": "Pourriez vous rendre mon dinoz plus fort ?",
+					"ether": "Que se passerait-t'il si mon dinoz tombait dans le lac d'éther ?",
+					"dsl": "Euh, excusez moi...?",
+					"pardon": "...pardon, désolé...!",
+					"norod": "Bien Madame !",
+					"rod": "Bien Madame !",
+					"tg": "Ohoh c'est pas bon ça...",
+					"oups": "Oulala, on est mal...",
+					"degage": "C'était couru d'avance...",
+					"mais": "Je le plains déjà !",
+					"ouille": "...",
+					"pouf": "Bon débarras...",
+					"yes": "Je suis sûr de moi, mon dinoz veut évoluer !",
+					"no": "Non merci, mon dinoz n'a pas besoin de surpasser le niveau 50 !",
+					"newskill": "Je suis sûr de moi, mon dinoz veut apprendre de nouvelles compétences !",
+					"no2": "Non merci, mon dinoz préfère continuer d'apprendre les anciennes compétences !"
+				}
+			},
+			"sofiaVilla": {
+				"dialog": {
+					"begin": "Allongée sur le transat de Mandragore, Sofia sirote un cocktail. Elle profite allégrement du soleil et se laisse bronzer sur la plage...",
+					"slurp": "Slurpp....",
+					"nouvelle": "Sluuuuuuuuurpp....\n\nCa va pas trop mal, j'étais plutôt tranquille avant que tu n'arrives.\n\nSi tu allais jouer ailleurs ?\n\nSlurpp....\n\nEt ne dérange pas mon mari, je ne voudrais pas que tu lui donnes des idées suspectes...",
+					"bien": "Il vaut mieux la laisser tranquille, si même Mandragore n'ose pas la contrarier, alors qui serait assez fou pour le faire...?",
+					"troph": "Slurpp....\n\nCaushemesh ne craint rien...\n\nJ'ai chargé les filles de surveiller la brêche du monde sombre.\n\nEn cas de problème, j'enverrai mon mari faire mon boulot.",
+					"palais": "Il n'y a rien d'intéressant de toute façon là-bas... Hormis peut-être un objet.\n\nHumm... Je n'ai pas envie d'aller le chercher... Ecoute, je te le donne, je n'en ai plus besoin de toute façon, maintenant que j'ai le vrai, héhé...\n\nPrend le donc en guise de récompense pour avoir retrouvé mon mari.",
+					"retour": "Maintenant laisse moi, j'ai des affaires urgentes à traiter...\n\n...\n\nMandrachou !!!! Viens me masser...\n\nVITE !",
+					"niveau": "C'est bien vrai qu'avec ton niveau actuel, tu ne vas pas aller très loin...\n\nBon, je suis capable de briser la limite du niveau maximal de ton dinoz, mais prend garde, cette décision est IRREVOCABLE !\n\nUne fois la limite brisée, tu pourras évoluer jusqu'au niveau 60 !",
+					"yes": "Qu'il en soit ainsi !\n\n_(Sofia se lève d'un seul coup, concentre son énergie... et projette une décharge intense sur votre dinoz !)_ _(Au travers de sa souffrance, son organisme réagit. Il développe une nouvelle force, capable de surmonter les dures épreuves qui lui feront face !)_\n\nBien, j'ai levé le seau qui empêchait ton dinoz d'évoluer. Cette sécurité avait été apposée il y a longtemps pour éviter une surpopulation de dinoz aussi puissant...\n\n_(Votre dinoz a changé, il peut dorénavant dépasser ses limites, comment va t'il évoluer ? )_",
+					"ether": "Oula, il en mourra sûrement... Cependant, s'il est exposé un temps très court à l'éther, il pourrait développer de nouvelles compétences qui le rendrait surement plus fort !\n\nMais attention, tu n'aurais plus accès à l'ancien arbre de compétences, tu ne pourrais donc pas apprendre les dernières compétences qu'il te manquait... Avant d'exposer ton dinoz à l'ether, sois sûr de bien avoir optimisé son choix de compétences...",
+					"newskill": "Qu'il en soit ainsi !\n\n_(Sofia fait amener une cuve remplie d'ether, et y plonge votre dinoz d'un coup !)_ _(Peu content d'être malmené, votre dinoz en ressort très vite en boudant...)_\n\nVoilà, ton dinoz va petit à petit comprendre la portée de cet acte quand il gagnera des niveaux supplémentaires.\n\n_(Vous regardez votre dinoz avec interrogation, sa pupille est plus verte qu'avant. Que vous réserve-t'il ?)_",
+					"no": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant atteint le niveau 50.",
+					"no2": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant dépassé le niveau 50."
+				},
+				"choice": {
+					"slurp": "Bonjour !",
+					"nouvelle": "Tout va bien ?",
+					"troph": "Et Caushemesh ?",
+					"bien": "Euh... Bien sûr...",
+					"palais": "Et le palais ?",
+					"retour": "euh merci ?",
+					"niveau": "Pourriez vous rendre mon dinoz plus fort ?",
+					"ether": "Je ferais bien tremper mon dinoz dans de l'éther !",
+					"yes": "Je suis sûr de moi, mon dinoz veut évoluer !",
+					"no": "Non merci, mon dinoz n'a pas besoin de surpasser le niveau 50 !",
+					"newskill": "Je suis sûr de moi, mon dinoz veut apprendre de nouvelles compétences !",
+					"no2": "Non merci, mon dinoz préfère continuer d'apprendre les anciennes compétences !"
+				}
+			},
+			"enteredDoor": "Dein Dinoz has opened the door... what mysteries are to be found behind it?"
+		},
+		"amazon": {
+			"name": "Die Amazonen"
 		}
 	},
 	"missions": {
@@ -9691,6 +10564,121 @@
 					"text": "Unglaublich! Die Spitzhacke ist nun so viel leichter, dass du glatt hintenüber gefallen bist. Du brauchst sie jetzt nur noch dem Korrallenbergarbeiter zu bringen."
 				}
 			}
+		},
+		"amazon": {
+			"npc": {
+				"acropMerchant": "Händler der Akropolis",
+				"fosseMerchant": "Händler aus Fosselave",
+				"wineMerchant": "Weinhändler"
+			},
+			"gift1": {
+				"name": "Premier geste",
+				"begin": "Le puit d'éther attire beaucoup de monstres. Le palais est en grande partie alimenté en énergie par ce puits. Pourrais tu supprimer les quelques monstres qui se balladent autour ?<br>Tu en profiteras pour réactionner la pompe qui permet d'extraire l'éther et de la convertir en énergie.",
+				"end": "Bien, le jacuzzi va pouvoir fonctionner encore quelques jours. Merci !",
+				"pump": {
+					"name": "Réactionner la pompe",
+					"text": "Il vous faut un certain temps pour réenclencher le mécanisme. Espérons que cette action n'attire pas de monstres trop puissants..."
+				},
+				"kill1": "Groulem oder Rokking",
+				"kill2": "Groulem oder Rokking"
+			},
+			"gift2": {
+				"name": "Second geste",
+				"begin": "Les dinoz sombres provenant du technodôme continue de venir troubler notre quotidien. Il est impossible de stopper l'invasion de ces dinoz, mais heureusement, ils ne peuvent arriver en masse.<br>Si tu en supprimes quelques uns, nous aurions suffisamment de temps pour aller faire du shopping à l'acropole.",
+				"end": "Parfait, nous n'avons pas eu de visite de monstres aujourd'hui !",
+				"kill1": "Dark Pteroz oder Dark Hippoclamp",
+				"kill2": "Dark Rocky oder Dark Gorilloz",
+				"winks": {
+					"name": "Kampf gegen Winks Sombre"
+				}
+			},
+			"gift3": {
+				"name": "Troisème geste",
+				"begin": "Nous avons un peu de temps, mais nous préférons aller dans le jacuzzi.<br>Peux tu aller faire des courses pour nous ? Tiens d'ailleurs vu que tu viens de loin, peux tu nous rapporter des objets du Grand Tout Chaud ? Et un peu de vin de Dinoville. Je te fais une liste.<br>Et dépêche toi s'il te plaît !",
+				"end": "Tu as tout ramené, je te félicite. D'ailleurs, j'ai oublié de te donner l'argent pour payer toutes ces marchandises !... Voilà pour toi, tu peux garder la monnaie.",
+				"sort": {
+					"name": "Trier les objets",
+					"text": "Vous prenez votre mal en patience, les objets vont du simple peigne au pagne de luxe... Qui a vraiment besoin de toutes ces affaires ?"
+				},
+				"acrop": {
+					"text": "Bonjour, vous venez prendre la commande quotidienne du palais ? Ca fera 2000 pièces d'or !"
+				},
+				"fosse": {
+					"text": "Bonjour, montrez moi cette liste... He bien, il y aura pour 4000 pièces d'or !"
+				},
+				"wine": {
+					"text": "Bonjour, vous voulez du bon vin ? Voyons voir, oh un choix remarquable, vous avez un goût exquis... Il y en aura pour 5000 pièces d'or !"
+				},
+				"pay1": {
+					"name": "2000 Goldmünzen bezahlen"
+				},
+				"pay2": {
+					"name": "4000 Goldmünzen bezahlen"
+				},
+				"pay3": {
+					"name": "5000 Goldmünzen bezahlen"
+				}
+			},
+			"gift4": {
+				"name": "Quatrième geste",
+				"begin": "Nous avons un gros problème urgentissime à traiter. La pile qui permettait de faire chauffer l'eau de la piscine est tombée à plat !<br>Il faut absolument faire quelque chose ! Nous comptons sur toi pour aller la chercher, et trouver un endroit pour la recharger en énergie électrique.",
+				"end": "Merci, tu as rechargé la piscine, maintenant il ne reste plus qu'à aller y faire un tour !",
+				"take": {
+					"name": "Extraire la pile",
+					"text": "Vous prélevez la pile de la piscine, vous avez bien entendu soigneusement évité de vous faire remarquer par la gardienne."
+				},
+				"charge1": {
+					"name": "Laisser la pile se charger",
+					"text": "De la même manière que la magnétite, rien ne vaut un petit orage électromagnétique pour recharger une pile en fin de vie !"
+				},
+				"charge2": {
+					"name": "Laisser la pile se charger à nouveau",
+					"text": "De la même manière que la magnétite, rien ne vaut un petit orage électromagnétique pour recharger une pile en fin de vie !"
+				},
+				"put": {
+					"name": "Remettre la pile",
+					"text": "Vous remettez la pile de la piscine dans le générateur d'eau chaude."
+				},
+				"protect": {
+					"name": "Protéger la pile",
+					"begin": "Donne nous cet objet brillant, et plus vite que ça !",
+					"win": "Ces brigands ne risqueront plus de vous embêter dans les jours prochains.",
+					"lose": "Bah, c'est une babiole sans importance. Laissons ce loser et allons chercher un autre travail !"
+				}
+			},
+			"gift5": {
+				"name": "Cinquième geste",
+				"begin": "Nous n'avons absolument pas le temps d'aller piquer une tête dans la piscine, peux tu rester à notre place pendant quelques heures, histoire qu'on ait le temps de se prelasser ?",
+				"end": "Ha, ce bain a été raffraîchissant, tu pourrais nous remplacer plus souvent ?",
+				"guard1": {
+					"name": "Monter la garde",
+					"text": "Vous voilà en train de faire le boulot d'un autre. Décidemment, ça devient une habitude..."
+				},
+				"guard2": {
+					"name": "Remonter la garde",
+					"text": "Vous voilà de nouveau en train de faire le boulot d'un autre. Heureusement la relève est bientôt là ! Du moins, vous l'espérez..."
+				},
+				"guardFight": {
+					"name": "Faire le boulot de garde..."
+				}
+			},
+			"gifta": {
+				"name": "Sixième geste",
+				"begin": "Nous avons besoin de quelques ingrédients pour confectionner un elixir indispensable à notre survie !<br>Parmi ces ingrédients, il te faudra chercher dans notre monde. Il n'y a qu'à Caushemesh que l'on trouve des spores éthérals et des roches radio-actives.",
+				"end": "Ha parfait, grâce à toi, nous avons retrouver de quoi faire le parfum spécial de Caushemesh. Impossible d'imaginer se lever le matin sans cette petite coquetterie !",
+				"orchid": {
+					"name": "1 × Orchidée Fantasque geben"
+				},
+				"air": {
+					"name": "1 × Energie Air geben"
+				},
+				"rock": {
+					"name": "2 × Roche radio-active geben"
+				},
+				"spore": {
+					"name": "5 × Spore éthéral geben"
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -9805,6 +10793,23 @@
 				"dig_clay": "Dein Dinoz hat Ton der Mutantenfälle ausgegraben. Jetzt fehlt das Lavasalz aus Fosselave.",
 				"dig_salt": "Dein Dinoz hat Lavasalz aus Fosselave ausgegraben. Es fehlt nur noch das Eis der Tiefen Schluchten.",
 				"dig_ice": "Dein Dinoz hat Eis der Tiefen Schluchten ausgegraben. Du hast alles, was Don Fuego verlangt hat!"
+			}
+		},
+		"caush": {
+			"name": "Die Ära von Caushemesh",
+			"colossus": {
+				"arcadu": {
+					"fled": "Adult Dwarf Archelion flieht schwer verwundet! Noch ist er nicht besiegt: Er kommt wieder...",
+					"eradicated": "Adult Dwarf Archelion ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
+				},
+				"behemu": {
+					"fled": "Behemotin flieht schwer verwundet! Noch ist er nicht besiegt: Er kommt wieder...",
+					"eradicated": "Behemotin ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
+				},
+				"serpe": {
+					"fled": "Serpether flieht schwer verwundet! Noch ist er nicht besiegt: Er kommt wieder...",
+					"eradicated": "Serpether ist endgültig gefallen! Ein Koloss weniger, der durch Dinoland streift."
+				}
 			}
 		}
 	},

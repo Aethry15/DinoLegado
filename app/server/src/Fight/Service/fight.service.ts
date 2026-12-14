@@ -34,6 +34,7 @@ import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
 import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
+import { CAUSH_COLOSSUS_VICTORIES, caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getCombatZoneXpMultiplier, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
@@ -78,6 +79,7 @@ import {
 } from '../../MonsterHunt/Controller/monsterHunt.controller.js';
 import { prisma } from '../../prisma.js';
 import { advanceMerguezScenarioOnMerguezUsedTx } from '../../Scenario/Controller/merguezScenario.controller.js';
+import { recordCaushColossusVictory, rollCaushColossus } from '../../Scenario/Service/caushColossus.service.js';
 import { readMonislScenarioState } from '../../Scenario/Service/monislScenarioState.service.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { addMoney, removeMoney } from '../../User/Controller/money.controller.js';
@@ -336,6 +338,11 @@ export async function fightMonstersAtPlace(
 	) {
 		monsters = [];
 	}
+	// Caushemesh 28 a 30: uno de cada ocho combates en la zona de un Coloso es contra él, a solas.
+	const colossus = await rollCaushColossus(tx ?? prisma, user.id, placeId);
+	if (colossus) {
+		monsters = [colossus.monster];
+	}
 	let monislOutpostGuardCount = 0;
 	// The patrol reacts to fighting at its outpost. A battle en route starts before the group is there.
 	if (
@@ -352,6 +359,9 @@ export async function fightMonstersAtPlace(
 	const fightResult = calculateFightVsMonsters(team, user, placeId, monsters, undefined, undefined, {
 		monislOutpostGuardCount
 	});
+	const winner = fightResult.outcome === FightOutcome.AttackerWin;
+	// Las dos primeras veces el Coloso huye herido (sin experiencia); la tercera cae de verdad.
+	const colossusFlees = colossus !== null && winner && colossus.victories + 1 < CAUSH_COLOSSUS_VICTORIES;
 	const result = await settleFightRewards(
 		tx ?? null,
 		team,
@@ -359,10 +369,16 @@ export async function fightMonstersAtPlace(
 		fightResult,
 		placeId,
 		user,
-		fightResult.monislOutpostExpelled ? { ...options, xpMultiplier: 0 } : options
+		fightResult.monislOutpostExpelled || colossusFlees ? { ...options, xpMultiplier: 0 } : options
 	);
+	let endText: FightResult['endText'];
+	if (colossus && winner) {
+		const eradicated = tx
+			? await recordCaushColossusVictory(tx, user.id, colossus)
+			: await prisma.$transaction(inner => recordCaushColossusVictory(inner, user.id, colossus));
+		endText = { type: 'message', text: caushColossusText(colossus.colossus.key, eradicated) };
+	}
 	// Progression des missions après une victoire.
-	const winner = fightResult.outcome === FightOutcome.AttackerWin;
 	if (winner) {
 		const defeatedMonsterKeys = monsters
 			.map(monster => getMonsterKeyById(monster.id))
@@ -398,7 +414,7 @@ export async function fightMonstersAtPlace(
 			else await prisma.$transaction(advanceMissions);
 		}
 	}
-	return result;
+	return endText ? { ...result, endText } : result;
 }
 
 /**

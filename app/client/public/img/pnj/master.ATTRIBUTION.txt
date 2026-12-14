@@ -1,0 +1,3 @@
+Master of Caushemesh portrait - Motion Twin (DinoRPG)
+Source: the original DinoRPG portrait of the last master of Caushemesh (gfx="master", 100 x 100 px; SHA-256 2C09C216CE7C3EA9F82558034886B3D3EB448C2D2B28E115E4A976FDB5CF8848).
+Original game art, unchanged: only encoded to lossless WebP for the static portrait loader. The original has no animated SWF for this character.

@@ -50,6 +50,30 @@ const legacyMonsterDisplays = new Map(
 	})
 );
 
+/**
+ * Los lugares de la ciudad de Caushemesh guardan el nombre del decorado del mapa (cpuits...), que no es
+ * un fondo de combate. Cada uno usa el fondo de combate original de la librería que le corresponde.
+ */
+const CAUSHEMESH_FIGHT_BACKGROUNDS: Readonly<Record<string, string>> = {
+	cporte: 'c_porte',
+	cacrop: 'c_ville',
+	cgrav: 'c_rocher',
+	cpuits: 'c_reacteur',
+	ctecno: 'c_usine',
+	ccrane: 'c_skull',
+	cextra: 'c_labo',
+	cpyra1: 'c_palais',
+	cpyra2: 'c_trone'
+};
+
+/**
+ * Márgenes por defecto de la zona por la que caminan los luchadores, los del original
+ * (`data/Background.hx`: mtop 120 y mbottom 20 si el fondo no dice otra cosa). Sin el margen de abajo
+ * los luchadores llegan a pisar el borde inferior de la escena.
+ */
+export const DEFAULT_FIGHT_MARGIN_TOP = 120;
+export const DEFAULT_FIGHT_MARGIN_BOTTOM = 20;
+
 export function resolveFightingPlace(placeId: number, background?: string) {
 	const place = Object.values(placeListv2).find(p => p.placeId === placeId);
 	if (!place) return;
@@ -59,11 +83,15 @@ export function resolveFightingPlace(placeId: number, background?: string) {
 	if (bg && ['stowr1', 'stowr2', 'stowr3'].includes(bg)) {
 		bg = 's_devor';
 	}
+	// Sin esto los combates de la ciudad de Caushemesh se dibujan sobre una escena vacía.
+	if (bg && CAUSHEMESH_FIGHT_BACKGROUNDS[bg]) {
+		bg = CAUSHEMESH_FIGHT_BACKGROUNDS[bg];
+	}
 
 	return {
 		bg: bg,
-		top: place.top ?? 120,
-		bottom: place.bottom ?? 0,
+		top: place.top ?? DEFAULT_FIGHT_MARGIN_TOP,
+		bottom: place.bottom ?? DEFAULT_FIGHT_MARGIN_BOTTOM,
 		right: 0,
 		ground: place.ground ?? GroundEnum.NONE
 	};

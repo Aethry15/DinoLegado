@@ -28,6 +28,8 @@ export type DialogEffect =
 	| { type: 'giveIngredient'; ingredientId: number; count: number }
 	| { type: 'giveMoney'; moneyType: DialogMoneyType; amount: number }
 	| { type: 'startConcentration' }
+	/** Caushemesh paso 16 (`/act/union`): el Dino se pone en formación frente a la puerta (14 Dinos). */
+	| { type: 'caushUnion' }
 	| { type: 'clinicTreatment' }
 	| { type: 'clinicSurgery' }
 	/** Despegue del Flying Broky 5 (broc.xml: drand(6) entre depart_1..depart_5). */

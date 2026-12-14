@@ -78,7 +78,16 @@ export enum Boss {
 	MONSTER_HUNT_MIMIC = 'MONSTER_HUNT_MIMIC',
 	MONSTER_HUNT_MEGA_WOLF = 'MONSTER_HUNT_MEGA_WOLF',
 	MONSTER_HUNT_WEREZORE = 'MONSTER_HUNT_WEREZORE',
-	LUCETTE = 'LUCETTE'
+	LUCETTE = 'LUCETTE',
+	STRANGE_PROWLER = 'STRANGE_PROWLER',
+	// Colosos de Caushemesh que andan sueltos por Dinoland (pasos 28 a 30).
+	BEHEMOTIN = 'BEHEMOTIN',
+	DWARF_ARCHELION = 'DWARF_ARCHELION',
+	MANDRAGORE_CAUSH = 'MANDRAGORE_CAUSH',
+	// Caushemesh, parte 5: Belius sale de la grieta del Complejo de Extracción y Taurus viene a ayudarlo.
+	BELIUS = 'BELIUS',
+	BELIUS_2 = 'BELIUS_2',
+	TAURUS_2 = 'TAURUS_2'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1582,5 +1591,186 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		skills: [Skill.FOCUS, Skill.CELERITE],
 		zones: [],
 		canBeCaptured: false
+	},
+	/**
+	 * Merodeador Extraño de Caushemesh (paso 6, con darki1 y darki4).
+	 * MT monsters.xml: rodeur level="50" elts="70:30" life="400" xp="0" gold="0" balance="1" boss="1".
+	 */
+	[Boss.STRANGE_PROWLER]: {
+		id: Boss.STRANGE_PROWLER,
+		boss: true,
+		name: 'rodeur',
+		level: 50,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 70,
+		bonus_defense: 30,
+		resilience: 40,
+		hp: 400,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		zones: [],
+		canBeCaptured: false
+	},
+	/**
+	 * Colosos sueltos (pasos 28 a 30): aparecen al azar en su zona, ver caushColossus.ts.
+	 * MT monsters.xml: behemu level="75" elts="90:100" skills="celer:sdevie:double" life="1000" xp="500".
+	 */
+	[Boss.BEHEMOTIN]: {
+		id: Boss.BEHEMOTIN,
+		boss: true,
+		name: 'behemu',
+		level: 75,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 90,
+		bonus_defense: 100,
+		resilience: 0,
+		hp: 1000,
+		xp: 500,
+		odds: 100,
+		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
+		zones: [],
+		canBeCaptured: false
+	},
+	/** MT monsters.xml: arcadu level="75" skills="celer:sdevie:double" elts="80:120" life="1000" xp="500". */
+	[Boss.DWARF_ARCHELION]: {
+		id: Boss.DWARF_ARCHELION,
+		boss: true,
+		name: 'arcadu',
+		level: 75,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 80,
+		bonus_defense: 120,
+		resilience: 0,
+		hp: 1000,
+		xp: 500,
+		odds: 100,
+		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
+		zones: [],
+		canBeCaptured: false
+	},
+	/**
+	 * Mandrágora no quiere ir a ver a Sofía (Caushemesh, paso 32). MT monsters.xml:
+	 * mandr3 frame="mandragore" level="80" nomove="1" elts="80:140" gold="0" xp="0" life="2000".
+	 */
+	[Boss.MANDRAGORE_CAUSH]: {
+		id: Boss.MANDRAGORE_CAUSH,
+		boss: true,
+		name: 'mandr3',
+		level: 80,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 80,
+		bonus_defense: 140,
+		resilience: 0,
+		hp: 2000,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		skills: [],
+		zones: [],
+		canBeCaptured: false,
+		noMove: true,
+		display: 'mandragore'
+	},
+	/**
+	 * Belius, el Polvorón infernal, sale de la grieta (Caushemesh, paso 40). MT monsters.xml:
+	 * belius level="90" elts="10:10:20:10:40" life="1000" boss="1" xp="1000" skills="sdevie:halein:rayonk:brave:acroba".
+	 */
+	[Boss.BELIUS]: {
+		id: Boss.BELIUS,
+		boss: true,
+		name: 'belius',
+		level: 90,
+		elements: {
+			fire: 10,
+			wood: 10,
+			water: 20,
+			lightning: 10,
+			air: 40
+		},
+		resilience: 0,
+		hp: 1000,
+		xp: 1000,
+		odds: 100,
+		skills: [Skill.SOURCE_DE_VIE, Skill.HALEINE_FETIVE, Skill.RAYON_KAAR_SHER, Skill.BRAVE, Skill.ACROBATE],
+		zones: [],
+		canBeCaptured: false,
+		display: 'belius'
+	},
+	/**
+	 * Belius vuelve con Taurus; Mandrágora y Sofía pelean al lado del Dino (paso 41). MT monsters.xml:
+	 * beliu2 frame="belius" level="90" elts="10:10:20:10:40" life="1500" xp="0" gold="0".
+	 */
+	[Boss.BELIUS_2]: {
+		id: Boss.BELIUS_2,
+		boss: true,
+		name: 'beliu2',
+		level: 90,
+		elements: {
+			fire: 10,
+			wood: 10,
+			water: 20,
+			lightning: 10,
+			air: 40
+		},
+		resilience: 0,
+		hp: 1500,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		skills: [Skill.SOURCE_DE_VIE, Skill.HALEINE_FETIVE, Skill.RAYON_KAAR_SHER, Skill.BRAVE, Skill.ACROBATE],
+		zones: [],
+		canBeCaptured: false,
+		display: 'belius'
+	},
+	/**
+	 * MT monsters.xml: tauru2 frame="taurus" level="90" elts="40:10:10:10:10" life="2000" xp="0" gold="0"
+	 * skills="bdefeu:coulee:meteor:brave:acroba".
+	 */
+	[Boss.TAURUS_2]: {
+		id: Boss.TAURUS_2,
+		boss: true,
+		name: 'tauru2',
+		level: 90,
+		elements: {
+			fire: 40,
+			wood: 10,
+			water: 10,
+			lightning: 10,
+			air: 10
+		},
+		resilience: 0,
+		hp: 2000,
+		xp: 0,
+		gold: 0,
+		odds: 100,
+		skills: [Skill.BOULE_DE_FEU, Skill.COULEE_DE_LAVE, Skill.METEORES, Skill.BRAVE, Skill.ACROBATE],
+		zones: [],
+		canBeCaptured: false,
+		display: 'taurus'
 	}
 };

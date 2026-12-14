@@ -10,8 +10,10 @@ import { describe, expect, it } from 'vitest';
 import { createI18n } from 'vue-i18n';
 
 import {
+	DEFAULT_FIGHT_MARGIN_BOTTOM,
 	resolveFighterDisplay,
 	resolveFighterSize,
+	resolveFightingPlace,
 	resolveMonsterName,
 	transpileFight
 } from '../../src/fight/transpileFight';
@@ -436,5 +438,16 @@ describe('Monster Island fight presentation', () => {
 			skill: SkillVisualEffect.HYPNOSE,
 			details: { fid: owner.id, targets: [{ id: caught.id }] }
 		});
+	});
+});
+
+describe('Fight scene margins', () => {
+	it('keeps the original bottom margin so fighters do not step on the lower edge of the scene', () => {
+		// MT data/Background.hx: mbottom is 20 unless the background says otherwise.
+		expect(DEFAULT_FIGHT_MARGIN_BOTTOM).toBe(20);
+		// Extraction complex (cextra): where Mandragore and Sofia fight Belius and Taurus.
+		expect(resolveFightingPlace(140)).toMatchObject({ bg: 'c_labo', top: 120, bottom: 20 });
+		// A place with its own top margin keeps it.
+		expect(resolveFightingPlace(5)).toMatchObject({ bg: 's_dnv', top: 155, bottom: 20 });
 	});
 });

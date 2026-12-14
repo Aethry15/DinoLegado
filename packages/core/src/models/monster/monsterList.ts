@@ -127,6 +127,14 @@ export enum Monster {
 	MONSTER_HUNT_AMENPENNE = 'MONSTER_HUNT_AMENPENNE',
 	MONSTER_HUNT_MARCANGLIER = 'MONSTER_HUNT_MARCANGLIER',
 	KABUKI_YAKUZI = 'KABUKI_YAKUZI',
+	// Caushemesh (MT monsters.xml)
+	DARK_PTEROZ = 'DARK_PTEROZ',
+	DARK_HIPPOCLAMP = 'DARK_HIPPOCLAMP',
+	DARK_ROCKY = 'DARK_ROCKY',
+	DARK_GORILLOZ = 'DARK_GORILLOZ',
+	ROKING = 'ROKING',
+	CRANITE = 'CRANITE',
+	CROKOCROC = 'CROKOCROC',
 	ANY = 'ANY'
 }
 
@@ -1745,9 +1753,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 	[Monster.GROULEM]: {
 		id: Monster.GROULEM,
 		name: 'groule',
-		places: [
-			// TODO: add Caushemesh places
-		],
+		places: [PlaceEnum.CPORTE, PlaceEnum.CACROP, PlaceEnum.CGRAV, PlaceEnum.CPUITS, PlaceEnum.CCRANE, PlaceEnum.CPYRA2],
 		level: 54,
 		elements: {
 			fire: 0,
@@ -1763,7 +1769,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		odds: 100,
 		xp: 30,
 		skills: [Skill.M_ELECTROCUTION],
-		zones: [],
+		zones: [MapZone.ALL],
 		canBeCaptured: false,
 		entrance: EntranceEffect.GROUND
 	},
@@ -2632,10 +2638,14 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		xp: 40,
 		odds: 100,
 		skills: [],
-		zones: [],
+		zones: [MapZone.ALL],
 		places: [
-			PlaceEnum.PORTES_DE_CAUSHEMESH
-			// TODO: Add caushemesh places
+			PlaceEnum.CPORTE,
+			PlaceEnum.CACROP,
+			PlaceEnum.CPUITS,
+			PlaceEnum.CTECNO,
+			PlaceEnum.CCRANE,
+			PlaceEnum.CPYRA1
 		],
 		canBeCaptured: false
 	},
@@ -2732,6 +2742,124 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		dark: true,
 		size: 150,
 		display: 'marca'
+	},
+	// Caushemesh. Motion Twin: DinoRPG/xml/fr/monsters.xml (WebGamesArchives 8b8e2f20).
+	// «elts» de 5 valores son elementos; de 2, ataque y defensa; balance="1" es resiliencia 40.
+	[Monster.DARK_PTEROZ]: {
+		id: Monster.DARK_PTEROZ,
+		name: 'darki4',
+		level: 55,
+		elements: { fire: 30, wood: 15, water: 10, lightning: 5, air: 15 },
+		resilience: 0,
+		hp: 200,
+		xp: 30,
+		odds: 60,
+		zones: [MapZone.ALL],
+		places: [PlaceEnum.CTECNO, PlaceEnum.CCRANE, PlaceEnum.CEXTRA],
+		canBeCaptured: false,
+		display: 'dinoz:6A02088H9A2000000',
+		dark: true,
+		size: 250
+	},
+	[Monster.DARK_HIPPOCLAMP]: {
+		id: Monster.DARK_HIPPOCLAMP,
+		name: 'darki5',
+		level: 52,
+		elements: { fire: 30, wood: 15, water: 10, lightning: 10, air: 5 },
+		resilience: 0,
+		hp: 200,
+		xp: 40,
+		odds: 100,
+		zones: [MapZone.ALL],
+		places: [PlaceEnum.CTECNO, PlaceEnum.CCRANE, PlaceEnum.CEXTRA],
+		canBeCaptured: false,
+		display: 'dinoz:9A0JEE2OFD2000000',
+		dark: true,
+		size: 250
+	},
+	[Monster.DARK_ROCKY]: {
+		id: Monster.DARK_ROCKY,
+		name: 'darkia',
+		level: 57,
+		elements: { fire: 5, wood: 10, water: 35, lightning: 30, air: 10 },
+		resilience: 0,
+		hp: 300,
+		xp: 40,
+		odds: 60,
+		zones: [MapZone.ALL],
+		places: [PlaceEnum.CTECNO, PlaceEnum.CCRANE, PlaceEnum.CEXTRA],
+		canBeCaptured: false,
+		display: 'dinoz:5A0KEE2OFD0000000',
+		dark: true,
+		size: 250
+	},
+	[Monster.DARK_GORILLOZ]: {
+		id: Monster.DARK_GORILLOZ,
+		name: 'darkib',
+		level: 51,
+		elements: { fire: 10, wood: 30, water: 5, lightning: 35, air: 10 },
+		resilience: 0,
+		hp: 400,
+		xp: 30,
+		odds: 60,
+		zones: [MapZone.ALL],
+		places: [PlaceEnum.CTECNO, PlaceEnum.CCRANE, PlaceEnum.CEXTRA],
+		canBeCaptured: false,
+		display: 'dinoz:AA04547L441000000',
+		dark: true,
+		size: 200
+	},
+	[Monster.ROKING]: {
+		id: Monster.ROKING,
+		name: 'roking',
+		level: 56,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 70,
+		bonus_defense: 90,
+		resilience: 40,
+		hp: 100,
+		xp: 25,
+		odds: 100,
+		zones: [MapZone.ALL],
+		places: [PlaceEnum.CPORTE, PlaceEnum.CACROP, PlaceEnum.CGRAV, PlaceEnum.CPUITS, PlaceEnum.CCRANE, PlaceEnum.CPYRA2],
+		canBeCaptured: false
+	},
+	[Monster.CRANITE]: {
+		id: Monster.CRANITE,
+		name: 'cranit',
+		level: 52,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 60,
+		bonus_defense: 10,
+		resilience: 40,
+		hp: 200,
+		xp: 20,
+		odds: 100,
+		zones: [MapZone.ALL],
+		places: [
+			PlaceEnum.CPORTE,
+			PlaceEnum.CACROP,
+			PlaceEnum.CPUITS,
+			PlaceEnum.CTECNO,
+			PlaceEnum.CCRANE,
+			PlaceEnum.CPYRA1
+		],
+		canBeCaptured: false
+	},
+	[Monster.CROKOCROC]: {
+		id: Monster.CROKOCROC,
+		name: 'crokoc',
+		level: 50,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 70,
+		bonus_defense: 30,
+		resilience: 40,
+		hp: 60,
+		xp: 20,
+		odds: 100,
+		zones: [MapZone.ALL],
+		places: [PlaceEnum.CPORTE, PlaceEnum.CACROP, PlaceEnum.CPUITS, PlaceEnum.CTECNO, PlaceEnum.CCRANE],
+		canBeCaptured: false
 	},
 	[Monster.ANY]: {
 		id: Monster.ANY,

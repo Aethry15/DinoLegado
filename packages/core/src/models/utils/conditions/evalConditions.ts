@@ -2,6 +2,7 @@ import { CompareMode, Condition, RandomBasis } from '../../conditions/conditions
 import { ConditionsContext } from '../../conditions/conditionsContext.js';
 import { dinozStatusIdByKey } from '../../dinoz/statusKeyMap.js';
 import { DayKey } from '../../enums/DayType.js';
+import { getCaushRockDirection } from '../../place/caushRock.js';
 
 function compare(left: number, right: number, mode: CompareMode): boolean {
 	switch (mode) {
@@ -46,6 +47,31 @@ export function evalTimedRandomCondition(now: Date, max: number, subject: string
 	const hourSeed = Math.floor(now.getTime() / (1000 * 60 * 60));
 	const seed = hourSeed + (typeof subject === 'string' ? hashString(subject) : subject);
 	return seededRandom(seed, max) === 0;
+}
+
+/**
+ * Tirada con semilla de hourrand/dayrand para quien no tiene un ConditionsContext completo
+ * (las condiciones de diálogo del servidor). La base «dialog» necesita la semilla de la conversación: null.
+ */
+export function rollSeededRandom(params: {
+	now: Date;
+	basis: RandomBasis;
+	max: number;
+	dinozId: number;
+	userId: string;
+}): number | null {
+	switch (params.basis) {
+		case 'day':
+			return seededRandom(Math.floor(params.now.getTime() / (1000 * 60 * 60 * 24)), params.max);
+		case 'hour':
+			return seededRandom(Math.floor(params.now.getTime() / (1000 * 60 * 60)), params.max);
+		case 'dino':
+			return seededRandom(params.dinozId, params.max);
+		case 'user':
+			return seededRandom(hashString(params.userId), params.max);
+		case 'dialog':
+			return null;
+	}
 }
 
 function getRandomSeed(context: ConditionsContext, basis: RandomBasis): number {
@@ -106,7 +132,7 @@ export function evalCondition(context: ConditionsContext, condition: Condition):
 		case 'day':
 			return normalize(getDayKey(context.now)) === normalize(condition.key);
 		case 'caushrock':
-			return compare(context.world.rockDirectionIndex ?? -1, condition.direction, 'eq');
+			return compare(context.world.rockDirectionIndex ?? getCaushRockDirection(context.now), condition.direction, 'eq');
 		case 'level':
 			return context.dinoz.level >= condition.value;
 		case 'effect': {

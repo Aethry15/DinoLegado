@@ -3,6 +3,7 @@ import { atlanteGuardDialog } from './atlanteGuard.dialog.js';
 import { baoBobDialog } from './baoBob.dialog.js';
 import { baoFanDialog } from './baoFan.dialog.js';
 import { brocDialog } from './broc.dialog.js';
+import { caushDialogs } from './caush.dialog.js';
 import {
 	clinicAnnaFinishedDialog,
 	clinicAnnaIntroDialog,
@@ -211,5 +212,7 @@ export const dialogDefinitions = [
 	// Búsqueda de Nimbao, parte 1
 	...nimbaoDialogs,
 	// Segunda búsqueda de Nimbao (nimba2)
-	...nimba2Dialogs
+	...nimba2Dialogs,
+	// Búsqueda de Caushemesh (caush), parte 1
+	...caushDialogs
 ];
