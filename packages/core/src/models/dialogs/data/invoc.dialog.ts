@@ -1,7 +1,14 @@
+import type { Condition } from '../../conditions/conditions.js';
 import { PlaceEnum } from '../../enums/PlaceEnum.js';
 import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
-import type { DialogLinkDefinition, DialogPhaseDefinition, DialogPnj } from '../dialog.js';
+import type {
+	DialogDefinition,
+	DialogInjectionDefinition,
+	DialogLinkDefinition,
+	DialogPhaseDefinition,
+	DialogPnj
+} from '../dialog.js';
 import type { DialogEffect } from '../dialogEffect.js';
 
 /**
@@ -35,6 +42,8 @@ const LEARNED = `skill(${INVOCATEUR})`;
 const NOT_LEARNED = `!${LEARNED}`;
 const LEARN_INVOCATEUR: DialogEffect = { type: 'skill', skillid: INVOCATEUR };
 const FAST = { fast: true };
+const INVOCATION_ENABLED = '(admin()|active(invoc))';
+const CAN_AWAKEN = `scenario(invoc,0)+${INVOCATION_ENABLED}`;
 
 function phases(
 	dialogKey: string,
@@ -65,12 +74,23 @@ function links(
 
 const pnj = (gfx: string, background = '1', frame = 'speak'): DialogPnj => ({ image: false, gfx, frame, background });
 
+function defineRaceInvocationDialog<
+	T extends DialogDefinition & { cond: Condition; inject: DialogInjectionDefinition[] }
+>(dialog: T): T {
+	const entryIds = new Set(dialog.inject.flatMap(injection => injection.linkIds));
+	for (const link of Object.values(dialog.links)) {
+		if (entryIds.has(link.id)) continue; // The dialog engine already adds the condition to entry links.
+		link.cond = link.cond ? { type: 'and', left: dialog.cond, right: link.cond } : dialog.cond;
+	}
+	return defineDialog(dialog);
+}
+
 // zenit (en el original: «Maestro Zenit») — opción dentro de su conversación habitual.
 export const invocZenitDialog = defineDialog({
 	id: 'invoc_zenit',
 	place: PlaceEnum.FORCEBRUT,
 	name: 'npc.maitrZenit.name',
-	cond: c(`scenario(invoc,0)+(admin()|active(invoc))`),
+	cond: c(CAN_AWAKEN),
 	pnj: pnj('zenit', '2'),
 	phases: phases('zenit', [
 		['suite', ['suite2']],
@@ -79,7 +99,13 @@ export const invocZenitDialog = defineDialog({
 		['suite4', ['suite5'], { effects: [{ type: 'scenario', scenario: 'invoc', phase: 1 }] }],
 		['suite5', [], { ...FAST }]
 	]),
-	links: links('zenit', [['suite'], ['suite2'], ['suite3'], ['suite4'], ['suite5']]),
+	links: links('zenit', [
+		['suite', undefined, CAN_AWAKEN],
+		['suite2', undefined, CAN_AWAKEN],
+		['suite3', undefined, CAN_AWAKEN],
+		['suite4', undefined, CAN_AWAKEN],
+		['suite5', undefined, INVOCATION_ENABLED]
+	]),
 	inject: [{ dialogId: 'maitrZenit', phaseId: 'begin', linkIds: ['suite'] }]
 });
 
@@ -123,7 +149,7 @@ export const invocCastivoreDialog = defineDialog({
 });
 
 // sirain (en el original: «Ana Tomía») — opción dentro de su conversación habitual.
-export const invocSirainDialog = defineDialog({
+export const invocSirainDialog = defineRaceInvocationDialog({
 	id: 'invoc_sirain',
 	place: PlaceEnum.CLINIQUE,
 	name: 'npc.clinic.name',
@@ -144,7 +170,7 @@ export const invocSirainDialog = defineDialog({
 });
 
 // feross (en el original: «M. Bao Bob») — opción dentro de su conversación habitual.
-export const invocFerossDialog = defineDialog({
+export const invocFerossDialog = defineRaceInvocationDialog({
 	id: 'invoc_feross',
 	place: PlaceEnum.BAO_BOB,
 	name: 'npc.baoBob.name',
@@ -162,7 +188,7 @@ export const invocFerossDialog = defineDialog({
 });
 
 // mouef (en el original: «El Venerable») — opción dentro de su conversación habitual.
-export const invocMoueffeDialog = defineDialog({
+export const invocMoueffeDialog = defineRaceInvocationDialog({
 	id: 'invoc_moueffe',
 	place: PlaceEnum.REPAIRE_DU_VENERABLE,
 	name: 'npc.venerable.name',
@@ -180,7 +206,7 @@ export const invocMoueffeDialog = defineDialog({
 });
 
 // kabuki (en el original: «Yakuzi») — opción dentro de su conversación habitual.
-export const invocKabukiDialog = defineDialog({
+export const invocKabukiDialog = defineRaceInvocationDialog({
 	id: 'invoc_kabuki',
 	place: PlaceEnum.ITOTEM,
 	name: 'npc.yakuziTotem.name',
@@ -209,7 +235,7 @@ export const invocKabukiDialog = defineDialog({
 });
 
 // nuagoz (en el original: «Señora X») — opción dentro de su conversación habitual.
-export const invocNuagozDialog = defineDialog({
+export const invocNuagozDialog = defineRaceInvocationDialog({
 	id: 'invoc_nuagoz',
 	place: PlaceEnum.FORCEBRUT,
 	name: 'npc.madameX.name',
@@ -228,7 +254,7 @@ export const invocNuagozDialog = defineDialog({
 });
 
 // wanwan (en el original: «Guardián de la Jungla») — opción dentro de su conversación habitual.
-export const invocWanwanDialog = defineDialog({
+export const invocWanwanDialog = defineRaceInvocationDialog({
 	id: 'invoc_wanwan',
 	place: PlaceEnum.PORTE_DE_SYLVENOIRE,
 	name: 'npc.forestGuardian.name',
@@ -246,7 +272,7 @@ export const invocWanwanDialog = defineDialog({
 });
 
 // pigmou (en el original: «Chamán Lacio») — opción dentro de su conversación habitual.
-export const invocPigmouDialog = defineDialog({
+export const invocPigmouDialog = defineRaceInvocationDialog({
 	id: 'invoc_pigmou',
 	place: PlaceEnum.FOSSELAVE,
 	name: 'npc.shamanMou.name',
@@ -264,7 +290,7 @@ export const invocPigmouDialog = defineDialog({
 });
 
 // plan (en el original: «Maestro Elemental») — opción dentro de su conversación habitual.
-export const invocPlanailleDialog = defineDialog({
+export const invocPlanailleDialog = defineRaceInvocationDialog({
 	id: 'invoc_planaille',
 	place: PlaceEnum.FOSSELAVE,
 	name: 'npc.elMaster.name',
@@ -283,7 +309,7 @@ export const invocPlanailleDialog = defineDialog({
 });
 
 // winks (en el original: «Guardia Atlanteido») — opción dentro de su conversación habitual.
-export const invocWinksDialog = defineDialog({
+export const invocWinksDialog = defineRaceInvocationDialog({
 	id: 'invoc_winks',
 	place: PlaceEnum.CHUTES_MUTANTES,
 	name: 'npc.atlanteGuard.name',
@@ -301,7 +327,7 @@ export const invocWinksDialog = defineDialog({
 });
 
 // gorill (en el original: «El Guía Michel») — opción dentro de su conversación habitual.
-export const invocGorillozDialog = defineDialog({
+export const invocGorillozDialog = defineRaceInvocationDialog({
 	id: 'invoc_gorilloz',
 	place: PlaceEnum.DINOVILLE,
 	name: 'npc.guideMichel.name',
@@ -319,7 +345,7 @@ export const invocGorillozDialog = defineDialog({
 });
 
 // hippo (en el original: «Maestro Hydargol») — opción dentro de su conversación habitual.
-export const invocHippoclampDialog = defineDialog({
+export const invocHippoclampDialog = defineRaceInvocationDialog({
 	id: 'invoc_hippoclamp',
 	place: PlaceEnum.CHUTES_MUTANTES,
 	name: 'npc.hydargol.name',
@@ -338,7 +364,7 @@ export const invocHippoclampDialog = defineDialog({
 });
 
 // pteroz (en el original: «Profesor Eugenio») — opción dentro de su conversación habitual.
-export const invocPterozDialog = defineDialog({
+export const invocPterozDialog = defineRaceInvocationDialog({
 	id: 'invoc_pteroz',
 	place: PlaceEnum.UNIVERSITE,
 	name: 'npc.eugene.name',
@@ -366,7 +392,7 @@ export const invocPterozDialog = defineDialog({
 });
 
 // santaz (en el original: «Broc») — opción dentro de su conversación habitual.
-export const invocSantazDialog = defineDialog({
+export const invocSantazDialog = defineRaceInvocationDialog({
 	id: 'invoc_santaz',
 	place: PlaceEnum.ATELIER_BROC,
 	name: 'npc.broc.name',
@@ -394,7 +420,7 @@ export const invocSantazDialog = defineDialog({
 });
 
 // mahamu (en el original: «Papy Jose») — opción dentro de su conversación habitual.
-export const invocMahamutiDialog = defineDialog({
+export const invocMahamutiDialog = defineRaceInvocationDialog({
 	id: 'invoc_mahamuti',
 	place: PlaceEnum.PAPY_JOE,
 	name: 'npc.papyJoe.name',
@@ -413,7 +439,7 @@ export const invocMahamutiDialog = defineDialog({
 });
 
 // toufu (en el original: «Maestro Zenit») — opción dentro de su conversación habitual.
-export const invocToufufuDialog = defineDialog({
+export const invocToufufuDialog = defineRaceInvocationDialog({
 	id: 'invoc_toufufu',
 	place: PlaceEnum.FORCEBRUT,
 	name: 'npc.maitrZenit.name',
@@ -432,7 +458,7 @@ export const invocToufufuDialog = defineDialog({
 });
 
 // soufle (en el original: «Sabio Menthos») — opción dentro de su conversación habitual.
-export const invocSouffletDialog = defineDialog({
+export const invocSouffletDialog = defineRaceInvocationDialog({
 	id: 'invoc_soufflet',
 	place: PlaceEnum.OBSERVATOIRE,
 	name: 'npc.nimbao.names.menthos',
@@ -450,7 +476,7 @@ export const invocSouffletDialog = defineDialog({
 });
 
 // smog (en el original: «Viejo Robot») — opción dentro de su conversación habitual.
-export const invocSmogDialog = defineDialog({
+export const invocSmogDialog = defineRaceInvocationDialog({
 	id: 'invoc_smog',
 	place: PlaceEnum.TETE_DE_L_ILE,
 	name: 'npc.nimbao.names.oldbot',
@@ -470,7 +496,7 @@ export const invocSmogDialog = defineDialog({
 });
 
 // trice (en el original: «Popotholeler») — opción dentro de su conversación habitual.
-export const invocTriceragnonDialog = defineDialog({
+export const invocTriceragnonDialog = defineRaceInvocationDialog({
 	id: 'invoc_triceragnon',
 	place: PlaceEnum.GORGES_PROFONDES,
 	name: 'npc.speleleologue.name',

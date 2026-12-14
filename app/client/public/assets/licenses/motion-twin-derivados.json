@@ -38,6 +38,12 @@
       "source": "https://github.com/motion-twin/WebGamesArchives/blob/8b8e2f202e1fa8cdf1d96e4140dad0cba458054e/DinoRPG/gfx/pnj/filou.fla",
       "changes": "Composición del fotograma bla, reducida y codificada en WebP. Véase la ficha de atribución adjunta.",
       "sha256": "091fd75e29d9a503f4f5056fa16cfd9db69711f489b23d9ce85ee6ecdc94a143"
+    },
+    {
+      "path": "copia/app/client/public/swf/isabella.swf",
+      "source": "https://github.com/motion-twin/WebGamesArchives/blob/8b8e2f202e1fa8cdf1d96e4140dad0cba458054e/DinoRPG/gfx/pnj/isabella.fla",
+      "changes": "Incorporación del SWF histórico de Isabella para el diálogo de Invocador. El FLA de Motion Twin se cita como referencia gráfica.",
+      "sha256": "1fc62066a353d07e18eb2eb4360daa31084b1640d1f360198b8b8a200b567ca9"
     }
   ]
 }

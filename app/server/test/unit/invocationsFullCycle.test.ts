@@ -151,6 +151,33 @@ function grantedSkills(dialog: RuntimeDialog, linkId: string, context: DialogCon
 }
 
 describe('1. cada raza recibe Invocador de su NPC', () => {
+	it('las opciones que conceden Invocador conservan la elegibilidad de cada diálogo inyectado', () => {
+		for (const source of invocationDialogs) {
+			if (!source.inject?.length || source.id === 'invoc_zenit') continue;
+			for (const injection of source.inject) {
+				const host = runtimeDialogs.get(injection.dialogId)!;
+				const grants = Object.values(host.links).filter(
+					link =>
+						link.id.startsWith(`${source.id}_`) &&
+						host.phases[link.target]!.effects.some(effect => effect.type === 'skill' && effect.skillid === INVOCATEUR)
+				);
+				expect(grants).not.toHaveLength(0);
+				for (const link of grants) {
+					const eligible = cases(withNpc)
+						.map(([, , raceId]) => createContext(raceId))
+						.find(context => checkDialogCondition(source.cond, context))!;
+					expect(checkDialogCondition(link.cond, eligible)).toBe(true);
+					expect(checkDialogCondition(link.cond, createContext(RaceEnum.QUETZU))).toBe(false);
+					expect(checkDialogCondition(link.cond, createContext(eligible.dinoz.raceId, { awakened: false }))).toBe(
+						false
+					);
+					eligible.world.activeFeatures.clear();
+					expect(checkDialogCondition(link.cond, eligible)).toBe(false);
+				}
+			}
+		}
+	});
+
 	it.each(cases(withNpc))('%s', (_name, _skill, raceId) => {
 		const entries = entryPoints(raceId);
 		expect(entries.length).toBeGreaterThan(0);
