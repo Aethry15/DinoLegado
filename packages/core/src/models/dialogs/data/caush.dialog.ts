@@ -67,11 +67,13 @@ const fight = (monsters: string[]): Partial<DialogPhaseDefinition> => ({
 });
 
 // 0 — Ciudadela: el Rey de los Rokkys se preocupa por la bruma de los confines.
+// El original pide `scenario(intro,6)`, el último paso de su introducción. Aquí la introducción sigue
+// hasta el paso 7 (COMPLETED) en la misma conversación con Taurus, así que se acepta el 6 o más.
 export const caushKingFogDialog = defineDialog({
 	id: 'caush_king_fog',
 	place: PlaceEnum.CITADELLE_DU_ROI,
 	name: KING_NAME,
-	cond: c('scenario(magnet,13)+scenario(caush,0)+scenario(intro,6)+(admin()|active(caush))'),
+	cond: c('scenario(magnet,13)+scenario(caush,0)+scenario(intro,6+)+(admin()|active(caush))'),
 	first: 'begin',
 	pnj: KING,
 	phases: phases('kingFog', [
