@@ -13,10 +13,10 @@ import { getUserMaxDinoz } from '../../src/Dinoz/Controller/getActiveDinoz.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { getAvailableDinozShopRaces } from '../../src/Shop/Controller/getOrCreateDinozShop.controller.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 
 let server: FastifyInstance;
 
@@ -90,7 +90,7 @@ describe('Dinoz shop purchases', () => {
 				userId: user.id
 			}
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const response = await server.inject({
 			method: 'POST',
 			url: `/api/shop/dinoz/buydinoz/${selectedShopDinoz.id}`,
@@ -179,7 +179,7 @@ describe('Dinoz shop purchases', () => {
 				amount: initialGold
 			}
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const response = await server.inject({
 			method: 'POST',
 			url: `/api/shop/dinoz/buydinoz/${shopDinoz.id}`,
@@ -244,7 +244,7 @@ describe('Dinoz shop purchases', () => {
 				amount: initialGold
 			}
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const [firstResponse, secondResponse] = await Promise.all([
 			server.inject({
 				method: 'POST',
@@ -332,7 +332,7 @@ describe('Dinoz shop purchases', () => {
 				amount: initialGold
 			}
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const response = await server.inject({
 			method: 'POST',
 			url: `/api/shop/dinoz/buydinoz/${shopDinoz.id}`,
@@ -432,7 +432,7 @@ describe('Dinoz shop purchases', () => {
 				amount: initialGold
 			}
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const response = await server.inject({
 			method: 'POST',
 			url: `/api/shop/dinoz/buydinoz/${shopDinoz.id}`,
@@ -497,7 +497,7 @@ describe('Dinoz shop lifecycle', () => {
 		const user = await createTestUser({
 			name: 'StableDinozShopBuyer'
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const firstResponse = await server.inject({
 			method: 'GET',
 			url: '/api/shop/dinoz',
@@ -541,7 +541,7 @@ describe('Dinoz shop lifecycle', () => {
 		const user = await createTestUser({
 			name: 'RefreshingDinozShopBuyer'
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		/*
 		 * First opening generates the shop.
 		 */
@@ -650,7 +650,7 @@ describe('Dinoz shop lifecycle', () => {
 		const user = await createTestUser({
 			name: 'ConcurrentDinozShopViewer'
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		/*
 		 * Several browser requests arrive while
 		 * the shop is still empty.
@@ -767,6 +767,51 @@ describe('Dinoz shop race eligibility', () => {
 		expect(raceIds.filter(raceId => raceId === RaceEnum.ROCKY)).toHaveLength(1);
 		expect(raceIds).toHaveLength(10);
 	});
+
+	it('guarantees all earned trophy races in a new stock and keeps its normal size', async () => {
+		const user = await createTestUser({ name: 'TrophyShopNewStock' });
+		await prisma.userRewards.createMany({
+			data: [Reward.PTEROZ, Reward.ROCKY, Reward.HIPPO, Reward.QUETZU].map(rewardId => ({
+				userId: user.id,
+				rewardId
+			}))
+		});
+
+		const response = await server.inject({
+			method: 'GET',
+			url: '/api/shop/dinoz',
+			headers: { cookie: await createFixturePlayerSession(user.id) }
+		});
+		expect(response.statusCode).toBe(200);
+		expect(response.headers['cache-control']).toBe('private, no-store');
+		const shop = response.json<DinozShopEntry[]>();
+		expect(shop).toHaveLength(gameConfig.shop.dinozNumber);
+		expect(shop.map(offer => offer.race)).toEqual(
+			expect.arrayContaining([RaceEnum.PTEROZ, RaceEnum.ROCKY, RaceEnum.HIPPOCLAMP, RaceEnum.QUETZU])
+		);
+	});
+
+	it('adds a newly earned trophy race to existing stock once across concurrent requests', async () => {
+		const user = await createTestUser({ name: 'TrophyShopExistingStock' });
+		const cookie = await createFixturePlayerSession(user.id);
+		const readShop = async () => {
+			const response = await server.inject({
+				method: 'GET',
+				url: '/api/shop/dinoz',
+				headers: { cookie }
+			});
+			expect(response.statusCode).toBe(200);
+			return response.json<DinozShopEntry[]>();
+		};
+		const before = await readShop();
+		expect(before.some(offer => offer.race === RaceEnum.QUETZU)).toBe(false);
+		await prisma.userRewards.create({ data: { userId: user.id, rewardId: Reward.QUETZU } });
+
+		const [after, concurrent] = await Promise.all([readShop(), readShop()]);
+		expect(after).toEqual(concurrent);
+		expect(after).toEqual([...before, expect.objectContaining({ race: RaceEnum.QUETZU })]);
+		expect(await readShop()).toEqual(after);
+	});
 });
 
 describe('Dinoz shop display generation', () => {
@@ -774,7 +819,7 @@ describe('Dinoz shop display generation', () => {
 		const user = await createTestUser({
 			name: 'DinozDisplayViewer'
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		const response = await server.inject({
 			method: 'GET',
 			url: '/api/shop/dinoz',

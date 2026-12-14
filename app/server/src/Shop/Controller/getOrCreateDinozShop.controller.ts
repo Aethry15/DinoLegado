@@ -4,9 +4,8 @@ import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
-import { Prisma } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
-import { prisma } from '../../prisma.js';
+import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { generateDinozDisplay, getRandomNumber } from '../../utils/dinoz/displayDinoz.js';
 
 type DinozShopEntry = {
@@ -50,54 +49,23 @@ const REWARD_DINOZ_SHOP_RACES: Partial<Record<Reward, RaceEnum>> = {
 	[Reward.QUETZU]: RaceEnum.QUETZU
 };
 
-export function getAvailableDinozShopRaces(rewardIds: readonly number[]): DinozRace[] {
-	const raceIds = new Set<RaceEnum>(BASE_DINOZ_SHOP_RACES);
+function getTrophyShopRaceIds(rewardIds: readonly number[]): Set<RaceEnum> {
+	const raceIds = new Set<RaceEnum>();
 	for (const rewardId of rewardIds) {
 		const raceId = REWARD_DINOZ_SHOP_RACES[rewardId as Reward];
 		if (raceId !== undefined) {
 			raceIds.add(raceId);
 		}
 	}
-	return [...raceIds].map(raceId => raceList[raceId]);
+	return raceIds;
 }
 
-function createDinozShopData(userId: string, availableRaces: DinozRace[]): Prisma.UserDinozShopCreateManyInput[] {
-	const dinozArray: Prisma.UserDinozShopCreateManyInput[] = [];
-	for (let index = 0; index < gameConfig.shop.dinozNumber; index++) {
-		const randomRace = availableRaces[getRandomNumber(0, availableRaces.length)];
-		dinozArray.push({
-			userId,
-			raceId: randomRace.raceId,
-			display: generateDinozDisplay(randomRace, '0', '0', '0')
-		});
-	}
-	return dinozArray;
+export function getAvailableDinozShopRaces(rewardIds: readonly number[]): DinozRace[] {
+	return [...BASE_DINOZ_SHOP_RACES, ...getTrophyShopRaceIds(rewardIds)].map(raceId => raceList[raceId]);
 }
 
 export async function getOrCreateDinozShop(userId: string): Promise<DinozShopEntry[]> {
-	return prisma.$transaction(async tx => {
-		/*
-		 * Serialize Dinoz-shop generation for this user.
-		 *
-		 * If several requests arrive concurrently,
-		 * only one transaction can hold this row lock.
-		 */
-		const lockedUser = await tx.$queryRaw<Array<{ id: string }>>`
-			SELECT "id"
-			FROM "User"
-			WHERE "id" = ${userId}::uuid
-			FOR UPDATE
-		`;
-		if (lockedUser.length !== 1) {
-			throw new ExpectedError(`User ${userId} doesn't exist.`);
-		}
-		/*
-		 * IMPORTANT:
-		 * Read the shop AFTER acquiring the lock.
-		 *
-		 * A concurrent request may have generated
-		 * the shop while this transaction was waiting.
-		 */
+	return withUserGameplayTransaction(userId, async tx => {
 		const user = await tx.user.findUnique({
 			where: {
 				id: userId
@@ -121,17 +89,25 @@ export async function getOrCreateDinozShop(userId: string): Promise<DinozShopEnt
 		if (!user) {
 			throw new ExpectedError(`User ${userId} doesn't exist.`);
 		}
-		/*
-		 * Shop already generated:
-		 * return the persisted selection.
-		 */
-		if (user.dinozShop.length > 0) {
+		const rewardIds = user.rewards.map(reward => reward.rewardId);
+		const stockedRaceIds = new Set(user.dinozShop.map(offer => offer.raceId));
+		const racesToAdd = [...getTrophyShopRaceIds(rewardIds)].filter(raceId => !stockedRaceIds.has(raceId));
+		if (user.dinozShop.length === 0) {
+			const availableRaces = getAvailableDinozShopRaces(rewardIds);
+			while (racesToAdd.length < gameConfig.shop.dinozNumber) {
+				const randomRace = availableRaces[getRandomNumber(0, availableRaces.length)];
+				racesToAdd.push(randomRace.raceId);
+			}
+		}
+		if (racesToAdd.length === 0) {
 			return formatDinozShop(user.dinozShop);
 		}
-		const availableRaces = getAvailableDinozShopRaces(user.rewards.map(reward => reward.rewardId));
-		const dinozArray = createDinozShopData(userId, availableRaces);
 		await tx.userDinozShop.createMany({
-			data: dinozArray
+			data: racesToAdd.map(raceId => ({
+				userId,
+				raceId,
+				display: generateDinozDisplay(raceList[raceId], '0', '0', '0')
+			}))
 		});
 		/*
 		 * Read the persisted rows instead of
