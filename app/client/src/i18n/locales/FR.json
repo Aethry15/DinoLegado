@@ -3739,9 +3739,16 @@
 				"pompe": "Pomper la brume x{count}",
 				"labora": "Construire le laboratoire x{count}"
 			},
-			"batchDescription": "Faites {count} participations d’un coup avec ce Dinoz. Utilise ses actions et {potions} Potions de Madame Irma.",
-			"confirmBatch": "Faire {count} participations à cette construction ? Les actions de votre Dinoz et {potions} Potions de Madame Irma seront utilisées.",
-			"batchSuccess": "Merci pour votre aide ! {count} participations faites avec {potions} Potions de Madame Irma. Il reste {remaining} actions à réaliser."
+			"batchDescription": "Faites {count} participations d’un coup avec ce Dinoz. Utilisera {cost}.",
+			"confirmBatch": "Faire {count} participations à cette construction ? Seront utilisées : {cost}, au total.",
+			"batchSuccess": "Merci pour votre aide ! {count} participations faites avec {cost}. Il reste {remaining} actions à réaliser.",
+			"batchCost": {
+				"oneAction": "l’action de votre Dinoz",
+				"actions": "{actions} actions de votre Dinoz",
+				"onePotion": "1 Potion de Madame Irma",
+				"potions": "{potions} Potions de Madame Irma",
+				"and": " et "
+			}
 		},
 		"recoverDirectFight": "Récupérer le combat en attente",
 		"popupConfirm": "Confirmez-vous l'action {action} pour votre Dinoz ?",

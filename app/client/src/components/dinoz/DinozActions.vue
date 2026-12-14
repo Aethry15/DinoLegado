@@ -274,7 +274,7 @@
 							{{
 								$t('action.clanAction.batchDescription', {
 									count: action.clanAction.batch.contributions,
-									potions: action.clanAction.batch.potions
+									cost: batchCost(action.clanAction.batch.contributions, action.clanAction.batch.potions)
 								})
 							}}
 						</p>
@@ -506,6 +506,16 @@ export default defineComponent({
 			}
 			return `${follower}${label}`;
 		},
+		/** What the x10 option uses: the actions of the Dinoz (stored ones included) and the potions, never more than `count` in all. */
+		batchCost(count: number, potions: number): string {
+			const actions = count - potions;
+			const parts: string[] = [];
+			if (actions === 1) parts.push(this.$t('action.clanAction.batchCost.oneAction').toString());
+			else if (actions > 1) parts.push(this.$t('action.clanAction.batchCost.actions', { actions }).toString());
+			if (potions === 1) parts.push(this.$t('action.clanAction.batchCost.onePotion').toString());
+			else if (potions > 1) parts.push(this.$t('action.clanAction.batchCost.potions', { potions }).toString());
+			return parts.join(this.$t('action.clanAction.batchCost.and').toString());
+		},
 		getActionLabel(action: ActionFiche): string {
 			if (action.name === Action.CLAN_ACTION && action.clanAction) {
 				return this.$t(`action.clanAction.names.${action.clanAction.actionKey}`, {
@@ -731,7 +741,7 @@ export default defineComponent({
 					action.name === Action.CLAN_ACTION_BATCH && action.clanAction?.batch
 						? this.$t('action.clanAction.confirmBatch', {
 								count: action.clanAction.batch.contributions,
-								potions: action.clanAction.batch.potions
+								cost: this.batchCost(action.clanAction.batch.contributions, action.clanAction.batch.potions)
 							})
 						: action.confirmMessageKey
 							? this.$t(action.confirmMessageKey)
@@ -778,7 +788,7 @@ export default defineComponent({
 						this.$toast.success(
 							this.$t(result.completed ? 'action.clanAction.finished' : 'action.clanAction.batchSuccess', {
 								count: result.contributions,
-								potions: result.potions,
+								cost: this.batchCost(result.contributions, result.potions),
 								remaining: result.remaining
 							}).toString()
 						);
