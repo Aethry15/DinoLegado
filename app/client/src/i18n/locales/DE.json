@@ -11553,5 +11553,30 @@
 				"fightLost": "Grizorg ist wirklich nah. Du must dich jetzt zusammenreißen, wenn du ihn erreichen willst! Sei stark!"
 			}
 		}
+	},
+	"pocketGuide": {
+		"open": "Dinoland-Leitfaden öffnen",
+		"hint": "Brauchst du Hilfe?",
+		"hintSub": "Dinoland-Leitfaden · Taste G",
+		"title": "Hallo! Was suchst du?",
+		"subtitle": "Der Dinoland-Leitfaden (auf Spanisch), ohne das Spiel zu verlassen",
+		"close": "Leitfaden schließen",
+		"search": "Klinik, Kabuki, Fähigkeiten…",
+		"searchLabel": "Im Leitfaden suchen",
+		"all": "Alles",
+		"here": "Dein Dinoz ist hier",
+		"popular": "Am häufigsten gelesen",
+		"results": "Ergebnisse",
+		"noResults": "Keine Seite mit diesem Namen. Versuch ein anderes Wort.",
+		"back": "Zurück",
+		"openTab": "In neuem Tab öffnen",
+		"loading": "Seite wird geöffnet…",
+		"blocked": "Der Leitfaden antwortet nicht. Vielleicht blockiert dein Netz ihn.",
+		"credit": "DinoLegado-Fanleitfaden · Inhalt von Dino Archivos, von Ficachi (2010–2014)",
+		"offline": "Leitfaden nicht erreichbar: Suche in der Kopie des Spiels.",
+		"more": "Mehr ({n})",
+		"less": "Weniger",
+		"minimize": "Minimieren (weiterspielen)",
+		"restore": "Zurück zum Leitfaden"
 	}
 }
