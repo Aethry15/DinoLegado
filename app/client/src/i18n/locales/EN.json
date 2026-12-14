@@ -11712,5 +11712,30 @@
 				"fightLost": "Grizorg is really close now, you must persevere if you want to reach him! Be strong!"
 			}
 		}
+	},
+	"pocketGuide": {
+		"open": "Open the Dinoland guide",
+		"hint": "Need a hand?",
+		"hintSub": "Dinoland guide · G key",
+		"title": "Hi! What are you looking for?",
+		"subtitle": "The Dinoland guide (in Spanish), without leaving the game",
+		"close": "Close the guide",
+		"search": "Clinic, Kabuki, skills…",
+		"searchLabel": "Search the guide",
+		"all": "All",
+		"here": "Your Dinoz is here",
+		"popular": "Most viewed",
+		"results": "Results",
+		"noResults": "No page with that name. Try another word.",
+		"back": "Back",
+		"openTab": "Open in a new tab",
+		"loading": "Opening the page…",
+		"blocked": "The guide is not answering. Your network may be blocking it.",
+		"credit": "DinoLegado fan guide · content from Dino Archivos, by Ficachi (2010–2014)",
+		"offline": "Guide unreachable: searching the game’s copy.",
+		"more": "More ({n})",
+		"less": "Less",
+		"minimize": "Minimize (keep playing)",
+		"restore": "Back to the guide"
 	}
 }
