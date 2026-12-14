@@ -6,7 +6,7 @@ import { Ingredient } from '@dinorpg/core/models/ingredients/ingredientList.js';
 import { Monster } from '@dinorpg/core/models/monster/monsterList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
-import type { FastifyInstance, InjectOptions } from 'fastify';
+import Fastify, { type FastifyInstance, type InjectOptions } from 'fastify';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
 import {
@@ -15,12 +15,13 @@ import {
 	settleDevourerCutoff,
 	settleDueDevourerCutoffs
 } from '../../src/Devourer/devourerSettlement.js';
+import { getArchivedFight } from '../../src/Dojo/Service/dojoHistory.service.js';
 import { devourerMidnightResetJob } from '../../src/jobs/handlers/devourerMidnightReset.js';
 import { prisma } from '../../src/prisma.js';
 import { initialMonislScenarioState } from '../../src/Scenario/Service/monislScenarioState.service.js';
 import buildServer from '../../src/server.js';
 import { assertTestDatabase } from '../helpers/assert-test-database.js';
-import { createAuthCookie } from '../helpers/auth.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -118,8 +119,11 @@ async function actor(placeId = east, user?: User, strong = false): Promise<Actor
 	});
 	return { user: owner, id: dinoz.id };
 }
-function route(a: Actor, method: InjectOptions['method'], url: string, payload?: InjectOptions['payload']) {
-	return server.inject({ method, url, payload, headers: { cookie: createAuthCookie(server, a.user) } });
+const sessions = new WeakMap<User, Promise<string>>();
+async function route(a: Actor, method: InjectOptions['method'], url: string, payload?: InjectOptions['payload']) {
+	const cookie = sessions.get(a.user) ?? createFixturePlayerSession(a.user.id);
+	sessions.set(a.user, cookie);
+	return server.inject({ method, url, payload, headers: { cookie: await cookie } });
 }
 function json<T = Record<string, unknown>>(response: Awaited<ReturnType<typeof route>>) {
 	expect(response.statusCode, response.body).toBe(200);
@@ -239,14 +243,34 @@ it('DEV-N10 exposes the opponent only after a valid contest and confines the arc
 			rightUser: { id: defender.user.id, name: defender.user.name }
 		}
 	]);
-	for (const permitted of [attacker, defender, admin]) {
+	for (const permitted of [attacker, defender]) {
 		const response = await replay(permitted, archiveId);
 		expect(response.headers['cache-control']).toBe('private, no-store');
 		expect(json(response)).toMatchObject({
 			fight: { fighters: expect.arrayContaining([expect.objectContaining({ name: dinoz.name })]) }
 		});
 	}
-	for (const denied of [outsider, moderator]) {
+	// The player endpoint always resolves ordinary sessions with PLAYER rights.
+	const staff = Fastify();
+	try {
+		staff.get(
+			'/history/:id',
+			{
+				preHandler: async request => {
+					request.user = admin.user;
+				}
+			},
+			getArchivedFight
+		);
+		const response = await staff.inject({ method: 'GET', url: '/history/' + archiveId });
+		expect(response.headers['cache-control']).toBe('private, no-store');
+		expect(json(response)).toMatchObject({
+			fight: { fighters: expect.arrayContaining([expect.objectContaining({ name: dinoz.name })]) }
+		});
+	} finally {
+		await staff.close();
+	}
+	for (const denied of [outsider, moderator, admin]) {
 		const response = await replay(denied, archiveId);
 		expect(response.statusCode).toBe(400);
 		expect(response.json()).not.toHaveProperty('fight');
@@ -462,6 +486,7 @@ it('I09: travels into Estepas, contests control, receives three seeds, sells one
 	vi.useFakeTimers({ toFake: ['Date'] });
 	vi.setSystemTime(new Date('2026-12-05T12:00:00Z'));
 	const gold = () => prisma.userWallet.findUniqueOrThrow({ where: { userId_type: { userId: user.id, type: 'GOLD' } } });
+	sessions.delete(user); // The fixture jumped to another day, beyond session expiry.
 	const initialWallet = await gold();
 	expect(
 		json(
@@ -492,4 +517,73 @@ it('I09: travels into Estepas, contests control, receives three seeds, sells one
 	expect(
 		await prisma.userScenario.findUnique({ where: { scenarioKey_userId: { scenarioKey: 'monisl', userId: user.id } } })
 	).toMatchObject({ progression: 13 });
+});
+
+async function earnings(a: Actor) {
+	const d = await prisma.dinoz.findUniqueOrThrow({ where: { id: a.id } });
+	const w = await prisma.userWallet.findUniqueOrThrow({ where: { userId_type: { userId: a.user.id, type: 'GOLD' } } });
+	return { xp: d.experience, gold: w.amount };
+}
+
+it.each(DEVOURER_PLACES)('rewards a real monster victory only once at %i', async place => {
+	const a = await actor(place, undefined, true);
+	const before = await earnings(a);
+	const payload = { dinozId: a.id, operationId: crypto.randomUUID(), autoReequip: false, mode: 'ordinary' };
+	const fight = () => route(a, 'PUT', '/api/fight/' + a.id, payload);
+	const result = json<FightResult>(await fight());
+	const after = await earnings(a);
+	expect(result.result).toBe(true);
+	expect(result.goldEarned).toBeGreaterThan(0);
+	expect(result.xpEarned).toBeGreaterThan(0);
+	expect(after).toEqual({ xp: before.xp + result.xpEarned, gold: before.gold + result.goldEarned });
+	json(await fight());
+	expect(await earnings(a)).toEqual(after);
+});
+
+it.each(DEVOURER_PLACES)('rewards the winner once against another account at %i', async place => {
+	const a = await actor(place, undefined, true);
+	const d = await actor(place);
+	const idle = await earnings(d);
+	expect(json(await attack(d))).toMatchObject({ fight: null });
+	expect(await earnings(d)).toEqual(idle);
+	const before = await earnings(a);
+	const responses = await Promise.all([attack(a), attack(a)]);
+	expect(responses.filter(r => r.statusCode === 200)).toHaveLength(1);
+	const { fight, victory } = json<{ fight: FightResult; victory: boolean }>(responses.find(r => r.statusCode === 200)!);
+	const after = await earnings(a);
+
+	expect(victory).toBe(true);
+	expect(fight.goldEarned).toBeGreaterThan(0);
+	expect(fight.xpEarned).toBeGreaterThan(0);
+	expect(after).toEqual({ xp: before.xp + fight.xpEarned, gold: before.gold + fight.goldEarned });
+	expect(await earnings(d)).toEqual(idle);
+	expect(await prisma.fightArchive.count({ where: { devourerPlaceId: place } })).toBe(1);
+});
+
+it('does not pay the attacker on defeat', async () => {
+	const d = await actor(east, undefined, true);
+	const a = await actor(east);
+	json(await attack(d));
+	const before = await earnings(a);
+	const result = json<{ fight: FightResult; victory: boolean }>(await attack(a));
+	expect(result.victory).toBe(false);
+	expect(result.fight).toMatchObject({ goldEarned: 0, xpEarned: 0 });
+	expect(await earnings(a)).toEqual(before);
+});
+
+it('shares XP with eligible group members and credits the wallet once', async () => {
+	const d = await actor(west);
+	const a = await actor(west, undefined, true);
+	const ally = await actor(west, a.user, true);
+	await prisma.dinoz.update({ where: { id: ally.id }, data: { leaderId: a.id } });
+	json(await attack(d));
+	const before = await earnings(a),
+		other = await earnings(ally);
+	const { fight } = json<{ fight: FightResult }>(await attack(a));
+	const after = await earnings(a),
+		follower = await earnings(ally);
+	expect(after.xp).toBeGreaterThan(before.xp);
+	expect(follower.xp).toBeGreaterThan(other.xp);
+	expect(fight.xpEarned).toBe(after.xp - before.xp + follower.xp - other.xp);
+	expect(after.gold - before.gold).toBe(fight.goldEarned);
 });

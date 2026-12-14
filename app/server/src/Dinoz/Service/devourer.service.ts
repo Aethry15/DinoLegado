@@ -8,6 +8,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import type { Prisma } from '../../../../prisma/index.js';
 import { canReadDevourerReplay } from '../../Devourer/devourerReplayAccess.js';
+import { rewardDevourerVictory } from '../../Devourer/devourerRewards.js';
 import { DEVOURER_PLACES, lockDevourerTerritoryTx } from '../../Devourer/devourerSettlement.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
@@ -106,6 +107,9 @@ async function performDevourerAttack(
 			}
 		}
 	});
+	if (currentControl?.userId === userId) {
+		throw new ExpectedError('You already control this devourer', { statusCode: 409 });
+	}
 	if (currentControl && currentControl.dinozs.length > 0) {
 		if (user.devourerAttacksLeft <= 0) {
 			throw new ExpectedError('No more attacks left');
@@ -134,7 +138,9 @@ async function performDevourerAttack(
 		await newNotif(currentControl.userId, NotificationType.DEVOURER_ATTACKED, JSON.stringify({ placeId }), tx);
 	}
 	const attackers = team;
-	const defenders = currentControl.dinozs.filter(d => d.life > 0);
+	const defenders = currentControl.dinozs.filter(
+		d => d.life > 0 && d.userId === currentControl.userId && d.placeId === placeId
+	);
 	if (defenders.length === 0) {
 		await tx.devourerControl.update({
 			where: { placeId },
@@ -189,11 +195,18 @@ async function performDevourerAttack(
 		}
 	}
 
+	const rewards = victory
+		? await rewardDevourerVictory(
+				tx,
+				user,
+				attackers,
+				defenders,
+				fightResult.attackers.reduce((sum, f) => sum + f.goldLost, 0)
+			)
+		: { goldEarned: 0, xpEarned: 0, levelUp: false };
 	const clientFightResult: FightResult = {
 		fighters: fightResult.fighters,
-		goldEarned: 0,
-		xpEarned: 0,
-		levelUp: false,
+		...rewards,
 		totalHpLost: fightResult.attackers.reduce((acc, f) => acc + f.hpLost, 0),
 		result: victory,
 		history: fightResult.steps,
