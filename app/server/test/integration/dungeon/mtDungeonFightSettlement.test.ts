@@ -144,8 +144,8 @@ function scenarioPosition() {
 	return { cfg, from, to: { x: item.x, y: item.y, l }, itemValue: item.value };
 }
 
-function guardianPosition() {
-	const cfg = getMtDungeonArchive().configuration('mbegin_0');
+function guardianPosition(mapId = 'mbegin_0') {
+	const cfg = getMtDungeonArchive().configuration(mapId);
 	for (const [l, level] of cfg.map.levels.entries()) {
 		for (const room of level.rooms) {
 			const door = room.doors.find(door => door.up === null && door.key === null);
@@ -169,8 +169,8 @@ const handlers = {
 };
 type Kind = keyof typeof handlers;
 
-async function fixture(kind: Kind, initialExperience: readonly [number, number] = [0, 0]) {
-	const { cfg, from, to, itemValue } = kind === 'guardian' ? guardianPosition() : scenarioPosition();
+async function fixture(kind: Kind, initialExperience: readonly [number, number] = [0, 0], guardianMap?: string) {
+	const { cfg, from, to, itemValue } = kind === 'guardian' ? guardianPosition(guardianMap) : scenarioPosition();
 	const definition = getMtDungeonArchive().definition(cfg.mapId.slice(0, cfg.mapId.lastIndexOf('_')));
 	const placeId = Object.values(placeListv2).find(place => place.name === definition.enter.place)?.placeId;
 	if (placeId === undefined) throw new Error('Unsupported dungeon entrance');
@@ -242,6 +242,29 @@ async function timed(path: string, operation: () => Promise<unknown>) {
 		timings.push({ path, ms: Math.round(performance.now() - start) });
 	}
 }
+
+it.each([FightOutcome.AttackerWin, FightOutcome.DefenderWin, FightOutcome.Tie, FightOutcome.Timeout])(
+	'Katakumbas pays combat gold once on victory only (%s)',
+	async outcome => {
+		const f = await fixture('guardian', [0, 0], 'katak_0');
+		expect(f.session.mapId).toMatch(/^katak_/);
+		controlOutcome(outcome);
+		const balance = async () =>
+			(
+				await prisma.userWallet.findUniqueOrThrow({
+					where: { userId_type: { userId: f.user.id, type: 'GOLD' } }
+				})
+			).amount;
+		const before = await balance();
+		const [result, duplicate] = await Promise.all([f.settle(f.identity, f.token), f.settle(f.identity, f.token)]);
+		expect(duplicate).toEqual(result);
+		if (outcome === FightOutcome.AttackerWin) expect(result.goldEarned).toBeGreaterThan(0);
+		else expect(result.goldEarned).toBe(0);
+		expect(await balance()).toBe(before + result.goldEarned);
+		expect(await f.settle(f.identity, f.token)).toEqual(result);
+		expect(await balance()).toBe(before + result.goldEarned);
+	}
+);
 
 describe.each(['scenario', 'guardian'] as const)('%s atomic fight settlement', kind => {
 	it.each([

@@ -7,12 +7,16 @@ import {
 } from '@dinorpg/core/models/dungeon/dungeon.session.js';
 import type { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { isBoundMtFightReceipt, isPlayableFightReceipt } from '@dinorpg/core/models/fight/fightReceipt.js';
-import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
+import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 import type { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 
 import { type MtDungeonFightAttempt, Prisma } from '../../../../prisma/index.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
-import { calculateFightVsMonsters, rewardFightVsMonstersTx } from '../../Fight/Service/fight.service.js';
+import {
+	calculateFightVsMonsters,
+	rewardFightVsMonstersTx,
+	rewardSpecialFightVsMonstersTx
+} from '../../Fight/Service/fight.service.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import {
 	assertMtDungeonAvailable,
@@ -188,11 +192,18 @@ async function settleAttempt(
 	const fight = calculateFightVsMonsters(squad, user, placeId, monsters, attempt.fightSeed, undefined, {
 		privateFightSeed: true
 	});
-	const reward = await rewardFightVsMonstersTx(tx, squad, monsters, fight, placeId, user, {
-		disableGoldReward: true,
-		disableMonsterHuntReward: true,
-		privateFightSeed: true
-	});
+	// Only victories on a server-bound Katakumbas map pay normal combat gold.
+	const katakVictory = /^katak_[0-9]+$/.test(session.mapId) && fight.outcome === FightOutcome.AttackerWin;
+	const rewardOptions = { disableMonsterHuntReward: true, privateFightSeed: true } as const;
+	const reward = katakVictory
+		? await rewardSpecialFightVsMonstersTx(tx, squad, monsters, fight, placeId, user, {
+				...rewardOptions,
+				disableGoldReward: false
+			})
+		: await rewardFightVsMonstersTx(tx, squad, monsters, fight, placeId, user, {
+				...rewardOptions,
+				disableGoldReward: true
+			});
 	const settled = settleMtDungeonInteraction(config, session, reward.result);
 	const result: FightResult = {
 		...reward,
