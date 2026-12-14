@@ -3711,7 +3711,16 @@
 			"success": "Thank you for helping! {remaining} actions remain.",
 			"finished": "The project is finished! Your clan succeeded.",
 			"noAction": "This Dinoz cannot act right now. Restore its action to contribute.",
-			"working": "Contributing…"
+			"working": "Contributing…",
+			"batchNames": {
+				"hopita": "Build the Clinic x{count}",
+				"tour": "Build the Tower x{count}",
+				"pompe": "Pump out the Mist x{count}",
+				"labora": "Build the Laboratory x{count}"
+			},
+			"batchDescription": "Make {count} contributions at once with this Dinoz. Uses its actions and {potions} of Madam Irma's Potions.",
+			"confirmBatch": "Make {count} contributions to this project? Your Dinoz's actions and {potions} of Madam Irma's Potions will be used.",
+			"batchSuccess": "Thank you for helping! {count} contributions made with {potions} of Madam Irma's Potions. {remaining} actions remain."
 		},
 		"recoverDirectFight": "Recover pending fight",
 		"popupConfirm": "Do you confirm the action {action} for your Dinoz?",

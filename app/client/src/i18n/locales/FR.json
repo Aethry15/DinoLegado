@@ -3732,7 +3732,16 @@
 			"success": "Merci pour votre aide ! Il reste {remaining} actions à réaliser.",
 			"finished": "Le chantier est terminé ! Votre clan a réussi.",
 			"noAction": "Ce Dinoz ne peut plus agir. Renouvelez son action pour participer.",
-			"working": "Contribution en cours…"
+			"working": "Contribution en cours…",
+			"batchNames": {
+				"hopita": "Construire la Clinique x{count}",
+				"tour": "Construire la Tour x{count}",
+				"pompe": "Pomper la brume x{count}",
+				"labora": "Construire le laboratoire x{count}"
+			},
+			"batchDescription": "Faites {count} participations d’un coup avec ce Dinoz. Utilise ses actions et {potions} Potions de Madame Irma.",
+			"confirmBatch": "Faire {count} participations à cette construction ? Les actions de votre Dinoz et {potions} Potions de Madame Irma seront utilisées.",
+			"batchSuccess": "Merci pour votre aide ! {count} participations faites avec {potions} Potions de Madame Irma. Il reste {remaining} actions à réaliser."
 		},
 		"recoverDirectFight": "Récupérer le combat en attente",
 		"popupConfirm": "Confirmez-vous l'action {action} pour votre Dinoz ?",

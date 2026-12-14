@@ -3733,7 +3733,16 @@
 			"success": "¡Gracias por tu ayuda! Quedan {remaining} acciones.",
 			"finished": "¡La obra ha terminado! Tu clan lo ha conseguido.",
 			"noAction": "Este Dino no puede actuar. Recupera su acción para participar.",
-			"working": "Contribuyendo…"
+			"working": "Contribuyendo…",
+			"batchNames": {
+				"hopita": "Construir la Clínica x{count}",
+				"tour": "Construir la Torre x{count}",
+				"pompe": "Bombear la niebla x{count}",
+				"labora": "Construir el laboratorio x{count}"
+			},
+			"batchDescription": "Haz {count} contribuciones de una vez con este Dino. Usa sus acciones y {potions} Pociones de la Bruja Lola.",
+			"confirmBatch": "¿Hacer {count} contribuciones a esta construcción? Se usarán las acciones de tu Dino y {potions} Pociones de la Bruja Lola.",
+			"batchSuccess": "¡Gracias por tu ayuda! Hiciste {count} contribuciones con {potions} Pociones de la Bruja Lola. Quedan {remaining} acciones."
 		},
 		"recoverDirectFight": "Recuperar combate pendiente",
 		"popupConfirm": "¿Confirmas la acción {action} para tu Dino?",

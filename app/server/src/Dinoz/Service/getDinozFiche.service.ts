@@ -1,5 +1,6 @@
 import { Action } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
@@ -104,7 +105,15 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 			action.name === Action.STOP_UNION
 	);
 	if (!inExclusiveActivity && myDinoz.state === null) {
-		ret.actions.push(...(await getAvailableClanActionsForDinoz(authedId, myDinoz.placeId)));
+		const irmaStock = playerData.items?.find(item => item.itemId === itemList[Item.POTION_IRMA].itemId)?.quantity ?? 0;
+		ret.actions.push(
+			...(await getAvailableClanActionsForDinoz(authedId, myDinoz.placeId, {
+				fight: myDinoz.fight,
+				gather: myDinoz.gather,
+				remaining: myDinoz.remaining,
+				irmaStock
+			}))
+		);
 	}
 	// The deadline comes from ClinicTreatment/DinozSurgery, never Dinoz.stateTimer.
 	ret.clinic =
