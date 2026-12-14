@@ -1,10 +1,11 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
 import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
 import fastify, { type FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { admissionLanguages, OFFICIAL_CAMPAIGN, type OfficialAdmissionPolicy } from '../../src/Admission/admission.js';
+import { createProofOfWork, type ProofOfWorkChallenge } from '../../src/Admission/proofOfWork.js';
 import { registrationCode } from '../../src/Admission/registrationCode.js';
 import { officialAdmissionRoutes } from '../../src/Admission/routes.js';
 import { prisma } from '../../src/prisma.js';
@@ -156,6 +157,44 @@ describe('official registration email codes', () => {
 		expect(code).not.toBe(previous);
 		expect((await send(app, '/confirm', { handle, code: previous })).statusCode).toBe(403);
 		expect((await send(replica, '/confirm', { handle, code })).statusCode).toBe(200);
+	});
+
+	it('registers with the game own proof of work, without Cloudflare Turnstile', async () => {
+		const pow = createProofOfWork({ key: randomBytes(32), maxNumber: 2_000 });
+		const { siteKey: _siteKey, verifyChallenge: _verify, ...rest } = policy;
+		const powPolicy: OfficialAdmissionPolicy = { ...rest, proofOfWork: pow };
+		const instance = fastify();
+		apps.push(instance);
+		vi.stubEnv('NODE_ENV', 'production');
+		try {
+			await instance.register(officialAdmissionRoutes, { policy: powPolicy });
+			await instance.ready();
+		} finally {
+			vi.unstubAllEnvs();
+		}
+		const docs = (await send(instance, '/documents?language=ES')).json();
+		expect(docs).toMatchObject({ proofOfWork: true });
+		expect(docs).not.toHaveProperty('challengeSiteKey');
+		const solve = async () => {
+			const puzzle = (await send(instance, '/challenge')).json<ProofOfWorkChallenge>();
+			for (let n = 0; n <= puzzle.maxNumber; n++) {
+				if (
+					createHash('sha256')
+						.update(puzzle.salt + n)
+						.digest('hex') === puzzle.challenge
+				) {
+					const { algorithm, challenge, salt, signature } = puzzle;
+					return Buffer.from(JSON.stringify({ algorithm, challenge, number: n, salt, signature })).toString('base64');
+				}
+			}
+			throw new Error('no solution');
+		};
+		const form = requestForm('qapow' + randomBytes(5).toString('hex'));
+		expect((await send(instance, '/request', { ...form, codeLength: 6 })).statusCode).toBe(403);
+		const solved = await solve();
+		expect((await send(instance, '/request', { ...form, codeLength: 6, challenge: solved })).statusCode).toBe(202);
+		const again = requestForm('qapow' + randomBytes(5).toString('hex'));
+		expect((await send(instance, '/request', { ...again, codeLength: 6, challenge: solved })).statusCode).toBe(403);
 	});
 
 	it('continues to accept previously issued long codes through the legacy API', async () => {

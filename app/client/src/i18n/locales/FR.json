@@ -197,6 +197,8 @@
 		"request": "Continuer",
 		"haveCode": "J’ai déjà un code",
 		"haveVerificationCode": "J’ai mon code de vérification",
+		"verifyingHuman": "Vérification que vous n’êtes pas un robot…",
+		"verifiedHuman": "Vérification terminée",
 		"code": "Code de vérification",
 		"invitationCode": "Code d’invitation",
 		"confirm": "Créer un compte",

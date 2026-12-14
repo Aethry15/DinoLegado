@@ -90,8 +90,13 @@ function registerAdmission(app: FastifyInstance, policy: AdmissionQaPolicy, offi
 	const admission = createAdmission(policy, official);
 	const clientOrigin = (req: { ip: string; raw: { socket: { remoteAddress?: string } } }) =>
 		challengeProvider ? req.ip : req.raw.socket.remoteAddress!;
-	const passesChallenge = (token: string | undefined, ip: string) =>
-		!challengeProvider || (token ? challengeProvider.verifyChallenge(token, ip) : false);
+	const proofOfWork = challengeProvider?.proofOfWork;
+	const passesChallenge = async (token: string | undefined, ip: string) => {
+		if (!challengeProvider) return true;
+		if (!token) return false;
+		if (proofOfWork) return proofOfWork.verify(token);
+		return challengeProvider.verifyChallenge ? challengeProvider.verifyChallenge(token, ip) : false;
+	};
 
 	app.addHook('onRequest', async (request, reply) => {
 		reply.header('Cache-Control', 'private, no-store');
@@ -112,13 +117,17 @@ function registerAdmission(app: FastifyInstance, policy: AdmissionQaPolicy, offi
 		if (challengeProvider) {
 			return reply.send({
 				...docs,
-				challengeSiteKey: challengeProvider.siteKey,
+				...(proofOfWork ? { proofOfWork: true } : { challengeSiteKey: challengeProvider.siteKey }),
 				minimumAge: 18,
 				...(official ? { codeLength: REGISTRATION_CODE_LENGTH } : {})
 			});
 		}
 		return reply.send(policy.invitationKey ? { ...docs, invitationRequired: true } : docs);
 	});
+	if (proofOfWork) {
+		// A fresh signed puzzle for each attempt; solving it is the browser's work.
+		app.get('/challenge', async (_req, reply) => reply.send(proofOfWork.issue()));
+	}
 	if (challengeProvider) {
 		app.get('/policies', async (req, reply) => {
 			const query = z.object({ language }).strict().safeParse(req.query);
