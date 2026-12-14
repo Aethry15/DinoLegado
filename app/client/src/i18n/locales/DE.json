@@ -1552,6 +1552,8 @@
 			"deleteDescription": "ATTENTION : Êtes-vous absolument sûr de vouloir supprimer votre compte ? Cette action effacera DÉFINITIVEMENT votre progression, vos dinoz, votre inventaire et votre profil. CETTE ACTION EST IRRÉVERSIBLE."
 		},
 		"changeAvatar": "Changer l'avatar",
+		"zoomAvatar": "Profilbild von {name} vergrößern",
+		"closeAvatar": "Bild schließen",
 		"save": "Sauvegarder le profil",
 		"cancel": "Annuler les changements",
 		"gender_male": "♂ Homme",

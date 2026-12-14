@@ -1658,6 +1658,8 @@
 			"deleteDescription": "ATENCIÓN: ¿Estás completamente seguro de que quieres eliminar tu cuenta? Esta acción borrará PARA SIEMPRE tu progreso, tus dinos, tu inventario y tu perfil. ESTA ACCIÓN ES IRREVERSIBLE."
 		},
 		"changeAvatar": "Cambiar el avatar",
+		"zoomAvatar": "Ampliar la foto de {name}",
+		"closeAvatar": "Cerrar foto",
 		"save": "Guardar el perfil",
 		"cancel": "Cancelar los cambios",
 		"gender_male": "♂ Hombre",

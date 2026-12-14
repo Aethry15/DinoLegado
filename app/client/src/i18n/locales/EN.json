@@ -1642,6 +1642,8 @@
 			"deleteDescription": "WARNING: Are you absolutely sure you want to delete your account? This action will PERMANENTLY erase your progress, Dinoz, inventory, and profile. THIS ACTION CANNOT BE UNDONE."
 		},
 		"changeAvatar": "Change avatar",
+		"zoomAvatar": "Enlarge {name}’s profile picture",
+		"closeAvatar": "Close photo",
 		"save": "Save Profile",
 		"cancel": "Discard changes",
 		"gender_male": "♂️ Man",

@@ -49,7 +49,33 @@
 			<div class="view-mode-profile">
 				<!-- Avatar -->
 				<div class="avatar-section">
-					<img v-if="profile.avatar" :src="profile.avatar" class="avatar" alt="avatar" />
+					<template v-if="profile.avatar">
+						<button
+							type="button"
+							class="avatar-zoom"
+							aria-haspopup="dialog"
+							:aria-label="$t('accountPage.zoomAvatar', { name: profile.name })"
+							@click="avatarDialog?.showModal()"
+						>
+							<img :src="profile.avatar" class="avatar" alt="" />
+						</button>
+						<dialog
+							ref="avatarDialog"
+							class="avatar-dialog"
+							:aria-label="profile.name"
+							@click.self="avatarDialog?.close()"
+						>
+							<img :src="profile.avatar" :alt="profile.name" />
+							<button
+								type="button"
+								class="avatar-close"
+								:aria-label="$t('accountPage.closeAvatar')"
+								@click="avatarDialog?.close()"
+							>
+								×
+							</button>
+						</dialog>
+					</template>
 					<div v-else class="avatar placeholder"></div>
 				</div>
 				<!-- Info -->
@@ -89,6 +115,7 @@ export default defineComponent({
 	emits: ['updated'],
 	setup(props, { emit }) {
 		const editing = ref(false);
+		const avatarDialog = ref<HTMLDialogElement | null>(null);
 		const form = ref({
 			description: props.profile.description ?? '',
 			language: props.profile.language ?? '',
@@ -100,6 +127,7 @@ export default defineComponent({
 		watch(
 			() => props.profile,
 			p => {
+				avatarDialog.value?.close();
 				form.value = {
 					description: p.description ?? '',
 					language: p.language ?? '',
@@ -151,6 +179,7 @@ export default defineComponent({
 			};
 		}
 		return {
+			avatarDialog,
 			form,
 			editing,
 			previewAvatar,
@@ -287,6 +316,53 @@ export default defineComponent({
 	height: 110px;
 	object-fit: cover;
 	border: 3px solid #fff3;
+}
+.avatar-zoom {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: zoom-in;
+	.avatar {
+		display: block;
+	}
+	&:hover .avatar,
+	&:focus-visible .avatar {
+		border-color: #ffd17d;
+	}
+}
+.avatar-dialog {
+	margin: auto;
+	padding: 0;
+	width: min(480px, 90vw, 86vh);
+	width: min(480px, 90vw, 86dvh);
+	border: 2px solid #d6a663;
+	border-radius: 8px;
+	background: #191518;
+	overflow: hidden;
+	box-shadow: 0 10px 36px #0008;
+	&::backdrop {
+		background: rgb(12 8 16 / 78%);
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: contain;
+	}
+}
+.avatar-close {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid #ffd17d;
+	border-radius: 50%;
+	background: #241210e6;
+	color: white;
+	font: 30px/1 sans-serif;
+	cursor: pointer;
 }
 .avatar.placeholder {
 	width: 110px;
