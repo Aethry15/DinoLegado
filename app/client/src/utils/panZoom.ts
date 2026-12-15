@@ -3,13 +3,22 @@ export type PanZoomState = { x: number; y: number; scale: number };
 
 /**
  * Keeps the content over the view: it never leaves a gap at an edge, and it is centred along a side
- * where it is smaller than the view.
+ * where it is smaller than the view. `above` is what sticks out of its top edge and must be reachable.
  */
-export function clampPan(state: PanZoomState, view: { width: number; height: number }, content: number): PanZoomState {
+export function clampPan(
+	state: PanZoomState,
+	view: { width: number; height: number },
+	content: number,
+	above = 0
+): PanZoomState {
 	const size = content * state.scale;
-	const clamp = (offset: number, room: number) =>
-		size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, offset));
-	return { scale: state.scale, x: clamp(state.x, view.width), y: clamp(state.y, view.height) };
+	const clamp = (offset: number, room: number, most: number) =>
+		size <= room ? (room - size) / 2 : Math.min(most, Math.max(room - size, offset));
+	return {
+		scale: state.scale,
+		x: clamp(state.x, view.width, 0),
+		y: clamp(state.y, view.height, above * state.scale)
+	};
 }
 
 /** Changes the scale and keeps the point of the content under (`atX`, `atY`) where it is. */
@@ -32,7 +41,7 @@ export type PanZoom = {
  * Moves a square content freely inside its view, like a map: one finger drags it in any direction, two
  * fingers bring it closer or further. It only changes the content's transform, so nothing is redrawn.
  */
-export function panZoom(view: HTMLElement, content: HTMLElement, startScale: number): PanZoom {
+export function panZoom(view: HTMLElement, content: HTMLElement, startScale: number, above = 0): PanZoom {
 	const size = content.offsetWidth;
 	const minScale = () => Math.min(1, view.clientWidth / size);
 	const pointers = new Map<number, { x: number; y: number }>();
@@ -40,7 +49,7 @@ export function panZoom(view: HTMLElement, content: HTMLElement, startScale: num
 	let travelled = 0;
 
 	const apply = (next: PanZoomState) => {
-		state = clampPan(next, { width: view.clientWidth, height: view.clientHeight }, size);
+		state = clampPan(next, { width: view.clientWidth, height: view.clientHeight }, size, above);
 		content.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.scale})`;
 	};
 	const gesture = () => {
