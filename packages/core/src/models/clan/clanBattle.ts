@@ -272,7 +272,7 @@ export interface ClanBattleCandidate {
 	maxLife: number;
 	clanEggRank?: ClanEggRank;
 	/** Why this Dinoz cannot enter right now, if it cannot. */
-	blocked?: 'dead' | 'fallen' | 'busy' | 'elsewhere' | 'level';
+	blocked?: 'lateJoin' | 'dead' | 'fallen' | 'busy' | 'elsewhere' | 'level';
 }
 
 /** Life points one Dinoz lost in a fight, and the cell where it stood. */

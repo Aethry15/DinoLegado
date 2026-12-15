@@ -69,6 +69,7 @@
 		"eggPerkSS": "Una vez por combate, al bajar a la mitad de su vida llegan 5 korgones: cada uno recibe un golpe por él y le devuelve el 5 % de ese daño como vida.",
 		"blockedShort": {
 			"dead": "Sin vida",
+			"lateJoin": "Próxima batalla",
 			"fallen": "Caído",
 			"busy": "Ocupado",
 			"elsewhere": "En otro lugar",
@@ -90,6 +91,7 @@
 		"enter": "Entrar",
 		"blocked": {
 			"dead": "No le queda vida",
+			"lateJoin": "Te uniste al clan cuando la batalla ya había empezado. Podrás participar en la siguiente.",
 			"fallen": "Cayó en esta batalla y no puede volver",
 			"busy": "No está disponible",
 			"elsewhere": "No está en {place}",
@@ -1326,6 +1328,7 @@
 			"dinozBusy": "Este Dino no está disponible ahora.",
 			"elsewhere": "El Dino tiene que estar en el lugar de la batalla.",
 			"alreadyIn": "Este Dino ya está en el tablero.",
+			"lateJoin": "Te uniste al clan cuando la batalla ya había empezado. Podrás participar en la siguiente.",
 			"fallen": "Este Dino cayó en la batalla y no puede volver a entrar.",
 			"level": "En el campeonato solo pueden luchar Dinos de nivel {level} o menos.",
 			"noLevelUp": "Este Dino no puede subir de nivel hasta que termine su batalla del campeonato.",

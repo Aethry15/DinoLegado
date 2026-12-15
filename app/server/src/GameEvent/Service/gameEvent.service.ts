@@ -1,5 +1,6 @@
 import {
 	ActiveGameEvent,
+	GameEvent,
 	GameEventConfig,
 	GameEventDate,
 	GameEventSchedule,
@@ -205,6 +206,7 @@ export function isEventEndingInDays(days: number, date = new Date()): boolean {
 		return false;
 	}
 	for (const event of activeEvents) {
+		if (event.event === GameEvent.CHRISTMAS) continue;
 		const futureDate = new Date(date);
 		futureDate.setDate(futureDate.getDate() + days);
 		const futureCalendarDate = getCalendarDate(futureDate, gameConfig.general.gameTimeZone);

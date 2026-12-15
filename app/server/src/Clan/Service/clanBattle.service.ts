@@ -88,6 +88,15 @@ function statusOf(battle: Pick<ClanBattle, 'startAt' | 'endAt' | 'finishedAt'>, 
 	return now < battle.startAt ? 'scheduled' : 'active';
 }
 
+function joinedTooLate(
+	battle: Pick<ClanBattle, 'startAt'>,
+	maxLevel: number | null,
+	user: { clanId: number | null; ClanMember: { clanId: number; dateJoin: Date } | null }
+) {
+	const member = user.ClanMember;
+	return maxLevel !== null && (!member || member.clanId !== user.clanId || member.dateJoin >= battle.startAt);
+}
+
 function sideOf(
 	battle: Pick<ClanBattle, 'leftClanId' | 'rightClanId'>,
 	clanId: number | null | undefined
@@ -203,6 +212,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			where: { id: viewerId },
 			select: {
 				clanId: true,
+				ClanMember: { select: { clanId: true, dateJoin: true } },
 				dinoz: {
 					orderBy: { id: 'asc' },
 					select: {
@@ -246,11 +256,13 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 	const side = sideOf(battle, viewer?.clanId);
 	const candidates: ClanBattleCandidate[] = [];
 	if (side && viewer) {
+		const late = joinedTooLate(battle, maxLevel, viewer);
 		for (const dinoz of viewer.dinoz) {
 			const entry = dinoz.clanBattles[0]?.state;
 			if (entry === 'active') continue;
 			let blocked: ClanBattleCandidate['blocked'];
-			if (entry === 'dead') blocked = 'fallen';
+			if (late) blocked = 'lateJoin';
+			else if (entry === 'dead') blocked = 'fallen';
 			else if (dinoz.life <= 0) blocked = 'dead';
 			else if (dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state)) blocked = 'busy';
 			else if (maxLevel !== null && dinoz.level > maxLevel) blocked = 'level';
@@ -456,9 +468,12 @@ export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 		assertOpen(battle, now);
 		await lockUserGameplayTransaction(tx, userId);
 
-		const user = await tx.user.findUnique({ where: { id: userId }, select: { clanId: true } });
+		const user = await tx.user.findUnique({
+			where: { id: userId },
+			select: { clanId: true, ClanMember: { select: { clanId: true, dateJoin: true } } }
+		});
 		const side = sideOf(battle, user?.clanId);
-		if (!side) throw new ExpectedError('clanBattle.notYourBattle');
+		if (!side || !user) throw new ExpectedError('clanBattle.notYourBattle');
 
 		const dinoz = await tx.dinoz.findFirst({
 			where: { id: dinozId, userId },
@@ -468,6 +483,7 @@ export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 		if (dinoz.life <= 0) throw new ExpectedError('clanBattle.dinozDead');
 		if (dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state)) throw new ExpectedError('clanBattle.dinozBusy');
 		const maxLevel = await maxLevelOf(tx, battleId);
+		if (joinedTooLate(battle, maxLevel, user)) throw new ExpectedError('clanBattle.lateJoin', { statusCode: 409 });
 		if (maxLevel !== null && dinoz.level > maxLevel) {
 			throw new ExpectedError('clanBattle.level', { params: { level: maxLevel } });
 		}

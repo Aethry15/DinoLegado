@@ -106,6 +106,7 @@
 		"eggPerkSS": "Une fois par combat, en tombant à la moitié de sa vie, 5 korgons arrivent : chacun prend un coup à sa place et lui rend 5 % de ces dégâts en vie.",
 		"blockedShort": {
 			"dead": "Sans vie",
+			"lateJoin": "Prochaine bataille",
 			"fallen": "Tombé",
 			"busy": "Occupé",
 			"elsewhere": "Ailleurs",
@@ -127,6 +128,7 @@
 		"enter": "Entrer",
 		"blocked": {
 			"dead": "Plus de vie",
+			"lateJoin": "Tu as rejoint le clan après le début de la bataille. Tu pourras participer à la prochaine.",
 			"fallen": "Tombé dans cette bataille, il ne peut pas revenir",
 			"busy": "Indisponible",
 			"elsewhere": "N’est pas à {place}",
@@ -1330,6 +1332,7 @@
 			"dinozBusy": "Ce Dinoz n’est pas disponible pour le moment.",
 			"elsewhere": "Le Dinoz doit se trouver sur le lieu de la bataille.",
 			"alreadyIn": "Ce Dinoz est déjà sur le plateau.",
+			"lateJoin": "Tu as rejoint le clan après le début de la bataille. Tu pourras participer à la prochaine.",
 			"fallen": "Ce Dinoz est tombé dans la bataille et ne peut plus y entrer.",
 			"level": "Seuls les Dinoz de niveau {level} ou moins peuvent combattre dans le championnat.",
 			"noLevelUp": "Ce Dinoz ne peut pas monter de niveau avant la fin de sa bataille du championnat.",

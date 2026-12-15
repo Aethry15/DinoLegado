@@ -106,6 +106,7 @@
 		"eggPerkSS": "Once per fight, on falling to half its life 5 korgons arrive: each one takes a hit for it and gives back 5 % of that damage as life.",
 		"blockedShort": {
 			"dead": "No life",
+			"lateJoin": "Next battle",
 			"fallen": "Fallen",
 			"busy": "Busy",
 			"elsewhere": "Elsewhere",
@@ -127,6 +128,7 @@
 		"enter": "Enter",
 		"blocked": {
 			"dead": "No life left",
+			"lateJoin": "You joined the clan after this battle started. You can take part in the next one.",
 			"fallen": "Fell in this battle and cannot return",
 			"busy": "Not available",
 			"elsewhere": "Not at {place}",
@@ -1315,6 +1317,7 @@
 			"dinozBusy": "This Dinoz is not available right now.",
 			"elsewhere": "The Dinoz must be at the place of the battle.",
 			"alreadyIn": "This Dinoz is already on the board.",
+			"lateJoin": "You joined the clan after this battle started. You can take part in the next one.",
 			"fallen": "This Dinoz fell in the battle and cannot enter again.",
 			"level": "Only Dinoz of level {level} or lower may fight in the championship.",
 			"noLevelUp": "This Dinoz cannot level up until its championship battle is over.",

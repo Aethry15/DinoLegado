@@ -106,6 +106,7 @@
 		"eggPerkSS": "Einmal pro Kampf kommen 5 Korgons, wenn er auf die Hälfte seines Lebens fällt: Jeder fängt einen Treffer für ihn ab und gibt ihm 5 % dieses Schadens als Leben zurück.",
 		"blockedShort": {
 			"dead": "Kein Leben",
+			"lateJoin": "Nächste Schlacht",
 			"fallen": "Gefallen",
 			"busy": "Beschäftigt",
 			"elsewhere": "Woanders",
@@ -127,6 +128,7 @@
 		"enter": "Betreten",
 		"blocked": {
 			"dead": "Kein Leben mehr",
+			"lateJoin": "Du bist dem Clan nach Beginn dieser Schlacht beigetreten. Du kannst an der nächsten teilnehmen.",
 			"fallen": "In dieser Schlacht gefallen, kann nicht zurückkehren",
 			"busy": "Nicht verfügbar",
 			"elsewhere": "Nicht in {place}",
@@ -1278,6 +1280,7 @@
 			"dinozBusy": "Dieser Dinoz ist gerade nicht verfügbar.",
 			"elsewhere": "Der Dinoz muss am Ort der Schlacht sein.",
 			"alreadyIn": "Dieser Dinoz ist bereits auf dem Spielfeld.",
+			"lateJoin": "Du bist dem Clan nach Beginn dieser Schlacht beigetreten. Du kannst an der nächsten teilnehmen.",
 			"fallen": "Dieser Dinoz ist in der Schlacht gefallen und kann nicht mehr hinein.",
 			"level": "In der Meisterschaft dürfen nur Dinoz bis Stufe {level} kämpfen.",
 			"noLevelUp": "Dieser Dinoz kann erst nach dem Ende seiner Meisterschaftsschlacht aufsteigen.",
