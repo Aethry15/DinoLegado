@@ -362,6 +362,8 @@
 		"createAccount": "Crear cuenta",
 		"login": "Acceder",
 		"menu": "Menú",
+		"musicOn": "Activar la música",
+		"musicOff": "Silenciar la música",
 		"leftUserMenu": {
 			"shop": "Tienda",
 			"order": "Ordenar",

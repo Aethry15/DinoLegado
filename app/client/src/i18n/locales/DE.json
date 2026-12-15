@@ -361,6 +361,8 @@
 		"createAccount": "Ein Konto erstellen",
 		"login": "Einloggen",
 		"menu": "Menü",
+		"musicOn": "Musik einschalten",
+		"musicOff": "Musik stummschalten",
 		"leftUserMenu": {
 			"shop": "Boutique",
 			"order": "Anordnen",

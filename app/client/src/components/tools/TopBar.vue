@@ -46,6 +46,7 @@
 		</template>
 		<template v-else>
 			<div class="boxRoot">
+				<DZMusic />
 				<DZLocale />
 				<hr class="separator" />
 				<button @click="openUserMenu" class="playerBadge">
@@ -64,12 +65,14 @@ import { defineComponent } from 'vue';
 import eventBus from '../../events';
 import { userStore } from '../../store/userStore';
 import DZLocale from '../utils/DZLocale.vue';
+import DZMusic from '../utils/DZMusic.vue';
 import { notificationStore } from '../../store/notificationStore';
 
 export default defineComponent({
 	name: 'TopBar',
 	components: {
-		DZLocale
+		DZLocale,
+		DZMusic
 	},
 	setup() {
 		const uStore = userStore();
