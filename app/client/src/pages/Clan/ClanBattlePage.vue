@@ -1048,21 +1048,27 @@ $right: #f08a24;
 	background: none;
 	box-sizing: border-box;
 }
-.obstacle {
-	background: url('../../assets/clanBattle/mushroom.svg') center 70% / 128% no-repeat;
+.obstacle::before {
+	content: '';
+	position: absolute;
+	// A little larger than its square, so it reads well on a phone.
+	inset: -16% -14% -12%;
+	background: center / contain no-repeat;
+	background-image: url('../../assets/clanObstacles/mushroom.webp');
+	pointer-events: none;
 	.theme-cactus & {
-		background-image: url('../../assets/clanBattle/cactus.svg');
+		background-image: url('../../assets/clanObstacles/cactus.webp');
 	}
-	&.stump {
-		background-image: url('../../assets/clanBattle/stump.svg');
-	}
-	// The final's board: red war flags, and here and there the bones of a fallen Dinoz.
-	.theme-final & {
-		background-image: url('../../assets/clanBattle/flag.svg');
-		&.stump {
-			background-image: url('../../assets/clanBattle/skeleton.svg');
-		}
-	}
+}
+.obstacle.stump::before {
+	background-image: url('../../assets/clanObstacles/stump.webp');
+}
+// The final's board: red war flags, and here and there the bones of a fallen Dinoz.
+.theme-final .obstacle::before {
+	background-image: url('../../assets/clanObstacles/flag.webp');
+}
+.theme-final .obstacle.stump::before {
+	background-image: url('../../assets/clanObstacles/skeleton.webp');
 }
 .unit {
 	display: flex;
