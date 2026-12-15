@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from 'vitest';
 
 import type { Prisma } from '../../prisma/index.js';
-import { getClanBattle, moveClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
+import { getClanBattle, getClanBattleReplay, moveClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -58,6 +58,45 @@ it.each([false, true])('rejects enemy entry without spending moves (occupied: %s
 		.rejects.toThrow('clanBattle.safeColumn');
 	expect(await prisma.clanBattleDinoz.findUnique({ where: { id: row.id } })).toEqual(row);
 	expect(await prisma.clanBattleFight.count({ where: { battleId } })).toBe(0);
+});
+
+async function replayOf(battleId: number, userId: string) {
+	let cache = '';
+	let snapshot: any;
+	await getClanBattleReplay({ params: { battleId }, user: { id: userId } } as any, {
+		header: (key: string, value: string) => { if (key === 'Cache-Control') cache = value; },
+		send: (data: unknown) => { snapshot = data; }
+	} as any);
+	return { snapshot, cache };
+}
+
+it('replays an active board without closing it or granting rewards and includes later events on reopen', async () => {
+	const { battle, dinoz, userId } = await scene();
+	const battleId = battle.id;
+	const data = { battleId, dinozId: await dinoz(), side: 'left' as const, x: 0, y: 0, moves: 3, movesSince: new Date() };
+	const row = await prisma.clanBattleDinoz.create({ data });
+	const join = { unit: row.id, dinozId: row.dinozId, side: row.side, x: 0, y: 0 };
+	await prisma.clanBattleEvent.create({ data: { battleId, type: 'join', data: join } });
+	const first = await replayOf(battleId, userId);
+	expect(first.cache).toBe('private, no-store');
+	expect(first.snapshot.events).toEqual([expect.objectContaining({ type: 'join', ...join })]);
+	expect(first.snapshot.units[0].id).toBe(row.id);
+	await prisma.clanBattleEvent.create({ data: { battleId, type: 'move', data: { unit: row.id, x: 1, y: 0 } } });
+	const next = await replayOf(battleId, userId);
+	expect(first.snapshot.events).toHaveLength(1);
+	expect(next.snapshot.events.map((event: { type: string }) => event.type)).toEqual(['join', 'move']);
+	expect(await prisma.clanBattle.findUnique({ where: { id: battleId } })).toEqual(battle);
+	expect(await prisma.clanBattleDinoz.findUnique({ where: { id: row.id } })).toEqual(row);
+	expect(await prisma.clanBattleEvent.count({ where: { battleId } })).toBe(2);
+});
+
+it('keeps future battles closed and only caches the finished replay', async () => {
+	const { battle, userId } = await scene();
+	const where = { id: battle.id };
+	await prisma.clanBattle.update({ where, data: { startAt: new Date(Date.now() + 60000) } });
+	await expect(replayOf(battle.id, userId)).rejects.toThrow('clanBattle.replayNotYet');
+	await prisma.clanBattle.update({ where, data: { startAt: battle.startAt, finishedAt: new Date() } });
+	expect((await replayOf(battle.id, userId)).cache).toBe('private, max-age=300');
 });
 
 it('lists beside the board only the Dinoz standing on the battlefield', async () => {

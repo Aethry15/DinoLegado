@@ -358,7 +358,7 @@ export async function getClanBattle(req: FastifyRequest, reply: FastifyReply) {
 }
 
 /**
- * The whole battle, step by step, once it is over: the board, every Dinoz that took part and
+ * A consistent snapshot of a started battle: the board, every Dinoz that took part and
  * every recorded happening in order. A battle whose time ran out is closed first, so its last
  * score count is part of the replay.
  */
@@ -367,10 +367,13 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 	const now = new Date();
 	let battle = await prisma.clanBattle.findUnique({ where: { id: battleId } });
 	if (!battle) throw new ExpectedError('clanBattle.notFound');
-	if (statusOf(battle, now) !== 'finished') throw new ExpectedError('clanBattle.replayNotYet');
-	if (!battle.finishedAt) battle = await prisma.$transaction(tx => settleClanBattle(tx, battleId, now), TRANSACTION);
+	const status = statusOf(battle, now);
+	if (status === 'scheduled') throw new ExpectedError('clanBattle.replayNotYet');
+	if (status === 'finished' && !battle.finishedAt) {
+		battle = await prisma.$transaction(tx => settleClanBattle(tx, battleId, now), TRANSACTION);
+	}
 
-	const [clans, rows, records, fights] = await Promise.all([
+	const [clans, rows, records, fights] = await prisma.$transaction([
 		prisma.clan.findMany({
 			where: { id: { in: [battle.leftClanId, battle.rightClanId] } },
 			select: { id: true, name: true }
@@ -384,7 +387,7 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 		}),
 		prisma.clanBattleEvent.findMany({ where: { battleId, type: { not: 'egg' } }, orderBy: { id: 'asc' } }),
 		prisma.clanBattleFight.findMany({ where: { battleId }, select: { id: true, attackerWon: true } })
-	]);
+	], { isolationLevel: 'RepeatableRead' });
 	const won = new Map(fights.map(fight => [fight.id, fight.attackerWon]));
 	const events: ClanBattleReplayEvent[] = [];
 	for (const record of records) {
@@ -437,7 +440,7 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 		events
 	};
 	// A finished battle never changes again.
-	reply.header('Cache-Control', 'private, max-age=300');
+	reply.header('Cache-Control', status === 'finished' ? 'private, max-age=300' : 'private, no-store');
 	return reply.send(replay);
 }
 

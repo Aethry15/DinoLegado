@@ -14,7 +14,7 @@
 		<div class="bar timeBar">
 			<img :src="getImgURL('icons', 'small_hourglass')" alt="" class="clock" />
 			<!-- In a replay: how far into the battle the step shown happened. -->
-			<span v-if="replay">{{ replayClock }}</span>
+			<span v-if="replay">{{ $t('clanBattle.replay') }} · {{ replayClock }}</span>
 			<ClanBattleCountdown
 				v-else-if="battle.status === 'active'"
 				:until="battle.endAt"
@@ -32,7 +32,7 @@
 
 		<div class="arena" :style="{ '--board-height': `${boardWidth + 10}px` }">
 			<!-- The viewer's Dinoz: a narrow column right of the board, or a row under it on a narrow screen. -->
-			<aside v-if="battle.viewer.side && battle.status !== 'finished'" class="roster">
+			<aside v-if="!replay && battle.viewer.side && battle.status !== 'finished'" class="roster">
 				<h2>{{ $t('clanBattle.yourDinoz') }}</h2>
 				<p>{{ $t('clanBattle.slotsShort', { max: maxPerPlayer, left: battle.viewer.slotsLeft }) }}</p>
 				<ul>
@@ -219,10 +219,10 @@
 				/>
 			</p>
 
-			<!-- The whole battle again, step by step, once it is over. -->
-			<div v-if="battle.status === 'finished'" class="replay" :class="{ open: !!replay }">
-				<button v-if="!replay" class="ctl wide" type="button" :disabled="loadingReplay" @click="openReplay">
-					&#9654; {{ $t('clanBattle.replay') }}
+			<!-- Active battles replay the events recorded up to opening the player. -->
+			<div v-if="battle.status !== 'scheduled'" class="replay" :class="{ open: !!replay }">
+				<button v-if="!replay" class="ctl wide" type="button" :disabled="loadingReplay || busy" @click="openReplay">
+					&#9654; {{ $t(battle.status === 'active' ? 'clanBattle.replaySoFar' : 'clanBattle.replay') }}
 				</button>
 				<template v-else>
 					<p class="replayEvent" :class="currentEvent?.type">{{ replayText }}</p>
@@ -292,7 +292,9 @@
 							<button class="link" type="button" @click="watchReplayFight">{{ $t('clanBattle.watch') }}</button>
 						</template>
 						·
-						<button class="link" type="button" @click="closeReplay">{{ $t('clanBattle.replayExit') }}</button>
+						<button class="link" type="button" :disabled="loadingReplay" @click="closeReplay">
+							{{ $t(battle.status === 'active' ? 'clanBattle.backLive' : 'clanBattle.replayExit') }}
+						</button>
 					</p>
 				</template>
 			</div>
@@ -394,6 +396,7 @@ export default defineComponent({
 			// How many of the replay's events have happened on the board shown.
 			replayStep: 0,
 			loadingReplay: false,
+			viewVersion: 0,
 			playing: false,
 			speed: 1,
 			playTimer: 0
@@ -492,6 +495,7 @@ export default defineComponent({
 		replayText(): string {
 			const { replay, currentEvent: event } = this;
 			if (!replay) return '';
+			if (!event && !replay.events.length && this.battle?.status === 'active') return this.$t('clanBattle.noEventsYet');
 			if (!event) return this.$t(replay.events.length > 0 ? 'clanBattle.replayStart' : 'clanBattle.replayEmpty');
 			const name = (id: number) => replay.units.find(unit => unit.id === id)?.name ?? '?';
 			switch (event.type) {
@@ -520,7 +524,7 @@ export default defineComponent({
 		},
 		targets(): Target[] {
 			const { battle, selected } = this;
-			if (!battle || !selected || battle.status !== 'active' || !this.isOwn(selected) || !selected.moves) return [];
+			if (this.replay || !battle || !selected || battle.status !== 'active' || !this.isOwn(selected) || !selected.moves) return [];
 			const targets: Target[] = [];
 			for (const [dx, dy] of [
 				[1, 0],
@@ -561,7 +565,7 @@ export default defineComponent({
 			if (!value) this.showLosses(this.unseenFights.splice(0));
 		},
 		battleId() {
-			this.closeReplay();
+			this.resetReplay();
 			this.observer?.disconnect();
 			this.observer = null;
 			this.narrow = false;
@@ -584,11 +588,12 @@ export default defineComponent({
 		);
 		this.timers.push(
 			window.setInterval(() => {
-				if (!document.hidden && !this.busy && !this.watching && !this.replay) void this.refresh(true);
+				if (!document.hidden && !this.busy && !this.watching && !this.replay && !this.loadingReplay) void this.refresh(true);
 			}, REFRESH_MS)
 		);
 	},
 	beforeUnmount() {
+		this.viewVersion++;
 		this.timers.forEach(timer => window.clearInterval(timer));
 		this.pause();
 		this.observer?.disconnect();
@@ -646,13 +651,16 @@ export default defineComponent({
 		},
 		async refresh(quiet = false) {
 			try {
-				this.apply(await ClanBattleService.getBattle(this.battleId));
+				const version = this.viewVersion;
+				const battle = await ClanBattleService.getBattle(this.battleId);
+				if (version === this.viewVersion && !this.replay) this.apply(battle);
 			} catch (e) {
 				if (!quiet) errorHandler.handle(e, this.$toast);
 			}
 		},
 		async act(action: () => Promise<void>) {
-			if (this.busy) return;
+			if (this.busy || this.replay || this.loadingReplay) return;
+			this.viewVersion++;
 			this.busy = true;
 			try {
 				await action();
@@ -759,20 +767,42 @@ export default defineComponent({
 			return this.$t('clanBattle.nextShort', { time: this.duration(ms) });
 		},
 		async openReplay() {
-			if (this.loadingReplay) return;
+			if (this.loadingReplay || this.busy || this.replay) return;
+			const version = ++this.viewVersion;
 			this.loadingReplay = true;
 			try {
-				this.replay = await ClanBattleService.getReplay(this.battleId);
+				const snapshot = await ClanBattleService.getReplay(this.battleId);
+				if (version !== this.viewVersion) return;
+				this.replay = snapshot;
 				this.selectedId = null;
 				this.replayStep = 0;
 				this.play();
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
 			} finally {
-				this.loadingReplay = false;
+				if (version === this.viewVersion) this.loadingReplay = false;
 			}
 		},
-		closeReplay() {
+		async closeReplay() {
+			if (this.loadingReplay) return;
+			if (this.battle?.status !== 'active') return this.resetReplay();
+			this.pause();
+			const version = ++this.viewVersion;
+			this.loadingReplay = true;
+			try {
+				const live = await ClanBattleService.getBattle(this.battleId);
+				if (version !== this.viewVersion) return;
+				this.resetReplay();
+				this.apply(live);
+			} catch (e) {
+				if (version === this.viewVersion) errorHandler.handle(e, this.$toast);
+			} finally {
+				if (version === this.viewVersion) this.loadingReplay = false;
+			}
+		},
+		resetReplay() {
+			this.viewVersion++;
+			this.loadingReplay = false;
 			this.pause();
 			this.replay = null;
 			this.replayStep = 0;
