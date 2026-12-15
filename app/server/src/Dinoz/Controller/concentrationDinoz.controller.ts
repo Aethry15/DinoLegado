@@ -7,7 +7,7 @@ import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { prisma } from '../../prisma.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 
-const REQUIRED_DINOZ_COUNT = 7;
+export const REQUIRED_DINOZ_COUNT = 7;
 
 type Transaction = Prisma.TransactionClient;
 

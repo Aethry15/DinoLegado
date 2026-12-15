@@ -48,7 +48,11 @@
 		<DinozElements :class="{ 'mobile-hidden': isMobileDetailsDown }" :dinozData="dinozData" />
 		<DinozBars :dinozData="dinozData" />
 		<DinozEquip :dinozData="dinozData" />
-		<DinozStatus :class="{ 'mobile-hidden': isMobileDetailsDown }" :dinozStatus="dinozData.status" />
+		<DinozStatus
+			:class="{ 'mobile-hidden': isMobileDetailsDown }"
+			:dinozStatus="dinozData.status"
+			:concentration="dinozData.concentration"
+		/>
 	</div>
 </template>
 

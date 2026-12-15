@@ -523,6 +523,20 @@
 			"baseValue": "Valor base",
 			"criticalHitChance": "Probabilidad de golpe crítico",
 			"criticalHitBonus": "Bonus de golpe crítico"
+		},
+		"concentration": {
+			"title": {
+				"shadow": "Concentración",
+				"caush": "Formación"
+			},
+			"missing": {
+				"shadow": "Faltan {count} Dinos de tu clan para abrir el portal del Mundo Sombra.",
+				"caush": "Faltan {count} Dinos para derribar la puerta de Caushemesh."
+			},
+			"open": {
+				"shadow": "¡El portal del Mundo Sombra está abierto!",
+				"caush": "¡La puerta de Caushemesh ha caído!"
+			}
 		}
 	},
 	"pageTitle": {
