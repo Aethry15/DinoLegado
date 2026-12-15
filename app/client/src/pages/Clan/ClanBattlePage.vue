@@ -44,7 +44,7 @@
 						:class="{ selected: selected?.id === unit.id }"
 						@click="selectOwn(unit)"
 					>
-						<DinozMini :display="unit.display" :width="40" :height="40" still />
+						<DinozMini :display="unit.display" :width="40" :height="40" :headroom="16" :scale="0.85" still sharp />
 						<strong>{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /></strong>
 						<span>{{ $t('clanBattle.life', { life: unit.life, max: unit.maxLife }) }}</span>
 						<b>{{ $t('clanBattle.moves', { moves: unit.moves ?? 0 }) }}</b>
@@ -76,7 +76,7 @@
 							theme: 'small'
 						}"
 					>
-						<DinozMini :display="dinoz.display" :width="40" :height="40" still />
+						<DinozMini :display="dinoz.display" :width="40" :height="40" :headroom="16" :scale="0.85" still sharp />
 						<strong>{{ dinoz.name }} <ClanEggRankBadge :rank="dinoz.clanEggRank" /></strong>
 						<span>{{ $t('clanBattle.life', { life: dinoz.life, max: dinoz.maxLife }) }}</span>
 						<em v-if="dinoz.blocked">{{ $t(`clanBattle.blockedShort.${dinoz.blocked}`) }}</em>
@@ -137,6 +137,8 @@
 								:display="unit.display"
 								:width="spriteSize"
 								:height="spriteSize"
+								:headroom="spriteHeadroom"
+								:style="{ transform: `translate(5%, ${spriteSize * 0.34}px)` }"
 								:scale="spriteScale"
 								:flip="unit.side === 'right'"
 								:still="selected?.id !== unit.id"
@@ -364,6 +366,8 @@ const SHOW_FIGHTS_KEY = 'clanBattle.showFights';
 const REFRESH_MS = 12_000;
 /** Below this width the squares are smaller than 24px and the board is moved like a map. */
 const NARROW_BOARD_PX = 480;
+/** How far the heads of the first row stick out of the board (see `.board`'s clip). */
+const HEADS_OVER_BOARD_PX = 24;
 /** Time a replay step stays on screen at normal speed. */
 const REPLAY_STEP_MS = 900;
 const REPLAY_SPEEDS = [1, 2, 4, 8];
@@ -413,6 +417,10 @@ export default defineComponent({
 		},
 		spriteSize(): number {
 			return Math.round(55 * this.spriteScale);
+		},
+		// The tallest Dinoz stand 41px over the centre of that frame, which leaves them 27.
+		spriteHeadroom(): number {
+			return Math.round(20 * this.spriteScale);
 		},
 		ownUnits(): ClanBattleDinozView[] {
 			return this.battle?.dinoz.filter(unit => this.isOwn(unit)) ?? [];
@@ -550,7 +558,7 @@ export default defineComponent({
 			const { view, board } = this.$refs as { view?: HTMLElement; board?: HTMLElement };
 			if (!view || !board) return;
 			this.boardWidth = board.clientWidth;
-			this.map = markRaw(panZoom(view, board, 0.85));
+			this.map = markRaw(panZoom(view, board, 0.85, HEADS_OVER_BOARD_PX));
 			this.centreOn(this.selected);
 		},
 		showFights(value: boolean) {
@@ -1007,6 +1015,7 @@ $right: #f08a24;
 		overflow: hidden;
 		aspect-ratio: 1;
 		touch-action: none;
+		background: #2c4c12;
 		cursor: grab;
 		.board {
 			width: 680px;
@@ -1018,7 +1027,8 @@ $right: #f08a24;
 	position: relative;
 	width: 100%;
 	aspect-ratio: 1;
-	overflow: hidden;
+	// Cut at its edges, except for the heads of the first row, which stand over the top one.
+	clip-path: inset(-24px 0 0);
 	// Grass, then the grid: one line every twentieth of the board.
 	background:
 		repeating-linear-gradient(to right, rgb(190 220 120 / 30%) 0 1px, transparent 1px 5%),
@@ -1102,7 +1112,6 @@ $right: #f08a24;
 	// its height: this puts the feet near the bottom of the cell.
 	.sprite {
 		flex: none;
-		transform: translate(5%, 34%);
 		pointer-events: none;
 	}
 	.lifeLine {

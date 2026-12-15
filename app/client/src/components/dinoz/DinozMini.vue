@@ -40,7 +40,9 @@ export default defineComponent({
 		// A still picture: much quicker to draw where many Dinoz are shown at once.
 		still: { type: Boolean, default: false },
 		// Drawn at the screen's own resolution, so it stays clear on a phone.
-		sharp: { type: Boolean, default: false }
+		sharp: { type: Boolean, default: false },
+		// Extra height above the frame, so that the head of a tall Dinoz is not cut off.
+		headroom: { type: Number, default: 0 }
 	},
 	data() {
 		return {
@@ -52,7 +54,7 @@ export default defineComponent({
 		styleVars() {
 			return {
 				width: `${this.width}px`,
-				height: `${this.height}px`,
+				height: `${this.height + this.headroom}px`,
 				animationLength: `${(this.frames.length * 1000) / 24}ms`,
 				maxShift: `-${this.width * this.frames.length}px`,
 				offsetY: `-6px`
@@ -77,17 +79,23 @@ export default defineComponent({
 		// The previous drawing stays until the new one is ready.
 		async draw() {
 			const request = ++this.request;
-			const { display, flip, still } = this;
 			const density = this.sharp ? Math.min(3, Math.max(1, window.devicePixelRatio || 1)) : 1;
-			const frames = await miniSprite({
-				display,
-				flip,
-				still,
+			const options = {
+				display: this.display,
+				flip: this.flip,
 				width: Math.round(this.width * density),
 				height: Math.round(this.height * density),
-				scale: this.scale * density
-			}).catch(() => undefined);
-			if (frames && request === this.request) this.frames = frames;
+				scale: this.scale * density,
+				// Even, so that the Dinoz stays on whole pixels.
+				headroom: Math.round((this.headroom * density) / 2) * 2
+			};
+			const show = async (still: boolean) => {
+				const frames = await miniSprite({ ...options, still }).catch(() => undefined);
+				if (frames && request === this.request) this.frames = frames;
+			};
+			// An animation takes a while to draw: meanwhile, its first frame.
+			if (!this.still && this.sharp && this.frames.length === 0) await show(true);
+			if (request === this.request) await show(this.still);
 		}
 	}
 });
