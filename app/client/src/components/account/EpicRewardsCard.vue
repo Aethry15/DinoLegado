@@ -21,7 +21,11 @@
 		<div class="rewards">
 			<template v-for="reward in sortedEpicRewards" :key="rewardList[reward].id">
 				<Tippy theme="normal" v-if="rewardList[reward].displayed">
-					<picture v-if="reward === founderGem">
+					<FirstChampionshipIcon
+						v-if="isFirstChampionshipIcon(rewardList[reward].name)"
+						:name="rewardList[reward].name"
+					/>
+					<picture v-else-if="reward === founderGem">
 						<source
 							media="(prefers-reduced-motion: reduce)"
 							:srcset="getImgURL('epicRewards', 'collec_founder_gem', true)"
@@ -49,11 +53,14 @@
 </template>
 
 <script lang="ts">
+import FirstChampionshipIcon, { isFirstChampionshipIcon } from '../clan/FirstChampionshipIcon.vue';
 import { defineComponent, type PropType } from 'vue';
 import { rewardList, Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 
 export default defineComponent({
 	name: 'EpicRewardsCard',
+	components: { FirstChampionshipIcon },
+	methods: { isFirstChampionshipIcon },
 	data() {
 		return {
 			rewardList: rewardList,

@@ -267,16 +267,14 @@ export const CLAN_CHAMPIONSHIP_PRIZES: Readonly<
 	groups: { goldenNapodinos: 1, treasureTickets: 50 }
 };
 
-/**
- * Cup of the 1st Clan Championship by how far the clan went, given with the prize of the first
- * championship that ends (the cups are named after it); the groups give none.
- */
-export const FIRST_CLAN_CHAMPIONSHIP_CUPS: Readonly<Record<ClanChampionshipPlacement, Reward | null>> = {
-	champion: Reward.CH1X1A,
-	runnerUp: Reward.CH1X1B,
-	semi: Reward.CH1X2B,
-	finals: Reward.CH1X3A,
-	groups: null
+/** First edition only: every eligible player earns the box plus at most one placement award. */
+const participation = Reward.CH1X3A;
+export const FIRST_CLAN_CHAMPIONSHIP_CUPS: Readonly<Record<ClanChampionshipPlacement, readonly Reward[]>> = {
+	champion: [participation, Reward.CH1X1A],
+	runnerUp: [participation, Reward.CH1X1B],
+	semi: [participation, Reward.CH1X2B],
+	finals: [participation],
+	groups: [participation]
 };
 
 export interface ClanChampionshipPlayedMatch {

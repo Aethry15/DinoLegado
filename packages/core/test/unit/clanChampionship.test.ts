@@ -269,19 +269,18 @@ describe('championship podium and visibility', () => {
 });
 
 describe('cups of the 1st Clan Championship', () => {
-	it('gives each placement of the final phases its cup, and none to the groups', () => {
+	it('gives all participants one box and only the top four clans their respective extra awards', () => {
 		expect(FIRST_CLAN_CHAMPIONSHIP_CUPS).toEqual({
-			champion: Reward.CH1X1A,
-			runnerUp: Reward.CH1X1B,
-			semi: Reward.CH1X2B,
-			finals: Reward.CH1X3A,
-			groups: null
+			champion: [Reward.CH1X3A, Reward.CH1X1A],
+			runnerUp: [Reward.CH1X3A, Reward.CH1X1B],
+			semi: [Reward.CH1X3A, Reward.CH1X2B],
+			finals: [Reward.CH1X3A],
+			groups: [Reward.CH1X3A]
 		});
 	});
 
 	it('shows every cup among the epic rewards, under the name of its picture', () => {
-		for (const cup of Object.values(FIRST_CLAN_CHAMPIONSHIP_CUPS)) {
-			if (cup === null) continue;
+		for (const cup of Object.values(FIRST_CLAN_CHAMPIONSHIP_CUPS).flat()) {
 			expect(rewardList[cup].displayed).toBe(true);
 		}
 		expect(rewardList[Reward.CH1X3A].name).toBe('ch1x3a');

@@ -5,7 +5,11 @@
 				<h3>Rewards</h3>
 				<ul class="reward-list">
 					<li v-for="reward in user.rewards" :key="reward.rewardId" class="reward-row">
-						<img class="reward-icon" :src="rewardIcon(reward.rewardId)" :alt="rewardName(reward.rewardId)" />
+						<FirstChampionshipIcon
+							v-if="isFirstChampionshipIcon(rewardName(reward.rewardId))"
+							:name="rewardName(reward.rewardId)"
+						/>
+						<img v-else class="reward-icon" :src="rewardIcon(reward.rewardId)" :alt="rewardName(reward.rewardId)" />
 						<div class="reward-info">
 							<strong>{{ rewardName(reward.rewardId) }}</strong>
 							<span>ID: {{ reward.rewardId }}</span>
@@ -45,6 +49,7 @@ import { computed, reactive, ref } from 'vue';
 import type { AdminUserDetails } from '@dinorpg/core/models/admin/adminUser.js';
 import { AdminUserService } from '../../../services/adminUsers.service';
 
+import FirstChampionshipIcon, { isFirstChampionshipIcon } from '../../clan/FirstChampionshipIcon.vue';
 import DZSelect from '../../utils/DZSelect.vue';
 import type { SelectOption } from '../../utils/DZSelect.vue';
 import DZRadio from '../../utils/DZRadio.vue';

@@ -122,8 +122,7 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 			value: prize.treasureTickets,
 			quantity: prize.treasureTickets
 		});
-		const cup = firstToEnd ? FIRST_CLAN_CHAMPIONSHIP_CUPS[placement] : null;
-		if (cup !== null) {
+		for (const cup of firstToEnd ? FIRST_CLAN_CHAMPIONSHIP_CUPS[placement] : []) {
 			const { count } = await tx.userRewards.createMany({ data: { userId, rewardId: cup }, skipDuplicates: true });
 			if (count > 0) rewards.push({ rewardType: RewardEnum.EPIC, value: cup, quantity: 1 });
 		}
