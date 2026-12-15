@@ -11,7 +11,6 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-import { RewardEnum } from '../enums/Parser.js';
 import { BoxOpening, BoxType } from './boxOpening.js';
 import { Item, itemList } from './itemList.js';
 
@@ -83,12 +82,10 @@ export const boxProbabilities: BoxOpening[] = [
 			{ item: itemList[Item.LIGHTNING_SPHERE], quantity: 3, odds: 3 },
 			{ item: itemList[Item.AIR_SPHERE], quantity: 3, odds: 3 },
 			{ item: itemList[Item.GOLDEN_NAPODINO], quantity: 1, odds: 5 },
-			{ rewardType: RewardEnum.TREASURE_TICKET, quantity: 100, odds: 10 },
-			{ item: itemList[Item.FEROSS_EGG_RARE], quantity: 1, odds: 14 },
-			{ item: itemList[Item.RARE_MAHAMUTI_EGG], quantity: 1, odds: 14 },
-			{ item: itemList[Item.SANTAZ_EGG_RARE], quantity: 1, odds: 14 },
-			{ item: itemList[Item.SMOG_EGG], quantity: 1, odds: 14 },
-			{ item: itemList[Item.SOUFFLET_EGG], quantity: 1, odds: 14 }
+			{ item: itemList[Item.FEROSS_EGG_RARE], quantity: 1, odds: 20 },
+			{ item: itemList[Item.RARE_MAHAMUTI_EGG], quantity: 1, odds: 20 },
+			{ item: itemList[Item.TRICERAGNON_BABY], quantity: 1, odds: 20 },
+			{ item: itemList[Item.SOUFFLET_EGG], quantity: 1, odds: 20 }
 		]
 	}
 ];
