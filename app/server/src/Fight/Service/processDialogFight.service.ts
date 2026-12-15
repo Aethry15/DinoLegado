@@ -52,6 +52,30 @@ const SCRIPTED_OUTCOME_FIGHTS = new Set([
 	'caush_fallen_master:fight'
 ]);
 
+/**
+ * Combates de conversación en los que el Dino pelea con su grupo (los Dinos que lo siguen,
+ * vivos, libres y en el mismo lugar), como en el Kabuki.
+ * Caushemesh: el Merodeador con dos Darkis, el Rokky oscuro, Mandrágora y Belius superan con
+ * creces a un Dino solo de ese nivel. Los combates guionizados de la búsqueda quedan fuera:
+ * la historia sigue igual y los acompañantes solo saldrían heridos.
+ */
+const GROUP_DIALOG_FIGHTS = new Set([
+	'caush_prowler_fight:fight',
+	'caush_king_recharge:fight',
+	'caush_mandra_villa:fight',
+	'caush_belius:fight',
+	'caush_belius_taurus:fight'
+]);
+
+export function dialogFightAllowsGroup(dialogId: string, phaseId: string): boolean {
+	return (
+		dialogId === 'yakuzi_forges' ||
+		dialogId === 'yakuzi_gorges' ||
+		dialogId.startsWith('igor_kabuki') ||
+		GROUP_DIALOG_FIGHTS.has(`${dialogId}:${phaseId}`)
+	);
+}
+
 function getDialogFightPhase(dialog: RuntimeDialog, phaseId: string): RuntimeDialogPhase {
 	const phase = dialog.phases[phaseId];
 	if (!phase) {
@@ -222,9 +246,7 @@ export async function processDialogFightUnlocked(
 	/**
 	 * Traitement générique des autres combats de dialogue.
 	 */
-	const isKabukiFight =
-		dialogId === 'yakuzi_forges' || dialogId === 'yakuzi_gorges' || dialogId.startsWith('igor_kabuki');
-	const followers = isKabukiFight
+	const followers = dialogFightAllowsGroup(dialogId, phaseId)
 		? user.dinoz.filter(
 				dinoz =>
 					dinoz.leaderId === dinozId && dinoz.life > 0 && dinoz.state === null && dinoz.placeId === dinozData.placeId
