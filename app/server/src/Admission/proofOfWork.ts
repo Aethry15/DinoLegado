@@ -19,7 +19,7 @@ export type ProofOfWorkChallenge = {
 
 export type ProofOfWork = {
 	issue: () => ProofOfWorkChallenge;
-	verify: (payload: string) => Promise<boolean>;
+	verify: (payload: string, ip?: string) => Promise<boolean>;
 };
 
 export type ProofOfWorkOptions = {
@@ -100,4 +100,29 @@ export function proofOfWorkFromEnv(env: NodeJS.ProcessEnv = process.env): ProofO
 	const key = env.ADMISSION_POW_KEY ?? '';
 	if (!/^[a-f0-9]{64}$/iu.test(key)) throw new Error('ADMISSION_POW_KEY must be 64 hexadecimal characters');
 	return createProofOfWork({ key: Buffer.from(key, 'hex') });
+}
+
+/** Keep the official admission attempt limits. A restart invalidates outstanding puzzles
+ * together with their in-memory replay cache. The key never leaves this process. */
+export function createOfficialProofOfWork(now: () => number = Date.now): ProofOfWork {
+	const proof = createProofOfWork({ key: randomBytes(32), now });
+	const attempts = new Map<string, { count: number; until: number }>();
+	const recent = new Map<string, number>();
+	return {
+		issue: proof.issue,
+		async verify(payload, ip) {
+			if (!ip || !payload || payload.length > 2048) return false;
+			const time = now();
+			for (const [address, entry] of attempts) if (entry.until <= time) attempts.delete(address);
+			for (const [id, expiry] of recent) if (expiry <= time) recent.delete(id);
+			const id = sha256(payload);
+			if (recent.has(id) || recent.size >= 200) return false;
+			const entry = attempts.get(ip) ?? { count: 0, until: time + 60_000 };
+			if (entry.count >= 24) return false;
+			entry.count++;
+			attempts.set(ip, entry);
+			recent.set(id, time + 300_000);
+			return proof.verify(payload);
+		}
+	};
 }

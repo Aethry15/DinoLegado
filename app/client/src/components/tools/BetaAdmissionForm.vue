@@ -203,6 +203,7 @@ watch(
 			cleanup(stopProofOfWork);
 			return;
 		}
+		if (official) return;
 		const sitekey = docs.value?.challengeSiteKey;
 		if (!element || !sitekey) return;
 		const scriptUrl = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -210,7 +211,7 @@ watch(
 		const render = () => {
 			widget = turnstile()?.render(element, {
 				sitekey,
-				action: official ? 'official_admission' : 'beta_admission',
+				action: 'beta_admission',
 				callback: (token: string) => {
 					challenge.value = token;
 				},
@@ -248,7 +249,7 @@ function resetChallenge() {
 		if (challengeBox.value) startProofOfWork();
 		return;
 	}
-	if (widget) turnstile()?.reset(widget);
+	if (!official && widget) turnstile()?.reset(widget);
 }
 
 async function json<T>(route: string, body?: object): Promise<T> {
@@ -302,6 +303,7 @@ async function readDocuments() {
 	try {
 		const current = await json<Documents>('/documents?language=' + encodeURIComponent(lang));
 		if (request !== version) return;
+		if (official && !current.proofOfWork) throw new Error('Missing registration challenge');
 		docs.value = current;
 		const pending = official && current.codeLength === 6 ? restorePendingHandle() : '';
 		if (pending) {

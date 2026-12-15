@@ -94,7 +94,7 @@ function registerAdmission(app: FastifyInstance, policy: AdmissionQaPolicy, offi
 	const passesChallenge = async (token: string | undefined, ip: string) => {
 		if (!challengeProvider) return true;
 		if (!token) return false;
-		if (proofOfWork) return proofOfWork.verify(token);
+		if (proofOfWork) return proofOfWork.verify(token, ip);
 		return challengeProvider.verifyChallenge ? challengeProvider.verifyChallenge(token, ip) : false;
 	};
 

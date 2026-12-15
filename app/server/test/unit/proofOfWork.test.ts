@@ -2,7 +2,12 @@ import { createHash, randomBytes } from 'node:crypto';
 
 import { describe, expect, it } from 'vitest';
 
-import { createProofOfWork, type ProofOfWorkChallenge, proofOfWorkFromEnv } from '../../src/Admission/proofOfWork.js';
+import {
+	createOfficialProofOfWork,
+	createProofOfWork,
+	type ProofOfWorkChallenge,
+	proofOfWorkFromEnv
+} from '../../src/Admission/proofOfWork.js';
 
 function solve(puzzle: ProofOfWorkChallenge, overrides: Record<string, unknown> = {}) {
 	for (let n = 0; n <= puzzle.maxNumber; n++) {
@@ -62,5 +67,21 @@ describe('registration proof of work (no Cloudflare)', () => {
 	it('reads its key from ADMISSION_POW_KEY and refuses a weak one', () => {
 		expect(() => proofOfWorkFromEnv({ ADMISSION_POW_KEY: 'abc' })).toThrow();
 		expect(proofOfWorkFromEnv({ ADMISSION_POW_KEY: randomBytes(32).toString('hex') }).issue().maxNumber).toBe(100_000);
+	});
+});
+
+describe('official registration challenge', () => {
+	it('requires an address, limits attempts per IP and rejects replays across addresses and restarts', async () => {
+		let time = 1_000_000;
+		const service = createOfficialProofOfWork(() => time);
+		const token = solve(service.issue());
+		expect(await service.verify(token)).toBe(false);
+		for (let n = 0; n < 24; n++) expect(await service.verify(String(n), '192.0.2.1')).toBe(false);
+		expect(await service.verify(token, '192.0.2.1')).toBe(false);
+		expect(await service.verify(token, '192.0.2.2')).toBe(true);
+		time += 300_001;
+		expect(await service.verify(token, '192.0.2.1')).toBe(false);
+		expect(await createOfficialProofOfWork(() => time).verify(token, '192.0.2.1')).toBe(false);
+		expect(await service.verify(solve(service.issue()), '192.0.2.1')).toBe(true);
 	});
 });
