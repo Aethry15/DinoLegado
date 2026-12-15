@@ -15,10 +15,18 @@
 			<img :src="getImgURL('icons', 'small_hourglass')" alt="" class="clock" />
 			<!-- In a replay: how far into the battle the step shown happened. -->
 			<span v-if="replay">{{ replayClock }}</span>
-			<span v-else-if="battle.status === 'active'">{{ exactTime(msLeft) }}</span>
-			<span v-else-if="battle.status === 'scheduled'">
-				{{ $t('clanBattle.startsIn', { time: exactTime(msToStart) }) }}
-			</span>
+			<ClanBattleCountdown
+				v-else-if="battle.status === 'active'"
+				:until="battle.endAt"
+				:clockOffset="clockOffset"
+				:format="exactTime"
+			/>
+			<ClanBattleCountdown
+				v-else-if="battle.status === 'scheduled'"
+				:until="battle.startAt"
+				:clockOffset="clockOffset"
+				:format="startsIn"
+			/>
 			<span v-else>{{ $t('clanBattle.finished') }}</span>
 		</div>
 
@@ -34,15 +42,18 @@
 						:key="`u${unit.id}`"
 						class="onBoard"
 						:class="{ selected: selected?.id === unit.id }"
-						@click="select(unit)"
+						@click="selectOwn(unit)"
 					>
-						<DinozMini :display="unit.display" :width="40" :height="40" />
+						<DinozMini :display="unit.display" :width="40" :height="40" still />
 						<strong>{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /></strong>
 						<span>{{ $t('clanBattle.life', { life: unit.life, max: unit.maxLife }) }}</span>
 						<b>{{ $t('clanBattle.moves', { moves: unit.moves ?? 0 }) }}</b>
-						<span v-if="unit.nextMoveAt">
-							{{ $t('clanBattle.nextShort', { time: duration(msUntil(unit.nextMoveAt)) }) }}
-						</span>
+						<ClanBattleCountdown
+							v-if="unit.nextMoveAt"
+							:until="unit.nextMoveAt"
+							:clockOffset="clockOffset"
+							:format="nextMove"
+						/>
 						<!-- Only from its clan's first column; elsewhere the button stays greyed out. -->
 						<button
 							class="enter"
@@ -59,11 +70,13 @@
 						:key="dinoz.dinozId"
 						:class="{ blocked: !!dinoz.blocked }"
 						v-tippy="{
-							content: dinoz.blocked ? $t(`clanBattle.blocked.${dinoz.blocked}`, { place: placeName, level: battle?.viewer.maxLevel }) : '',
+							content: dinoz.blocked
+								? $t(`clanBattle.blocked.${dinoz.blocked}`, { place: placeName, level: battle?.viewer.maxLevel })
+								: '',
 							theme: 'small'
 						}"
 					>
-						<DinozMini :display="dinoz.display" :width="40" :height="40" />
+						<DinozMini :display="dinoz.display" :width="40" :height="40" still />
 						<strong>{{ dinoz.name }} <ClanEggRankBadge :rank="dinoz.clanEggRank" /></strong>
 						<span>{{ $t('clanBattle.life', { life: dinoz.life, max: dinoz.maxLife }) }}</span>
 						<em v-if="dinoz.blocked">{{ $t(`clanBattle.blockedShort.${dinoz.blocked}`) }}</em>
@@ -79,189 +92,201 @@
 					</li>
 				</ul>
 			</aside>
-		<div class="boardFrame">
-			<div
-				ref="board"
-				class="board"
-				:class="`theme-${battle.theme}`"
-				@pointermove="pointCell"
-				@pointerdown="pointCell"
-				@pointerleave="leaveBoard"
-			>
-				<div
-					class="scoreLine left"
-					:style="{ left: `${shownLines.left * cellPercent}%` }"
-					v-tippy="{ content: lineTip('left'), theme: 'small' }"
-				/>
-				<div
-					class="scoreLine right"
-					:style="{ left: `${(battle.width - shownLines.right) * cellPercent}%` }"
-					v-tippy="{ content: lineTip('right'), theme: 'small' }"
-				/>
-				<div
-					v-for="obstacle in battle.obstacles"
-					:key="`o${obstacle.x}-${obstacle.y}`"
-					class="cell obstacle"
-					:class="{ stump: obstacle.stump }"
-					:style="cellStyle(obstacle)"
-				/>
-				<button
-					v-for="unit in boardUnits"
-					:key="unit.id"
-					type="button"
-					class="cell unit"
-					:class="[unit.side, { own: isOwn(unit), selected: selected?.id === unit.id }]"
-					:style="cellStyle(unit)"
-					:aria-label="unitLabel(unit)"
-					v-tippy="{ content: unitLabel(unit), theme: 'small' }"
-					@click="select(unit)"
-				>
-					<DinozMini
-						v-if="spriteSize"
-						:key="`${unit.dinozId}-${spriteSize}`"
-						class="sprite"
-						:display="unit.display"
-						:width="spriteSize"
-						:height="spriteSize"
-						:scale="spriteScale"
-						:flip="unit.side === 'right'"
-					/>
-					<!-- The selected Dinoz: a bare life line (no numbers, so the board stays readable)... -->
-					<span v-if="selected?.id === unit.id && !replay" class="lifeLine">
-						<i :style="{ width: `${lifePercent(unit)}%` }" :class="lifeLevel(unit)" />
-					</span>
-					<!-- ...and, if it belongs to someone else, its master. -->
-					<span
-						v-if="selected?.id === unit.id && !isOwn(unit)"
-						class="master"
-						:class="masterPlacement(unit)"
+			<!-- On a phone the squares would be too small: the board keeps its size and is moved with the finger, like a map. -->
+			<div ref="frame" class="boardFrame" :class="{ movable: narrow }">
+				<div ref="view" class="boardView">
+					<div
+						ref="board"
+						class="board"
+						:class="`theme-${battle.theme}`"
+						@pointermove="pointCell"
+						@pointerdown="pointCell"
+						@pointerleave="leaveBoard"
 					>
-						{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /> ·
-					<i18n-t keypath="clanBattle.owner" tag="span">
-						<template #name>
-							<b>{{ unit.userName }}</b>
-						</template>
-					</i18n-t>
-					</span>
-				</button>
-				<button
-					v-for="target in targets"
-					:key="`t${target.x}-${target.y}`"
-					type="button"
-					class="cell target"
-					:class="target.kind"
-					:style="cellStyle(target)"
-					:disabled="busy"
-					:aria-label="$t(`clanBattle.${target.kind}`)"
-					@click="moveTo(target)"
-				/>
-				<!-- In a replay, the cell fought over at the step shown. -->
-				<span v-if="replayClash" class="cell clash" :style="cellStyle(replayClash)" />
-				<span
-					v-for="popup in shownPopups"
-					:key="popup.key"
-					class="cell loss"
-					:class="{ dead: popup.dead, held: !!replay }"
-					:style="cellStyle(popupCell(popup))"
-				>
-					-{{ popup.lost }}
-				</span>
-			</div>
-		</div>
-
-		<!-- The square under the pointer (or the last one touched on a phone), named like a chart: column letter, row number. -->
-		<p class="cellName">{{ pointedCell || '\u00a0' }}</p>
-		<p class="hint">{{ $t('clanBattle.placeOnly', { place: placeName }) }}</p>
-
-		<!-- The Clan Championship egg this player won when the battle ended. -->
-		<p v-if="battle.viewer.egg" class="eggWon">
-			<img :src="getImgURL('item', `item_clan_egg_${battle.viewer.egg.toLowerCase()}`)" alt="" />
-			<span
-				v-html="
-					formatContent(
-						$t('clanBattle.eggWon', { name: $t(`items.name.clan_egg_${battle.viewer.egg.toLowerCase()}`) })
-					)
-				"
-			/>
-		</p>
-
-		<!-- The whole battle again, step by step, once it is over. -->
-		<div v-if="battle.status === 'finished'" class="replay" :class="{ open: !!replay }">
-			<button v-if="!replay" class="ctl wide" type="button" :disabled="loadingReplay" @click="openReplay">
-				&#9654; {{ $t('clanBattle.replay') }}
-			</button>
-			<template v-else>
-				<p class="replayEvent" :class="currentEvent?.type">{{ replayText }}</p>
-				<div class="replayControls">
-					<button
-						class="ctl"
-						type="button"
-						:aria-label="$t('clanBattle.replayStart')"
-						:disabled="replayStep === 0"
-						@click="seek(0)"
-					>
-						&#9664;&#9664;
-					</button>
-					<button
-						class="ctl"
-						type="button"
-						:aria-label="$t('clanBattle.replayBack')"
-						:disabled="replayStep === 0"
-						@click="seek(replayStep - 1)"
-					>
-						&#9664;
-					</button>
-					<button
-						class="ctl play"
-						type="button"
-						:aria-label="$t(playing ? 'clanBattle.replayPause' : 'clanBattle.replayPlay')"
-						@click="togglePlay"
-					>
-						<span v-if="playing">&#10074;&#10074;</span>
-						<span v-else>&#9654;</span>
-					</button>
-					<button
-						class="ctl"
-						type="button"
-						:aria-label="$t('clanBattle.replayNext')"
-						:disabled="replayStep >= replayTotal"
-						@click="seek(replayStep + 1)"
-					>
-						&#9654;
-					</button>
-					<button
-						class="ctl"
-						type="button"
-						:aria-label="$t('clanBattle.replayEnd')"
-						:disabled="replayStep >= replayTotal"
-						@click="seek(replayTotal)"
-					>
-						&#9654;&#9654;
-					</button>
-					<input
-						class="seek"
-						type="range"
-						min="0"
-						:max="replayTotal"
-						:value="replayStep"
-						:aria-label="$t('clanBattle.replayStep', { step: replayStep, total: replayTotal })"
-						@input="seek(Number(($event.target as HTMLInputElement).value))"
-					/>
-					<button class="ctl" type="button" :aria-label="$t('clanBattle.replaySpeed')" @click="cycleSpeed">
-						x{{ speed }}
-					</button>
+						<div
+							class="scoreLine left"
+							:style="{ left: `${shownLines.left * cellPercent}%` }"
+							v-tippy="{ content: lineTip('left'), theme: 'small' }"
+						/>
+						<div
+							class="scoreLine right"
+							:style="{ left: `${(battle.width - shownLines.right) * cellPercent}%` }"
+							v-tippy="{ content: lineTip('right'), theme: 'small' }"
+						/>
+						<div
+							v-for="obstacle in battle.obstacles"
+							:key="`o${obstacle.x}-${obstacle.y}`"
+							class="cell obstacle"
+							:class="{ stump: obstacle.stump }"
+							:style="cellStyle(obstacle)"
+						/>
+						<button
+							v-for="unit in boardUnits"
+							:key="unit.id"
+							type="button"
+							class="cell unit"
+							:class="[unit.side, { own: isOwn(unit), selected: selected?.id === unit.id }]"
+							:style="cellStyle(unit)"
+							:aria-label="unitLabel(unit)"
+							v-tippy="{ content: unitLabel(unit), theme: 'small' }"
+							@click="select(unit)"
+						>
+							<DinozMini
+								v-if="spriteSize"
+								class="sprite"
+								:display="unit.display"
+								:width="spriteSize"
+								:height="spriteSize"
+								:scale="spriteScale"
+								:flip="unit.side === 'right'"
+								:still="selected?.id !== unit.id"
+								sharp
+							/>
+							<!-- The selected Dinoz: a bare life line (no numbers, so the board stays readable)... -->
+							<span v-if="selected?.id === unit.id && !replay" class="lifeLine">
+								<i :style="{ width: `${lifePercent(unit)}%` }" :class="lifeLevel(unit)" />
+							</span>
+							<!-- ...its moves if it is the viewer's own, clear of the squares it can step on... -->
+							<span
+								v-if="selected?.id === unit.id && isOwn(unit) && !replay"
+								class="master moves"
+								:class="masterPlacement(unit, 3)"
+							>
+								<b>{{ $t('clanBattle.moves', { moves: unit.moves ?? 0 }) }}</b>
+								<template v-if="unit.nextMoveAt">
+									·
+									<ClanBattleCountdown :until="unit.nextMoveAt" :clockOffset="clockOffset" :format="nextMove" />
+								</template>
+							</span>
+							<!-- ...and, if it belongs to someone else, its master. -->
+							<span v-if="selected?.id === unit.id && !isOwn(unit)" class="master" :class="masterPlacement(unit)">
+								{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /> ·
+								<i18n-t keypath="clanBattle.owner" tag="span">
+									<template #name>
+										<b>{{ unit.userName }}</b>
+									</template>
+								</i18n-t>
+							</span>
+						</button>
+						<button
+							v-for="target in targets"
+							:key="`t${target.x}-${target.y}`"
+							type="button"
+							class="cell target"
+							:class="target.kind"
+							:style="cellStyle(target)"
+							:disabled="busy"
+							:aria-label="$t(`clanBattle.${target.kind}`)"
+							@click="moveTo(target)"
+						/>
+						<!-- In a replay, the cell fought over at the step shown. -->
+						<span v-if="replayClash" class="cell clash" :style="cellStyle(replayClash)" />
+						<span
+							v-for="popup in shownPopups"
+							:key="popup.key"
+							class="cell loss"
+							:class="{ dead: popup.dead, held: !!replay }"
+							:style="cellStyle(popupCell(popup))"
+						>
+							-{{ popup.lost }}
+						</span>
+					</div>
 				</div>
-				<p class="replayMeta">
-					{{ $t('clanBattle.replayStep', { step: replayStep, total: replayTotal }) }}
-					<template v-if="currentEvent?.type === 'fight'">
+			</div>
+
+			<!-- The square under the pointer (or the last one touched on a phone), named like a chart: column letter, row number. -->
+			<p ref="cellName" class="cellName">&nbsp;</p>
+			<p class="hint">{{ $t('clanBattle.placeOnly', { place: placeName }) }}</p>
+
+			<!-- The Clan Championship egg this player won when the battle ended. -->
+			<p v-if="battle.viewer.egg" class="eggWon">
+				<img :src="getImgURL('item', `item_clan_egg_${battle.viewer.egg.toLowerCase()}`)" alt="" />
+				<span
+					v-html="
+						formatContent(
+							$t('clanBattle.eggWon', { name: $t(`items.name.clan_egg_${battle.viewer.egg.toLowerCase()}`) })
+						)
+					"
+				/>
+			</p>
+
+			<!-- The whole battle again, step by step, once it is over. -->
+			<div v-if="battle.status === 'finished'" class="replay" :class="{ open: !!replay }">
+				<button v-if="!replay" class="ctl wide" type="button" :disabled="loadingReplay" @click="openReplay">
+					&#9654; {{ $t('clanBattle.replay') }}
+				</button>
+				<template v-else>
+					<p class="replayEvent" :class="currentEvent?.type">{{ replayText }}</p>
+					<div class="replayControls">
+						<button
+							class="ctl"
+							type="button"
+							:aria-label="$t('clanBattle.replayStart')"
+							:disabled="replayStep === 0"
+							@click="seek(0)"
+						>
+							&#9664;&#9664;
+						</button>
+						<button
+							class="ctl"
+							type="button"
+							:aria-label="$t('clanBattle.replayBack')"
+							:disabled="replayStep === 0"
+							@click="seek(replayStep - 1)"
+						>
+							&#9664;
+						</button>
+						<button
+							class="ctl play"
+							type="button"
+							:aria-label="$t(playing ? 'clanBattle.replayPause' : 'clanBattle.replayPlay')"
+							@click="togglePlay"
+						>
+							<span v-if="playing">&#10074;&#10074;</span>
+							<span v-else>&#9654;</span>
+						</button>
+						<button
+							class="ctl"
+							type="button"
+							:aria-label="$t('clanBattle.replayNext')"
+							:disabled="replayStep >= replayTotal"
+							@click="seek(replayStep + 1)"
+						>
+							&#9654;
+						</button>
+						<button
+							class="ctl"
+							type="button"
+							:aria-label="$t('clanBattle.replayEnd')"
+							:disabled="replayStep >= replayTotal"
+							@click="seek(replayTotal)"
+						>
+							&#9654;&#9654;
+						</button>
+						<input
+							class="seek"
+							type="range"
+							min="0"
+							:max="replayTotal"
+							:value="replayStep"
+							:aria-label="$t('clanBattle.replayStep', { step: replayStep, total: replayTotal })"
+							@input="seek(Number(($event.target as HTMLInputElement).value))"
+						/>
+						<button class="ctl" type="button" :aria-label="$t('clanBattle.replaySpeed')" @click="cycleSpeed">
+							x{{ speed }}
+						</button>
+					</div>
+					<p class="replayMeta">
+						{{ $t('clanBattle.replayStep', { step: replayStep, total: replayTotal }) }}
+						<template v-if="currentEvent?.type === 'fight'">
+							·
+							<button class="link" type="button" @click="watchReplayFight">{{ $t('clanBattle.watch') }}</button>
+						</template>
 						·
-						<button class="link" type="button" @click="watchReplayFight">{{ $t('clanBattle.watch') }}</button>
-					</template>
-					·
-					<button class="link" type="button" @click="closeReplay">{{ $t('clanBattle.replayExit') }}</button>
-				</p>
-			</template>
-		</div>
+						<button class="link" type="button" @click="closeReplay">{{ $t('clanBattle.replayExit') }}</button>
+					</p>
+				</template>
+			</div>
 		</div>
 
 		<section class="panel">
@@ -293,7 +318,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, markRaw } from 'vue';
 import {
 	CLAN_BATTLE_MAX_DINOZ_PER_PLAYER,
 	type ClanBattleCandidate,
@@ -310,6 +335,7 @@ import {
 	clanBattleReplayFrame,
 	resolveClanBattleMove
 } from '@dinorpg/core/models/clan/clanBattle.js';
+import ClanBattleCountdown from '../../components/clan/ClanBattleCountdown.vue';
 import ClanBattleFight from '../../components/clan/ClanBattleFight.vue';
 import ClanEggRankBadge from '../../components/dinoz/ClanEggRankBadge.vue';
 import DinozMini from '../../components/dinoz/DinozMini.vue';
@@ -319,6 +345,7 @@ import { ClanBattleService } from '../../services/clanBattle.service.js';
 import { placeList } from '../../constants/place.js';
 import { userStore } from '../../store/userStore.js';
 import { errorHandler } from '../../utils/errorHandler.js';
+import { panZoom, type PanZoom } from '../../utils/panZoom.js';
 
 type Target = ClanBattleCell & { kind: 'move' | 'attack' };
 /** Life points a Dinoz just lost in a fight, shown over it for a moment. */
@@ -326,18 +353,19 @@ type Popup = ClanBattleLoss & { key: string; until: number };
 const POPUP_MS = 4000;
 const SHOW_FIGHTS_KEY = 'clanBattle.showFights';
 const REFRESH_MS = 12_000;
+/** Below this width the squares are smaller than 24px and the board is moved like a map. */
+const NARROW_BOARD_PX = 480;
 /** Time a replay step stays on screen at normal speed. */
 const REPLAY_STEP_MS = 900;
 const REPLAY_SPEEDS = [1, 2, 4, 8];
 
 export default defineComponent({
 	name: 'ClanBattlePage',
-	components: { ClanBattleFight, ClanEggRankBadge, DinozMini, Loading, TitleHeader },
+	components: { ClanBattleCountdown, ClanBattleFight, ClanEggRankBadge, DinozMini, Loading, TitleHeader },
 	data() {
 		return {
 			battle: null as ClanBattleView | null,
 			selectedId: null as number | null,
-			pointedCell: '',
 			busy: false,
 			watching: null as string | null,
 			popups: [] as Popup[],
@@ -347,8 +375,9 @@ export default defineComponent({
 			showFights: localStorage.getItem(SHOW_FIGHTS_KEY) !== 'no',
 			// Server clock minus this device's clock, so countdowns follow the server.
 			clockOffset: 0,
-			now: Date.now(),
 			boardWidth: 0,
+			narrow: false,
+			map: null as PanZoom | null,
 			timers: [] as number[],
 			observer: null as ResizeObserver | null,
 			maxPerPlayer: CLAN_BATTLE_MAX_DINOZ_PER_PLAYER,
@@ -484,7 +513,12 @@ export default defineComponent({
 			const { battle, selected } = this;
 			if (!battle || !selected || battle.status !== 'active' || !this.isOwn(selected) || !selected.moves) return [];
 			const targets: Target[] = [];
-			for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+			for (const [dx, dy] of [
+				[1, 0],
+				[-1, 0],
+				[0, 1],
+				[0, -1]
+			]) {
 				const cell = { x: selected.x + dx, y: selected.y + dy };
 				const move = resolveClanBattleMove(battle.obstacles, battle.dinoz, selected, cell);
 				if (move.type !== 'blocked') targets.push({ ...cell, kind: move.type === 'fight' ? 'attack' : 'move' });
@@ -496,21 +530,20 @@ export default defineComponent({
 			// The same names as the Dinoz list: the core's place keys do not all have a translation (e.g. the market).
 			const placeId = this.battle.placeId;
 			return this.$t(`place.name.${placeList.find(place => place.placeId === placeId)?.name ?? ''}`);
-		},
-		serverNow(): number {
-			return this.now + this.clockOffset;
-		},
-		msLeft(): number {
-			return this.msUntil(this.battle?.endAt);
-		},
-		msToStart(): number {
-			return this.msUntil(this.battle?.startAt);
-		},
-		msToCount(): number {
-			return this.msUntil(this.battle?.nextCountAt);
 		}
 	},
 	watch: {
+		async narrow(narrow: boolean) {
+			this.map?.destroy();
+			this.map = null;
+			if (!narrow) return;
+			await this.$nextTick();
+			const { view, board } = this.$refs as { view?: HTMLElement; board?: HTMLElement };
+			if (!view || !board) return;
+			this.boardWidth = board.clientWidth;
+			this.map = markRaw(panZoom(view, board, 0.85));
+			this.centreOn(this.selected);
+		},
 		showFights(value: boolean) {
 			localStorage.setItem(SHOW_FIGHTS_KEY, value ? 'yes' : 'no');
 		},
@@ -520,6 +553,9 @@ export default defineComponent({
 		},
 		battleId() {
 			this.closeReplay();
+			this.observer?.disconnect();
+			this.observer = null;
+			this.narrow = false;
 			this.battle = null;
 			this.selectedId = null;
 			this.lastFightId = null;
@@ -531,8 +567,10 @@ export default defineComponent({
 		await this.refresh();
 		this.timers.push(
 			window.setInterval(() => {
-				this.now = Date.now();
-				if (this.popups.length > 0) this.popups = this.popups.filter(popup => popup.until > this.now);
+				const now = Date.now();
+				if (this.popups.some(popup => popup.until <= now)) {
+					this.popups = this.popups.filter(popup => popup.until > now);
+				}
 			}, 1000)
 		);
 		this.timers.push(
@@ -545,12 +583,12 @@ export default defineComponent({
 		this.timers.forEach(timer => window.clearInterval(timer));
 		this.pause();
 		this.observer?.disconnect();
+		this.map?.destroy();
 	},
 	methods: {
 		apply(battle: ClanBattleView) {
 			this.battle = battle;
 			this.clockOffset = new Date(battle.serverTime).getTime() - Date.now();
-			this.now = Date.now();
 			const seen = this.lastFightId;
 			this.lastFightId = Math.max(seen ?? 0, ...battle.fights.map(fight => fight.id));
 			if (seen !== null) {
@@ -575,10 +613,27 @@ export default defineComponent({
 		},
 		watchBoard() {
 			const board = this.$refs.board as HTMLElement | undefined;
-			if (!board || this.observer) return;
-			this.observer = new ResizeObserver(([entry]) => (this.boardWidth = entry.contentRect.width));
+			const frame = this.$refs.frame as HTMLElement | undefined;
+			if (!board || !frame || this.observer) return;
+			const measure = () => {
+				const narrow = frame.clientWidth < NARROW_BOARD_PX;
+				// The board is about to change its size: measured now, every Dinoz would be drawn twice.
+				if (narrow === this.narrow) this.boardWidth = board.clientWidth;
+				else this.narrow = narrow;
+			};
+			this.observer = new ResizeObserver(measure);
 			this.observer.observe(board);
-			this.boardWidth = board.clientWidth;
+			this.observer.observe(frame);
+			measure();
+		},
+		/** Slides the board so that this square is in the middle, where the board can be moved. */
+		centreOn(cell: ClanBattleCell | null) {
+			if (!this.map || !this.battle) return;
+			const size = this.boardWidth / this.battle.width;
+			this.map.centre(
+				((cell?.x ?? this.battle.width / 2) + 0.5) * size,
+				((cell?.y ?? this.battle.height / 2) + 0.5) * size
+			);
 		},
 		async refresh(quiet = false) {
 			try {
@@ -623,6 +678,11 @@ export default defineComponent({
 		select(unit: ClanBattleDinozView) {
 			this.selectedId = unit.id;
 		},
+		// From the list: the board also slides to it.
+		selectOwn(unit: ClanBattleDinozView) {
+			this.select(unit);
+			this.centreOn(unit);
+		},
 		isOwn(unit: ClanBattleDinozView): boolean {
 			return unit.userId === userStore().id;
 		},
@@ -643,10 +703,10 @@ export default defineComponent({
 			return percent > 50 ? 'high' : percent > 25 ? 'mid' : 'low';
 		},
 		// The master's label opens away from the board's edges so it is never cut off.
-		masterPlacement(unit: ClanBattleDinozView): string[] {
+		masterPlacement(unit: ClanBattleDinozView, rowsAbove = 2): string[] {
 			const width = this.battle?.width ?? 20;
 			return [
-				unit.y < 2 ? 'below' : 'above',
+				unit.y < rowsAbove ? 'below' : 'above',
 				unit.x < 3 ? 'fromLeft' : unit.x > width - 4 ? 'fromRight' : 'centred'
 			];
 		},
@@ -657,7 +717,7 @@ export default defineComponent({
 			const x = Math.floor(((event.clientX - box.left) / box.width) * this.battle.width);
 			const y = Math.floor(((event.clientY - box.top) / box.height) * this.battle.height);
 			if (x < 0 || y < 0 || x >= this.battle.width || y >= this.battle.height) return;
-			this.pointedCell = this.cellName({ x, y });
+			this.showCellName(this.cellName({ x, y }));
 		},
 		/** A square named like a chart: column letter, row number. */
 		cellName(cell: ClanBattleCell): string {
@@ -665,7 +725,13 @@ export default defineComponent({
 		},
 		// A mouse leaving the board clears the name; a finger lifting off keeps the last square touched.
 		leaveBoard(event: PointerEvent) {
-			if (event.pointerType === 'mouse') this.pointedCell = '';
+			if (event.pointerType === 'mouse') this.showCellName('');
+		},
+		// Written straight to the page: the pointer crosses squares all the time, and redrawing the
+		// board for each of them made it slow.
+		showCellName(name: string) {
+			const label = this.$refs.cellName as HTMLElement | undefined;
+			if (label) label.textContent = name || '\u00a0';
 		},
 		unitLabel(unit: ClanBattleDinozView): string {
 			const owner = `${unit.name} · ${this.$t('clanBattle.owner', { name: unit.userName })}`;
@@ -677,8 +743,11 @@ export default defineComponent({
 			const clan = this.battle?.[side];
 			return this.$t('clanBattle.lineTip', { clan: clan?.name ?? '', points: this.shownLines[side] });
 		},
-		msUntil(date: string | null | undefined): number {
-			return date ? Math.max(0, new Date(date).getTime() - this.serverNow) : 0;
+		startsIn(ms: number): string {
+			return this.$t('clanBattle.startsIn', { time: this.exactTime(ms) });
+		},
+		nextMove(ms: number): string {
+			return this.$t('clanBattle.nextShort', { time: this.duration(ms) });
 		},
 		async openReplay() {
 			if (this.loadingReplay) return;
@@ -924,6 +993,17 @@ $right: #f08a24;
 	background: linear-gradient(135deg, #d9b24a, #a8802a 50%, #d9b24a);
 	box-shadow: 0 1px 4px rgb(60 30 10 / 50%);
 	box-sizing: border-box;
+	&.movable .boardView {
+		position: relative;
+		overflow: hidden;
+		aspect-ratio: 1;
+		touch-action: none;
+		cursor: grab;
+		.board {
+			width: 680px;
+			transform-origin: 0 0;
+		}
+	}
 }
 .board {
 	position: relative;
@@ -1052,6 +1132,12 @@ $right: #f08a24;
 		}
 		&.below {
 			top: calc(100% + 4px);
+		}
+		&.moves.above {
+			bottom: calc(200% + 4px);
+		}
+		&.moves.below {
+			top: calc(200% + 4px);
 		}
 		&.centred {
 			left: 50%;

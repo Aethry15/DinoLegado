@@ -1,4 +1,5 @@
 import {
+	canLeaveClanBattle,
 	CLAN_BATTLE_DURATION_MS,
 	CLAN_BATTLE_ENTRY_MOVES,
 	CLAN_BATTLE_HEIGHT,
@@ -12,17 +13,16 @@ import {
 	type ClanBattleCandidate,
 	type ClanBattleLoss,
 	type ClanBattleMoveResponse,
+	clanBattleMoves,
 	type ClanBattleObstacle,
 	type ClanBattleReplay,
 	type ClanBattleReplayEvent,
+	clanBattleScoreLines,
 	type ClanBattleSide,
 	type ClanBattleStatus,
 	type ClanBattleSummary,
 	type ClanBattleTheme,
 	type ClanBattleView,
-	canLeaveClanBattle,
-	clanBattleMoves,
-	clanBattleScoreLines,
 	dueClanBattleScoreCounts,
 	generateClanBattleBoard,
 	pickClanBattleEntryCell,
@@ -45,13 +45,13 @@ import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDi
 import { prisma } from '../../prisma.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { CLAN_BATTLE_RULES } from '../../utils/fight/fight.mapper.js';
+import { clanIdParamSchema } from '../Schema/clan.schema.js';
 import {
 	clanBattleDinozSchema,
 	clanBattleMoveSchema,
 	clanBattleParamsSchema,
 	createClanBattleSchema
 } from '../Schema/clanBattle.schema.js';
-import { clanIdParamSchema } from '../Schema/clan.schema.js';
 
 export const CLAN_BATTLE_JOB_KEY = 'clan-battle-count';
 
@@ -160,7 +160,10 @@ async function settleClanBattle(tx: Tx, battleId: number, now: Date): Promise<Cl
 async function awardClanEggs(tx: Tx, battleId: number) {
 	const match = await tx.clanChampionshipMatch.findUnique({ where: { battleId }, select: { id: true } });
 	if (!match) return;
-	const rows = await tx.clanBattleDinoz.findMany({ where: { battleId }, select: { dinoz: { select: { userId: true } } } });
+	const rows = await tx.clanBattleDinoz.findMany({
+		where: { battleId },
+		select: { dinoz: { select: { userId: true } } }
+	});
 	for (const userId of new Set(rows.map(row => row.dinoz.userId))) {
 		const rank = rollClanEggDrop();
 		if (!rank) continue;
@@ -213,7 +216,12 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			select: {
 				clanId: true,
 				ClanMember: { select: { clanId: true, dateJoin: true } },
+				// Only the Dinoz standing on the battlefield: not those elsewhere, frozen, for sale or in the clinic.
 				dinoz: {
+					where: {
+						placeId: battle.placeId,
+						OR: [{ state: null }, { state: { notIn: UNAVAILABLE_STATES } }]
+					},
 					orderBy: { id: 'asc' },
 					select: {
 						id: true,
@@ -224,7 +232,6 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 						maxLife: true,
 						clanEggRank: true,
 						state: true,
-						placeId: true,
 						clanBattles: { where: { battleId: battle.id }, select: { state: true } }
 					}
 				}
@@ -265,9 +272,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			else if (maxLevel !== null && dinoz.state === DinozState.resting) blocked = 'busy';
 			else if (entry === 'dead') blocked = 'fallen';
 			else if (dinoz.life <= 0) blocked = 'dead';
-			else if (dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state)) blocked = 'busy';
 			else if (maxLevel !== null && dinoz.level > maxLevel) blocked = 'level';
-			else if (dinoz.placeId !== battle.placeId) blocked = 'elsewhere';
 			candidates.push({
 				dinozId: dinoz.id,
 				name: dinoz.name,
@@ -371,11 +376,16 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 	if (!battle.finishedAt) battle = await prisma.$transaction(tx => settleClanBattle(tx, battleId, now), TRANSACTION);
 
 	const [clans, rows, records, fights] = await Promise.all([
-		prisma.clan.findMany({ where: { id: { in: [battle.leftClanId, battle.rightClanId] } }, select: { id: true, name: true } }),
+		prisma.clan.findMany({
+			where: { id: { in: [battle.leftClanId, battle.rightClanId] } },
+			select: { id: true, name: true }
+		}),
 		prisma.clanBattleDinoz.findMany({
 			where: { battleId },
 			orderBy: { id: 'asc' },
-			include: { dinoz: { select: { id: true, name: true, display: true, maxLife: true, user: { select: { name: true } } } } }
+			include: {
+				dinoz: { select: { id: true, name: true, display: true, maxLife: true, user: { select: { name: true } } } }
+			}
 		}),
 		prisma.clanBattleEvent.findMany({ where: { battleId, type: { not: 'egg' } }, orderBy: { id: 'asc' } }),
 		prisma.clanBattleFight.findMany({ where: { battleId }, select: { id: true, attackerWon: true } })
@@ -816,10 +826,7 @@ export async function settleDueClanBattles(): Promise<number> {
 		where: {
 			finishedAt: null,
 			startAt: { lte: now },
-			OR: [
-				{ endAt: { lte: now } },
-				{ lastCountAt: { lte: new Date(now.getTime() - CLAN_BATTLE_SCORE_INTERVAL_MS) } }
-			]
+			OR: [{ endAt: { lte: now } }, { lastCountAt: { lte: new Date(now.getTime() - CLAN_BATTLE_SCORE_INTERVAL_MS) } }]
 		},
 		select: { id: true }
 	});
