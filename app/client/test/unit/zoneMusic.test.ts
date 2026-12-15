@@ -1,4 +1,5 @@
 import { MapZone } from '@dinorpg/core/models/enums/MapZone.js';
+import { createPinia, setActivePinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 
 import { placeList } from '../../src/constants/place.js';
@@ -12,6 +13,7 @@ import {
 	ZONE_THEME,
 	ZONE_THEMES
 } from '../../src/music/zoneMusicThemes.js';
+import { musicStore } from '../../src/store/musicStore.js';
 
 const themes = Object.entries(ZONE_THEMES) as [ThemeId, (typeof ZONE_THEMES)[ThemeId]][];
 
@@ -51,6 +53,16 @@ describe('zone music loops', () => {
 			{ step: 0, midi: 76, length: 2 },
 			{ step: 2, midi: 79, length: 1 }
 		]);
+	});
+});
+
+describe('music preference', () => {
+	it('starts muted: the player turns the music on with the button', () => {
+		setActivePinia(createPinia());
+		const music = musicStore();
+		expect(music.enabled).toBe(false);
+		music.toggle();
+		expect(music.enabled).toBe(true);
 	});
 });
 

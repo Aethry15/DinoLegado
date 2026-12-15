@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia';
 
-/** Zone music preference, kept in this browser. */
+/** Zone music preference, kept in this browser. Muted until the player turns it on. */
 export const musicStore = defineStore('musicStore', {
 	state: () => ({
-		enabled: true,
+		enabled: false,
 		volume: 0.6
 	}),
 	actions: {
