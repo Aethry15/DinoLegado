@@ -52,3 +52,14 @@ it('lists beside the board only the Dinoz standing on the battlefield', async ()
 	const view = await call(getClanBattle, userId, { params: { battleId: battle.id } });
 	expect(view.viewer.candidates.map((candidate: { dinozId: number }) => candidate.dinozId)).toEqual([present]);
 });
+
+it('shows how many moves every Dinoz on the board holds, whoever its master is', async () => {
+	const { battle, dinoz } = await scene();
+	const dinozId = await dinoz();
+	await prisma.clanBattleDinoz.create({
+		data: { battleId: battle.id, dinozId, side: 'left', x: 0, y: 0, moves: 4, movesSince: new Date() }
+	});
+	const spectator = await createTestUser();
+	const view = await call(getClanBattle, spectator.id, { params: { battleId: battle.id } });
+	expect(view.dinoz).toEqual([expect.objectContaining({ dinozId, moves: 4, nextMoveAt: expect.any(String) })]);
+});

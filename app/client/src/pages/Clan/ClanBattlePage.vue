@@ -158,7 +158,7 @@
 									<ClanBattleCountdown :until="unit.nextMoveAt" :clockOffset="clockOffset" :format="nextMove" />
 								</template>
 							</span>
-							<!-- ...and, if it belongs to someone else, its master. -->
+							<!-- ...and, if it belongs to someone else, its master and its moves. -->
 							<span v-if="selected?.id === unit.id && !isOwn(unit)" class="master" :class="masterPlacement(unit)">
 								{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /> ·
 								<i18n-t keypath="clanBattle.owner" tag="span">
@@ -166,6 +166,15 @@
 										<b>{{ unit.userName }}</b>
 									</template>
 								</i18n-t>
+								<!-- Its moves too, so that a clan can plan its attack and its defence. -->
+								<template v-if="!replay && unit.moves !== undefined">
+									<br />
+									<b>{{ $t('clanBattle.moves', { moves: unit.moves }) }}</b>
+									<template v-if="unit.nextMoveAt">
+										·
+										<ClanBattleCountdown :until="unit.nextMoveAt" :clockOffset="clockOffset" :format="nextMove" />
+									</template>
+								</template>
 							</span>
 						</button>
 						<button
