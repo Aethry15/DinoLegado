@@ -203,7 +203,10 @@ export default defineComponent({
 			}
 		},
 		date(value: string): string {
-			return new Date(value).toLocaleString(this.$i18n.locale, { dateStyle: 'medium', timeStyle: 'short' });
+			const instant = new Date(value);
+			const day = instant.toLocaleDateString(this.$i18n.locale, { dateStyle: 'medium', timeZone: 'UTC' });
+			const time = instant.toISOString().slice(11, 16);
+			return `${day} · ${time} UTC`;
 		}
 	}
 });
