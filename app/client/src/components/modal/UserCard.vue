@@ -17,17 +17,11 @@
 			{{ $t('userCard.title', { user: loadedUser.name }) }}
 		</RouterLink>
 		<span class="dashed"></span>
-		<div class="grid-menu">
-			<!--
-			<a class="link-block" @click="sendMessage()">
-				<img :src="getImgURL('icons', 'mail')" alt="sendMessage" /><br />
-				{{ $t('playerMenu.gridMenu.sendMSG') }}
-			</a>
-			<a class="link-block">
-				<img :src="getImgURL('icons', 'addContact')" alt="addContact" /><br />
-				{{ $t('playerMenu.gridMenu.addContact') }}
-			</a>
-			-->
+		<div v-if="userStore.canUseMessaging && loadedUser.id !== userStore.id" class="grid-menu">
+			<button type="button" class="link-block" @click.stop="sendMessage">
+				<img :src="getImgURL('icons', 'mail')" alt="" />
+				{{ $t('modal.messagerie.newMsgSend') }}
+			</button>
 		</div>
 		<div class="report" v-if="loadedUser.id !== userStore.id">
 			<p @click="showReportModal = true">{{ $t('reportModal.reportUser') }}</p>
@@ -58,7 +52,7 @@ import { errorHandler } from '../../utils/errorHandler.js';
 import ReportModal from './ReportModal.vue';
 import { userStore } from '../../store/userStore.js';
 import type { UserData } from '@dinorpg/core/models/user/userData.js';
-//import eventBus from '../../events/index.js';
+import eventBus from '../../events/index.js';
 
 export default defineComponent({
 	name: 'UserCard',
@@ -87,16 +81,11 @@ export default defineComponent({
 			} else {
 				return `/user/${id}`;
 			}
-		}
-		/*sendMessage() {
-			if (!this.loadedPlayer) return;
-			EventBus.emit('message', true);
-			EventBus.emit('messageToPlayer', { name: this.loadedPlayer.name, id: this.loadedPlayer.id });
 		},
-		report() {
-			if (!this.loadedPlayer) return;
-			EventBus.emit('report', this.loadedPlayer.id);
-		}*/
+		sendMessage() {
+			if (!this.loadedUser || !this.userStore.canUseMessaging || this.loadedUser.id === this.userStore.id) return;
+			eventBus.emit('messageToPlayer', { name: this.loadedUser.name, id: this.loadedUser.id });
+		}
 	},
 	async mounted() {
 		try {
@@ -191,7 +180,9 @@ export default defineComponent({
 	padding: 5px 0;
 	text-align: center;
 	text-decoration: none;
-	width: 72px;
+	width: 100%;
+	border: 1px solid #f5c36c;
+	img { height: 20px; vertical-align: middle; }
 	& img {
 		vertical-align: center;
 		width: 16px;

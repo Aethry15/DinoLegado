@@ -29,6 +29,11 @@
 			</div>
 			<div class="shortCutMenu">
 				<div class="shortCuts" @click="closeOnShortcutLinkClick">
+					<button type="button" class="link inbox" @click="messagerie">
+						<img :src="getImgURL('icons', 'mail')" alt="" />
+						<span>{{ $t('topBar.userMenu.messagerie') }}</span>
+						<strong v-if="uStore.canUseMessaging && mStore.hasUnreadMessages">{{ mStore.unreadBadgeLabel }}</strong>
+					</button>
 					<RouterLink v-if="uStore.isAdmin" class="link" to="/admin">
 						<svg
 							class="svgLinkIcon admin"
@@ -284,7 +289,7 @@ export default defineComponent({
 				await this.refreshUserSnapshot();
 			}
 			if (!this.uStore.canUseMessaging) {
-				this.$toast.error(this.$t('modal.messagerie.locked'));
+				this.$toast.error(this.$t('modal.messagerie.locked') + ' (' + this.$t('rewards.name.msg') + ')');
 				return;
 			}
 			this.menuCalled = false;
@@ -844,6 +849,15 @@ export default defineComponent({
 	padding: 10px;
 	background-color: rgb(29, 32, 40);
 	.shortCuts {
+		.link.inbox {
+			border: 0;
+			padding: 4px;
+			background: #282e3a;
+			color: #ffe79e;
+			img { width: 28px; height: 28px; object-fit: contain; }
+			strong { position: absolute; top: 0; right: 0; border-radius: 12px; background: #bc4626; color: white; padding: 2px 5px; }
+			&:hover { background: #394152; }
+		}
 		display: flex;
 		flex-wrap: wrap;
 		gap: 10px;

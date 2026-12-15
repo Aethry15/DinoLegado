@@ -3,6 +3,11 @@
 	<div id="account_page" class="wrapper" v-if="dataLoaded && profile">
 		<div class="profile">
 			<ProfileCard :profile="profile" :isOwner="isOwner" @updated="onProfileUpdated" />
+			<div v-if="!isOwner && uStore.canUseMessaging" class="settings-link">
+				<button type="button" class="button button--normal" @click="writeToPlayer">
+					<span class="content">{{ $t('modal.messagerie.newMsgSend') }}</span>
+				</button>
+			</div>
 			<div v-if="isOwner" class="settings-link">
 				<RouterLink :to="{ name: 'AccountSettings' }" class="button button--normal">
 					<span class="content">{{ $t('accountIdentity.settings') }}</span>
@@ -36,6 +41,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import eventBus from '../events';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import ProfileCard from '../components/account/ProfileCard.vue';
 import GoalsCard from '../components/account/GoalsCard.vue';
@@ -85,6 +91,10 @@ export default defineComponent({
 	},
 	methods: {
 		getImgURL,
+		writeToPlayer() {
+			if (!this.profile || this.isOwner || !this.uStore.canUseMessaging) return;
+			eventBus.emit('messageToPlayer', { id: this.profile.id, name: this.profile.name });
+		},
 		async loadProfile() {
 			this.dataLoaded = false;
 			const routeId = this.$route.params.id as string | undefined;

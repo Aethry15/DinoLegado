@@ -12,7 +12,7 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<dialog ref="messageRef">
+	<dialog ref="messageRef" @cancel.prevent="close">
 		<div class="modal">
 			<div
 				class="menu"
@@ -86,7 +86,7 @@
 				}"
 			>
 				<div class="mobile">
-					<DZButton back @click="unselect()">Retour</DZButton>
+					<DZButton back @click="unselect()">{{ $t('common.back') }}</DZButton>
 				</div>
 				<DZDisclaimer help v-if="!threadSelected" content="modal.messagerie.disclaimer" />
 				<div class="creationMode" v-if="creationMode">
@@ -95,7 +95,7 @@
 					</div>
 					<div class="messageTitle">
 						<label for="title">{{ $t('modal.messagerie.newMsgTitle') }}</label>
-						<input type="text" id="title" v-model="newThread.title" :placeholder="$t('modal.messagerie.title')" />
+						<input type="text" id="title" maxlength="120" v-model="newThread.title" :placeholder="$t('modal.messagerie.title')" />
 					</div>
 					<div
 						class="search"
@@ -117,10 +117,10 @@
 					</div>
 					<div class="message">
 						<label for="message">{{ $t('modal.messagerie.newMsgMessage') }}</label>
-						<textarea id="message" v-model="newThread.message" :placeholder="$t('modal.messagerie.message')" />
+						<textarea id="message" maxlength="5000" v-model="newThread.message" :placeholder="$t('modal.messagerie.message')" />
 					</div>
 					<div class="send">
-						<DZButton @click="sendMessage" :disabled="isSending">
+						<DZButton @click="sendMessage" :disabled="isSending || !newThread.participants?.length || !newThread.message?.trim()">
 							{{ $t('modal.messagerie.newMsgSend') }}
 						</DZButton>
 					</div>
@@ -179,7 +179,7 @@ export default defineComponent({
 	methods: {
 		async open() {
 			if (!this.uStore.canUseMessaging) {
-				this.$toast.error(this.$t('messagerie.locked'));
+				this.$toast.error(this.$t('modal.messagerie.locked'));
 				return;
 			}
 			try {
@@ -244,13 +244,13 @@ export default defineComponent({
 			return formatDateTime(dateString);
 		},
 		async sendMessage() {
-			if (!this.newThread.message?.trim()) return;
+			if (this.isSending || !this.newThread.participants?.length || !this.newThread.message?.trim()) return;
 			try {
 				this.isSending = true;
 				const participants = this.newThread.participants?.map(participant => participant.id);
 				const newThread = await MessagerieService.createThread(
 					participants,
-					this.newThread.title,
+					this.newThread.title?.trim() || undefined,
 					this.newThread.message
 				);
 				this.threads = [newThread, ...this.threads.filter(thread => thread.id !== newThread.id)];
@@ -284,7 +284,7 @@ export default defineComponent({
 		});
 		eventBus.on('messageToPlayer', async (player: { name: string; id: string }) => {
 			await this.open();
-			if (!this.uStore.canUseMessaging) {
+			if (!this.uStore.canUseMessaging || !this.messageRef?.open || player.id === this.uStore.id) {
 				return;
 			}
 			this.creationMode = true;
