@@ -1,6 +1,7 @@
 <template>
 	<TopBar />
 	<Spinner />
+	<HundredAccountsGift />
 	<div id="dynamic">
 		<LeftUserMenu />
 		<AuthMenu />
@@ -15,6 +16,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 
+import HundredAccountsGift from './components/modal/HundredAccountsGift.vue';
 import TopBar from './components/tools/TopBar.vue';
 import Footer from './components/common/Footer.vue';
 import AuthMenu from './components/tools/AuthMenu.vue';
@@ -28,6 +30,7 @@ export default defineComponent({
 	name: 'App',
 	components: {
 		TopBar,
+		HundredAccountsGift,
 		LeftUserMenu,
 		AuthMenu,
 		UserMenu,

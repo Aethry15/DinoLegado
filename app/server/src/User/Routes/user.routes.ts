@@ -29,6 +29,7 @@ import {
 } from '../Schema/user.schema.js';
 import type { AccountMail } from '../Service/accountRecovery.service.js';
 import { changeUserPassword } from '../Service/changeUserPassword.service.js';
+import { centenaryRoutes } from './centenary.routes.js';
 import { accountRecoveryRoutes } from './accountRecovery.routes.js';
 
 export async function userRoutes(
@@ -36,6 +37,7 @@ export async function userRoutes(
 	options: { accountMail?: AccountMail; admission?: boolean; publicBeta?: boolean; official?: OfficialAdmissionPolicy }
 ) {
 	accountRecoveryRoutes(app, options.accountMail);
+	if (options.official) await centenaryRoutes(app);
 	// Routes GET
 	// Me infos
 	app.get(
