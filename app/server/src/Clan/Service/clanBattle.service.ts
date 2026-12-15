@@ -302,8 +302,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 		nextCountAt: status === 'active' ? new Date(Math.min(nextCount, battle.endAt.getTime())).toISOString() : null,
 		serverTime: now.toISOString(),
 		dinoz: rows.map(row => {
-			const own = row.dinoz.userId === viewerId;
-			const held = own ? clanBattleMoves(row.moves, row.movesSince, now) : undefined;
+			const held = clanBattleMoves(row.moves, row.movesSince, now);
 			return {
 				id: row.id,
 				side: row.side,
@@ -318,15 +317,11 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 				...(isClanEggRank(row.dinoz.clanEggRank) ? { clanEggRank: row.dinoz.clanEggRank } : {}),
 				userId: row.dinoz.userId,
 				userName: row.dinoz.user.name,
-				...(held
-					? {
-							moves: held.moves,
-							nextMoveAt:
-								held.moves >= CLAN_BATTLE_MAX_MOVES
-									? null
-									: new Date(held.since.getTime() + CLAN_BATTLE_MOVE_INTERVAL_MS).toISOString()
-						}
-					: {})
+				moves: held.moves,
+				nextMoveAt:
+					held.moves >= CLAN_BATTLE_MAX_MOVES
+						? null
+						: new Date(held.since.getTime() + CLAN_BATTLE_MOVE_INTERVAL_MS).toISOString()
 			};
 		}),
 		fights: fights.map(fight => ({
