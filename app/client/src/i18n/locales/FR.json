@@ -1348,6 +1348,7 @@
 			"cannotTravel": "Ce Dinoz combat dans le Championnat des Clans : il ne peut pas se déplacer avant la fin de la bataille.",
 			"noMoves": "Ce Dinoz n’a plus de déplacements.",
 			"notAdjacent": "Un Dinoz avance d’une case à la fois, jamais en diagonale.",
+			"safeColumn": "La première colonne du clan adverse est une zone sûre.",
 			"outside": "Cette case est en dehors du plateau.",
 			"obstacle": "Il y a un obstacle sur cette case.",
 			"ally": "Un Dinoz de votre clan occupe cette case.",

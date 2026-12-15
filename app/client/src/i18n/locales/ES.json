@@ -1344,6 +1344,7 @@
 			"cannotTravel": "Este Dino está luchando en el Campeonato de Clanes: no puede desplazarse hasta que termine la batalla.",
 			"noMoves": "A este Dino no le quedan movimientos.",
 			"notAdjacent": "Un Dino solo avanza una casilla, sin diagonales.",
+			"safeColumn": "La primera columna del clan rival es una zona segura.",
 			"outside": "Esa casilla está fuera del tablero.",
 			"obstacle": "Hay un obstáculo en esa casilla.",
 			"ally": "Esa casilla la ocupa un Dino de tu clan.",

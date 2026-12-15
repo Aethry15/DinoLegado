@@ -180,6 +180,22 @@ describe('moving on the board', () => {
 		expect(resolveClanBattleMove(obstacles, [me], me, { x: 6, y: 4 })).toEqual({ type: 'blocked', reason: 'notAdjacent' });
 	});
 
+	it.each(['left', 'right'] as const)('protects the %s entry column but allows attacks out', side => {
+		const x = side === 'left' ? 0 : CLAN_BATTLE_WIDTH - 1;
+		const step = side === 'left' ? 1 : -1;
+		const other = side === 'left' ? 'right' : 'left';
+		const home = unit(1, side, x, 5);
+		const enemy = unit(2, other, x + step, 5);
+		const near = unit(3, side, x + step, 6);
+		const blocked = { type: 'blocked', reason: 'safeColumn' };
+		expect(resolveClanBattleMove([], [enemy], enemy, home)).toEqual(blocked);
+		expect(resolveClanBattleMove([], [home, enemy], enemy, home)).toEqual(blocked);
+		expect(resolveClanBattleMove([], [home, enemy], home, enemy)).toMatchObject({ type: 'fight', target: 2 });
+		expect(resolveClanBattleMove([], [home, enemy, near], enemy, near)).toMatchObject({ type: 'fight', defenders: [3] });
+		expect(resolveClanBattleMove([], [near], near, { x, y: 6 })).toMatchObject({ type: 'move' });
+		expect(resolveClanBattleMove([], [home], home, { x, y: 4 })).toMatchObject({ type: 'move' });
+	});
+
 	it('cannot cross an obstacle, an ally or the edge of the board', () => {
 		const me = unit(1, 'left', 5, 4);
 		const ally = unit(2, 'left', 6, 4);

@@ -64,7 +64,7 @@ export interface ClanBattleUnit extends ClanBattleCell {
 	side: ClanBattleSide;
 }
 
-export type ClanBattleMoveBlock = 'notAdjacent' | 'outside' | 'obstacle' | 'ally';
+export type ClanBattleMoveBlock = 'notAdjacent' | 'outside' | 'obstacle' | 'ally' | 'safeColumn';
 
 export type ClanBattleMove =
 	| { type: 'blocked'; reason: ClanBattleMoveBlock }
@@ -201,6 +201,10 @@ export function resolveClanBattleMove(
 ): ClanBattleMove {
 	if (Math.abs(to.x - unit.x) + Math.abs(to.y - unit.y) !== 1) return { type: 'blocked', reason: 'notAdjacent' };
 	if (!inside(to)) return { type: 'blocked', reason: 'outside' };
+	// Entry columns are one-way protection: their own units may attack out of them.
+	if (to.x === clanBattleEntryColumn(unit.side === 'left' ? 'right' : 'left')) {
+		return { type: 'blocked', reason: 'safeColumn' };
+	}
 	if (obstacles.some(obstacle => sameCell(obstacle, to))) return { type: 'blocked', reason: 'obstacle' };
 	const target = units.find(other => sameCell(other, to));
 	if (!target) return { type: 'move', to: { x: to.x, y: to.y } };
@@ -227,7 +231,12 @@ export function resolveClanBattleMove(
 		type: 'fight',
 		target: target.id,
 		attackers: [unit.id, ...nearby.filter(other => other.side === unit.side).map(other => other.id)],
-		defenders: [target.id, ...nearby.filter(other => other.side === target.side).map(other => other.id)],
+		defenders: [
+			target.id,
+			...nearby
+				.filter(other => other.side === target.side && other.x !== clanBattleEntryColumn(other.side))
+				.map(other => other.id)
+		],
 		fromBehind
 	};
 }

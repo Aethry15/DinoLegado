@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from 'vitest';
 
 import type { Prisma } from '../../prisma/index.js';
-import { getClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
+import { getClanBattle, moveClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -42,6 +42,23 @@ async function scene() {
 	};
 	return { userId: user.id, battle, dinoz };
 }
+
+it.each([false, true])('rejects enemy entry without spending moves (occupied: %s)', async occupied => {
+	const { userId, battle, dinoz } = await scene();
+	const battleId = battle.id;
+	const dinozId = await dinoz();
+	const data = { battleId, dinozId, side: 'left' as const, x: 18, y: 4, moves: 2, movesSince: new Date() };
+	const row = await prisma.clanBattleDinoz.create({ data });
+	if (occupied) {
+		const rival = await createTestUser();
+		const target = await createTestDinoz({ userId: rival.id, placeId: battle.placeId });
+		await prisma.clanBattleDinoz.create({ data: { ...data, x: 19, side: 'right', dinozId: target.id } });
+	}
+	await expect(call(moveClanBattle, userId, { params: { battleId }, body: { dinozId, x: 19, y: 4 } }))
+		.rejects.toThrow('clanBattle.safeColumn');
+	expect(await prisma.clanBattleDinoz.findUnique({ where: { id: row.id } })).toEqual(row);
+	expect(await prisma.clanBattleFight.count({ where: { battleId } })).toBe(0);
+});
 
 it('lists beside the board only the Dinoz standing on the battlefield', async () => {
 	const { userId, battle, dinoz } = await scene();

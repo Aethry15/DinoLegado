@@ -1333,6 +1333,7 @@
 			"cannotTravel": "This Dinoz is fighting in the Clan Championship: it cannot travel until the battle is over.",
 			"noMoves": "This Dinoz has no moves left.",
 			"notAdjacent": "A Dinoz moves one cell at a time, never diagonally.",
+			"safeColumn": "The opposing clan’s first column is a safe zone.",
 			"outside": "That cell is outside the board.",
 			"obstacle": "There is an obstacle on that cell.",
 			"ally": "A Dinoz of your clan is on that cell.",

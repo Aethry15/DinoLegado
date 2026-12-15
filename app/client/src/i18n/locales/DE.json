@@ -1296,6 +1296,7 @@
 			"cannotTravel": "Dieser Dinoz kämpft in der Clan-Meisterschaft: Er kann erst nach dem Ende der Schlacht weiterreisen.",
 			"noMoves": "Dieser Dinoz hat keine Züge mehr.",
 			"notAdjacent": "Ein Dinoz zieht immer nur ein Feld, nie diagonal.",
+			"safeColumn": "Die erste Spalte des gegnerischen Clans ist eine Schutzzone.",
 			"outside": "Dieses Feld liegt außerhalb des Spielfelds.",
 			"obstacle": "Auf diesem Feld steht ein Hindernis.",
 			"ally": "Auf diesem Feld steht ein Dinoz deines Clans.",
