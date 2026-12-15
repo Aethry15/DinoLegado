@@ -690,6 +690,10 @@
 				"last_login_days": "Dernière connexion : il y a {count} jours",
 				"last_login_never": "Dernière connexion : inconnue"
 			},
+			"presence": {
+				"online": "Connecté",
+				"offline": "Déconnecté"
+			},
 			"rank": {
 				"leader": "Chef",
 				"officer": "Officier"

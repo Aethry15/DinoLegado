@@ -23,6 +23,8 @@ export interface ClanMember {
 	officer: boolean;
 	donation: number;
 	userId: string;
+	/** Sent with the members list: the player had the game open in the last few minutes. */
+	online?: boolean;
 	clan?: any;
 	user?: any;
 }
