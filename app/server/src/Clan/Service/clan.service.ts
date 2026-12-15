@@ -3,7 +3,8 @@ import { ClanHistoryType } from '@dinorpg/core/models/enums/ClanHistoryType.js';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
-import sharp from 'sharp';
+import { createHash } from 'node:crypto';
+import { encodeClanBanner } from './encodeClanBanner.js';
 
 import { MoneyType } from '../../../../prisma/index.js';
 import { getEventEdition } from '../../Events/Service/eventTracking.service.js';
@@ -186,7 +187,7 @@ export async function getClan(req: FastifyRequest, reply: FastifyReply) {
 			languages: clanData.langs,
 			members: clanData.members,
 			leader: clanData.leader,
-			banner: clanData.banner ?? undefined,
+			banner: clanData.banner ? createHash('sha256').update(clanData.banner).digest('hex') : undefined,
 			ingredients: clanData.ingredients,
 			eventRank,
 			homeImageUpdatedAt: clanData.homeImageUpdatedAt
@@ -264,7 +265,9 @@ export async function getClanBanner(req: FastifyRequest, reply: FastifyReply) {
 	}
 
 	reply.header('Content-Type', 'image/webp');
-	return reply.send(clan.banner);
+	reply.header('Cache-Control', 'no-cache');
+	reply.header('X-Content-Type-Options', 'nosniff');
+	return reply.send(Buffer.from(clan.banner));
 }
 
 export async function updateClanBanner(req: FastifyRequest, reply: FastifyReply) {
@@ -285,21 +288,9 @@ export async function updateClanBanner(req: FastifyRequest, reply: FastifyReply)
 		return reply.status(400).send({ error: 'Invalid or empty file buffer' });
 	}
 
-	let quality = 70;
-	let output: Buffer;
-
-	try {
-		output = await sharp(buffer).resize(448, 100, { fit: 'cover' }).webp({ quality }).toBuffer();
-
-		while (output.length > 300 * 1024 && quality > 20) {
-			quality -= 10;
-			output = await sharp(buffer).resize(800, 150, { fit: 'cover' }).webp({ quality }).toBuffer();
-		}
-	} catch (sharpError) {
-		return reply.status(400).send({ error: 'Failed to process image. Ensure it is a valid PNG/JPG.' });
-	}
-
-	const finalArray = new Uint8Array(Buffer.from(output));
+	const output = await encodeClanBanner(buffer);
+	if (!output) return reply.status(400).send({ error: 'Invalid or oversized clan banner' });
+	const finalArray = new Uint8Array(output);
 
 	await prisma.clan.update({
 		where: { id: clanId },

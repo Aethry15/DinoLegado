@@ -56,8 +56,8 @@
 				{{ clanStore.getClan.eventRank }}
 			</div>
 		</div>
-		<div class="banner" v-if="bannerDataUrl">
-			<img class="banner-img" :src="bannerDataUrl" alt="banner" />
+		<div class="banner" v-if="bannerSrc">
+			<img class="banner-img" :src="bannerSrc" alt="banner" />
 		</div>
 		<div class="bottom-info">
 			<p class="creation-date">
@@ -93,11 +93,9 @@ export default defineComponent({
 	name: 'ClanHeader',
 	data() {
 		return {
-			API_BASE,
 			maxMembers: CLAN_MAX_MEMBERS_AMOUNT,
 			clanStore: clanStore(),
 			uStore: userStore(),
-			bannerDataUrl: null as string | null,
 			showReportModal: false
 		};
 	},
@@ -108,35 +106,12 @@ export default defineComponent({
 		},
 		DateToString(date: Date): string {
 			return new Date(date).toLocaleString('fr-FR', { timeZone: 'GMT' });
-		},
-		loadBanner(): void {
-			const bannerImg = new Image();
-			bannerImg.crossOrigin = 'anonymous'; // To prevent tainted canvas issues
-			bannerImg.src = `${API_BASE}/clan/${this.clanStore.getClanId}/banner`;
-
-			bannerImg.onload = () => {
-				const canvas = document.createElement('canvas');
-				canvas.width = bannerImg.width;
-				canvas.height = bannerImg.height;
-				const ctx = canvas.getContext('2d');
-				ctx?.drawImage(bannerImg, 0, 0);
-				this.bannerDataUrl = canvas.toDataURL();
-				canvas.remove();
-			};
-
-			bannerImg.onerror = () => {
-				this.bannerDataUrl = null;
-			};
 		}
 	},
-	watch: {
-		'clanStore.getClanId': {
-			handler(newVal: number | null) {
-				if (newVal) {
-					this.loadBanner();
-				}
-			},
-			immediate: true
+	computed: {
+		bannerSrc(): string | undefined {
+			const clan = this.clanStore.getClan;
+			return clan?.banner ? API_BASE + '/clan/' + clan.id + '/banner?v=' + encodeURIComponent(clan.banner) : undefined;
 		}
 	}
 });

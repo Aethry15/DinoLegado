@@ -752,8 +752,9 @@
 		},
 		"settings": {
 			"banner": {
-				"title": "Edit clan banner URL:",
-				"info": "Clan banner has a ratio of 448px large by 100px long."
+				"title": "Change clan banner",
+				"info": "Animated GIF, WebP, PNG or JPG. Maximum 1 MB. Recommended size: 448 × 100 px.",
+				"invalid": "Could not save the banner. Check its format and size or try fewer frames."
 			},
 			"langs": {
 				"title": "Languages"

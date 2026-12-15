@@ -743,8 +743,9 @@
 		},
 		"settings": {
 			"banner": {
-				"title": "Changer l'URL de la bannière du clan :",
-				"info": "La bannière a un ratio de 448px de large sur 100px de long."
+				"title": "Clanbanner ändern",
+				"info": "Animiertes GIF, WebP, PNG oder JPG. Maximal 1 MB. Empfohlene Größe: 448 × 100 px.",
+				"invalid": "Das Banner konnte nicht gespeichert werden. Prüfe Format und Größe oder verwende weniger Einzelbilder."
 			},
 			"langs": {
 				"title": "Langues"

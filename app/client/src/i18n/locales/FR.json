@@ -752,8 +752,9 @@
 		},
 		"settings": {
 			"banner": {
-				"title": "Changer l'URL de la bannière du clan :",
-				"info": "La bannière a un ratio de 448px de large sur 100px de long."
+				"title": "Changer la bannière du clan",
+				"info": "GIF animé, WebP, PNG ou JPG. Maximum 1 Mo. Taille conseillée : 448 × 100 px.",
+				"invalid": "Impossible de sauvegarder la bannière. Vérifie le format et la taille ou réduis le nombre d’images."
 			},
 			"langs": {
 				"title": "Langues"

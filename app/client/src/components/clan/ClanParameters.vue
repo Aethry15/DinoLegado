@@ -16,12 +16,18 @@
 		<div class="banner-panel dz-box" v-if="hasBannerEditRight">
 			<h3>{{ $t('clan.settings.banner.title') }}</h3>
 			<div class="action">
-				<input ref="fileInput" type="file" @change="onFileChanged()" />
+				<input
+					ref="fileInput"
+					type="file"
+					accept="image/gif,image/webp,image/jpeg,image/png"
+					:disabled="savingBanner"
+					@change="onFileChanged()"
+				/>
 				<img
 					v-if="filePreviewUrl"
 					:src="filePreviewUrl"
-					alt="File Preview"
-					style="max-width: 300px; max-height: 300px"
+					:alt="$t('clan.settings.banner.title')"
+					style="width: 100%; max-width: 448px; height: auto"
 				/>
 			</div>
 			<div class="disclaimer">
@@ -57,6 +63,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import { API_BASE } from '../../utils/http.ts';
 import { ClanService } from '../../services/clan.service.js';
 import { errorHandler } from '../../utils/errorHandler.ts';
 import { userStore } from '../../store/userStore.ts';
@@ -76,7 +83,7 @@ export default defineComponent({
 		return {
 			userStore: userStore(),
 			hasAccess: false as boolean,
-			banner_url: '' as string,
+			savingBanner: false,
 			hasBannerEditRight: false as boolean,
 			hasLangEditRight: false as boolean,
 			hasNameEditRight: false as boolean,
@@ -206,19 +213,25 @@ export default defineComponent({
 			}
 		},
 		async onFileChanged() {
-			const form = new FormData();
 			const image = this.$refs.fileInput as HTMLInputElement;
 			const file = image.files?.[0];
-			if (file) {
-				const reader = new FileReader();
-				reader.onload = e => {
-					this.filePreviewUrl = e.target?.result as string;
-					this.clanStore.updateBanner(this.filePreviewUrl);
-				};
-				reader.readAsDataURL(file);
-				form.delete('file');
+			const id = this.clanStore.getClanId;
+			if (!file || !id || this.savingBanner) return;
+			this.savingBanner = true;
+			try {
+				if (file.size > 1_000_000) throw new Error('Banner too large');
+				const form = new FormData();
 				form.append('file', file);
-				await ClanService.updateClanBanner(this.clanStore.getClanId, form);
+				await ClanService.updateClanBanner(id, form);
+				if (id !== this.clanStore.getClanId) return;
+				const version = String(Date.now());
+				this.clanStore.updateBanner(version);
+				this.filePreviewUrl = API_BASE + '/clan/' + id + '/banner?v=' + version;
+			} catch {
+				this.$toast.open({ message: this.$t('clan.settings.banner.invalid'), type: 'error' });
+			} finally {
+				this.savingBanner = false;
+				image.value = '';
 			}
 		}
 	},
