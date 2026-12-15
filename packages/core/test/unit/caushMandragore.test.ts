@@ -13,8 +13,9 @@ describe('Caushemesh parte 4: Mandrágora y Sofía', () => {
 	it('Mandrágora de combate tiene la ficha de mandr3 (monsters.xml)', () => {
 		const fiche = bossList[Boss.MANDRAGORE_CAUSH];
 		expect(monsterByKey.mandr3).toBe(fiche);
+		// DinoLegado: bajada para pelearla en grupo (MT: nivel 80, +80 ataque, +140 defensa, 2000 PV).
 		expect([fiche.level, fiche.bonus_attack, fiche.bonus_defense, fiche.hp, fiche.xp, fiche.gold]).toEqual([
-			80, 80, 140, 2000, 0, 0
+			60, 70, 120, 1500, 0, 0
 		]);
 		expect(fiche.display).toBe('mandragore');
 	});
