@@ -1,4 +1,3 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { EquipItemResponse } from '@dinorpg/core/models/dinoz/dinozItems.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -50,7 +49,6 @@ async function equipItemUnlocked(
 	if (!dinoz.user || dinoz.user.id !== authed.id) {
 		throw new ExpectedError(`Dinoz ${dinoz.id} doesn't belong to player ${authed.id}`);
 	}
-	await assertFreeForWorld({ id: dinozId });
 	if (dinoz.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}

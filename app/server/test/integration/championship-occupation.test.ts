@@ -1,3 +1,7 @@
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { Skill } from '@dinorpg/core/models/skills/skillList.js';
+import { setSkillStateHandler } from '../../src/Dinoz/Service/setSkillState.service.js';
+import { useIrma, useIrmaBatch } from '../../src/Dinoz/Service/useIrma.service.js';
 import { beforeEach, it, expect } from 'vitest';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
@@ -67,20 +71,23 @@ async function setup(mode = 'before') {
 	};
 	return { d, userId, battle, req, reply, info, use, fiche };
 }
-it('blocks healing, non-healing items and both equipment operations without consuming anything', async () => {
+it('blocks instant item use and resting but permits re-equipping without healing', async () => {
 	const { d, userId, info, use, battle, req, reply } = await setup();
 	const ids = [Item.MEAT_PIE, Item.HOT_BREAD, Item.POTION_IRMA, Item.BOX_LEGENDARY, Item.CLOUD_BURGER];
 	await prisma.userItems.createMany({ data: ids.map(itemId => ({ userId, itemId, quantity: 1 })) });
 	const before = await info();
 	for (const id of ids) await expect(use(id)).rejects.toThrow('clanBattle.occupied');
-	for (const equip of [true, false])
-		await expect(
-			equipItem({
-				user: { id: userId },
-				params: { dinozId: String(d.id) },
-				body: { itemId: Item.CLOUD_BURGER, equip }
-			} as any)
-		).rejects.toThrow('clanBattle.occupied');
+	const change = (equip: boolean) =>
+		equipItem({ user: { id: userId }, params: { dinozId: String(d.id) }, body: { itemId: Item.CLOUD_BURGER, equip } } as any);
+	for (let i = 0; i < 2; i++) {
+		await change(true);
+		const equipped = await info();
+		expect(equipped.life).toBe(before.life);
+		expect(equipped.items.map(item => item.itemId)).toEqual([Item.CLOUD_BURGER]);
+		await expect(use(Item.CLOUD_BURGER)).rejects.toThrow('clanBattle.occupied');
+		await change(false);
+		expect(await info()).toEqual(before);
+	}
 	await expect(startResting({ user: { id: userId }, params: { id: String(d.id) } } as any, reply)).rejects.toThrow(
 		'clanBattle.occupied'
 	);
@@ -90,6 +97,21 @@ it('blocks healing, non-healing items and both equipment operations without cons
 	await use(Item.MEAT_PIE);
 	expect((await info()).life).toBe(50);
 });
+it('allows only known switchable skills with the guide, without restoring health', async () => {
+	const { d, userId, reply, info } = await setup();
+	const skillId = Skill.COLERE;
+	await prisma.dinozSkills.create({ data: { dinozId: d.id, skillId, state: true } });
+	const toggle = (skillState: boolean, id = skillId) =>
+		setSkillStateHandler({ user: { id: userId }, params: { id: String(d.id) }, body: { skillId: id, skillState } } as any, reply);
+	await expect(toggle(false)).rejects.toThrow('right status');
+	await prisma.dinozStatus.create({ data: { dinozId: d.id, statusId: DinozStatusId.STRATEGY_IN_130_LESSONS } });
+	await expect(toggle(true, Skill.BOULE_DE_FEU)).rejects.toThrow("doesn't know skill");
+	for (const state of [false, true]) {
+		await toggle(state);
+		expect(await prisma.dinozSkills.findFirst({ where: { dinozId: d.id, skillId } })).toMatchObject({ state });
+		expect((await info()).life).toBe(20);
+	}
+});
 it('blocks external combat and travel for the participant and the team that would take it along', async () => {
 	const { d, userId, battle, reply, info } = await setup();
 	const leader = await createTestDinoz({ userId, placeId: battle.placeId });
@@ -97,6 +119,9 @@ it('blocks external combat and travel for the participant and the team that woul
 	await prisma.dinoz.update({ where: { id: d.id }, data: { leaderId: leader.id } });
 	const before = await info();
 	for (const id of [d.id, leader.id]) {
+		for (const potion of [useIrma, useIrmaBatch]) {
+			await expect(potion({ user: { id: userId }, params: { id: String(id) } } as any, reply)).rejects.toThrow('clanBattle.occupied');
+		}
 		await expect(getDinozFightDataRequest(id, userId)).rejects.toThrow('clanBattle.occupied');
 		await expect(
 			moveDinozUnlocked({ user: { id: userId }, body: { dinozId: id, placeId: 1 } } as any, reply)
