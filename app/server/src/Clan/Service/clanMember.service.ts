@@ -1,3 +1,4 @@
+import { clanMemberOnlineSince } from '@dinorpg/core/models/clan/memberPresence.js';
 import { ClanHistoryType } from '@dinorpg/core/models/enums/ClanHistoryType.js';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -277,7 +278,24 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 		}
 	});
 
-	return reply.send(membersList);
+	// Only the clan's own members get to see who is connected.
+	if (!membersList.some(member => member.userId === req.user.id)) {
+		return reply.send(membersList);
+	}
+
+	// Every authenticated request refreshes its session's lastSeenAt; a logout revokes it.
+	const onlineSessions = await prisma.accountSession.findMany({
+		where: {
+			userId: { in: membersList.map(member => member.userId) },
+			revokedAt: null,
+			lastSeenAt: { gte: clanMemberOnlineSince(new Date()) }
+		},
+		select: { userId: true },
+		distinct: ['userId']
+	});
+	const onlineUserIds = new Set(onlineSessions.map(session => session.userId));
+
+	return reply.send(membersList.map(member => ({ ...member, online: onlineUserIds.has(member.userId) })));
 }
 
 export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply) {

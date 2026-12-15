@@ -690,6 +690,10 @@
 				"last_login_days": "Last login: {count} days ago",
 				"last_login_never": "Last login: unknown"
 			},
+			"presence": {
+				"online": "Online",
+				"offline": "Offline"
+			},
 			"rank": {
 				"leader": "Leader",
 				"officer": "Officer"

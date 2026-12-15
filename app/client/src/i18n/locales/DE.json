@@ -681,6 +681,10 @@
 			"stat": {
 				"last_login": "Dernière connexion le {date}."
 			},
+			"presence": {
+				"online": "Online",
+				"offline": "Offline"
+			},
 			"rank": {
 				"leader": "Anführer",
 				"officer": "Offizier"

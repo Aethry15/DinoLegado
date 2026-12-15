@@ -72,6 +72,15 @@
 				<tr v-for="member in clanMembersList" :key="member.id" :class="(member.id + 1) % 2 === 0 ? 'even' : ''">
 					<td class="name-column">
 						<div class="name-container">
+							<span
+								v-if="selfMember"
+								:class="['presence', { online: member.online }]"
+								:aria-label="$t(member.online ? 'clan.members.presence.online' : 'clan.members.presence.offline')"
+								v-tippy="{
+									content: $t(member.online ? 'clan.members.presence.online' : 'clan.members.presence.offline'),
+									theme: 'small'
+								}"
+							></span>
 							<div class="name">
 								<DZUser :user="member.user" :leader="isMemberLeader(member)" :officer="member.officer" />
 							</div>
@@ -446,6 +455,20 @@ export default defineComponent({
 						display: flex;
 						align-items: baseline;
 						gap: 8px;
+						.presence {
+							flex: none;
+							align-self: center;
+							width: 8px;
+							height: 8px;
+							border-radius: 50%;
+							background-color: #b9a58a;
+							border: 1px solid #8a6f4e;
+							&.online {
+								background-color: #4fc24a;
+								border-color: #2e7d2a;
+								box-shadow: 0 0 3px #4fc24a;
+							}
+						}
 						.nickname {
 							font-style: italic;
 							color: #a07031;
