@@ -3,8 +3,9 @@ import { createPinia, setActivePinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 
 import { placeList } from '../../src/constants/place.js';
-import { resolveZoneTheme } from '../../src/music/zoneMusicResolve.js';
+import { isFightRoute, musicToPlay, resolveZoneTheme } from '../../src/music/zoneMusicResolve.js';
 import {
+	fightTempo,
 	noteToMidi,
 	STEPS_PER_LOOP,
 	type ThemeId,
@@ -84,12 +85,31 @@ describe('which loop plays', () => {
 	});
 
 	it.each(['FightPage', 'FightReceiptPage', 'ShareFight', 'DevourerShareFight'])(
-		'plays the fight loop on %s, whatever the zone',
+		'keeps the zone loop on %s and only makes it faster',
 		route => {
-			expect(resolveZoneTheme(route, placeList[0]!.placeId)).toBe('fight');
-			expect(resolveZoneTheme(route, undefined)).toBe('fight');
+			expect(isFightRoute(route)).toBe(true);
+			expect(resolveZoneTheme(route, placeList[0]!.placeId)).toBeUndefined();
+			expect(musicToPlay('steppe', isFightRoute(route))).toEqual({ theme: 'steppe', fight: true });
+			expect(musicToPlay('dungeon', isFightRoute(route))).toEqual({ theme: 'dungeon', fight: true });
 		}
 	);
+
+	it('plays the fight loop for a fight opened before any zone, and nothing outside fights', () => {
+		expect(musicToPlay(undefined, true)).toEqual({ theme: 'fight', fight: false });
+		expect(musicToPlay(undefined, false)).toBeUndefined();
+		expect(musicToPlay('iles', false)).toEqual({ theme: 'iles', fight: false });
+		expect(isFightRoute('DinozPage')).toBe(false);
+	});
+
+	it('speeds a zone up by about a third in a fight, without going wild', () => {
+		for (const [, theme] of themes) {
+			const tempo = fightTempo(theme.bpm);
+			expect(tempo).toBeGreaterThan(theme.bpm);
+			expect(tempo).toBeLessThanOrEqual(Math.max(theme.bpm, 165));
+		}
+		expect(fightTempo(96)).toBe(130);
+		expect(fightTempo(126)).toBe(165);
+	});
 
 	it('plays the dungeon loop inside a dungeon and keeps the current loop elsewhere', () => {
 		expect(resolveZoneTheme('DungeonPage', placeList[0]!.placeId)).toBe('dungeon');

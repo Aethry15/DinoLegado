@@ -39,6 +39,9 @@ export type ZoneTheme = {
 
 export const STEPS_PER_LOOP = 32;
 
+/** In a fight the zone's loop goes on about a third faster, never above 165 bpm. */
+export const fightTempo = (bpm: number) => Math.min(Math.round(bpm * 1.35), Math.max(bpm, 165));
+
 const repeat = (bar: string) => Array(4).fill(bar).join(' | ');
 
 export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {

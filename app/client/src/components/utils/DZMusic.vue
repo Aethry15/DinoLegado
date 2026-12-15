@@ -19,7 +19,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
-import { resolveZoneTheme } from '../../music/zoneMusicResolve.js';
+import { isFightRoute, musicToPlay, resolveZoneTheme } from '../../music/zoneMusicResolve.js';
 import { ZoneMusicEngine } from '../../music/zoneMusicEngine.js';
 import type { ThemeId } from '../../music/zoneMusicThemes.js';
 import { dinozStore } from '../../store/dinozStore.js';
@@ -42,20 +42,22 @@ watch(
 	},
 	{ immediate: true }
 );
+/** During a fight the zone's loop keeps going, only faster. */
+const playing = computed(() => musicToPlay(theme.value, isFightRoute(route.name)));
 
 let context: AudioContext | undefined;
 let engine: ZoneMusicEngine | undefined;
 
 function sync(): void {
 	if (!engine || !context) return;
-	if (!music.enabled || !theme.value) {
+	if (!music.enabled || !playing.value) {
 		engine.stop();
 		void context.suspend();
 		return;
 	}
 	engine.setVolume(music.volume);
 	if (document.visibilityState === 'visible') void context.resume();
-	engine.play(theme.value);
+	engine.play(playing.value.theme, playing.value.fight);
 }
 
 /** Browsers only let sound start after a click or a key: the engine is created then. */
@@ -73,7 +75,7 @@ function onVisibility(): void {
 	else if (music.enabled) void context.resume();
 }
 
-watch([theme, () => music.enabled, () => music.volume], () => {
+watch([playing, () => music.enabled, () => music.volume], () => {
 	if (music.enabled) unlock();
 	sync();
 });
