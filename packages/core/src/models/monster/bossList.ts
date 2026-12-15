@@ -1678,7 +1678,8 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.MANDRAGORE_CAUSH,
 		boss: true,
 		name: 'mandr3',
-		level: 80,
+		// DinoLegado: bajada para pelearla en grupo (antes nivel 80, 2000 PV, +80 ataque, +140 defensa).
+		level: 60,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1686,10 +1687,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 80,
-		bonus_defense: 140,
+		bonus_attack: 70,
+		bonus_defense: 120,
 		resilience: 0,
-		hp: 2000,
+		hp: 1500,
 		xp: 0,
 		gold: 0,
 		odds: 100,
@@ -1707,16 +1708,17 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.BELIUS,
 		boss: true,
 		name: 'belius',
-		level: 90,
+		// DinoLegado: bajado a nivel 60 en proporción (antes nivel 90, 1000 PV, elementos 10:10:20:10:40).
+		level: 60,
 		elements: {
-			fire: 10,
-			wood: 10,
-			water: 20,
-			lightning: 10,
-			air: 40
+			fire: 7,
+			wood: 7,
+			water: 13,
+			lightning: 7,
+			air: 27
 		},
 		resilience: 0,
-		hp: 1000,
+		hp: 670,
 		xp: 1000,
 		odds: 100,
 		skills: [Skill.SOURCE_DE_VIE, Skill.HALEINE_FETIVE, Skill.RAYON_KAAR_SHER, Skill.BRAVE, Skill.ACROBATE],
