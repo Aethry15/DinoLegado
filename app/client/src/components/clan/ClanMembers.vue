@@ -73,6 +73,7 @@
 					<td class="name-column">
 						<div class="name-container">
 							<span
+								v-if="selfMember"
 								:class="['presence', { online: member.online }]"
 								:aria-label="$t(member.online ? 'clan.members.presence.online' : 'clan.members.presence.offline')"
 								v-tippy="{

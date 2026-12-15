@@ -278,6 +278,11 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 		}
 	});
 
+	// Only the clan's own members get to see who is connected.
+	if (!membersList.some(member => member.userId === req.user.id)) {
+		return reply.send(membersList);
+	}
+
 	// Every authenticated request refreshes its session's lastSeenAt; a logout revokes it.
 	const onlineSessions = await prisma.accountSession.findMany({
 		where: {

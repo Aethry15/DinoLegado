@@ -35,9 +35,7 @@ describe('lista de miembros del clan', () => {
 		await openSession(idle.id, new Date(now - 10 * 60_000));
 		await openSession(loggedOut.id, new Date(now - 60_000), true);
 
-		const req = { params: { clanId: clan.id }, user: { id: active.id } } as unknown as FastifyRequest;
-		const reply = { send: (body: unknown) => body } as unknown as FastifyReply;
-		const members = (await getClanMembersList(req, reply)) as unknown as { userId: string; online: boolean }[];
+		const members = await listAs(clan.id, idle.id);
 
 		const online = Object.fromEntries(members.map(member => [member.userId, member.online]));
 		expect(online).toEqual({
@@ -47,4 +45,23 @@ describe('lista de miembros del clan', () => {
 			[neverIn.id]: false
 		});
 	});
+
+	it('no le dice a quien no es del clan quién está conectado', async () => {
+		const member = await createTestUser({ withTutorial: false });
+		const outsider = await createTestUser({ withTutorial: false });
+		const clan = await prisma.clan.create({ data: { name: 'Reservado', leaderId: member.id, langs: [] } });
+		await prisma.clanMember.create({ data: { userId: member.id, clanId: clan.id } });
+		await openSession(member.id, new Date(Date.now() - 60_000));
+
+		const members = await listAs(clan.id, outsider.id);
+
+		expect(members).toHaveLength(1);
+		expect(members[0]).not.toHaveProperty('online');
+	});
 });
+
+async function listAs(clanId: number, viewerId: string) {
+	const req = { params: { clanId }, user: { id: viewerId } } as unknown as FastifyRequest;
+	const reply = { send: (body: unknown) => body } as unknown as FastifyReply;
+	return (await getClanMembersList(req, reply)) as unknown as { userId: string; online?: boolean }[];
+}
