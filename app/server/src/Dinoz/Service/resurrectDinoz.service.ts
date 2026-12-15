@@ -7,6 +7,7 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import { DinozState, GameLogType } from '../../../../prisma/index.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+import { recordResurrectionArrival } from '../../Mission/Controller/naturalResurrectionArrival.js';
 import { advanceStarScenarioOnNaturalResurrectTx } from '../../Scenario/Controller/starScenario.controller.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { withDinozGroupGameplayLocks } from './groupGameplayLock.helper.js';
@@ -65,6 +66,7 @@ export async function resurrectDinoz(req: FastifyRequest<{ Params: Params }>, _r
 			});
 			if (detached.count !== dinoz.followers.length) throw new ExpectedError('invalidDinozState');
 		}
+		await recordResurrectionArrival(tx, dinozId);
 		const progressed = await advanceStarScenarioOnNaturalResurrectTx(tx, {
 			userId: user.id,
 			deathPlaceId: dinoz.placeId,
