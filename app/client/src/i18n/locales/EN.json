@@ -362,6 +362,8 @@
 		"createAccount": "Create an account",
 		"login": "Sign In",
 		"menu": "Menu",
+		"musicOn": "Turn the music on",
+		"musicOff": "Mute the music",
 		"leftUserMenu": {
 			"shop": "Shop",
 			"order": "Order",

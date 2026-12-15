@@ -362,6 +362,8 @@
 		"createAccount": "Créer un compte",
 		"login": "Se connecter",
 		"menu": "Menu",
+		"musicOn": "Activer la musique",
+		"musicOff": "Couper la musique",
 		"leftUserMenu": {
 			"shop": "Boutique",
 			"order": "Ordonner",
