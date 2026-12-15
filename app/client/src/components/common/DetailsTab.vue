@@ -394,6 +394,7 @@ export default defineComponent({
 			skill.state = !skill.state;
 		},
 		hasAmulst(): boolean {
+			if (this.dinozData.championshipOccupied) return false;
 			return this.dinozData?.status.some(s => s.statusId === statusList.id.amulst) ?? false;
 		},
 		sort(): void {

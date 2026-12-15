@@ -18,7 +18,7 @@
 		"loadFailed": "No se pudo actualizar la tienda. Inténtalo de nuevo."
 	},
 	"clanBattle": {
-		"occupied": "El Dino se encuentra en combate en el Campeonato de Clanes.",
+		"occupied": "En este momento el Dino se encuentra en combate.",
 		"pageTitle": "DinoLegado [ Campeonato de Clanes ]",
 		"title": "Campeonato de Clanes",
 		"help": "El Campeonato de Clanes se juega cada dos meses: fase de grupos y fases finales entre los ocho mejores. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Desde las fases finales nadie puede entrar ni salir de los clanes inscritos; quien deja un clan antes cobra igual el premio de ese clan, salvo que entre a otro clan inscrito.",

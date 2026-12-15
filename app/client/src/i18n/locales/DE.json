@@ -18,7 +18,7 @@
 		"loadFailed": "Der Laden konnte nicht aktualisiert werden. Versuche es erneut."
 	},
 	"clanBattle": {
-		"occupied": "Dieser Dino kämpft gerade in der Clanmeisterschaft.",
+		"occupied": "Der Dino befindet sich gerade im Kampf.",
 		"pageTitle": "DinoLegado [ Clan-Meisterschaft ]",
 		"title": "Clan-Meisterschaft",
 		"help": "Die Klan-Meisterschaft findet alle zwei Monate statt: Gruppenphase, dann Finalrunden der besten acht. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Ab den Finalrunden kann niemand den angemeldeten Clans beitreten oder sie verlassen; wer einen Clan vorher verlässt, erhält trotzdem dessen Preis, außer er tritt einem anderen angemeldeten Clan bei.",

@@ -20,7 +20,7 @@
 		@mousemove="isMouseDevice ? parallax($event) : null"
 	>
 		<button
-			v-if="pendingTower"
+			v-if="pendingTower && !dinozData.championshipOccupied"
 			type="button"
 			class="towerRecovery"
 			:disabled="movingTower"
@@ -44,7 +44,7 @@
 					class="icon"
 					:class="{
 						myPos: myPos(place.placeId),
-						canGo: canGo(place.placeId)
+						canGo: !dinozData.championshipOccupied && canGo(place.placeId)
 					}"
 					:src="getImgURL('map/icon', place.icon)"
 					:alt="place.icon"
@@ -234,6 +234,7 @@ export default defineComponent({
 			}
 		},
 		async moveTo(placeId: number): Promise<void> {
+			if (this.dinozData.championshipOccupied) return;
 			const tower = placeId === PlaceEnum.TOUR_SOMBRE_ENTREE;
 			const recovering = tower && this.pendingTower;
 			const dinozId = this.dinozData.id;

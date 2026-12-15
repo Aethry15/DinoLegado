@@ -18,7 +18,7 @@
 		"loadFailed": "Impossible d’actualiser la boutique. Réessayez."
 	},
 	"clanBattle": {
-		"occupied": "Ce Dino est en combat dans le Championnat des Clans.",
+		"occupied": "Le Dino est actuellement en combat.",
 		"pageTitle": "DinoLegado [ Championnat des Clans ]",
 		"title": "Championnat des Clans",
 		"help": "Le Championnat des Clans se joue tous les deux mois : phase de groupes, puis phases finales entre les huit meilleurs. Cliquez sur un score pour voir son plateau. Seuls les Dinoz de niveau 25 ou moins peuvent combattre. Dès les phases finales, personne ne peut rejoindre ni quitter les clans inscrits ; un joueur qui quitte un clan avant reçoit quand même la récompense de ce clan, sauf s’il rejoint un autre clan inscrit.",

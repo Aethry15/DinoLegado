@@ -18,7 +18,7 @@
 		"loadFailed": "The shop could not be refreshed. Please try again."
 	},
 	"clanBattle": {
-		"occupied": "This Dino is fighting in the Clan Championship.",
+		"occupied": "The Dino is currently in combat.",
 		"pageTitle": "DinoLegado [ Clan Championship ]",
 		"title": "Clan Championship",
 		"help": "The Clan Championship is played every two months: a group phase, then final phases between the best eight. Click a score to see its board. Only Dinoz of level 25 or lower may fight. From the final phases on nobody can join or leave the registered clans; a player who leaves a clan earlier still gets that clan's prize, unless they join another registered clan.",

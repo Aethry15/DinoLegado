@@ -24,7 +24,7 @@
 				<tr>
 					<th class="name">{{ $t('dinozPage.inventory.itemName') }}</th>
 					<th class="qty">{{ $t('common.stock') }}</th>
-					<th class="act">{{ $t('common.actions') }}</th>
+					<th v-if="!readOnly" class="act">{{ $t('common.actions') }}</th>
 				</tr>
 				<tr v-for="(item, index) in allItemsData" :class="index % 2 === 1 ? 'even' : ''" :key="item.itemId">
 					<Tippy class="name" tag="td" theme="normal">
@@ -52,7 +52,7 @@
 							{{ item.quantity }}
 						</div>
 					</td>
-					<td class="act">
+					<td v-if="!readOnly" class="act">
 						<a
 							class="on"
 							v-if="item.canBeUsedNow"
@@ -100,7 +100,7 @@
 				</tr>
 			</tbody>
 		</table>
-		<a class="button" @click="goToItemShop()">{{ $t(`button.shop`) }}</a>
+		<a v-if="!readOnly" class="button" @click="goToItemShop()">{{ $t(`button.shop`) }}</a>
 	</div>
 </template>
 
@@ -123,6 +123,7 @@ import { refreshTreasureTicket } from '../../utils/refreshGold.ts';
 
 export default defineComponent({
 	name: 'InventoryTab',
+	props: { readOnly: Boolean },
 	components: {
 		DZSelect
 	},
@@ -167,6 +168,7 @@ export default defineComponent({
 			return (item.quantity ?? 0) >= (item.maxQuantity ?? 0);
 		},
 		async useItem(item: ItemFiche): Promise<void> {
+			if (this.readOnly) return;
 			if ((item.quantity ?? 0) <= 0) return;
 			const dinozId = this.$route.params.id as string;
 			const res = await this.$confirm({
@@ -289,6 +291,7 @@ export default defineComponent({
 			}
 		},
 		async equipItem(item: ItemFiche): Promise<void> {
+			if (this.readOnly) return;
 			if ((item.quantity ?? 0) > 0) {
 				if (item.itemType === ItemType.MAGICAL) {
 					const res = await this.$confirm({

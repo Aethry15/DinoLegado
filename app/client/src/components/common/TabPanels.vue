@@ -28,7 +28,7 @@
 			</li>
 		</ul>
 		<MapTab v-if="tabSelected === 1" :dinozData="dinozData" />
-		<InventoryTab v-if="tabSelected === 2" />
+		<InventoryTab v-if="tabSelected === 2" :read-only="dinozData.championshipOccupied" />
 		<DetailsTab v-if="tabSelected === 3" :dinozData="dinozData" />
 		<DevourerHistoryTab
 			v-if="tabSelected === 4 && [62, 63, 64].indexOf(dinozData.placeId) !== -1"

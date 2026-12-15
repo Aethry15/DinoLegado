@@ -12,7 +12,18 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<div class="actions">
+	<div v-if="dinoz.championshipOccupied" class="actions">
+		<div class="actions_top">
+			<p>{{ $t('common.actions') }}</p>
+		</div>
+		<div class="action_content">
+			<div class="cdc-occupied" role="status">
+				<img :src="getImgURL('act', 'act_attack')" alt="" width="32" height="32" />
+				<span>{{ $t('clanBattle.occupied') }}</span>
+			</div>
+		</div>
+	</div>
+	<div v-else class="actions">
 		<MtDungeonMessageBox
 			variant="notice"
 			v-if="dungeonEntryMessage"
@@ -1548,6 +1559,19 @@ export default defineComponent({
 	transition: background-color 0.15s;
 	&:hover {
 		background-color: #9a4029;
+	}
+}
+.cdc-occupied {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+	font-size: 10pt;
+	line-height: 1.15;
+	font-weight: bold;
+	overflow-wrap: anywhere;
+	img {
+		flex: none;
 	}
 }
 .actions {
