@@ -12,12 +12,21 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<div ref="dino" class="dinoWrap" />
+	<div class="dinoWrap">
+		<div
+			v-if="frames.length > 0"
+			:key="frames.length"
+			class="DinoRPG-Animation"
+			:class="{ still: frames.length === 1 }"
+		>
+			<img v-for="(frame, index) in frames" :key="index" :src="frame" alt="" draggable="false" />
+		</div>
+	</div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { loadAnimations } from '../../utils/animations';
+import { miniSprite } from '../../utils/miniSprites';
 
 export default defineComponent({
 	name: 'DinozMini',
@@ -27,11 +36,16 @@ export default defineComponent({
 		height: { type: Number, default: 55 },
 		flip: { type: Boolean, default: false },
 		// Drawing scale of the sprite; the frame (width and height) has to grow with it.
-		scale: { type: Number, default: 1 }
+		scale: { type: Number, default: 1 },
+		// A still picture: much quicker to draw where many Dinoz are shown at once.
+		still: { type: Boolean, default: false },
+		// Drawn at the screen's own resolution, so it stays clear on a phone.
+		sharp: { type: Boolean, default: false }
 	},
 	data() {
 		return {
-			imageCount: 0
+			frames: [] as string[],
+			request: 0
 		};
 	},
 	computed: {
@@ -39,46 +53,54 @@ export default defineComponent({
 			return {
 				width: `${this.width}px`,
 				height: `${this.height}px`,
-				animationLength: `${(this.imageCount * 1000) / 24}ms`,
-				maxMargin: `-${this.width * this.imageCount}px`,
+				animationLength: `${(this.frames.length * 1000) / 24}ms`,
+				maxShift: `-${this.width * this.frames.length}px`,
 				offsetY: `-6px`
 			};
 		}
 	},
-	async mounted() {
-		const animations = await loadAnimations().catch(() => undefined);
-		// The ref is gone if the component was removed while the package was loading.
-		const dinoAnimDiv = this.$refs.dino as HTMLDivElement | null;
-		if (!animations || !dinoAnimDiv) return;
-		const anim = new animations.sdino({
-			data: this.display,
-			flip: this.flip ? 0 : 1,
-			pflag: true,
-			...(this.scale === 1 ? {} : { scale: this.scale })
-		});
-		anim.toAnimation(
-			(div: HTMLElement) => {
-				div.querySelectorAll('img').forEach((img: HTMLImageElement) => {
-					img.removeAttribute('hidden');
-				});
-				dinoAnimDiv.innerHTML = '';
-				dinoAnimDiv.appendChild(div);
-				this.imageCount = Number(div.getAttribute('data-length') ?? '0');
+	watch: {
+		$props: {
+			handler() {
+				void this.draw();
 			},
-			this.width,
-			this.height
-		);
+			deep: true
+		}
+	},
+	mounted() {
+		void this.draw();
+	},
+	beforeUnmount() {
+		this.request++;
+	},
+	methods: {
+		// The previous drawing stays until the new one is ready.
+		async draw() {
+			const request = ++this.request;
+			const { display, flip, still } = this;
+			const density = this.sharp ? Math.min(3, Math.max(1, window.devicePixelRatio || 1)) : 1;
+			const frames = await miniSprite({
+				display,
+				flip,
+				still,
+				width: Math.round(this.width * density),
+				height: Math.round(this.height * density),
+				scale: this.scale * density
+			}).catch(() => undefined);
+			if (frames && request === this.request) this.frames = frames;
+		}
 	}
 });
 </script>
 
 <style lang="scss" scoped>
+// Moved with a transform: changing a margin would lay the whole page out again at every frame.
 @keyframes play {
 	from {
-		margin-left: 0;
+		transform: translateX(0);
 	}
 	to {
-		margin-left: v-bind('styleVars.maxMargin');
+		transform: translateX(v-bind('styleVars.maxShift'));
 	}
 }
 .dinoWrap {
@@ -86,14 +108,22 @@ export default defineComponent({
 	height: v-bind('styleVars.height');
 	overflow: hidden;
 	transform: translateY(v-bind('styleVars.offsetY'));
-	:deep(.DinoRPG-Animation) {
+	.DinoRPG-Animation {
 		display: flex;
-		margin-left: 0;
+		width: max-content;
 		animation-name: play;
 		animation-duration: v-bind('styleVars.animationLength');
-		animation-timing-function: steps(v-bind('imageCount'));
+		animation-timing-function: steps(v-bind('frames.length'));
 		animation-iteration-count: infinite;
 		margin-top: 5px;
+		img {
+			flex: none;
+			width: v-bind('styleVars.width');
+			height: v-bind('styleVars.height');
+		}
+		&.still {
+			animation: none;
+		}
 	}
 }
 </style>
