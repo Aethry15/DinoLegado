@@ -1,9 +1,8 @@
-import type { ClanEggRank } from './clanEgg.js';
 // Rules of a Clan Championship battle: two clans face each other on a board, each one
 // advancing its Dinoz from its own edge. Everything here is pure so that the server, the
 // client and the tests agree on the same board.
-
 import { PlaceEnum } from '../enums/PlaceEnum.js';
+import type { ClanEggRank } from './clanEgg.js';
 
 export const CLAN_BATTLE_WIDTH = 20;
 export const CLAN_BATTLE_HEIGHT = 20;
@@ -91,7 +90,12 @@ function everyFreeCellIsReachable(blocked: Set<string>): boolean {
 	const seen = new Set<string>([cellKey({ x: 0, y: 0 })]);
 	const queue: ClanBattleCell[] = [{ x: 0, y: 0 }];
 	for (let cell = queue.pop(); cell; cell = queue.pop()) {
-		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+		for (const [dx, dy] of [
+			[1, 0],
+			[-1, 0],
+			[0, 1],
+			[0, -1]
+		]) {
 			const next = { x: cell.x + dx, y: cell.y + dy };
 			const key = cellKey(next);
 			if (!inside(next) || blocked.has(key) || seen.has(key)) continue;
@@ -258,7 +262,7 @@ export interface ClanBattleDinozView extends ClanBattleUnit {
 	clanEggRank?: ClanEggRank;
 	userId: string;
 	userName: string;
-	/** Only for the viewer's own Dinoz. */
+	/** Moves it holds now; unknown in a replay. */
 	moves?: number;
 	nextMoveAt?: string | null;
 }
@@ -417,7 +421,8 @@ export function clanBattleReplayFrame(events: readonly ClanBattleReplayEvent[], 
 			case 'fight': {
 				event.dead.forEach(id => units.delete(id));
 				const unit = units.get(event.unit);
-				if (unit && event.x !== undefined && event.y !== undefined) units.set(unit.id, { ...unit, x: event.x, y: event.y });
+				if (unit && event.x !== undefined && event.y !== undefined)
+					units.set(unit.id, { ...unit, x: event.x, y: event.y });
 				break;
 			}
 			case 'count':
