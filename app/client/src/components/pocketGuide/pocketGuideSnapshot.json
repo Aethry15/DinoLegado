@@ -1,0 +1,932 @@
+[
+	{
+		"t": "Bambooz",
+		"h": "paginas/077-bambooz.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Caushemesh",
+		"h": "paginas/087-caushemesh-busqueda.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": ">↳ Belius y Nv+50",
+		"h": "paginas/088-belius-nv50.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Clínica",
+		"h": "paginas/080-clinica.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Kabuki",
+		"h": "paginas/075-kabuki.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Magnetita",
+		"h": "paginas/076-magnetita.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Mahamuti",
+		"h": "paginas/081-mahamuti.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Misionero",
+		"h": "paginas/079-misionero.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Nimbao (Búsquedas especiales)",
+		"h": "paginas/083-nimbao-busqueda.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": ">↳ Diccionario",
+		"h": "paginas/084-diccionario.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Diccionario abierto",
+		"h": "paginas/085-dicc-abierto.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Objetos Perdidos",
+		"h": "paginas/082-objetos-perdidos.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Perla",
+		"h": "paginas/073-perla.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Pergamino",
+		"h": "paginas/078-pergamino.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Pluma Sideral",
+		"h": "paginas/074-pluma-sideral.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Renacimiento (nivel 80)",
+		"h": "paginas/166-renacimiento.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Rey",
+		"h": "paginas/089-rey.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Roca de Gravedad",
+		"h": "paginas/143-roca-de-gravedad.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Búsqueda del Smog",
+		"h": "paginas/170-busqueda-smog.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Taurus",
+		"h": "paginas/072-taurus.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": ">↳ Trofeo Quetzu",
+		"h": "paginas/086-trofeo-quetzu.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Búsqueda del Vagabundo Desafortunado",
+		"h": "paginas/171-busqueda-vagabundo.html",
+		"s": "Búsquedas"
+	},
+	{
+		"t": "Agua",
+		"h": "paginas/059-agua.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Agua +50",
+		"h": "paginas/068-agua-50.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Aire",
+		"h": "paginas/058-aire.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Aire +50",
+		"h": "paginas/067-aire-50.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Fuego",
+		"h": "paginas/060-fuego.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Fuego +50",
+		"h": "paginas/069-fuego-50.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Madera",
+		"h": "paginas/061-madera.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Madera +50",
+		"h": "paginas/070-madera-50.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Rayo",
+		"h": "paginas/062-rayo.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Rayo +50",
+		"h": "paginas/071-rayo-50.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Dobles",
+		"h": "paginas/064-dobles.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Esféricas",
+		"h": "paginas/065-esfericas.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Invocaciones",
+		"h": "paginas/066-invocaciones.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Vacío",
+		"h": "paginas/063-vacio.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Clasificación",
+		"h": "paginas/057-clasificacion.html",
+		"s": "Competencias"
+	},
+	{
+		"t": "Leveo de dinos: ruta de nivel 1 a 70",
+		"h": "paginas/141-leveo.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Ruta por etapas para jugadores nuevos",
+		"h": "paginas/184-ruta-por-etapas.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Subir dinos del 23 al 30 en Estepas",
+		"h": "paginas/186-subir-estepas-23-30.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Subir dinos",
+		"h": "paginas/136-subir-dinos.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Trucos",
+		"h": "paginas/129-trucos.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Ahorrar o gastar en pociones de Lola",
+		"h": "paginas/180-ahorrar-o-lolas.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "¿Busco Clan?",
+		"h": "paginas/137-busco-clan.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Estructurar Cuenta",
+		"h": "paginas/131-estructurar-cuenta.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Forma etérea",
+		"h": "paginas/140-forma-eterea.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Invocaciones (análisis)",
+		"h": "paginas/138-invocaciones-analisis.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Mejor Raza",
+		"h": "paginas/134-mejor-raza.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Mejor Recolección",
+		"h": "paginas/135-mejor-recoleccion.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "¿Qué Compro?",
+		"h": "paginas/132-que-compro.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Recupera Caídas",
+		"h": "paginas/133-recupera-caidas.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Soy Nuevo",
+		"h": "paginas/130-soy-nuevo.html",
+		"s": "Consejos"
+	},
+	{
+		"t": "Entrenamiento dinos: papeles, métodos y porcentajes",
+		"h": "paginas/144-entrenamiento-dinos.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de elementos secundarios: rutas por elemento",
+		"h": "paginas/145-entrenamiento-elementos-secundarios.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Crea tu propio entrenamiento: crear entrenamiento a tu medida",
+		"h": "paginas/176-crea-tu-propio-entrenamiento.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamientos de fans: builds creadas por la comunidad",
+		"h": "paginas/178-entrenamientos-de-fans.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento",
+		"h": "paginas/139-entrenamiento.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Castivore a nivel 50",
+		"h": "paginas/146-entrenamiento-castivore.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Feros a nivel 50",
+		"h": "paginas/147-entrenamiento-feros.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Gorilos a nivel 50",
+		"h": "paginas/148-entrenamiento-gorilos.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Hippoclamp a nivel 50",
+		"h": "paginas/149-entrenamiento-hippoclamp.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Kabuki a nivel 50",
+		"h": "paginas/150-entrenamiento-kabuki.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Mahamuti a nivel 50",
+		"h": "paginas/151-entrenamiento-mahamuti.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Moueffe a nivel 50",
+		"h": "paginas/152-entrenamiento-moueffe.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Nubeis a nivel 50",
+		"h": "paginas/153-entrenamiento-nubeis.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Pigmou a nivel 50",
+		"h": "paginas/154-entrenamiento-pigmou.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Planeala a nivel 50",
+		"h": "paginas/155-entrenamiento-planeala.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Polvoron a nivel 50",
+		"h": "paginas/156-entrenamiento-polvoron.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Quetzu a nivel 50",
+		"h": "paginas/157-entrenamiento-quetzu.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Rokky a nivel 50",
+		"h": "paginas/158-entrenamiento-rokky.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Sirain a nivel 50",
+		"h": "paginas/159-entrenamiento-sirain.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Smog a nivel 50",
+		"h": "paginas/165-entrenamiento-smog.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Teroz a nivel 50",
+		"h": "paginas/160-entrenamiento-teroz.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Tufufu a nivel 50",
+		"h": "paginas/161-entrenamiento-tufufu.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Visper a nivel 50",
+		"h": "paginas/164-entrenamiento-visper.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Wanwan a nivel 50",
+		"h": "paginas/162-entrenamiento-wanwan.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Entrenamiento de Winks a nivel 50",
+		"h": "paginas/163-entrenamiento-winks.html",
+		"s": "Entrenamientos"
+	},
+	{
+		"t": "Cavernas",
+		"h": "mapas/03-cavernas.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Cloacas",
+		"h": "mapas/04-cloacas.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Iceberg",
+		"h": "mapas/17-iceberg.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Katatumbas",
+		"h": "mapas/02-katatumbas.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Katatumbas — Nivel 1",
+		"h": "mapas/02b-katatumbas-nivel-1.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Ruinas",
+		"h": "mapas/06-ruinas.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Templo",
+		"h": "mapas/05-templo.html",
+		"s": "Laberintos"
+	},
+	{
+		"t": "Caushemesh",
+		"h": "mapas/16-caushemesh.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Dinovilla",
+		"h": "mapas/07-dinovilla.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Estepas",
+		"h": "mapas/13-estepas.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Islas Atlanteidas",
+		"h": "mapas/09-islas-atlanteidas.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Isla Monstruos",
+		"h": "mapas/14-isla-monstruos.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Jungla Grumhel",
+		"h": "mapas/12-jungla-grumhel.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Mundo Sombra",
+		"h": "mapas/10-mundo-sombra.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Nimbao (Mapas)",
+		"h": "mapas/15-nimbao.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Oeste de Dinovilla",
+		"h": "mapas/08-oeste-de-dinovilla.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Templo celeste",
+		"h": "mapas/01-templo-celeste.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Volcán",
+		"h": "mapas/11-volcan.html",
+		"s": "Mapas"
+	},
+	{
+		"t": "Al Zeimuera",
+		"h": "paginas/049-al-zeimuera.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Amazonas",
+		"h": "paginas/054-amazonas.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Ana Tomia",
+		"h": "paginas/048-ana-tomia.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Bao Bob",
+		"h": "paginas/042-bao-bob.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Broc",
+		"h": "paginas/050-broc.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Calaveri",
+		"h": "paginas/038-calaveri.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Capitana",
+		"h": "paginas/055-capitana.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Búsquedas de Cassandre",
+		"h": "paginas/169-misiones-cassandre.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Chaman Lacio",
+		"h": "paginas/039-chaman-lacio.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Chen 1",
+		"h": "paginas/051-chen1.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Chen 2",
+		"h": "paginas/052-chen-2.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Dian Korgsey",
+		"h": "paginas/043-dian-korgsey.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Guardian",
+		"h": "paginas/045-guardian.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Gulom",
+		"h": "paginas/053-gulom.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Búsquedas del Profesor Henderson",
+		"h": "paginas/168-misiones-henderson.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Maestro Elemental",
+		"h": "paginas/040-m-elemental.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Merodeador",
+		"h": "paginas/041-merodeador.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Nicolas Mulot",
+		"h": "paginas/044-nicolas-mulot.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Oficina",
+		"h": "paginas/046-oficina.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Papy Jose",
+		"h": "paginas/036-papy-jose.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Rhubarbapapa",
+		"h": "paginas/056-rhubarbapapa.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Sra. X",
+		"h": "paginas/037-sra-x.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Sto. Pepper",
+		"h": "paginas/047-sto-pepper.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Búsquedas del Maestro Zénith",
+		"h": "paginas/167-misiones-zenith.html",
+		"s": "Misiones"
+	},
+	{
+		"t": "Preguntas Frecuentes",
+		"h": "paginas/001-preguntas-frecuentes.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Home",
+		"h": "paginas/002-home.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Soporte",
+		"h": "paginas/003-soporte.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Aplicaciones",
+		"h": "paginas/004-aplicaciones.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Smartphone",
+		"h": "paginas/005-smartphone.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Pack maestro",
+		"h": "paginas/006-pack-maestro.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Registro histórico",
+		"h": "paginas/007-reg-historico.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Ficha de un Dino",
+		"h": "paginas/008-ficha-de-un-dino.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Terminología",
+		"h": "paginas/009-terminologia.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Experiencia",
+		"h": "paginas/010-experiencia.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Edos en Batalla (estados en batalla)",
+		"h": "paginas/011-edos-en-batalla.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Iniciativa y velocidad",
+		"h": "paginas/172-iniciativa-y-velocidad.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Descanso y recuperación",
+		"h": "paginas/173-descanso-y-recuperacion.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Cómo funcionan las competencias",
+		"h": "paginas/174-funcionamiento-competencias.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Guante de Captura",
+		"h": "paginas/175-guante-de-captura.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Congelar dinos: paso a paso",
+		"h": "paginas/177-congelar-dinos.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Distinciones",
+		"h": "paginas/012-distinciones.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Grupo de Dinos",
+		"h": "paginas/013-grupo-de-dinos.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Seguir a un dino: el grupo al detalle",
+		"h": "paginas/182-seguir-grupo.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Mutación (Dinos)",
+		"h": "paginas/014-mutacion-dinos.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Cirugía estética",
+		"h": "paginas/015-cirugia-estetica.html",
+		"s": "El juego"
+	},
+	{
+		"t": "Dinos",
+		"h": "paginas/017-dinos.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Dinos raros",
+		"h": "paginas/018-dinos-raros.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Dinos demon",
+		"h": "paginas/019-dinos-demon.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Tabla de Bonos Demon",
+		"h": "paginas/016-tabla-bonos-d.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Enemigos",
+		"h": "paginas/020-enemigos.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Enemigos U",
+		"h": "paginas/021-enemigos-u.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Colosos",
+		"h": "paginas/022-colosos.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Monstruos difíciles y elementales",
+		"h": "paginas/179-monstruos-dificiles.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Objetos de estatus (desbloquean zonas y habilidades)",
+		"h": "paginas/023-obj-estatus.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Objetos épicos (objetos épicos)",
+		"h": "paginas/024-obj-epicos.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Objetos de inventario",
+		"h": "paginas/027-obj-inventario.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Ingredientes",
+		"h": "paginas/028-ingredientes.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Caza (Ingredientes)",
+		"h": "paginas/029-caza.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Fisión",
+		"h": "paginas/030-fision.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Recolección",
+		"h": "paginas/031-recoleccion.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Excavación",
+		"h": "paginas/032-excavacion.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Pesca",
+		"h": "paginas/033-pesca.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": ">↳ Check List",
+		"h": "paginas/034-check-list.html",
+		"s": "Enciclopedia"
+	},
+	{
+		"t": "Personajes",
+		"h": "paginas/035-personajes.html",
+		"s": "Personajes"
+	},
+	{
+		"t": "Tiendas",
+		"h": "paginas/106-tiendas.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "FuerzaBruta",
+		"h": "paginas/107-fuerzabruta.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Mercader",
+		"h": "paginas/108-mercader.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Mercado",
+		"h": "paginas/109-mercado.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Pantano Pegajoso",
+		"h": "paginas/110-pantano-pegajoso.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Domo Sulaflota",
+		"h": "paginas/111-domo-sulaflota.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "CEF (Centro de Entrenamiento de Fosalva)",
+		"h": "paginas/112-cef.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Venerable",
+		"h": "paginas/113-venerable.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Congelar",
+		"h": "paginas/114-congelar.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "CineParadino",
+		"h": "paginas/115-cineparadino.html",
+		"s": "Tiendas"
+	},
+	{
+		"t": "Guerras",
+		"h": "paginas/116-guerras.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": ">↳ Mejoras",
+		"h": "paginas/117-mejoras.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": ">↳ Acciones heroicas",
+		"h": "paginas/118-a-heroicas.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": ">↳ Hechizos",
+		"h": "paginas/119-hechizos.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Guerra de Mana",
+		"h": "paginas/120-guerra-de-mana.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": ">↳ GDC/GDM (Guerras de clanes y de mana)",
+		"h": "paginas/025-gdc-gdm.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Campeonatos",
+		"h": "paginas/121-campeonatos.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": ">↳ CDC (Campeonatos)",
+		"h": "paginas/026-cdc.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Concurso de Belleza",
+		"h": "paginas/122-c-de-belleza.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Caza (Guerras / Eventos)",
+		"h": "paginas/123-caza-evento.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Infiltración",
+		"h": "paginas/142-infiltration.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Torneo InterDojo",
+		"h": "paginas/125-torneo-interdojo.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Dojos",
+		"h": "paginas/181-dojos.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": ">↳ Clasificar",
+		"h": "paginas/126-clasificar.html",
+		"s": "Guerras / Eventos"
+	},
+	{
+		"t": "Promociones",
+		"h": "paginas/127-promociones.html",
+		"s": "Promociones"
+	},
+	{
+		"t": ">↳ Duendes",
+		"h": "paginas/128-duendes.html",
+		"s": "Promociones"
+	},
+	{
+		"t": "Registro de cambios",
+		"h": "paginas/183-registro-de-cambios.html",
+		"s": "Proyecto DinoLegado"
+	}
+]

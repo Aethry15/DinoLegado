@@ -1,0 +1,6 @@
+pocket_wanwan.png
+Wanwan, dino de DinoRPG (Motion Twin), tal como lo usa la guía de fans DinoLegado
+(https://dinolegado.pages.dev/assets/wanwan.png). Sin cambios.
+Arte original de DinoRPG: Motion Twin, CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Se usa como mascota de la Guía de bolsillo (components/pocketGuide/PocketGuide.vue).
