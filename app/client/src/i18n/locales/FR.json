@@ -18,6 +18,7 @@
 		"loadFailed": "Impossible d’actualiser la boutique. Réessayez."
 	},
 	"clanBattle": {
+		"occupied": "Ce Dino est en combat dans le Championnat des Clans.",
 		"pageTitle": "DinoLegado [ Championnat des Clans ]",
 		"title": "Championnat des Clans",
 		"help": "Le Championnat des Clans se joue tous les deux mois : phase de groupes, puis phases finales entre les huit meilleurs. Cliquez sur un score pour voir son plateau. Seuls les Dinoz de niveau 25 ou moins peuvent combattre. Dès les phases finales, personne ne peut rejoindre ni quitter les clans inscrits ; un joueur qui quitte un clan avant reçoit quand même la récompense de ce clan, sauf s’il rejoint un autre clan inscrit.",
@@ -1343,6 +1344,7 @@
 			"notOnBoard": "Ce Dinoz n’est pas sur le plateau.",
 			"leaveFromEntry": "Un Dinoz ne peut se retirer que depuis la première colonne de son clan.",
 			"replayNotYet": "Le replay sera disponible à la fin de la bataille.",
+			"occupied": "Ce Dino est en combat dans le Championnat des Clans.",
 			"cannotTravel": "Ce Dinoz combat dans le Championnat des Clans : il ne peut pas se déplacer avant la fin de la bataille.",
 			"noMoves": "Ce Dinoz n’a plus de déplacements.",
 			"notAdjacent": "Un Dinoz avance d’une case à la fois, jamais en diagonale.",

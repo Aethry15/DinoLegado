@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { Challenge, parseChallenge } from '@dinorpg/core/models/dojo/challenge.js';
 import {
 	DOJO_FIGHT_COST,
@@ -153,6 +154,7 @@ export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
 		throw new ExpectedError('dinoz already fighted');
 	}
 
+	await assertFreeForWorld({ id: { in: [body.myDinozId, body.opponentId] } });
 	const leftTeam = await getDinozForDojoFight([body.myDinozId]);
 	const rightTeam = await getDinozForDojoFight([body.opponentId]);
 

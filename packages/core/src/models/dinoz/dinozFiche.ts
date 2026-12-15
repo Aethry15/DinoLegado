@@ -41,6 +41,7 @@ export interface DinozFiche {
 	placeId: number;
 	/** Whether flooding blocks departures from the Sticky Swamp. */
 	swampMovementBlocked?: boolean;
+	championshipOccupied?: boolean;
 	/** MT clini2 (129) is visual only; placeId remains clinik (38). */
 	displayPlaceId?: number;
 	/** Imagen del mapa de la zona cuando cambia por lo que construyó el clan (zone_tchaud2 con la torre). */

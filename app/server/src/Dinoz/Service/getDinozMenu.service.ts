@@ -1,3 +1,4 @@
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
@@ -80,6 +81,10 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
 	const currentTournament = await TournamentManager.getCurrentTournamentState(prisma);
 	const dinozList: DinozFiche[] = [];
+	const occupied = new Set((await prisma.clanBattleDinoz.findMany({
+		where: { dinozId: { in: playerData.dinoz.map(d => d.id) }, ...activeChampionshipSlot() },
+		select: { dinozId: true }
+	})).map(slot => slot.dinozId));
 	for (const dinoz of playerData.dinoz) {
 		const fiche = toDinozFiche(
 			playerData,
@@ -88,6 +93,12 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 			currentTournament,
 			completedClanActionKeys
 		);
+		if (occupied.has(dinoz.id)) {
+			fiche.championshipOccupied = true;
+			fiche.actions = [];
+			dinozList.push(fiche);
+			continue;
+		}
 		fiche.actions = await getAvailableActions(
 			{ ...dinoz, tournament: fiche.tournament },
 			playerData,

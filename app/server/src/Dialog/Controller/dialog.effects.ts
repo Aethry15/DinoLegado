@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import {
 	JOVEBOZE_ISLAND_DIALOG_ID,
 	jovebozeIslandCondition
@@ -331,7 +332,10 @@ async function healDinoz(tx: DialogTransaction, context: DialogContext, amount: 
 	if (!Number.isInteger(amount)) {
 		throw new Error(`Heal amount must be an integer, received "${amount}"`);
 	}
-	if (amount > 0) await assertNoMtDungeonHealing(context.user.id, context.dinoz.id, tx);
+	if (amount > 0) {
+		await assertFreeForWorld({ id: context.dinoz.id }, tx);
+		await assertNoMtDungeonHealing(context.user.id, context.dinoz.id, tx);
+	}
 	const nextLife = Math.max(0, Math.min(context.dinoz.maxLife, context.dinoz.life + amount));
 
 	await tx.dinoz.update({
@@ -440,6 +444,7 @@ async function moveDialogDinoz(tx: DialogTransaction, context: DialogContext, pl
 		throw new Error('Unable to resolve dialog destination');
 	}
 	if (!all) {
+		await assertFreeForWorld({ id: context.dinoz.id }, tx);
 		await tx.dinoz.update({
 			where: {
 				id: context.dinoz.id
@@ -475,6 +480,7 @@ async function moveDialogDinoz(tx: DialogTransaction, context: DialogContext, pl
 		});
 	}
 	const leaderId = selectedDinoz.leaderId ?? context.dinoz.id;
+	await assertFreeForWorld({ userId: context.user.id, OR: [{ id: leaderId }, { leaderId }] }, tx);
 	await tx.dinoz.updateMany({
 		where: {
 			userId: context.user.id,

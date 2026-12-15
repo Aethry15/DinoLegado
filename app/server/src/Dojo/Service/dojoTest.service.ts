@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { DOJO_FIGHT_FRIENDS_DINOZ_COST } from '@dinorpg/core/models/dojo/constants.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -83,6 +84,7 @@ export async function dojoTest(req: FastifyRequest, reply: FastifyReply) {
 		throw new ExpectedError('dojo.dinozNotUser');
 	}
 
+	await assertFreeForWorld({ id: { in: [...body.leftTeam, ...body.rightTeam] } });
 	const rightTeam = await getDinozForDojoFight(body.rightTeam);
 	const leftTeam = await getDinozForDojoFight(body.leftTeam);
 

@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
@@ -96,6 +97,7 @@ async function loadDinoz(tx: Tx, userId: string, dinozId: number) {
 export function startSneak(userId: string, dinozId: number, key: string) {
 	return withUserGameplayTransaction(userId, async tx => {
 		await assertNoActiveMtDungeon(userId, [dinozId], tx);
+		await assertFreeForWorld({ id: dinozId, userId }, tx);
 		const sneak = sneakList[key];
 		if (!sneak || !isActive(sneak)) throw new ExpectedError('Unknown infiltration');
 		const dinoz = await loadDinoz(tx, userId, dinozId);
@@ -134,6 +136,7 @@ export async function readSneak(userId: string, dinozId: number) {
 
 async function currentRun(tx: Tx, userId: string, dinozId: number) {
 	await assertNoActiveMtDungeon(userId, [dinozId], tx);
+	await assertFreeForWorld({ id: dinozId, userId }, tx);
 	const dinoz = await loadDinoz(tx, userId, dinozId);
 	if (dinoz.leaderId !== null || dinoz.canRename || dinoz.state !== null || dinoz.life <= 0)
 		throw new ExpectedError('Dinoz is not able to fight.');

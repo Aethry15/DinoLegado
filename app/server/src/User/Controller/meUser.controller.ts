@@ -1,3 +1,4 @@
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
@@ -145,8 +146,8 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply, _official
 			);
 			for (const d of dinozWithTikBracelet) {
 				const newHp = Math.min(d.life + 10, d.maxLife);
-				await tx.dinoz.update({
-					where: { id: d.id },
+				await tx.dinoz.updateMany({
+					where: { id: d.id, clanBattles: { none: activeChampionshipSlot() } },
 					data: { life: newHp }
 				});
 			}

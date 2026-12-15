@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
@@ -43,6 +44,7 @@ export async function startCaushUnion(
 ): Promise<StartCaushUnionResult> {
 	await lockUserGameplayTransaction(tx, userId);
 	await assertNoActiveMtDungeon(userId, [dinozId], tx);
+	await assertFreeForWorld({ id: dinozId, userId }, tx);
 	await lockConcentrationScope(tx, CAUSH_UNION_SCOPE);
 	const dinoz = await tx.dinoz.findUnique({
 		where: { id: dinozId },
@@ -118,6 +120,7 @@ export async function enterCaushDoor(userId: string, dinozId: number): Promise<v
 	await prisma.$transaction(async tx => {
 		await lockUserGameplayTransaction(tx, userId);
 		await assertNoActiveMtDungeon(userId, [dinozId], tx);
+		await assertFreeForWorld({ id: dinozId, userId }, tx);
 		await lockConcentrationScope(tx, CAUSH_UNION_SCOPE);
 		const participation = await tx.dinozConcentration.findUnique({
 			where: { dinozId },

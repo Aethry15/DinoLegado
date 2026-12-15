@@ -35,7 +35,7 @@ export async function resolveMtDungeonAtLeaderPlace(
 	archive: MtDungeonArchive,
 	identity: MtSessionIdentity
 ): Promise<string> {
-	const user = await getDinozFightDataRequest(identity.leaderDinozId, identity.userId);
+	const user = await getDinozFightDataRequest(identity.leaderDinozId, identity.userId, undefined, true);
 	if (!user) throw new MtDungeonEntryError('user-not-found');
 	const leader = user.dinoz.find(d => d.id === identity.leaderDinozId);
 	if (!leader || leader.userId !== identity.userId || leader.leaderId !== null)

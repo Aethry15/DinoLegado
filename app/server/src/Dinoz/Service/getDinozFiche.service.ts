@@ -1,3 +1,4 @@
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { Action } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
@@ -92,6 +93,11 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 	// Create the answer that will be sent back
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
 	const ret = toDinozFiche(playerData, dinozId, ficheRest, currentTournament, completedClanActionKeys);
+	if (await prisma.clanBattleDinoz.findFirst({ where: { dinozId, ...activeChampionshipSlot() }, select: { id: true } })) {
+		ret.championshipOccupied = true;
+		ret.actions = [];
+		return reply.send(ret);
+	}
 	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) ret.swampMovementBlocked = await isSwampMovementBlocked();
 	ret.actions = await getAvailableActions({ ...myDinoz, tournament: ret.tournament }, playerData);
 	// Les actions de chantier ne doivent pas être proposées à l'intérieur d'un donjon

@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { IRMA_BATCH } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
@@ -82,6 +83,7 @@ async function useWorldIrma(userId: string, dinozId: number, batchTx?: Prisma.Tr
 	if (batchTx && team.some(member => member.userId !== userId)) {
 		throw new ExpectedError('dinozDoesNotBelongToUser', { params: { dinozId, userId } });
 	}
+	await assertFreeForWorld({ id: { in: team.map(member => member.id) } }, db);
 	await assertNoActiveMtDungeon(userId, batchTx ? team.map(member => member.id) : [dinozId], db, 'useDungeonIrma');
 	if (team.some(member => member.state === DinozState.clinic)) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });

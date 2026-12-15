@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { CLAN_EGG_DEMON_RANKS, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
@@ -161,6 +162,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 
 export async function reincarnate(req: ReincarnateRequest, _reply: FastifyReply) {
 	return withUserGameplayTransaction(req.user.id, async tx => {
+		await assertFreeForWorld({ id: Number(req.params.id), userId: req.user.id }, tx);
 		await assertNoActiveMtDungeon(req.user.id, [Number(req.params.id)], tx);
 		return reincarnateTx(tx, req);
 	});

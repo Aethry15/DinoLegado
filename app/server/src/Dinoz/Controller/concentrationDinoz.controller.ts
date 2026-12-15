@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -86,6 +87,7 @@ export async function startDinozConcentration(
 ): Promise<StartConcentrationResult> {
 	await lockUserGameplayTransaction(tx, userId);
 	await assertNoActiveMtDungeon(userId, [dinozId], tx);
+	await assertFreeForWorld({ id: dinozId, userId }, tx);
 	const scopeKey = await getOwnedDinozScope(tx, userId, dinozId);
 	/*
 	 * Toutes les modifications d'une même portée sont sérialisées.
@@ -365,6 +367,7 @@ export async function enterDarkPortal(userId: string, dinozId: number): Promise<
 	await prisma.$transaction(async tx => {
 		await lockUserGameplayTransaction(tx, userId);
 		await assertNoActiveMtDungeon(userId, [dinozId], tx);
+		await assertFreeForWorld({ id: dinozId, userId }, tx);
 		const initialParticipation = await getOwnedParticipation(tx, userId, dinozId);
 		await lockConcentrationScope(tx, initialParticipation.session.scopeKey);
 		const participation = await getOwnedParticipation(tx, userId, dinozId);

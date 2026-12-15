@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fightResult.js';
@@ -80,6 +81,7 @@ async function performDevourerAttack(
 		});
 	}
 	await assertNoActiveMtDungeon(userId, [dinozId], tx);
+	await assertFreeForWorld({ id: { in: team.map(d => d.id) } }, tx);
 	if (leader.leaderId) throw new ExpectedError('Only leaders can attack');
 	if (leader.placeId !== placeId) throw new ExpectedError('Not on a Devourer place');
 	// Verify everyone is alive and available
@@ -111,6 +113,7 @@ async function performDevourerAttack(
 		throw new ExpectedError('You already control this devourer', { statusCode: 409 });
 	}
 	if (currentControl && currentControl.dinozs.length > 0) {
+		await assertFreeForWorld({ id: { in: currentControl.dinozs.map(d => d.id) } }, tx);
 		if (user.devourerAttacksLeft <= 0) {
 			throw new ExpectedError('No more attacks left');
 		}

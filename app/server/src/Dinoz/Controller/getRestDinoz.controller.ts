@@ -1,3 +1,4 @@
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 
 import { Prisma } from '../../../../prisma/index.js';
@@ -44,6 +45,7 @@ export async function applyRestIfNeeded(tx: Prisma.TransactionClient, dinozId: n
 	});
 
 	if (!d || d.state !== 'resting' || !d.stateTimer) return null;
+	if (await tx.clanBattleDinoz.findFirst({ where: { dinozId, ...activeChampionshipSlot() }, select: { id: true } })) return null;
 	await assertNoMtDungeonHealing(d.userId, dinozId, tx);
 
 	const skillSet = new Set(d.skills.map(s => s.skillId));

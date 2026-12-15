@@ -1,3 +1,4 @@
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 
@@ -61,10 +62,10 @@ export async function healFountainPearlDinozJob() {
 			.filter((entry): entry is { id: number; life: number } => entry !== null);
 
 		if (updates.length > 0) {
-			await prisma.$transaction(
+			const results = await prisma.$transaction(
 				updates.map(entry =>
-					prisma.dinoz.update({
-						where: { id: entry.id },
+					prisma.dinoz.updateMany({
+						where: { id: entry.id, clanBattles: { none: activeChampionshipSlot() } },
 						data: {
 							life: entry.life
 						}
@@ -72,7 +73,7 @@ export async function healFountainPearlDinozJob() {
 				)
 			);
 
-			healedCount += updates.length;
+			healedCount += results.reduce((sum, result) => sum + result.count, 0);
 		}
 
 		cursorId = dinozList[dinozList.length - 1]?.id;

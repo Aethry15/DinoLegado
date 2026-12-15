@@ -18,6 +18,7 @@
 		"loadFailed": "Der Laden konnte nicht aktualisiert werden. Versuche es erneut."
 	},
 	"clanBattle": {
+		"occupied": "Dieser Dino kämpft gerade in der Clanmeisterschaft.",
 		"pageTitle": "DinoLegado [ Clan-Meisterschaft ]",
 		"title": "Clan-Meisterschaft",
 		"help": "Die Klan-Meisterschaft findet alle zwei Monate statt: Gruppenphase, dann Finalrunden der besten acht. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Ab den Finalrunden kann niemand den angemeldeten Clans beitreten oder sie verlassen; wer einen Clan vorher verlässt, erhält trotzdem dessen Preis, außer er tritt einem anderen angemeldeten Clan bei.",
@@ -1291,6 +1292,7 @@
 			"notOnBoard": "Dieser Dinoz ist nicht auf dem Spielfeld.",
 			"leaveFromEntry": "Ein Dinoz kann das Spielfeld nur von der ersten Spalte seines Clans aus verlassen.",
 			"replayNotYet": "Die Wiederholung ist verfügbar, sobald die Schlacht vorbei ist.",
+			"occupied": "Dieser Dino kämpft gerade in der Clanmeisterschaft.",
 			"cannotTravel": "Dieser Dinoz kämpft in der Clan-Meisterschaft: Er kann erst nach dem Ende der Schlacht weiterreisen.",
 			"noMoves": "Dieser Dinoz hat keine Züge mehr.",
 			"notAdjacent": "Ein Dinoz zieht immer nur ein Feld, nie diagonal.",

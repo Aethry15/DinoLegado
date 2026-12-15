@@ -18,6 +18,7 @@
 		"loadFailed": "No se pudo actualizar la tienda. Inténtalo de nuevo."
 	},
 	"clanBattle": {
+		"occupied": "El Dino se encuentra en combate en el Campeonato de Clanes.",
 		"pageTitle": "DinoLegado [ Campeonato de Clanes ]",
 		"title": "Campeonato de Clanes",
 		"help": "El Campeonato de Clanes se juega cada dos meses: fase de grupos y fases finales entre los ocho mejores. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Desde las fases finales nadie puede entrar ni salir de los clanes inscritos; quien deja un clan antes cobra igual el premio de ese clan, salvo que entre a otro clan inscrito.",
@@ -1339,6 +1340,7 @@
 			"notOnBoard": "Ese Dino no está en el tablero.",
 			"leaveFromEntry": "Un Dino solo puede retirarse desde la primera columna de su clan.",
 			"replayNotYet": "La repetición estará disponible cuando termine la batalla.",
+			"occupied": "El Dino se encuentra en combate en el Campeonato de Clanes.",
 			"cannotTravel": "Este Dino está luchando en el Campeonato de Clanes: no puede desplazarse hasta que termine la batalla.",
 			"noMoves": "A este Dino no le quedan movimientos.",
 			"notAdjacent": "Un Dino solo avanza una casilla, sin diagonales.",

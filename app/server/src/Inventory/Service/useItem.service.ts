@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { clanEggLifeBonus, clanEggLook, drawClanEggRace } from '@dinorpg/core/models/clan/clanEgg.js';
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
@@ -77,6 +78,7 @@ export async function useItemUnlocked(
 	if (dinoz.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}
+	await assertFreeForWorld({ id: dinozId });
 	const item = Object.values(itemList).find(i => i.itemId === itemId);
 	if (!item) {
 		throw new ExpectedError('itemNotFound', {
@@ -92,7 +94,7 @@ export async function useItemUnlocked(
 		item.effect?.category === ItemEffect.HEAL ||
 		item.effect?.category === ItemEffect.RESURRECT ||
 		(item.effect?.category === ItemEffect.SPECIAL && item.effect.value === 'pampleboum')
-	)
+	) {
 		await assertNoMtDungeonHealing(
 			authed.id,
 			dinoz.id,
@@ -100,6 +102,7 @@ export async function useItemUnlocked(
 			item.effect?.category === ItemEffect.HEAL ||
 				(item.effect?.category === ItemEffect.SPECIAL && item.effect.value === 'pampleboum')
 		);
+	}
 	const effects: ItemFeedBack[] = [];
 	let createdDinoz: UseItemResult['createdDinoz'];
 	let shouldRefreshTutorial = false;

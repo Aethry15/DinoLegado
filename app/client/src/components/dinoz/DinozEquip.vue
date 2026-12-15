@@ -21,7 +21,7 @@
 				:src="getImgURL('item', `item_${itemNameList[item]}`)"
 				:alt="itemNameList[item]"
 				@click="unequip(item)"
-				:class="{ locked: isLocked(item), discharged: isDischargedScale(item) }"
+				:class="{ locked: dinozData.championshipOccupied || isLocked(item), discharged: isDischargedScale(item) }"
 			>
 				<template #content>
 					<h1 v-html="formatContent($t(`items.name.${itemNameList[item]}`))" />
@@ -151,6 +151,7 @@ export default defineComponent({
 			backPack.forEach((it, index) => (this.items[index] = it.itemId));
 		},
 		async unequip(item: number) {
+			if (this.dinozData.championshipOccupied) return;
 			if (!this.dinozData) {
 				this.$toast.open({
 					message: formatText(this.$t(`toast.dinozDataMissing`)),

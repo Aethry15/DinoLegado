@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { getClanActionDefinition } from '@dinorpg/core/models/clan/clanActions.js';
 import {
 	canStartClinicTreatmentAgain,
@@ -96,6 +97,7 @@ export async function beginClinicTreatment(
 		throw new ExpectedError('clinic.dinozUnavailable', { statusCode: 409 });
 	}
 	// Requêtes séquentielles : un client PostgreSQL transactionnel ne doit pas exécuter plusieurs queries simultanément.
+	await assertFreeForWorld({ id: dinozId, userId }, tx);
 	const concentration = await tx.dinozConcentration.findUnique({ where: { dinozId }, select: { dinozId: true } });
 	const dungeon = await tx.mtDungeonRun.findFirst({ where: { userId, leaderDinozId: dinozId }, select: { id: true } });
 	const defender = await tx.devourerControl.findFirst({

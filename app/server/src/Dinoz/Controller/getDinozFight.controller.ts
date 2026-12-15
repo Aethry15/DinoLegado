@@ -1,10 +1,12 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import type { Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
 
 export async function getDinozFightDataRequest(
 	dinozId: number,
 	userId: string,
-	db: Pick<Prisma.TransactionClient, 'user'> = prisma
+	db: Pick<Prisma.TransactionClient, 'user' | 'dinoz'> = prisma,
+	readOnly = false
 ) {
 	const user = await db.user.findUnique({
 		where: { id: userId },
@@ -67,5 +69,8 @@ export async function getDinozFightDataRequest(
 		}
 	});
 
+	if (!readOnly && user?.dinoz.length) {
+		await assertFreeForWorld({ id: { in: user.dinoz.map(member => member.id) } }, db);
+	}
 	return user;
 }

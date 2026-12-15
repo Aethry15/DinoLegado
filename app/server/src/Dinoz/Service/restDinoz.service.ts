@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
@@ -40,6 +41,7 @@ export async function startResting(req: FastifyRequest<{ Params: Params }>, repl
 					}
 				});
 			}
+			await assertFreeForWorld({ id: dinozId }, tx);
 			await assertDinozNotConcentrating(dinozId);
 			if (d.state) throw new ExpectedError('Dinoz is unavailable');
 			if (!d.fight) throw new ExpectedError('Dinoz cannot rest right now');

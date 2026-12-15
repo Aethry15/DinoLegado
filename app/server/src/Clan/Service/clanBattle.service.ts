@@ -262,6 +262,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			if (entry === 'active') continue;
 			let blocked: ClanBattleCandidate['blocked'];
 			if (late) blocked = 'lateJoin';
+			else if (maxLevel !== null && dinoz.state === DinozState.resting) blocked = 'busy';
 			else if (entry === 'dead') blocked = 'fallen';
 			else if (dinoz.life <= 0) blocked = 'dead';
 			else if (dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state)) blocked = 'busy';
@@ -483,6 +484,7 @@ export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 		if (dinoz.life <= 0) throw new ExpectedError('clanBattle.dinozDead');
 		if (dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state)) throw new ExpectedError('clanBattle.dinozBusy');
 		const maxLevel = await maxLevelOf(tx, battleId);
+		if (maxLevel !== null && dinoz.state === DinozState.resting) throw new ExpectedError('clanBattle.dinozBusy');
 		if (joinedTooLate(battle, maxLevel, user)) throw new ExpectedError('clanBattle.lateJoin', { statusCode: 409 });
 		if (maxLevel !== null && dinoz.level > maxLevel) {
 			throw new ExpectedError('clanBattle.level', { params: { level: maxLevel } });

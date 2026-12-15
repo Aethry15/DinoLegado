@@ -1,3 +1,4 @@
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -202,7 +203,10 @@ export async function fightForcebrutOpponent(
 	const dinozId = Number(req.params.id);
 	const userId = req.user.id;
 	const expectedStep = req.body?.step;
-	const result = await withUserGameplayTransaction(userId, tx => settleForcebrutFight(tx, dinozId, userId, expectedStep));
+	const result = await withUserGameplayTransaction(userId, async tx => {
+		await assertFreeForWorld({ id: dinozId, userId }, tx);
+		return settleForcebrutFight(tx, dinozId, userId, expectedStep);
+	});
 	return reply.send(result);
 }
 

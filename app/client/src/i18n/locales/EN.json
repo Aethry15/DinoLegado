@@ -18,6 +18,7 @@
 		"loadFailed": "The shop could not be refreshed. Please try again."
 	},
 	"clanBattle": {
+		"occupied": "This Dino is fighting in the Clan Championship.",
 		"pageTitle": "DinoLegado [ Clan Championship ]",
 		"title": "Clan Championship",
 		"help": "The Clan Championship is played every two months: a group phase, then final phases between the best eight. Click a score to see its board. Only Dinoz of level 25 or lower may fight. From the final phases on nobody can join or leave the registered clans; a player who leaves a clan earlier still gets that clan's prize, unless they join another registered clan.",
@@ -1328,6 +1329,7 @@
 			"notOnBoard": "That Dinoz is not on the board.",
 			"leaveFromEntry": "A Dinoz can only withdraw from its clan’s first column.",
 			"replayNotYet": "The replay will be available once the battle is over.",
+			"occupied": "This Dino is fighting in the Clan Championship.",
 			"cannotTravel": "This Dinoz is fighting in the Clan Championship: it cannot travel until the battle is over.",
 			"noMoves": "This Dinoz has no moves left.",
 			"notAdjacent": "A Dinoz moves one cell at a time, never diagonally.",

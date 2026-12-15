@@ -6,7 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -67,7 +67,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: `/api/dinoz/fiche/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -104,7 +104,7 @@ describe('Dinoz read models', () => {
 					progression: MagnetiteProgression.FINAL_ASSAULT_WON
 				}
 			});
-			const cookie = createAuthCookie(server, user);
+			const cookie = await createFixturePlayerSession(user.id);
 			const hasSecretShopAction = async () => {
 				const response = await server.inject({
 					method: 'GET',
@@ -160,7 +160,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: '/api/dinoz/fiche/999999',
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(400);
@@ -197,7 +197,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: `/api/dinoz/fiche/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, attacker)
+					cookie: await createFixturePlayerSession(attacker.id)
 				}
 			});
 			expect(response.statusCode).toBe(400);
@@ -241,7 +241,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: `/api/dinoz/fiche/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -283,7 +283,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: `/api/dinoz/fiche/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -332,7 +332,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: '/api/dinoz/menu',
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -384,7 +384,7 @@ describe('Dinoz read models', () => {
 				method: 'GET',
 				url: '/api/dinoz/menu',
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);

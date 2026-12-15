@@ -28,7 +28,10 @@
 		<template #fallback><Loading /></template>
 	</Suspense>
 	<!-- STEP_20O_MT_DUNGEON: entry action now lives in DinozActions -->
-	<div class="dinozPanels" v-if="isReady && nameChoosen === true">
+	<p v-if="isReady && nameChoosen === true && dinozData.championshipOccupied" class="cdc-occupied" role="status">
+		{{ $t('clanBattle.occupied') }}
+	</p>
+	<div class="dinozPanels" v-else-if="isReady && nameChoosen === true">
 		<DinozActions :dinoz="dinozData" :refreshDinoz="refreshDinoz" />
 		<TabPanels :key="dinozData.id" :dinozData="dinozData" />
 		<div class="mobile-only mobile-dinoz-details" v-if="isMobileDetailsDown">
@@ -210,6 +213,16 @@ export default defineComponent({
 .mobile-only {
 	display: none;
 }
+.cdc-occupied {
+	margin: 12px auto;
+	padding: 12px;
+	border: 1px solid #8c481f;
+	background: #b76a3c;
+	color: #fff6ce;
+	font-weight: bold;
+	text-align: center;
+}
+
 .dinozPanels {
 	display: flex;
 	flex-wrap: wrap;
