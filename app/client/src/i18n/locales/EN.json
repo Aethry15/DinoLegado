@@ -11309,6 +11309,9 @@
 				"totemFinalEnd": "You defeated Igor and his minions! You also recovered the Kabuki Aura!",
 				"igorFinalTalk": "WHAT?? How have you been able to follow me here without an Aura?!?",
 				"igorFinalAttack": "Attaaaaaaack!!!",
+				"kabukiDefend": "Help!",
+				"yakuziRun": "Yakuzi takes advantage of a moment’s distraction, gets up and runs away!",
+				"strangeDinoz": "What was that strange Dino?",
 				"yakuziFinalWait": "Wait!",
 				"yakuziFinalHelp": "We are going to help you!!!"
 			}

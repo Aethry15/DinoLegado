@@ -11182,6 +11182,9 @@
 				"totemFinalEnd": "Du hast Igor und seine Gefolgsleute besiegt und die Kabuki-Aura zurückerhalten!",
 				"igorFinalTalk": "WIE BITTE?? WIE zum Teufel konntest du mir bis hierher ohne Kabuki-Aura folgen?!?",
 				"igorFinalAttack": "Aaaannngriiifff!!!",
+				"kabukiDefend": "Hilfe!",
+				"yakuziRun": "Yakuzi nutzt einen Moment der Unachtsamkeit, steht auf und flieht!",
+				"strangeDinoz": "Was war das denn für ein seltsamer Dino?",
 				"yakuziFinalWait": "Warte!",
 				"yakuziFinalHelp": "Wir werden dir helfen!!!"
 			}

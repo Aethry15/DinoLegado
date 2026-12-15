@@ -368,21 +368,29 @@ function isFrutoxCostume(step: FightStep | undefined, fid: number) {
 	);
 }
 
+// Older receipts contain the original French lines instead of translation keys.
+const legacyKabukiText = new Map([
+	["Profitant d'un instant d'inattention, Yakuzi se relève et s'enfuit !", 'scenarios.kabuki.texts.yakuziRun'],
+	["A l'aide !!!!", 'scenarios.kabuki.texts.kabukiDefend'],
+	['Mais quel était donc cet étrange dinoz ?!?', 'scenarios.kabuki.texts.strangeDinoz']
+]);
+
 function pushFightText(history: transpiled[], fightText: FightText | undefined, t: TFunction) {
 	if (!fightText) {
 		return;
 	}
+	const message = t(legacyKabukiText.get(fightText.text) ?? fightText.text);
 	if (fightText.type === 'talk') {
 		history.push({
 			action: DinoAction.TALK,
 			fid: fightText.speakerFid,
-			message: t(fightText.text)
+			message
 		});
 		return;
 	}
 	history.push({
 		action: DinoAction.TEXT,
-		message: t(fightText.text)
+		message
 	});
 }
 

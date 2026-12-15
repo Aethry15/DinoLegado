@@ -451,3 +451,31 @@ describe('Fight scene margins', () => {
 		expect(resolveFightingPlace(5)).toMatchObject({ bg: 's_dnv', top: 155, bottom: 20 });
 	});
 });
+
+describe('Yakuzi fight dialogue', () => {
+	it.each(Object.entries({ DE, EN, ES, FR }))('localizes new and saved lines in %s', (locale, messages) => {
+		const i18n = createI18n({ legacy: false, locale, messages: { [locale]: messages }, fallbackLocale: false });
+		const translate = (key: string) => i18n.global.t(key);
+		for (const [original, key] of [
+			["Profitant d'un instant d'inattention, Yakuzi se relève et s'enfuit !", 'scenarios.kabuki.texts.yakuziRun'],
+			["A l'aide !!!!", 'scenarios.kabuki.texts.kabukiDefend'],
+			['Mais quel était donc cet étrange dinoz ?!?', 'scenarios.kabuki.texts.strangeDinoz']
+		]) {
+			expect(i18n.global.te(key)).toBe(true);
+			const talk = key.endsWith('.kabukiDefend');
+			for (const text of [original, key]) {
+				const line: FightStep = {
+					action: 'fightText',
+					text: talk ? { type: 'talk', speakerFid: -1, text } : { type: 'message', text }
+				};
+				const animation = transpileFight([], [line], translate, false);
+				expect(animation).toContainEqual(
+					talk
+						? { action: DinoAction.TALK, fid: -1, message: translate(key) }
+						: { action: DinoAction.TEXT, message: translate(key) }
+				);
+				expect(line.text.text).toBe(text);
+			}
+		}
+	});
+});

@@ -89,11 +89,11 @@ export function summonKabukiAtGorges(fightData: DetailedFight): boolean {
 	return true;
 }
 
-/** Original Motion Twin text: xml/fr/scenarios.xml, <s id="kabuki">. */
+/** The viewer resolves these keys in their own language, including shared fights. */
 export const KABUKI_FIGHT_TEXT = {
-	yakuziRun: "Profitant d'un instant d'inattention, Yakuzi se relève et s'enfuit !",
-	kabukiDefend: "A l'aide !!!!",
-	strangeDinoz: 'Mais quel était donc cet étrange dinoz ?!?'
+	yakuziRun: 'scenarios.kabuki.texts.yakuziRun',
+	kabukiDefend: 'scenarios.kabuki.texts.kabukiDefend',
+	strangeDinoz: 'scenarios.kabuki.texts.strangeDinoz'
 } as const;
 
 /**
