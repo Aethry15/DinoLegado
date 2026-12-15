@@ -1,9 +1,8 @@
-import type { ClanEggRank } from './clanEgg.js';
 // Rules of a Clan Championship battle: two clans face each other on a board, each one
 // advancing its Dinoz from its own edge. Everything here is pure so that the server, the
 // client and the tests agree on the same board.
-
 import { PlaceEnum } from '../enums/PlaceEnum.js';
+import type { ClanEggRank } from './clanEgg.js';
 
 export const CLAN_BATTLE_WIDTH = 20;
 export const CLAN_BATTLE_HEIGHT = 20;
@@ -91,7 +90,12 @@ function everyFreeCellIsReachable(blocked: Set<string>): boolean {
 	const seen = new Set<string>([cellKey({ x: 0, y: 0 })]);
 	const queue: ClanBattleCell[] = [{ x: 0, y: 0 }];
 	for (let cell = queue.pop(); cell; cell = queue.pop()) {
-		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+		for (const [dx, dy] of [
+			[1, 0],
+			[-1, 0],
+			[0, 1],
+			[0, -1]
+		]) {
 			const next = { x: cell.x + dx, y: cell.y + dy };
 			const key = cellKey(next);
 			if (!inside(next) || blocked.has(key) || seen.has(key)) continue;
@@ -103,8 +107,10 @@ function everyFreeCellIsReachable(blocked: Set<string>): boolean {
 }
 
 /**
- * Lays out a board: always the same number of obstacles, at random places. Both entry
- * columns stay clear and no free cell is walled in, so every Dinoz can reach every cell.
+ * Lays out a board: always the same number of obstacles, at random places of the left half. The
+ * right half repeats them turned half a turn (a mirror, but upside down), so that each clan sees
+ * the same ground from its own edge. Both entry columns stay clear and no free cell is walled in,
+ * so every Dinoz can reach every cell.
  */
 export function generateClanBattleBoard(random: () => number, final = false): ClanBattleBoard {
 	const theme: ClanBattleTheme = final
@@ -113,7 +119,7 @@ export function generateClanBattleBoard(random: () => number, final = false): Cl
 	// The final mixes its two obstacles more evenly than a stump among mushrooms or cacti.
 	const alternate = final ? 0.4 : 0.1;
 	const candidates: ClanBattleCell[] = [];
-	for (let x = 1; x < CLAN_BATTLE_WIDTH - 1; x++) {
+	for (let x = 1; x < CLAN_BATTLE_WIDTH / 2; x++) {
 		for (let y = 0; y < CLAN_BATTLE_HEIGHT; y++) candidates.push({ x, y });
 	}
 	for (;;) {
@@ -121,7 +127,11 @@ export function generateClanBattleBoard(random: () => number, final = false): Cl
 		const obstacles: ClanBattleObstacle[] = [];
 		while (obstacles.length < CLAN_BATTLE_OBSTACLES) {
 			const [cell] = pool.splice(Math.floor(random() * pool.length), 1);
-			obstacles.push({ ...cell, stump: random() < alternate });
+			const stump = random() < alternate;
+			obstacles.push(
+				{ ...cell, stump },
+				{ x: CLAN_BATTLE_WIDTH - 1 - cell.x, y: CLAN_BATTLE_HEIGHT - 1 - cell.y, stump }
+			);
 		}
 		if (everyFreeCellIsReachable(new Set(obstacles.map(cellKey)))) {
 			obstacles.sort((a, b) => a.y - b.y || a.x - b.x);
@@ -417,7 +427,8 @@ export function clanBattleReplayFrame(events: readonly ClanBattleReplayEvent[], 
 			case 'fight': {
 				event.dead.forEach(id => units.delete(id));
 				const unit = units.get(event.unit);
-				if (unit && event.x !== undefined && event.y !== undefined) units.set(unit.id, { ...unit, x: event.x, y: event.y });
+				if (unit && event.x !== undefined && event.y !== undefined)
+					units.set(unit.id, { ...unit, x: event.x, y: event.y });
 				break;
 			}
 			case 'count':

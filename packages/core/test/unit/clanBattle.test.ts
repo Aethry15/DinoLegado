@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	canLeaveClanBattle,
 	CLAN_BATTLE_HEIGHT,
 	CLAN_BATTLE_MAX_MOVES,
 	CLAN_BATTLE_MOVE_INTERVAL_MS,
@@ -8,13 +9,12 @@ import {
 	CLAN_BATTLE_PLACES,
 	CLAN_BATTLE_SCORE_INTERVAL_MS,
 	CLAN_BATTLE_WIDTH,
-	type ClanBattleReplayEvent,
-	type ClanBattleUnit,
-	canLeaveClanBattle,
 	clanBattleMoves,
 	clanBattlePoints,
+	type ClanBattleReplayEvent,
 	clanBattleReplayFrame,
 	clanBattleScoreLines,
+	type ClanBattleUnit,
 	dueClanBattleScoreCounts,
 	generateClanBattleBoard,
 	pickClanBattleEntryCell,
@@ -48,6 +48,17 @@ describe('clan battle board', () => {
 		}
 	});
 
+	it('repeats the left half on the right one, turned half a turn', () => {
+		for (const final of [false, true]) {
+			for (let seed = 1; seed <= 20; seed++) {
+				const { obstacles } = generateClanBattleBoard(seeded(seed), final);
+				const cells = new Set(obstacles.map(o => `${o.x}:${o.y}:${o.stump}`));
+				const turned = obstacles.map(o => `${CLAN_BATTLE_WIDTH - 1 - o.x}:${CLAN_BATTLE_HEIGHT - 1 - o.y}:${o.stump}`);
+				expect(turned.every(cell => cells.has(cell))).toBe(true);
+			}
+		}
+	});
+
 	it('changes the layout from one battle to the next and leaves no free cell walled in', () => {
 		const first = generateClanBattleBoard(seeded(7));
 		const second = generateClanBattleBoard(seeded(8));
@@ -58,7 +69,12 @@ describe('clan battle board', () => {
 			const seen = new Set(['0:0']);
 			const queue = [{ x: 0, y: 0 }];
 			for (let cell = queue.pop(); cell; cell = queue.pop()) {
-				for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+				for (const [dx, dy] of [
+					[1, 0],
+					[-1, 0],
+					[0, 1],
+					[0, -1]
+				]) {
 					const x = cell.x + dx;
 					const y = cell.y + dy;
 					const key = `${x}:${y}`;
@@ -91,7 +107,9 @@ describe('entering and leaving', () => {
 		expect(pickClanBattleEntryCell('left', taken, seeded(3))).toEqual({ x: 0, y: CLAN_BATTLE_HEIGHT - 1 });
 		expect(pickClanBattleEntryCell('right', taken, seeded(3))?.x).toBe(CLAN_BATTLE_WIDTH - 1);
 
-		const rows = new Set(Array.from({ length: 30 }, (_, seed) => pickClanBattleEntryCell('left', [], seeded(seed + 1))?.y));
+		const rows = new Set(
+			Array.from({ length: 30 }, (_, seed) => pickClanBattleEntryCell('left', [], seeded(seed + 1))?.y)
+		);
 		expect(rows.size).toBeGreaterThan(5);
 	});
 
@@ -176,18 +194,36 @@ describe('moving on the board', () => {
 		const me = unit(1, 'left', 4, 4);
 		expect(resolveClanBattleMove(obstacles, [me], me, { x: 5, y: 4 })).toEqual({ type: 'move', to: { x: 5, y: 4 } });
 		expect(resolveClanBattleMove(obstacles, [me], me, { x: 4, y: 3 })).toEqual({ type: 'move', to: { x: 4, y: 3 } });
-		expect(resolveClanBattleMove(obstacles, [me], me, { x: 5, y: 5 })).toEqual({ type: 'blocked', reason: 'notAdjacent' });
-		expect(resolveClanBattleMove(obstacles, [me], me, { x: 6, y: 4 })).toEqual({ type: 'blocked', reason: 'notAdjacent' });
+		expect(resolveClanBattleMove(obstacles, [me], me, { x: 5, y: 5 })).toEqual({
+			type: 'blocked',
+			reason: 'notAdjacent'
+		});
+		expect(resolveClanBattleMove(obstacles, [me], me, { x: 6, y: 4 })).toEqual({
+			type: 'blocked',
+			reason: 'notAdjacent'
+		});
 	});
 
 	it('cannot cross an obstacle, an ally or the edge of the board', () => {
 		const me = unit(1, 'left', 5, 4);
 		const ally = unit(2, 'left', 6, 4);
-		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 5, y: 5 })).toEqual({ type: 'blocked', reason: 'obstacle' });
-		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 6, y: 4 })).toEqual({ type: 'blocked', reason: 'ally' });
+		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 5, y: 5 })).toEqual({
+			type: 'blocked',
+			reason: 'obstacle'
+		});
+		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 6, y: 4 })).toEqual({
+			type: 'blocked',
+			reason: 'ally'
+		});
 		const edge = unit(3, 'left', 0, 0);
-		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: -1, y: 0 })).toEqual({ type: 'blocked', reason: 'outside' });
-		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: 0, y: -1 })).toEqual({ type: 'blocked', reason: 'outside' });
+		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: -1, y: 0 })).toEqual({
+			type: 'blocked',
+			reason: 'outside'
+		});
+		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: 0, y: -1 })).toEqual({
+			type: 'blocked',
+			reason: 'outside'
+		});
 	});
 
 	it('starts a fight joined by both clans’ Dinoz in the ten cells around the two fighters', () => {
@@ -282,7 +318,11 @@ describe('clanBattleReplayFrame', () => {
 	];
 
 	it('starts from an empty board with no points', () => {
-		expect(clanBattleReplayFrame(events, 0)).toEqual({ units: [], score: { left: 0, right: 0 }, lines: { left: 0, right: 0 } });
+		expect(clanBattleReplayFrame(events, 0)).toEqual({
+			units: [],
+			score: { left: 0, right: 0 },
+			lines: { left: 0, right: 0 }
+		});
 	});
 
 	it('places, moves and scores as the battle went', () => {
