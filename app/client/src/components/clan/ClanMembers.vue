@@ -60,7 +60,7 @@
 				</tbody>
 			</table>
 		</div>
-		<table>
+		<table class="members">
 			<tbody>
 				<tr>
 					<th class="name">{{ $t('common.name') }}</th>
@@ -387,6 +387,28 @@ export default defineComponent({
 .wrapper {
 	margin: 5px;
 	width: auto;
+	@media (max-width: 600px) {
+		overflow-x: auto;
+	}
+	.members {
+		table-layout: auto;
+		th:not(.name) {
+			text-align: center;
+			letter-spacing: 0;
+			padding-inline: 6px;
+		}
+		td.other {
+			padding-inline: 6px;
+			white-space: nowrap;
+		}
+		td.stats {
+			text-align: center;
+		}
+		.buttons {
+			justify-content: center;
+			min-width: 56px;
+		}
+	}
 	table {
 		width: 100%;
 		table-layout: fixed;
@@ -417,21 +439,9 @@ export default defineComponent({
 				background-color: #c64e36;
 				background-image: url('../../assets/background/table_header.webp');
 				background-position: left bottom;
-				max-width: 222px;
 				&.name {
-					width: 30%;
-				}
-				&.donations {
-					width: 8%;
-				}
-				&.stats {
-					width: 8%;
-				}
-				&.piglous {
-					width: 12%;
-				}
-				&.actions {
-					width: 12%;
+					width: 37%;
+					min-width: 180px;
 				}
 			}
 			td {
@@ -453,8 +463,10 @@ export default defineComponent({
 					}
 					.name-container {
 						display: flex;
-						align-items: baseline;
-						gap: 8px;
+						align-items: center;
+						flex-wrap: wrap;
+						gap: 2px 6px;
+						overflow-wrap: anywhere;
 						.presence {
 							flex: none;
 							align-self: center;
@@ -489,7 +501,6 @@ export default defineComponent({
 					padding-left: 1em;
 					background-image: url('../../assets/background/table_cell.webp');
 					background-position: -10px 0px;
-					max-width: 4px;
 					text-align: right;
 				}
 				&.actions {

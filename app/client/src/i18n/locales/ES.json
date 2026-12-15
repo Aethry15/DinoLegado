@@ -5414,7 +5414,7 @@
 			}
 		},
 		"skully": {
-			"name": "Skully",
+			"name": "Calavery",
 			"dialog": {
 				"begin": "¡Oh, oh, oh, oh, oh, oh, oh! ¡¡Tu Dino parece estar muy mal!!",
 				"arg": "¡¡¿¿Un FANTASMAAA??!! ¡¡Aaaahh!! ¡¡¿Dónde?!! ¡¡¿Dónde??",
@@ -5425,13 +5425,13 @@
 				"do": "Hmm... ¡Eso es INDISCRETO! ¡Oh, oh, oh, oh! ..... ¡Pero te lo voy a contar de todos modos, una vez más, quién sabe! oh, oh..... Verás... ¡tengo un ENAMORADO! No lo parece, pero cuando era más joven tenía unas tibias espléndidas.",
 				"uhm": "¡Te lo cuento todo! ¡oh, oh, oh! Pero da igual, porque de todos modos tengo una buenadicción que hará que te olvides de mí enseguida.",
 				"bonne": "¡Sí, oh! ¡oh, oh, oh! Es como una maldición, pero mejor. Me protege una buenadicción para que la gente no tenga pesadillas y para alejar a los científicos. ¡Estarían encantados de estudiar cómo me alimento, oh, oh, oh! Ya ni siquiera vigilo mi colesterol. En fin: poco después de verme, la gente me olvida al instante.",
-				"next": "¡¡¡¿A que sí?!!! Así que, como no puedo alejarme de aquí, ¿cómo quieres que lo encuentre? ¡¡¡A mi QUERIDO Mouldeur!!!",
+				"next": "¡¡¡¿A que sí?!!! Así que, como no puedo alejarme de aquí, ¿cómo quieres que lo encuentre? ¡¡¡A mi QUERIDO Muldero!!!",
 				"nohelp": "De todos modos no puedes ayudarme... ¡oh, oh, oh! Ahora déjame sola, voy a pensar en él, y no olvides olvidarme...",
 				"forgot": "Por un instante te ha parecido que hablabas con alguien, pero no logras recordar los detalles...",
 				"help": "¿¿DE VEEERDAAAD?? ¡¡OH, OH, OH, OH, OH!! ¡¿¡Harías eso por mííí?!! Pero va a ser difícil para ti, ¡y en cada uno de nuestros encuentros no recordarás nada o casi nada! ¿¿¿De verdad estás seguro de que quieres ayudarme???",
-				"accept": "¡¡OH, OH, OH, OH, OH!! Entonces, ¡por favor, señor Maestro Dino! ¡Ayúdame a encontrar a Mouldeur y te recompensaré como es debido!",
-				"unlocked": "¡¡oh, oh, Oh, Oh, OH!! ¡Se ha levantado la buenadicción! ¡Ahora podrás ayudarme a encontrar a Mouldeur!",
-				"endBegin": "¡Gracias por lo que has hecho por nosotros! ¡Mouldeur y yo vivimos ahora nuestro amor en este magnífico lugar con vistas al mar! ¡Qué felicidad saber que está a mi lado cada día!",
+				"accept": "¡¡OH, OH, OH, OH, OH!! Entonces, ¡por favor, señor Maestro Dino! ¡Ayúdame a encontrar a Muldero y te recompensaré como es debido!",
+				"unlocked": "¡¡oh, oh, Oh, Oh, OH!! ¡Se ha levantado la buenadicción! ¡Ahora podrás ayudarme a encontrar a Muldero!",
+				"endBegin": "¡Gracias por lo que has hecho por nosotros! ¡Muldero y yo vivimos ahora nuestro amor en este magnífico lugar con vistas al mar! ¡Qué felicidad saber que está a mi lado cada día!",
 				"dinoz": "¡Oh, claro que sí! ¡Hiciste mucho! ¡Vuelve a verme cuando tengas más Dinos y te daré un regalo que te ayudará en tu búsqueda!",
 				"pda": "¡Oh, claro que sí! ¡Hiciste mucho! Toma, esto es para ti... te regalo este magnífico Planificador, que te ayudará a gestionar tus distintos Dinos en tu búsqueda. Se añadirá a tus objetos de colección, ¡así que cuídalo bien!",
 				"bye": "La espantosa esqueleta te ve marchar con aire decepcionado. Si te dieras la vuelta casi podrías verla llorar, pero sigues corriendo lo más lejos posible, y seguramente haces bien."
@@ -5449,7 +5449,7 @@
 				"bonne": "¡¿Una... buenadicción?!",
 				"reset": "No la creo...",
 				"next": "Eso es poco práctico...",
-				"nohelp": "¿Quién es Mouldeur?",
+				"nohelp": "¿Quién es Muldero?",
 				"help": "Podría ayudarla...",
 				"forgot": "...",
 				"question": "¡No voy a olvidar nada!",
@@ -5460,7 +5460,7 @@
 			}
 		},
 		"mouldeur": {
-			"name": "Mouldeur",
+			"name": "Muldero",
 			"dialog": {
 				"begin": "Hmm.... ¡Qué olor tan delicioso tienen estas Gambas al Napalm! ¡Me recuerdan a la cocina de mi pobre mujer!",
 				"you": "Exacto, ¡encantado! ¿Sabías que en estas ruinas se encuentran unos extraños círculos quemados? Llevo mucho tiempo estudiando estos fenómenos y he llegado a la conclusión de que hay dos explicaciones para estas extrañas marcas...",
@@ -5468,17 +5468,17 @@
 				"other": "¿Ah? ... ejem... La otra explicación me parece mucho menos plausible, pero según el vendedor de salchichas, serían restos de hogueras de los turistas que visitan las ruinas...",
 				"ok": "¡Mmm! ¡Qué ricas estas Gambas al Napalm! ¡Y pensar que nunca volveré a ver a mi encantadora mujer! Oh, cuánto nos queríamos... echo de menos los gritititos que soltaba cuando volvía de un aperitivo bien regado con mis colegas... Y pensar que seguro que ha muerto...",
 				"ok2": "¿Qué? Espero que estés de broma. ¡Todavía estoy en la flor de la vida! Mira qué huesos tan lisos: ¡ni una arruga! ¡Ja, ja, ja, ja, ja!",
-				"skully": "¿Qué? ¡¿Conoces a Skully?!",
+				"skully": "¿Qué? ¡¿Conoces a Calavery?!",
 				"exp": "............. ¡Gracias! ¡Eso significa que mi intuición no me engañaba y que hice bien en no buscar nunca otra mujer que la sustituyera! ¡Oooohh! ¡Gracias! ¡Mil gracias por ayudarnos!",
 				"end": "¡Claro que sí! ¡¡¡Es una auténtica hazaña!!! Acompáñame hasta mi mujer, te lo ruego: ¡¡estoy deseando poder mirarla a los ojos!!"
 			},
 			"choice": {
-				"you": "¿Es usted Mouldeur?",
+				"you": "¿Es usted Muldero?",
 				"explain": "Ah... ¿Y?",
 				"other": "¿Y la otra explicación?",
 				"ok": "...",
 				"ok2": "Pero... ¡usted también!",
-				"skully": "Skully también lo busca...",
+				"skully": "Calavery también lo busca...",
 				"exp": "(Contar toda la historia)",
 				"end": "De verdad, no es nada..."
 			}
@@ -5683,7 +5683,7 @@
 			}
 		},
 		"skullyQuest": {
-			"name": "Skully (búsqueda)",
+			"name": "Calavery (búsqueda)",
 			"choice": {
 				"ok": "...",
 				"star": "¿Ah?"
@@ -5691,7 +5691,7 @@
 			"dialog": {
 				"begin": "¡¡Oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh!! ¡¡¡Pero qué veo aquí!!! ¡¿No es un magnífico ejemplar de \"Capsicum annuum\"?! Qué color, qué olor, ¡es mag-ní-fi-co!",
 				"ok": "¡Te lo agradezco de verdad! ¡oh, oh, oh! A cambio de regalarme esta visión espléndida, te voy a dar una cosa que encontré buscando un hueso que había perdido. ¡Toma!",
-				"star": "¡Felicidades! ¡Gracias a Skully has recuperado la 5.ª estrella mágica! ¡Solo faltan dos!"
+				"star": "¡Felicidades! ¡Gracias a Calavery has recuperado la 5.ª estrella mágica! ¡Solo faltan dos!"
 			}
 		},
 		"baobobQuest": {
@@ -9324,12 +9324,12 @@
 				"end": "Ejem... ¡Esa vieja bruja ya verá! Bueno, esto es para ti",
 				"jacquelineDucraft": {
 					"name": "Jacqueline Ducraft",
-					"text": "¡Buenos días, jovencito! ¡Nioufniouf, mi caniche precioso, ha desaparecido! Lo había castigado porque hizo una travesura... ¡ohh... cómo me arrepieeeento! Rápido, encuéntralo, por favor. Estoy segura de que no pudo subir esas montañas con sus patitas, así que debe de haberse ido hacia el Sur.",
-					"text2": "¡¡¡Mi querido NioufNiouf!!! ¡Perdóname, tu maaaamá fue muy mala con su perrito bueno! Gracias, jovencito. ¡Vuelve cuanto antes a casa de ese viejo chiflado para recibir tu recompensa!"
+					"text": "¡Buenos días, jovencito! ¡Ghocu, mi caniche precioso, ha desaparecido! Lo había castigado porque hizo una travesura... ¡ohh... cómo me arrepieeeento! Rápido, encuéntralo, por favor. Estoy segura de que no pudo subir esas montañas con sus patitas, así que debe de haberse ido hacia el Sur.",
+					"text2": "¡¡¡Mi querido Ghocu!!! ¡Perdóname, tu maaaamá fue muy mala con su perrito bueno! Gracias, jovencito. ¡Vuelve cuanto antes a casa de ese viejo chiflado para recibir tu recompensa!"
 				},
 				"findNioufniouf": {
-					"name": "NioufNiouf",
-					"description": "¡Has encontrado a NioufNiouf! ¡Llévaselo rápido a su dueña!"
+					"name": "Ghocu",
+					"description": "¡Has encontrado a Ghocu! ¡Llévaselo rápido a su dueña!"
 				}
 			},
 			"kilgou": {
@@ -10128,25 +10128,25 @@
 		"skully": {
 			"skul1": {
 				"name": "Informaciones preliminares",
-				"begin": "A Mouldeur le alcanzó mi buenadicción: mientras nos hacíamos viejos juntos, de repente se olvidó de mí y se marchó lejos de aquí, ¡el muy granuja! Seguro que le dio noticias a su sobrino, el pequeño José... ¡Ve a verlo y mantenme al tanto!",
+				"begin": "A Muldero le alcanzó mi buenadicción: mientras nos hacíamos viejos juntos, de repente se olvidó de mí y se marchó lejos de aquí, ¡el muy granuja! Seguro que le dio noticias a su sobrino, el pequeño José... ¡Ve a verlo y mantenme al tanto!",
 				"papyJoe": {
 					"name": "Papy 'Pequeño' José",
-					"text": "¿El tío Mouldeur? Ay, ay, hace años que no oigo hablar de él... Si quieres saber más, ¡tráeme tres salchichas del Gran Todo Caliente!",
-					"text2": "¡Gracias! (ñam ñam) Lo único que sé es que el tío Mouldeur quería mucho a su mujer y le dejó un mensaje grabado en la Fuente de la Juventud."
+					"text": "¿El tío Muldero? Ay, ay, hace años que no oigo hablar de él... Si quieres saber más, ¡tráeme tres salchichas del Gran Todo Caliente!",
+					"text2": "¡Gracias! (ñam ñam) Lo único que sé es que el tío Muldero quería mucho a su mujer y le dejó un mensaje grabado en la Fuente de la Juventud."
 				},
 				"giveMerguez": "Dar 3 Salchichas",
 				"message": {
 					"name": "Leer el mensaje",
 					"description": "En uno de los muchos grabados de la Fuente de la Juventud se puede leer el siguiente mensaje: \"Te esperaré en el lugar donde nos conocimos\""
 				},
-				"end": "¡Gracias, me has traído una información muy valiosa! Mi querido Mouldeur no debe de andar muy lejos, ¡pronto estaremos juntos!"
+				"end": "¡Gracias, me has traído una información muy valiosa! Mi querido Muldero no debe de andar muy lejos, ¡pronto estaremos juntos!"
 			},
 			"skul2": {
-				"name": "Tras la pista de Mouldeur",
-				"begin": "\"Te esperaré en el lugar donde nos conocimos\" ¡Oh, oh, oh, oh! ¡Qué roooomántico, mi querido Mouldeur! ¡Espero que todavía me esté esperando allí! Rápido, ve a ese lugar magnífico con dulce olor a nenúfares donde nos conocimos, ¡y tráeme a mi amor!",
+				"name": "Tras la pista de Muldero",
+				"begin": "\"Te esperaré en el lugar donde nos conocimos\" ¡Oh, oh, oh, oh! ¡Qué roooomántico, mi querido Muldero! ¡Espero que todavía me esté esperando allí! Rápido, ve a ese lugar magnífico con dulce olor a nenúfares donde nos conocimos, ¡y tráeme a mi amor!",
 				"stuckTourist": {
 					"name": "Un Turista Atascado",
-					"text": "¡¡¡¡¡ESTOY HARTO de este Pantano de M......!!!!! Es la tercera vez que se nos atasca la autocaravana. ¡¡¡Qué idea más tonta venir a pasar las VACACIONES EN UN PANTANO!!! ¿Qué? ¿Que si he visto a un tal Mouldeur? ¡Ah, sí! Se fue a una reunión de la Asociación de Anguilloz Anónimas. Ten cuidado si vas, que son de las susceptibles..."
+					"text": "¡¡¡¡¡ESTOY HARTO de este Pantano de M......!!!!! Es la tercera vez que se nos atasca la autocaravana. ¡¡¡Qué idea más tonta venir a pasar las VACACIONES EN UN PANTANO!!! ¿Qué? ¿Que si he visto a un tal Muldero? ¡Ah, sí! Se fue a una reunión de la Asociación de Anguilloz Anónimas. Ten cuidado si vas, que son de las susceptibles..."
 				},
 				"aaa": {
 					"name": "Reunión de las A.A.A.",
@@ -10155,23 +10155,23 @@
 				},
 				"fisherman": {
 					"name": "Pescador",
-					"text": "Aquí pican bien: los peces vienen a ver a los monjes que levitan... ¿Un tipo llamado Mouldeur? Lo conozco bien: se fue a pescar a la bahía de las Pirantas. Cuidado, chaval, que esos bichos muerden...",
-					"text2": "¿Mouldeur? Dijo que volvía al Pantano a esperar a su mujer... Pobre hombre, hace años que no la ve... Aunque, si yo fuera él, estaría más bien contento..."
+					"text": "Aquí pican bien: los peces vienen a ver a los monjes que levitan... ¿Un tipo llamado Muldero? Lo conozco bien: se fue a pescar a la bahía de las Pirantas. Cuidado, chaval, que esos bichos muerden...",
+					"text2": "¿Muldero? Dijo que volvía al Pantano a esperar a su mujer... Pobre hombre, hace años que no la ve... Aunque, si yo fuera él, estaría más bien contento..."
 				},
 				"piranhozBay": {
 					"name": "Bahía de las Pirantas",
 					"begin": "Apenas entras en la bahía, muchas Pirantas se lanzan a mordisquearte... ¿¿¿A quién se le ocurre venir a pescar aquí???",
-					"win": "Una vez vencidas las Pirantas, miras a tu alrededor. Si Mouldeur vino a pescar aquí, ya se ha ido..."
+					"win": "Una vez vencidas las Pirantas, miras a tu alrededor. Si Muldero vino a pescar aquí, ya se ha ido..."
 				},
 				"swampSign": {
 					"name": "Cartel Indicador",
-					"description": "Parece que hace poco alguien puso un cartel junto a un lecho de nenúfares. Se puede leer el siguiente mensaje: \"Harto de los mosquitos. Búscame donde te declaré mi amor. Mouldeur.\""
+					"description": "Parece que hace poco alguien puso un cartel junto a un lecho de nenúfares. Se puede leer el siguiente mensaje: \"Harto de los mosquitos. Búscame donde te declaré mi amor. Muldero.\""
 				},
-				"end": "¡Ooohh, oh, oh, oh, oh! ¡Mouldeur querido! ¡Te siento más cerca que nunca!"
+				"end": "¡Ooohh, oh, oh, oh, oh! ¡Muldero querido! ¡Te siento más cerca que nunca!"
 			},
 			"skul3": {
 				"name": "Señorita Bao",
-				"begin": "¡Oh, oh, oh! He pensado en algo... problemático. Aunque encuentre a Mouldeur, volverá a olvidar nuestro reencuentro y se irá a esperarme a algún otro sitio. Tienes que encontrar sin falta una solución a este problema antes de ir a ver a Mouldeur. Ve a buscar a la querida Señorita Bao: ¡seguro que ella tiene una solución!",
+				"begin": "¡Oh, oh, oh! He pensado en algo... problemático. Aunque encuentre a Muldero, volverá a olvidar nuestro reencuentro y se irá a esperarme a algún otro sitio. Tienes que encontrar sin falta una solución a este problema antes de ir a ver a Muldero. Ve a buscar a la querida Señorita Bao: ¡seguro que ella tiene una solución!",
 				"baoBob": {
 					"name": "¿¿¿Señorita Bao???",
 					"text": "¿¿¿Qué??? ¿¿Señorita Bao?? Pero bueno... ¿por quién me tomas? .......... Si buscas a mi hermana, ahora mismo está con el nieto del ArchiDorogon: \"el Venerable\", como le gusta que lo llamen ahora... Por cierto, si algún día su padre se entera, lo va a pasar fatal..."
@@ -10184,18 +10184,18 @@
 					"name": "Bao Babe",
 					"text": "¿Buscas mi consejo? Mira, primero tengo que terminar mi partida de damas con el nieto del ArchiDorogon. Su abuelo me hizo prometer que vendría a hacerle compañía de vez en cuando... ¿Qué tal si vas a cazar unos cuantos goblins mientras termino?",
 					"text2": "¡Listo! ¡He terminado! ¡Le he dado una paliza, ji, ji, ji! Me encaaanta hacerlo enfadar: ¡es tan mono cuando le empieza a salir vapor por la nariz! ¿Pero querías pedirme un consejo?",
-					"text3": ".......... ¿Oh? ¿De verdad? ..... La solución a este tipo de buenadicción es muy sencilla: basta con que alguien lleve siempre encima una parte de Skully para no olvidar nada... ¡Hasta pronto, jovencito!"
+					"text3": ".......... ¿Oh? ¿De verdad? ..... La solución a este tipo de buenadicción es muy sencilla: basta con que alguien lleve siempre encima una parte de Calavery para no olvidar nada... ¡Hasta pronto, jovencito!"
 				},
 				"goblinKill": "Goblins",
-				"end": "¡Oh, oh, oh, oh, oh! ¡Qué buena solución para mi buenadicción! Toma, coge esto: así ya no olvidarás ni el camino al Cementerio ni a tu querida Skully, ¡oh, oh, oh!"
+				"end": "¡Oh, oh, oh, oh, oh! ¡Qué buena solución para mi buenadicción! Toma, coge esto: así ya no olvidarás ni el camino al Cementerio ni a tu querida Calavery, ¡oh, oh, oh!"
 			},
 			"skul4": {
 				"name": "Los turistas que molestan",
-				"begin": "\"Búscame donde te declaré mi amor\" ¡Oh, oh, oh, oh! ¡Mi Mouldeur tiene de verdad un corazón de oooro! Nunca olvidaré aquel lugar delicioso al que nos llevó cuando nuestros huesos todavía eran jóvenes... ¡Y aquel momento en que me tendió una salchicha bien asada y me pidió matrimonio!",
+				"begin": "\"Búscame donde te declaré mi amor\" ¡Oh, oh, oh, oh! ¡Mi Muldero tiene de verdad un corazón de oooro! Nunca olvidaré aquel lugar delicioso al que nos llevó cuando nuestros huesos todavía eran jóvenes... ¡Y aquel momento en que me tendió una salchicha bien asada y me pidió matrimonio!",
 				"merguezSeller": {
 					"name": "Vendedor de Salchichas",
 					"text": "¿Un cliente raro? Sí, vi a un tipo flacucho que vino a comer soltando grandes suspiros... Se fue a pasear por las ruinas. Ten cuidado, ahora mismo tenemos turistas un poco... especiales.",
-					"text2": "¿Has salvado a Jean-Claude? ¡¡Ah!! Muchas gracias. Esos bandidos de las estepas estaban frenando de verdad el turismo de masas en estas ruinas. ¡No sé cómo agradecértelo! .... ¿Mouldeur? Prometió volver si le preparaba gambas al Napalm, pero no conozco la receta..."
+					"text2": "¿Has salvado a Jean-Claude? ¡¡Ah!! Muchas gracias. Esos bandidos de las estepas estaban frenando de verdad el turismo de masas en estas ruinas. ¡No sé cómo agradecértelo! .... ¿Muldero? Prometió volver si le preparaba gambas al Napalm, pero no conozco la receta..."
 				},
 				"visitRuins": {
 					"name": "Visitar las Ruinas",
@@ -10213,9 +10213,9 @@
 				},
 				"freedMan": {
 					"name": "Hombre Liberado",
-					"text": "¡¡Gggra ggraaaciaaas!! ¡Tetete he pasado mumumuy mamal mimiedo, ¿sasabes?! ¿¿Mouldeur?? Nonono, me llallamo Jean-Claude... ¡Soy amiamigo del vendedor dede salchichas! ¡Gragracias en todo caso por tu ayuda!"
+					"text": "¡¡Gggra ggraaaciaaas!! ¡Tetete he pasado mumumuy mamal mimiedo, ¿sasabes?! ¿¿Muldero?? Nonono, me llallamo Jean-Claude... ¡Soy amiamigo del vendedor dede salchichas! ¡Gragracias en todo caso por tu ayuda!"
 				},
-				"end": "¡Oh, oh, oh! Mouldeur no está muy lejos. ¡Muchas gracias por tu ayuda, mi joven amigo!"
+				"end": "¡Oh, oh, oh! Muldero no está muy lejos. ¡Muchas gracias por tu ayuda, mi joven amigo!"
 			},
 			"skul5": {
 				"name": "Gambas al Napalm",
@@ -10242,14 +10242,14 @@
 					"begin": "¡Kwwiiiiiiik!",
 					"win": "Has capturado un Korgon bien gordo... ¡esperemos que no fuera la cena de nadie!"
 				},
-				"end": "¡Gracias por tu ayuda! ¡Oh, oh, oh! ¡Pronto me reencontraré con mi tierno Mouldeur!"
+				"end": "¡Gracias por tu ayuda! ¡Oh, oh, oh! ¡Pronto me reencontraré con mi tierno Muldero!"
 			},
 			"skuend": {
 				"name": "El reencuentro",
-				"begin": "Tu misión está llegando a su fin... Lleva este plato de gambas al Napalm a mi querido Mouldeur. ¡Reconocerá mi cocina y volverá conmigo! ¡Oh, oh, oh!",
-				"merguezSeller": "¡¡Ooooohh!! ¿¡Así que estas son las famosas gambas al Napalm!? A ver.... hmm.... le falta un poco de grasa, pero está riquísimo. Seguro que Mouldeur no tardará en aparecer... ¡Pero mira quién está aquí!",
-				"lock": "Hablar con Mouldeur",
-				"end": "¡OOooooooh! ¡Oh! ¡Oh, oh, oh! ¡¡¡Mouldeur ha vuelto!!! ¡¡Muchas gracias!!"
+				"begin": "Tu misión está llegando a su fin... Lleva este plato de gambas al Napalm a mi querido Muldero. ¡Reconocerá mi cocina y volverá conmigo! ¡Oh, oh, oh!",
+				"merguezSeller": "¡¡Ooooohh!! ¿¡Así que estas son las famosas gambas al Napalm!? A ver.... hmm.... le falta un poco de grasa, pero está riquísimo. Seguro que Muldero no tardará en aparecer... ¡Pero mira quién está aquí!",
+				"lock": "Hablar con Muldero",
+				"end": "¡OOooooooh! ¡Oh! ¡Oh, oh, oh! ¡¡¡Muldero ha vuelto!!! ¡¡Muchas gracias!!"
 			}
 		},
 		"madameX": {
