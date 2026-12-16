@@ -1,5 +1,6 @@
 import { raceList } from '../dinoz/raceList.js';
 import { RaceEnum } from '../enums/Race.js';
+import type { Skill } from '../skills/skillList.js';
 
 /** Ranks of the eggs won in the Clan Championship, from the most common to the rarest. */
 export const CLAN_EGG_RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] as const;
@@ -35,22 +36,22 @@ export const CLAN_EGG_ITEM_IDS: Readonly<Record<ClanEggRank, number>> = {
 };
 
 /**
- * Extra life points of a Dinoz hatched from a rank egg. They are part of its maximum life for good
- * (a reincarnation keeps them), so the Dinoz also looks a little bigger in fights, which scale it by
- * its maximum life.
+ * Extra life points of a Dinoz hatched from a rank egg: +50 whatever the rank. They are part of its
+ * maximum life for good (a reincarnation keeps them), so the Dinoz also looks a little bigger in fights,
+ * which scale it by its maximum life. The Dinoz hatched before this rule got 20 to 150 points by rank;
+ * the migration `clan_egg_life_bonus_50` brought them to +50.
  */
 export const CLAN_EGG_LIFE_BONUS: Readonly<Record<ClanEggRank, number>> = {
-	F: 20,
-	E: 20,
-	D: 20,
-	C: 20,
-	B: 30,
+	F: 50,
+	E: 50,
+	D: 50,
+	C: 50,
+	B: 50,
 	A: 50,
-	S: 100,
-	SS: 100,
-	SSS: 150
+	S: 50,
+	SS: 50,
+	SSS: 50
 };
-
 /**
  * The rank abilities a Dinoz hatched from an egg of each rank has, each named after the rank that
  * brings it: SSS gathers those of SS, A and B. They show in the badge next to its name and among its
@@ -70,6 +71,30 @@ export const CLAN_EGG_RANK_PERKS: Readonly<Record<ClanEggRank, readonly ClanEggR
 
 /** Ranks S and above only hatch demon Dinoz. */
 export const CLAN_EGG_DEMON_RANKS: readonly ClanEggRank[] = ['S', 'SS', 'SSS'];
+
+/** The ordinary race behind each demon race. */
+const DEMON_BASE_RACE: Partial<Record<RaceEnum, RaceEnum>> = {
+	[RaceEnum.MOUEFFE_DEMON]: RaceEnum.MOUEFFE,
+	[RaceEnum.PIGMOU_DEMON]: RaceEnum.PIGMOU,
+	[RaceEnum.WINKS_DEMON]: RaceEnum.WINKS,
+	[RaceEnum.PLANAILLE_DEMON]: RaceEnum.PLANAILLE,
+	[RaceEnum.GORILLOZ_DEMON]: RaceEnum.GORILLOZ,
+	[RaceEnum.WANWAN_DEMON]: RaceEnum.WANWAN,
+	[RaceEnum.KABUKI_DEMON]: RaceEnum.KABUKI
+};
+
+/**
+ * A demon of rank S, SS or SSS keeps the innate skills of its ordinary race too, as a Dinoz that became
+ * a demon would: the Pigmou's Charge Cornue next to the Charge Pigmou, the Winks's Coque next to the
+ * Dur à cuire (the demon Kabuki already has Insaisissable). Returns the ones its demon race lacks.
+ */
+export function clanEggBaseRaceSkills(rank: unknown, raceId: RaceEnum): Skill[] {
+	if (!isClanEggRank(rank) || !CLAN_EGG_DEMON_RANKS.includes(rank)) return [];
+	const base = DEMON_BASE_RACE[raceId];
+	if (base === undefined) return [];
+	const own = raceList[raceId].skillId ?? [];
+	return (raceList[base].skillId ?? []).filter(skill => !own.includes(skill));
+}
 
 /**
  * Colour palettes of the Dinoz of ranks S and above, three variants each, written at the 14th character

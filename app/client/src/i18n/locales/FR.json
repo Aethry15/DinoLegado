@@ -82,6 +82,7 @@
 		"boardTab": "Plateau de bataille",
 		"placeOnly": "La bataille a lieu à {place}.",
 		"slotsShort": "Places libres : {left} sur {max}",
+		"rankedUsed": "Dinoz de rang du clan : {used} sur {max}",
 		"replay": "Voir le replay",
 		"noEventsYet": "Aucune action enregistrée pour le moment.",
 		"replayStart": "Début de la bataille",
@@ -116,7 +117,8 @@
 			"fallen": "Tombé",
 			"busy": "Occupé",
 			"elsewhere": "Ailleurs",
-			"level": "Niveau > 25"
+			"level": "Niveau > 25",
+			"rankLimit": "Quota de rang atteint"
 		},
 		"owner": "Maître : {name}",
 		"level": "Niveau {level}",
@@ -138,7 +140,8 @@
 			"fallen": "Tombé dans cette bataille, il ne peut pas revenir",
 			"busy": "Indisponible",
 			"elsewhere": "N’est pas à {place}",
-			"level": "Dépasse le niveau {level} du championnat"
+			"level": "Dépasse le niveau {level} du championnat",
+			"rankLimit": "Votre clan a déjà utilisé ses {max} Dinoz de rang dans cette bataille"
 		},
 		"spectator": "Vous regardez cette bataille en spectateur.",
 		"fights": "Combats récents",
@@ -1348,6 +1351,7 @@
 			"membershipLocked": "Pendant les phases finales du Championnat des Clans, personne ne peut rejoindre, quitter ou être exclu d’un clan inscrit, et il ne peut pas être supprimé.",
 			"playerLimit": "Vous avez déjà le nombre maximum de Dinoz sur le plateau.",
 			"clanLimit": "Votre clan a déjà le nombre maximum de Dinoz sur le plateau.",
+			"rankLimit": "Votre clan a déjà utilisé ses {max} Dinoz de rang dans cette bataille.",
 			"entryFull": "La première colonne de votre clan est pleine.",
 			"notOnBoard": "Ce Dinoz n’est pas sur le plateau.",
 			"leaveFromEntry": "Un Dinoz ne peut se retirer que depuis la première colonne de son clan.",

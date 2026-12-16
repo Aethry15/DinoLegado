@@ -1,5 +1,9 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
-import { clanEggLifeBonus, clanEggLook, drawClanEggRace } from '@dinorpg/core/models/clan/clanEgg.js';
+import {
+	clanEggBaseRaceSkills,
+	clanEggLifeBonus,
+	clanEggLook,
+	drawClanEggRace
+} from '@dinorpg/core/models/clan/clanEgg.js';
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
@@ -27,6 +31,7 @@ import {
 	User,
 	UserItems
 } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import gameConfig from '../../config/game.config.js';
 import { addMultipleSkillToDinoz } from '../../Dinoz/Controller/addMultipleSkill.controller.js';
 import { addSkillToDinoz } from '../../Dinoz/Controller/addSkillToDinoz.controller.js';
@@ -366,10 +371,11 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 	const skillsToAdd: SkillDetails[] = Object.values(skillList).filter(
 		skill => skill.raceId?.some(raceId => raceId === raceList[race].raceId) && skill.isBaseSkill
 	);
-	await addMultipleSkillToDinoz(
-		dinozCreated.id,
-		skillsToAdd.map(skill => skill.id)
-	);
+	// A demon of rank S, SS or SSS also keeps the innate skills of its ordinary race.
+	const baseRaceSkills = clanEggBaseRaceSkills(rank, race);
+	await addMultipleSkillToDinoz(dinozCreated.id, [
+		...new Set([...skillsToAdd.map(skill => skill.id), ...baseRaceSkills])
+	]);
 	await updateDinozCount(authed.id, 1);
 	await updatePoints(authed.id, 1);
 	const newDinoz: UserForDinozFiche = {

@@ -42,6 +42,7 @@
 		"boardTab": "Tablero de batalla",
 		"placeOnly": "La batalla se libra en {place}.",
 		"slotsShort": "Plazas libres: {left} de {max}",
+		"rankedUsed": "Dinos de rango del clan: {used} de {max}",
 		"replay": "Ver repetición",
 		"noEventsYet": "Todavía no hay acciones registradas.",
 		"replayStart": "Comienzo de la batalla",
@@ -76,7 +77,8 @@
 			"fallen": "Caído",
 			"busy": "Ocupado",
 			"elsewhere": "En otro lugar",
-			"level": "Nivel > 25"
+			"level": "Nivel > 25",
+			"rankLimit": "Cupo de rango lleno"
 		},
 		"owner": "Maestro: {name}",
 		"level": "Nivel {level}",
@@ -98,7 +100,8 @@
 			"fallen": "Cayó en esta batalla y no puede volver",
 			"busy": "No está disponible",
 			"elsewhere": "No está en {place}",
-			"level": "Supera el nivel {level} del campeonato"
+			"level": "Supera el nivel {level} del campeonato",
+			"rankLimit": "Tu clan ya usó sus {max} Dinos de rango en esta batalla"
 		},
 		"spectator": "Ves esta batalla como espectador.",
 		"fights": "Combates recientes",
@@ -1344,6 +1347,7 @@
 			"membershipLocked": "Durante las fases finales del Campeonato de Clanes nadie puede entrar, salir ni ser expulsado de un clan inscrito, ni se puede borrar.",
 			"playerLimit": "Ya tienes el máximo de Dinos en el tablero.",
 			"clanLimit": "Tu clan ya tiene el máximo de Dinos en el tablero.",
+			"rankLimit": "Tu clan ya usó sus {max} Dinos de rango en esta batalla.",
 			"entryFull": "La primera columna de tu clan está llena.",
 			"notOnBoard": "Ese Dino no está en el tablero.",
 			"leaveFromEntry": "Un Dino solo puede retirarse desde la primera columna de su clan.",

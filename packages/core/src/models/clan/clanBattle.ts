@@ -15,6 +15,11 @@ export const CLAN_BATTLE_ENTRY_MOVES = 3;
 export const CLAN_BATTLE_MAX_MOVES = 12;
 export const CLAN_BATTLE_MAX_DINOZ_PER_PLAYER = 3;
 export const CLAN_BATTLE_MAX_DINOZ_PER_CLAN = 45;
+/**
+ * Dinoz hatched from a rank egg a clan may bring onto the board over the whole battle: those that
+ * left or fell still count, and one coming back takes no new place.
+ */
+export const CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN = 4;
 /** Highest level a Dinoz may have to enter a Clan Championship battle. */
 export const CLAN_CHAMPIONSHIP_MAX_DINOZ_LEVEL = 25;
 export const CLAN_BATTLE_WIN_POINTS = 3;
@@ -323,7 +328,7 @@ export interface ClanBattleCandidate {
 	maxLife: number;
 	clanEggRank?: ClanEggRank;
 	/** Why this Dinoz cannot enter right now, if it cannot. */
-	blocked?: 'lateJoin' | 'dead' | 'fallen' | 'busy' | 'elsewhere' | 'level';
+	blocked?: 'lateJoin' | 'dead' | 'fallen' | 'busy' | 'elsewhere' | 'level' | 'rankLimit';
 }
 
 /** Life points one Dinoz lost in a fight, and the cell where it stood. */
@@ -367,6 +372,8 @@ export interface ClanBattleView {
 		side: ClanBattleSide | null;
 		candidates: ClanBattleCandidate[];
 		slotsLeft: number;
+		/** Rank-egg Dinoz the viewer's clan has brought onto the board in this battle (at most 4). */
+		rankedUsed: number;
 		/** Highest level a Dinoz may have to enter, in a championship battle; `null` otherwise. */
 		maxLevel: number | null;
 		/** Rank of the egg the viewer won when this championship battle ended, if any. */

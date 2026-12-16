@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	CLAN_EGG_ITEM_IDS,
+	CLAN_EGG_LIFE_BONUS,
 	CLAN_EGG_RANK_WEIGHTS,
 	CLAN_EGG_RANKS,
+	clanEggBaseRaceSkills,
 	clanEggFightPerks,
 	clanEggImmobilizeTurns,
 	clanEggRaces,
@@ -15,7 +17,9 @@ import {
 } from '../../src/models/clan/clanEgg.js';
 import { raceList } from '../../src/models/dinoz/raceList.js';
 import { ItemEffect } from '../../src/models/enums/ItemEffect.js';
+import { RaceEnum } from '../../src/models/enums/Race.js';
 import { itemList } from '../../src/models/items/itemList.js';
+import { Skill } from '../../src/models/skills/skillList.js';
 
 describe('clan championship eggs', () => {
 	it('rank weights add up to 100 %', () => {
@@ -148,5 +152,42 @@ describe('look and abilities of rank eggs', () => {
 		const { CLAN_EGG_RANK_PERKS } = await import('../../src/models/clan/clanEgg.js');
 		expect(CLAN_EGG_RANK_PERKS.F).toEqual(['F']);
 		expect(CLAN_EGG_RANK_PERKS.SSS).toEqual(['SS', 'A', 'B']);
+	});
+});
+
+describe('rank egg life and demon skills', () => {
+	it('gives +50 life whatever the rank', () => {
+		for (const rank of CLAN_EGG_RANKS) expect(CLAN_EGG_LIFE_BONUS[rank]).toBe(50);
+	});
+
+	it('lets an S, SS or SSS demon keep the innate skill of its ordinary race', () => {
+		for (const rank of ['S', 'SS', 'SSS'] as const) {
+			expect(clanEggBaseRaceSkills(rank, RaceEnum.PIGMOU_DEMON)).toEqual([Skill.CHARGE_CORNUE]);
+			expect(clanEggBaseRaceSkills(rank, RaceEnum.WINKS_DEMON)).toEqual([Skill.COQUE]);
+			// The demon Kabuki already has Insaisissable; the other ordinary races have no innate skill.
+			expect(clanEggBaseRaceSkills(rank, RaceEnum.KABUKI_DEMON)).toEqual([]);
+			for (const race of [
+				RaceEnum.MOUEFFE_DEMON,
+				RaceEnum.PLANAILLE_DEMON,
+				RaceEnum.GORILLOZ_DEMON,
+				RaceEnum.WANWAN_DEMON
+			]) {
+				expect(clanEggBaseRaceSkills(rank, race)).toEqual([]);
+			}
+		}
+		// Every demon an S egg can hatch ends up with its ordinary race's innate skills.
+		for (const race of clanEggRaces('S')) {
+			const skills = [...(raceList[race].skillId ?? []), ...clanEggBaseRaceSkills('S', race)];
+			const base = Object.values(raceList).find(
+				other => !other.isDemon && other.name === raceList[race].name.replace(/_?demon$/i, '')
+			);
+			for (const skill of base?.skillId ?? []) expect(skills).toContain(skill);
+		}
+	});
+
+	it('adds nothing below rank S or to an ordinary race', () => {
+		expect(clanEggBaseRaceSkills('A', RaceEnum.PIGMOU_DEMON)).toEqual([]);
+		expect(clanEggBaseRaceSkills(null, RaceEnum.PIGMOU_DEMON)).toEqual([]);
+		expect(clanEggBaseRaceSkills('SSS', RaceEnum.PIGMOU)).toEqual([]);
 	});
 });
