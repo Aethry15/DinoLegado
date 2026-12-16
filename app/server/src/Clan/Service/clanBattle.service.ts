@@ -558,13 +558,14 @@ export async function assertNotInClanBattle(dinozIds: number[], db: Pick<Tx, 'cl
 }
 
 /**
- * A Dinoz that entered a championship battle cannot level up until that battle is over, even if it
- * withdrew or fell meanwhile: the level cap must hold for the whole battle.
+ * A Dinoz on the board of a championship battle cannot level up. Once it withdraws it may level up
+ * again; if that takes it past the level cap, joining refuses it, so the cap still holds on the board.
  */
 export async function isInChampionshipBattle(dinozId: number, db: Pick<Tx, 'clanBattleDinoz'> = prisma) {
 	const engaged = await db.clanBattleDinoz.findFirst({
 		where: {
 			dinozId,
+			state: 'active',
 			battle: { finishedAt: null, endAt: { gt: new Date() }, championshipMatch: { isNot: null } }
 		},
 		select: { id: true }

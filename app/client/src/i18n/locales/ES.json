@@ -1336,7 +1336,7 @@
 			"lateJoin": "Te uniste al clan cuando la batalla ya había empezado. Podrás participar en la siguiente.",
 			"fallen": "Este Dino cayó en la batalla y no puede volver a entrar.",
 			"level": "En el campeonato solo pueden luchar Dinos de nivel {level} o menos.",
-			"noLevelUp": "Este Dino no puede subir de nivel hasta que termine su batalla del campeonato.",
+			"noLevelUp": "Este Dino no puede subir de nivel mientras esté en el tablero del campeonato.",
 			"membershipLocked": "Durante las fases finales del Campeonato de Clanes nadie puede entrar, salir ni ser expulsado de un clan inscrito, ni se puede borrar.",
 			"playerLimit": "Ya tienes el máximo de Dinos en el tablero.",
 			"clanLimit": "Tu clan ya tiene el máximo de Dinos en el tablero.",
