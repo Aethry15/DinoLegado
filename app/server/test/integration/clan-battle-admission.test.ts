@@ -1,11 +1,12 @@
-import { beforeEach, it, expect } from 'vitest';
+import { beforeEach, expect, it } from 'vitest';
+
+import { getClanBattle, joinClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
+import { assertClanMembershipOpen } from '../../src/Clan/Service/clanChampionship.service.js';
+import { getActiveGameEvents, isEventEndingInDays } from '../../src/GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { getActiveGameEvents, isEventEndingInDays } from '../../src/GameEvent/Service/gameEvent.service.js';
-import { assertClanMembershipOpen } from '../../src/Clan/Service/clanChampionship.service.js';
-import { getClanBattle, openClanBattle, joinClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
+import { createTestUser } from '../helpers/factories/user.factory.js';
 
 beforeEach(async () => {
 	await cleanDatabase();
@@ -69,4 +70,36 @@ it.each(['late', 'before', 'outside', 'exact'])('checks membership at battle sta
 	await assertClanMembershipOpen([clanId]);
 	await prisma.clanChampionship.update({ where: { id: championshipId }, data: { phase: 'finals' } });
 	await expect(assertClanMembershipOpen([clanId])).rejects.toThrow('clanBattle.membershipLocked');
+});
+it('keeps the board secret until the battle starts, showing only the clans', async () => {
+	const a = await createTestUser(),
+		b = await createTestUser();
+	const left = await prisma.clan.create({ data: { name: 'Alpha', leaderId: a.id, langs: [] } });
+	const right = await prisma.clan.create({ data: { name: 'Bravo', leaderId: b.id, langs: [] } });
+	await prisma.user.update({ where: { id: a.id }, data: { clanId: left.id } });
+	const battle = await openClanBattle(prisma, left.id, right.id, new Date(Date.now() + 24 * 3600 * 1000));
+	const stored = await prisma.clanBattle.findUniqueOrThrow({ where: { id: battle.id }, select: { obstacles: true } });
+	expect((stored.obstacles as unknown[]).length).toBeGreaterThan(0);
+	const look = async () => {
+		let view: any;
+		const req = { params: { battleId: battle.id }, user: { id: a.id } } as unknown as Parameters<
+			typeof getClanBattle
+		>[0];
+		const reply = {
+			header: () => undefined,
+			send: (v: unknown) => {
+				view = v;
+			}
+		} as unknown as Parameters<typeof getClanBattle>[1];
+		await getClanBattle(req, reply);
+		return view;
+	};
+	const waiting = await look();
+	expect(waiting.status).toBe('scheduled');
+	expect(waiting.obstacles).toEqual([]);
+	expect([waiting.left.name, waiting.right.name]).toEqual(['Alpha', 'Bravo']);
+	await prisma.clanBattle.update({ where: { id: battle.id }, data: { startAt: new Date(Date.now() - 1000) } });
+	const started = await look();
+	expect(started.status).toBe('active');
+	expect(started.obstacles).toEqual(stored.obstacles);
 });

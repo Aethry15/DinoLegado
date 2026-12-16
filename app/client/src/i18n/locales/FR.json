@@ -29,6 +29,10 @@
 			"finished": "Terminée"
 		},
 		"startsIn": "La bataille commence dans {time}",
+		"versus": "contre",
+		"yourRival": "Votre adversaire : {name}",
+		"facing": "{left} contre {right}",
+		"boardAtStart": "Le plateau apparaîtra au début de la bataille.",
 		"finished": "Bataille terminée",
 		"nextCount": "Prochain décompte dans {time}",
 		"linePoints": "Points par décompte : {left} - {right}",
