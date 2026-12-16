@@ -2,6 +2,7 @@ import { CLAN_EGG_RANKS, type ClanEggRank } from '@dinorpg/core/models/clan/clan
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
+import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it } from 'vitest';
 
 import { calculateFightBetweenPlayers } from '../../src/Fight/Service/fight.service.js';
@@ -59,7 +60,8 @@ describe('Clan Championship egg ranks in fights', () => {
 		expect(compared).toBeGreaterThan(5);
 		// The once-per-fight revive of rank A works in an ordinary fight as well.
 		const revived = seeds.some(
-			seed => fight(STANDARD_PVP_RULES, [dinoz(1, 'A', 30)], [dinoz(2), dinoz(3)], seed).attackers[0].clanPerksUsed?.revive
+			seed =>
+				fight(STANDARD_PVP_RULES, [dinoz(1, 'A', 30)], [dinoz(2), dinoz(3)], seed).attackers[0].clanPerksUsed?.revive
 		);
 		expect(revived).toBe(true);
 	});
@@ -94,7 +96,10 @@ describe('Clan Championship egg ranks in fights', () => {
 
 	it('D, C and S trigger now and then', () => {
 		const count = (rank: ClanEggRank, test: (steps: FightStep[]) => number) =>
-			seeds.reduce((sum, seed) => sum + test(fight(CLAN_BATTLE_RULES, [dinoz(1, rank)], [dinoz(2), dinoz(3)], seed).steps), 0);
+			seeds.reduce(
+				(sum, seed) => sum + test(fight(CLAN_BATTLE_RULES, [dinoz(1, rank)], [dinoz(2), dinoz(3)], seed).steps),
+				0
+			);
 		expect(count('D', steps => auras(steps, 1, '0xFF7A1A'))).toBeGreaterThan(0);
 		expect(count('C', steps => auras(steps, 1, '0xD0243C'))).toBeGreaterThan(0);
 		expect(
@@ -102,6 +107,29 @@ describe('Clan Championship egg ranks in fights', () => {
 		).toBeGreaterThan(0);
 		// Without the rank, never
 		expect(count('F', steps => auras(steps, 1, '0xFF7A1A') + auras(steps, 1, '0xD0243C'))).toBe(0);
+	});
+
+	it('S can also immobilize with a counter', () => {
+		let fromCounters = 0;
+		for (const seed of Array.from({ length: 300 }, (_, i) => `clan-egg-counter-${i}`)) {
+			// Vendetta raises its counter chance to 20 %: the fixtures do not counter otherwise.
+			const countering = { ...dinoz(1, 'S'), skills: [{ skillId: Skill.VENDETTA }] };
+			const steps = fight(CLAN_BATTLE_RULES, [countering], [dinoz(2)], seed).steps;
+			let fromCounter = false;
+			for (const step of steps) {
+				if (step.action === 'counter') fromCounter = step.fighter.id === 1;
+				else if (step.action === 'newTurn') fromCounter = false;
+				else if (
+					fromCounter &&
+					step.action === 'addStatus' &&
+					step.status === FightStatus.STUNNED &&
+					step.fighter.id === 2
+				) {
+					fromCounters++;
+				}
+			}
+		}
+		expect(fromCounters).toBeGreaterThan(0);
 	});
 
 	it('A comes back once per war', () => {

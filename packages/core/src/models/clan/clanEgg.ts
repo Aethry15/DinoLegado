@@ -140,29 +140,29 @@ export function drawClanEggRace(rank: ClanEggRank, random: () => number = Math.r
  * are once per fight, and once per war in clan battles, which keep track of what was spent.
  *
  *   F   each hit it takes deals 1 less damage
- *   E   every heal it receives is 20 % stronger
+ *   E   every heal it receives is 15 % stronger
  *   D   15 % chance that its basic attack also hits every other opponent (counters too, not the
  *       extra blows of a multi-hit)
  *   C   15 % chance, on each hit that lands, to steal 20 % of the damage: 15 % heals
  *       itself, the other 5 % is shared among its living teammates
  *   B   during its first 4 turns it cannot lose turns, be poisoned, slowed or drained of energy
  *   A   once per war (once per fight elsewhere), on reaching 0 HP it comes back with half its life, at most 150 HP
- *   S   15 % chance, on each hit that lands, to immobilize a random opposing Dinoz for 3
- *       turns (2 if that Dinoz is guarded like rank B)
+ *   S   15 % chance, on each hit that lands (counters included), to immobilize a random opposing
+ *       Dinoz for 1 turn (none while the guard of rank B still holds)
  *   SS  once per war (once per fight elsewhere), on falling to half its life 5 korgons arrive: each one takes a hit aimed at
  *       it, and it heals 5 % of that hit
  *   SSS the gains of SS, A and B together
  */
 export const CLAN_EGG_ARMOR = 1;
-export const CLAN_EGG_HEAL_BONUS = 0.2;
+export const CLAN_EGG_HEAL_BONUS = 0.15;
 export const CLAN_EGG_SPLASH_CHANCE = 0.15;
 export const CLAN_EGG_LIFE_STEAL_CHANCE = 0.15;
 export const CLAN_EGG_LIFE_STEAL_SELF = 0.15;
 export const CLAN_EGG_LIFE_STEAL_ALLIES = 0.05;
 export const CLAN_EGG_GUARD_TURNS = 4;
 export const CLAN_EGG_IMMOBILIZE_CHANCE = 0.15;
-export const CLAN_EGG_IMMOBILIZE_TURNS = 3;
-export const CLAN_EGG_IMMOBILIZE_GUARDED_TURNS = 2;
+export const CLAN_EGG_IMMOBILIZE_TURNS = 1;
+export const CLAN_EGG_IMMOBILIZE_GUARDED_TURNS = 1;
 export const CLAN_EGG_REVIVE_SHARE = 0.5;
 export const CLAN_EGG_REVIVE_MAX = 150;
 export const CLAN_EGG_SHIELD_THRESHOLD = 0.5;
