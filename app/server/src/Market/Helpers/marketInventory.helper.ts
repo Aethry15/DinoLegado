@@ -5,7 +5,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
 import { getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
-import { getIngredientMaxQuantity } from '../../Inventory/ingredientCapacity.js';
+import { frozenKeeperWhere, getIngredientMaxQuantity } from '../../Inventory/ingredientCapacity.js';
 import { prisma } from '../../prisma.js';
 
 type MarketItem = {
@@ -102,6 +102,8 @@ export async function assertUserCanReceiveOfferContent(
 		select: {
 			id: true,
 			shopKeeper: true,
+			// _count.dinoz below is reserved for the active Dinoz limit.
+			dinoz: { where: frozenKeeperWhere, select: { id: true }, take: 1 },
 			leader: true,
 			messie: true,
 			items: {
@@ -153,7 +155,7 @@ export async function assertUserCanReceiveOfferContent(
 	}
 	for (const ingredient of input.ingredients) {
 		const current = user.ingredients.find(i => i.ingredientId === ingredient.ingredientId)?.quantity ?? 0;
-		const max = getIngredientMaxQuantity(user.shopKeeper, ingredient.ingredientId);
+		const max = getIngredientMaxQuantity(user.shopKeeper || user.dinoz.length > 0, ingredient.ingredientId);
 		if (current + ingredient.quantity > max) {
 			throw new ExpectedError('tooMuchIngredient');
 		}

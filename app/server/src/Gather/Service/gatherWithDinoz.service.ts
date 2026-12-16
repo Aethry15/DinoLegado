@@ -18,7 +18,7 @@ import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.j
 import { addIngredientToInventory } from '../../Inventory/Controller/addIngredient.controller.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { removeItem } from '../../Inventory/Controller/removeItem.controller.js';
-import { getIngredientMaxQuantity } from '../../Inventory/ingredientCapacity.js';
+import { getIngredientMaxQuantity, hasIngredientKeeper } from '../../Inventory/ingredientCapacity.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { addMoney } from '../../User/Controller/money.controller.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
@@ -200,7 +200,7 @@ async function gatherWithDinozUnlocked(
 	}
 	const ingredientQuantityBefore = new Map<number, number>();
 	for (const ingredient of returnGrid.rewards.ingredients) {
-		ingredient.maxQuantity = getIngredientMaxQuantity(user.shopKeeper, ingredient.ingredientId);
+		ingredient.maxQuantity = getIngredientMaxQuantity(hasIngredientKeeper(user), ingredient.ingredientId);
 		const rewardQuantity = getIngredientRewardQuantity(ingredient.quantity);
 		let ingredientToReward = user.ingredients.find(entry => entry.ingredientId === ingredient.ingredientId);
 		const quantityBefore = ingredientQuantityBefore.get(ingredient.ingredientId) ?? ingredientToReward?.quantity ?? 0;

@@ -1,4 +1,5 @@
 import { DinozState } from '../../../../prisma/index.js';
+import { ingredientKeeperSelect } from '../../Inventory/ingredientCapacity.js';
 import { prisma } from '../../prisma.js';
 
 export async function getUserShopItemsDataRequest(userId: string) {
@@ -13,7 +14,7 @@ export async function getUserShopItemsDataRequest(userId: string) {
 				select: { type: true, amount: true }
 			},
 			merchant: true,
-			shopKeeper: true,
+			...ingredientKeeperSelect,
 			rewards: {
 				select: {
 					rewardId: true

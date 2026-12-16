@@ -3,7 +3,11 @@ import { Ingredient } from '@dinorpg/core/models/ingredients/ingredientList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 
 import type { Prisma } from '../../../prisma/index.js';
-import { getIngredientMaxQuantity } from '../Inventory/ingredientCapacity.js';
+import {
+	getIngredientMaxQuantity,
+	hasIngredientKeeper,
+	ingredientKeeperSelect
+} from '../Inventory/ingredientCapacity.js';
 import { newNotif } from '../Notification/Service/notification.service.js';
 import { prisma } from '../prisma.js';
 import { lockUserGameplayTransaction } from '../utils/database/userGameplayLock.js';
@@ -39,9 +43,9 @@ async function ownerAtCutoff(tx: Prisma.TransactionClient, placeId: number, cuto
 }
 
 async function grantSeeds(tx: Prisma.TransactionClient, userId: string): Promise<number> {
-	const user = await tx.user.findUnique({ where: { id: userId }, select: { shopKeeper: true } });
+	const user = await tx.user.findUnique({ where: { id: userId }, select: ingredientKeeperSelect });
 	if (!user) return 0;
-	const maximum = getIngredientMaxQuantity(user.shopKeeper, ingredientId);
+	const maximum = getIngredientMaxQuantity(hasIngredientKeeper(user), ingredientId);
 	await tx.userIngredients.createMany({ data: { userId, ingredientId, quantity: 0 }, skipDuplicates: true });
 	const [row] = await tx.$queryRaw<{ quantity: number }[]>`
 		SELECT "quantity" FROM "user_ingredients"

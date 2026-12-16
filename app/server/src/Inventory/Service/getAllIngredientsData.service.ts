@@ -1,6 +1,7 @@
+import { orderedIngredientIds } from '@dinorpg/core/models/ingredients/ingredientCategories.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { getIngredientMaxQuantity } from '../ingredientCapacity.js';
+import { getIngredientMaxQuantity, hasIngredientKeeper } from '../ingredientCapacity.js';
 import { getUserIngredientDataRequest } from '../Controller/getUserIngredient.controller.js';
 
 export async function getAllIngredientsData(req: FastifyRequest, reply: FastifyReply) {
@@ -17,10 +18,18 @@ export async function getAllIngredientsData(req: FastifyRequest, reply: FastifyR
 			return reply.status(404).send({ error: 'No ingredient data found for user' });
 		}
 
-		const dto = userIngredientData.ingredients.map(i => ({
-			id: i.ingredientId,
-			quantity: i.quantity,
-			maxQuantity: getIngredientMaxQuantity(userIngredientData.shopKeeper, i.ingredientId)
+		const keeper = hasIngredientKeeper(userIngredientData);
+		const quantities = new Map(userIngredientData.ingredients.map(i => [i.ingredientId, i.quantity]));
+		// Empty slots otherwise fall back to the unmodified catalogue limit in the client.
+		if (keeper) {
+			for (const id of orderedIngredientIds) {
+				if (!quantities.has(id)) quantities.set(id, 0);
+			}
+		}
+		const dto = Array.from(quantities, ([id, quantity]) => ({
+			id,
+			quantity,
+			maxQuantity: getIngredientMaxQuantity(keeper, id)
 		}));
 
 		return reply.status(200).send(dto);

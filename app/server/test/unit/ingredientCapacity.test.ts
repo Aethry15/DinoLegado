@@ -11,7 +11,12 @@ const { findUnique } = vi.hoisted(() => ({ findUnique: vi.fn() }));
 vi.mock('../../src/prisma.js', () => ({ prisma: { user: { findUnique } } }));
 
 describe('ingredient capacity', () => {
-	it.each([[5, 8], [20, 30], [50, 75], [100, 150]])('applies the bonus once for base %i', (base, limit) => {
+	it.each([
+		[5, 8],
+		[20, 30],
+		[50, 75],
+		[100, 150]
+	])('applies the bonus once for base %i', (base, limit) => {
 		const { ingredientId } = Object.values(ingredientList).find(i => i.maxQuantity === base)!;
 		expect(getIngredientMaxQuantity(true, ingredientId)).toBe(limit);
 		expect(getIngredientMaxQuantity(true, ingredientId)).toBe(limit);
@@ -20,16 +25,27 @@ describe('ingredient capacity', () => {
 
 	it.each([true, false])('reports the account cap and preserves excess stock (shopKeeper=%s)', async shopKeeper => {
 		const { ingredientId } = Object.values(ingredientList).find(i => i.maxQuantity === 5)!;
-		findUnique.mockResolvedValueOnce({ shopKeeper, ingredients: [{ ingredientId, quantity: 10 }] });
+		findUnique.mockResolvedValueOnce({
+			shopKeeper,
+			_count: { dinoz: 0 },
+			ingredients: [{ ingredientId, quantity: 10 }]
+		});
 		const reply = { status: vi.fn().mockReturnThis(), send: vi.fn() };
 		await getAllIngredientsData({ user: { id: 'player' } } as FastifyRequest, reply as unknown as FastifyReply);
-		expect(findUnique).toHaveBeenCalledWith(expect.objectContaining({ select: expect.objectContaining({ shopKeeper: true }) }));
-		expect(reply.send).toHaveBeenCalledWith([{ id: ingredientId, quantity: 10, maxQuantity: shopKeeper ? 8 : 5 }]);
+		expect(findUnique).toHaveBeenCalledWith(
+			expect.objectContaining({ select: expect.objectContaining({ shopKeeper: true }) })
+		);
+		expect(reply.send.mock.calls[0][0]).toContainEqual({
+			id: ingredientId,
+			quantity: 10,
+			maxQuantity: shopKeeper ? 8 : 5
+		});
+		expect(reply.send.mock.calls[0][0].filter((i: { quantity: number }) => i.quantity !== 0)).toHaveLength(1);
 	});
 
 	it.each([true, false])('allows exactly the available space in market receipts (shopKeeper=%s)', async shopKeeper => {
 		const { ingredientId } = Object.values(ingredientList).find(i => i.maxQuantity === 5)!;
-		const user = { shopKeeper, ingredients: [{ ingredientId, quantity: 4 }] };
+		const user = { shopKeeper, dinoz: [], ingredients: [{ ingredientId, quantity: 4 }] };
 		const tx = { user: { findUniqueOrThrow: async () => user } } as unknown as Prisma.TransactionClient;
 		const receive = (quantity: number) =>
 			assertUserCanReceiveOfferContent('player', { items: [], ingredients: [{ ingredientId, quantity }] }, tx);
