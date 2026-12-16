@@ -275,6 +275,10 @@ describe('3. la invocación se ejecuta en combate, una vez por combate', () => {
 		fight.rng = mulberry32(7);
 		expect(() => activateSkill(fight, skill)).not.toThrow();
 		expect(fight.steps.some(step => step.action === 'skillAnnounce' && step.skill === skill.id)).toBe(true);
+		// The fight draws the invocation only from a step with targets: without one, it was announced and
+		// nothing appeared (the Nuagoz's Fujin and the other invocations that neither attack nor heal).
+		const shown = fight.steps.find(step => step.action === 'skillActivate' && step.skill === skill.id);
+		expect(shown && 'targets' in shown ? shown.targets.length : 0).toBeGreaterThan(0);
 		expect(invoker.invocations).toBe(0);
 		// Ya usada: no se vuelve a elegir en este combate.
 		invoker.energy = 100;

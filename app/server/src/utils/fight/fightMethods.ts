@@ -861,6 +861,18 @@ const launchAssault = (
 	return result;
 };
 
+/**
+ * Shows an invocation that neither attacks nor heals: without a target the fight would announce it
+ * and draw nothing. Its targets are the side it helps or harms, with no damage.
+ */
+const showInvocation = (fightData: DetailedFight, fighter: DetailedFighter, skill: Skill, side: DetailedFighter[]) =>
+	addSkillFx(
+		fightData,
+		fighter.id,
+		skill,
+		side.map(target => target.id)
+	);
+
 const addSkillFx = (fightData: DetailedFight, fid: number, skill: Skill, targets?: number[]) => {
 	fightData.steps.push({
 		action: 'skillActivate',
@@ -3011,6 +3023,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
+
 			getAllies(fightData, fighter).forEach(ally => {
 				// Increase FIRE defense
 				ally.stats.defense[ElementType.FIRE] += 20;
@@ -3037,6 +3051,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			}
 
 			fighter.invocations -= 1;
+
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
 
 			getAllies(fightData, fighter).forEach(ally => {
 				// Increase WATER defense
@@ -3089,6 +3105,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
+			showInvocation(fightData, fighter, skill.id, getOpponents(fightData, fighter));
+
 			getOpponents(fightData, fighter).forEach(opponent => {
 				// Increase time
 				modifyInitiative(opponent, 10 * TIME_FACTOR);
@@ -3103,6 +3121,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			}
 
 			fighter.invocations -= 1;
+
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
 
 			getAllies(fightData, fighter).forEach(ally => {
 				// Increase WOOD defense
@@ -3131,6 +3151,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
+
 			getAllies(fightData, fighter).forEach(ally => {
 				// Increase LIGHTNING defense
 				ally.stats.defense[ElementType.LIGHTNING] += 20;
@@ -3145,6 +3167,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			}
 
 			fighter.invocations -= 1;
+
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
 
 			getAllies(fightData, fighter).forEach(ally => {
 				// Increase evasion
@@ -3175,6 +3199,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
+
 			allies.forEach(ally => {
 				// Fasten
 				ally.stats.speed.global *= 0.5;
@@ -3204,6 +3230,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
+			showInvocation(fightData, fighter, skill.id, getAllies(fightData, fighter));
+
 			getAllies(fightData, fighter).forEach(ally => {
 				// Increase each defense by 10
 				ally.stats.defense[ElementType.FIRE] += 10;
@@ -3224,6 +3252,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
+			showInvocation(fightData, fighter, skill.id, getOpponents(fightData, fighter));
+
 			getOpponents(fightData, fighter).forEach(opponent => {
 				// Poison
 				poison(fightData, opponent, fighter, Skill.HADES, FightStatusLength.MEDIUM);
@@ -3241,6 +3271,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			}
 
 			fighter.invocations -= 1;
+
+			showInvocation(fightData, fighter, skill.id, getOpponents(fightData, fighter));
 
 			getOpponents(fightData, fighter).forEach(opponent => {
 				if (isClanEggGuarded(opponent.clanPerks)) return;
@@ -3275,6 +3307,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			}
 
 			fighter.invocations -= 1;
+
+			showInvocation(fightData, fighter, skill.id, getOpponents(fightData, fighter));
 
 			getFighters(fightData).forEach(f => {
 				// Empty everyone's energy
@@ -4361,7 +4395,13 @@ const attackTarget = (
 
 		if (shieldKorgon) {
 			shieldKorgon.hp = 0;
-			heal(fightData, target, Math.max(1, Math.round(shieldedDamage * CLAN_EGG_SHIELD_HEAL)), undefined, LifeEffect.Heal);
+			heal(
+				fightData,
+				target,
+				Math.max(1, Math.round(shieldedDamage * CLAN_EGG_SHIELD_HEAL)),
+				undefined,
+				LifeEffect.Heal
+			);
 		}
 		checkClanShield(fightData, target);
 
