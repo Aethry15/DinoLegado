@@ -518,9 +518,10 @@ h4 {
 		border-radius: 2px;
 		background: #fff8ea;
 		box-shadow: inset 0 0 0 1px #e8c391;
-		color: #4a2a12;
+		// As on the original board: the number centred in its box, in the brown of the clan names.
+		color: #a5512d;
 		font-weight: bold;
-		text-align: right;
+		text-align: center;
 		text-decoration: none;
 		&:hover {
 			background: #fff;
