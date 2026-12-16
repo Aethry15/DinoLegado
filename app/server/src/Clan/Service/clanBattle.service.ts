@@ -520,13 +520,13 @@ export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 		const cell = pickClanBattleEntryCell(side, active, Math.random);
 		if (!cell) throw new ExpectedError('clanBattle.entryFull');
 
-		// A Dinoz coming back keeps the moves it had: leaving and re-entering refills nothing.
-		const held = existing ? clanBattleMoves(existing.moves, existing.movesSince, now) : undefined;
+		// Every entry is a fresh start, a Dinoz coming back included: it gets the entry moves and waits a
+		// whole interval for the next one. Nothing is earned while it is off the board.
 		const data = {
 			side,
 			...cell,
-			moves: held?.moves ?? CLAN_BATTLE_ENTRY_MOVES,
-			movesSince: held?.since ?? now,
+			moves: CLAN_BATTLE_ENTRY_MOVES,
+			movesSince: now,
 			state: 'active' as const
 		};
 		const row = existing

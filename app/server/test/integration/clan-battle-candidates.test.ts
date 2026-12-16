@@ -1,7 +1,14 @@
 import { beforeEach, expect, it } from 'vitest';
 
 import type { Prisma } from '../../prisma/index.js';
-import { getClanBattle, getClanBattleReplay, moveClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
+import {
+	getClanBattle,
+	getClanBattleReplay,
+	joinClanBattle,
+	leaveClanBattle,
+	moveClanBattle,
+	openClanBattle
+} from '../../src/Clan/Service/clanBattle.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -54,8 +61,9 @@ it.each([false, true])('rejects enemy entry without spending moves (occupied: %s
 		const target = await createTestDinoz({ userId: rival.id, placeId: battle.placeId });
 		await prisma.clanBattleDinoz.create({ data: { ...data, x: 19, side: 'right', dinozId: target.id } });
 	}
-	await expect(call(moveClanBattle, userId, { params: { battleId }, body: { dinozId, x: 19, y: 4 } }))
-		.rejects.toThrow('clanBattle.safeColumn');
+	await expect(call(moveClanBattle, userId, { params: { battleId }, body: { dinozId, x: 19, y: 4 } })).rejects.toThrow(
+		'clanBattle.safeColumn'
+	);
 	expect(await prisma.clanBattleDinoz.findUnique({ where: { id: row.id } })).toEqual(row);
 	expect(await prisma.clanBattleFight.count({ where: { battleId } })).toBe(0);
 });
@@ -63,17 +71,32 @@ it.each([false, true])('rejects enemy entry without spending moves (occupied: %s
 async function replayOf(battleId: number, userId: string) {
 	let cache = '';
 	let snapshot: any;
-	await getClanBattleReplay({ params: { battleId }, user: { id: userId } } as any, {
-		header: (key: string, value: string) => { if (key === 'Cache-Control') cache = value; },
-		send: (data: unknown) => { snapshot = data; }
-	} as any);
+	await getClanBattleReplay(
+		{ params: { battleId }, user: { id: userId } } as any,
+		{
+			header: (key: string, value: string) => {
+				if (key === 'Cache-Control') cache = value;
+			},
+			send: (data: unknown) => {
+				snapshot = data;
+			}
+		} as any
+	);
 	return { snapshot, cache };
 }
 
 it('replays an active board without closing it or granting rewards and includes later events on reopen', async () => {
 	const { battle, dinoz, userId } = await scene();
 	const battleId = battle.id;
-	const data = { battleId, dinozId: await dinoz(), side: 'left' as const, x: 0, y: 0, moves: 3, movesSince: new Date() };
+	const data = {
+		battleId,
+		dinozId: await dinoz(),
+		side: 'left' as const,
+		x: 0,
+		y: 0,
+		moves: 3,
+		movesSince: new Date()
+	};
 	const row = await prisma.clanBattleDinoz.create({ data });
 	const join = { unit: row.id, dinozId: row.dinozId, side: row.side, x: 0, y: 0 };
 	await prisma.clanBattleEvent.create({ data: { battleId, type: 'join', data: join } });
@@ -118,4 +141,23 @@ it('shows how many moves every Dinoz on the board holds, whoever its master is',
 	const spectator = await createTestUser();
 	const view = await call(getClanBattle, spectator.id, { params: { battleId: battle.id } });
 	expect(view.dinoz).toEqual([expect.objectContaining({ dinozId, moves: 4, nextMoveAt: expect.any(String) })]);
+});
+
+it('starts again from the entry moves when a Dinoz comes back, whatever it held or waited', async () => {
+	const { userId, battle, dinoz } = await scene();
+	const dinozId = await dinoz();
+	const act = (handler: unknown) => call(handler, userId, { params: { battleId: battle.id }, body: { dinozId } });
+	const moves = async () => (await prisma.clanBattleDinoz.findFirstOrThrow({ where: { dinozId } })).moves;
+	await act(joinClanBattle);
+	expect(await moves()).toBe(3);
+	// Off the board for an hour with 12 moves in hand: none of it is kept.
+	const anHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+	await prisma.clanBattleDinoz.updateMany({ where: { dinozId }, data: { moves: 12, movesSince: anHourAgo } });
+	await act(leaveClanBattle);
+	await prisma.clanBattleDinoz.updateMany({ where: { dinozId }, data: { movesSince: anHourAgo } });
+	const before = Date.now();
+	await act(joinClanBattle);
+	const row = await prisma.clanBattleDinoz.findFirstOrThrow({ where: { dinozId } });
+	expect(row).toMatchObject({ state: 'active', moves: 3 });
+	expect(row.movesSince.getTime()).toBeGreaterThanOrEqual(before - 1000);
 });
