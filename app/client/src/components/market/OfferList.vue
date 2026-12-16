@@ -43,13 +43,9 @@
 		/>
 	</DZTable>
 	<div class="pagination-controls">
-		<button @click="previousPage" :disabled="currentPage === 1">
-			<img class="left" src="/src/assets/button/button-back-arrow.webp" />
-		</button>
+		<button type="button" :aria-label="$t('ranking.page.previous')" @click="previousPage" :disabled="currentPage === 1"></button>
 		<span>{{ currentPage }} / {{ totalPages || 1 }}</span>
-		<button @click="nextPage" :disabled="currentPage >= totalPages">
-			<img class="right" src="/src/assets/button/button-back-arrow.webp" />
-		</button>
+		<button type="button" :aria-label="$t('ranking.page.next')" @click="nextPage" :disabled="currentPage >= totalPages"></button>
 	</div>
 	<DZDisclaimer help :content="$t('market.currency')" />
 </template>
@@ -164,6 +160,8 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+@use './pagination';
+
 .treasury-notes {
 	color: #fce3bc;
 }
@@ -181,30 +179,5 @@ select {
 }
 .bid-action-header {
 	width: 80px;
-}
-.pagination-controls {
-	margin-top: 10px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	button {
-		background-color: transparent;
-		margin: 0 10px;
-		padding: 5px 10px;
-		border: none;
-		cursor: pointer;
-		&:disabled {
-			cursor: not-allowed;
-			opacity: 0.5;
-		}
-		.left,
-		.right {
-			width: 10px;
-			height: auto;
-		}
-		.right {
-			transform: rotate(180deg);
-		}
-	}
 }
 </style>

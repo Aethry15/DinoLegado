@@ -29,13 +29,9 @@
 		<OfferLine v-for="offer in offers" :key="offer.id" :offer="offer" :now="now" />
 	</DZTable>
 	<div class="pagination-controls">
-		<button @click="previousPage" :disabled="currentPage === 1">
-			<img class="left" src="/src/assets/button/button-back-arrow.webp" />
-		</button>
+		<button type="button" :aria-label="$t('ranking.page.previous')" @click="previousPage" :disabled="currentPage === 1"></button>
 		<span>{{ currentPage }} / {{ totalPages || 1 }}</span>
-		<button @click="nextPage" :disabled="currentPage >= totalPages">
-			<img class="right" src="/src/assets/button/button-back-arrow.webp" />
-		</button>
+		<button type="button" :aria-label="$t('ranking.page.next')" @click="nextPage" :disabled="currentPage >= totalPages"></button>
 	</div>
 </template>
 
@@ -136,6 +132,8 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+@use './pagination';
+
 select {
 	background-color: #bc683c;
 	border: none;
@@ -147,29 +145,5 @@ select {
 }
 .items-header {
 	width: 194px;
-}
-.pagination-controls {
-	margin-top: 10px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	button {
-		background-color: transparent;
-		margin: 0 10px;
-		padding: 5px 10px;
-		border: none;
-		cursor: pointer;
-		&:disabled {
-			cursor: not-allowed;
-		}
-		.left,
-		.right {
-			height: auto;
-			width: 10px;
-		}
-		.right {
-			transform: rotate(180deg);
-		}
-	}
 }
 </style>
