@@ -22,20 +22,20 @@ export async function applyUnfreezeIfNeeded(tx: Prisma.TransactionClient, dinozI
 		return dinoz;
 	}
 
-	if (dinoz.stateTimer.getTime() > Date.now()) {
+	// Legacy timers were set to request time + 24h, on the correct UTC date.
+	const deadline = new Date(dinoz.stateTimer.getTime());
+	deadline.setUTCHours(0, 0, 0, 0);
+	const ready = deadline.getTime() <= Date.now();
+	if (!ready && deadline.getTime() === dinoz.stateTimer.getTime()) {
 		return dinoz;
 	}
 
-	return tx.dinoz.update({
+	await tx.dinoz.updateMany({
+		where: { id: dinoz.id, state: DinozState.unfreezing, stateTimer: dinoz.stateTimer },
+		data: ready ? { state: null, stateTimer: null } : { stateTimer: deadline }
+	});
+	return tx.dinoz.findUnique({
 		where: { id: dinoz.id },
-		data: {
-			state: null,
-			stateTimer: null
-		},
-		select: {
-			id: true,
-			state: true,
-			stateTimer: true
-		}
+		select: { id: true, state: true, stateTimer: true }
 	});
 }

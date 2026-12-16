@@ -5067,7 +5067,7 @@
 				"ok2": "¡¿A que sí?! Vine corriendo en cuanto oí hablar del terremoto, ¡y así fui el primero en descubrir esta gruta! Ya le he puesto nombre: ¡La Gruta del Cero Relativo! ¿Te gusta?",
 				"ok3": "¡¿A que sí?! Bueno, me caes bien, así que te voy a dar un TRUCO. Si metes a tu Dino en la Gruta del Cero Relativo, quedará congelado...",
 				"congel": "¡Sí! ¡Con-ge-la-do! ¡Pero la temperatura es tan baja que no morirá! Ya no podrás usar a ese Dino, pero a cambio no contará en tu LÍMITE de número de Dinos, ¡así que podrás tener MÁS Dinos! Eso sí, habrá que tener cuidado con los efectos secundarios...",
-				"congel2": "Sí: desde el momento en que tu Dino está congelado, ya no cuenta en tu LÍMITE, pero solo puedes descongelarlo si vuelves a estar por debajo del LÍMITE. Eso significa que tendrás que congelar a otro Dino para sustituirlo... Y además, tu Dino tardará un día entero en descongelarse, así que hará falta un poco de paciencia... ¿Lo has entendido?",
+				"congel2": "Un Dino congelado no cuenta para tu límite. Para descongelarlo necesitas una plaza libre. Estará listo a las próximas 00:00 UTC, hora del servidor.",
 				"thanks": "¡De nada! ¡No dudes en llamarme si algún día necesitas ayuda para explorar un subterráneo misterioso!",
 				"bye": "¡Chao! ¡Y sobre todo, ten cuidado de no acercarte a esa grieta!"
 			},

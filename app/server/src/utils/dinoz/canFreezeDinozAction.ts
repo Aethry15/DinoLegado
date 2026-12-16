@@ -4,8 +4,6 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { Dinoz, DinozState, DinozStatus } from '../../../../prisma/index.js';
 
-export const UNFREEZE_DURATION_IN_MS = 24 * 60 * 60 * 1000;
-
 type FreezeActionDinoz = Pick<Dinoz, 'placeId' | 'state' | 'life'> & {
 	status: Pick<DinozStatus, 'statusId'>[];
 };
@@ -69,5 +67,7 @@ export function assertCanStartUnfreezingDinozAction(
 }
 
 export function getUnfreezeAt(now = new Date()) {
-	return new Date(now.getTime() + UNFREEZE_DURATION_IN_MS);
+	const deadline = new Date(now.getTime());
+	deadline.setUTCHours(24, 0, 0, 0);
+	return deadline;
 }

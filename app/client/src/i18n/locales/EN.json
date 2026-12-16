@@ -4932,7 +4932,7 @@
 				"ok2": "Right?? I came here immediately after I heard about the earthquake. It seems I was the first person to discover this cave! I've already given it a name: The Relative Zero Cave! What do you think?",
 				"ok3": "Thanks! As you've been so nice to me, I'll give you a little tip. If you put your Dinoz in the Relative Zero Cave, he'll be frozen...",
 				"congel": "Yup! Fro-zen! But the good thing is that the temperature is not so low that it will kill your Dinoz. It will only freeze it temporarily! You won't be able to use this Dinoz anymore. But it will not count in your Dinoz LIMIT. So you can have MORE Dinoz! But you'll have to keep an eye on the side effects...",
-				"congel2": "Yes, from the moment your Dinoz is frozen, it will not count towards your LIMIT. You will only be able to defrost it if you are under the LIMIT. This means that you will have to freeze another Dinoz for this one to take its place... your Dinoz will take one full day to defrost, you will have to be very patient... do you understand?",
+				"congel2": "Frozen Dinoz do not count towards your limit. You need a free slot to thaw one. It will be ready at the next midnight (00:00 UTC, server time).",
 				"thanks": "You're welcome! Don't hesitate to call me if you need any help exploring any mysterious underground lairs!",
 				"bye": "Bye! And make sure you don't come too close to this crack!"
 			},

@@ -234,7 +234,10 @@ describe('Dinoz operations coordinated with market capacity and state', () => {
 
 		it('resurrects conditionally and detaches own and cross-account followers without changing owners', async () => {
 			const updateMany = vi.fn().mockResolvedValueOnce({ count: 1 }).mockResolvedValueOnce({ count: 2 });
-			mocks.tx = { dinoz: { findUnique: vi.fn().mockResolvedValue(deadLeader), updateMany } };
+			mocks.tx = {
+				dinoz: { findUnique: vi.fn().mockResolvedValue(deadLeader), updateMany },
+				dinozMissions: { updateMany: vi.fn().mockResolvedValue({ count: 0 }) }
+			};
 			mocks.advanceStar.mockResolvedValue(false);
 
 			await resurrectDinoz(request(), reply());

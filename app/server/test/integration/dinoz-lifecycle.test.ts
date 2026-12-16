@@ -8,7 +8,7 @@ import { getUserMaxDinoz } from '../../src/Dinoz/Controller/getActiveDinoz.js';
 import { applyUnfreezeIfNeeded } from '../../src/Dinoz/Controller/getUnfreezeDinoz.controller.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
-import { UNFREEZE_DURATION_IN_MS } from '../../src/utils/dinoz/canFreezeDinozAction.js';
+import { getUnfreezeAt } from '../../src/utils/dinoz/canFreezeDinozAction.js';
 import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -920,7 +920,7 @@ describe('Dinoz lifecycle', () => {
 			expect(unchanged.state).toBeNull();
 		});
 
-		it('starts a 24 hour unfreeze timer for a frozen Dinoz', async () => {
+		it('starts an unfreeze timer until the next UTC midnight for a frozen Dinoz', async () => {
 			const user = await createTestUser({
 				name: 'UnfreezeOwner',
 				withTutorial: false
@@ -954,16 +954,7 @@ describe('Dinoz lifecycle', () => {
 			};
 			expect(body.success).toBe(true);
 			const unfreezeAt = new Date(body.unfreezeAt).getTime();
-			/*
-			 * Le timer doit correspondre
-			 * à environ 24 heures.
-			 *
-			 * On encadre avec les timestamps
-			 * avant/après la requête pour
-			 * éviter un test fragile.
-			 */
-			expect(unfreezeAt).toBeGreaterThanOrEqual(beforeRequest + UNFREEZE_DURATION_IN_MS);
-			expect(unfreezeAt).toBeLessThanOrEqual(afterRequest + UNFREEZE_DURATION_IN_MS);
+			expect([beforeRequest, afterRequest].map(t => getUnfreezeAt(new Date(t)).getTime())).toContain(unfreezeAt);
 			const unfreezing = await prisma.dinoz.findUniqueOrThrow({
 				where: {
 					id: dinoz.id
@@ -1115,7 +1106,7 @@ describe('Dinoz lifecycle', () => {
 				userId: user.id,
 				canRename: false
 			});
-			const futureTimer = new Date(Date.now() + 60 * 60 * 1000);
+			const futureTimer = getUnfreezeAt();
 			await prisma.dinoz.update({
 				where: {
 					id: dinoz.id
