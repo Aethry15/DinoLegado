@@ -1,4 +1,10 @@
 import {
+	CLAN_BATTLE_DOOMSDAY_THEME,
+	CLAN_BATTLE_FINAL_THEME,
+	CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND,
+	type ClanBattleTheme
+} from '@dinorpg/core/models/clan/clanBattle.js';
+import {
 	CLAN_CHAMPIONSHIP_BYE_POINTS,
 	CLAN_CHAMPIONSHIP_GROUP_ROUNDS,
 	CLAN_CHAMPIONSHIP_PRIZES,
@@ -155,11 +161,11 @@ async function openTies(
 	round: number,
 	ties: ClanChampionshipTie[],
 	now: Date,
-	final = false,
+	theme: ClanBattleTheme | undefined,
 	start = now
 ) {
 	for (const [slot, [left, right]] of ties.entries()) {
-		const battle = left !== null && right !== null ? await openClanBattle(tx, left, right, start, final) : null;
+		const battle = left !== null && right !== null ? await openClanBattle(tx, left, right, start, theme) : null;
 		await tx.clanChampionshipMatch.create({
 			data: {
 				championshipId,
@@ -196,7 +202,8 @@ async function openGroupRound(tx: Tx, championshipId: number, round: number, now
 			data: { points: { increment: CLAN_CHAMPIONSHIP_BYE_POINTS }, byes: { increment: 1 } }
 		});
 	}
-	await openTies(tx, championshipId, round, ties, now, false, start);
+	const theme = round === CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND ? CLAN_BATTLE_DOOMSDAY_THEME : undefined;
+	await openTies(tx, championshipId, round, ties, now, theme, start);
 	await tx.clanChampionship.update({ where: { id: championshipId }, data: { phase: 'groups', round } });
 }
 
@@ -283,7 +290,8 @@ async function advanceClanChampionship(tx: Tx, id: number, now: Date) {
 		return;
 	}
 	// Only the bracket's last tie is the final (a group round with a single battle is not): it gets its own board.
-	await openTies(tx, id, championship.round + 1, ties, now, clanChampionshipStage(ties.length) === 'final', start);
+	const final = clanChampionshipStage(ties.length) === 'final';
+	await openTies(tx, id, championship.round + 1, ties, now, final ? CLAN_BATTLE_FINAL_THEME : undefined, start);
 	await tx.clanChampionship.update({ where: { id }, data: { phase: 'finals', round: championship.round + 1 } });
 }
 

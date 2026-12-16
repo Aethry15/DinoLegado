@@ -373,21 +373,24 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 		battle = await prisma.$transaction(tx => settleClanBattle(tx, battleId, now), TRANSACTION);
 	}
 
-	const [clans, rows, records, fights] = await prisma.$transaction([
-		prisma.clan.findMany({
-			where: { id: { in: [battle.leftClanId, battle.rightClanId] } },
-			select: { id: true, name: true }
-		}),
-		prisma.clanBattleDinoz.findMany({
-			where: { battleId },
-			orderBy: { id: 'asc' },
-			include: {
-				dinoz: { select: { id: true, name: true, display: true, maxLife: true, user: { select: { name: true } } } }
-			}
-		}),
-		prisma.clanBattleEvent.findMany({ where: { battleId, type: { not: 'egg' } }, orderBy: { id: 'asc' } }),
-		prisma.clanBattleFight.findMany({ where: { battleId }, select: { id: true, attackerWon: true } })
-	], { isolationLevel: 'RepeatableRead' });
+	const [clans, rows, records, fights] = await prisma.$transaction(
+		[
+			prisma.clan.findMany({
+				where: { id: { in: [battle.leftClanId, battle.rightClanId] } },
+				select: { id: true, name: true }
+			}),
+			prisma.clanBattleDinoz.findMany({
+				where: { battleId },
+				orderBy: { id: 'asc' },
+				include: {
+					dinoz: { select: { id: true, name: true, display: true, maxLife: true, user: { select: { name: true } } } }
+				}
+			}),
+			prisma.clanBattleEvent.findMany({ where: { battleId, type: { not: 'egg' } }, orderBy: { id: 'asc' } }),
+			prisma.clanBattleFight.findMany({ where: { battleId }, select: { id: true, attackerWon: true } })
+		],
+		{ isolationLevel: 'RepeatableRead' }
+	);
 	const won = new Map(fights.map(fight => [fight.id, fight.attackerWon]));
 	const events: ClanBattleReplayEvent[] = [];
 	for (const record of records) {
@@ -775,16 +778,16 @@ export async function moveClanBattle(req: FastifyRequest, reply: FastifyReply) {
 
 /**
  * A new battle: a fresh board with its obstacles drawn at random, at a random place of the main map.
- * The championship final gets its own darker board.
+ * Some championship battles get a board of their own (`theme`): the final's darker one, the doomsday round's.
  */
 export function openClanBattle(
 	db: Pick<Tx, 'clanBattle'>,
 	leftClanId: number,
 	rightClanId: number,
 	start: Date,
-	final = false
+	theme?: ClanBattleTheme
 ) {
-	const board = generateClanBattleBoard(Math.random, final);
+	const board = generateClanBattleBoard(Math.random, theme);
 	return db.clanBattle.create({
 		data: {
 			leftClanId,

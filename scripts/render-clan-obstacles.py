@@ -219,9 +219,57 @@ def sirain_bones_col(p, n, m):
     skin = mix(rgb('#b49a86'), rgb('#efe0d2'), fbm(p * 10) * 1.4)
     return np.where((m == 1)[..., None], rgb('#fffbe8'), np.where((m == 2)[..., None], skin, b)), np.where(m == 2, .05, .2)
 
+# The doomsday board: a ruined city at the end of the world.
+def rubble(p):
+    """A broken piece of a building: a slab of wall with a jagged top and a window hole, bent iron rods
+    sticking out of it, and loose blocks fallen at its foot."""
+    w = rot(p - v(-.05, 0, -.05), 1, 18)
+    top = .95 + .22 * np.sin(w[..., 0] * 5.5 + 1) + .12 * np.sin(w[..., 0] * 13) - .25 * smooth(.1, .5, w[..., 0])
+    wall = np.maximum(box(w, (0, .6, 0), (.48, .62, .13), .02), w[..., 1] - top)
+    wall = np.maximum(wall, -box(w, (-.2, .62, 0), (.11, .14, .3)))
+    wall = wall + .02 * (noise(w * 9) - .5)
+    P = [(wall * .8, 0)]
+    for i, (x, y, dx, dy) in enumerate(((.12, .95, .1, .3), (.3, .8, .22, .2), (-.36, 1.0, -.05, .28))):
+        P.append((capsule(w, (x, y, .02), (x + dx, y + dy, .06 + .05 * i), .022), 1))
+    for c, r, a in (((.5, .1, .3), (.17, .11, .14), 20), ((-.48, .09, .32), (.14, .09, .12), -30), ((.15, .07, .45), (.1, .07, .09), 50)):
+        q = rot(p - v(*c), 1, a); P.append((box(q, (0, 0, 0), r, .02) + .015 * (noise(q * 14) - .5), 0))
+    return join(*P)
+def rubble_col(p, n, m):
+    g = fbm(p * 5); c = mix(rgb('#5b5a58'), rgb('#a9a6a0'), g * 1.6 - .1)
+    c = mix(c, rgb('#2d2a28'), smooth(.55, .75, fbm(p * 3 + 9)) * .7)
+    c = mix(c, rgb('#9b5a2c'), smooth(.62, .8, fbm(p * 7 + 2)) * .5)
+    c = mix(c, rgb('#3a3634'), smooth(.25, 0, p[..., 1]) * .4)
+    iron = mix(rgb('#3a2418'), rgb('#8a4a26'), fbm(p * 20))
+    return np.where((m == 1)[..., None], iron, c), np.where(m == 1, .35, .08)
+
+def crater(p):
+    """A crater in the cracked ground: a raised broken rim, chunks of rock thrown around it and, in its
+    hollow, the green fire of whatever fell there."""
+    r = np.hypot(p[..., 0], p[..., 2]); a = np.arctan2(p[..., 2], p[..., 0]); y = p[..., 1]
+    rim_r = .52 + .05 * np.sin(5 * a + 1) + .03 * np.sin(11 * a)
+    rim = np.hypot(r - rim_r, y - .06) - (.13 + .03 * np.sin(7 * a)); rim = np.maximum(rim, -y)
+    P = [(rim + .02 * (noise(p * 10) - .5), 0)]
+    for c, s in (((.82, .05, .2), .09), ((-.7, .05, .45), .07), ((-.2, .04, -.78), .08), ((.45, .04, -.7), .06)):
+        P.append((ellipsoid(p, c, (s, s * .8, s)) + .01 * (noise(p * 20) - .5), 0))
+    # The flames: a few tongues of fire, swaying, narrowing as they rise.
+    fl = 9.
+    for i, (x, z, h) in enumerate(((0, .05, .85), (-.17, -.08, .6), (.16, -.12, .55), (.06, .2, .5), (-.1, .18, .42))):
+        q = p - v(x, 0, z); t = np.clip(q[..., 1] / h, 0, 1)
+        q[..., 0] -= .06 * np.sin(q[..., 1] * 7 + i)
+        tongue = (np.hypot(q[..., 0], q[..., 2]) - .13 * (1 - t) ** .8) * .7
+        fl = np.minimum(fl, np.maximum(tongue, q[..., 1] - h))
+    fl = np.maximum(fl, -p[..., 1] + .02)
+    return join(*P, (fl, 1))
+def crater_col(p, n, m):
+    rock = mix(rgb('#3b3530'), rgb('#7c7166'), fbm(p * 6) * 1.6 - .1)
+    rock = mix(rock, rgb('#6fd23a'), smooth(.45, .2, np.hypot(p[..., 0], p[..., 2])) * smooth(.4, -.1, p[..., 1]) * .6)
+    y = p[..., 1]; fire = mix(rgb('#f4ffb0'), rgb('#3fd12a'), smooth(.05, .35, y)); fire = mix(fire, rgb('#1d7a18'), smooth(.35, .7, y))
+    return np.where((m == 1)[..., None], fire * 3.2, rock), np.where(m == 1, 0, .05)
+
 SC = {'mushroom': (mushroom, mushroom_col, 1.0, (0.1, .56)), 'cactus': (cactus, cactus_col, 1.1, (0, .8)), 'stump': (stump, stump_col, 1.0, (0, .4)),
       'flag': (flag, flag_col, 1.2, (-.02, 1.08)), 'skeleton': (skeleton, skeleton_col, 1.22, (.02, .3)),
-      'skeleton-pigmou': (pigmou_bones, pigmou_bones_col, 1.2, (.12, .42)), 'skeleton-sirain': (sirain_bones, sirain_bones_col, 1.25, (.2, .3))}
+      'skeleton-pigmou': (pigmou_bones, pigmou_bones_col, 1.2, (.12, .42)), 'skeleton-sirain': (sirain_bones, sirain_bones_col, 1.25, (.2, .3)),
+      'rubble': (rubble, rubble_col, 1.15, (0, .62)), 'crater': (crater, crater_col, 1.0, (0, .4))}
 
 # ---------- renderer ----------
 def render(name, out=192, ss=3):
@@ -238,6 +286,7 @@ def render(name, out=192, ss=3):
     hit &= t < tg + .01; P = o + np.where(hit, t, tg)[:, None] * fwd
     def march(S, D, k, n=34, far=2.4):
         s = np.full(len(S), .03, F); sh = np.ones(len(S), F)
+        if not len(S): return sh
         for _ in range(n):
             d, _m = sdf(S + s[:, None] * D); sh = np.minimum(sh, np.clip(k * d / s, 0, 1)); s += np.clip(d, .025, .2)
             if s.min() > far: break
