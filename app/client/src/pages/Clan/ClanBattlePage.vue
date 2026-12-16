@@ -216,7 +216,7 @@
 				The replay bar of the original board, right under it: a full green bar while the board shown is the
 				latest one; play turns it white from the start and it fills up as the battle replays.
 			-->
-			<div v-if="battle.status !== 'scheduled'" class="replayBar">
+			<div class="replayBar">
 				<button
 					class="playButton"
 					type="button"
