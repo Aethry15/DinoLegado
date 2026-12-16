@@ -6,13 +6,13 @@ Dann können Klane noch in der **Meisterschaft der Klane** gegeneinander antrete
 
 Sobald eine Meisterschaft begonnen hat, kann kein Klan in der Rangliste platziert werden oder seine Rangplatzierung verändern bis die Meisterschaft beendet ist.
 
-In der Endphase wird kein unentschieden zugelassen und bei einem Gleichstand wird einer der Klane per Zufallsprinzip zum Sieger gekürt.
-
 ## Das Schlachtfeld
 
-Eine Schlacht wird gestartet, wenn zwei Klane aufeinandertreffen. Sie dauert _48 Stunden_ an und am Ende gewinnt der Klan mit der höchsten **Punktzahl**.
+Jede Schlacht dauert **24 Stunden**. Der Klan mit den meisten Punkten gewinnt. In der Gruppenphase ist ein Unentschieden möglich. In der K.-o.-Phase entscheidet bei Gleichstand das Los.
 
-Eine Schlacht findet an einem bestimmten Ort statt. Klanmitglieder müssen also ihre Dinoz zu diesem Ort bewegen, damit sie teilnehmen können. Ein Spieler kann bis zu _3 Dinoz_ in eine Schlacht schicken und insgesamt können sich nicht mehr als _45 Dinoz_ eines Klans auf dem Schlachtfeld befinden.
+Bringe deine Dinoz an den im Schlachtfenster angegebenen Ort. Sie müssen am Leben und verfügbar sein und dürfen höchstens **Stufe 25** erreicht haben. Wer während einer Schlacht dem Klan beitritt, kann erst ab der nächsten mitmachen.
+
+Gleichzeitig dürfen bis zu **3 Dinoz pro Spieler** und **45 pro Klan** auf dem Feld stehen. Auch der erneute Eintritt ist kostenlos. Du verbrauchst weder deinen Tageszug noch einen Trank.
 
 Hier ist eine vereinfachte Darstellung der Kampfansicht:
 
@@ -20,7 +20,11 @@ Hier ist eine vereinfachte Darstellung der Kampfansicht:
 
 Oben siehst du den aktuellen **Punktestand** der Schlacht und unten die verbleibende Zeit bis zu ihrer Beendigung.
 
-Dinoz, die sich der Schlacht angeschlossen haben, können sich um ein Feld bewegen und müssen daraufhin zunächst eine bestimmte Anzahl von Minuten warten, bevor sie sich erneut bewegen können. Es ist möglich, Aktionen anzusammeln, wenn man sie nicht sofort verwendet.
+Bei jedem Eintritt startet dein Dinoz auf einem zufälligen freien Feld deiner ersten Spalte mit **3 Zügen**. Es erhält **alle 10 Minuten einen Zug**, bis zu **12** insgesamt. Ziehe ein Feld waagerecht oder senkrecht, ohne Hindernisse zu überqueren.
+
+Die erste Spalte jedes Klans ist seine **Schutzzone**. Du kannst von dort aus angreifen. Gegner dürfen deine Schutzzone weder betreten noch Dinoz darin angreifen.
+
+Auf dem Feld kannst du die Ausrüstung wechseln und mit dem Schamanenführer Fähigkeiten aktivieren oder deaktivieren. Dein Dinoz kann keine sofort heilenden Gegenstände verwenden, keine Stufe aufsteigen, nicht auf der Weltkarte reisen und nicht anderswo kämpfen.
 
 Man kann einen Dinoz anklicken, um ihn zu bewegen oder um herauszufinden, wem er gehört, jedoch kann einen Dinoz nur sein Besitzer bewegen.
 
@@ -38,8 +42,6 @@ Die Punktelinie wird wie folgt positioniert: Sie zeigt die Position des ersten D
 
 **Achtung!** Einem gegnerischen Dinoz kann auf diese Weise ein Durchbruch gelingen, der die eigene Punktelinie nach hinten verschiebt und deinen Klan somit daran hindert, bei der nächsten Auswertung Punkte zu erzielen.
 
-Erinnerung: Ein Kampf dauert _48 Stunden_ an und am Ende gewinnt der Klan mit der höchsten **Punktzahl**.
-
 ## Kämpfe
 
 Wenn ein Dinoz versucht, sich auf ein von einem gegnerischen Dinoz besetztes Feld zu bewegen, wird ein Kampf ausgelöst. Alle Dinoz, die sich auf den zehn an die beiden Kämpfer angrenzenden Feldern befinden, nehmen gemäß dem folgenden Schema am Kampf teil:
@@ -50,4 +52,4 @@ Die Positionierung der Dinoz ist daher äußerst wichtig, wenn man im Kampf nich
 
 Wenn ein Dinoz einen Gegner von hinten angreift, führt dies zum Einzelkampf, denn der Gegner wird überrascht und kann keine Verstärkung herbeirufen. Der Kampf findet in diesem Fall eins gegen eins statt.
 
-Wenn ein Dinoz während eines Kampfes stirbt, zieht er sich aus der Schlacht zurück und kann nicht mehr daran teilnehmen. Ein Dinoz kann die Schlacht auch freiwillig verlassen, indem er an die Anfangslinie seines Klans zurückkehrt. In dem Fall kann er geheilt werden und dann die Schlacht wiederaufnehmen.
+Ziehe dein Dinoz in die erste Spalte deines Klans zurück, um das Feld zu verlassen. Dann kannst du es heilen und erneut einsetzen, wenn es die Bedingungen erfüllt. Stirbt es, kann es an dieser Schlacht nicht mehr teilnehmen.

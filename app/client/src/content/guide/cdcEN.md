@@ -6,13 +6,13 @@
 
 Once a championship has started, no Clan can join a ranking or change its ranking until the end of this Championship.
 
-It is not possible to have a tie score during the final phase: if this were to happen, one of the two Clans would be declared the winner by drawing lots.
-
 ## ...Battle :
 
-A Battle is launched when two clans face each other. A battle lasts for _48 hours_, and at the end, the Clan with the highest **score** wins.
+Each battle lasts **24 hours**. The clan with the most points wins. Group matches can end in a draw. Knockout ties are decided by drawing lots.
 
-A Battle takes place at a specific location. You will need to move your Dinoz to this location for them to participate. A player can have up to _3 Dinoz_ in a Battle, and in any case, a Clan cannot have more than _45 Dinoz_ in a Battle.
+Bring your Dinoz to the location shown on the battle tab. They must be alive, available and **level 25 or below**. If you join the clan during a battle, you can take part starting with the next battle.
+
+Each player can have up to **3 Dinoz** on the board at once and each clan up to **45**. Entry and re-entry are free. You keep your daily move and your potions.
 
 Here is a simplified Battle view:
 
@@ -20,7 +20,11 @@ Here is a simplified Battle view:
 
 At the top, you can see the current **score** of the Battle, and at the bottom, the remaining time before the end of the Battle.
 
-Dinoz that have joined the Battle can move one square, then they must wait for a certain number of minutes before they can move again. It is possible to accumulate actions if you do not use them immediately.
+Every time your Dinoz enters, it starts on a random free square in your first column with **3 moves**. It gains **1 move every 10 minutes**, up to **12**. Move one square horizontally or vertically without crossing obstacles.
+
+The first column of each clan is its **safe zone**. You can attack out of yours. Opponents cannot enter it or attack Dinoz inside it.
+
+On the board, you can change equipment and use the Shaman’s Guide to enable or disable skills. Your Dinoz cannot use instant healing items, level up, travel on the world map or fight outside the battle.
 
 You can click on a Dinoz to move it or to know who it belongs to. Only the owner of a Dinoz can move it.
 
@@ -38,8 +42,6 @@ The score line is positioned as follows: it indicates the position of the first 
 
 **Warning!** An opposing Dinoz can thus make a breakthrough that will push back your score line, preventing you from scoring points in the next calculation.
 
-Reminder: a Battle lasts for _48 hours_, and at the end, the Clan with the highest **score** wins.
-
 ## ...Fights :
 
 If a Dinoz tries to move to the location occupied by an enemy Dinoz, a fight ensues. All Dinoz within 10 squares around the two combatants participate in the fight, according to the following scheme :
@@ -50,4 +52,4 @@ The placement of Dinoz is therefore extremely important if you do not want to fi
 
 If a Dinoz attacks an opponent from behind, it does so alone, the opponent will be taken by surprise and will not be able to call for reinforcements. The fight will then be a 1 versus 1.
 
-If a Dinoz dies during a fight, it is removed from the Battle and cannot rejoin. A Dinoz can also voluntarily leave the Battle by returning to their Clan's sidelines; they can then heal and return to battle.
+Return to your first column to withdraw. You can then heal your Dinoz and enter again if it still qualifies. A Dinoz that dies cannot return to the same battle.

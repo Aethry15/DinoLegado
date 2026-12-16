@@ -6,13 +6,13 @@
 
 Cuando el campeonato comience, ningún clan podrá ingresar o cambiar de grupo o liga hasta el final del evento.
 
-No es posible tener un empate en la fase final. Si esto sucediera, uno de los dos Clanes sería declarado ganador por sorteo.
-
 ## Batalla
 
-Una Batalla se lanza cuando se enfrentan dos clanes. Una batalla tiene una duración de **48 horas** y, al final, el clan que tenga la mejor puntuación gana.
+Cada batalla dura **24 horas**. Gana el clan con más puntos. En la fase de grupos puede haber empate. En las eliminatorias, si hay empate, se decide por sorteo.
 
-Una Batalla se desarrolla en un lugar determinado. Deberás desplazar tus Dinos a este lugar para que puedan participar. Un jugador puede tener hasta **3 Dinos** en una Batalla, y un clan no puede tener más de **45 Dinos** en una batalla.
+Para participar, lleva a tus Dinos al lugar indicado en la pestaña de la batalla. Deben estar vivos, disponibles y ser de **nivel 25 o inferior**. Si te unes al clan con la batalla en curso, podrás participar a partir de la siguiente.
+
+En el tablero puede haber hasta **3 Dinos por jugador** y **45 por clan** a la vez. Entrar y volver a entrar es gratis. No se consume el movimiento diario ni una poción de la Bruja Lola.
 
 Aquí tienes un ejemplo de una batalla simplificada:
 
@@ -20,7 +20,11 @@ Aquí tienes un ejemplo de una batalla simplificada:
 
 Arriba se ve la **puntuación** actual de la batalla y abajo el **tiempo restante** antes del final de la batalla.
 
-Un Dino entra en una casilla libre, elegida al azar, de la primera columna de su clan, con la vida y los objetos que tenga en ese momento. Los Dinos que se han unido a la Batalla se desplazan de casilla en casilla, sin diagonales y sin atravesar los obstáculos. Al entrar, un Dino dispone de **3 movimientos** y gana uno más cada **10 minutos**; los que no utilices se acumulan, hasta un máximo de 12.
+Cada vez que entra, tu Dino aparece en una casilla libre al azar de la primera columna de tu clan con **3 movimientos**. Recupera **1 cada 10 minutos**, hasta un máximo de **12**. Puedes moverlo una casilla en horizontal o vertical, sin atravesar obstáculos.
+
+La primera columna de cada clan es su **zona segura**. Desde la tuya puedes atacar hacia fuera. Los rivales no pueden entrar ni atacar a los Dinos que están dentro.
+
+En el tablero puedes cambiar el equipo y activar o desactivar competencias con la Guía del Chamán. Tu Dino no puede curarse al instante con objetos, subir de nivel, desplazarse por el mapa ni combatir fuera de la batalla.
 
 Haz clic en un Dino para desplazarlo o para saber a quién pertenece. Solo su propietario puede desplazarlo.
 
@@ -38,8 +42,6 @@ La línea de puntuación se posiciona de la siguiente manera: indica la posició
 
 ¡Atención! Un Dino enemigo puede efectuar un movimiento que desplace tu línea de puntuación, lo que te impediría marcar puntos en el próximo cálculo.
 
-Recuerda: una batalla tiene una duración máxima de _48 horas_ y, al final de este tiempo, el clan que tenga la **mejor puntuación** gana.
-
 ## Combates
 
 Si un Dino intenta desplazarse a una casilla ocupada por un enemigo, se realiza un combate. Todos los Dinos de las 10 casillas de alrededor participan en el combate según el siguiente esquema:
@@ -49,4 +51,5 @@ Si un Dino intenta desplazarse a una casilla ocupada por un enemigo, se realiza 
 La posición de los Dinos es extremadamente importante para evitar encontrarse en desventaja cuando se produzca un combate.
 
 Si un Dino ataca a un enemigo por detrás, este será tomado por sorpresa y no podrá pedir refuerzos: el combate será **1 versus 1**.
-Si un Dino muere en un combate, será retirado de la Batalla y no podrá volver a unirse a ella. Un Dino puede también abandonar la Batalla voluntariamente si vuelve a la línea inicial del lado de su Clan; así podrá curarse y volver al combate.
+
+Para retirar a tu Dino, vuelve a la primera columna de tu clan. Fuera del tablero puedes curarlo y volver a entrar si cumple los requisitos. Si muere en la batalla, no podrá volver a ella.

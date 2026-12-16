@@ -6,13 +6,13 @@ Les **Clans** peuvent aussi s'affronter les uns aux autres lors du Championnat d
 
 Une fois un championnat démarré, plus aucun Clan ne peut rejoindre un classement ou changer de classement jusqu'à la fin de ce Championnat.
 
-Il n'est pas possible d'avoir un match nul en phase finale : ci cela devait arriver, un des deux Clans serait déclaré vainqueur par tirage au sort.
-
 ## Bataille
 
-Une Bataille est lancée lorsque deux clans s'affrontent. Une bataille a une durée de _48 heures_ et à la fin le Clan ayant le meilleur **score** l'emporte.
+Chaque bataille dure **24 heures**. Le clan qui marque le plus de points gagne. Un match nul est possible en poule. En phase éliminatoire, un tirage au sort départage les clans à égalité.
 
-Une Bataille se déroule dans un lieu donné. Vous devrez déplacer vos Dinoz à ce lieu pour qu'ils puissent y participer. Un joueur peut avoir jusqu'à _3 Dinoz_ dans une Bataille, et dans tous les cas un Clan ne peut avoir plus de _45 Dinoz_ dans une Bataille.
+Amène tes Dinoz au lieu indiqué dans l’onglet de la bataille. Ils doivent être vivants, disponibles et de **niveau 25 maximum**. Si tu rejoins le clan en cours de bataille, tu pourras participer dès la suivante.
+
+Le plateau accueille jusqu’à **3 Dinoz par joueur** et **45 par clan** à la fois. Chaque entrée, même après un retrait, est gratuite. Tu gardes ton déplacement quotidien et tes potions.
 
 Voici une vue de Bataille simplifiée :
 
@@ -20,7 +20,11 @@ Voici une vue de Bataille simplifiée :
 
 En haut, vous pouvez voir le **score** actuel de la Bataille et en bas le temps restant avant la fin de la Bataille.
 
-Les Dinoz qui ont rejoint la Bataille peuvent se déplacer d'une case, ils doivent ensuite attendre un certain nombre de minutes avant de pouvoir effectuer à nouveau un déplacement. Il est possible de cumuler des actions si vous ne les utilisez pas tout de suite.
+À chaque entrée, ton Dinoz apparaît sur une case libre au hasard dans ta première colonne avec **3 déplacements**. Il en récupère **1 toutes les 10 minutes**, jusqu’à **12**. Avance d’une case horizontalement ou verticalement sans traverser les obstacles.
+
+La première colonne de chaque clan est sa **zone protégée**. Tu peux attaquer depuis la tienne. Les adversaires ne peuvent ni y entrer ni attaquer les Dinoz qui s’y trouvent.
+
+Sur le plateau, tu peux changer d’équipement et activer ou désactiver des compétences avec le Guide du Chaman. Ton Dinoz ne peut pas utiliser de soins instantanés, monter de niveau, voyager sur la carte ou combattre ailleurs.
 
 Vous pouvez cliquer sur un Dinoz pour pouvoir le déplacer ou savoir à qui il appartient. Seule le propriétaire d'un Dinoz peut le déplacer.
 
@@ -38,8 +42,6 @@ La ligne de score est positionnée de la façon suivante : elle indique la posit
 
 **Attention !** Un Dinoz adverse peut ainsi effectuer une percée qui va repousser votre ligne de score, ce qui vous empêchera de marquer des points lors du prochain calcul.
 
-Rappel : une Bataille a une durée de _48 heures_ et à la fin le Clan ayant le meilleur **score** l'emporte.
-
 ## Combats
 
 Si un Dinoz essaie de se déplacer sur l'emplacement occupé par un Dinoz adverse, un combat s'engage. Tous les Dinoz des 10 cases autour des deux combattants participent au combat, selon le schéma suivant :
@@ -50,4 +52,4 @@ Le placement des Dinoz est donc extrêmement important si vous ne voulez pas vou
 
 Si un Dinoz attaque un adversaire par derrière, il le fait seul, l'adversaire sera pris par surprise et ne pourra pas appeler de renforts. Le combat sera alors en 1 contre 1.
 
-Si un Dinoz meurt au cours d'un combat, il est retiré de la Bataille et ne pourra plus la rejoindre. Un Dinoz peut aussi quitter la Bataille volontairement en retournant sur la ligne de touche de son Clan, il pourra alors se soigner et retourner combattre.
+Pour retirer ton Dinoz, retourne dans ta première colonne. Tu pourras le soigner et le faire revenir s’il remplit encore les conditions. Un Dinoz mort au combat ne peut plus rejoindre cette bataille.
