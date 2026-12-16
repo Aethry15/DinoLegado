@@ -1288,7 +1288,7 @@
 			"lateJoin": "Du bist dem Clan nach Beginn dieser Schlacht beigetreten. Du kannst an der nächsten teilnehmen.",
 			"fallen": "Dieser Dinoz ist in der Schlacht gefallen und kann nicht mehr hinein.",
 			"level": "In der Meisterschaft dürfen nur Dinoz bis Stufe {level} kämpfen.",
-			"noLevelUp": "Dieser Dinoz kann erst nach dem Ende seiner Meisterschaftsschlacht aufsteigen.",
+			"noLevelUp": "Dieser Dinoz kann nicht aufsteigen, solange er auf dem Meisterschaftsbrett steht.",
 			"membershipLocked": "Während der Finalrunden der Clan-Meisterschaft kann niemand einem angemeldeten Clan beitreten, ihn verlassen oder aus ihm ausgeschlossen werden, und er kann nicht gelöscht werden.",
 			"playerLimit": "Du hast bereits die Höchstzahl an Dinoz auf dem Spielfeld.",
 			"clanLimit": "Dein Clan hat bereits die Höchstzahl an Dinoz auf dem Spielfeld.",

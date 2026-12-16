@@ -1325,7 +1325,7 @@
 			"lateJoin": "You joined the clan after this battle started. You can take part in the next one.",
 			"fallen": "This Dinoz fell in the battle and cannot enter again.",
 			"level": "Only Dinoz of level {level} or lower may fight in the championship.",
-			"noLevelUp": "This Dinoz cannot level up until its championship battle is over.",
+			"noLevelUp": "This Dinoz cannot level up while it is on the championship board.",
 			"membershipLocked": "During the final phases of the Clan Championship nobody can join, leave or be excluded from a registered clan, and it cannot be deleted.",
 			"playerLimit": "You already have the maximum number of Dinoz on the board.",
 			"clanLimit": "Your clan already has the maximum number of Dinoz on the board.",

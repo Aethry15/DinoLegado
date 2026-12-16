@@ -4,6 +4,7 @@ import type { Prisma } from '../../prisma/index.js';
 import {
 	getClanBattle,
 	getClanBattleReplay,
+	isInChampionshipBattle,
 	joinClanBattle,
 	leaveClanBattle,
 	moveClanBattle,
@@ -160,4 +161,17 @@ it('starts again from the entry moves when a Dinoz comes back, whatever it held 
 	const row = await prisma.clanBattleDinoz.findFirstOrThrow({ where: { dinozId } });
 	expect(row).toMatchObject({ state: 'active', moves: 3 });
 	expect(row.movesSince.getTime()).toBeGreaterThanOrEqual(before - 1000);
+});
+
+it('lets a Dinoz level up once it leaves the board, and then keeps it out if it passed the cap', async () => {
+	const { userId, battle, dinoz } = await scene();
+	const dinozId = await dinoz({ level: 25 });
+	const act = (handler: unknown) => call(handler, userId, { params: { battleId: battle.id }, body: { dinozId } });
+	await act(joinClanBattle);
+	expect(await isInChampionshipBattle(dinozId)).toBe(true);
+	await act(leaveClanBattle);
+	expect(await isInChampionshipBattle(dinozId)).toBe(false);
+	await prisma.dinoz.update({ where: { id: dinozId }, data: { level: 26 } });
+	await expect(act(joinClanBattle)).rejects.toThrow('clanBattle.level');
+	expect(await prisma.clanBattleDinoz.findFirstOrThrow({ where: { dinozId } })).toMatchObject({ state: 'left' });
 });
