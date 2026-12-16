@@ -44,6 +44,7 @@
 		"replayTime": "{time} desde el inicio",
 		"replayPlay": "Reproducir",
 		"replayPause": "Pausa",
+		"refreshBoard": "Actualizar el tablero",
 		"replayBar": "Repetición de la batalla",
 		"replayBarHelp": "Pulsa en la barra para ir a ese momento; al final vuelves al tablero actual.",
 		"replayEmpty": "En esta batalla no llegó a pasar nada.",

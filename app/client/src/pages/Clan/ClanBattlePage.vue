@@ -117,7 +117,7 @@
 							v-for="obstacle in battle.obstacles"
 							:key="`o${obstacle.x}-${obstacle.y}`"
 							class="cell obstacle"
-							:class="{ stump: obstacle.stump }"
+							:class="{ stump: obstacle.stump, other: (obstacle.x + obstacle.y) % 2 === 1 }"
 							:style="cellStyle(obstacle)"
 						/>
 						<button
@@ -136,11 +136,13 @@
 								class="sprite"
 								:display="unit.display"
 								:width="spriteSize"
-								:height="spriteSize"
+								:height="spriteHeight"
 								:scale="spriteScale"
 								:flip="unit.side === 'right'"
 								:still="selected?.id !== unit.id"
+								:style="spriteFits[fitKey(unit)]"
 								sharp
+								@load.capture="fitSprite(unit, $event)"
 							/>
 							<!-- The selected Dinoz: a bare life line (no numbers, so the board stays readable)... -->
 							<span v-if="selected?.id === unit.id && !replay" class="lifeLine">
@@ -230,6 +232,18 @@
 				>
 					<i :style="{ width: `${replayProgress}%` }" />
 				</div>
+				<!-- F5 for the board alone (and the only way on a phone): the page stays, the Dinoz that moved move. -->
+				<button
+					class="refreshButton"
+					:class="{ spinning: refreshing }"
+					type="button"
+					:aria-label="$t('clanBattle.refreshBoard')"
+					v-tippy="{ content: $t('clanBattle.refreshBoard'), theme: 'small' }"
+					:disabled="refreshing || loadingReplay || busy"
+					@click="refreshBoard"
+				>
+					⟳
+				</button>
 			</div>
 			<p v-if="replay" class="replayEvent" :class="currentEvent?.type">
 				{{ replayText }}
@@ -312,6 +326,7 @@ import { placeList } from '../../constants/place.js';
 import { userStore } from '../../store/userStore.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import { panZoom, type PanZoom } from '../../utils/panZoom.js';
+import { measureSprite } from '../../utils/spriteFit.js';
 
 type Target = ClanBattleCell & { kind: 'move' | 'attack' };
 /** Life points a Dinoz just lost in a fight, shown over it for a moment. */
@@ -325,6 +340,13 @@ const NARROW_BOARD_PX = 480;
  * the two bounds below.
  */
 const REPLAY_TOTAL_MS = 45_000;
+/** Height of a board Dinoz's frame, at the full-width board's scale (its width stays 55). */
+const SPRITE_FRAME_HEIGHT = 85;
+/**
+ * Lifts a Dinoz's feet, as a share of its square, above where the frame's bottom would put them;
+ * measured on the board, 0.2 stands them just inside the square's bottom edge.
+ */
+const FEET_ABOVE_EDGE = 0.2;
 const REPLAY_STEP_MIN_MS = 90;
 const REPLAY_STEP_MAX_MS = 700;
 /** The end of a replay stays on screen this long before the latest board comes back. */
@@ -356,6 +378,9 @@ export default defineComponent({
 			// How many of the replay's events have happened on the board shown.
 			replayStep: 0,
 			loadingReplay: false,
+			refreshing: false,
+			/** Per Dinoz look and side, the shift that stands its drawing on the middle of its square. */
+			spriteFits: {} as Record<string, { transform: string }>,
 			viewVersion: 0,
 			playing: false,
 			playTimer: 0
@@ -375,6 +400,11 @@ export default defineComponent({
 		},
 		spriteSize(): number {
 			return Math.round(55 * this.spriteScale);
+		},
+		// Taller than wide: the drawing is centred in its frame, and a 55 high frame cut the heads of
+		// the tall Dinoz (Rocky, Wanwan…). The CSS shift below keeps the feet where they were.
+		spriteHeight(): number {
+			return Math.round(SPRITE_FRAME_HEIGHT * this.spriteScale);
 		},
 		ownUnits(): ClanBattleDinozView[] {
 			return this.battle?.dinoz.filter(unit => this.isOwn(unit)) ?? [];
@@ -544,6 +574,7 @@ export default defineComponent({
 	// As on the original board, what the others did shows only on reloading the page (F5) or after one of
 	// the viewer's own actions: the board is not reloaded on its own.
 	async mounted() {
+		window.addEventListener('keydown', this.reloadKey);
 		await this.refresh();
 		this.timers.push(
 			window.setInterval(() => {
@@ -555,6 +586,7 @@ export default defineComponent({
 		);
 	},
 	beforeUnmount() {
+		window.removeEventListener('keydown', this.reloadKey);
 		this.viewVersion++;
 		this.timers.forEach(timer => window.clearInterval(timer));
 		this.pause();
@@ -618,6 +650,49 @@ export default defineComponent({
 				if (version === this.viewVersion && !this.replay) this.apply(battle);
 			} catch (e) {
 				if (!quiet) errorHandler.handle(e, this.$toast);
+			}
+		},
+		/**
+		 * F5 (or Ctrl+R) on the board, as on the original site: the board stays on screen and the Dinoz
+		 * that moved glide to their new cells, instead of the whole application starting again on a
+		 * blank page. Ctrl+F5 and Shift+F5 still reload the page.
+		 */
+		fitKey(unit: ClanBattleDinozView): string {
+			return `${unit.display}|${unit.side}`;
+		},
+		/**
+		 * Each race is drawn with its own margins in the frame, so the frame alone leaves some Dinoz off the
+		 * middle of their square or floating over it. Once a drawing loads, it is measured and shifted so
+		 * that it stands centred on its square, feet just inside the bottom edge. Measured once per look.
+		 */
+		fitSprite(unit: ClanBattleDinozView, event: Event) {
+			const key = this.fitKey(unit);
+			const image = event.target;
+			if (this.spriteFits[key] || !(image instanceof HTMLImageElement)) return;
+			const box = measureSprite(image, this.spriteSize, this.spriteHeight);
+			if (!box) return;
+			// Shares of the frame: the frame stands on the square's bottom edge, centred on it, and is
+			// 55 wide and SPRITE_FRAME_HEIGHT high for a 30 wide square.
+			const x = (0.5 - box.centerX) * 100;
+			const y = (1 - box.bottom - (FEET_ABOVE_EDGE * 30) / SPRITE_FRAME_HEIGHT) * 100;
+			this.spriteFits[key] = { transform: `translate(${x.toFixed(1)}%, ${y.toFixed(1)}%)` };
+		},
+		reloadKey(event: KeyboardEvent) {
+			const f5 = event.key === 'F5' && !event.ctrlKey && !event.metaKey;
+			const ctrlR = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'r';
+			if ((!f5 && !ctrlR) || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			void this.refreshBoard();
+		},
+		/** Asks the server for the board alone, leaving any replay first. */
+		async refreshBoard() {
+			if (this.refreshing || this.busy || this.loadingReplay) return;
+			this.refreshing = true;
+			try {
+				if (this.replay) await this.finishReplay();
+				else await this.refresh();
+			} finally {
+				this.refreshing = false;
 			}
 		},
 		async act(action: () => Promise<void>) {
@@ -728,7 +803,8 @@ export default defineComponent({
 		nextMove(ms: number): string {
 			return this.$t('clanBattle.nextShort', { time: this.duration(ms) });
 		},
-		async openReplay() {
+		/** Starts the replay, from the beginning or from a share (0–1) of the battle. */
+		async openReplay(from = 0) {
 			if (this.loadingReplay || this.busy || this.replay) return;
 			const version = ++this.viewVersion;
 			this.loadingReplay = true;
@@ -737,7 +813,7 @@ export default defineComponent({
 				if (version !== this.viewVersion) return;
 				this.replay = snapshot;
 				this.selectedId = null;
-				this.replayStep = 0;
+				this.replayStep = Math.round(from * this.replayTotal);
 				this.play();
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
@@ -774,14 +850,24 @@ export default defineComponent({
 			this.pause();
 			this.replayStep = Math.max(0, Math.min(this.replayTotal, step));
 		},
-		// A click (or a finger) on the bar jumps to that moment; its very end is the board as it is now.
+		/**
+		 * A click (or a finger) on the bar jumps to that moment, and the replay goes on from there unless it
+		 * was paused. On the green bar of the latest board it starts the replay at that moment. Its very end
+		 * is the board as it is now.
+		 */
 		seekFrom(event: PointerEvent) {
 			const track = this.$refs.track as HTMLElement | undefined;
-			if (!this.replay || !track || this.loadingReplay) return;
+			if (!track || this.loadingReplay || this.busy) return;
 			const box = track.getBoundingClientRect();
 			const share = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+			if (!this.replay) {
+				if (share < 0.98) void this.openReplay(share);
+				return;
+			}
 			if (share >= 0.98) return void this.finishReplay();
+			const wasPlaying = this.playing;
 			this.seek(Math.round(share * this.replayTotal));
+			if (wasPlaying) this.play();
 		},
 		play() {
 			this.pause();
@@ -1072,12 +1158,16 @@ $right: #f08a24;
 .obstacle.stump::before {
 	background-image: url('../../assets/clanObstacles/stump.webp');
 }
-// The final's board: red war flags, and here and there the bones of a fallen Dinoz.
+// The final's board: red war flags, and here and there the bones of a fallen Dinoz: a Pigmou with its
+// big egg-shaped skull, or a Sirain with its long ears (one or the other by the cell).
 .theme-final .obstacle::before {
 	background-image: url('../../assets/clanObstacles/flag.webp');
 }
 .theme-final .obstacle.stump::before {
-	background-image: url('../../assets/clanObstacles/skeleton.webp');
+	background-image: url('../../assets/clanObstacles/skeleton-pigmou.webp');
+}
+.theme-final .obstacle.stump.other::before {
+	background-image: url('../../assets/clanObstacles/skeleton-sirain.webp');
 }
 .unit {
 	display: flex;
@@ -1111,7 +1201,9 @@ $right: #f08a24;
 	// its height: this puts the feet near the bottom of the cell.
 	.sprite {
 		flex: none;
-		transform: translate(5%, 34%);
+		// The frame is 85 high and the Dinoz centred in it: pulled down by 39.6% of 85, its feet stand
+		// where they stood in the old 55 high frame (pulled down by 34% of 55).
+		transform: translate(5%, 39.6%);
 		pointer-events: none;
 	}
 	.lifeLine {
@@ -1362,6 +1454,32 @@ $right: #f08a24;
 		border-style: solid;
 		border-width: 0 4px;
 		border-color: #f2f2f2;
+	}
+}
+.refreshButton {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #f2f2f2;
+	font-size: 17px;
+	line-height: 22px;
+	cursor: pointer;
+	&:hover:not(:disabled) {
+		filter: drop-shadow(0 0 3px rgb(255 255 255 / 70%));
+	}
+	&:disabled {
+		cursor: wait;
+	}
+	&.spinning {
+		animation: refreshSpin 0.7s linear infinite;
+	}
+}
+@keyframes refreshSpin {
+	to {
+		transform: rotate(360deg);
 	}
 }
 .track {
