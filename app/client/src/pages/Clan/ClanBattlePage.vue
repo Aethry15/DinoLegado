@@ -335,6 +335,8 @@ const POPUP_MS = 4000;
 const SHOW_FIGHTS_KEY = 'clanBattle.showFights';
 /** Below this width the squares are smaller than 24px and the board is moved like a map. */
 const NARROW_BOARD_PX = 480;
+/** How often the board shows on its own what the others did. */
+const AUTO_REFRESH_MS = 10_000;
 /**
  * A replay lasts about this long whatever the number of steps, each step staying on screen between
  * the two bounds below.
@@ -549,8 +551,8 @@ export default defineComponent({
 			const { view, board } = this.$refs as { view?: HTMLElement; board?: HTMLElement };
 			if (!view || !board) return;
 			this.boardWidth = board.clientWidth;
-			this.map = markRaw(panZoom(view, board, 0.85));
-			this.centreOn(this.selected);
+			// It opens with the whole board on the screen; two fingers bring it closer.
+			this.map = markRaw(panZoom(view, board, 0));
 		},
 		showFights(value: boolean) {
 			localStorage.setItem(SHOW_FIGHTS_KEY, value ? 'yes' : 'no');
@@ -571,11 +573,12 @@ export default defineComponent({
 			void this.refresh();
 		}
 	},
-	// As on the original board, what the others did shows only on reloading the page (F5) or after one of
-	// the viewer's own actions: the board is not reloaded on its own.
+	// What the others did shows on its own every few seconds, the same way as F5: the board stays on screen
+	// and the Dinoz that moved glide to their new squares.
 	async mounted() {
 		window.addEventListener('keydown', this.reloadKey);
 		await this.refresh();
+		this.timers.push(window.setInterval(this.autoRefresh, AUTO_REFRESH_MS));
 		this.timers.push(
 			window.setInterval(() => {
 				const now = Date.now();
@@ -683,6 +686,14 @@ export default defineComponent({
 			if ((!f5 && !ctrlR) || event.shiftKey || event.altKey) return;
 			event.preventDefault();
 			void this.refreshBoard();
+		},
+		/**
+		 * The periodic refresh: it neither spins the button nor reports a failed request (the next one
+		 * tries again), and waits while a replay is open.
+		 */
+		autoRefresh() {
+			if (document.hidden || this.replay || this.refreshing || this.busy || this.loadingReplay) return;
+			void this.refresh(true);
 		},
 		/** Asks the server for the board alone, leaving any replay first. */
 		async refreshBoard() {
