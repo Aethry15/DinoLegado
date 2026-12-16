@@ -1122,6 +1122,21 @@ $right: #f08a24;
 	box-shadow:
 		inset 0 0 0 2px rgb(210 235 150 / 40%),
 		inset 0 0 40px rgb(8 24 4 / 55%);
+	// The doomsday round: the grey ashen ground of a ruined city, lit here and there by green fires
+	// under a sky of dust.
+	&.theme-doomsday {
+		background:
+			repeating-linear-gradient(to right, rgb(190 200 190 / 16%) 0 1px, transparent 1px 5%),
+			repeating-linear-gradient(to bottom, rgb(190 200 190 / 16%) 0 1px, transparent 1px 5%),
+			radial-gradient(circle at 22% 30%, rgb(110 220 60 / 22%), transparent 18%),
+			radial-gradient(circle at 74% 64%, rgb(110 220 60 / 18%), transparent 20%),
+			radial-gradient(circle at 58% 18%, rgb(110 220 60 / 12%), transparent 14%),
+			radial-gradient(ellipse at 50% 100%, rgb(150 70 30 / 30%), transparent 55%),
+			radial-gradient(ellipse at 50% 40%, #4c4f4c, #393b39 60%, #1d1f1e);
+		box-shadow:
+			inset 0 0 0 2px rgb(150 220 110 / 30%),
+			inset 0 0 60px rgb(4 6 4 / 80%);
+	}
 	// The championship final: a scorched, darker field lit by the embers of war.
 	&.theme-final {
 		background:
@@ -1165,6 +1180,13 @@ $right: #f08a24;
 }
 .theme-final .obstacle.stump::before {
 	background-image: url('../../assets/clanObstacles/skeleton-pigmou.webp');
+}
+// The doomsday round: broken pieces of buildings, and craters burning with green fire.
+.theme-doomsday .obstacle::before {
+	background-image: url('../../assets/clanObstacles/rubble.webp');
+}
+.theme-doomsday .obstacle.stump::before {
+	background-image: url('../../assets/clanObstacles/crater.webp');
 }
 .theme-final .obstacle.stump.other::before {
 	background-image: url('../../assets/clanObstacles/skeleton-sirain.webp');

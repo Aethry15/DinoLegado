@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	canLeaveClanBattle,
 	CLAN_BATTLE_HEIGHT,
 	CLAN_BATTLE_MAX_MOVES,
 	CLAN_BATTLE_MOVE_INTERVAL_MS,
@@ -8,13 +9,12 @@ import {
 	CLAN_BATTLE_PLACES,
 	CLAN_BATTLE_SCORE_INTERVAL_MS,
 	CLAN_BATTLE_WIDTH,
-	type ClanBattleReplayEvent,
-	type ClanBattleUnit,
-	canLeaveClanBattle,
 	clanBattleMoves,
 	clanBattlePoints,
+	type ClanBattleReplayEvent,
 	clanBattleReplayFrame,
 	clanBattleScoreLines,
+	type ClanBattleUnit,
 	dueClanBattleScoreCounts,
 	generateClanBattleBoard,
 	pickClanBattleEntryCell,
@@ -58,7 +58,12 @@ describe('clan battle board', () => {
 			const seen = new Set(['0:0']);
 			const queue = [{ x: 0, y: 0 }];
 			for (let cell = queue.pop(); cell; cell = queue.pop()) {
-				for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+				for (const [dx, dy] of [
+					[1, 0],
+					[-1, 0],
+					[0, 1],
+					[0, -1]
+				]) {
 					const x = cell.x + dx;
 					const y = cell.y + dy;
 					const key = `${x}:${y}`;
@@ -83,6 +88,20 @@ describe('clan battle board', () => {
 		const themes = new Set(Array.from({ length: 30 }, (_, seed) => generateClanBattleBoard(seeded(seed + 1)).theme));
 		expect([...themes].sort()).toEqual(['cactus', 'mushroom']);
 	});
+
+	it('keeps a forced theme (the final, the doomsday round) with a fair share of its second obstacle', () => {
+		for (const forced of ['final', 'doomsday'] as const) {
+			for (let seed = 1; seed <= 10; seed++) {
+				const board = generateClanBattleBoard(seeded(seed), forced);
+				expect(board.theme).toBe(forced);
+				expect(board.obstacles).toHaveLength(CLAN_BATTLE_OBSTACLES);
+			}
+			const alternates = Array.from({ length: 10 }, (_, seed) => generateClanBattleBoard(seeded(seed + 1), forced))
+				.flatMap(board => board.obstacles)
+				.filter(obstacle => obstacle.stump).length;
+			expect(alternates / (10 * CLAN_BATTLE_OBSTACLES)).toBeGreaterThan(0.2);
+		}
+	});
 });
 
 describe('entering and leaving', () => {
@@ -91,7 +110,9 @@ describe('entering and leaving', () => {
 		expect(pickClanBattleEntryCell('left', taken, seeded(3))).toEqual({ x: 0, y: CLAN_BATTLE_HEIGHT - 1 });
 		expect(pickClanBattleEntryCell('right', taken, seeded(3))?.x).toBe(CLAN_BATTLE_WIDTH - 1);
 
-		const rows = new Set(Array.from({ length: 30 }, (_, seed) => pickClanBattleEntryCell('left', [], seeded(seed + 1))?.y));
+		const rows = new Set(
+			Array.from({ length: 30 }, (_, seed) => pickClanBattleEntryCell('left', [], seeded(seed + 1))?.y)
+		);
 		expect(rows.size).toBeGreaterThan(5);
 	});
 
@@ -176,8 +197,14 @@ describe('moving on the board', () => {
 		const me = unit(1, 'left', 4, 4);
 		expect(resolveClanBattleMove(obstacles, [me], me, { x: 5, y: 4 })).toEqual({ type: 'move', to: { x: 5, y: 4 } });
 		expect(resolveClanBattleMove(obstacles, [me], me, { x: 4, y: 3 })).toEqual({ type: 'move', to: { x: 4, y: 3 } });
-		expect(resolveClanBattleMove(obstacles, [me], me, { x: 5, y: 5 })).toEqual({ type: 'blocked', reason: 'notAdjacent' });
-		expect(resolveClanBattleMove(obstacles, [me], me, { x: 6, y: 4 })).toEqual({ type: 'blocked', reason: 'notAdjacent' });
+		expect(resolveClanBattleMove(obstacles, [me], me, { x: 5, y: 5 })).toEqual({
+			type: 'blocked',
+			reason: 'notAdjacent'
+		});
+		expect(resolveClanBattleMove(obstacles, [me], me, { x: 6, y: 4 })).toEqual({
+			type: 'blocked',
+			reason: 'notAdjacent'
+		});
 	});
 
 	it.each(['left', 'right'] as const)('protects the %s entry column but allows attacks out', side => {
@@ -191,7 +218,10 @@ describe('moving on the board', () => {
 		expect(resolveClanBattleMove([], [enemy], enemy, home)).toEqual(blocked);
 		expect(resolveClanBattleMove([], [home, enemy], enemy, home)).toEqual(blocked);
 		expect(resolveClanBattleMove([], [home, enemy], home, enemy)).toMatchObject({ type: 'fight', target: 2 });
-		expect(resolveClanBattleMove([], [home, enemy, near], enemy, near)).toMatchObject({ type: 'fight', defenders: [3] });
+		expect(resolveClanBattleMove([], [home, enemy, near], enemy, near)).toMatchObject({
+			type: 'fight',
+			defenders: [3]
+		});
 		expect(resolveClanBattleMove([], [near], near, { x, y: 6 })).toMatchObject({ type: 'move' });
 		expect(resolveClanBattleMove([], [home], home, { x, y: 4 })).toMatchObject({ type: 'move' });
 	});
@@ -199,11 +229,23 @@ describe('moving on the board', () => {
 	it('cannot cross an obstacle, an ally or the edge of the board', () => {
 		const me = unit(1, 'left', 5, 4);
 		const ally = unit(2, 'left', 6, 4);
-		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 5, y: 5 })).toEqual({ type: 'blocked', reason: 'obstacle' });
-		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 6, y: 4 })).toEqual({ type: 'blocked', reason: 'ally' });
+		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 5, y: 5 })).toEqual({
+			type: 'blocked',
+			reason: 'obstacle'
+		});
+		expect(resolveClanBattleMove(obstacles, [me, ally], me, { x: 6, y: 4 })).toEqual({
+			type: 'blocked',
+			reason: 'ally'
+		});
 		const edge = unit(3, 'left', 0, 0);
-		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: -1, y: 0 })).toEqual({ type: 'blocked', reason: 'outside' });
-		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: 0, y: -1 })).toEqual({ type: 'blocked', reason: 'outside' });
+		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: -1, y: 0 })).toEqual({
+			type: 'blocked',
+			reason: 'outside'
+		});
+		expect(resolveClanBattleMove(obstacles, [edge], edge, { x: 0, y: -1 })).toEqual({
+			type: 'blocked',
+			reason: 'outside'
+		});
 	});
 
 	it('starts a fight joined by both clans’ Dinoz in the ten cells around the two fighters', () => {
@@ -298,7 +340,11 @@ describe('clanBattleReplayFrame', () => {
 	];
 
 	it('starts from an empty board with no points', () => {
-		expect(clanBattleReplayFrame(events, 0)).toEqual({ units: [], score: { left: 0, right: 0 }, lines: { left: 0, right: 0 } });
+		expect(clanBattleReplayFrame(events, 0)).toEqual({
+			units: [],
+			score: { left: 0, right: 0 },
+			lines: { left: 0, right: 0 }
+		});
 	});
 
 	it('places, moves and scores as the battle went', () => {
