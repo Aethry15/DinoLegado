@@ -182,7 +182,7 @@ def pigmou_bones_col(p, n, m):
     return out, np.where(m == 2, .05, .2)
 
 def sirain_bones(p):
-    """Sirain: a rabbit-like skull with long ears laid back, a hunched spine and rib cage, the big hind legs
+    """Sirain: a rounded skull with the bony fins of its head fanning up behind it, a hunched spine and rib cage, the big hind legs
     of a jumper stretched on the ground and the round bone of its little tail."""
     P = []; k = rot(p - v(-.62, .3, .18), 1, -18)
     sk = smin(ellipsoid(k, (0, .02, 0), (.3, .22, .22)), ellipsoid(k, (-.27, -.04, 0), (.17, .13, .13)), .1)
@@ -191,10 +191,14 @@ def sirain_bones(p):
     P.append((sk * .9, 0))
     P.append((np.minimum(box(k, (-.42, -.14, .03), (.025, .05, .03), .01), box(k, (-.42, -.14, -.03), (.025, .05, .03), .01)), 1))
     P.append((capsule(k, (.1, -.12, .1), (-.38, -.17, .06), .04, .03), 0))
-    # The long ears, still standing up behind the skull.
-    for z, tip in zip((-1, 1), ((-.2, 1.02, -.12), (-.02, .94, .3))):
-        e = (-.5, .44, .18 + z * .09)
-        P.append((capsule(p, e, tip, .07, .045), 0))
+    # The fins on its head (what look like long ears): bony rays fanning up and back from the skull,
+    # with what is left of the thin skin between them.
+    for z in (-1, 1):
+        base = v(-.5, .44, .18 + z * .1); zt = .18 + z * .26
+        for i, (dx, dy) in enumerate(((.02, .5), (.17, .46), (.32, .36), (.44, .22))):
+            P.append((capsule(p, tuple(base), (base[0] + dx, base[1] + dy, zt), .03, .012), 0))
+        q = rot(p - v(-.33, .73, .18 + z * .2), 2, 40)
+        P.append((np.maximum(ellipsoid(q, (0, 0, 0), (.25, .14, .14)), np.abs(rot(p - base, 0, -z * 30)[..., 2]) - .012), 2))
     pts = [(-.35, .38, .1), (-.1, .48, .02), (.2, .52, -.04), (.5, .48, -.06), (.75, .36, -.02), (.92, .3, .04)]
     for i, (a, b) in enumerate(zip(pts, pts[1:])): P.append((capsule(p, a, b, .055 - .004 * i, .05 - .004 * i), 0))
     rib_cage(p, (-.08, .1, .28, .44), .46, -.02, .27, P)
@@ -212,7 +216,8 @@ def sirain_bones_col(p, n, m):
     k = rot(p - v(-.62, .3, .18), 1, -18)
     hole = np.maximum(smooth(.12, .07, length(k - v(.03, .08, .16))), smooth(.06, .035, length(k - v(-.42, -.03, .03))))
     b = mix(b, rgb('#1b1109'), hole * .95)
-    return np.where((m == 1)[..., None], rgb('#fffbe8'), b), np.full(m.shape, .2)
+    skin = mix(rgb('#b49a86'), rgb('#efe0d2'), fbm(p * 10) * 1.4)
+    return np.where((m == 1)[..., None], rgb('#fffbe8'), np.where((m == 2)[..., None], skin, b)), np.where(m == 2, .05, .2)
 
 SC = {'mushroom': (mushroom, mushroom_col, 1.0, (0.1, .56)), 'cactus': (cactus, cactus_col, 1.1, (0, .8)), 'stump': (stump, stump_col, 1.0, (0, .4)),
       'flag': (flag, flag_col, 1.2, (-.02, 1.08)), 'skeleton': (skeleton, skeleton_col, 1.22, (.02, .3)),

@@ -140,7 +140,9 @@
 								:scale="spriteScale"
 								:flip="unit.side === 'right'"
 								:still="selected?.id !== unit.id"
+								:style="spriteFits[fitKey(unit)]"
 								sharp
+								@load.capture="fitSprite(unit, $event)"
 							/>
 							<!-- The selected Dinoz: a bare life line (no numbers, so the board stays readable)... -->
 							<span v-if="selected?.id === unit.id && !replay" class="lifeLine">
@@ -324,6 +326,7 @@ import { placeList } from '../../constants/place.js';
 import { userStore } from '../../store/userStore.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import { panZoom, type PanZoom } from '../../utils/panZoom.js';
+import { measureSprite } from '../../utils/spriteFit.js';
 
 type Target = ClanBattleCell & { kind: 'move' | 'attack' };
 /** Life points a Dinoz just lost in a fight, shown over it for a moment. */
@@ -339,6 +342,11 @@ const NARROW_BOARD_PX = 480;
 const REPLAY_TOTAL_MS = 45_000;
 /** Height of a board Dinoz's frame, at the full-width board's scale (its width stays 55). */
 const SPRITE_FRAME_HEIGHT = 85;
+/**
+ * Lifts a Dinoz's feet, as a share of its square, above where the frame's bottom would put them;
+ * measured on the board, 0.2 stands them just inside the square's bottom edge.
+ */
+const FEET_ABOVE_EDGE = 0.2;
 const REPLAY_STEP_MIN_MS = 90;
 const REPLAY_STEP_MAX_MS = 700;
 /** The end of a replay stays on screen this long before the latest board comes back. */
@@ -371,6 +379,8 @@ export default defineComponent({
 			replayStep: 0,
 			loadingReplay: false,
 			refreshing: false,
+			/** Per Dinoz look and side, the shift that stands its drawing on the middle of its square. */
+			spriteFits: {} as Record<string, { transform: string }>,
 			viewVersion: 0,
 			playing: false,
 			playTimer: 0
@@ -647,6 +657,26 @@ export default defineComponent({
 		 * that moved glide to their new cells, instead of the whole application starting again on a
 		 * blank page. Ctrl+F5 and Shift+F5 still reload the page.
 		 */
+		fitKey(unit: ClanBattleDinozView): string {
+			return `${unit.display}|${unit.side}`;
+		},
+		/**
+		 * Each race is drawn with its own margins in the frame, so the frame alone leaves some Dinoz off the
+		 * middle of their square or floating over it. Once a drawing loads, it is measured and shifted so
+		 * that it stands centred on its square, feet just inside the bottom edge. Measured once per look.
+		 */
+		fitSprite(unit: ClanBattleDinozView, event: Event) {
+			const key = this.fitKey(unit);
+			const image = event.target;
+			if (this.spriteFits[key] || !(image instanceof HTMLImageElement)) return;
+			const box = measureSprite(image, this.spriteSize, this.spriteHeight);
+			if (!box) return;
+			// Shares of the frame: the frame stands on the square's bottom edge, centred on it, and is
+			// 55 wide and SPRITE_FRAME_HEIGHT high for a 30 wide square.
+			const x = (0.5 - box.centerX) * 100;
+			const y = (1 - box.bottom - (FEET_ABOVE_EDGE * 30) / SPRITE_FRAME_HEIGHT) * 100;
+			this.spriteFits[key] = { transform: `translate(${x.toFixed(1)}%, ${y.toFixed(1)}%)` };
+		},
 		reloadKey(event: KeyboardEvent) {
 			const f5 = event.key === 'F5' && !event.ctrlKey && !event.metaKey;
 			const ctrlR = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'r';
