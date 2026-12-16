@@ -1,8 +1,8 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozConcentrationState, Prisma } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { prisma } from '../../prisma.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
@@ -23,11 +23,25 @@ import { lockConcentrationScope } from './concentrationDinoz.controller.js';
  */
 export const CAUSH_UNION_SCOPE = 'caush:door';
 export const CAUSH_UNION_REQUIRED_DINOZ = 14;
+/** Formación privada de una cuenta de prueba: `caush:door:prueba:<userId>`. */
+const CAUSH_TEST_SCOPE_PREFIX = `${CAUSH_UNION_SCOPE}:prueba:`;
+
+/**
+ * Cuentas de prueba (variable de entorno CAUSH_DOOR_TEST_USER_IDS, IDs separados por comas).
+ * Sus Dinos forman aparte y la puerta se les abre desde el primero, para probar Caushemesh sin
+ * reunir a 14 Dinos. Para todos los demás la puerta sigue pidiendo los 14.
+ */
+export function isCaushDoorTestUser(userId: string): boolean {
+	return (process.env.CAUSH_DOOR_TEST_USER_IDS ?? '')
+		.split(',')
+		.map(id => id.trim().toLowerCase())
+		.some(id => id !== '' && id === userId.toLowerCase());
+}
 
 type Transaction = Prisma.TransactionClient;
 
 export function isCaushUnionScope(scopeKey: string): boolean {
-	return scopeKey === CAUSH_UNION_SCOPE;
+	return scopeKey === CAUSH_UNION_SCOPE || scopeKey.startsWith(CAUSH_TEST_SCOPE_PREFIX);
 }
 
 export type StartCaushUnionResult = {
@@ -85,6 +99,18 @@ export async function startCaushUnion(
 			where: { OR: [{ id: dinozId }, { leaderId: dinozId }] },
 			data: { leaderId: null }
 		});
+	}
+	if (isCaushDoorTestUser(userId)) {
+		const scopeKey = `${CAUSH_TEST_SCOPE_PREFIX}${userId}`;
+		const testSession =
+			(await tx.dinozConcentrationSession.findFirst({ where: { scopeKey }, select: { id: true } })) ??
+			(await tx.dinozConcentrationSession.create({
+				data: { scopeKey, state: DinozConcentrationState.OPEN, openedAt: new Date() },
+				select: { id: true }
+			}));
+		await tx.dinozConcentration.create({ data: { dinozId, sessionId: testSession.id } });
+		const participantCount = await tx.dinozConcentration.count({ where: { sessionId: testSession.id } });
+		return { sessionId: testSession.id, participantCount, doorOpened: true };
 	}
 	let session = await tx.dinozConcentrationSession.findFirst({
 		where: { scopeKey: CAUSH_UNION_SCOPE, state: DinozConcentrationState.GATHERING },
