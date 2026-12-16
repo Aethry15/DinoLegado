@@ -292,11 +292,28 @@ export const forumService = {
 		`;
 		return result?.allowed === true;
 	},
+	async deleteTopicAsPlayer(userId: string, topicId: number) {
+		return prisma.$transaction(async tx => {
+			const [topic] = await tx.$queryRaw<{ deletedAt: Date | null }[]>`
+				SELECT "deletedAt" FROM public.forum_topic WHERE id = ${topicId} FOR UPDATE
+			`;
+			if (!topic || !(await this.playerCanModerate(userId, topicId, tx))) {
+				throw forumError('forum.message.forbidden', 403);
+			}
+			if (!topic.deletedAt) {
+				await tx.forumTopic.update({
+					where: { id: topicId },
+					data: { deletedAt: new Date(), deletedBy: userId, isClosed: true }
+				});
+			}
+			return { success: true as const };
+		});
+	},
 	async reopenAsPlayer(userId: string, topicId: number) {
 		return prisma.$transaction(async tx => {
 			// Lock the topic before checking permissions so a category change cannot race the decision.
 			const [topic] = await tx.$queryRaw<{ isClosed: boolean; messageCount: number }[]>`
-				SELECT "isClosed", "messageCount" FROM public.forum_topic WHERE id = ${topicId} FOR UPDATE
+				SELECT "isClosed", "messageCount" FROM public.forum_topic WHERE id = ${topicId} AND "deletedAt" IS NULL FOR UPDATE
 			`;
 			if (!topic || !(await this.playerCanModerate(userId, topicId, tx))) {
 				throw forumError('forum.message.forbidden', 403);
@@ -309,7 +326,8 @@ export const forumService = {
 		});
 	},
 	async moderateAsPlayer(userId: string, topicId: number, messageId: number | null) {
-		if (!(await this.playerCanModerate(userId, topicId))) throw forumError('forum.message.forbidden', 403);
+		if (!(await prisma.forumTopic.findUnique({ where: { id: topicId, deletedAt: null }, select: { id: true } })) ||
+			!(await this.playerCanModerate(userId, topicId))) throw forumError('forum.message.forbidden', 403);
 		const [result] = await prisma.$queryRaw<{ applied: boolean }[]>`
 			SELECT public.player_forum_moderate(${userId}::uuid, ${topicId}::integer, ${messageId}::integer) AS applied
 		`;
@@ -321,6 +339,7 @@ export const forumService = {
 		const [topics, total] = await Promise.all([
 			prisma.forumTopic.findMany({
 				where: {
+					deletedAt: null,
 					category
 				},
 				orderBy: [
@@ -340,6 +359,7 @@ export const forumService = {
 			}),
 			prisma.forumTopic.count({
 				where: {
+					deletedAt: null,
 					category
 				}
 			})
@@ -359,6 +379,7 @@ export const forumService = {
 	async searchTopics(query: string, page: number, userId?: string) {
 		const skip = (page - 1) * FORUM_TOPICS_PER_PAGE;
 		const where = {
+			deletedAt: null,
 			OR: [
 				{
 					title: {
@@ -431,6 +452,7 @@ export const forumService = {
 	async listFavorites(userId: string, page: number) {
 		const skip = (page - 1) * FORUM_TOPICS_PER_PAGE;
 		const where = {
+			deletedAt: null,
 			favorites: {
 				some: {
 					userId
@@ -472,6 +494,7 @@ export const forumService = {
 	async getTopic(topicId: number, page: number, userId?: string, userRole?: Role) {
 		const topic = await prisma.forumTopic.findUnique({
 			where: {
+				deletedAt: null,
 				id: topicId
 			},
 			include: topicAuthorInclude
@@ -561,6 +584,7 @@ export const forumService = {
 			const updated = await tx.forumTopic.updateMany({
 				where: {
 					id: topicId,
+					deletedAt: null,
 					isClosed: false,
 					messageCount: {
 						lt: FORUM_MAX_MESSAGES
@@ -576,6 +600,7 @@ export const forumService = {
 			if (updated.count === 0) {
 				const existing = await tx.forumTopic.findUnique({
 					where: {
+						deletedAt: null,
 						id: topicId
 					},
 					select: {
@@ -686,6 +711,7 @@ export const forumService = {
 			 */
 			const updated = await tx.forumMessage.updateMany({
 				where: {
+					topic: { deletedAt: null },
 					id: messageId,
 					topicId,
 					authorId: userId,
@@ -698,6 +724,7 @@ export const forumService = {
 			if (updated.count === 0) {
 				const existing = await tx.forumMessage.findFirst({
 					where: {
+						topic: { deletedAt: null },
 						id: messageId,
 						topicId
 					},
@@ -722,6 +749,7 @@ export const forumService = {
 	async deleteMessage(topicId: number, messageId: number, userId: string) {
 		const message = await prisma.forumMessage.findFirst({
 			where: {
+				topic: { deletedAt: null },
 				id: messageId,
 				topicId
 			},
@@ -762,6 +790,7 @@ export const forumService = {
 	async toggleFavorite(topicId: number, userId: string) {
 		const topic = await prisma.forumTopic.findUnique({
 			where: {
+				deletedAt: null,
 				id: topicId
 			},
 			select: {
@@ -803,6 +832,7 @@ export const forumService = {
 		return prisma.$transaction(async tx => {
 			const existing = await tx.forumTopic.findUnique({
 				where: {
+					deletedAt: null,
 					id: topicId
 				},
 				select: {
@@ -849,6 +879,7 @@ export const forumService = {
 		return prisma.$transaction(async tx => {
 			const existing = await tx.forumTopic.findUnique({
 				where: {
+					deletedAt: null,
 					id: topicId
 				},
 				select: {
@@ -900,6 +931,7 @@ export const forumService = {
 	async getFirstUnread(topicId: number, userId: string) {
 		const topic = await prisma.forumTopic.findUnique({
 			where: {
+				deletedAt: null,
 				id: topicId
 			},
 			select: {
@@ -980,6 +1012,7 @@ export const forumService = {
 	async markTopicRead(topicId: number, messageId: number, userId: string) {
 		const message = await prisma.forumMessage.findFirst({
 			where: {
+				topic: { deletedAt: null },
 				id: messageId,
 				topicId
 			},
@@ -1033,6 +1066,7 @@ export const forumService = {
 	async toggleSubscription(topicId: number, userId: string) {
 		const topic = await prisma.forumTopic.findUnique({
 			where: {
+				deletedAt: null,
 				id: topicId
 			},
 			select: {
@@ -1080,6 +1114,7 @@ export const forumService = {
 		return prisma.$transaction(async tx => {
 			const message = await tx.forumMessage.findFirst({
 				where: {
+					topic: { deletedAt: null },
 					id: messageId,
 					topicId
 				},
@@ -1158,6 +1193,7 @@ export const forumService = {
 	async getModerationHistory(topicId: number) {
 		const topic = await prisma.forumTopic.findUnique({
 			where: {
+				deletedAt: null,
 				id: topicId
 			},
 			select: {

@@ -1031,6 +1031,7 @@
 			"pin": "Post-It",
 			"unpin": "Retirer le Post-It",
 			"close": "Schließen",
+			"deleteTopic": "Thema löschen",
 			"reopen": "Wieder öffnen",
 			"reply": "Antworten",
 			"edit": "Modifier",
@@ -1079,6 +1080,7 @@
 			"gameAdministration": "Administration"
 		},
 		"confirm": {
+			"deleteTopic": "„{title}“ löschen? Das Thema und alle Antworten werden im Forum ausgeblendet.",
 			"deleteMessage": "Supprimer ce message ?"
 		},
 		"loginToReply": "Connectez-vous pour répondre à ce sujet.",
@@ -1122,6 +1124,7 @@
 			"titleLanguagePrefix": "Le titre doit commencer par [FR], [EN], [ES] ou [DE].",
 			"subscription": "Impossible de modifier le suivi de ce sujet.",
 			"restoreMessage": "Impossible de restaurer ce message.",
+			"deleteTopic": "Das Thema konnte nicht gelöscht werden.",
 			"moderateMessage": "Impossible de modérer ce message."
 		}
 	},

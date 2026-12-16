@@ -1068,6 +1068,7 @@
 			"pin": "Pin topic",
 			"unpin": "Unpin topic",
 			"close": "Close",
+			"deleteTopic": "Delete topic",
 			"reopen": "Reopen",
 			"reply": "Reply",
 			"edit": "Edit",
@@ -1116,6 +1117,7 @@
 			"gameAdministration": "Administration"
 		},
 		"confirm": {
+			"deleteTopic": "Delete “{title}”? The topic and all replies will disappear from the forum.",
 			"deleteMessage": "Delete this message?"
 		},
 		"loginToReply": "Log in to reply to this topic.",
@@ -1159,6 +1161,7 @@
 			"titleLanguagePrefix": "Title must start with [FR], [EN], [ES] or [DE].",
 			"subscription": "Unable to update your subscription to this topic.",
 			"restoreMessage": "Unable to restore this message.",
+			"deleteTopic": "Could not delete the topic.",
 			"moderateMessage": "Unable to moderate this message."
 		}
 	},

@@ -81,6 +81,9 @@ export const ForumService = {
 	reopenAsPlayerModerator(topicId: number): Promise<{ success: true }> {
 		return api.post<{ success: true }>(`/forum/topics/${topicId}/player-moderation/reopen`);
 	},
+	deleteTopicAsPlayerModerator(topicId: number): Promise<{ success: true }> {
+		return api.post<{ success: true }>(`/forum/topics/${topicId}/player-moderation/delete`);
+	},
 	closeAsPlayerModerator(topicId: number): Promise<{ success: true }> {
 		return api.post<{ success: true }>(`/forum/topics/${topicId}/player-moderation/close`);
 	},

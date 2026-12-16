@@ -1083,6 +1083,7 @@
 			"pin": "Post-It",
 			"unpin": "Retirer le Post-It",
 			"close": "Fermer",
+			"deleteTopic": "Supprimer le sujet",
 			"reopen": "Rouvrir",
 			"reply": "Répondre",
 			"edit": "Modifier",
@@ -1131,6 +1132,7 @@
 			"gameAdministration": "Administration"
 		},
 		"confirm": {
+			"deleteTopic": "Supprimer « {title} » ? Le sujet et toutes ses réponses ne seront plus visibles sur le forum.",
 			"deleteMessage": "Supprimer ce message ?"
 		},
 		"loginToReply": "Connectez-vous pour répondre à ce sujet.",
@@ -1174,6 +1176,7 @@
 			"titleLanguagePrefix": "Le titre doit commencer par [FR], [EN], [ES] ou [DE].",
 			"subscription": "Impossible de modifier le suivi de ce sujet.",
 			"restoreMessage": "Impossible de restaurer ce message.",
+			"deleteTopic": "Impossible de supprimer le sujet.",
 			"moderateMessage": "Impossible de modérer ce message."
 		}
 	},

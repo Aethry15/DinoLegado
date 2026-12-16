@@ -1084,6 +1084,7 @@
 			"pin": "Fijar",
 			"unpin": "Desfijar",
 			"close": "Cerrar",
+			"deleteTopic": "Borrar tema",
 			"reopen": "Reabrir",
 			"reply": "Responder",
 			"edit": "Editar",
@@ -1132,6 +1133,7 @@
 			"gameAdministration": "Administración"
 		},
 		"confirm": {
+			"deleteTopic": "¿Borrar «{title}»? El tema y todas sus respuestas dejarán de verse en el foro.",
 			"deleteMessage": "¿Eliminar este mensaje?"
 		},
 		"loginToReply": "Inicia sesión para responder a este tema.",
@@ -1175,6 +1177,7 @@
 			"titleLanguagePrefix": "El título debe empezar por [FR], [EN], [ES] o [DE].",
 			"subscription": "No se pudo cambiar el seguimiento de este tema.",
 			"restoreMessage": "No se pudo restaurar este mensaje.",
+			"deleteTopic": "No se pudo borrar el tema.",
 			"moderateMessage": "No se pudo moderar este mensaje."
 		}
 	},
