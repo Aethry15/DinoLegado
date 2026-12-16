@@ -1357,7 +1357,9 @@ export const placeList: Array<PlaceDisplayed> = [
 		posTop,
 		icon,
 		map: MapZone.CAUSHEMESH,
-		xFactor: 10,
-		yFactor: 10
+		// Los lugares de la ciudad están lejos entre sí (la Acrópolis y el Peñasco, ~200 px): con 10 el
+		// mapa no se desplazaba lo bastante con el mouse para llegar al vecino.
+		xFactor: 2,
+		yFactor: 2
 	}))
 ];

@@ -324,8 +324,7 @@ export default defineComponent({
 						params: { dinozId: String(dinozId) },
 						hash
 					});
-					if (!navigationFailure && userStore().id === userId)
-						DinozService.acknowledgeTowerFight(dinozId, operationId);
+					if (!navigationFailure && userStore().id === userId) DinozService.acknowledgeTowerFight(dinozId, operationId);
 					return;
 				}
 				// Update Dinoz Place in the store if fight is win
@@ -460,6 +459,8 @@ export default defineComponent({
 	height: 250px;
 	overflow: hidden;
 	position: relative;
+	// En el celular el dedo arrastra el mapa (drag) en vez de desplazar la página.
+	touch-action: none;
 }
 .full_map {
 	position: relative;
