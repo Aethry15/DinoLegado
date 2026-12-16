@@ -1,12 +1,17 @@
 /**
  * Background loops of DinoLegado, one per zone of the world map. They are original
- * compositions written for DinoLegado (not taken from any game), short on purpose:
- * four bars that repeat without a seam.
+ * compositions written for DinoLegado (not taken from any game): eight bars of adventure
+ * music that repeat without a seam, the second half answering the first so that the loop
+ * does not sound like the same four bars over and over.
  *
- * Every track has 32 steps of an eighth note (four bars of 4/4), separated by spaces;
+ * Every track has 64 steps of an eighth note (eight bars of 4/4), separated by spaces;
  * `|` only marks the bars. A note is written as in `C4` or `F#5`, `-` holds the previous
  * note one more step and `.` is a rest. Drums use `k` kick, `s` snare, `h` hat, `t` tom,
  * and may be combined (`kh`).
+ *
+ * The bass and the chords follow a progression of one chord per bar: the bass is built
+ * from its roots with one of a few driving patterns, and the chords are struck in a
+ * rhythm (`x` strikes, `.` rests) or held through the bar.
  */
 import { MapZone } from '@dinorpg/core/models/enums/MapZone.js';
 
@@ -26,350 +31,378 @@ export type ThemeId =
 
 export type Wave = 'sine' | 'triangle' | 'square' | 'sawtooth';
 
-export type ThemeTrack = { wave: Wave; volume: number; cutoff: number; steps: string };
+export type ThemeTrack = {
+	wave: Wave;
+	volume: number;
+	cutoff: number;
+	steps: string;
+	/** Two voices this many cents apart, for a fuller sound. 0: a single voice. */
+	detune: number;
+	/** An echo a dotted eighth later. */
+	echo: boolean;
+};
 
 export type ZoneTheme = {
 	bpm: number;
 	melody: ThemeTrack;
 	bass: ThemeTrack;
-	/** One chord per bar, held softly under the melody. */
-	pad: { wave: Wave; volume: number; chords: string[][] };
-	drums: { volume: number; steps: string };
+	/**
+	 * One chord per bar. `rhythm` (8 steps of `x` and `.`) strikes them short, on the beat;
+	 * without it they are held through the bar. `drive` gives them a gritty, guitar-like edge.
+	 */
+	pad: { wave: Wave; volume: number; chords: string[][]; rhythm?: string; drive: boolean };
+	/** `crash` marks the start of every loop with a cymbal. */
+	drums: { volume: number; steps: string; crash: boolean };
 };
 
-export const STEPS_PER_LOOP = 32;
+export const BARS_PER_LOOP = 8;
+export const STEPS_PER_BAR = 8;
+export const STEPS_PER_LOOP = BARS_PER_LOOP * STEPS_PER_BAR;
 
 /** In a fight the zone's loop goes on about a third faster, never above 165 bpm. */
 export const fightTempo = (bpm: number) => Math.min(Math.round(bpm * 1.35), Math.max(bpm, 165));
 
-const repeat = (bar: string) => Array(4).fill(bar).join(' | ');
+const NOTE_OFFSETS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+/** MIDI number of a note such as `C4` (60) or `F#5`; undefined for anything else. */
+export function noteToMidi(note: string): number | undefined {
+	const match = /^([A-G])(#?)(-?\d)$/u.exec(note);
+	if (!match) return undefined;
+	return (Number(match[3]) + 1) * 12 + NOTE_OFFSETS[match[1]!]! + (match[2] ? 1 : 0);
+}
+
+const midiToNote = (midi: number) => `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
+
+export const midiToFrequency = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
+
+/**
+ * The notes of a chord written as `C`, `Am`, `F#m`, `Bdim` or `E5` (a power chord: root,
+ * fifth and octave), from the root in the third octave.
+ */
+export function chordNotes(name: string): string[] {
+	const match = /^([A-G]#?)(m|dim|5)?$/u.exec(name);
+	if (!match) throw new Error(`Unknown chord ${name}`);
+	const root = noteToMidi(`${match[1]}3`)!;
+	const intervals = { m: [0, 3, 7], dim: [0, 3, 6], 5: [0, 7, 12] }[match[2] ?? ''] ?? [0, 4, 7];
+	return intervals.map(interval => midiToNote(root + interval));
+}
+
+/**
+ * Bass patterns over a bar, from the chord's root: `R` root, `O` its octave, `F` its fifth,
+ * `-` hold, `.` rest.
+ */
+export const BASS_STYLES = {
+	/** Straight driving eighths with an octave jump. */
+	drive: 'R R O R R R F R',
+	/** The rider's gallop. */
+	gallop: 'R . R R R . R R',
+	/** Heavy palm-muted chugs. */
+	chug: 'R R . R R R . R',
+	/** A rolling line up and down. */
+	roll: 'R . F . O . F .',
+	/** Drums' partner: hits between the beats. */
+	tribal: 'R . R . F . R R',
+	/** A marching step. */
+	march: 'R . R R F . R .',
+	/** A slow, tense pulse. */
+	pulse: 'R . . R . . R .'
+} as const;
+export type BassStyle = keyof typeof BASS_STYLES;
+
+/** The bass line of a progression: each bar's pattern on its chord's root, low but clear (E1 to D#2). */
+export function bassLine(progression: string[], style: BassStyle): string {
+	return progression
+		.map(chord => {
+			const rootName = /^([A-G]#?)/u.exec(chord)![1]!;
+			let root = noteToMidi(`${rootName}1`)!;
+			if (root < noteToMidi('E1')!) root += 12;
+			return BASS_STYLES[style]
+				.split(' ')
+				.map(token =>
+					token === 'R'
+						? midiToNote(root)
+						: token === 'O'
+							? midiToNote(root + 12)
+							: token === 'F'
+								? midiToNote(root + 7)
+								: token
+				)
+				.join(' ');
+		})
+		.join(' | ');
+}
+
+/** Seven bars of the same beat, then a fill into the next loop. */
+const drumLoop = (bar: string, fill: string) => [...Array<string>(BARS_PER_LOOP - 1).fill(bar), fill].join(' | ');
+
+type ThemeSpec = {
+	bpm: number;
+	progression: string[];
+	melody: string[];
+	lead: { wave: Wave; volume: number; cutoff: number; detune: number; echo: boolean };
+	bass: { style: BassStyle; wave: Wave; volume: number; cutoff: number };
+	pad: { wave: Wave; volume: number; rhythm?: string; drive: boolean };
+	drums: { volume: number; bar: string; fill: string; crash: boolean };
+};
+
+function theme(spec: ThemeSpec): ZoneTheme {
+	return {
+		bpm: spec.bpm,
+		melody: { ...spec.lead, steps: spec.melody.join(' | ') },
+		bass: {
+			wave: spec.bass.wave,
+			volume: spec.bass.volume,
+			cutoff: spec.bass.cutoff,
+			steps: bassLine(spec.progression, spec.bass.style),
+			detune: 0,
+			echo: false
+		},
+		pad: { ...spec.pad, chords: spec.progression.map(chordNotes) },
+		drums: { volume: spec.drums.volume, steps: drumLoop(spec.drums.bar, spec.drums.fill), crash: spec.drums.crash }
+	};
+}
+
+/** The bright lead of the adventure zones: two square waves a little apart. */
+const HERO_LEAD = { wave: 'square', volume: 0.2, cutoff: 2600, detune: 9, echo: true } as const;
+/** A brassy, edgy lead for the darker and fiercer zones. */
+const BRASS_LEAD = { wave: 'sawtooth', volume: 0.17, cutoff: 2200, detune: 12, echo: true } as const;
+/** A rounder lead for the airy and watery zones. */
+const SOFT_LEAD = { wave: 'triangle', volume: 0.42, cutoff: 3000, detune: 6, echo: true } as const;
+
+const STABS = 'x . . x . . x .';
+const OFFBEAT = '. x . x . x . x';
+const PUSH = 'x . x . . x . x';
 
 export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
-	/** Royaume de Dinoland: bright and pastoral, C major. */
-	dinoland: {
-		bpm: 112,
-		melody: {
-			wave: 'square',
-			volume: 0.24,
-			cutoff: 1500,
-			steps: 'E4 - G4 - C5 - G4 E4 | A4 - G4 E4 C4 - . . | F4 - A4 - C5 - A4 F4 | G4 - D4 - B3 - G3 .'
-		},
-		bass: {
-			wave: 'square',
-			volume: 0.18,
-			cutoff: 900,
-			steps: 'C2 . G2 . C3 . G2 . | A1 . E2 . A2 . E2 . | F1 . C2 . F2 . C2 . | G1 . D2 . G2 . B1 .'
-		},
-		pad: {
-			wave: 'sine',
-			volume: 0.12,
-			chords: [
-				['C4', 'E4', 'G4'],
-				['A3', 'C4', 'E4'],
-				['F3', 'A3', 'C4'],
-				['G3', 'B3', 'D4']
-			]
-		},
-		drums: { volume: 0.35, steps: 'k h s h k h s h | k h s h k h s h | k h s h k h s h | k h s h k k s s' }
-	},
-	/** Dinoland Oeste: a western gallop in A minor. */
-	dinowest: {
-		bpm: 126,
-		melody: {
-			wave: 'square',
-			volume: 0.22,
-			cutoff: 1600,
-			steps: 'E4 - - A4 C5 - B4 A4 | E4 - - - . . . . | F4 - A4 - D5 - C5 A4 | G#4 - B4 - E4 - . .'
-		},
-		bass: {
-			wave: 'triangle',
-			volume: 0.45,
-			cutoff: 1200,
-			steps: 'A1 . A2 A2 E2 . E2 E2 | A1 . A2 A2 E2 . E2 E2 | D2 . D3 D3 A2 . A2 A2 | E2 . E3 E3 B1 . G#2 .'
-		},
-		pad: {
-			wave: 'sine',
-			volume: 0.1,
-			chords: [
-				['A3', 'C4', 'E4'],
-				['A3', 'C4', 'E4'],
-				['D4', 'F4', 'A4'],
-				['E3', 'G#3', 'B3']
-			]
-		},
-		drums: { volume: 0.35, steps: repeat('k . h h s . h h') }
-	},
-	/** Jungle: wooden plucks and toms, D dorian. */
-	jungle: {
-		bpm: 100,
-		melody: {
-			wave: 'triangle',
-			volume: 0.5,
-			cutoff: 1800,
-			steps: 'A4 . F4 A4 . G4 F4 D4 | B4 . G4 B4 . A4 G4 D4 | A4 . F4 A4 . C5 B4 A4 | G4 . E4 C4 . D4 E4 .'
-		},
-		bass: {
-			wave: 'triangle',
-			volume: 0.45,
-			cutoff: 1000,
-			steps: 'D2 . . D2 A1 . C2 . | G1 . . G1 D2 . F2 . | D2 . . D2 A1 . C2 . | C2 . . C2 G1 . B1 .'
-		},
-		pad: {
-			wave: 'sine',
-			volume: 0.08,
-			chords: [
-				['D4', 'F4', 'A4'],
-				['G3', 'B3', 'D4'],
-				['D4', 'F4', 'A4'],
-				['C4', 'E4', 'G4']
-			]
-		},
-		drums: { volume: 0.4, steps: repeat('k . t k . t s t') }
-	},
-	/** Islas Atlanteídas: calm and watery, F major. */
-	iles: {
-		bpm: 84,
-		melody: {
-			wave: 'triangle',
-			volume: 0.45,
-			cutoff: 1500,
-			steps: 'A4 - C5 - F4 - - - | D5 - C5 A4 - - . . | D5 - F5 - D5 C5 - - | C5 - A4 - G4 - - -'
-		},
-		bass: {
-			wave: 'sine',
-			volume: 0.5,
-			cutoff: 800,
-			steps: 'F2 - - - C3 - - - | D2 - - - A2 - - - | A#1 - - - F2 - - - | C2 - - - G2 - - -'
-		},
-		pad: {
-			wave: 'triangle',
-			volume: 0.09,
-			chords: [
-				['F3', 'A3', 'C4'],
-				['D3', 'F3', 'A3'],
-				['A#3', 'D4', 'F4'],
-				['C4', 'E4', 'G4']
-			]
-		},
-		drums: { volume: 0.2, steps: repeat('k . h . h . h .') }
-	},
-	/** Gran Todo-Caliente (volcán): low ostinato, E phrygian. */
-	volcano: {
-		bpm: 92,
-		melody: {
-			wave: 'sawtooth',
-			volume: 0.18,
-			cutoff: 1800,
-			steps: 'B4 - - C5 B4 - G4 - | C5 - - D5 C5 - A4 - | D5 - - E5 D5 - B4 - | C5 - B4 A4 G4 - F4 -'
-		},
-		bass: {
-			wave: 'square',
-			volume: 0.2,
-			cutoff: 600,
-			steps: 'E1 E1 . E2 E1 E1 . F1 | E1 E1 . E2 E1 E1 . F1 | G1 G1 . G2 G1 G1 . F1 | F1 F1 . F2 F1 . E1 .'
-		},
-		pad: {
-			wave: 'sawtooth',
-			volume: 0.05,
-			chords: [
-				['E3', 'G3', 'B3'],
-				['F3', 'A3', 'C4'],
-				['G3', 'B3', 'D4'],
-				['F3', 'A3', 'C4']
-			]
-		},
-		drums: { volume: 0.45, steps: repeat('k . s . k k s .') }
-	},
-	/** Estepas Magnéticas: a humming arpeggio, D lydian. */
-	steppe: {
-		bpm: 96,
-		melody: {
-			wave: 'sawtooth',
-			volume: 0.16,
-			cutoff: 1400,
-			steps:
-				'D4 A4 F#4 A4 D5 A4 F#4 A4 | E4 B4 G#4 B4 E5 B4 G#4 B4 | D4 A4 F#4 A4 D5 A4 G#4 A4 | C4 G4 E4 G4 C5 G4 E4 G4'
-		},
-		bass: {
-			wave: 'sine',
-			volume: 0.5,
-			cutoff: 700,
-			steps: 'D2 - - - - - - - | D2 - - - - - - - | D2 - - - - - - - | C2 - - - - - - -'
-		},
-		pad: {
-			wave: 'triangle',
-			volume: 0.1,
-			chords: [
-				['D4', 'F#4', 'A4'],
-				['E4', 'G#4', 'B4'],
-				['D4', 'F#4', 'A4'],
-				['C4', 'E4', 'G4']
-			]
-		},
-		drums: { volume: 0.25, steps: repeat('k . h . k . h .') }
-	},
-	/** Nimbao: airy bells above the clouds, G lydian, no drums. */
-	nimbao: {
-		bpm: 76,
-		melody: {
-			wave: 'triangle',
-			volume: 0.42,
-			cutoff: 1700,
-			steps: 'D5 - B4 - G4 - B4 - | C#5 - A4 - E4 - A4 - | B4 - G4 - E4 - G4 - | A4 - F#4 - D4 - - -'
-		},
-		bass: {
-			wave: 'sine',
-			volume: 0.4,
-			cutoff: 700,
-			steps: 'G2 - - - D3 - - - | A2 - - - E3 - - - | E2 - - - B2 - - - | D2 - - - A2 - - -'
-		},
-		pad: {
-			wave: 'triangle',
-			volume: 0.1,
-			chords: [
-				['G3', 'B3', 'D4'],
-				['A3', 'C#4', 'E4'],
-				['E3', 'G3', 'B3'],
-				['D3', 'F#3', 'A3']
-			]
-		},
-		drums: { volume: 0, steps: repeat('. . . . . . . .') }
-	},
-	/** Isla Monstruo: playful but restless, B minor. */
-	monisl: {
-		bpm: 108,
-		melody: {
-			wave: 'square',
-			volume: 0.2,
-			cutoff: 1500,
-			steps: 'F#4 . D4 . B3 . D4 F#4 | G4 . D4 . B3 . G3 . | E4 . G4 . B4 . G4 E4 | F#4 . C#4 . A#3 . F#3 .'
-		},
-		bass: {
-			wave: 'triangle',
-			volume: 0.45,
-			cutoff: 1000,
-			steps: 'B1 . B2 . F#2 . B2 . | G1 . G2 . D2 . G2 . | E2 . E3 . B2 . E3 . | F#2 . F#3 . C#3 . A#2 .'
-		},
-		pad: {
-			wave: 'sine',
-			volume: 0.08,
-			chords: [
-				['B3', 'D4', 'F#4'],
-				['G3', 'B3', 'D4'],
-				['E3', 'G3', 'B3'],
-				['F#3', 'A#3', 'C#4']
-			]
-		},
-		drums: { volume: 0.35, steps: repeat('k h s h k k s h') }
-	},
-	/** Caushemesh: an underground city, A harmonic minor. */
-	caush: {
-		bpm: 88,
-		melody: {
-			wave: 'sawtooth',
-			volume: 0.17,
-			cutoff: 1500,
-			steps: 'A4 - G#4 A4 B4 - C5 B4 | A4 - F4 - D4 - . . | E4 F4 G#4 - B4 - G#4 F4 | E4 - - - A3 - . .'
-		},
-		bass: {
-			wave: 'sine',
-			volume: 0.5,
-			cutoff: 800,
-			steps: 'A1 . E2 . A1 . E2 . | D2 . A2 . D2 . A2 . | E2 . B2 . E2 . G#2 . | A1 . E2 . A1 . . .'
-		},
-		pad: {
-			wave: 'sawtooth',
-			volume: 0.04,
-			chords: [
-				['A3', 'C4', 'E4'],
-				['D4', 'F4', 'A4'],
-				['E3', 'G#3', 'B3'],
-				['A3', 'C4', 'E4']
-			]
-		},
-		drums: { volume: 0.35, steps: repeat('k . . t s . t .') }
-	},
-	/** Mundo Oscuro: a slow drone and sparse bells, C minor. */
-	darkworld: {
-		bpm: 66,
-		melody: {
-			wave: 'triangle',
-			volume: 0.4,
-			cutoff: 1400,
-			steps: 'G4 - - - D#4 - - - | . . C4 - - - . . | G4 - G#4 - G4 - D#4 - | D4 - - - . . . .'
-		},
-		bass: {
-			wave: 'sawtooth',
-			volume: 0.18,
-			cutoff: 400,
-			steps: 'C2 - - - - - - - | G#1 - - - - - - - | C2 - - - - - - - | G1 - - - - - - -'
-		},
-		pad: {
-			wave: 'triangle',
-			volume: 0.1,
-			chords: [
-				['C3', 'D#3', 'G3'],
-				['G#2', 'C3', 'D#3'],
-				['C3', 'D#3', 'G3'],
-				['G2', 'B2', 'D3']
-			]
-		},
-		drums: { volume: 0.3, steps: repeat('k . k . . . . .') }
-	},
-	/** Combates: driving and low, E minor, a galloping bass under a brassy riff. */
-	fight: {
+	/** Royaume de Dinoland: the hero sets out, C major. */
+	dinoland: theme({
+		bpm: 132,
+		progression: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'G'],
+		melody: [
+			'G4 - C5 - E5 - D5 C5',
+			'D5 - - B4 G4 - . G4',
+			'A4 - C5 - E5 - D5 C5',
+			'C5 - - - A4 - G4 F4',
+			'E4 G4 C5 - E5 - F5 E5',
+			'D5 - B4 - G4 - D5 -',
+			'C5 - A4 F4 C5 - D5 E5',
+			'D5 - - - B4 - G4 .'
+		],
+		lead: HERO_LEAD,
+		bass: { style: 'drive', wave: 'sawtooth', volume: 0.2, cutoff: 700 },
+		pad: { wave: 'sawtooth', volume: 0.06, rhythm: PUSH, drive: false },
+		drums: { volume: 0.5, bar: 'k h s h k k s h', fill: 's . s s t t t t', crash: true }
+	}),
+	/** Dinoland Oeste: a western chase on horseback, A minor. */
+	dinowest: theme({
 		bpm: 138,
-		melody: {
-			wave: 'sawtooth',
-			volume: 0.2,
-			cutoff: 1300,
-			steps: 'E4 - . E4 G4 - A4 - | B4 - . A4 G4 - E4 - | C5 - . B4 A4 - G4 - | F#4 - G4 - A4 - B4 -'
-		},
-		bass: {
-			wave: 'square',
-			volume: 0.22,
-			cutoff: 600,
-			steps: 'E2 E2 E3 E2 E2 E2 D3 E2 | E2 E2 E3 E2 E2 E2 G2 A2 | C2 C2 C3 C2 C2 C2 B2 C2 | B1 B1 B2 B1 B1 B1 D#2 F#2'
-		},
-		pad: {
-			wave: 'sawtooth',
-			volume: 0.04,
-			chords: [
-				['E3', 'G3', 'B3'],
-				['E3', 'G3', 'B3'],
-				['C3', 'E3', 'G3'],
-				['B2', 'D#3', 'F#3']
-			]
-		},
-		drums: { volume: 0.5, steps: repeat('k . h k s . kh .') }
-	},
-	/** Mazmorras (Katakumbas and the others): a low pulse, D minor. */
-	dungeon: {
-		bpm: 72,
-		melody: {
-			wave: 'triangle',
-			volume: 0.4,
-			cutoff: 2000,
-			steps: 'A4 - - - D5 - C5 - | A#4 - - - F4 - . . | G4 - A#4 - D5 - C5 A#4 | A4 - - - C#5 - . .'
-		},
-		bass: {
-			wave: 'square',
-			volume: 0.15,
-			cutoff: 500,
-			steps: 'D2 . . D2 . . D2 . | A#1 . . A#1 . . A#1 . | G1 . . G1 . . G1 . | A1 . . A1 . . A1 .'
-		},
-		pad: {
-			wave: 'sine',
-			volume: 0.1,
-			chords: [
-				['D3', 'F3', 'A3'],
-				['A#2', 'D3', 'F3'],
-				['G2', 'A#2', 'D3'],
-				['A2', 'C#3', 'E3']
-			]
-		},
-		drums: { volume: 0.35, steps: repeat('k . . . s . . .') }
-	}
+		progression: ['Am', 'Am', 'Dm', 'E', 'Am', 'G', 'F', 'E'],
+		melody: [
+			'E4 - A4 - C5 - B4 A4',
+			'E5 - - D5 C5 - B4 -',
+			'D5 - F5 - E5 D5 C5 A4',
+			'G#4 - B4 - E5 - - -',
+			'A4 - C5 E5 - D5 C5 B4',
+			'B4 - D5 - G4 - B4 D5',
+			'C5 - A4 - F4 - A4 C5',
+			'B4 - G#4 - E4 - . .'
+		],
+		lead: BRASS_LEAD,
+		bass: { style: 'gallop', wave: 'square', volume: 0.17, cutoff: 800 },
+		pad: { wave: 'sawtooth', volume: 0.06, rhythm: OFFBEAT, drive: true },
+		drums: { volume: 0.5, bar: 'k h k h s h k h', fill: 's s t t s s t t', crash: true }
+	}),
+	/** Jungle: war drums among the trees, D dorian. */
+	jungle: theme({
+		bpm: 128,
+		progression: ['Dm', 'C', 'G', 'Dm', 'F', 'C', 'G', 'Am'],
+		melody: [
+			'D5 . A4 D5 . C5 A4 G4',
+			'E4 . G4 C5 . E5 D5 C5',
+			'B4 . G4 D5 . B4 G4 B4',
+			'A4 - - F4 D4 - . .',
+			'C5 . A4 F4 . A4 C5 F5',
+			'E5 - C5 - G4 - E4 G4',
+			'D5 . B4 G4 . B4 D5 E5',
+			'C5 - A4 - E4 - A4 .'
+		],
+		lead: { wave: 'triangle', volume: 0.45, cutoff: 2800, detune: 8, echo: true },
+		bass: { style: 'tribal', wave: 'triangle', volume: 0.5, cutoff: 1100 },
+		pad: { wave: 'square', volume: 0.05, rhythm: STABS, drive: false },
+		drums: { volume: 0.55, bar: 'k t . k s t k t', fill: 't t t t s s s s', crash: false }
+	}),
+	/** Islas Atlanteídas: sailing into the wind, F major. */
+	iles: theme({
+		bpm: 120,
+		progression: ['F', 'C', 'Dm', 'A#', 'F', 'C', 'A#', 'C'],
+		melody: [
+			'A4 - C5 - F5 - E5 C5',
+			'G4 - - - E4 - G4 -',
+			'A4 - D5 - F5 - E5 D5',
+			'D5 - C5 - A#4 - . .',
+			'C5 - A4 - F4 - A4 C5',
+			'E5 - D5 - C5 - G4 -',
+			'F4 - A#4 - D5 - C5 A#4',
+			'C5 - - - - - . .'
+		],
+		lead: SOFT_LEAD,
+		bass: { style: 'roll', wave: 'triangle', volume: 0.5, cutoff: 1000 },
+		pad: { wave: 'triangle', volume: 0.08, drive: false },
+		drums: { volume: 0.42, bar: 'k h h s . h k h', fill: 'k . s . s s s s', crash: true }
+	}),
+	/** Gran Todo-Caliente (volcán): heavy riffs over the lava, E phrygian. */
+	volcano: theme({
+		bpm: 140,
+		progression: ['E5', 'E5', 'F5', 'E5', 'G5', 'F5', 'E5', 'F5'],
+		melody: [
+			'E4 - - B4 - - E5 -',
+			'D5 - C5 - B4 - G4 -',
+			'F4 - - C5 - - F5 -',
+			'E5 - D5 C5 B4 - - -',
+			'G4 - - D5 - - G4 B4',
+			'C5 - B4 A4 G4 - F4 -',
+			'E4 - G4 B4 E5 - D5 C5',
+			'B4 - - - F4 - . .'
+		],
+		lead: BRASS_LEAD,
+		bass: { style: 'chug', wave: 'sawtooth', volume: 0.22, cutoff: 600 },
+		pad: { wave: 'sawtooth', volume: 0.07, rhythm: 'x x . x x x . x', drive: true },
+		drums: { volume: 0.55, bar: 'k k s . k k s k', fill: 's s s s t t k k', crash: true }
+	}),
+	/** Estepas Magnéticas: a humming, electric run, D lydian. */
+	steppe: theme({
+		bpm: 136,
+		progression: ['D', 'E', 'Bm', 'A', 'D', 'E', 'G', 'A'],
+		melody: [
+			'D5 A4 F#4 A4 D5 A4 F#4 A4',
+			'E5 B4 G#4 B4 E5 B4 G#4 B4',
+			'D5 B4 F#4 B4 D5 B4 F#4 B4',
+			'C#5 A4 E4 A4 C#5 A4 E5 C#5',
+			'A4 - D5 - E5 - D5 A4',
+			'G#4 - B4 - E5 - B4 G#4',
+			'G4 - B4 - D5 - B4 G4',
+			'A4 - C#5 - E5 - - -'
+		],
+		lead: { wave: 'sawtooth', volume: 0.15, cutoff: 2400, detune: 10, echo: true },
+		bass: { style: 'drive', wave: 'square', volume: 0.16, cutoff: 650 },
+		pad: { wave: 'sawtooth', volume: 0.05, rhythm: OFFBEAT, drive: false },
+		drums: { volume: 0.5, bar: 'k h h k s h k h', fill: 'k k s s k k s s', crash: true }
+	}),
+	/** Nimbao: flying above the clouds, G lydian. */
+	nimbao: theme({
+		bpm: 124,
+		progression: ['G', 'A', 'Em', 'D', 'C', 'A', 'D', 'D'],
+		melody: [
+			'D5 - B4 - G4 - B4 D5',
+			'E5 - C#5 - A4 - C#5 E5',
+			'B4 - - G4 E4 - G4 B4',
+			'A4 - - - F#4 - D4 -',
+			'E4 - G4 - C5 - E5 -',
+			'C#5 - - A4 E4 - A4 C#5',
+			'D5 - A4 - F#4 - A4 D5',
+			'D5 - - - - - . .'
+		],
+		lead: SOFT_LEAD,
+		bass: { style: 'roll', wave: 'sine', volume: 0.55, cutoff: 900 },
+		pad: { wave: 'triangle', volume: 0.09, drive: false },
+		drums: { volume: 0.38, bar: 'k . h . s . h h', fill: 'k . s s t t s s', crash: true }
+	}),
+	/** Isla Monstruo: running from what lurks there, B minor. */
+	monisl: theme({
+		bpm: 144,
+		progression: ['Bm', 'G', 'Em', 'F#', 'Bm', 'G', 'A', 'F#'],
+		melody: [
+			'F#4 B4 D5 B4 F#4 B4 D5 B4',
+			'G4 B4 D5 B4 G4 B4 D5 E5',
+			'E4 G4 B4 G4 E4 G4 B4 E5',
+			'C#5 - A#4 - F#4 - A#4 C#5',
+			'D5 - - B4 - - F#4 -',
+			'G4 - B4 - D5 - E5 D5',
+			'C#5 - A4 - E4 - A4 C#5',
+			'A#4 - - - F#4 - . .'
+		],
+		lead: HERO_LEAD,
+		bass: { style: 'gallop', wave: 'sawtooth', volume: 0.19, cutoff: 700 },
+		pad: { wave: 'sawtooth', volume: 0.06, rhythm: STABS, drive: true },
+		drums: { volume: 0.55, bar: 'k h s h k h s k', fill: 'k s s k s s s s', crash: true }
+	}),
+	/** Caushemesh: marching through the underground city, A harmonic minor. */
+	caush: theme({
+		bpm: 126,
+		progression: ['Am', 'Dm', 'E', 'Am', 'F', 'Dm', 'E', 'E'],
+		melody: [
+			'A4 - - E4 A4 - B4 C5',
+			'D5 - - A4 D5 - E5 F5',
+			'E5 - D5 C5 B4 - G#4 -',
+			'A4 - - - E4 - . .',
+			'C5 - - A4 F4 - A4 C5',
+			'D5 - F5 - E5 D5 C5 B4',
+			'G#4 - B4 - E5 - D5 C5',
+			'B4 - - - G#4 - E4 .'
+		],
+		lead: BRASS_LEAD,
+		bass: { style: 'march', wave: 'square', volume: 0.17, cutoff: 700 },
+		pad: { wave: 'sawtooth', volume: 0.06, rhythm: PUSH, drive: true },
+		drums: { volume: 0.5, bar: 'k . s k k . s t', fill: 't t s s t t s s', crash: true }
+	}),
+	/** Mundo Oscuro: something is coming, C minor. */
+	darkworld: theme({
+		bpm: 120,
+		progression: ['Cm', 'Cm', 'G#', 'G', 'Cm', 'Fm', 'G#', 'G'],
+		melody: [
+			'C5 - - - G4 - - -',
+			'D#5 - D5 - C5 - G4 -',
+			'G#4 - - C5 - - D#5 -',
+			'D5 - - - B4 - G4 -',
+			'C5 - G4 C5 D#5 - D5 C5',
+			'F4 - G#4 - C5 - D#5 -',
+			'D#5 - D5 - C5 - G#4 -',
+			'G4 - - - B4 - D5 -'
+		],
+		lead: BRASS_LEAD,
+		bass: { style: 'chug', wave: 'sawtooth', volume: 0.2, cutoff: 550 },
+		pad: { wave: 'sawtooth', volume: 0.06, rhythm: 'x . . . x . . .', drive: true },
+		drums: { volume: 0.5, bar: 'k . k . s . k h', fill: 'k k s s k k s s', crash: true }
+	}),
+	/** Combates: all out, E minor. */
+	fight: theme({
+		bpm: 150,
+		progression: ['Em', 'Em', 'C', 'D', 'Em', 'G', 'C', 'B'],
+		melody: [
+			'E4 - E5 - D5 - B4 -',
+			'G4 A4 B4 - E5 - D5 B4',
+			'C5 - - G4 C5 - E5 -',
+			'D5 - - A4 D5 - F#4 -',
+			'E5 - B4 - G4 - E4 G4',
+			'B4 - D5 - G4 - B4 D5',
+			'E5 - D5 C5 B4 - A4 G4',
+			'F#4 - B4 - D#5 - - -'
+		],
+		lead: BRASS_LEAD,
+		bass: { style: 'drive', wave: 'sawtooth', volume: 0.22, cutoff: 650 },
+		pad: { wave: 'sawtooth', volume: 0.07, rhythm: PUSH, drive: true },
+		drums: { volume: 0.58, bar: 'k h s k k h s h', fill: 's s s s t t t t', crash: true }
+	}),
+	/** Mazmorras (Katakumbas and the others): creeping through the dark, D minor. */
+	dungeon: theme({
+		bpm: 116,
+		progression: ['Dm', 'Dm', 'A#', 'A', 'Dm', 'Gm', 'A#', 'A'],
+		melody: [
+			'D5 - - A4 - - D5 -',
+			'F5 - E5 - D5 - A4 -',
+			'A#4 - - F4 - - A#4 -',
+			'A4 - C#5 - E5 - - -',
+			'D5 - A4 - F4 - A4 D5',
+			'D5 - - A#4 G4 - A#4 D5',
+			'F5 - D5 - A#4 - F4 -',
+			'E4 - G4 - A4 - C#5 -'
+		],
+		lead: { wave: 'triangle', volume: 0.42, cutoff: 2400, detune: 7, echo: true },
+		bass: { style: 'pulse', wave: 'sawtooth', volume: 0.2, cutoff: 500 },
+		pad: { wave: 'sawtooth', volume: 0.05, rhythm: 'x . . x . . . .', drive: false },
+		drums: { volume: 0.48, bar: 'k . . k s . . .', fill: 'k . s . s s s s', crash: false }
+	})
 };
 
 /** Music of each zone of the map; places outside any zone keep the music already playing. */
@@ -386,18 +419,7 @@ export const ZONE_THEME: Partial<Record<MapZone, ThemeId>> = {
 	[MapZone.DARKWORLD]: 'darkworld'
 };
 
-const NOTE_OFFSETS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-
-/** MIDI number of a note such as `C4` (60) or `F#5`; undefined for anything else. */
-export function noteToMidi(note: string): number | undefined {
-	const match = /^([A-G])(#?)(-?\d)$/u.exec(note);
-	if (!match) return undefined;
-	return (Number(match[3]) + 1) * 12 + NOTE_OFFSETS[match[1]!]! + (match[2] ? 1 : 0);
-}
-
-export const midiToFrequency = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
-
-/** The 32 tokens of a track, without the bar marks. */
+/** The tokens of a track, without the bar marks. */
 export function trackSteps(steps: string): string[] {
 	return steps.split(/\s+/u).filter(token => token && token !== '|');
 }
