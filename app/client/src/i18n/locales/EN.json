@@ -82,6 +82,7 @@
 		"boardTab": "Battle board",
 		"placeOnly": "The battle takes place in {place}.",
 		"slotsShort": "Free slots: {left} of {max}",
+		"rankedUsed": "Clan rank Dinoz: {used} of {max}",
 		"replay": "Watch replay",
 		"noEventsYet": "No actions recorded yet.",
 		"replayStart": "Start of the battle",
@@ -116,7 +117,8 @@
 			"fallen": "Fallen",
 			"busy": "Busy",
 			"elsewhere": "Elsewhere",
-			"level": "Level > 25"
+			"level": "Level > 25",
+			"rankLimit": "Rank quota full"
 		},
 		"owner": "Master: {name}",
 		"level": "Level {level}",
@@ -138,7 +140,8 @@
 			"fallen": "Fell in this battle and cannot return",
 			"busy": "Not available",
 			"elsewhere": "Not at {place}",
-			"level": "Above the championship's level {level}"
+			"level": "Above the championship's level {level}",
+			"rankLimit": "Your clan has already used its {max} rank Dinoz in this battle"
 		},
 		"spectator": "You are watching this battle as a spectator.",
 		"fights": "Recent fights",
@@ -1333,6 +1336,7 @@
 			"membershipLocked": "During the final phases of the Clan Championship nobody can join, leave or be excluded from a registered clan, and it cannot be deleted.",
 			"playerLimit": "You already have the maximum number of Dinoz on the board.",
 			"clanLimit": "Your clan already has the maximum number of Dinoz on the board.",
+			"rankLimit": "Your clan has already used its {max} rank Dinoz in this battle.",
 			"entryFull": "Your clan’s first column is full.",
 			"notOnBoard": "That Dinoz is not on the board.",
 			"leaveFromEntry": "A Dinoz can only withdraw from its clan’s first column.",

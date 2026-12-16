@@ -82,6 +82,7 @@
 		"boardTab": "Schlachtfeld",
 		"placeOnly": "Die Schlacht findet in {place} statt.",
 		"slotsShort": "Freie Plätze: {left} von {max}",
+		"rankedUsed": "Rang-Dinoz des Clans: {used} von {max}",
 		"replay": "Wiederholung ansehen",
 		"noEventsYet": "Noch keine Aktionen aufgezeichnet.",
 		"replayStart": "Beginn der Schlacht",
@@ -116,7 +117,8 @@
 			"fallen": "Gefallen",
 			"busy": "Beschäftigt",
 			"elsewhere": "Woanders",
-			"level": "Stufe > 25"
+			"level": "Stufe > 25",
+			"rankLimit": "Rang-Kontingent voll"
 		},
 		"owner": "Meister: {name}",
 		"level": "Stufe {level}",
@@ -138,7 +140,8 @@
 			"fallen": "In dieser Schlacht gefallen, kann nicht zurückkehren",
 			"busy": "Nicht verfügbar",
 			"elsewhere": "Nicht in {place}",
-			"level": "Über Stufe {level} der Meisterschaft"
+			"level": "Über Stufe {level} der Meisterschaft",
+			"rankLimit": "Dein Clan hat in dieser Schlacht bereits seine {max} Rang-Dinoz eingesetzt"
 		},
 		"spectator": "Du siehst dieser Schlacht als Zuschauer zu.",
 		"fights": "Letzte Kämpfe",
@@ -1296,6 +1299,7 @@
 			"membershipLocked": "Während der Finalrunden der Clan-Meisterschaft kann niemand einem angemeldeten Clan beitreten, ihn verlassen oder aus ihm ausgeschlossen werden, und er kann nicht gelöscht werden.",
 			"playerLimit": "Du hast bereits die Höchstzahl an Dinoz auf dem Spielfeld.",
 			"clanLimit": "Dein Clan hat bereits die Höchstzahl an Dinoz auf dem Spielfeld.",
+			"rankLimit": "Dein Clan hat in dieser Schlacht bereits seine {max} Rang-Dinoz eingesetzt.",
 			"entryFull": "Die erste Spalte deines Clans ist voll.",
 			"notOnBoard": "Dieser Dinoz ist nicht auf dem Spielfeld.",
 			"leaveFromEntry": "Ein Dinoz kann das Spielfeld nur von der ersten Spalte seines Clans aus verlassen.",

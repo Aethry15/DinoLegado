@@ -1,5 +1,4 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
-import { CLAN_EGG_DEMON_RANKS, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
+import { CLAN_EGG_DEMON_RANKS, clanEggBaseRaceSkills, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
@@ -8,6 +7,7 @@ import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState, type Prisma } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
@@ -144,7 +144,8 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	 * les compétences natives de race.
 	 */
 	await removeAllSkillFromDinoz(dinoz.id, tx);
-	for (const skill of race.skillId ?? []) {
+	// A demon of rank S, SS or SSS gets back the innate skills of its ordinary race as well.
+	for (const skill of [...(race.skillId ?? []), ...clanEggBaseRaceSkills(egg?.clanEggRank, race.raceId)]) {
 		await addSkillToDinoz(dinoz.id, skill, true, tx);
 	}
 	await removeAllStatusFromDinoz(dinoz.id, tx);

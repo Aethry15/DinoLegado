@@ -6,6 +6,7 @@ import {
 	CLAN_BATTLE_MAX_DINOZ_PER_CLAN,
 	CLAN_BATTLE_MAX_DINOZ_PER_PLAYER,
 	CLAN_BATTLE_MAX_MOVES,
+	CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN,
 	CLAN_BATTLE_MOVE_INTERVAL_MS,
 	CLAN_BATTLE_SCORE_INTERVAL_MS,
 	CLAN_BATTLE_WIDTH,
@@ -261,6 +262,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 	};
 
 	const side = sideOf(battle, viewer?.clanId);
+	const rankedUsed = side ? await rankedDinozOnSide(db, battle.id, side) : 0;
 	const candidates: ClanBattleCandidate[] = [];
 	if (side && viewer) {
 		const late = joinedTooLate(battle, maxLevel, viewer);
@@ -273,6 +275,8 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			else if (entry === 'dead') blocked = 'fallen';
 			else if (dinoz.life <= 0) blocked = 'dead';
 			else if (maxLevel !== null && dinoz.level > maxLevel) blocked = 'level';
+			else if (!entry && isClanEggRank(dinoz.clanEggRank) && rankedUsed >= CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN)
+				blocked = 'rankLimit';
 			candidates.push({
 				dinozId: dinoz.id,
 				name: dinoz.name,
@@ -344,6 +348,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			slotsLeft: side
 				? Math.max(0, CLAN_BATTLE_MAX_DINOZ_PER_PLAYER - rows.filter(row => row.dinoz.userId === viewerId).length)
 				: 0,
+			rankedUsed,
 			maxLevel,
 			egg: isClanEggRank(eggRank) ? eggRank : null
 		}
@@ -470,6 +475,11 @@ export async function getClanBattles(req: FastifyRequest, reply: FastifyReply) {
 }
 
 /** Sends a Dinoz onto the board: a random empty cell of its clan's first column. */
+/** Rank-egg Dinoz a clan has brought onto this battle's board, whether still there, gone or fallen. */
+function rankedDinozOnSide(db: Pick<Tx, 'clanBattleDinoz'>, battleId: number, side: ClanBattleSide) {
+	return db.clanBattleDinoz.count({ where: { battleId, side, dinoz: { clanEggRank: { not: null } } } });
+}
+
 export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
 	const { battleId } = clanBattleParamsSchema.parse(req.params);
@@ -490,7 +500,7 @@ export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 
 		const dinoz = await tx.dinoz.findFirst({
 			where: { id: dinozId, userId },
-			select: { id: true, life: true, state: true, placeId: true, level: true }
+			select: { id: true, life: true, state: true, placeId: true, level: true, clanEggRank: true }
 		});
 		if (!dinoz) throw new ExpectedError('dinozNotFound', { params: { dinozId } });
 		if (dinoz.life <= 0) throw new ExpectedError('clanBattle.dinozDead');
@@ -517,6 +527,14 @@ export async function joinClanBattle(req: FastifyRequest, reply: FastifyReply) {
 		}
 		if (active.filter(row => row.side === side).length >= CLAN_BATTLE_MAX_DINOZ_PER_CLAN) {
 			throw new ExpectedError('clanBattle.clanLimit');
+		}
+		// A clan brings at most 4 rank-egg Dinoz over the whole battle; one coming back keeps its place.
+		if (
+			!existing &&
+			isClanEggRank(dinoz.clanEggRank) &&
+			(await rankedDinozOnSide(tx, battleId, side)) >= CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN
+		) {
+			throw new ExpectedError('clanBattle.rankLimit', { params: { max: CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN } });
 		}
 		const cell = pickClanBattleEntryCell(side, active, Math.random);
 		if (!cell) throw new ExpectedError('clanBattle.entryFull');

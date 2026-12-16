@@ -44,6 +44,7 @@
 			<aside v-if="!replay && battle.viewer.side && battle.status !== 'finished'" class="roster">
 				<h2>{{ $t('clanBattle.yourDinoz') }}</h2>
 				<p>{{ $t('clanBattle.slotsShort', { max: maxPerPlayer, left: battle.viewer.slotsLeft }) }}</p>
+				<p>{{ $t('clanBattle.rankedUsed', { used: battle.viewer.rankedUsed, max: maxRankedPerClan }) }}</p>
 				<ul>
 					<!-- On the board: its moves, and the way out from its own touchline. -->
 					<li
@@ -80,7 +81,11 @@
 						:class="{ blocked: !!dinoz.blocked }"
 						v-tippy="{
 							content: dinoz.blocked
-								? $t(`clanBattle.blocked.${dinoz.blocked}`, { place: placeName, level: battle?.viewer.maxLevel })
+								? $t(`clanBattle.blocked.${dinoz.blocked}`, {
+										place: placeName,
+										level: battle?.viewer.maxLevel,
+										max: maxRankedPerClan
+									})
 								: '',
 							theme: 'small'
 						}"
@@ -310,6 +315,7 @@
 import { defineComponent, markRaw } from 'vue';
 import {
 	CLAN_BATTLE_MAX_DINOZ_PER_PLAYER,
+	CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN,
 	type ClanBattleCandidate,
 	type ClanBattleCell,
 	type ClanBattleDinozView,
@@ -385,6 +391,7 @@ export default defineComponent({
 			timers: [] as number[],
 			observer: null as ResizeObserver | null,
 			maxPerPlayer: CLAN_BATTLE_MAX_DINOZ_PER_PLAYER,
+			maxRankedPerClan: CLAN_BATTLE_MAX_RANKED_DINOZ_PER_CLAN,
 			replay: null as ClanBattleReplay | null,
 			// How many of the replay's events have happened on the board shown.
 			replayStep: 0,
