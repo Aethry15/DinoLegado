@@ -4,6 +4,7 @@ export async function getDinozFromItinerantShop(dinozId: number, userId: string)
 	const user = await prisma.user.findUnique({
 		where: { id: userId },
 		select: {
+			shopKeeper: true,
 			id: true,
 			wallets: {
 				where: { type: 'GOLD' },

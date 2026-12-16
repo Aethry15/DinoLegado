@@ -126,15 +126,16 @@ export default defineComponent({
 		async load() {
 			try {
 				const data = await InventoryService.getAllIngredientsData();
-				const quantitiesById = new Map(data.map((row: { id: number; quantity: number }) => [row.id, row.quantity]));
+				const stock = new Map(data.map(row => [row.id, row]));
 
 				this.ingredientList = orderedIngredientIds.map(ingredientId => {
 					const ref = ingredientList[ingredientId];
+					const held = stock.get(ref.ingredientId);
 					return {
 						ingredientId: ref.ingredientId,
 						name: ref.name.toLowerCase(),
-						quantity: quantitiesById.get(ref.ingredientId) ?? 0,
-						maxQuantity: ref.maxQuantity,
+						quantity: held?.quantity ?? 0,
+						maxQuantity: held?.maxQuantity ?? ref.maxQuantity,
 						price: ref.price
 					} as IngredientFiche;
 				});

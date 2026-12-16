@@ -5,6 +5,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
 import { getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
+import { getIngredientMaxQuantity } from '../../Inventory/ingredientCapacity.js';
 import { prisma } from '../../prisma.js';
 
 type MarketItem = {
@@ -45,14 +46,6 @@ function getItemMaxQuantity(shopKeeper: boolean, itemId: number) {
 		return Math.round(item.maxQuantity * 1.5);
 	}
 	return item.maxQuantity;
-}
-
-function getIngredientMaxQuantity(shopKeeper: boolean, ingredientId: number) {
-	const ingredient = Object.values(ingredientList).find(i => i.ingredientId === ingredientId);
-	if (!ingredient) {
-		throw new ExpectedError(`Ingredient ${ingredientId} does not exist`);
-	}
-	return shopKeeper ? Math.round(ingredient.maxQuantity * 1.5) : ingredient.maxQuantity;
 }
 
 export async function assertUserOwnsOfferContent(

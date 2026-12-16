@@ -7,6 +7,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyRequest } from 'fastify';
 
 import { getDinozFromItinerantShop } from '../../Dinoz/Controller/getDinozFromItinerantShop.controller.js';
+import { getIngredientMaxQuantity } from '../../Inventory/ingredientCapacity.js';
 import { getSpecificSecret } from '../../jobs/controller/getSpecificSecret.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
 import { checkCondition } from '../../utils/conditions/checkCondition.js';
@@ -63,7 +64,7 @@ export async function getIngredientsFromItinerantShop(
 			ingredientId: ingredientReference.ingredientId,
 			price: ingBuy.price,
 			quantity: ingredientPlayer ? ingredientPlayer.quantity : 0,
-			maxQuantity: ingredientReference.maxQuantity
+			maxQuantity: getIngredientMaxQuantity(player.shopKeeper, ingredientReference.ingredientId)
 		};
 	});
 }

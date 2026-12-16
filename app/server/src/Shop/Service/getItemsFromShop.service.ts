@@ -5,6 +5,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
 import { checkDinozPlace } from '../../Dinoz/Service/checkDinozPlace.service.js';
+import { getIngredientMaxQuantity } from '../../Inventory/ingredientCapacity.js';
 import { getItemMaxQuantity } from '../../Inventory/Service/getAllItemsData.service.js';
 import { checkShopCondition } from '../Controller/checkShopCondition.controller.js';
 import { getUserShopItemsDataRequest } from '../Controller/getUserShopItemsData.controller.js';
@@ -50,6 +51,7 @@ export async function getItemsFromShopHandler(
 				return {
 					id: itemSold.id,
 					price: itemSold.price,
+					maxQuantity: getIngredientMaxQuantity(playerShopData.shopKeeper, itemSold.id),
 					quantity: itemPlayer?.quantity ?? 0,
 					type: itemSold.type
 				};

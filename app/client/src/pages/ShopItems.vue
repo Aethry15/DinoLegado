@@ -500,6 +500,7 @@ export default defineComponent({
 			const realIngredient = Object.values(ingredientList).find(i => i.ingredientId === item.id);
 			return {
 				...realIngredient,
+				maxQuantity: item.maxQuantity ?? realIngredient?.maxQuantity,
 				price: item.price,
 				quantity: item.quantity ?? 0
 			} as IngredientFiche;

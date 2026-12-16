@@ -1,7 +1,6 @@
-import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
-import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
+import { getIngredientMaxQuantity } from '../ingredientCapacity.js';
 import { getUserIngredientDataRequest } from '../Controller/getUserIngredient.controller.js';
 
 export async function getAllIngredientsData(req: FastifyRequest, reply: FastifyReply) {
@@ -18,23 +17,11 @@ export async function getAllIngredientsData(req: FastifyRequest, reply: FastifyR
 			return reply.status(404).send({ error: 'No ingredient data found for user' });
 		}
 
-		const ingredientsById = new Map(
-			Object.values(ingredientList).map(ingredient => [ingredient.ingredientId, ingredient])
-		);
-
-		const dto = userIngredientData.ingredients.map(i => {
-			const ingredient = ingredientsById.get(i.ingredientId);
-
-			if (!ingredient) {
-				throw new ExpectedError(`Ingredient ${i.ingredientId} does not exist`);
-			}
-
-			return {
-				id: ingredient.ingredientId,
-				quantity: i.quantity,
-				maxQuantity: ingredient.maxQuantity
-			};
-		});
+		const dto = userIngredientData.ingredients.map(i => ({
+			id: i.ingredientId,
+			quantity: i.quantity,
+			maxQuantity: getIngredientMaxQuantity(userIngredientData.shopKeeper, i.ingredientId)
+		}));
 
 		return reply.status(200).send(dto);
 	} catch (error) {
