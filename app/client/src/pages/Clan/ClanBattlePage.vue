@@ -117,7 +117,7 @@
 							v-for="obstacle in battle.obstacles"
 							:key="`o${obstacle.x}-${obstacle.y}`"
 							class="cell obstacle"
-							:class="{ stump: obstacle.stump }"
+							:class="{ stump: obstacle.stump, other: (obstacle.x + obstacle.y) % 2 === 1 }"
 							:style="cellStyle(obstacle)"
 						/>
 						<button
@@ -136,7 +136,7 @@
 								class="sprite"
 								:display="unit.display"
 								:width="spriteSize"
-								:height="spriteSize"
+								:height="spriteHeight"
 								:scale="spriteScale"
 								:flip="unit.side === 'right'"
 								:still="selected?.id !== unit.id"
@@ -230,6 +230,18 @@
 				>
 					<i :style="{ width: `${replayProgress}%` }" />
 				</div>
+				<!-- F5 for the board alone (and the only way on a phone): the page stays, the Dinoz that moved move. -->
+				<button
+					class="refreshButton"
+					:class="{ spinning: refreshing }"
+					type="button"
+					:aria-label="$t('clanBattle.refreshBoard')"
+					v-tippy="{ content: $t('clanBattle.refreshBoard'), theme: 'small' }"
+					:disabled="refreshing || loadingReplay || busy"
+					@click="refreshBoard"
+				>
+					⟳
+				</button>
 			</div>
 			<p v-if="replay" class="replayEvent" :class="currentEvent?.type">
 				{{ replayText }}
@@ -325,6 +337,8 @@ const NARROW_BOARD_PX = 480;
  * the two bounds below.
  */
 const REPLAY_TOTAL_MS = 45_000;
+/** Height of a board Dinoz's frame, at the full-width board's scale (its width stays 55). */
+const SPRITE_FRAME_HEIGHT = 85;
 const REPLAY_STEP_MIN_MS = 90;
 const REPLAY_STEP_MAX_MS = 700;
 /** The end of a replay stays on screen this long before the latest board comes back. */
@@ -356,6 +370,7 @@ export default defineComponent({
 			// How many of the replay's events have happened on the board shown.
 			replayStep: 0,
 			loadingReplay: false,
+			refreshing: false,
 			viewVersion: 0,
 			playing: false,
 			playTimer: 0
@@ -375,6 +390,11 @@ export default defineComponent({
 		},
 		spriteSize(): number {
 			return Math.round(55 * this.spriteScale);
+		},
+		// Taller than wide: the drawing is centred in its frame, and a 55 high frame cut the heads of
+		// the tall Dinoz (Rocky, Wanwan…). The CSS shift below keeps the feet where they were.
+		spriteHeight(): number {
+			return Math.round(SPRITE_FRAME_HEIGHT * this.spriteScale);
 		},
 		ownUnits(): ClanBattleDinozView[] {
 			return this.battle?.dinoz.filter(unit => this.isOwn(unit)) ?? [];
@@ -544,6 +564,7 @@ export default defineComponent({
 	// As on the original board, what the others did shows only on reloading the page (F5) or after one of
 	// the viewer's own actions: the board is not reloaded on its own.
 	async mounted() {
+		window.addEventListener('keydown', this.reloadKey);
 		await this.refresh();
 		this.timers.push(
 			window.setInterval(() => {
@@ -555,6 +576,7 @@ export default defineComponent({
 		);
 	},
 	beforeUnmount() {
+		window.removeEventListener('keydown', this.reloadKey);
 		this.viewVersion++;
 		this.timers.forEach(timer => window.clearInterval(timer));
 		this.pause();
@@ -618,6 +640,29 @@ export default defineComponent({
 				if (version === this.viewVersion && !this.replay) this.apply(battle);
 			} catch (e) {
 				if (!quiet) errorHandler.handle(e, this.$toast);
+			}
+		},
+		/**
+		 * F5 (or Ctrl+R) on the board, as on the original site: the board stays on screen and the Dinoz
+		 * that moved glide to their new cells, instead of the whole application starting again on a
+		 * blank page. Ctrl+F5 and Shift+F5 still reload the page.
+		 */
+		reloadKey(event: KeyboardEvent) {
+			const f5 = event.key === 'F5' && !event.ctrlKey && !event.metaKey;
+			const ctrlR = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'r';
+			if ((!f5 && !ctrlR) || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			void this.refreshBoard();
+		},
+		/** Asks the server for the board alone, leaving any replay first. */
+		async refreshBoard() {
+			if (this.refreshing || this.busy || this.loadingReplay) return;
+			this.refreshing = true;
+			try {
+				if (this.replay) await this.finishReplay();
+				else await this.refresh();
+			} finally {
+				this.refreshing = false;
 			}
 		},
 		async act(action: () => Promise<void>) {
@@ -1072,12 +1117,16 @@ $right: #f08a24;
 .obstacle.stump::before {
 	background-image: url('../../assets/clanObstacles/stump.webp');
 }
-// The final's board: red war flags, and here and there the bones of a fallen Dinoz.
+// The final's board: red war flags, and here and there the bones of a fallen Dinoz: a Kabuki still
+// wearing tufts of its mane, or a Sirain with its long ears (one or the other by the cell).
 .theme-final .obstacle::before {
 	background-image: url('../../assets/clanObstacles/flag.webp');
 }
 .theme-final .obstacle.stump::before {
-	background-image: url('../../assets/clanObstacles/skeleton.webp');
+	background-image: url('../../assets/clanObstacles/skeleton-kabuki.webp');
+}
+.theme-final .obstacle.stump.other::before {
+	background-image: url('../../assets/clanObstacles/skeleton-sirain.webp');
 }
 .unit {
 	display: flex;
@@ -1111,7 +1160,9 @@ $right: #f08a24;
 	// its height: this puts the feet near the bottom of the cell.
 	.sprite {
 		flex: none;
-		transform: translate(5%, 34%);
+		// The frame is 85 high and the Dinoz centred in it: pulled down by 39.6% of 85, its feet stand
+		// where they stood in the old 55 high frame (pulled down by 34% of 55).
+		transform: translate(5%, 39.6%);
 		pointer-events: none;
 	}
 	.lifeLine {
@@ -1362,6 +1413,32 @@ $right: #f08a24;
 		border-style: solid;
 		border-width: 0 4px;
 		border-color: #f2f2f2;
+	}
+}
+.refreshButton {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #f2f2f2;
+	font-size: 17px;
+	line-height: 22px;
+	cursor: pointer;
+	&:hover:not(:disabled) {
+		filter: drop-shadow(0 0 3px rgb(255 255 255 / 70%));
+	}
+	&:disabled {
+		cursor: wait;
+	}
+	&.spinning {
+		animation: refreshSpin 0.7s linear infinite;
+	}
+}
+@keyframes refreshSpin {
+	to {
+		transform: rotate(360deg);
 	}
 }
 .track {

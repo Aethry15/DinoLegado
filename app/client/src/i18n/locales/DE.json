@@ -84,6 +84,7 @@
 		"replayTime": "{time} nach Beginn",
 		"replayPlay": "Abspielen",
 		"replayPause": "Pause",
+		"refreshBoard": "Spielbrett aktualisieren",
 		"replayBar": "Wiederholung der Schlacht",
 		"replayBarHelp": "Klicke auf den Balken, um zu diesem Moment zu springen; am Ende kehrst du zum aktuellen Spielbrett zurück.",
 		"replayEmpty": "In dieser Schlacht ist nichts passiert.",

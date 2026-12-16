@@ -84,6 +84,7 @@
 		"replayTime": "{time} après le début",
 		"replayPlay": "Lecture",
 		"replayPause": "Pause",
+		"refreshBoard": "Actualiser le plateau",
 		"replayBar": "Rediffusion de la bataille",
 		"replayBarHelp": "Clique sur la barre pour aller à ce moment ; tout au bout, tu reviens au plateau actuel.",
 		"replayEmpty": "Rien ne s’est passé dans cette bataille.",

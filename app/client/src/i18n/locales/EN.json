@@ -84,6 +84,7 @@
 		"replayTime": "{time} after the start",
 		"replayPlay": "Play",
 		"replayPause": "Pause",
+		"refreshBoard": "Refresh the board",
 		"replayBar": "Battle replay",
 		"replayBarHelp": "Click the bar to jump to that moment; its end brings you back to the current board.",
 		"replayEmpty": "Nothing happened in this battle.",
