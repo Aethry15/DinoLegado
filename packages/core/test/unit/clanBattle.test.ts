@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	canLeaveClanBattle,
+	CLAN_BATTLE_DOOMSDAY_THEME,
+	CLAN_BATTLE_FINAL_THEME,
 	CLAN_BATTLE_HEIGHT,
 	CLAN_BATTLE_MAX_MOVES,
 	CLAN_BATTLE_MOVE_INTERVAL_MS,
@@ -13,10 +15,12 @@ import {
 	clanBattlePoints,
 	type ClanBattleReplayEvent,
 	clanBattleReplayFrame,
+	clanBattleRoundThemes,
 	clanBattleScoreLines,
 	type ClanBattleUnit,
 	dueClanBattleScoreCounts,
 	generateClanBattleBoard,
+	isClanBattleBoardSymmetric,
 	pickClanBattleEntryCell,
 	pickClanBattlePlace,
 	resolveClanBattleMove
@@ -46,6 +50,28 @@ describe('clan battle board', () => {
 			expect(obstacles.every(o => o.x >= 1 && o.x <= CLAN_BATTLE_WIDTH - 2)).toBe(true);
 			expect(obstacles.every(o => o.y >= 0 && o.y < CLAN_BATTLE_HEIGHT)).toBe(true);
 		}
+	});
+
+	it('repeats the left half on the right one, turned half a turn', () => {
+		for (const forced of [undefined, CLAN_BATTLE_FINAL_THEME, CLAN_BATTLE_DOOMSDAY_THEME]) {
+			for (let seed = 1; seed <= 20; seed++) {
+				const { obstacles } = generateClanBattleBoard(seeded(seed), forced);
+				const cells = new Set(obstacles.map(o => `${o.x}:${o.y}:${o.stump}`));
+				const turned = obstacles.map(o => `${CLAN_BATTLE_WIDTH - 1 - o.x}:${CLAN_BATTLE_HEIGHT - 1 - o.y}:${o.stump}`);
+				expect(turned.every(cell => cells.has(cell))).toBe(true);
+				expect(isClanBattleBoardSymmetric(obstacles)).toBe(true);
+			}
+		}
+	});
+
+	it('tells a board drawn before the mirrored halves from one drawn now', () => {
+		const { obstacles } = generateClanBattleBoard(seeded(3));
+		// Moving one obstacle, or turning one into the other kind, breaks the symmetry.
+		const moved = obstacles.map((o, i) => (i === 0 ? { ...o, y: (o.y + 1) % CLAN_BATTLE_HEIGHT } : o));
+		const changed = obstacles.map((o, i) => (i === 0 ? { ...o, stump: !o.stump } : o));
+		expect(isClanBattleBoardSymmetric(moved)).toBe(false);
+		expect(isClanBattleBoardSymmetric(changed)).toBe(false);
+		expect(isClanBattleBoardSymmetric([{ x: 3, y: 4, stump: false }])).toBe(false);
 	});
 
 	it('changes the layout from one battle to the next and leaves no free cell walled in', () => {
@@ -84,9 +110,24 @@ describe('clan battle board', () => {
 		expect([...places].every(place => placeListv2[place].map === MapZone.DINOLAND)).toBe(true);
 	});
 
-	it('uses both obstacle themes', () => {
+	it('draws mushrooms, cacti and the end of the world, never the final’s board', () => {
 		const themes = new Set(Array.from({ length: 30 }, (_, seed) => generateClanBattleBoard(seeded(seed + 1)).theme));
-		expect([...themes].sort()).toEqual(['cactus', 'mushroom']);
+		expect([...themes].sort()).toEqual(['cactus', 'doomsday', 'mushroom']);
+	});
+
+	it('gives a round’s battles the themes in turn, so that a round never plays all on the same board', () => {
+		for (let seed = 1; seed <= 10; seed++) {
+			const themes = clanBattleRoundThemes(3, seeded(seed));
+			expect([...themes].sort()).toEqual(['cactus', 'doomsday', 'mushroom']);
+			expect(new Set(clanBattleRoundThemes(2, seeded(seed))).size).toBe(2);
+		}
+		expect(clanBattleRoundThemes(4, seeded(1), CLAN_BATTLE_DOOMSDAY_THEME)).toEqual([
+			'doomsday',
+			'mushroom',
+			'cactus',
+			'doomsday'
+		]);
+		expect(clanBattleRoundThemes(0, seeded(1))).toEqual([]);
 	});
 
 	it('keeps a forced theme (the final, the doomsday round) with a fair share of its second obstacle', () => {

@@ -2,7 +2,11 @@ import {
 	CLAN_BATTLE_DOOMSDAY_THEME,
 	CLAN_BATTLE_FINAL_THEME,
 	CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND,
-	type ClanBattleTheme
+	type ClanBattleObstacle,
+	clanBattleRoundThemes,
+	type ClanBattleTheme,
+	generateClanBattleBoard,
+	isClanBattleBoardSymmetric
 } from '@dinorpg/core/models/clan/clanBattle.js';
 import {
 	CLAN_CHAMPIONSHIP_BYE_POINTS,
@@ -36,7 +40,7 @@ import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import type { ClanChampionship, Prisma } from '../../../../prisma/index.js';
+import type { ClanBattle, ClanChampionship, Prisma } from '../../../../prisma/index.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { publishClanChampionshipNews } from '../../News/Service/clanChampionshipNews.service.js';
 import { newNotif } from '../../Notification/Service/notification.service.js';
@@ -154,6 +158,20 @@ export async function assertClanMembershipOpen(
 	if (locked) throw new ExpectedError('clanBattle.membershipLocked', { statusCode: 409 });
 }
 
+/**
+ * The boards of a round's battles, in the order of its ties. The final has its own; every other round
+ * takes turns between the themes, and the round where the end of the world first appeared starts with it.
+ */
+function roundThemes(phase: 'groups' | 'finals', round: number, battles: number, final = false): ClanBattleTheme[] {
+	if (final) return Array.from({ length: battles }, () => CLAN_BATTLE_FINAL_THEME);
+	const first =
+		phase === 'groups' && round === CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND ? CLAN_BATTLE_DOOMSDAY_THEME : undefined;
+	return clanBattleRoundThemes(battles, Math.random, first);
+}
+
+const battleCount = (ties: ClanChampionshipTie[]) =>
+	ties.filter(([left, right]) => left !== null && right !== null).length;
+
 /** Opens the ties of a round: a battle where two clans meet, a free pass where one stands alone. */
 async function openTies(
 	tx: Tx,
@@ -161,11 +179,13 @@ async function openTies(
 	round: number,
 	ties: ClanChampionshipTie[],
 	now: Date,
-	theme: ClanBattleTheme | undefined,
+	themes: ClanBattleTheme[],
 	start = now
 ) {
+	let battles = 0;
 	for (const [slot, [left, right]] of ties.entries()) {
-		const battle = left !== null && right !== null ? await openClanBattle(tx, left, right, start, theme) : null;
+		const battle =
+			left !== null && right !== null ? await openClanBattle(tx, left, right, start, themes[battles++]) : null;
 		await tx.clanChampionshipMatch.create({
 			data: {
 				championshipId,
@@ -202,9 +222,35 @@ async function openGroupRound(tx: Tx, championshipId: number, round: number, now
 			data: { points: { increment: CLAN_CHAMPIONSHIP_BYE_POINTS }, byes: { increment: 1 } }
 		});
 	}
-	const theme = round === CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND ? CLAN_BATTLE_DOOMSDAY_THEME : undefined;
-	await openTies(tx, championshipId, round, ties, now, theme, start);
+	await openTies(tx, championshipId, round, ties, now, roundThemes('groups', round, battleCount(ties)), start);
 	await tx.clanChampionship.update({ where: { id: championshipId }, data: { phase: 'groups', round } });
+}
+
+type BoardBattle = Pick<ClanBattle, 'id' | 'theme' | 'obstacles' | 'startAt' | 'finishedAt'>;
+
+/**
+ * A battle drawn before the board's latest rules (the mirrored halves, the themes taking turns) gets a
+ * board drawn by them, as long as it has not started and no Dinoz has entered it: a round already drawn
+ * plays on the new boards. Each battle comes with the theme it must have, or none to keep its own.
+ * Boards that already follow the rules are left alone, so it changes each battle at most once.
+ */
+export async function redrawUnstartedBoards(
+	tx: Pick<Tx, 'clanBattle' | 'clanBattleDinoz'>,
+	battles: { battle: BoardBattle; theme?: ClanBattleTheme }[],
+	now: Date
+) {
+	for (const { battle, theme } of battles) {
+		if (battle.finishedAt || battle.startAt <= now) continue;
+		const wanted = theme ?? (battle.theme as ClanBattleTheme);
+		const obstacles = battle.obstacles as unknown as ClanBattleObstacle[];
+		if (battle.theme === wanted && isClanBattleBoardSymmetric(obstacles)) continue;
+		if ((await tx.clanBattleDinoz.count({ where: { battleId: battle.id } })) > 0) continue;
+		const board = generateClanBattleBoard(Math.random, wanted);
+		await tx.clanBattle.update({
+			where: { id: battle.id },
+			data: { theme: board.theme, obstacles: board.obstacles as unknown as Prisma.InputJsonArray }
+		});
+	}
 }
 
 /**
@@ -230,6 +276,20 @@ async function advanceClanChampionship(tx: Tx, id: number, now: Date) {
 		orderBy: { slot: 'asc' },
 		include: { battle: true }
 	});
+	// Battles drawn before the latest rules get them before they start. The round the end of the world
+	// first appeared in takes its themes in turn from it (always the same ones, so they are set once); any
+	// other battle keeps its look (the final's own, or the one it was drawn with) and only gets the mirrored
+	// halves.
+	const battles = matches.flatMap(match => (match.battle ? [match.battle] : []));
+	const themes =
+		championship.phase === 'groups' && championship.round === CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND
+			? roundThemes('groups', championship.round, battles.length)
+			: undefined;
+	await redrawUnstartedBoards(
+		tx,
+		battles.map((battle, i) => ({ battle, theme: themes?.[i] })),
+		now
+	);
 	if (matches.some(match => !match.resolvedAt && match.battle && !match.battle.finishedAt)) return;
 
 	const groups = championship.phase === 'groups';
@@ -291,7 +351,8 @@ async function advanceClanChampionship(tx: Tx, id: number, now: Date) {
 	}
 	// Only the bracket's last tie is the final (a group round with a single battle is not): it gets its own board.
 	const final = clanChampionshipStage(ties.length) === 'final';
-	await openTies(tx, id, championship.round + 1, ties, now, final ? CLAN_BATTLE_FINAL_THEME : undefined, start);
+	const nextThemes = roundThemes('finals', championship.round + 1, battleCount(ties), final);
+	await openTies(tx, id, championship.round + 1, ties, now, nextThemes, start);
 	await tx.clanChampionship.update({ where: { id }, data: { phase: 'finals', round: championship.round + 1 } });
 }
 
