@@ -46,6 +46,25 @@ describe('zone music loops', () => {
 		expect(theme.bpm).toBeLessThanOrEqual(155);
 	});
 
+	it('gives every zone a sound of its own: no two share their drums, lead, chords and bass', () => {
+		const sounds = Object.values(ZONE_THEME).map(id => {
+			const theme = ZONE_THEMES[id];
+			const chords = theme.pad.arp ? 'arp' : theme.pad.rhythm ? 'struck' : 'held';
+			return [
+				theme.drums.kit,
+				theme.melody.wave,
+				theme.melody.gate,
+				chords,
+				theme.bass.steps.split(' ').slice(0, 8).join(' ')
+			].join('/');
+		});
+		expect(new Set(sounds).size).toBe(sounds.length);
+		for (const [, theme] of themes) {
+			expect(theme.swing).toBeGreaterThanOrEqual(0);
+			expect(theme.swing).toBeLessThanOrEqual(0.33);
+		}
+	});
+
 	it('keeps each loop short enough to repeat easily (under 20 seconds)', () => {
 		for (const [, theme] of themes) expect((STEPS_PER_LOOP * 60) / theme.bpm / 2).toBeLessThan(20);
 	});

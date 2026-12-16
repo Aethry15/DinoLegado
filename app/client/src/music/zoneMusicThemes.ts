@@ -40,19 +40,30 @@ export type ThemeTrack = {
 	detune: number;
 	/** An echo a dotted eighth later. */
 	echo: boolean;
+	/** Share of each note's length that sounds: short for plucked or struck sounds, long for sung ones. */
+	gate: number;
 };
+
+/**
+ * How a zone's drums sound: `rock` a full kit, `tribal` toms and a shaker instead of the snare
+ * and hat, `light` a soft kick with a rim click and a shaker, `electro` a tight machine kit.
+ */
+export type DrumKit = 'rock' | 'tribal' | 'light' | 'electro';
 
 export type ZoneTheme = {
 	bpm: number;
+	/** 0 to 0.33: how late the off-beat eighths come, for a lilting or galloping feel. */
+	swing: number;
 	melody: ThemeTrack;
 	bass: ThemeTrack;
 	/**
 	 * One chord per bar. `rhythm` (8 steps of `x` and `.`) strikes them short, on the beat;
-	 * without it they are held through the bar. `drive` gives them a gritty, guitar-like edge.
+	 * `arp` plays their notes one after the other on every eighth, up high; otherwise they are
+	 * held through the bar. `drive` gives them a gritty, guitar-like edge.
 	 */
-	pad: { wave: Wave; volume: number; chords: string[][]; rhythm?: string; drive: boolean };
+	pad: { wave: Wave; volume: number; chords: string[][]; rhythm?: string; arp: boolean; drive: boolean };
 	/** `crash` marks the start of every loop with a cymbal. */
-	drums: { volume: number; steps: string; crash: boolean };
+	drums: { volume: number; steps: string; crash: boolean; kit: DrumKit };
 };
 
 export const BARS_PER_LOOP = 8;
@@ -138,17 +149,19 @@ const drumLoop = (bar: string, fill: string) => [...Array<string>(BARS_PER_LOOP 
 
 type ThemeSpec = {
 	bpm: number;
+	swing?: number;
 	progression: string[];
 	melody: string[];
-	lead: { wave: Wave; volume: number; cutoff: number; detune: number; echo: boolean };
+	lead: { wave: Wave; volume: number; cutoff: number; detune: number; echo: boolean; gate: number };
 	bass: { style: BassStyle; wave: Wave; volume: number; cutoff: number };
-	pad: { wave: Wave; volume: number; rhythm?: string; drive: boolean };
-	drums: { volume: number; bar: string; fill: string; crash: boolean };
+	pad: { wave: Wave; volume: number; rhythm?: string; arp?: boolean; drive: boolean };
+	drums: { volume: number; bar: string; fill: string; crash: boolean; kit: DrumKit };
 };
 
 function theme(spec: ThemeSpec): ZoneTheme {
 	return {
 		bpm: spec.bpm,
+		swing: spec.swing ?? 0,
 		melody: { ...spec.lead, steps: spec.melody.join(' | ') },
 		bass: {
 			wave: spec.bass.wave,
@@ -156,47 +169,61 @@ function theme(spec: ThemeSpec): ZoneTheme {
 			cutoff: spec.bass.cutoff,
 			steps: bassLine(spec.progression, spec.bass.style),
 			detune: 0,
-			echo: false
+			echo: false,
+			gate: 0.85
 		},
-		pad: { ...spec.pad, chords: spec.progression.map(chordNotes) },
-		drums: { volume: spec.drums.volume, steps: drumLoop(spec.drums.bar, spec.drums.fill), crash: spec.drums.crash }
+		pad: { ...spec.pad, arp: spec.pad.arp ?? false, chords: spec.progression.map(chordNotes) },
+		drums: {
+			volume: spec.drums.volume,
+			steps: drumLoop(spec.drums.bar, spec.drums.fill),
+			crash: spec.drums.crash,
+			kit: spec.drums.kit
+		}
 	};
 }
 
-/** The bright lead of the adventure zones: two square waves a little apart. */
-const HERO_LEAD = { wave: 'square', volume: 0.2, cutoff: 2600, detune: 9, echo: true } as const;
-/** A brassy, edgy lead for the darker and fiercer zones. */
-const BRASS_LEAD = { wave: 'sawtooth', volume: 0.17, cutoff: 2200, detune: 12, echo: true } as const;
-/** A rounder lead for the airy and watery zones. */
-const SOFT_LEAD = { wave: 'triangle', volume: 0.42, cutoff: 3000, detune: 6, echo: true } as const;
+/** The bright lead of the hero: two square waves a little apart. */
+const HERO_LEAD = { wave: 'square', volume: 0.2, cutoff: 2600, detune: 9, echo: true, gate: 0.9 } as const;
+/** A brassy, edgy lead for the fiercer zones. */
+const BRASS_LEAD = { wave: 'sawtooth', volume: 0.17, cutoff: 2200, detune: 12, echo: true, gate: 0.92 } as const;
+/** A round, sung lead for the airy and watery zones. */
+const SOFT_LEAD = { wave: 'triangle', volume: 0.42, cutoff: 3000, detune: 6, echo: true, gate: 0.95 } as const;
+/** Struck wood: a short triangle, like a marimba. */
+const MARIMBA = { wave: 'triangle', volume: 0.55, cutoff: 3200, detune: 0, echo: false, gate: 0.4 } as const;
+/** A twangy plucked string. */
+const TWANG = { wave: 'square', volume: 0.2, cutoff: 1900, detune: 5, echo: true, gate: 0.55 } as const;
 
 const STABS = 'x . . x . . x .';
 const OFFBEAT = '. x . x . x . x';
 const PUSH = 'x . x . . x . x';
 
 export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
-	/** Royaume de Dinoland: the hero sets out, C major. */
+	/**
+	 * Royaume de Dinoland: the hero sets out, C major. A hook of two bars that comes back four
+	 * times, each time answered differently, so that it sticks.
+	 */
 	dinoland: theme({
-		bpm: 132,
+		bpm: 136,
 		progression: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'G'],
 		melody: [
-			'G4 - C5 - E5 - D5 C5',
-			'D5 - - B4 G4 - . G4',
-			'A4 - C5 - E5 - D5 C5',
-			'C5 - - - A4 - G4 F4',
-			'E4 G4 C5 - E5 - F5 E5',
-			'D5 - B4 - G4 - D5 -',
-			'C5 - A4 F4 C5 - D5 E5',
-			'D5 - - - B4 - G4 .'
+			'C5 . G4 C5 - E5 D5 C5',
+			'D5 . B4 G4 - - . G4',
+			'C5 . A4 C5 - E5 D5 C5',
+			'F5 - E5 - D5 - C5 -',
+			'C5 . G4 C5 - E5 D5 C5',
+			'D5 . B4 D5 - F5 E5 D5',
+			'C5 - A4 - C5 - D5 E5',
+			'D5 - - - G4 A4 B4 D5'
 		],
 		lead: HERO_LEAD,
 		bass: { style: 'drive', wave: 'sawtooth', volume: 0.2, cutoff: 700 },
 		pad: { wave: 'sawtooth', volume: 0.06, rhythm: PUSH, drive: false },
-		drums: { volume: 0.5, bar: 'k h s h k k s h', fill: 's . s s t t t t', crash: true }
+		drums: { volume: 0.5, bar: 'k h s h k k s h', fill: 's . s s t t t t', crash: true, kit: 'rock' }
 	}),
-	/** Dinoland Oeste: a western chase on horseback, A minor. */
+	/** Dinoland Oeste: a western ride, A minor, with a gallop's swing and a plucked twang. */
 	dinowest: theme({
-		bpm: 138,
+		bpm: 132,
+		swing: 0.28,
 		progression: ['Am', 'Am', 'Dm', 'E', 'Am', 'G', 'F', 'E'],
 		melody: [
 			'E4 - A4 - C5 - B4 A4',
@@ -208,33 +235,34 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 			'C5 - A4 - F4 - A4 C5',
 			'B4 - G#4 - E4 - . .'
 		],
-		lead: BRASS_LEAD,
-		bass: { style: 'gallop', wave: 'square', volume: 0.17, cutoff: 800 },
-		pad: { wave: 'sawtooth', volume: 0.06, rhythm: OFFBEAT, drive: true },
-		drums: { volume: 0.5, bar: 'k h k h s h k h', fill: 's s t t s s t t', crash: true }
+		lead: TWANG,
+		bass: { style: 'gallop', wave: 'triangle', volume: 0.5, cutoff: 1100 },
+		pad: { wave: 'square', volume: 0.05, rhythm: OFFBEAT, drive: false },
+		drums: { volume: 0.45, bar: 'k h h k s h h h', fill: 's s t t s s t t', crash: false, kit: 'light' }
 	}),
-	/** Jungle: war drums among the trees, D dorian. */
+	/** Jungle: marimbas and war drums among the trees, D dorian. */
 	jungle: theme({
-		bpm: 128,
+		bpm: 124,
 		progression: ['Dm', 'C', 'G', 'Dm', 'F', 'C', 'G', 'Am'],
 		melody: [
 			'D5 . A4 D5 . C5 A4 G4',
 			'E4 . G4 C5 . E5 D5 C5',
 			'B4 . G4 D5 . B4 G4 B4',
-			'A4 - - F4 D4 - . .',
+			'A4 . F4 . D4 . . .',
 			'C5 . A4 F4 . A4 C5 F5',
-			'E5 - C5 - G4 - E4 G4',
+			'E5 . C5 . G4 . E4 G4',
 			'D5 . B4 G4 . B4 D5 E5',
-			'C5 - A4 - E4 - A4 .'
+			'C5 . A4 . E4 . A4 .'
 		],
-		lead: { wave: 'triangle', volume: 0.45, cutoff: 2800, detune: 8, echo: true },
-		bass: { style: 'tribal', wave: 'triangle', volume: 0.5, cutoff: 1100 },
-		pad: { wave: 'square', volume: 0.05, rhythm: STABS, drive: false },
-		drums: { volume: 0.55, bar: 'k t . k s t k t', fill: 't t t t s s s s', crash: false }
+		lead: MARIMBA,
+		bass: { style: 'tribal', wave: 'sine', volume: 0.6, cutoff: 900 },
+		pad: { wave: 'triangle', volume: 0.07, drive: false },
+		drums: { volume: 0.6, bar: 'k t . k s t k t', fill: 't t t t s s s s', crash: false, kit: 'tribal' }
 	}),
-	/** Islas Atlanteídas: sailing into the wind, F major. */
+	/** Islas Atlanteídas: sailing into the wind, F major, with a sea shanty's lilt. */
 	iles: theme({
-		bpm: 120,
+		bpm: 116,
+		swing: 0.22,
 		progression: ['F', 'C', 'Dm', 'A#', 'F', 'C', 'A#', 'C'],
 		melody: [
 			'A4 - C5 - F5 - E5 C5',
@@ -249,9 +277,9 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		lead: SOFT_LEAD,
 		bass: { style: 'roll', wave: 'triangle', volume: 0.5, cutoff: 1000 },
 		pad: { wave: 'triangle', volume: 0.08, drive: false },
-		drums: { volume: 0.42, bar: 'k h h s . h k h', fill: 'k . s . s s s s', crash: true }
+		drums: { volume: 0.42, bar: 'k h h s . h k h', fill: 'k . s . s s s s', crash: true, kit: 'light' }
 	}),
-	/** Gran Todo-Caliente (volcán): heavy riffs over the lava, E phrygian. */
+	/** Gran Todo-Caliente (volcán): heavy metal riffs over the lava, E phrygian. */
 	volcano: theme({
 		bpm: 140,
 		progression: ['E5', 'E5', 'F5', 'E5', 'G5', 'F5', 'E5', 'F5'],
@@ -267,35 +295,35 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		],
 		lead: BRASS_LEAD,
 		bass: { style: 'chug', wave: 'sawtooth', volume: 0.22, cutoff: 600 },
-		pad: { wave: 'sawtooth', volume: 0.07, rhythm: 'x x . x x x . x', drive: true },
-		drums: { volume: 0.55, bar: 'k k s . k k s k', fill: 's s s s t t k k', crash: true }
+		pad: { wave: 'sawtooth', volume: 0.08, rhythm: 'x x . x x x . x', drive: true },
+		drums: { volume: 0.55, bar: 'k k s . k k s k', fill: 's s s s t t k k', crash: true, kit: 'rock' }
 	}),
-	/** Estepas Magnéticas: a humming, electric run, D lydian. */
+	/** Estepas Magnéticas: a humming electric run, D lydian, arpeggios over a machine beat. */
 	steppe: theme({
 		bpm: 136,
 		progression: ['D', 'E', 'Bm', 'A', 'D', 'E', 'G', 'A'],
 		melody: [
-			'D5 A4 F#4 A4 D5 A4 F#4 A4',
-			'E5 B4 G#4 B4 E5 B4 G#4 B4',
-			'D5 B4 F#4 B4 D5 B4 F#4 B4',
-			'C#5 A4 E4 A4 C#5 A4 E5 C#5',
+			'D5 - - - A4 - - -',
+			'E5 - - - B4 - - -',
+			'D5 - - - F#4 - B4 -',
+			'C#5 - - - A4 - E5 -',
 			'A4 - D5 - E5 - D5 A4',
 			'G#4 - B4 - E5 - B4 G#4',
 			'G4 - B4 - D5 - B4 G4',
 			'A4 - C#5 - E5 - - -'
 		],
-		lead: { wave: 'sawtooth', volume: 0.15, cutoff: 2400, detune: 10, echo: true },
+		lead: { wave: 'sawtooth', volume: 0.15, cutoff: 2400, detune: 14, echo: true, gate: 0.95 },
 		bass: { style: 'drive', wave: 'square', volume: 0.16, cutoff: 650 },
-		pad: { wave: 'sawtooth', volume: 0.05, rhythm: OFFBEAT, drive: false },
-		drums: { volume: 0.5, bar: 'k h h k s h k h', fill: 'k k s s k k s s', crash: true }
+		pad: { wave: 'square', volume: 0.07, arp: true, drive: false },
+		drums: { volume: 0.5, bar: 'k h k h k h k h', fill: 'k k s s k k s s', crash: true, kit: 'electro' }
 	}),
-	/** Nimbao: flying above the clouds, G lydian. */
+	/** Nimbao: flying above the clouds, G lydian, bells chiming under a sung melody. */
 	nimbao: theme({
-		bpm: 124,
+		bpm: 120,
 		progression: ['G', 'A', 'Em', 'D', 'C', 'A', 'D', 'D'],
 		melody: [
-			'D5 - B4 - G4 - B4 D5',
-			'E5 - C#5 - A4 - C#5 E5',
+			'D5 - - - B4 - - -',
+			'E5 - - - C#5 - - -',
 			'B4 - - G4 E4 - G4 B4',
 			'A4 - - - F#4 - D4 -',
 			'E4 - G4 - C5 - E5 -',
@@ -305,12 +333,12 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		],
 		lead: SOFT_LEAD,
 		bass: { style: 'roll', wave: 'sine', volume: 0.55, cutoff: 900 },
-		pad: { wave: 'triangle', volume: 0.09, drive: false },
-		drums: { volume: 0.38, bar: 'k . h . s . h h', fill: 'k . s s t t s s', crash: true }
+		pad: { wave: 'sine', volume: 0.12, arp: true, drive: false },
+		drums: { volume: 0.35, bar: 'k . h . s . h h', fill: 'k . s s t t s s', crash: true, kit: 'light' }
 	}),
 	/** Isla Monstruo: running from what lurks there, B minor. */
 	monisl: theme({
-		bpm: 144,
+		bpm: 146,
 		progression: ['Bm', 'G', 'Em', 'F#', 'Bm', 'G', 'A', 'F#'],
 		melody: [
 			'F#4 B4 D5 B4 F#4 B4 D5 B4',
@@ -325,11 +353,11 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		lead: HERO_LEAD,
 		bass: { style: 'gallop', wave: 'sawtooth', volume: 0.19, cutoff: 700 },
 		pad: { wave: 'sawtooth', volume: 0.06, rhythm: STABS, drive: true },
-		drums: { volume: 0.55, bar: 'k h s h k h s k', fill: 'k s s k s s s s', crash: true }
+		drums: { volume: 0.55, bar: 'k h s h k h s k', fill: 'k s s k s s s s', crash: true, kit: 'rock' }
 	}),
-	/** Caushemesh: marching through the underground city, A harmonic minor. */
+	/** Caushemesh: an army marching through the underground city, A harmonic minor. */
 	caush: theme({
-		bpm: 126,
+		bpm: 120,
 		progression: ['Am', 'Dm', 'E', 'Am', 'F', 'Dm', 'E', 'E'],
 		melody: [
 			'A4 - - E4 A4 - B4 C5',
@@ -343,12 +371,12 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		],
 		lead: BRASS_LEAD,
 		bass: { style: 'march', wave: 'square', volume: 0.17, cutoff: 700 },
-		pad: { wave: 'sawtooth', volume: 0.06, rhythm: PUSH, drive: true },
-		drums: { volume: 0.5, bar: 'k . s k k . s t', fill: 't t s s t t s s', crash: true }
+		pad: { wave: 'sawtooth', volume: 0.07, drive: true },
+		drums: { volume: 0.5, bar: 'k . s s k . s .', fill: 's s s s s s s s', crash: true, kit: 'rock' }
 	}),
-	/** Mundo Oscuro: something is coming, C minor. */
+	/** Mundo Oscuro: something is coming, C minor, a slow heavy pulse. */
 	darkworld: theme({
-		bpm: 120,
+		bpm: 112,
 		progression: ['Cm', 'Cm', 'G#', 'G', 'Cm', 'Fm', 'G#', 'G'],
 		melody: [
 			'C5 - - - G4 - - -',
@@ -360,10 +388,10 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 			'D#5 - D5 - C5 - G#4 -',
 			'G4 - - - B4 - D5 -'
 		],
-		lead: BRASS_LEAD,
-		bass: { style: 'chug', wave: 'sawtooth', volume: 0.2, cutoff: 550 },
-		pad: { wave: 'sawtooth', volume: 0.06, rhythm: 'x . . . x . . .', drive: true },
-		drums: { volume: 0.5, bar: 'k . k . s . k h', fill: 'k k s s k k s s', crash: true }
+		lead: SOFT_LEAD,
+		bass: { style: 'pulse', wave: 'sawtooth', volume: 0.22, cutoff: 450 },
+		pad: { wave: 'sawtooth', volume: 0.07, rhythm: 'x . . . . . . .', drive: true },
+		drums: { volume: 0.55, bar: 'k . . . s . . .', fill: 'k . k . s s s s', crash: true, kit: 'tribal' }
 	}),
 	/** Combates: all out, E minor. */
 	fight: theme({
@@ -382,9 +410,9 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		lead: BRASS_LEAD,
 		bass: { style: 'drive', wave: 'sawtooth', volume: 0.22, cutoff: 650 },
 		pad: { wave: 'sawtooth', volume: 0.07, rhythm: PUSH, drive: true },
-		drums: { volume: 0.58, bar: 'k h s k k h s h', fill: 's s s s t t t t', crash: true }
+		drums: { volume: 0.58, bar: 'k h s k k h s h', fill: 's s s s t t t t', crash: true, kit: 'rock' }
 	}),
-	/** Mazmorras (Katakumbas and the others): creeping through the dark, D minor. */
+	/** Mazmorras (Katakumbas and the others): creeping through the dark, D minor, dripping bells. */
 	dungeon: theme({
 		bpm: 116,
 		progression: ['Dm', 'Dm', 'A#', 'A', 'Dm', 'Gm', 'A#', 'A'],
@@ -398,10 +426,10 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 			'F5 - D5 - A#4 - F4 -',
 			'E4 - G4 - A4 - C#5 -'
 		],
-		lead: { wave: 'triangle', volume: 0.42, cutoff: 2400, detune: 7, echo: true },
+		lead: { wave: 'triangle', volume: 0.42, cutoff: 2400, detune: 7, echo: true, gate: 0.6 },
 		bass: { style: 'pulse', wave: 'sawtooth', volume: 0.2, cutoff: 500 },
-		pad: { wave: 'sawtooth', volume: 0.05, rhythm: 'x . . x . . . .', drive: false },
-		drums: { volume: 0.48, bar: 'k . . k s . . .', fill: 'k . s . s s s s', crash: false }
+		pad: { wave: 'sine', volume: 0.08, arp: true, drive: false },
+		drums: { volume: 0.48, bar: 'k . . k s . . .', fill: 'k . s . s s s s', crash: false, kit: 'light' }
 	})
 };
 

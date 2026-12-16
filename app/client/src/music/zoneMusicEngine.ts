@@ -9,6 +9,7 @@
  * with a click and a snare with a body, and a compressor glues it all together.
  */
 import {
+	type DrumKit,
 	fightTempo,
 	midiToFrequency,
 	noteToMidi,
@@ -194,24 +195,36 @@ export class ZoneMusicEngine {
 	private scheduleStep(
 		p: Prepared,
 		step: number,
-		time: number,
+		beat: number,
 		out: AudioNode,
 		stepSeconds: number,
 		fight: boolean
 	): void {
 		const { theme } = p;
 		// The echo follows the tempo: a dotted eighth.
-		if (step === 0) this.echoDelay.delayTime.setTargetAtTime(stepSeconds * 1.5, time, 0.05);
+		if (step === 0) this.echoDelay.delayTime.setTargetAtTime(stepSeconds * 1.5, beat, 0.05);
+		// Swing: the off-beat eighths come a little late, for a lilt or a gallop.
+		const time = step % 2 === 1 ? beat + theme.swing * stepSeconds : beat;
 		const melody = p.melody.get(step);
-		if (melody) this.trackTone(out, theme.melody, melody, time, stepSeconds, 0.92, 0.012, 0.15, 1.8);
+		if (melody) this.trackTone(out, theme.melody, melody, time, stepSeconds, 0.012, 0.15, 1.8);
 		const bass = p.bass.get(step);
-		if (bass) this.trackTone(out, theme.bass, bass, time, stepSeconds, 0.85, 0.006, 0.06, 3);
+		if (bass) this.trackTone(out, theme.bass, bass, time, stepSeconds, 0.006, 0.06, 3);
 
 		const bar = Math.floor(step / STEPS_PER_BAR);
 		const chord = p.chords[bar]!;
 		const { pad } = theme;
 		const shape = { cutoff: 2200, detune: 8, drive: pad.drive, bite: 1.6 };
-		if (p.rhythm) {
+		if (pad.arp) {
+			// The chord's notes one after the other, an octave up, like chiming bells.
+			const midi = chord[step % chord.length]! + 12;
+			this.tone(out, pad.wave, midi, time, stepSeconds * 0.9, pad.volume, {
+				...shape,
+				detune: 0,
+				attack: 0.004,
+				release: 0.25,
+				echo: true
+			});
+		} else if (p.rhythm) {
 			// Struck short, on the theme's rhythm.
 			if (p.rhythm[step % STEPS_PER_BAR])
 				for (const midi of chord)
@@ -232,14 +245,7 @@ export class ZoneMusicEngine {
 
 		const hit = p.drums[step] ?? '.';
 		const v = theme.drums.volume;
-		if (v > 0) {
-			if (step === 0 && theme.drums.crash) this.crash(out, time, v * 0.5);
-			if (hit.includes('k')) this.kick(out, time, v);
-			if (hit.includes('t')) this.tom(out, time, v * 0.7);
-			if (hit.includes('s')) this.snare(out, time, v);
-			// The hat stays short and not too bright, so that the loop never gets shrill.
-			if (hit.includes('h')) this.hiss(out, time, 0.03, 7500, 'highpass', v * 0.16);
-		}
+		if (v > 0) this.drums(out, theme.drums.kit, hit, time, v, step === 0 && theme.drums.crash);
 		if (fight) {
 			// A steady fight beat over the zone's own drums: a kick on every beat, a snare
 			// on the off-beats, even in zones whose drums are lighter.
@@ -249,18 +255,56 @@ export class ZoneMusicEngine {
 		}
 	}
 
+	/** One step of a zone's drums, in the sound of its kit. */
+	private drums(out: AudioNode, kit: DrumKit, hit: string, time: number, v: number, crash: boolean): void {
+		if (crash && kit !== 'tribal') this.crash(out, time, v * (kit === 'rock' ? 0.5 : 0.3));
+		const kick = hit.includes('k');
+		const snare = hit.includes('s');
+		const hat = hit.includes('h');
+		const tom = hit.includes('t');
+		switch (kit) {
+			case 'rock':
+				if (kick) this.kick(out, time, v);
+				if (tom) this.tom(out, time, v * 0.7);
+				if (snare) this.snare(out, time, v);
+				// The hat stays short and not too bright, so that the loop never gets shrill.
+				if (hat) this.hiss(out, time, 0.03, 7500, 'highpass', v * 0.16);
+				break;
+			case 'tribal':
+				// Deep drums: low toms for the snare, a wooden shaker for the hat.
+				if (kick) this.drop(out, time, 120, 55, 0.3, v);
+				if (tom) this.tom(out, time, v * 0.8);
+				if (snare) this.drop(out, time, 160, 90, 0.25, v * 0.8);
+				if (hat) this.hiss(out, time, 0.05, 4200, 'bandpass', v * 0.25);
+				break;
+			case 'light':
+				// A soft kick, a rim click and a shaker: it moves without pushing.
+				if (kick) this.drop(out, time, 140, 50, 0.16, v * 0.75);
+				if (tom) this.tom(out, time, v * 0.5);
+				if (snare) this.hiss(out, time, 0.045, 3200, 'bandpass', v * 0.55);
+				if (hat) this.hiss(out, time, 0.06, 6000, 'bandpass', v * 0.14);
+				break;
+			case 'electro':
+				// A tight machine kit: short kick, clap and ticking hats.
+				if (kick) this.drop(out, time, 200, 45, 0.14, v);
+				if (tom) this.tom(out, time, v * 0.6);
+				if (snare) for (const delay of [0, 0.012, 0.024]) this.hiss(out, time + delay, 0.09, 1500, 'bandpass', v * 0.4);
+				if (hat) this.hiss(out, time, 0.018, 9000, 'highpass', v * 0.2);
+				break;
+		}
+	}
+
 	private trackTone(
 		out: AudioNode,
 		track: ThemeTrack,
 		note: { midi: number; length: number },
 		time: number,
 		stepSeconds: number,
-		gate: number,
 		attack: number,
 		release: number,
 		bite: number
 	): void {
-		this.tone(out, track.wave, note.midi, time, note.length * stepSeconds * gate, track.volume, {
+		this.tone(out, track.wave, note.midi, time, note.length * stepSeconds * track.gate, track.volume, {
 			cutoff: track.cutoff,
 			attack,
 			release,
