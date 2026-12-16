@@ -294,7 +294,8 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 		height: CLAN_BATTLE_HEIGHT,
 		placeId: battle.placeId,
 		theme: battle.theme as ClanBattleTheme,
-		obstacles: battle.obstacles as unknown as ClanBattleObstacle[],
+		// The board stays secret until the battle starts: before, the clans only learn who they face.
+		obstacles: status === 'scheduled' ? [] : (battle.obstacles as unknown as ClanBattleObstacle[]),
 		left: clanView('left'),
 		right: clanView('right'),
 		startAt: battle.startAt.toISOString(),

@@ -29,6 +29,10 @@
 			"finished": "Terminada"
 		},
 		"startsIn": "La batalla empieza en {time}",
+		"versus": "contra",
+		"yourRival": "Tu rival: {name}",
+		"facing": "{left} contra {right}",
+		"boardAtStart": "El tablero aparecerá cuando empiece la batalla.",
 		"finished": "Batalla terminada",
 		"nextCount": "Próximo recuento en {time}",
 		"linePoints": "Puntos por recuento: {left} - {right}",

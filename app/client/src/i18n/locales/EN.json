@@ -29,6 +29,10 @@
 			"finished": "Finished"
 		},
 		"startsIn": "The battle starts in {time}",
+		"versus": "vs",
+		"yourRival": "Your rival: {name}",
+		"facing": "{left} vs {right}",
+		"boardAtStart": "The board will appear when the battle starts.",
 		"finished": "Battle over",
 		"nextCount": "Next count in {time}",
 		"linePoints": "Points per count: {left} - {right}",

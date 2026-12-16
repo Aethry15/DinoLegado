@@ -29,6 +29,10 @@
 			"finished": "Beendet"
 		},
 		"startsIn": "Die Schlacht beginnt in {time}",
+		"versus": "gegen",
+		"yourRival": "Dein Gegner: {name}",
+		"facing": "{left} gegen {right}",
+		"boardAtStart": "Das Spielbrett erscheint, wenn die Schlacht beginnt.",
 		"finished": "Schlacht beendet",
 		"nextCount": "Nächste Wertung in {time}",
 		"linePoints": "Punkte pro Wertung: {left} - {right}",

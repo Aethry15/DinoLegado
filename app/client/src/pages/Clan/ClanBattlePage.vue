@@ -6,7 +6,8 @@
 			<RouterLink class="clanName left" :to="{ name: 'ClanChampionship', params: { id: battle.left.clanId } }">
 				{{ battle.left.name }}
 			</RouterLink>
-			<span class="score">{{ shownScore.left }} - {{ shownScore.right }}</span>
+			<span v-if="battle.status === 'scheduled'" class="score">{{ $t('clanBattle.versus') }}</span>
+			<span v-else class="score">{{ shownScore.left }} - {{ shownScore.right }}</span>
 			<RouterLink class="clanName right" :to="{ name: 'ClanChampionship', params: { id: battle.right.clanId } }">
 				{{ battle.right.name }}
 			</RouterLink>
@@ -30,7 +31,14 @@
 			<span v-else>{{ $t('clanBattle.finished') }}</span>
 		</div>
 
-		<div class="arena" :style="{ '--board-height': `${boardWidth + 10}px` }">
+		<!-- Until the battle starts there is no board to see: only who the clan will face. -->
+		<section v-if="battle.status === 'scheduled'" class="panel waiting">
+			<h2 v-if="rivalName">{{ $t('clanBattle.yourRival', { name: rivalName }) }}</h2>
+			<h2 v-else>{{ $t('clanBattle.facing', { left: battle.left.name, right: battle.right.name }) }}</h2>
+			<p class="hint">{{ $t('clanBattle.boardAtStart') }}</p>
+		</section>
+
+		<div v-else class="arena" :style="{ '--board-height': `${boardWidth + 10}px` }">
 			<!-- The viewer's Dinoz: a narrow column right of the board, or a row under it on a narrow screen. -->
 			<aside v-if="!replay && battle.viewer.side && battle.status !== 'finished'" class="roster">
 				<h2>{{ $t('clanBattle.yourDinoz') }}</h2>
@@ -269,7 +277,7 @@
 			</p>
 		</div>
 
-		<section class="panel">
+		<section v-if="battle.status !== 'scheduled'" class="panel">
 			<h2>{{ $t('clanBattle.fights') }}</h2>
 			<label class="toggle">
 				<input v-model="showFights" type="checkbox" />
@@ -534,6 +542,12 @@ export default defineComponent({
 				if (move.type !== 'blocked') targets.push({ ...cell, kind: move.type === 'fight' ? 'attack' : 'move' });
 			}
 			return targets;
+		},
+		/** The other clan, for a player whose clan fights in this battle. */
+		rivalName(): string | null {
+			const side = this.battle?.viewer.side;
+			if (!this.battle || !side) return null;
+			return side === 'left' ? this.battle.right.name : this.battle.left.name;
 		},
 		placeName(): string {
 			if (!this.battle) return '';
@@ -1558,6 +1572,9 @@ $right: #f08a24;
 	&.count {
 		color: #0f7f7a;
 	}
+}
+.waiting {
+	text-align: center;
 }
 .panel {
 	width: min(100%, 620px);
