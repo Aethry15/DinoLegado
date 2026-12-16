@@ -53,8 +53,8 @@ it('excludes later accounts and keeps grants independent', async () => {
 	expect(await stock(b)).toBe(1);
 });
 it.each([
-	[false, 999],
-	[true, 1499]
+	[false, 2000],
+	[true, 3000]
 ] as const)('rolls back both items and retries at the potion limit with shopkeeper %s', async (shopKeeper, limit) => {
 	const userId = await eligible();
 	await prisma.user.update({ where: { id: userId }, data: { shopKeeper } });

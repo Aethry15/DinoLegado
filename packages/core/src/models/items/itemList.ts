@@ -356,7 +356,7 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		canBeUsedNow: true,
 		itemType: ItemType.CLASSIC,
 		isRare: false,
-		maxQuantity: 999,
+		maxQuantity: 2000,
 		price: 900, // TODO double check
 		effect: {
 			category: ItemEffect.ACTION,

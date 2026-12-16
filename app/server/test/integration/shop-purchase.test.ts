@@ -10,6 +10,7 @@ import { GameLogType } from '../../../prisma/index.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { createAuthCookie } from '../helpers/auth.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -229,11 +230,15 @@ describe('shop purchases', () => {
 		expect(inventoryItem).toBeNull();
 	});
 
-	it('allows reaching the inventory limit but rejects purchases beyond it without debiting gold', async () => {
+	it.each([
+		[false, 2000],
+		[true, 3000]
+	] as const)('allows reaching the inventory limit without overcharging (Tendero %s)', async (shopKeeper, maxQuantity) => {
 		const user = await createTestUser({
-			name: 'InventoryLimitBuyer'
+			name: 'InventoryLimitBuyer',
+			shopKeeper
 		});
-		const { shopId, itemId, price, maxQuantity } = getFlyingShopTestItem();
+		const { shopId, itemId, price } = getFlyingShopTestItem();
 		const initialGold = price * 2 + 500;
 		await prisma.userWallet.update({
 			where: {
@@ -253,7 +258,7 @@ describe('shop purchases', () => {
 				quantity: maxQuantity - 1
 			}
 		});
-		const cookie = createAuthCookie(server, user);
+		const cookie = await createFixturePlayerSession(user.id);
 		/*
 		 * First purchase:
 		 * maxQuantity - 1 → maxQuantity
@@ -269,7 +274,7 @@ describe('shop purchases', () => {
 				quantity: 1
 			}
 		});
-		expect(allowedResponse.statusCode).toBe(200);
+		expect(allowedResponse.statusCode, allowedResponse.body).toBe(200);
 		const inventoryAtMaximum = await prisma.userItems.findUniqueOrThrow({
 			where: {
 				itemId_userId: {
