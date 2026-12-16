@@ -139,8 +139,8 @@ def skeleton_col(p, n, m):
         for c, r in (((.0, .19, z * .25), .15), ((.27, .1, z * .27), .12), ((-.62, .13, z * .13), .065)): hole = np.maximum(hole, smooth(r, r * .72, length(k - v(*c))))
     b = mix(b, rgb('#1b1109'), hole * .95); return np.where((m == 1)[..., None], rgb('#fffbe8'), b), np.full(m.shape, .2)
 
-# The bones of two Dinoz of the game, fallen on the final's board. Materials: 0 bone, 1 teeth and claws' bone,
-# 2 what is left of the hide (Kabuki's brown fur), 3 claws.
+# The bones of two Dinoz of the game, fallen on the final's board. Materials: 0 bone, 1 teeth,
+# 2 what is left of the hide (the tuft of Pigmou's tail).
 def rib_cage(p, xs, top, z0, width, P, m=0):
     for i, x in enumerate(xs):
         h = top - .04 * abs(i - 1.5); R = width - .03 * abs(i - 1)
@@ -148,39 +148,38 @@ def rib_cage(p, xs, top, z0, width, P, m=0):
             a = [(x, h, z0), (x + .03, h - .09, z0 + z * R * .8), (x + .05, h - .27, z0 + z * R), (x + .02, .04, z0 + z * R * .7)]
             for c, d in zip(a, a[1:]): P.append((capsule(p, c, d, .03, .027), m))
 
-def kabuki_bones(p):
-    """Kabuki: a big round skull with wide eye holes and a short beak, still wearing tufts of its brown mane,
-    a small rib cage and stubby legs ending in yellow claws."""
-    P = []; c = v(-.32, .4, .1)
-    sk = ellipsoid(p, tuple(c), (.44, .38, .4))
-    for z in (-1, 1):
-        sk = np.maximum(sk, -ellipsoid(p, (-.3 + z * .17, .48, .45), (.13, .15, .14)))
-    sk = np.maximum(sk, -ellipsoid(p, (-.32, .24, .5), (.05, .04, .06)))
+PIG_SKULL = v(-.36, .5, .12)
+def pigmou_bones(p):
+    """Pigmou: its big egg-shaped head, tall and leaning back, as a smooth skull with two small eye holes
+    low on the front; a small crouched body (short spine, little rib cage, short bent legs) and the
+    pale tuft of its tail still on the last bone."""
+    P = []; k = rot(p - PIG_SKULL, 2, 16)
+    sk = ellipsoid(k, (0, 0, 0), (.34, .52, .34))
+    for z in (-1, 1): sk = np.maximum(sk, -ellipsoid(k, (z * .13, -.1, .31), (.07, .09, .07)))
+    sk = np.maximum(sk, -ellipsoid(k, (0, -.3, .3), (.04, .03, .05)))
     P.append((sk * .9, 0))
-    P.append((ellipsoid(rot(p - v(-.32, .2, .46), 0, 20), (0, 0, 0), (.13, .06, .1)), 1))
-    for z in (-1, 1): P.append((capsule(p, (-.32 + z * .07, .14, .44), (-.32 + z * .11, .05, .42), .028, .012), 1))
-    # The mane: spiky tufts over and behind the skull, as on the living Kabuki.
-    rng = np.random.default_rng(3)
-    for i in range(16):
-        a = -.4 + i * (3.1 / 15) + rng.uniform(-.1, .1); e = rng.uniform(.15, .9)
-        d = v(np.cos(a) * np.cos(e), np.sin(e) * .9 + .15, -np.sin(a) * np.cos(e) * .9 - .25); d = d / length(d)
-        base = c + d * .33; tip = base + d * rng.uniform(.22, .36) + v(0, -.04, 0)
-        P.append((capsule(p, tuple(base), tuple(tip), .07, .008), 2))
-    pts = [(.05, .34, -.08), (.3, .32, -.12), (.55, .26, -.12), (.78, .16, -.06), (.92, .08, .06)]
-    for a, b in zip(pts, pts[1:]): P.append((capsule(p, a, b, .055, .05), 0))
-    rib_cage(p, (.2, .36, .52), .38, -.1, .24, P)
-    for z, (x, w) in zip((-1, 1), ((.42, -.18), (.6, .3))):
-        P.append((capsule(p, (x, .18, w * .6), (x + .1, .06, w), .05, .045), 0))
-        for k in (-1, 0, 1): P.append((capsule(p, (x + .1, .05, w), (x + .2 + .02 * k, .03, w + .1 * k + .06), .025, .006), 3))
+    P.append((ellipsoid(k, (0, -.43, .17), (.2, .07, .14)), 1))
+    pts = [(-.08, .3, -.02), (.14, .34, -.06), (.36, .32, -.06), (.56, .24, -.02), (.72, .16, .04)]
+    for a, b in zip(pts, pts[1:]): P.append((capsule(p, a, b, .05, .045), 0))
+    rib_cage(p, (.06, .2, .34), .34, -.04, .2, P)
+    P.append((ellipsoid(p, (.58, .2, .02), (.12, .08, .16)), 0))
+    for z, w in ((-1, -.2), (1, .26)):
+        for x in (.0, .55):
+            knee = (x + .14, .2, w * 1.1); P.append((capsule(p, (x + .02, .26, w * .6), knee, .045, .04), 0))
+            P.append((capsule(p, knee, (x - .04, .04, w * 1.2), .04, .035), 0))
+    rng = np.random.default_rng(4); tail = v(.74, .16, .04)
+    for i in range(7):
+        d = v(rng.uniform(.4, 1), rng.uniform(.3, 1.1), rng.uniform(-.6, .6)); d = d / length(d)
+        P.append((capsule(p, tuple(tail), tuple(tail + d * rng.uniform(.22, .32)), .07, .01), 2))
     return join(*P)
-def kabuki_bones_col(p, n, m):
-    g = fbm(p * 6); b = mix(rgb('#8a6e42'), rgb('#ead7a8'), g * 1.6 - .05); b = mix(b, rgb('#7c6238'), smooth(.3, 0, p[..., 1]) * .55)
-    hole = np.zeros(p.shape[:-1])
-    for z in (-1, 1): hole = np.maximum(hole, smooth(.16, .1, length(p - v(-.3 + z * .17, .48, .4))))
-    hole = np.maximum(hole, smooth(.07, .04, length(p - v(-.32, .24, .47)))); b = mix(b, rgb('#1b1109'), hole * .95)
-    fur = mix(rgb('#45200d'), rgb('#94502a'), fbm(p * 9) * 1.5); fur = mix(fur, rgb('#9a5a36'), smooth(.6, 1, n[..., 1]) * .3)
-    out = np.where((m == 1)[..., None], rgb('#fff6dc'), np.where((m == 2)[..., None], fur, np.where((m == 3)[..., None], rgb('#e9b23a'), b)))
-    return out, np.where(m == 3, .6, np.where(m == 2, .05, .2))
+def pigmou_bones_col(p, n, m):
+    g = fbm(p * 6); b = mix(rgb('#8a6e42'), rgb('#ecdcae'), g * 1.6 - .05); b = mix(b, rgb('#7c6238'), smooth(.3, 0, p[..., 1]) * .55)
+    k = rot(p - PIG_SKULL, 2, 16); hole = np.zeros(p.shape[:-1])
+    for z in (-1, 1): hole = np.maximum(hole, smooth(.1, .06, length(k - v(z * .13, -.1, .27))))
+    hole = np.maximum(hole, smooth(.06, .035, length(k - v(0, -.3, .27)))); b = mix(b, rgb('#1b1109'), hole * .95)
+    tuft = mix(rgb('#c9a2a0'), rgb('#fff1ea'), fbm(p * 9) * 1.4)
+    out = np.where((m == 1)[..., None], rgb('#fff6dc'), np.where((m == 2)[..., None], tuft, b))
+    return out, np.where(m == 2, .05, .2)
 
 def sirain_bones(p):
     """Sirain: a rabbit-like skull with long ears laid back, a hunched spine and rib cage, the big hind legs
@@ -217,7 +216,7 @@ def sirain_bones_col(p, n, m):
 
 SC = {'mushroom': (mushroom, mushroom_col, 1.0, (0.1, .56)), 'cactus': (cactus, cactus_col, 1.1, (0, .8)), 'stump': (stump, stump_col, 1.0, (0, .4)),
       'flag': (flag, flag_col, 1.2, (-.02, 1.08)), 'skeleton': (skeleton, skeleton_col, 1.22, (.02, .3)),
-      'skeleton-kabuki': (kabuki_bones, kabuki_bones_col, 1.2, (.12, .34)), 'skeleton-sirain': (sirain_bones, sirain_bones_col, 1.25, (.2, .3))}
+      'skeleton-pigmou': (pigmou_bones, pigmou_bones_col, 1.2, (.12, .42)), 'skeleton-sirain': (sirain_bones, sirain_bones_col, 1.25, (.2, .3))}
 
 # ---------- renderer ----------
 def render(name, out=192, ss=3):

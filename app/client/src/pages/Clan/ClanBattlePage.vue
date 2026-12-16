@@ -773,7 +773,8 @@ export default defineComponent({
 		nextMove(ms: number): string {
 			return this.$t('clanBattle.nextShort', { time: this.duration(ms) });
 		},
-		async openReplay() {
+		/** Starts the replay, from the beginning or from a share (0–1) of the battle. */
+		async openReplay(from = 0) {
 			if (this.loadingReplay || this.busy || this.replay) return;
 			const version = ++this.viewVersion;
 			this.loadingReplay = true;
@@ -782,7 +783,7 @@ export default defineComponent({
 				if (version !== this.viewVersion) return;
 				this.replay = snapshot;
 				this.selectedId = null;
-				this.replayStep = 0;
+				this.replayStep = Math.round(from * this.replayTotal);
 				this.play();
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
@@ -819,14 +820,24 @@ export default defineComponent({
 			this.pause();
 			this.replayStep = Math.max(0, Math.min(this.replayTotal, step));
 		},
-		// A click (or a finger) on the bar jumps to that moment; its very end is the board as it is now.
+		/**
+		 * A click (or a finger) on the bar jumps to that moment, and the replay goes on from there unless it
+		 * was paused. On the green bar of the latest board it starts the replay at that moment. Its very end
+		 * is the board as it is now.
+		 */
 		seekFrom(event: PointerEvent) {
 			const track = this.$refs.track as HTMLElement | undefined;
-			if (!this.replay || !track || this.loadingReplay) return;
+			if (!track || this.loadingReplay || this.busy) return;
 			const box = track.getBoundingClientRect();
 			const share = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+			if (!this.replay) {
+				if (share < 0.98) void this.openReplay(share);
+				return;
+			}
 			if (share >= 0.98) return void this.finishReplay();
+			const wasPlaying = this.playing;
 			this.seek(Math.round(share * this.replayTotal));
+			if (wasPlaying) this.play();
 		},
 		play() {
 			this.pause();
@@ -1117,13 +1128,13 @@ $right: #f08a24;
 .obstacle.stump::before {
 	background-image: url('../../assets/clanObstacles/stump.webp');
 }
-// The final's board: red war flags, and here and there the bones of a fallen Dinoz: a Kabuki still
-// wearing tufts of its mane, or a Sirain with its long ears (one or the other by the cell).
+// The final's board: red war flags, and here and there the bones of a fallen Dinoz: a Pigmou with its
+// big egg-shaped skull, or a Sirain with its long ears (one or the other by the cell).
 .theme-final .obstacle::before {
 	background-image: url('../../assets/clanObstacles/flag.webp');
 }
 .theme-final .obstacle.stump::before {
-	background-image: url('../../assets/clanObstacles/skeleton-kabuki.webp');
+	background-image: url('../../assets/clanObstacles/skeleton-pigmou.webp');
 }
 .theme-final .obstacle.stump.other::before {
 	background-image: url('../../assets/clanObstacles/skeleton-sirain.webp');
