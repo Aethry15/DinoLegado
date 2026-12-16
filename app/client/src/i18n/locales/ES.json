@@ -66,11 +66,11 @@
 		"eggPerkF": "Recibe 1 punto menos de daño en cada golpe.",
 		"eggPerkE": "Toda curación que recibe en combate es un 15 % mayor.",
 		"eggPerkD": "15 % de probabilidad de que su ataque golpee también a todos los demás rivales.",
-		"eggPerkC": "15 % de probabilidad, en cada golpe que acierta, de robar el 20 % del daño: se cura un 15 % y reparte el 5 % entre sus compañeros.",
+		"eggPerkC": "10 % de probabilidad, en cada golpe que acierta, de robar el 20 % del daño: se cura un 15 % y reparte el 5 % entre sus compañeros.",
 		"eggPerkB": "Durante sus 4 primeros turnos no puede perder turnos, ser envenenado, ralentizado ni perder energía.",
 		"eggPerkA": "Una vez por combate, al llegar a 0 PV vuelve con el 50 % de su vida (máximo 150 PV).",
 		"eggPerkS": "15 % de probabilidad, en cada golpe que acierta (también en contraataques), de inmovilizar a un rival al azar durante 1 turno.",
-		"eggPerkSS": "Una vez por combate, al bajar a la mitad de su vida llegan 5 korgones: cada uno recibe un golpe por él y le devuelve el 5 % de ese daño como vida.",
+		"eggPerkSS": "Una vez por combate, al bajar a la mitad de su vida llegan 3 Espíritus Gorilos: cada uno recibe un golpe por él. Al caer el primero lanza Enredadera, el segundo Estado primario y el tercero Primavera precoz.",
 		"blockedShort": {
 			"dead": "Sin vida",
 			"lateJoin": "Próxima batalla",

@@ -155,7 +155,7 @@ async function settleClanBattle(tx: Tx, battleId: number, now: Date): Promise<Cl
 
 /**
  * When a championship battle ends, every player who fought in it (one or more Dinoz on the
- * board at some point) has a 40 % chance of an egg, whose rank is drawn at once. The egg goes
+ * board at some point) has a 50 % chance of an egg, whose rank is drawn at once. The egg goes
  * straight to the inventory; a player who already holds the most of that egg gets none.
  */
 async function awardClanEggs(tx: Tx, battleId: number) {

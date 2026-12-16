@@ -1,13 +1,13 @@
 import { raceList } from '../dinoz/raceList.js';
 import { RaceEnum } from '../enums/Race.js';
-import type { Skill } from '../skills/skillList.js';
+import { Skill } from '../skills/skillList.js';
 
 /** Ranks of the eggs won in the Clan Championship, from the most common to the rarest. */
 export const CLAN_EGG_RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] as const;
 export type ClanEggRank = (typeof CLAN_EGG_RANKS)[number];
 
 /** Chance, per player and per battle fought, of winning an egg when the battle ends. */
-export const CLAN_EGG_DROP_CHANCE = 0.4;
+export const CLAN_EGG_DROP_CHANCE = 0.5;
 
 /** Weight of each rank, out of 1000 (F 34.5 %, E 25 %, D 15 %, C 10 %, B 7 %, A 5 %, S 2 %, SS 1 %, SSS 0.5 %). */
 export const CLAN_EGG_RANK_WEIGHTS: Readonly<Record<ClanEggRank, number>> = {
@@ -141,7 +141,7 @@ export function drawClanEggRank(random: () => number = Math.random): ClanEggRank
 	return 'F';
 }
 
-/** Rolls the 40 % chance of winning an egg at the end of a battle; null when nothing drops. */
+/** Rolls the 50 % chance of winning an egg at the end of a battle; null when nothing drops. */
 export function rollClanEggDrop(random: () => number = Math.random): ClanEggRank | null {
 	return random() < CLAN_EGG_DROP_CHANCE ? drawClanEggRank(random) : null;
 }
@@ -168,20 +168,21 @@ export function drawClanEggRace(rank: ClanEggRank, random: () => number = Math.r
  *   E   every heal it receives is 15 % stronger
  *   D   15 % chance that its basic attack also hits every other opponent (counters too, not the
  *       extra blows of a multi-hit)
- *   C   15 % chance, on each hit that lands, to steal 20 % of the damage: 15 % heals
+ *   C   10 % chance, on each hit that lands, to steal 20 % of the damage: 15 % heals
  *       itself, the other 5 % is shared among its living teammates
  *   B   during its first 4 turns it cannot lose turns, be poisoned, slowed or drained of energy
  *   A   once per war (once per fight elsewhere), on reaching 0 HP it comes back with half its life, at most 150 HP
  *   S   15 % chance, on each hit that lands (counters included), to immobilize a random opposing
  *       Dinoz for 1 turn (none while the guard of rank B still holds)
- *   SS  once per war (once per fight elsewhere), on falling to half its life 5 korgons arrive: each one takes a hit aimed at
- *       it, and it heals 5 % of that hit
+ *   SS  once per war (once per fight elsewhere), on falling to half its life 3 gorilloz spirits arrive:
+ *       each one takes a hit aimed at it; when the first falls the Dinoz casts Vignes, the second Etat
+ *       primal, the third Printemps précoce
  *   SSS the gains of SS, A and B together
  */
 export const CLAN_EGG_ARMOR = 1;
 export const CLAN_EGG_HEAL_BONUS = 0.15;
 export const CLAN_EGG_SPLASH_CHANCE = 0.15;
-export const CLAN_EGG_LIFE_STEAL_CHANCE = 0.15;
+export const CLAN_EGG_LIFE_STEAL_CHANCE = 0.1;
 export const CLAN_EGG_LIFE_STEAL_SELF = 0.15;
 export const CLAN_EGG_LIFE_STEAL_ALLIES = 0.05;
 export const CLAN_EGG_GUARD_TURNS = 4;
@@ -191,8 +192,9 @@ export const CLAN_EGG_IMMOBILIZE_GUARDED_TURNS = 1;
 export const CLAN_EGG_REVIVE_SHARE = 0.5;
 export const CLAN_EGG_REVIVE_MAX = 150;
 export const CLAN_EGG_SHIELD_THRESHOLD = 0.5;
-export const CLAN_EGG_SHIELD_KORGONS = 5;
-export const CLAN_EGG_SHIELD_HEAL = 0.05;
+export const CLAN_EGG_SHIELD_SPIRITS = 3;
+/** What the rank SS Dinoz casts when its first, second and third gorilloz spirit falls. */
+export const CLAN_EGG_SHIELD_SPIRIT_SKILLS = [Skill.VIGNES, Skill.ETAT_PRIMAL, Skill.PRINTEMPS_PRECOCE] as const;
 
 /** The once-per-war gains a Dinoz has already spent in the current war. */
 export interface ClanEggWarUse {
@@ -211,7 +213,7 @@ export interface ClanEggFightPerks {
 	immobilizeChance: number;
 	/** Can still come back once from 0 HP (A, SSS) in this war. */
 	canRevive: boolean;
-	/** Can still call the korgon shield (SS, SSS) in this war. */
+	/** Can still call the gorilloz spirits (SS, SSS) in this war. */
 	canShield: boolean;
 	/** Turns it has played in this fight, for the guard of rank B. */
 	turnsPlayed: number;
