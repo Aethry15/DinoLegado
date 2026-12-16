@@ -35,6 +35,7 @@
 		<section v-if="battle.status === 'scheduled'" class="panel waiting">
 			<h2 v-if="rivalName">{{ $t('clanBattle.yourRival', { name: rivalName }) }}</h2>
 			<h2 v-else>{{ $t('clanBattle.facing', { left: battle.left.name, right: battle.right.name }) }}</h2>
+			<p>{{ $t('clanBattle.placeOnly', { place: placeName }) }}</p>
 			<p class="hint">{{ $t('clanBattle.boardAtStart') }}</p>
 		</section>
 
