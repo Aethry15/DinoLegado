@@ -202,6 +202,41 @@
 					</div>
 				</div>
 			</div>
+			<!--
+				The replay bar of the original board, right under it: a full green bar while the board shown is the
+				latest one; play turns it white from the start and it fills up as the battle replays.
+			-->
+			<div v-if="battle.status !== 'scheduled'" class="replayBar">
+				<button
+					class="playButton"
+					type="button"
+					:aria-label="$t(playing ? 'clanBattle.replayPause' : 'clanBattle.replayPlay')"
+					:disabled="loadingReplay || busy"
+					@click="togglePlay"
+				>
+					<span :class="playing ? 'pauseIcon' : 'playIcon'" />
+				</button>
+				<div
+					ref="track"
+					class="track"
+					:class="{ live: !replay, loading: loadingReplay }"
+					role="slider"
+					aria-valuemin="0"
+					:aria-valuemax="replayTotal"
+					:aria-valuenow="replay ? replayStep : replayTotal"
+					:aria-label="$t('clanBattle.replayBar')"
+					v-tippy="{ content: replay ? $t('clanBattle.replayBarHelp') : '', theme: 'small' }"
+					@pointerdown="seekFrom"
+				>
+					<i :style="{ width: `${replayProgress}%` }" />
+				</div>
+			</div>
+			<p v-if="replay" class="replayEvent" :class="currentEvent?.type">
+				{{ replayText }}
+				<button v-if="currentEvent?.type === 'fight'" class="link" type="button" @click="watchReplayFight">
+					{{ $t('clanBattle.watch') }}
+				</button>
+			</p>
 
 			<!-- The square under the pointer (or the last one touched on a phone), named like a chart: column letter, row number. -->
 			<p ref="cellName" class="cellName">&nbsp;</p>
@@ -218,86 +253,6 @@
 					"
 				/>
 			</p>
-
-			<!-- Active battles replay the events recorded up to opening the player. -->
-			<div v-if="battle.status !== 'scheduled'" class="replay" :class="{ open: !!replay }">
-				<button v-if="!replay" class="ctl wide" type="button" :disabled="loadingReplay || busy" @click="openReplay">
-					&#9654; {{ $t(battle.status === 'active' ? 'clanBattle.replaySoFar' : 'clanBattle.replay') }}
-				</button>
-				<template v-else>
-					<p class="replayEvent" :class="currentEvent?.type">{{ replayText }}</p>
-					<div class="replayControls">
-						<button
-							class="ctl"
-							type="button"
-							:aria-label="$t('clanBattle.replayStart')"
-							:disabled="replayStep === 0"
-							@click="seek(0)"
-						>
-							&#9664;&#9664;
-						</button>
-						<button
-							class="ctl"
-							type="button"
-							:aria-label="$t('clanBattle.replayBack')"
-							:disabled="replayStep === 0"
-							@click="seek(replayStep - 1)"
-						>
-							&#9664;
-						</button>
-						<button
-							class="ctl play"
-							type="button"
-							:aria-label="$t(playing ? 'clanBattle.replayPause' : 'clanBattle.replayPlay')"
-							@click="togglePlay"
-						>
-							<span v-if="playing">&#10074;&#10074;</span>
-							<span v-else>&#9654;</span>
-						</button>
-						<button
-							class="ctl"
-							type="button"
-							:aria-label="$t('clanBattle.replayNext')"
-							:disabled="replayStep >= replayTotal"
-							@click="seek(replayStep + 1)"
-						>
-							&#9654;
-						</button>
-						<button
-							class="ctl"
-							type="button"
-							:aria-label="$t('clanBattle.replayEnd')"
-							:disabled="replayStep >= replayTotal"
-							@click="seek(replayTotal)"
-						>
-							&#9654;&#9654;
-						</button>
-						<input
-							class="seek"
-							type="range"
-							min="0"
-							:max="replayTotal"
-							:value="replayStep"
-							:aria-label="$t('clanBattle.replayStep', { step: replayStep, total: replayTotal })"
-							@input="seek(Number(($event.target as HTMLInputElement).value))"
-						/>
-						<button class="ctl" type="button" :aria-label="$t('clanBattle.replaySpeed')" @click="cycleSpeed">
-							x{{ speed }}
-						</button>
-					</div>
-					<p class="replayMeta">
-						{{ $t('clanBattle.replayStep', { step: replayStep, total: replayTotal }) }}
-						<template v-if="currentEvent?.type === 'fight'">
-							·
-							<button class="link" type="button" @click="watchReplayFight">{{ $t('clanBattle.watch') }}</button>
-						</template>
-						·
-						<button class="link" type="button" :disabled="loadingReplay" @click="closeReplay">
-							{{ $t(battle.status === 'active' ? 'clanBattle.backLive' : 'clanBattle.replayExit') }}
-						</button>
-					</p>
-				</template>
-			</div>
 		</div>
 
 		<section class="panel">
@@ -363,12 +318,17 @@ type Target = ClanBattleCell & { kind: 'move' | 'attack' };
 type Popup = ClanBattleLoss & { key: string; until: number };
 const POPUP_MS = 4000;
 const SHOW_FIGHTS_KEY = 'clanBattle.showFights';
-const REFRESH_MS = 12_000;
 /** Below this width the squares are smaller than 24px and the board is moved like a map. */
 const NARROW_BOARD_PX = 480;
-/** Time a replay step stays on screen at normal speed. */
-const REPLAY_STEP_MS = 900;
-const REPLAY_SPEEDS = [1, 2, 4, 8];
+/**
+ * A replay lasts about this long whatever the number of steps, each step staying on screen between
+ * the two bounds below.
+ */
+const REPLAY_TOTAL_MS = 45_000;
+const REPLAY_STEP_MIN_MS = 90;
+const REPLAY_STEP_MAX_MS = 700;
+/** The end of a replay stays on screen this long before the latest board comes back. */
+const REPLAY_END_PAUSE_MS = 1500;
 
 export default defineComponent({
 	name: 'ClanBattlePage',
@@ -398,7 +358,6 @@ export default defineComponent({
 			loadingReplay: false,
 			viewVersion: 0,
 			playing: false,
-			speed: 1,
 			playTimer: 0
 		};
 	},
@@ -429,6 +388,11 @@ export default defineComponent({
 		},
 		replayTotal(): number {
 			return this.replay?.events.length ?? 0;
+		},
+		/** How full the bar is: all of it outside a replay, as the original's green bar. */
+		replayProgress(): number {
+			if (!this.replay) return 100;
+			return this.replayTotal > 0 ? (this.replayStep / this.replayTotal) * 100 : 100;
 		},
 		replayFrame(): ClanBattleReplayFrame | null {
 			return this.replay ? clanBattleReplayFrame(this.replay.events, this.replayStep) : null;
@@ -524,7 +488,8 @@ export default defineComponent({
 		},
 		targets(): Target[] {
 			const { battle, selected } = this;
-			if (this.replay || !battle || !selected || battle.status !== 'active' || !this.isOwn(selected) || !selected.moves) return [];
+			if (this.replay || !battle || !selected || battle.status !== 'active' || !this.isOwn(selected) || !selected.moves)
+				return [];
 			const targets: Target[] = [];
 			for (const [dx, dy] of [
 				[1, 0],
@@ -576,6 +541,8 @@ export default defineComponent({
 			void this.refresh();
 		}
 	},
+	// As on the original board, what the others did shows only on reloading the page (F5) or after one of
+	// the viewer's own actions: the board is not reloaded on its own.
 	async mounted() {
 		await this.refresh();
 		this.timers.push(
@@ -585,11 +552,6 @@ export default defineComponent({
 					this.popups = this.popups.filter(popup => popup.until > now);
 				}
 			}, 1000)
-		);
-		this.timers.push(
-			window.setInterval(() => {
-				if (!document.hidden && !this.busy && !this.watching && !this.replay && !this.loadingReplay) void this.refresh(true);
-			}, REFRESH_MS)
 		);
 	},
 	beforeUnmount() {
@@ -812,26 +774,43 @@ export default defineComponent({
 			this.pause();
 			this.replayStep = Math.max(0, Math.min(this.replayTotal, step));
 		},
+		// A click (or a finger) on the bar jumps to that moment; its very end is the board as it is now.
+		seekFrom(event: PointerEvent) {
+			const track = this.$refs.track as HTMLElement | undefined;
+			if (!this.replay || !track || this.loadingReplay) return;
+			const box = track.getBoundingClientRect();
+			const share = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+			if (share >= 0.98) return void this.finishReplay();
+			this.seek(Math.round(share * this.replayTotal));
+		},
 		play() {
 			this.pause();
 			if (this.replayStep >= this.replayTotal) this.replayStep = 0;
 			this.playing = true;
+			const stepMs = Math.max(
+				REPLAY_STEP_MIN_MS,
+				Math.min(REPLAY_STEP_MAX_MS, REPLAY_TOTAL_MS / Math.max(1, this.replayTotal))
+			);
+			let shownAtEnd = 0;
 			this.playTimer = window.setInterval(() => {
-				if (this.replayStep >= this.replayTotal) this.pause();
-				else this.replayStep++;
-			}, REPLAY_STEP_MS / this.speed);
+				if (this.replayStep < this.replayTotal) this.replayStep++;
+				// The last step stays a moment, then the bar turns green again on the latest board.
+				else if ((shownAtEnd += stepMs) >= REPLAY_END_PAUSE_MS) void this.finishReplay();
+			}, stepMs);
 		},
 		pause() {
 			window.clearInterval(this.playTimer);
 			this.playing = false;
 		},
 		togglePlay() {
-			if (this.playing) this.pause();
+			if (!this.replay) void this.openReplay();
+			else if (this.playing) this.pause();
 			else this.play();
 		},
-		cycleSpeed() {
-			this.speed = REPLAY_SPEEDS[(REPLAY_SPEEDS.indexOf(this.speed) + 1) % REPLAY_SPEEDS.length];
-			if (this.playing) this.play();
+		/** The replay is over: back to the board as it is now, which an active battle fetches again. */
+		finishReplay() {
+			this.pause();
+			return this.closeReplay();
 		},
 		watchReplayFight() {
 			const event = this.currentEvent;
@@ -1334,82 +1313,99 @@ $right: #f08a24;
 		image-rendering: pixelated;
 	}
 }
-// The replay: a small button under the board, then the player once it is open.
-.replay {
-	align-self: flex-start;
-	&.open {
-		align-self: stretch;
-		padding: 6px 8px;
-		border: 1px solid #c97d49;
-		border-radius: 6px;
-		background: #fce3bb;
+// The replay bar, as on the original board: a dark strip under the board with the play button and a
+// long rounded bar, green while the latest board is shown and white as a replay fills it.
+.replayBar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	height: 26px;
+	margin-top: -8px;
+	padding: 0 8px 0 4px;
+	border-radius: 0 0 4px 4px;
+	background: linear-gradient(#4a4d52, #2c2e32);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 12%),
+		0 1px 4px rgb(60 30 10 / 50%);
+	box-sizing: border-box;
+}
+.playButton {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	&:hover:not(:disabled) {
+		filter: drop-shadow(0 0 3px rgb(255 255 255 / 70%));
 	}
-	p {
-		margin: 0;
-		text-align: center;
+	&:disabled {
+		opacity: 0.5;
+		cursor: wait;
+	}
+	.playIcon {
+		width: 0;
+		height: 0;
+		margin-left: 3px;
+		border-style: solid;
+		border-width: 7px 0 7px 12px;
+		border-color: transparent transparent transparent #f2f2f2;
+	}
+	.pauseIcon {
+		width: 4px;
+		height: 13px;
+		border-style: solid;
+		border-width: 0 4px;
+		border-color: #f2f2f2;
+	}
+}
+.track {
+	position: relative;
+	flex: 1 1 auto;
+	height: 12px;
+	border-radius: 6px;
+	background: #1b1c1f;
+	box-shadow:
+		inset 0 1px 2px rgb(0 0 0 / 80%),
+		0 1px 0 rgb(255 255 255 / 10%);
+	overflow: hidden;
+	cursor: pointer;
+	touch-action: none;
+	i {
+		position: absolute;
+		inset: 0 auto 0 0;
+		border-radius: 6px;
+		background: linear-gradient(#ffffff, #d7dadf);
+		transition: width 0.12s linear;
+	}
+	&.live {
+		cursor: default;
+		i {
+			background: linear-gradient(#a8e65a, #62b324 55%, #4e9619);
+			box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%);
+		}
+	}
+	&.loading i {
+		opacity: 0.6;
 	}
 }
 .replayEvent {
 	min-height: 1.3em;
+	margin: -4px 0 0;
+	font-size: 0.9em;
 	font-weight: bold;
+	text-align: center;
 	color: #7b3a1c;
 	&.fight {
 		color: #a3160f;
 	}
 	&.count {
 		color: #0f7f7a;
-	}
-}
-.replayControls {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	margin: 5px 0 3px;
-	.seek {
-		flex: 1 1 auto;
-		min-width: 60px;
-		margin: 0 4px;
-		accent-color: #bc693c;
-		cursor: pointer;
-	}
-}
-.replayMeta {
-	font-size: 0.85em;
-	font-style: italic;
-	.link {
-		margin-left: 0;
-		font-style: normal;
-	}
-}
-.ctl {
-	flex: none;
-	min-width: 28px;
-	padding: 2px 6px 3px;
-	border: 1px solid #7b2a12;
-	border-radius: 4px;
-	background: linear-gradient(#e2623a, #b83a1c);
-	box-shadow: inset 0 0 0 1px #f0a35c;
-	color: #ffe9a8;
-	font: inherit;
-	font-size: 12px;
-	font-weight: bold;
-	font-variant: small-caps;
-	line-height: 1.2;
-	letter-spacing: -1px;
-	cursor: pointer;
-	&.wide {
-		padding: 3px 12px 4px;
-		letter-spacing: 0.3px;
-	}
-	&.play {
-		min-width: 34px;
-	}
-	&:hover:not(:disabled) {
-		filter: brightness(1.12);
-	}
-	&:disabled {
-		filter: grayscale(0.8);
-		cursor: default;
 	}
 }
 .panel {
