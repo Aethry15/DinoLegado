@@ -14,8 +14,8 @@
 import {
 	CLAN_EGG_LIFE_STEAL_ALLIES,
 	CLAN_EGG_LIFE_STEAL_SELF,
-	CLAN_EGG_SHIELD_HEAL,
-	CLAN_EGG_SHIELD_KORGONS,
+	CLAN_EGG_SHIELD_SPIRIT_SKILLS,
+	CLAN_EGG_SHIELD_SPIRITS,
 	CLAN_EGG_SHIELD_THRESHOLD,
 	clanEggImmobilizeTurns,
 	clanEggReviveHp,
@@ -1112,11 +1112,11 @@ const createMonster = (fightData: DetailedFight, fighter: DetailedFighter, monst
 	return monster;
 };
 
-/** Clan Championship: the korgons still shielding this Dinoz (rank SS). */
+/** Clan Championship: the gorilloz spirits still shielding this Dinoz (rank SS). */
 const clanShieldKorgons = (fightData: DetailedFight, fighter: DetailedFighter) =>
 	fightData.fighters.filter(f => f.clanShieldOf === fighter.id && f.hp > 0 && !f.escaped);
 
-/** Clan Championship: once per war, a rank SS Dinoz that falls to half its life calls its korgons. */
+/** Clan Championship: once per war, a rank SS Dinoz that falls to half its life calls its gorilloz spirits. */
 const checkClanShield = (fightData: DetailedFight, fighter: DetailedFighter) => {
 	const perks = fighter.clanPerks;
 	if (!perks?.canShield || perks.shielded) return;
@@ -1125,11 +1125,11 @@ const checkClanShield = (fightData: DetailedFight, fighter: DetailedFighter) => 
 	perks.canShield = false;
 	perks.shielded = true;
 	fightData.steps.push({ action: 'aura', fid: fighter.id, type: AuraFxType.Line, color: '0x9B6BFF' });
-	for (let i = 0; i < CLAN_EGG_SHIELD_KORGONS; i++) {
-		const korgon = createMonster(fightData, fighter, monsterList.KORGON_REINFORCEMENT);
-		korgon.clanShieldOf = fighter.id;
-		// The korgons never act: they only take hits for their Dinoz
-		korgon.time = Number.MAX_SAFE_INTEGER;
+	for (let i = 0; i < CLAN_EGG_SHIELD_SPIRITS; i++) {
+		const spirit = createMonster(fightData, fighter, monsterList.GORILLOZ_SPIRIT);
+		spirit.clanShieldOf = fighter.id;
+		// The spirits never act: they only take hits for their Dinoz
+		spirit.time = Number.MAX_SAFE_INTEGER;
 	}
 };
 
@@ -1310,6 +1310,79 @@ const cancelEnvironment = (fightData: DetailedFight) => {
 	fightData.environment = undefined;
 };
 
+/** Vignes: a random opponent loses initiative, unless it flies. */
+const castVignes = (fightData: DetailedFight, fighter: DetailedFighter) => {
+	// Cast by a falling gorilloz spirit, there may be nobody left to slow down.
+	if (getOpponents(fightData, fighter).length === 0) return;
+	const opponent = getRandomOpponent(fightData, fighter);
+
+	addSkillFx(fightData, fighter.id, Skill.VIGNES, [opponent.id]);
+
+	if (!hasStatus(opponent, FightStatus.FLYING)) {
+		// Increase the opponent's time
+		modifyInitiative(opponent, 15 * TIME_FACTOR);
+		// Add fx for loss of init
+		fightData.steps.push({
+			action: 'notify',
+			fids: [opponent.id],
+			notification: NotificationList.InitDown
+		});
+	}
+};
+
+/** Etat primal: its team loses its bad statuses, the opposing team its good ones. */
+const castEtatPrimal = (fightData: DetailedFight, fighter: DetailedFighter) => {
+	addSkillFx(fightData, fighter.id, Skill.ETAT_PRIMAL);
+	getFighters(fightData).forEach(f => {
+		// Remove team bad status
+		if (f.attacker === fighter.attacker) {
+			removeStatus(fightData, f, ...f.status.filter(s => BadFightStatus.includes(s.type)).map(s => s.type));
+		} else {
+			// Remove opponent team good status
+			removeStatus(fightData, f, ...f.status.filter(s => GoodFightStatus.includes(s.type)).map(s => s.type));
+		}
+	});
+};
+
+/**
+ * Printemps précoce: heals its allies by 1 to its wood. The skill spares its caster; cast by a falling
+ * gorilloz spirit of rank SS (`includeSelf`), it heals the Dinoz the spirit protected too.
+ */
+const castPrintempsPrecoce = (fightData: DetailedFight, fighter: DetailedFighter, includeSelf = false) => {
+	const activate_step: SkillActivateStep = {
+		action: 'skillActivate',
+		fid: fighter.id,
+		skill: Skill.PRINTEMPS_PRECOCE,
+		targets: []
+	};
+	// Heal all allies
+	getAllies(fightData, fighter).forEach(f => {
+		// Skip self
+		if (f.id === fighter.id && !includeSelf) return;
+
+		// Heal 1-wood HP
+		heal(fightData, f, randomBetweenSeeded(fightData.rng, 1, fighter.stats.base[ElementType.WOOD]), activate_step);
+	});
+
+	// Add step
+	fightData.steps.push(activate_step);
+};
+
+/**
+ * Clan Championship: a gorilloz spirit of a rank SS Dinoz fell. Its Dinoz casts Vignes for the first,
+ * Etat primal for the second and Printemps précoce for the third.
+ */
+const clanSpiritFallen = (fightData: DetailedFight, owner: DetailedFighter) => {
+	const fallen = CLAN_EGG_SHIELD_SPIRITS - clanShieldKorgons(fightData, owner).length;
+	const skill = CLAN_EGG_SHIELD_SPIRIT_SKILLS[fallen - 1];
+	if (skill === undefined || owner.hp <= 0) return;
+
+	fightData.steps.push({ action: 'skillAnnounce', fid: owner.id, skill });
+	if (skill === Skill.VIGNES) castVignes(fightData, owner);
+	else if (skill === Skill.ETAT_PRIMAL) castEtatPrimal(fightData, owner);
+	else castPrintempsPrecoce(fightData, owner, true);
+};
+
 // Skill conditions must be checked prior to calling this method
 export const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche): boolean => {
 	// Get current fighter
@@ -1464,21 +1537,7 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 				break;
 			}
 			case Skill.VIGNES: {
-				// Get random opponent
-				const opponent = getRandomOpponent(fightData, fighter);
-
-				addSkillFx(fightData, fighter.id, event.id, [opponent.id]);
-
-				if (!hasStatus(opponent, FightStatus.FLYING)) {
-					// Increase the opponent's time
-					modifyInitiative(opponent, 15 * TIME_FACTOR);
-					// Add fx for loss of init
-					fightData.steps.push({
-						action: 'notify',
-						fids: [opponent.id],
-						notification: NotificationList.InitDown
-					});
-				}
+				castVignes(fightData, fighter);
 				break;
 			}
 			case Skill.RESISTANCE_A_LA_MAGIE: {
@@ -1492,16 +1551,7 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 				break;
 			}
 			case Skill.ETAT_PRIMAL: {
-				addSkillFx(fightData, fighter.id, event.id);
-				getFighters(fightData).forEach(f => {
-					// Remove team bad status
-					if (f.attacker === fighter.attacker) {
-						removeStatus(fightData, f, ...f.status.filter(s => BadFightStatus.includes(s.type)).map(s => s.type));
-					} else {
-						// Remove opponent team good status
-						removeStatus(fightData, f, ...f.status.filter(s => GoodFightStatus.includes(s.type)).map(s => s.type));
-					}
-				});
+				castEtatPrimal(fightData, fighter);
 				break;
 			}
 			case Skill.GROSSE_BEIGNE: {
@@ -1510,28 +1560,7 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 				break;
 			}
 			case Skill.PRINTEMPS_PRECOCE: {
-				const activate_step: SkillActivateStep = {
-					action: 'skillActivate',
-					fid: fighter.id,
-					skill: event.id,
-					targets: []
-				};
-				// Heal all allies
-				getAllies(fightData, fighter).forEach(f => {
-					// Skip self
-					if (f.id === fighter.id) return;
-
-					// Heal 1-wood HP
-					heal(
-						fightData,
-						f,
-						randomBetweenSeeded(fightData.rng, 1, fighter.stats.base[ElementType.WOOD]),
-						activate_step
-					);
-				});
-
-				// Add step
-				fightData.steps.push(activate_step);
+				castPrintempsPrecoce(fightData, fighter);
 				break;
 			}
 			case Skill.ESPRIT_GORILLOZ: {
@@ -4344,7 +4373,7 @@ const attackTarget = (
 				: 0;
 		if (febrezHeal > 0) damage = 0;
 
-		// Clan Championship: a korgon of a rank SS Dinoz takes the hit in its place
+		// Clan Championship: a gorilloz spirit of a rank SS Dinoz takes the hit in its place
 		const shieldKorgon = damage > 0 ? clanShieldKorgons(fightData, target)[0] : undefined;
 		const shieldedDamage = shieldKorgon ? damage : 0;
 		if (shieldKorgon) damage = 0;
@@ -4395,13 +4424,7 @@ const attackTarget = (
 
 		if (shieldKorgon) {
 			shieldKorgon.hp = 0;
-			heal(
-				fightData,
-				target,
-				Math.max(1, Math.round(shieldedDamage * CLAN_EGG_SHIELD_HEAL)),
-				undefined,
-				LifeEffect.Heal
-			);
+			clanSpiritFallen(fightData, target);
 		}
 		checkClanShield(fightData, target);
 

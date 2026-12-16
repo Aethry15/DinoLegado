@@ -106,11 +106,11 @@
 		"eggPerkF": "Takes 1 less damage from each hit.",
 		"eggPerkE": "Every heal it receives in a fight is 15 % stronger.",
 		"eggPerkD": "15 % chance that its attack also hits every other opponent.",
-		"eggPerkC": "15 % chance, on each hit that lands, to steal 20 % of the damage: it heals 15 % and shares 5 % among its teammates.",
+		"eggPerkC": "10 % chance, on each hit that lands, to steal 20 % of the damage: it heals 15 % and shares 5 % among its teammates.",
 		"eggPerkB": "During its first 4 turns it cannot lose turns, be poisoned, slowed or drained of energy.",
 		"eggPerkA": "Once per fight, on reaching 0 HP it comes back with 50 % of its life (150 HP at most).",
 		"eggPerkS": "15 % chance, on each hit that lands (counters included), to immobilize a random opponent for 1 turn.",
-		"eggPerkSS": "Once per fight, on falling to half its life 5 korgons arrive: each one takes a hit for it and gives back 5 % of that damage as life.",
+		"eggPerkSS": "Once per fight, on falling to half its life 3 Gorilloz Spirits arrive: each one takes a hit for it. When the first falls it casts Vines, the second Primal State and the third Precocious Spring.",
 		"blockedShort": {
 			"dead": "No life",
 			"lateJoin": "Next battle",

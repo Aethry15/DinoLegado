@@ -151,18 +151,28 @@ describe('Clan Championship egg ranks in fights', () => {
 		expect(revived).toBeGreaterThan(0);
 	});
 
-	it('SS calls 5 korgons that take hits for it, once per war', () => {
+	it('SS calls 3 gorilloz spirits that take hits for it and cast Vignes, Etat primal and Printemps précoce as they fall', () => {
 		let shielded = 0;
+		let allFell = 0;
 		for (const seed of seeds) {
 			const result = fight(CLAN_BATTLE_RULES, [dinoz(1, 'SS')], [dinoz(2), dinoz(3)], seed);
-			const korgons = result.fighters.filter(f => f.name === 'rkrgns').map(f => f.id);
+			const spirits = result.fighters.filter(f => f.name === 'egrllz').map(f => f.id);
+			expect(result.fighters.some(f => f.name === 'rkrgns')).toBe(false);
 			if (result.attackers[0].clanPerksUsed?.shield) {
 				shielded++;
-				expect(korgons).toHaveLength(5);
-				// The korgons never attack
-				expect(result.steps.some(s => s.action === 'hit' && korgons.includes(s.fighter.id))).toBe(false);
+				expect(spirits).toHaveLength(3);
+				// The spirits never attack
+				expect(result.steps.some(s => s.action === 'hit' && spirits.includes(s.fighter.id))).toBe(false);
+				// One skill per fallen spirit, in this order, cast by the Dinoz
+				const fallen = result.steps.filter(s => s.action === 'hit' && spirits.includes(s.target.id)).length;
+				const cast = result.steps
+					.filter(s => s.action === 'skillAnnounce' && s.fid === 1)
+					.map(s => (s.action === 'skillAnnounce' ? s.skill : null));
+				const expected = [Skill.VIGNES, Skill.ETAT_PRIMAL, Skill.PRINTEMPS_PRECOCE].slice(0, fallen);
+				expect(cast.filter(skill => expected.includes(skill as Skill))).toEqual(expected);
+				if (fallen === 3) allFell++;
 			} else {
-				expect(korgons).toHaveLength(0);
+				expect(spirits).toHaveLength(0);
 			}
 			const spent = fight(
 				CLAN_BATTLE_RULES,
@@ -170,8 +180,9 @@ describe('Clan Championship egg ranks in fights', () => {
 				[dinoz(2), dinoz(3)],
 				seed
 			);
-			expect(spent.fighters.some(f => f.name === 'rkrgns')).toBe(false);
+			expect(spent.fighters.some(f => f.name === 'egrllz')).toBe(false);
 		}
 		expect(shielded).toBeGreaterThan(0);
+		expect(allFell).toBeGreaterThan(0);
 	});
 });

@@ -106,11 +106,11 @@
 		"eggPerkF": "Subit 1 point de dégâts en moins à chaque coup.",
 		"eggPerkE": "Tous les soins reçus en combat sont 15 % plus forts.",
 		"eggPerkD": "15 % de chances que son attaque touche aussi tous les autres adversaires.",
-		"eggPerkC": "15 % de chances, à chaque coup réussi, de voler 20 % des dégâts : il se soigne de 15 % et partage 5 % entre ses coéquipiers.",
+		"eggPerkC": "10 % de chances, à chaque coup réussi, de voler 20 % des dégâts : il se soigne de 15 % et partage 5 % entre ses coéquipiers.",
 		"eggPerkB": "Pendant ses 4 premiers tours, il ne peut ni perdre de tour, ni être empoisonné, ralenti ou vidé de son énergie.",
 		"eggPerkA": "Une fois par combat, en tombant à 0 PV, il revient avec 50 % de sa vie (150 PV au plus).",
 		"eggPerkS": "15 % de chances, à chaque coup réussi (contre-attaques comprises), d'immobiliser un adversaire au hasard pendant 1 tour.",
-		"eggPerkSS": "Une fois par combat, en tombant à la moitié de sa vie, 5 korgons arrivent : chacun prend un coup à sa place et lui rend 5 % de ces dégâts en vie.",
+		"eggPerkSS": "Une fois par combat, en tombant à la moitié de sa vie, 3 Esprits Gorilloz arrivent : chacun prend un coup à sa place. À la chute du premier il lance Vignes, du deuxième Etat Primal et du troisième Printemps précoce.",
 		"blockedShort": {
 			"dead": "Sans vie",
 			"lateJoin": "Prochaine bataille",
