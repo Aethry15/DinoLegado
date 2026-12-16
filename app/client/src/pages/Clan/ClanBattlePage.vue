@@ -339,9 +339,9 @@ const NARROW_BOARD_PX = 480;
 const AUTO_REFRESH_MS = 10_000;
 /**
  * A replay lasts about this long whatever the number of steps, each step staying on screen between
- * the two bounds below.
+ * the two bounds below. Same pace for a battle in progress and a finished one (half the earlier speed).
  */
-const REPLAY_TOTAL_MS = 45_000;
+const REPLAY_TOTAL_MS = 90_000;
 /** Height of a board Dinoz's frame, at the full-width board's scale (its width stays 55). */
 const SPRITE_FRAME_HEIGHT = 85;
 /**
@@ -349,8 +349,8 @@ const SPRITE_FRAME_HEIGHT = 85;
  * measured on the board, 0.2 stands them just inside the square's bottom edge.
  */
 const FEET_ABOVE_EDGE = 0.2;
-const REPLAY_STEP_MIN_MS = 90;
-const REPLAY_STEP_MAX_MS = 700;
+const REPLAY_STEP_MIN_MS = 180;
+const REPLAY_STEP_MAX_MS = 1400;
 /** The end of a replay stays on screen this long before the latest board comes back. */
 const REPLAY_END_PAUSE_MS = 1500;
 
