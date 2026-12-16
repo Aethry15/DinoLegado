@@ -24,7 +24,7 @@
 				<tr>
 					<th class="name">{{ $t('dinozPage.inventory.itemName') }}</th>
 					<th class="qty">{{ $t('common.stock') }}</th>
-					<th v-if="!readOnly" class="act">{{ $t('common.actions') }}</th>
+					<th class="act">{{ $t('common.actions') }}</th>
 				</tr>
 				<tr v-for="(item, index) in allItemsData" :class="index % 2 === 1 ? 'even' : ''" :key="item.itemId">
 					<Tippy class="name" tag="td" theme="normal">
@@ -52,10 +52,10 @@
 							{{ item.quantity }}
 						</div>
 					</td>
-					<td v-if="!readOnly" class="act">
+					<td class="act">
 						<a
 							class="on"
-							v-if="item.canBeUsedNow"
+							v-if="!equipmentOnly && item.canBeUsedNow"
 							:data-tutorial-item-use="item.name"
 							v-tippy="{
 								content: formatContent($t(isClanEgg(item) ? 'tooltip.item.open' : 'tooltip.item.use')),
@@ -67,7 +67,7 @@
 						</a>
 						<a
 							class="off"
-							v-else
+							v-else-if="!equipmentOnly"
 							v-tippy="{
 								content: formatContent($t('tooltip.item.useOff')),
 								theme: 'small'
@@ -100,7 +100,7 @@
 				</tr>
 			</tbody>
 		</table>
-		<a v-if="!readOnly" class="button" @click="goToItemShop()">{{ $t(`button.shop`) }}</a>
+		<a v-if="!equipmentOnly" class="button" @click="goToItemShop()">{{ $t(`button.shop`) }}</a>
 	</div>
 </template>
 
@@ -123,7 +123,7 @@ import { refreshTreasureTicket } from '../../utils/refreshGold.ts';
 
 export default defineComponent({
 	name: 'InventoryTab',
-	props: { readOnly: Boolean },
+	props: { equipmentOnly: Boolean },
 	components: {
 		DZSelect
 	},
@@ -168,7 +168,7 @@ export default defineComponent({
 			return (item.quantity ?? 0) >= (item.maxQuantity ?? 0);
 		},
 		async useItem(item: ItemFiche): Promise<void> {
-			if (this.readOnly) return;
+			if (this.equipmentOnly) return;
 			if ((item.quantity ?? 0) <= 0) return;
 			const dinozId = this.$route.params.id as string;
 			const res = await this.$confirm({
@@ -291,7 +291,6 @@ export default defineComponent({
 			}
 		},
 		async equipItem(item: ItemFiche): Promise<void> {
-			if (this.readOnly) return;
 			if ((item.quantity ?? 0) > 0) {
 				if (item.itemType === ItemType.MAGICAL) {
 					const res = await this.$confirm({

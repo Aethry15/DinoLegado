@@ -78,6 +78,11 @@ export async function reopenTopicAsPlayerHandler(req: FastifyRequest, reply: Fas
 	return reply.send(await forumService.reopenAsPlayer(userId(req), topicId));
 }
 
+export async function deleteTopicAsPlayerHandler(req: FastifyRequest, reply: FastifyReply) {
+	const { topicId } = forumTopicParamSchema.parse(req.params);
+	return reply.send(await forumService.deleteTopicAsPlayer(userId(req), topicId));
+}
+
 export async function moderateMessageAsPlayerHandler(req: FastifyRequest, reply: FastifyReply) {
 	const { topicId, messageId } = forumMessageParamSchema.parse(req.params);
 	return reply.send(await forumService.moderateAsPlayer(userId(req), topicId, messageId));

@@ -65,9 +65,46 @@ it('reopens manual closures only within the current player scope', async () => {
 		expect(responses.map(r => r.statusCode)).toEqual([200, 200]);
 		expect(await read(own.id)).toMatchObject({ ...own, updatedAt: expect.any(Date), isClosed: false });
 		await prisma.forumTopic.update({ where: { id: own.id }, data: { isClosed: true } });
+		const remove = (id: number, cookie?: string) =>
+			server.inject({
+				method: 'POST',
+				url: '/qa/forum/topics/' + id + '/player-moderation/delete',
+				headers: cookie ? { cookie } : {}
+			});
+		expect((await remove(own.id)).statusCode).toBe(401);
+		expect((await remove(own.id, p)).statusCode).toBe(403);
+		expect((await remove(other.id, m)).statusCode).toBe(403);
+		expect((await remove(clan.id, m)).statusCode).toBe(403);
+		expect((await read(clan.id)).deletedAt).toBeNull();
+		const duplicate = await topic('[ES] Duplicado');
+		await prisma.forumFavorite.create({ data: { userId: player.id, topicId: duplicate.id } });
+		await prisma.forumMessage.create({
+			data: { topicId: duplicate.id, authorId: player.id, authorName: player.name, content: 'Original' }
+		});
+		const deleted = await Promise.all([remove(duplicate.id, m), remove(duplicate.id, m)]);
+		expect(deleted.map(r => r.statusCode)).toEqual([200, 200]);
+		const saved = await read(duplicate.id);
+		expect(saved).toMatchObject({ deletedAt: expect.any(Date), deletedBy: mod.id, isClosed: true });
+		expect((await remove(duplicate.id, a)).statusCode).toBe(200);
+		expect(await read(duplicate.id)).toEqual(saved);
+		expect((await open(duplicate.id, m)).statusCode).toBe(403);
+		const url = '/qa/forum/topics/' + duplicate.id;
+		expect((await server.inject({ method: 'GET', url, headers: { cookie: p } })).statusCode).toBe(404);
+		const reply = await server.inject({
+			method: 'POST', url: url + '/messages', headers: { cookie: p }, payload: { content: 'Reply' }
+		});
+		expect(reply.statusCode, reply.body).toBe(404);
+		const { forumService } = await import('../../src/Forum/Controller/forum.controller.js');
+		expect((await forumService.searchTopics('Duplicado', 1, player.id)).total).toBe(0);
+		expect((await forumService.listFavorites(player.id, 1)).total).toBe(0);
+		expect((await forumService.listTopics('GAME', 1, player.id)).topics.some(t => t.id === duplicate.id)).toBe(false);
+		expect(await prisma.forumMessage.count({ where: { topicId: duplicate.id, content: 'Original' } })).toBe(1);
+		expect((await remove(other.id, a)).statusCode).toBe(200);
+		expect((await read(other.id)).deletedBy).toBe(admin.id);
 		await prisma.$executeRaw`DELETE FROM qa_reopen_scope WHERE player=${mod.id}::uuid`;
 		expect((await open(own.id, m)).statusCode).toBe(403);
 		expect(await badges(own.id)).toEqual([]);
+		expect((await remove(own.id, m)).statusCode).toBe(403);
 		expect((await read(own.id)).isClosed).toBe(true);
 	} finally {
 		if (installed) {

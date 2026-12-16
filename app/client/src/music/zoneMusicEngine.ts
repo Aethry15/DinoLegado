@@ -2,13 +2,21 @@
  * Plays the zone loops with the browser's own synthesizer (WebAudio): no audio file is
  * downloaded and the loop never has a seam. Notes are scheduled a little ahead of time,
  * as WebAudio expects, and a change of zone fades one loop into the next.
+ *
+ * To sound like music rather than bare test tones: the lead doubles its voice slightly
+ * apart and sends an echo, every note opens with a brighter filter that settles, the
+ * chords can be struck short through a light overdrive, the drums have a punchy kick
+ * with a click and a snare with a body, and a compressor glues it all together.
  */
 import {
+	type DrumKit,
 	fightTempo,
 	midiToFrequency,
 	noteToMidi,
+	STEPS_PER_BAR,
 	STEPS_PER_LOOP,
 	type ThemeId,
+	type ThemeTrack,
 	trackNotes,
 	trackSteps,
 	type Wave,
@@ -21,6 +29,9 @@ const TICK_MS = 25;
 const FADE_S = 1.5;
 /** Overall level: the music stays behind the game. */
 const MASTER_LEVEL = 0.5;
+/** How much of the lead goes into the echo, and how much of the echo comes back each time. */
+const ECHO_SEND = 0.22;
+const ECHO_FEEDBACK = 0.3;
 
 /** Length of an eighth note: the loop's own tempo, or its faster fight tempo. */
 const stepSecondsOf = (bpm: number, fight: boolean) => 60 / (fight ? fightTempo(bpm) : bpm) / 2;
@@ -30,6 +41,7 @@ type Prepared = {
 	melody: Map<number, { midi: number; length: number }>;
 	bass: Map<number, { midi: number; length: number }>;
 	chords: number[][];
+	rhythm?: boolean[];
 	drums: string[];
 };
 
@@ -45,15 +57,31 @@ function prepare(id: ThemeId): Prepared {
 		melody: byStep(theme.melody.steps),
 		bass: byStep(theme.bass.steps),
 		chords: theme.pad.chords.map(chord => chord.map(note => noteToMidi(note)!)),
+		rhythm: theme.pad.rhythm ? trackSteps(theme.pad.rhythm).map(token => token === 'x') : undefined,
 		drums: trackSteps(theme.drums.steps)
 	};
 	prepared.set(id, result);
 	return result;
 }
 
+type ToneShape = {
+	cutoff: number;
+	attack: number;
+	release: number;
+	/** Cents between the two voices; 0 for one voice. */
+	detune?: number;
+	/** How much brighter the filter opens at the start of the note. */
+	bite?: number;
+	drive?: boolean;
+	echo?: boolean;
+};
+
 export class ZoneMusicEngine {
 	private readonly master: GainNode;
+	private readonly echoIn: GainNode;
+	private readonly echoDelay: DelayNode;
 	private noise?: AudioBuffer;
+	private driveCurve?: Float32Array<ArrayBuffer>;
 	private current?: { id: ThemeId; out: GainNode; fight: boolean };
 	private step = 0;
 	private nextTime = 0;
@@ -63,9 +91,29 @@ export class ZoneMusicEngine {
 		private readonly ctx: BaseAudioContext,
 		destination: AudioNode = ctx.destination
 	) {
+		const glue = ctx.createDynamicsCompressor();
+		glue.threshold.value = -18;
+		glue.knee.value = 12;
+		glue.ratio.value = 4;
+		glue.attack.value = 0.005;
+		glue.release.value = 0.2;
+		glue.connect(destination);
 		this.master = ctx.createGain();
 		this.master.gain.value = MASTER_LEVEL;
-		this.master.connect(destination);
+		this.master.connect(glue);
+
+		// The echo: a dotted eighth later, a little darker every time it comes back.
+		this.echoIn = ctx.createGain();
+		this.echoIn.gain.value = ECHO_SEND;
+		this.echoDelay = ctx.createDelay(2);
+		this.echoDelay.delayTime.value = 0.35;
+		const darker = ctx.createBiquadFilter();
+		darker.type = 'lowpass';
+		darker.frequency.value = 2400;
+		const feedback = ctx.createGain();
+		feedback.gain.value = ECHO_FEEDBACK;
+		this.echoIn.connect(this.echoDelay).connect(darker).connect(this.master);
+		darker.connect(feedback).connect(this.echoDelay);
 	}
 
 	get themeId(): ThemeId | undefined {
@@ -147,51 +195,123 @@ export class ZoneMusicEngine {
 	private scheduleStep(
 		p: Prepared,
 		step: number,
-		time: number,
+		beat: number,
 		out: AudioNode,
 		stepSeconds: number,
 		fight: boolean
 	): void {
 		const { theme } = p;
+		// The echo follows the tempo: a dotted eighth.
+		if (step === 0) this.echoDelay.delayTime.setTargetAtTime(stepSeconds * 1.5, beat, 0.05);
+		// Swing: the off-beat eighths come a little late, for a lilt or a gallop.
+		const time = step % 2 === 1 ? beat + theme.swing * stepSeconds : beat;
 		const melody = p.melody.get(step);
-		if (melody)
-			this.tone(out, theme.melody.wave, melody.midi, time, melody.length * stepSeconds * 0.92, theme.melody.volume, {
-				cutoff: theme.melody.cutoff,
-				attack: 0.012,
-				release: 0.12
-			});
+		if (melody) this.trackTone(out, theme.melody, melody, time, stepSeconds, 0.012, 0.15, 1.8);
 		const bass = p.bass.get(step);
-		if (bass)
-			this.tone(out, theme.bass.wave, bass.midi, time, bass.length * stepSeconds * 0.9, theme.bass.volume, {
-				cutoff: theme.bass.cutoff,
-				attack: 0.01,
-				release: 0.08
+		if (bass) this.trackTone(out, theme.bass, bass, time, stepSeconds, 0.006, 0.06, 3);
+
+		const bar = Math.floor(step / STEPS_PER_BAR);
+		const chord = p.chords[bar]!;
+		const { pad } = theme;
+		const shape = { cutoff: 2200, detune: 8, drive: pad.drive, bite: 1.6 };
+		if (pad.arp) {
+			// The chord's notes one after the other, an octave up, like chiming bells.
+			const midi = chord[step % chord.length]! + 12;
+			this.tone(out, pad.wave, midi, time, stepSeconds * 0.9, pad.volume, {
+				...shape,
+				detune: 0,
+				attack: 0.004,
+				release: 0.25,
+				echo: true
 			});
-		if (step % 8 === 0) {
-			const chord = p.chords[step / 8]!;
+		} else if (p.rhythm) {
+			// Struck short, on the theme's rhythm.
+			if (p.rhythm[step % STEPS_PER_BAR])
+				for (const midi of chord)
+					this.tone(out, pad.wave, midi, time, stepSeconds * 0.8, pad.volume, {
+						...shape,
+						attack: 0.004,
+						release: 0.06
+					});
+		} else if (step % STEPS_PER_BAR === 0) {
 			for (const midi of chord)
-				this.tone(out, theme.pad.wave, midi, time, 8 * stepSeconds, theme.pad.volume, {
-					cutoff: 1800,
-					attack: 0.35,
-					release: 0.45
+				this.tone(out, pad.wave, midi, time, STEPS_PER_BAR * stepSeconds, pad.volume, {
+					...shape,
+					attack: 0.3,
+					release: 0.5,
+					bite: 1
 				});
 		}
+
 		const hit = p.drums[step] ?? '.';
-		if (theme.drums.volume > 0 && hit !== '.') {
-			const v = theme.drums.volume;
-			if (hit.includes('k')) this.drop(out, time, 150, 45, 0.16, v);
-			if (hit.includes('t')) this.drop(out, time, 220, 120, 0.22, v * 0.6);
-			if (hit.includes('s')) this.hiss(out, time, 0.12, 1800, 'bandpass', v * 0.5);
-			// The hat stays soft and not too bright, so that the loop never gets shrill.
-			if (hit.includes('h')) this.hiss(out, time, 0.035, 5000, 'highpass', v * 0.15);
-		}
+		const v = theme.drums.volume;
+		if (v > 0) this.drums(out, theme.drums.kit, hit, time, v, step === 0 && theme.drums.crash);
 		if (fight) {
-			// A steady fight beat over the zone's own drums: a kick on every beat, a soft
-			// snare on the off-beats, even in zones that have no drums of their own.
-			const drive = 0.35;
-			if (step % 2 === 0 && !hit.includes('k')) this.drop(out, time, 140, 45, 0.14, drive);
-			if (step % 4 === 2 && !hit.includes('s')) this.hiss(out, time, 0.09, 1800, 'bandpass', drive * 0.35);
+			// A steady fight beat over the zone's own drums: a kick on every beat, a snare
+			// on the off-beats, even in zones whose drums are lighter.
+			const drive = 0.4;
+			if (step % 2 === 0 && !hit.includes('k')) this.kick(out, time, drive);
+			if (step % 4 === 2 && !hit.includes('s')) this.snare(out, time, drive * 0.7);
 		}
+	}
+
+	/** One step of a zone's drums, in the sound of its kit. */
+	private drums(out: AudioNode, kit: DrumKit, hit: string, time: number, v: number, crash: boolean): void {
+		if (crash && kit !== 'tribal') this.crash(out, time, v * (kit === 'rock' ? 0.5 : 0.3));
+		const kick = hit.includes('k');
+		const snare = hit.includes('s');
+		const hat = hit.includes('h');
+		const tom = hit.includes('t');
+		switch (kit) {
+			case 'rock':
+				if (kick) this.kick(out, time, v);
+				if (tom) this.tom(out, time, v * 0.7);
+				if (snare) this.snare(out, time, v);
+				// The hat stays short and not too bright, so that the loop never gets shrill.
+				if (hat) this.hiss(out, time, 0.03, 7500, 'highpass', v * 0.16);
+				break;
+			case 'tribal':
+				// Deep drums: low toms for the snare, a wooden shaker for the hat.
+				if (kick) this.drop(out, time, 120, 55, 0.3, v);
+				if (tom) this.tom(out, time, v * 0.8);
+				if (snare) this.drop(out, time, 160, 90, 0.25, v * 0.8);
+				if (hat) this.hiss(out, time, 0.05, 4200, 'bandpass', v * 0.25);
+				break;
+			case 'light':
+				// A soft kick, a rim click and a shaker: it moves without pushing.
+				if (kick) this.drop(out, time, 140, 50, 0.16, v * 0.75);
+				if (tom) this.tom(out, time, v * 0.5);
+				if (snare) this.hiss(out, time, 0.045, 3200, 'bandpass', v * 0.55);
+				if (hat) this.hiss(out, time, 0.06, 6000, 'bandpass', v * 0.14);
+				break;
+			case 'electro':
+				// A tight machine kit: short kick, clap and ticking hats.
+				if (kick) this.drop(out, time, 200, 45, 0.14, v);
+				if (tom) this.tom(out, time, v * 0.6);
+				if (snare) for (const delay of [0, 0.012, 0.024]) this.hiss(out, time + delay, 0.09, 1500, 'bandpass', v * 0.4);
+				if (hat) this.hiss(out, time, 0.018, 9000, 'highpass', v * 0.2);
+				break;
+		}
+	}
+
+	private trackTone(
+		out: AudioNode,
+		track: ThemeTrack,
+		note: { midi: number; length: number },
+		time: number,
+		stepSeconds: number,
+		attack: number,
+		release: number,
+		bite: number
+	): void {
+		this.tone(out, track.wave, note.midi, time, note.length * stepSeconds * track.gate, track.volume, {
+			cutoff: track.cutoff,
+			attack,
+			release,
+			detune: track.detune,
+			echo: track.echo,
+			bite
+		});
 	}
 
 	private tone(
@@ -201,25 +321,70 @@ export class ZoneMusicEngine {
 		start: number,
 		length: number,
 		volume: number,
-		shape: { cutoff: number; attack: number; release: number }
+		shape: ToneShape
 	): void {
 		const ctx = this.ctx;
-		const osc = ctx.createOscillator();
-		osc.type = wave;
-		osc.frequency.setValueAtTime(midiToFrequency(midi), start);
+		const frequency = midiToFrequency(midi);
+		const detune = shape.detune ?? 0;
+		const voices = detune > 0 ? [-detune / 2, detune / 2] : [0];
+		const stop = start + length + shape.release + 0.05;
+
 		const filter = ctx.createBiquadFilter();
 		filter.type = 'lowpass';
-		filter.frequency.value = shape.cutoff;
+		filter.Q.value = 1.2;
+		// The note opens brighter and settles: a pluck rather than a flat beep.
+		const bite = shape.bite ?? 1;
+		filter.frequency.setValueAtTime(shape.cutoff * bite, start);
+		filter.frequency.setTargetAtTime(shape.cutoff, start + shape.attack, 0.08);
+
 		const gain = ctx.createGain();
-		const peak = volume * 0.5;
+		const peak = (volume * 0.5) / Math.sqrt(voices.length);
 		gain.gain.setValueAtTime(0, start);
 		gain.gain.linearRampToValueAtTime(peak, start + shape.attack);
-		gain.gain.setTargetAtTime(peak * 0.6, start + shape.attack, Math.max(0.05, length * 0.4));
-		gain.gain.setValueAtTime(peak * 0.6, start + length);
+		gain.gain.setTargetAtTime(peak * 0.65, start + shape.attack, Math.max(0.05, length * 0.35));
+		gain.gain.setValueAtTime(peak * 0.65, start + length);
 		gain.gain.linearRampToValueAtTime(0, start + length + shape.release);
-		osc.connect(filter).connect(gain).connect(out);
-		osc.start(start);
-		osc.stop(start + length + shape.release + 0.05);
+
+		let into: AudioNode = filter;
+		if (shape.drive) {
+			const shaper = ctx.createWaveShaper();
+			shaper.curve = this.overdrive();
+			shaper.connect(filter);
+			into = shaper;
+		}
+		for (const cents of voices) {
+			const osc = ctx.createOscillator();
+			osc.type = wave;
+			osc.frequency.setValueAtTime(frequency, start);
+			osc.detune.value = cents;
+			osc.connect(into);
+			osc.start(start);
+			osc.stop(stop);
+		}
+		filter.connect(gain).connect(out);
+		if (shape.echo) gain.connect(this.echoIn);
+	}
+
+	/** A punchy kick: a sine that drops fast, with a short click on top. */
+	private kick(out: AudioNode, start: number, volume: number): void {
+		this.drop(out, start, 170, 42, 0.2, volume);
+		this.hiss(out, start, 0.012, 3000, 'highpass', volume * 0.35);
+	}
+
+	/** A snare with a body: a short tone under a burst of noise. */
+	private snare(out: AudioNode, start: number, volume: number): void {
+		this.drop(out, start, 230, 170, 0.08, volume * 0.35);
+		this.hiss(out, start, 0.16, 1900, 'bandpass', volume * 0.55);
+		this.hiss(out, start, 0.06, 6000, 'highpass', volume * 0.2);
+	}
+
+	private tom(out: AudioNode, start: number, volume: number): void {
+		this.drop(out, start, 210, 105, 0.22, volume);
+	}
+
+	/** A cymbal at the start of the loop, soft and short so that it marks the turn without hissing. */
+	private crash(out: AudioNode, start: number, volume: number): void {
+		this.hiss(out, start, 1.1, 5200, 'highpass', volume * 0.35);
 	}
 
 	/** Kick and tom: a sine whose pitch drops. */
@@ -228,14 +393,14 @@ export class ZoneMusicEngine {
 		osc.frequency.setValueAtTime(from, start);
 		osc.frequency.exponentialRampToValueAtTime(to, start + length);
 		const gain = this.ctx.createGain();
-		gain.gain.setValueAtTime(volume * 0.8, start);
+		gain.gain.setValueAtTime(volume * 0.9, start);
 		gain.gain.exponentialRampToValueAtTime(0.001, start + length);
 		osc.connect(gain).connect(out);
 		osc.start(start);
 		osc.stop(start + length + 0.02);
 	}
 
-	/** Snare and hat: filtered noise. */
+	/** Snare, hat and cymbal: filtered noise. */
 	private hiss(
 		out: AudioNode,
 		start: number,
@@ -257,9 +422,22 @@ export class ZoneMusicEngine {
 		source.stop(start + length + 0.02);
 	}
 
+	/** A soft overdrive curve, for the gritty chords. */
+	private overdrive(): Float32Array<ArrayBuffer> {
+		if (this.driveCurve) return this.driveCurve;
+		const curve = new Float32Array(1024);
+		for (let i = 0; i < curve.length; i++) {
+			const x = (i / (curve.length - 1)) * 2 - 1;
+			curve[i] = Math.tanh(x * 3) / Math.tanh(3);
+		}
+		this.driveCurve = curve;
+		return curve;
+	}
+
 	private noiseBuffer(): AudioBuffer {
 		if (this.noise) return this.noise;
-		const length = Math.floor(this.ctx.sampleRate * 0.5);
+		// Long enough for the cymbal.
+		const length = Math.floor(this.ctx.sampleRate * 1.5);
 		const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
 		const data = buffer.getChannelData(0);
 		let seed = 12345;

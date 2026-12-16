@@ -34,35 +34,84 @@
 					</template>
 				</div>
 
-				<!-- The final phases first: once they start they are what matters. -->
-				<template v-if="finalRounds.length > 0">
+				<!--
+					The final phases first, once they start: a board as on the original site, one column per stage and
+					one for the winner, each tie level with the two it comes from. The score opens the battle.
+				-->
+				<template v-if="bracket.length > 0">
 					<h3>{{ $t('clanBattle.championship.finals') }}</h3>
-					<div class="bracket">
-						<div v-for="round in finalRounds" :key="round.round" class="stage">
-							<h4>{{ $t(`clanBattle.championship.stage.${round.stage}`) }}</h4>
-							<div class="ties">
-								<ChampionshipMatch
-									v-for="match in round.matches"
-									:key="match.id"
-									:match="match"
-									:clanId="clanId"
-									stacked
-								/>
+					<div class="bracketScroll">
+						<div
+							class="bracket"
+							:style="{
+								gridTemplateColumns: `repeat(${bracket.length}, minmax(0, 1fr)) minmax(0, 0.9fr)`,
+								gridTemplateRows: `auto repeat(${bracketRows}, 24px)`
+							}"
+						>
+							<div
+								v-for="(stage, column) in bracket"
+								:key="`h${column}`"
+								class="head"
+								:style="{ gridColumn: column + 1 }"
+							>
+								{{ $t(`clanBattle.championship.stage.${stage.stage}`) }}
+							</div>
+							<div class="head" :style="{ gridColumn: bracket.length + 1 }">
+								{{ $t('clanBattle.championship.winner') }}
+							</div>
+							<template v-for="(stage, column) in bracket" :key="`s${column}`">
+								<div
+									v-for="(tie, index) in stage.ties"
+									:key="`t${column}-${index}`"
+									class="tie"
+									:class="{ live: tie.match?.status === 'active', mine: tieIsMine(tie.match) }"
+									:style="{
+										gridColumn: column + 1,
+										gridRow: `${2 + index * (bracketRows / stage.ties.length)} / span ${bracketRows / stage.ties.length}`
+									}"
+								>
+									<div v-for="side in tieSides(tie.match)" :key="side.key" class="entry" :class="{ out: side.out }">
+										<RouterLink
+											v-if="side.clan"
+											class="clan"
+											:to="{ name: 'ClanChampionship', params: { id: side.clan.clanId } }"
+										>
+											{{ side.clan.name }}
+										</RouterLink>
+										<span v-else class="clan none">{{ side.empty }}</span>
+										<RouterLink
+											v-if="tie.match?.battleId && side.clan"
+											class="score"
+											:to="{ name: 'ClanBattle', params: { id: tie.match.battleId } }"
+										>
+											{{ side.score }}
+										</RouterLink>
+									</div>
+								</div>
+							</template>
+							<div class="tie champion" :style="{ gridColumn: bracket.length + 1, gridRow: `2 / span ${bracketRows}` }">
+								<RouterLink
+									v-if="championship.champion"
+									class="clan"
+									:to="{ name: 'ClanChampionship', params: { id: championship.champion.clanId } }"
+								>
+									{{ championship.champion.name }}
+								</RouterLink>
 							</div>
 						</div>
 					</div>
 				</template>
 
-				<h3>{{ $t('clanBattle.championship.group') }}</h3>
+				<!-- The group table of the original: the points, then the clan; the rest shows on hovering a row. -->
+				<h3>{{ $t('clanBattle.championship.groupTitle') }}</h3>
 				<p v-if="championship.standings.length === 0" class="empty">
 					{{ $t('clanBattle.championship.noClans') }}
 				</p>
 				<table v-else class="group">
 					<thead>
 						<tr>
-							<th />
+							<th class="points">{{ $t('clanBattle.championship.table.points') }}</th>
 							<th class="name">{{ $t('clanBattle.championship.table.clan') }}</th>
-							<th v-for="column in columns" :key="column">{{ $t(`clanBattle.championship.table.${column}`) }}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -70,17 +119,22 @@
 							v-for="(row, index) in championship.standings"
 							:key="row.clanId"
 							:class="{ mine: row.clanId === clanId, through: index < finalists && championship.round > 0 }"
+							v-tippy="{
+								content: $t('clanBattle.championship.rowTip', {
+									rank: index + 1,
+									played: row.played,
+									wins: row.wins,
+									draws: row.draws,
+									losses: row.losses,
+									diff: row.scoreFor - row.scoreAgainst
+								}),
+								theme: 'small'
+							}"
 						>
-							<td>{{ index + 1 }}</td>
+							<td class="points"><i class="grip" />{{ row.points }}</td>
 							<td class="name">
 								<RouterLink :to="{ name: 'ClanChampionship', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
 							</td>
-							<td>{{ row.played }}</td>
-							<td>{{ row.wins }}</td>
-							<td>{{ row.draws }}</td>
-							<td>{{ row.losses }}</td>
-							<td>{{ row.scoreFor - row.scoreAgainst }}</td>
-							<td class="points">{{ row.points }}</td>
 						</tr>
 					</tbody>
 				</table>
@@ -89,10 +143,8 @@
 					<h3>{{ $t('clanBattle.championship.round', { round: round.round }) }}</h3>
 					<ChampionshipMatch v-for="match in round.matches" :key="match.id" :match="match" :clanId="clanId" />
 				</section>
-
 			</template>
 		</template>
-
 	</div>
 </template>
 
@@ -112,6 +164,16 @@ import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import ChampionshipMatch from './ChampionshipMatch.vue';
 
 type Round = { round: number; matches: ClanChampionshipMatchView[] };
+/** One box of the final phases' board; a tie still to come has no match yet. */
+type BracketTie = { match: ClanChampionshipMatchView | null };
+type BracketStage = { stage: ClanChampionshipStage; ties: BracketTie[] };
+type BracketSide = {
+	key: 'left' | 'right';
+	clan: { clanId: number; name: string } | null;
+	score: number;
+	out: boolean;
+	empty: string;
+};
 
 export default defineComponent({
 	name: 'ClanChampionship',
@@ -120,7 +182,6 @@ export default defineComponent({
 		return {
 			overview: null as ClanChampionshipOverview | null,
 			busy: false,
-			columns: ['played', 'wins', 'draws', 'losses', 'diff', 'points'],
 			finalists: CLAN_CHAMPIONSHIP_FINALISTS
 		};
 	},
@@ -135,7 +196,9 @@ export default defineComponent({
 			return this.championship?.viewer.clanId === this.clanId;
 		},
 		registrationOpen(): boolean {
-			return !!this.championship && new Date(this.championship.serverTime) < new Date(this.championship.registrationEndAt);
+			return (
+				!!this.championship && new Date(this.championship.serverTime) < new Date(this.championship.registrationEndAt)
+			);
 		},
 		rounds(): Round[] {
 			const rounds = new Map<number, ClanChampionshipMatchView[]>();
@@ -152,6 +215,29 @@ export default defineComponent({
 			return this.rounds
 				.filter(round => round.round > (this.championship?.groupRounds ?? 0))
 				.map(round => ({ ...round, stage: clanChampionshipStage(round.matches.length) }));
+		},
+		/**
+		 * Every stage of the final phases from the first one played to the final, those still to come
+		 * included (empty), so the board keeps its shape from the quarter-finals on.
+		 */
+		bracket(): BracketStage[] {
+			const rounds = this.finalRounds;
+			if (rounds.length === 0) return [];
+			let ties = 1;
+			while (ties < rounds[0].matches.length) ties *= 2;
+			const stages: BracketStage[] = [];
+			for (let index = 0; ties >= 1; index++, ties /= 2) {
+				const bySlot = [...(rounds[index]?.matches ?? [])].sort((a, b) => a.slot - b.slot);
+				stages.push({
+					stage: clanChampionshipStage(ties),
+					ties: Array.from({ length: ties }, (_, slot) => ({ match: bySlot[slot] ?? null }))
+				});
+			}
+			return stages;
+		},
+		/** Two rows for each tie of the first stage: one per clan. */
+		bracketRows(): number {
+			return (this.bracket[0]?.ties.length ?? 1) * 2;
 		},
 		phaseText(): string {
 			const championship = this.championship;
@@ -183,6 +269,24 @@ export default defineComponent({
 		}
 	},
 	methods: {
+		tieSides(match: ClanChampionshipMatchView | null): BracketSide[] {
+			const decided =
+				!!match && match.winnerClanId !== null && match.status !== 'active' && match.status !== 'scheduled';
+			return (['left', 'right'] as const).map(key => {
+				const clan = match?.[key] ?? null;
+				return {
+					key,
+					clan,
+					score: match?.[`${key}Score`] ?? 0,
+					out: decided && !!clan && clan.clanId !== match?.winnerClanId,
+					// A clan with no rival in its tie goes straight through.
+					empty: match && !clan ? '—' : ''
+				};
+			});
+		},
+		tieIsMine(match: ClanChampionshipMatchView | null): boolean {
+			return !!match && [match.left?.clanId, match.right?.clanId].includes(this.clanId);
+		},
 		async load() {
 			if (!this.clanId) return;
 			try {
@@ -264,63 +368,168 @@ h4 {
 	text-align: center;
 	font-style: italic;
 }
+// The group table of the original site: a narrow green-headed table, the points then the clan, the
+// clan whose page this is on a dark row.
 .group {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 0.9em;
-	th,
-	td {
-		padding: 2px 5px;
-		text-align: center;
-	}
+	min-width: min(100%, 320px);
+	border-collapse: separate;
+	border-spacing: 0 1px;
+	font-size: 12px;
 	th {
-		background: #bc693c;
-		color: #ffe9a8;
+		padding: 14px 6px 3px;
+		border-top: 4px solid #6a9b25;
+		background: linear-gradient(#b9e45f, #79b52a 60%, #5e9a1c);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+		color: #fff;
+		font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+		font-size: 13px;
 		font-variant: small-caps;
-	}
-	tbody tr:nth-child(odd) {
-		background: #fbe7c4;
-	}
-	.name {
-		width: 100%;
 		text-align: left;
-		a {
-			color: #7b3a1c;
-			font-weight: bold;
-			text-decoration: none;
-			&:hover {
-				text-decoration: underline;
-			}
+		text-shadow: 0 1px 1px #3c5f10;
+		& + th {
+			border-left: 2px solid #f3dcb0;
 		}
 	}
+	td {
+		padding: 2px 6px;
+		border-top: 1px solid #e9bf87;
+		border-bottom: 1px solid #c98d52;
+		background: #f6d6a4;
+		color: #7b3a1c;
+		& + td {
+			border-left: 2px solid #fbe9c7;
+		}
+	}
+	tbody tr:nth-child(even) td {
+		background: #f9ddb0;
+	}
 	.points {
+		width: 36px;
+		white-space: nowrap;
 		font-weight: bold;
+	}
+	// The little grip drawn left of each score on the original table.
+	.grip {
+		display: inline-block;
+		width: 4px;
+		height: 11px;
+		margin-right: 5px;
+		vertical-align: -1px;
+		background: repeating-linear-gradient(#a8693a 0 1px, transparent 1px 3px);
+		opacity: 0.8;
+	}
+	.name {
+		min-width: 180px;
+		a {
+			color: #7b3a1c;
+			font-variant: small-caps;
+			font-weight: bold;
+			text-decoration: underline;
+		}
 	}
 	// The clans that would go through to the finals.
 	.through td:first-child {
 		box-shadow: inset 3px 0 0 #71b703;
 	}
-	.mine {
-		outline: 1px solid #c97d49;
-		outline-offset: -1px;
+	.mine td {
+		background: #8e3e1b !important;
+		border-color: #6b2a10;
+		color: #fff;
+		a {
+			color: #fff;
+		}
+		.grip {
+			background: repeating-linear-gradient(#f3c79a 0 1px, transparent 1px 3px);
+		}
 	}
 }
+// The final phases' board: one column per stage and one for the winner, under brown headings. On a
+// phone it keeps a readable width and is swiped sideways.
+.bracketScroll {
+	overflow-x: auto;
+}
 .bracket {
-	display: flex;
-	gap: 8px;
-	.stage {
+	display: grid;
+	min-width: 560px;
+	border: 1px solid #b7703f;
+	background: #b7703f;
+	gap: 1px;
+	font-size: 11px;
+	.head {
+		grid-row: 1;
+		padding: 2px 4px;
+		background: linear-gradient(#a8552c, #8a3d1b);
+		color: #fff;
+		font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+		font-size: 12px;
+		font-variant: small-caps;
+		font-weight: bold;
+		text-align: center;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.tie {
 		display: flex;
-		flex: 1 1 0;
 		flex-direction: column;
 		min-width: 0;
+		background: #fde4bb;
+		&.mine {
+			background: #fbdba8;
+		}
+		&.champion {
+			justify-content: center;
+			padding: 0 6px;
+		}
 	}
-	// Each tie sits level with the two it comes from.
-	.ties {
+	// Each clan of a tie in its half, the score in a small white box at its right.
+	.entry {
 		display: flex;
-		flex: 1;
-		flex-direction: column;
-		justify-content: space-around;
-		gap: 6px;
+		flex: 1 1 0;
+		align-items: center;
+		gap: 4px;
+		min-height: 0;
+		padding: 0 4px 0 5px;
+		& + .entry {
+			border-top: 1px solid #e5b97e;
+		}
+		&.out .clan {
+			opacity: 0.7;
+		}
+	}
+	.clan {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		color: #a5512d;
+		font-variant: small-caps;
+		font-weight: bold;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		text-decoration: underline;
+		&.none {
+			text-decoration: none;
+		}
+	}
+	.score {
+		flex: none;
+		min-width: 26px;
+		padding: 0 4px;
+		border-radius: 2px;
+		background: #fff8ea;
+		box-shadow: inset 0 0 0 1px #e8c391;
+		// As on the original board: the number centred in its box, in the brown of the clan names.
+		color: #a5512d;
+		font-weight: bold;
+		text-align: center;
+		text-decoration: none;
+		&:hover {
+			background: #fff;
+			box-shadow: inset 0 0 0 1px #c97d49;
+		}
+	}
+	.live .score {
+		box-shadow: inset 0 0 0 1px #71b703;
 	}
 }
 </style>

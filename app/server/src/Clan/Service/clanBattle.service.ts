@@ -1,4 +1,5 @@
 import {
+	canLeaveClanBattle,
 	CLAN_BATTLE_DURATION_MS,
 	CLAN_BATTLE_ENTRY_MOVES,
 	CLAN_BATTLE_HEIGHT,
@@ -12,17 +13,16 @@ import {
 	type ClanBattleCandidate,
 	type ClanBattleLoss,
 	type ClanBattleMoveResponse,
+	clanBattleMoves,
 	type ClanBattleObstacle,
 	type ClanBattleReplay,
 	type ClanBattleReplayEvent,
+	clanBattleScoreLines,
 	type ClanBattleSide,
 	type ClanBattleStatus,
 	type ClanBattleSummary,
 	type ClanBattleTheme,
 	type ClanBattleView,
-	canLeaveClanBattle,
-	clanBattleMoves,
-	clanBattleScoreLines,
 	dueClanBattleScoreCounts,
 	generateClanBattleBoard,
 	pickClanBattleEntryCell,
@@ -45,13 +45,13 @@ import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDi
 import { prisma } from '../../prisma.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { CLAN_BATTLE_RULES } from '../../utils/fight/fight.mapper.js';
+import { clanIdParamSchema } from '../Schema/clan.schema.js';
 import {
 	clanBattleDinozSchema,
 	clanBattleMoveSchema,
 	clanBattleParamsSchema,
 	createClanBattleSchema
 } from '../Schema/clanBattle.schema.js';
-import { clanIdParamSchema } from '../Schema/clan.schema.js';
 
 export const CLAN_BATTLE_JOB_KEY = 'clan-battle-count';
 
@@ -160,7 +160,10 @@ async function settleClanBattle(tx: Tx, battleId: number, now: Date): Promise<Cl
 async function awardClanEggs(tx: Tx, battleId: number) {
 	const match = await tx.clanChampionshipMatch.findUnique({ where: { battleId }, select: { id: true } });
 	if (!match) return;
-	const rows = await tx.clanBattleDinoz.findMany({ where: { battleId }, select: { dinoz: { select: { userId: true } } } });
+	const rows = await tx.clanBattleDinoz.findMany({
+		where: { battleId },
+		select: { dinoz: { select: { userId: true } } }
+	});
 	for (const userId of new Set(rows.map(row => row.dinoz.userId))) {
 		const rank = rollClanEggDrop();
 		if (!rank) continue;
@@ -213,7 +216,12 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			select: {
 				clanId: true,
 				ClanMember: { select: { clanId: true, dateJoin: true } },
+				// Only the Dinoz standing on the battlefield: not those elsewhere, frozen, for sale or in the clinic.
 				dinoz: {
+					where: {
+						placeId: battle.placeId,
+						OR: [{ state: null }, { state: { notIn: UNAVAILABLE_STATES } }]
+					},
 					orderBy: { id: 'asc' },
 					select: {
 						id: true,
@@ -224,7 +232,6 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 						maxLife: true,
 						clanEggRank: true,
 						state: true,
-						placeId: true,
 						clanBattles: { where: { battleId: battle.id }, select: { state: true } }
 					}
 				}
@@ -265,9 +272,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			else if (maxLevel !== null && dinoz.state === DinozState.resting) blocked = 'busy';
 			else if (entry === 'dead') blocked = 'fallen';
 			else if (dinoz.life <= 0) blocked = 'dead';
-			else if (dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state)) blocked = 'busy';
 			else if (maxLevel !== null && dinoz.level > maxLevel) blocked = 'level';
-			else if (dinoz.placeId !== battle.placeId) blocked = 'elsewhere';
 			candidates.push({
 				dinozId: dinoz.id,
 				name: dinoz.name,
@@ -297,8 +302,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 		nextCountAt: status === 'active' ? new Date(Math.min(nextCount, battle.endAt.getTime())).toISOString() : null,
 		serverTime: now.toISOString(),
 		dinoz: rows.map(row => {
-			const own = row.dinoz.userId === viewerId;
-			const held = own ? clanBattleMoves(row.moves, row.movesSince, now) : undefined;
+			const held = clanBattleMoves(row.moves, row.movesSince, now);
 			return {
 				id: row.id,
 				side: row.side,
@@ -313,15 +317,11 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 				...(isClanEggRank(row.dinoz.clanEggRank) ? { clanEggRank: row.dinoz.clanEggRank } : {}),
 				userId: row.dinoz.userId,
 				userName: row.dinoz.user.name,
-				...(held
-					? {
-							moves: held.moves,
-							nextMoveAt:
-								held.moves >= CLAN_BATTLE_MAX_MOVES
-									? null
-									: new Date(held.since.getTime() + CLAN_BATTLE_MOVE_INTERVAL_MS).toISOString()
-						}
-					: {})
+				moves: held.moves,
+				nextMoveAt:
+					held.moves >= CLAN_BATTLE_MAX_MOVES
+						? null
+						: new Date(held.since.getTime() + CLAN_BATTLE_MOVE_INTERVAL_MS).toISOString()
 			};
 		}),
 		fights: fights.map(fight => ({
@@ -358,7 +358,7 @@ export async function getClanBattle(req: FastifyRequest, reply: FastifyReply) {
 }
 
 /**
- * The whole battle, step by step, once it is over: the board, every Dinoz that took part and
+ * A consistent snapshot of a started battle: the board, every Dinoz that took part and
  * every recorded happening in order. A battle whose time ran out is closed first, so its last
  * score count is part of the replay.
  */
@@ -367,19 +367,30 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 	const now = new Date();
 	let battle = await prisma.clanBattle.findUnique({ where: { id: battleId } });
 	if (!battle) throw new ExpectedError('clanBattle.notFound');
-	if (statusOf(battle, now) !== 'finished') throw new ExpectedError('clanBattle.replayNotYet');
-	if (!battle.finishedAt) battle = await prisma.$transaction(tx => settleClanBattle(tx, battleId, now), TRANSACTION);
+	const status = statusOf(battle, now);
+	if (status === 'scheduled') throw new ExpectedError('clanBattle.replayNotYet');
+	if (status === 'finished' && !battle.finishedAt) {
+		battle = await prisma.$transaction(tx => settleClanBattle(tx, battleId, now), TRANSACTION);
+	}
 
-	const [clans, rows, records, fights] = await Promise.all([
-		prisma.clan.findMany({ where: { id: { in: [battle.leftClanId, battle.rightClanId] } }, select: { id: true, name: true } }),
-		prisma.clanBattleDinoz.findMany({
-			where: { battleId },
-			orderBy: { id: 'asc' },
-			include: { dinoz: { select: { id: true, name: true, display: true, maxLife: true, user: { select: { name: true } } } } }
-		}),
-		prisma.clanBattleEvent.findMany({ where: { battleId, type: { not: 'egg' } }, orderBy: { id: 'asc' } }),
-		prisma.clanBattleFight.findMany({ where: { battleId }, select: { id: true, attackerWon: true } })
-	]);
+	const [clans, rows, records, fights] = await prisma.$transaction(
+		[
+			prisma.clan.findMany({
+				where: { id: { in: [battle.leftClanId, battle.rightClanId] } },
+				select: { id: true, name: true }
+			}),
+			prisma.clanBattleDinoz.findMany({
+				where: { battleId },
+				orderBy: { id: 'asc' },
+				include: {
+					dinoz: { select: { id: true, name: true, display: true, maxLife: true, user: { select: { name: true } } } }
+				}
+			}),
+			prisma.clanBattleEvent.findMany({ where: { battleId, type: { not: 'egg' } }, orderBy: { id: 'asc' } }),
+			prisma.clanBattleFight.findMany({ where: { battleId }, select: { id: true, attackerWon: true } })
+		],
+		{ isolationLevel: 'RepeatableRead' }
+	);
 	const won = new Map(fights.map(fight => [fight.id, fight.attackerWon]));
 	const events: ClanBattleReplayEvent[] = [];
 	for (const record of records) {
@@ -432,7 +443,7 @@ export async function getClanBattleReplay(req: FastifyRequest, reply: FastifyRep
 		events
 	};
 	// A finished battle never changes again.
-	reply.header('Cache-Control', 'private, max-age=300');
+	reply.header('Cache-Control', status === 'finished' ? 'private, max-age=300' : 'private, no-store');
 	return reply.send(replay);
 }
 
@@ -767,16 +778,16 @@ export async function moveClanBattle(req: FastifyRequest, reply: FastifyReply) {
 
 /**
  * A new battle: a fresh board with its obstacles drawn at random, at a random place of the main map.
- * The championship final gets its own darker board.
+ * Some championship battles get a board of their own (`theme`): the final's darker one, the doomsday round's.
  */
 export function openClanBattle(
 	db: Pick<Tx, 'clanBattle'>,
 	leftClanId: number,
 	rightClanId: number,
 	start: Date,
-	final = false
+	theme?: ClanBattleTheme
 ) {
-	const board = generateClanBattleBoard(Math.random, final);
+	const board = generateClanBattleBoard(Math.random, theme);
 	return db.clanBattle.create({
 		data: {
 			leftClanId,
@@ -816,10 +827,7 @@ export async function settleDueClanBattles(): Promise<number> {
 		where: {
 			finishedAt: null,
 			startAt: { lte: now },
-			OR: [
-				{ endAt: { lte: now } },
-				{ lastCountAt: { lte: new Date(now.getTime() - CLAN_BATTLE_SCORE_INTERVAL_MS) } }
-			]
+			OR: [{ endAt: { lte: now } }, { lastCountAt: { lte: new Date(now.getTime() - CLAN_BATTLE_SCORE_INTERVAL_MS) } }]
 		},
 		select: { id: true }
 	});

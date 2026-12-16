@@ -37,11 +37,14 @@
 						</DZButton>
 					</div>
 					<div
-						v-if="playerModeration && (!result.topic.isClosed || result.topic.messageCount < maxMessages)"
+						v-if="playerModeration"
 						class="forum-toolbar__group forum-toolbar__group--moderation"
 					>
-						<DZButton @click="togglePlayerClosed">
+						<DZButton v-if="!result.topic.isClosed || result.topic.messageCount < maxMessages" @click="togglePlayerClosed">
 							{{ result.topic.isClosed ? $t('forum.actions.reopen') : $t('forum.actions.close') }}
+						</DZButton>
+						<DZButton @click="deleteTopic">
+							{{ $t('forum.actions.deleteTopic') }}
 						</DZButton>
 					</div>
 				</div>
@@ -733,6 +736,23 @@ async function toggleClosed(): Promise<void> {
 	}
 	await ForumService.setClosed(topicId(), !result.value.topic.isClosed);
 	result.value.topic.isClosed = !result.value.topic.isClosed;
+}
+
+const deletingTopic = ref(false);
+
+async function deleteTopic(): Promise<void> {
+	if (!playerModeration.value || deletingTopic.value || !result.value) return;
+	const { id, title, category } = result.value.topic;
+	if (id !== topicId() || !window.confirm(t('forum.confirm.deleteTopic', { title }))) return;
+	deletingTopic.value = true;
+	try {
+		await ForumService.deleteTopicAsPlayerModerator(id);
+		if (topicId() === id) await router.replace('/forum/' + category);
+	} catch {
+		error.value = t('forum.errors.deleteTopic');
+	} finally {
+		deletingTopic.value = false;
+	}
 }
 
 async function togglePlayerClosed(): Promise<void> {

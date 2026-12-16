@@ -237,6 +237,8 @@ model ForcebrutTournamentOpponent {
 }
 
 model ForumTopic {
+  deletedAt      DateTime?     @db.Timestamptz(3)
+  deletedBy      String?       @db.Uuid
   id             Int           @id @default(autoincrement())
   category       ForumCategory
   title          String        @db.VarChar(120)

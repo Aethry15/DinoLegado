@@ -38,7 +38,15 @@ export type ClanBattleSide = 'left' | 'right';
 export const CLAN_BATTLE_THEMES = ['mushroom', 'cactus'] as const;
 /** The championship final has a board of its own: a darker field of red war flags and Dinoz skeletons. */
 export const CLAN_BATTLE_FINAL_THEME = 'final';
-export type ClanBattleTheme = (typeof CLAN_BATTLE_THEMES)[number] | typeof CLAN_BATTLE_FINAL_THEME;
+/**
+ * The championship's second group round is fought at the end of the world: a ruined city of rubble,
+ * with smoking craters of green fire here and there.
+ */
+export const CLAN_BATTLE_DOOMSDAY_THEME = 'doomsday';
+/** The group round played on the doomsday board. */
+export const CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND = 2;
+export type ClanBattleTheme =
+	(typeof CLAN_BATTLE_THEMES)[number] | typeof CLAN_BATTLE_FINAL_THEME | typeof CLAN_BATTLE_DOOMSDAY_THEME;
 
 /** `x` is the column, counted from the left clan's edge; `y` is the row. Both start at 0. */
 export interface ClanBattleCell {
@@ -48,7 +56,7 @@ export interface ClanBattleCell {
 
 /**
  * `stump` marks the few obstacles drawn as a tree stump instead of the board's theme; on the final's
- * board it marks a Dinoz skeleton instead of a war flag.
+ * board it marks a Dinoz skeleton instead of a war flag, on the doomsday board a crater instead of rubble.
  */
 export interface ClanBattleObstacle extends ClanBattleCell {
 	stump: boolean;
@@ -64,7 +72,7 @@ export interface ClanBattleUnit extends ClanBattleCell {
 	side: ClanBattleSide;
 }
 
-export type ClanBattleMoveBlock = 'notAdjacent' | 'outside' | 'obstacle' | 'ally';
+export type ClanBattleMoveBlock = 'notAdjacent' | 'outside' | 'obstacle' | 'ally' | 'safeColumn';
 
 export type ClanBattleMove =
 	| { type: 'blocked'; reason: ClanBattleMoveBlock }
@@ -111,13 +119,13 @@ function everyFreeCellIsReachable(blocked: Set<string>): boolean {
  * right half repeats them turned half a turn (a mirror, but upside down), so that each clan sees
  * the same ground from its own edge. Both entry columns stay clear and no free cell is walled in,
  * so every Dinoz can reach every cell.
+ * `forced` forces the board's look (the final's, the doomsday round's); otherwise it is drawn at random.
  */
-export function generateClanBattleBoard(random: () => number, final = false): ClanBattleBoard {
-	const theme: ClanBattleTheme = final
-		? CLAN_BATTLE_FINAL_THEME
-		: (CLAN_BATTLE_THEMES[Math.floor(random() * CLAN_BATTLE_THEMES.length)] ?? CLAN_BATTLE_THEMES[0]);
-	// The final mixes its two obstacles more evenly than a stump among mushrooms or cacti.
-	const alternate = final ? 0.4 : 0.1;
+export function generateClanBattleBoard(random: () => number, forced?: ClanBattleTheme): ClanBattleBoard {
+	const theme: ClanBattleTheme =
+		forced ?? CLAN_BATTLE_THEMES[Math.floor(random() * CLAN_BATTLE_THEMES.length)] ?? CLAN_BATTLE_THEMES[0];
+	// The final and the doomsday board mix their two obstacles more evenly than a stump among mushrooms or cacti.
+	const alternate = theme === CLAN_BATTLE_FINAL_THEME ? 0.4 : theme === CLAN_BATTLE_DOOMSDAY_THEME ? 0.3 : 0.1;
 	const candidates: ClanBattleCell[] = [];
 	for (let x = 1; x < CLAN_BATTLE_WIDTH / 2; x++) {
 		for (let y = 0; y < CLAN_BATTLE_HEIGHT; y++) candidates.push({ x, y });
@@ -207,6 +215,10 @@ export function resolveClanBattleMove(
 ): ClanBattleMove {
 	if (Math.abs(to.x - unit.x) + Math.abs(to.y - unit.y) !== 1) return { type: 'blocked', reason: 'notAdjacent' };
 	if (!inside(to)) return { type: 'blocked', reason: 'outside' };
+	// Entry columns are one-way protection: their own units may attack out of them.
+	if (to.x === clanBattleEntryColumn(unit.side === 'left' ? 'right' : 'left')) {
+		return { type: 'blocked', reason: 'safeColumn' };
+	}
 	if (obstacles.some(obstacle => sameCell(obstacle, to))) return { type: 'blocked', reason: 'obstacle' };
 	const target = units.find(other => sameCell(other, to));
 	if (!target) return { type: 'move', to: { x: to.x, y: to.y } };
@@ -233,7 +245,12 @@ export function resolveClanBattleMove(
 		type: 'fight',
 		target: target.id,
 		attackers: [unit.id, ...nearby.filter(other => other.side === unit.side).map(other => other.id)],
-		defenders: [target.id, ...nearby.filter(other => other.side === target.side).map(other => other.id)],
+		defenders: [
+			target.id,
+			...nearby
+				.filter(other => other.side === target.side && other.x !== clanBattleEntryColumn(other.side))
+				.map(other => other.id)
+		],
 		fromBehind
 	};
 }
@@ -268,7 +285,7 @@ export interface ClanBattleDinozView extends ClanBattleUnit {
 	clanEggRank?: ClanEggRank;
 	userId: string;
 	userName: string;
-	/** Only for the viewer's own Dinoz. */
+	/** Moves it holds now; unknown in a replay. */
 	moves?: number;
 	nextMoveAt?: string | null;
 }

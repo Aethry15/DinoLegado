@@ -99,6 +99,20 @@ describe('clan battle board', () => {
 		const themes = new Set(Array.from({ length: 30 }, (_, seed) => generateClanBattleBoard(seeded(seed + 1)).theme));
 		expect([...themes].sort()).toEqual(['cactus', 'mushroom']);
 	});
+
+	it('keeps a forced theme (the final, the doomsday round) with a fair share of its second obstacle', () => {
+		for (const forced of ['final', 'doomsday'] as const) {
+			for (let seed = 1; seed <= 10; seed++) {
+				const board = generateClanBattleBoard(seeded(seed), forced);
+				expect(board.theme).toBe(forced);
+				expect(board.obstacles).toHaveLength(CLAN_BATTLE_OBSTACLES);
+			}
+			const alternates = Array.from({ length: 10 }, (_, seed) => generateClanBattleBoard(seeded(seed + 1), forced))
+				.flatMap(board => board.obstacles)
+				.filter(obstacle => obstacle.stump).length;
+			expect(alternates / (10 * CLAN_BATTLE_OBSTACLES)).toBeGreaterThan(0.2);
+		}
+	});
 });
 
 describe('entering and leaving', () => {
@@ -202,6 +216,25 @@ describe('moving on the board', () => {
 			type: 'blocked',
 			reason: 'notAdjacent'
 		});
+	});
+
+	it.each(['left', 'right'] as const)('protects the %s entry column but allows attacks out', side => {
+		const x = side === 'left' ? 0 : CLAN_BATTLE_WIDTH - 1;
+		const step = side === 'left' ? 1 : -1;
+		const other = side === 'left' ? 'right' : 'left';
+		const home = unit(1, side, x, 5);
+		const enemy = unit(2, other, x + step, 5);
+		const near = unit(3, side, x + step, 6);
+		const blocked = { type: 'blocked', reason: 'safeColumn' };
+		expect(resolveClanBattleMove([], [enemy], enemy, home)).toEqual(blocked);
+		expect(resolveClanBattleMove([], [home, enemy], enemy, home)).toEqual(blocked);
+		expect(resolveClanBattleMove([], [home, enemy], home, enemy)).toMatchObject({ type: 'fight', target: 2 });
+		expect(resolveClanBattleMove([], [home, enemy, near], enemy, near)).toMatchObject({
+			type: 'fight',
+			defenders: [3]
+		});
+		expect(resolveClanBattleMove([], [near], near, { x, y: 6 })).toMatchObject({ type: 'move' });
+		expect(resolveClanBattleMove([], [home], home, { x, y: 4 })).toMatchObject({ type: 'move' });
 	});
 
 	it('cannot cross an obstacle, an ally or the edge of the board', () => {
