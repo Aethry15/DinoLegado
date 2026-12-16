@@ -21,7 +21,17 @@ describe('clan championship eggs', () => {
 	it('rank weights add up to 100 %', () => {
 		const total = CLAN_EGG_RANKS.reduce((sum, rank) => sum + CLAN_EGG_RANK_WEIGHTS[rank], 0);
 		expect(total).toBe(1000);
-		expect(CLAN_EGG_RANK_WEIGHTS).toMatchObject({ F: 345, E: 250, D: 150, C: 100, B: 70, A: 50, S: 20, SS: 10, SSS: 5 });
+		expect(CLAN_EGG_RANK_WEIGHTS).toMatchObject({
+			F: 345,
+			E: 250,
+			D: 150,
+			C: 100,
+			B: 70,
+			A: 50,
+			S: 20,
+			SS: 10,
+			SSS: 5
+		});
 	});
 
 	it('draws each rank over its own slice of the roll', () => {
@@ -73,10 +83,19 @@ describe('clan championship eggs', () => {
 	it('gives each rank its own fight gains', () => {
 		const gains = (rank: (typeof CLAN_EGG_RANKS)[number]) => {
 			const p = clanEggFightPerks(rank);
-			return [p.armor, p.healBonus, p.splashChance, p.lifeStealChance, p.guardTurns, p.immobilizeChance, p.canRevive, p.canShield];
+			return [
+				p.armor,
+				p.healBonus,
+				p.splashChance,
+				p.lifeStealChance,
+				p.guardTurns,
+				p.immobilizeChance,
+				p.canRevive,
+				p.canShield
+			];
 		};
 		expect(gains('F')).toEqual([1, 0, 0, 0, 0, 0, false, false]);
-		expect(gains('E')).toEqual([0, 0.2, 0, 0, 0, 0, false, false]);
+		expect(gains('E')).toEqual([0, 0.15, 0, 0, 0, 0, false, false]);
 		expect(gains('D')).toEqual([0, 0, 0.15, 0, 0, 0, false, false]);
 		expect(gains('C')).toEqual([0, 0, 0, 0.15, 0, 0, false, false]);
 		expect(gains('B')).toEqual([0, 0, 0, 0, 4, 0, false, false]);
@@ -87,22 +106,28 @@ describe('clan championship eggs', () => {
 	});
 
 	it('spends the revive and the shield once per war', () => {
-		expect(clanEggFightPerks('SSS', { revive: true, shield: false })).toMatchObject({ canRevive: false, canShield: true });
-		expect(clanEggFightPerks('SSS', { revive: false, shield: true })).toMatchObject({ canRevive: true, canShield: false });
+		expect(clanEggFightPerks('SSS', { revive: true, shield: false })).toMatchObject({
+			canRevive: false,
+			canShield: true
+		});
+		expect(clanEggFightPerks('SSS', { revive: false, shield: true })).toMatchObject({
+			canRevive: true,
+			canShield: false
+		});
 		expect(clanEggReviveHp(100)).toBe(50);
 		expect(clanEggReviveHp(250)).toBe(125);
 		expect(clanEggReviveHp(400)).toBe(150);
 	});
 
-	it('guards rank B for its first 4 turns, then shortens immobilization', () => {
+	it('guards rank B for its first 4 turns; immobilization lasts 1 turn', () => {
 		const b = clanEggFightPerks('B');
 		expect(isClanEggGuarded(b)).toBe(true);
 		expect(clanEggImmobilizeTurns(b)).toBe(0);
 		b.turnsPlayed = 4;
 		expect(isClanEggGuarded(b)).toBe(false);
-		expect(clanEggImmobilizeTurns(b)).toBe(2);
-		expect(clanEggImmobilizeTurns(clanEggFightPerks('F'))).toBe(3);
-		expect(clanEggImmobilizeTurns(undefined)).toBe(3);
+		expect(clanEggImmobilizeTurns(b)).toBe(1);
+		expect(clanEggImmobilizeTurns(clanEggFightPerks('F'))).toBe(1);
+		expect(clanEggImmobilizeTurns(undefined)).toBe(1);
 	});
 });
 
