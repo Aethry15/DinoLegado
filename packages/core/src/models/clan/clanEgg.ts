@@ -7,7 +7,7 @@ export const CLAN_EGG_RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] a
 export type ClanEggRank = (typeof CLAN_EGG_RANKS)[number];
 
 /** Chance, per player and per battle fought, of winning an egg when the battle ends. */
-export const CLAN_EGG_DROP_CHANCE = 0.4;
+export const CLAN_EGG_DROP_CHANCE = 0.5;
 
 /** Weight of each rank, out of 1000 (F 34.5 %, E 25 %, D 15 %, C 10 %, B 7 %, A 5 %, S 2 %, SS 1 %, SSS 0.5 %). */
 export const CLAN_EGG_RANK_WEIGHTS: Readonly<Record<ClanEggRank, number>> = {
@@ -141,7 +141,7 @@ export function drawClanEggRank(random: () => number = Math.random): ClanEggRank
 	return 'F';
 }
 
-/** Rolls the 40 % chance of winning an egg at the end of a battle; null when nothing drops. */
+/** Rolls the 50 % chance of winning an egg at the end of a battle; null when nothing drops. */
 export function rollClanEggDrop(random: () => number = Math.random): ClanEggRank | null {
 	return random() < CLAN_EGG_DROP_CHANCE ? drawClanEggRank(random) : null;
 }

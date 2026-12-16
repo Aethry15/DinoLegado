@@ -58,9 +58,9 @@ describe('clan championship eggs', () => {
 		expect(at(999)).toBe('SSS');
 	});
 
-	it('drops an egg 40 % of the time', () => {
-		expect(rollClanEggDrop(() => 0.39)).not.toBeNull();
-		expect(rollClanEggDrop(() => 0.4)).toBeNull();
+	it('drops an egg 50 % of the time', () => {
+		expect(rollClanEggDrop(() => 0.49)).not.toBeNull();
+		expect(rollClanEggDrop(() => 0.5)).toBeNull();
 		expect(rollClanEggDrop(() => 0.99)).toBeNull();
 	});
 
