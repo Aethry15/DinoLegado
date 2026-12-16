@@ -12,6 +12,7 @@ import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 
 import { Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
+import { katakCollected } from './mtDungeonGold.service.js';
 import type { MtSessionIdentity } from './mtDungeonSession.service.js';
 
 function dungeonIdFor(mapId: string): string {
@@ -81,6 +82,22 @@ export async function loadMtDungeonProgress(
 		select: { stageStates: true }
 	});
 	const saved = row?.stageStates ?? null;
+	if (dungeonId === 'katak') {
+		const collected = await katakCollected(prisma, identity.userId, mapId);
+		if (!collected.size) return saved;
+		const cfg = getConfiguration(mapId);
+		const fresh = createMtDungeonSession(cfg);
+		const run = saved === null ? fresh : restoreMtDungeonProgress(fresh, saved, getConfiguration);
+		const flags = new Set(run.flags);
+		for (const [level, floor] of cfg.map.levels.entries()) {
+			for (const { item } of floor.rooms) {
+				if (item?.kind !== 'IGold') continue;
+				const flag = getMtFlagIndex(cfg.map, level, item.x, item.y);
+				if (collected.has(flag)) flags.add(flag);
+			}
+		}
+		return snapshotMtDungeonProgress({ ...run, flags: [...flags].sort((a, b) => a - b) });
+	}
 	if (dungeonId !== 'mcuzco') return saved;
 	const completed = await completedCuzcusScenarios(prisma, identity.userId);
 	if (!completed.length) return saved;

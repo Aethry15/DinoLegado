@@ -1,6 +1,6 @@
 /**
- * Automatic IGold pickup: the per-player pickup flag, globally shared finite
- * MT dungeon gold pool, and wallet award commit in ONE serializable transaction.
+ * Automatic IGold pickup: the per-player pickup flag, account claim or shared
+ * dungeon reserve, and wallet award commit in ONE serializable transaction.
  *
  * Archive facts: MT <d gold="..."> initializes the reserve; IGold.v is an
  * unsigned 8-bit map weight. The payout formula is a documented Remastered
@@ -44,6 +44,42 @@ function dungeonGoldFor(mapId: string): { dungeonId: string; initialGold: number
 	if (!dungeonId || !definition || !Number.isSafeInteger(definition.gold) || definition.gold < 0)
 		throw new MtDungeonGoldError('invalid-gold');
 	return { dungeonId, initialGold: definition.gold };
+}
+
+// Katakumbas has 16 piles with three weight bands. Fixed amounts do not depend on collection order.
+export function katakPileGold(weight: number): number {
+	if (!Number.isInteger(weight) || weight < 0 || weight > 255) throw new MtDungeonGoldError('invalid-gold');
+	if (weight === 0) return 0;
+	if (weight <= 29) return 3000 + Math.round(((Math.max(16, weight) - 16) * 2000) / 13);
+	if (weight <= 90) return 5000 + Math.max(0, weight - 65) * 200;
+	return 10000 + Math.round(((Math.min(110, Math.max(101, weight)) - 101) * 10000) / 9);
+}
+
+const katakTag = (mapId: string, flag: number) => 'gold:' + mapId + ':' + flag;
+
+// Only project flags corresponding to actual gold tiles. Other discoveries remain leader-specific.
+export async function katakCollected(
+	db: Pick<Prisma.TransactionClient, 'mtDungeonRun' | 'mtDungeonProgress' | 'userTag'>,
+	userId: string,
+	mapId: string
+): Promise<Set<number>> {
+	const seen = new Set<number>();
+	const live = await db.mtDungeonRun.findMany({ where: { userId, mapId }, select: { flags: true } });
+	for (const run of live) for (const flag of run.flags) seen.add(flag);
+	const saved = await db.mtDungeonProgress.findMany({
+		where: { userId, dungeonId: 'katak' },
+		select: { stageStates: true }
+	});
+	for (const row of saved) {
+		const state = (row.stageStates as Record<string, { flags?: number[] }> | null)?.[mapId];
+		if (Array.isArray(state?.flags)) for (const flag of state.flags) seen.add(flag);
+	}
+	const tags = await db.userTag.findMany({
+		where: { userId, tag: { startsWith: 'gold:' + mapId + ':' } },
+		select: { tag: true }
+	});
+	for (const { tag } of tags) seen.add(Number(tag.split(':').pop()));
+	return seen;
 }
 
 function serializationConflict(error: unknown): boolean {
@@ -101,6 +137,7 @@ export async function settleMtDungeonGoldArrival(
 		try {
 			const award = await prisma.$transaction(
 				async tx => {
+					const collected = dungeonId === 'katak' ? await katakCollected(tx, identity.userId, cfg.mapId) : null;
 					// Optimistic anti-replay: an unsuccessful CAS aborts the entire transaction.
 					const updated = await tx.mtDungeonRun.updateMany({
 						where: {
@@ -125,21 +162,33 @@ export async function settleMtDungeonGoldArrival(
 					});
 					if (updated.count !== 1) throw new MtDungeonGoldError('stale-run');
 
-					// Upsert is protected by SERIALIZABLE; concurrent first entries are retried.
-					const pool = await tx.mtDungeonGoldPool.upsert({
-						where: { dungeonId },
-						create: { dungeonId, initialGold, remainingGold: initialGold },
-						update: {},
-						select: { initialGold: true, remainingGold: true }
-					});
-					if (pool.initialGold !== initialGold) throw new MtDungeonGoldError('invalid-gold');
 					let amount: number;
-					try {
-						amount = mtDungeonGoldAward(item.value, pool.remainingGold, pool.initialGold);
-					} catch {
-						throw new MtDungeonGoldError('invalid-gold');
-					}
+					let remaining: number | undefined;
+					if (collected) {
+						const userId = identity.userId;
+						const claim = await tx.userTag.createMany({
+							data: [{ userId, tag: katakTag(cfg.mapId, flag) }],
+							skipDuplicates: true
+						});
+						amount = claim.count === 1 && !collected.has(flag) ? katakPileGold(item.value) : 0;
+					} else {
+						// Upsert is protected by SERIALIZABLE; concurrent first entries are retried.
+						const pool = await tx.mtDungeonGoldPool.upsert({
+							where: { dungeonId },
+							create: { dungeonId, initialGold, remainingGold: initialGold },
+							update: {},
+							select: { initialGold: true, remainingGold: true }
+						});
+						if (pool.initialGold !== initialGold) throw new MtDungeonGoldError('invalid-gold');
 
+						try {
+							amount = mtDungeonGoldAward(item.value, pool.remainingGold, pool.initialGold);
+						} catch {
+							throw new MtDungeonGoldError('invalid-gold');
+						}
+
+						remaining = pool.remainingGold;
+					}
 					const wallet = await tx.userWallet.findUnique({
 						where: { userId_type: { userId: identity.userId, type: 'GOLD' } },
 						select: { amount: true }
@@ -154,12 +203,13 @@ export async function settleMtDungeonGoldArrival(
 
 					if (amount === 0) return { goldAwarded: 0, walletGold: wallet.amount };
 
-					// Compare-and-swap the shared balance, never allow a negative reserve.
-					const debited = await tx.mtDungeonGoldPool.updateMany({
-						where: { dungeonId, remainingGold: pool.remainingGold },
-						data: { remainingGold: { decrement: amount } }
-					});
-					if (debited.count !== 1) throw new MtDungeonGoldError('pool-conflict');
+					if (remaining !== undefined) {
+						const debited = await tx.mtDungeonGoldPool.updateMany({
+							where: { dungeonId, remainingGold: remaining },
+							data: { remainingGold: { decrement: amount } }
+						});
+						if (debited.count !== 1) throw new MtDungeonGoldError('pool-conflict');
+					}
 					const credited = await tx.userWallet.updateMany({
 						where: {
 							userId: identity.userId,

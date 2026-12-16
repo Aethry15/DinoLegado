@@ -21,7 +21,8 @@ import { expireMarketOffer } from '../../../src/Market/Service/expireMarketOffer
 import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
 import { startQueued, withAdvisoryBarrier } from '../../helpers/advisoryLockBarrier.js';
-import { createAuthCookie } from '../../helpers/auth.js';
+import { createFixturePlayerSession } from '../../helpers/player-session.js';
+import { katakPileGold } from '../../../src/Dungeon/Service/mtDungeonGold.service.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../../helpers/factories/user.factory.js';
@@ -60,7 +61,14 @@ beforeAll(async () => {
 		vi.unstubAllEnvs();
 	}
 });
+const sessions = new Map<string, Promise<string>>();
+function sessionFor(userId: string) {
+	const cookie = sessions.get(userId) ?? createFixturePlayerSession(userId);
+	sessions.set(userId, cookie);
+	return cookie;
+}
 beforeEach(async () => {
+	sessions.clear();
 	feature.enabled = true;
 	await cleanDatabase();
 });
@@ -109,11 +117,11 @@ async function fixture(dungeonId = 'mbegin', site = deposits(dungeonId)[0]!, own
 }
 type Fixture = Awaited<ReturnType<typeof fixture>>;
 
-function collect(f: Fixture, site = f.site, revision = 0, user = f.user) {
+async function collect(f: Fixture, site = f.site, revision = 0, user = f.user) {
 	return server.inject({
 		method: 'POST',
 		url: f.base + '/commands',
-		headers: { cookie: createAuthCookie(server, user) },
+		headers: { cookie: await sessionFor(user.id) },
 		payload: { commands: [site.command], revision }
 	});
 }
@@ -159,7 +167,7 @@ async function leave(f: Fixture, revision: number) {
 		const result = await server.inject({
 			method: 'POST',
 			url: f.base + '/suspended-exit',
-			headers: { cookie: createAuthCookie(server, f.user) },
+			headers: { cookie: await sessionFor(f.user.id) },
 			payload: { runId: f.run.id, revision }
 		});
 		expect(result.statusCode, result.body).toBe(200);
@@ -327,7 +335,7 @@ describe('J7.3-C Island gold settlement', () => {
 		const wrong = await server.inject({
 			method: 'POST',
 			url: f.base + '/commands',
-			headers: { cookie: createAuthCookie(server, f.user) },
+			headers: { cookie: await sessionFor(f.user.id) },
 			payload: { commands: [f.site.command], revision: 0, goldAwarded: 1 }
 		});
 		expect(wrong.statusCode).toBe(400);
@@ -350,7 +358,7 @@ describe('J7.3-C Island gold settlement', () => {
 		const evacuated = await server.inject({
 			method: 'POST',
 			url: f.base + '/defeat/evacuate',
-			headers: { cookie: createAuthCookie(server, f.user) },
+			headers: { cookie: await sessionFor(f.user.id) },
 			payload: { revision: paid.session.revision }
 		});
 		expect(evacuated.statusCode, evacuated.body).toBe(200);
@@ -451,7 +459,7 @@ describe('J7.3-C Island gold settlement', () => {
 		expect(rejected.json()).toMatchObject({ code: 'gold-review-required' });
 		expect(await snapshot(f)).toEqual(before);
 		await prisma.mtDungeonRun.update({ where: { id: f.run.id }, data: mtDungeonRunData(f.site.pendingSession) });
-		const headers = { cookie: createAuthCookie(server, f.user) };
+		const headers = { cookie: await sessionFor(f.user.id) };
 		const state = await server.inject({ method: 'GET', url: f.base, headers });
 		expect(state.json().pending).toEqual({ kind: 'gold' });
 		const evidence = await server.inject({ method: 'GET', url: f.base + '/encounter/original-evidence', headers });
@@ -484,12 +492,12 @@ describe('J7.3-C Island gold settlement', () => {
 		const listed = await server.inject({
 			method: 'PUT',
 			url: '/api/market/',
-			headers: { cookie: createAuthCookie(server, seller.user) },
+			headers: { cookie: await sessionFor(seller.user.id) },
 			payload: { dinozId: seller.leader.id, total: MARKET_MIN_VALUE, items: [], ingredients: [] }
 		});
 		expect(listed.statusCode, listed.body).toBe(200);
 		const { id } = listed.json<{ id: number }>();
-		const headers = { cookie: createAuthCookie(server, buyer) };
+		const headers = { cookie: await sessionFor(buyer.id) };
 		const bid = await server.inject({
 			method: 'POST',
 			url: '/api/market/' + id + '/bid',
@@ -554,18 +562,22 @@ describe('J7.3-C Island gold settlement', () => {
 		expect(await snapshot(f)).toEqual(before);
 	}, 25_000);
 
-	it.each(['stepp', 'katak', 'labo'])('preserves the shared-pool pickup in %s while MONISL is disabled', async id => {
+	it.each(['stepp', 'katak', 'labo'])('applies the correct pickup policy in %s while MONISL is disabled', async id => {
 		feature.enabled = false;
 		const f = await fixture(id);
 		const before = await wallet(f);
 		const total = archive.definition(id).gold;
-		const expected = mtDungeonGoldAward(f.site.item.value, total, total);
+		const expected =
+			id === 'katak' ? katakPileGold(f.site.item.value) : mtDungeonGoldAward(f.site.item.value, total, total);
 		const result = collection(await collect(f));
 		expect(result).toMatchObject({ goldAwarded: expected, walletGold: before.amount + expected });
-		expect(await prisma.mtDungeonGoldPool.findUnique({ where: { dungeonId: id } })).toMatchObject({
-			initialGold: total,
-			remainingGold: total - expected
-		});
+		const pool = await prisma.mtDungeonGoldPool.findUnique({ where: { dungeonId: id } });
+		if (id === 'katak') expect(pool).toBeNull();
+		else
+			expect(pool).toMatchObject({
+				initialGold: total,
+				remainingGold: total - expected
+			});
 		expect(await prisma.monislDungeonGoldReserve.count()).toBe(0);
 	});
 });
