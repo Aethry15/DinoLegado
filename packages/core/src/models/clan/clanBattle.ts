@@ -34,19 +34,30 @@ export const CLAN_BATTLE_PLACES: readonly PlaceEnum[] = [
 ];
 
 export type ClanBattleSide = 'left' | 'right';
-/** The themes drawn at random for an ordinary battle. */
-export const CLAN_BATTLE_THEMES = ['mushroom', 'cactus'] as const;
-/** The championship final has a board of its own: a darker field of red war flags and Dinoz skeletons. */
-export const CLAN_BATTLE_FINAL_THEME = 'final';
 /**
- * The championship's second group round is fought at the end of the world: a ruined city of rubble,
- * with smoking craters of green fire here and there.
+ * The end of the world: a ruined city of rubble, with smoking craters of green fire here and there.
  */
 export const CLAN_BATTLE_DOOMSDAY_THEME = 'doomsday';
-/** The group round played on the doomsday board. */
+/** The themes drawn for every battle but the final: mushrooms, cacti, the end of the world. */
+export const CLAN_BATTLE_THEMES = ['mushroom', 'cactus', CLAN_BATTLE_DOOMSDAY_THEME] as const;
+/** The championship final has a board of its own: a darker field of red war flags and Dinoz skeletons. */
+export const CLAN_BATTLE_FINAL_THEME = 'final';
+/** The group round whose themes start with the end of the world, the round it first appeared in. */
 export const CLAN_CHAMPIONSHIP_DOOMSDAY_ROUND = 2;
-export type ClanBattleTheme =
-	(typeof CLAN_BATTLE_THEMES)[number] | typeof CLAN_BATTLE_FINAL_THEME | typeof CLAN_BATTLE_DOOMSDAY_THEME;
+export type ClanBattleTheme = (typeof CLAN_BATTLE_THEMES)[number] | typeof CLAN_BATTLE_FINAL_THEME;
+
+/**
+ * The themes of a round's battles, in the order of its ties: they take turns, from `first` or from one
+ * drawn at random, so that a round never plays all its battles on the same board.
+ */
+export function clanBattleRoundThemes(
+	count: number,
+	random: () => number,
+	first?: (typeof CLAN_BATTLE_THEMES)[number]
+): ClanBattleTheme[] {
+	const start = first ? CLAN_BATTLE_THEMES.indexOf(first) : Math.floor(random() * CLAN_BATTLE_THEMES.length);
+	return Array.from({ length: count }, (_, i) => CLAN_BATTLE_THEMES[(start + i) % CLAN_BATTLE_THEMES.length]!);
+}
 
 /** `x` is the column, counted from the left clan's edge; `y` is the row. Both start at 0. */
 export interface ClanBattleCell {
@@ -146,6 +157,19 @@ export function generateClanBattleBoard(random: () => number, forced?: ClanBattl
 			return { theme, obstacles };
 		}
 	}
+}
+
+/**
+ * Whether a board was laid out as `generateClanBattleBoard` lays them out now: every obstacle has its
+ * twin turned half a turn, of the same kind. Boards drawn before that rule do not.
+ */
+export function isClanBattleBoardSymmetric(obstacles: readonly ClanBattleObstacle[]): boolean {
+	const kinds = new Map(obstacles.map(obstacle => [cellKey(obstacle), obstacle.stump]));
+	return obstacles.every(
+		obstacle =>
+			kinds.get(cellKey({ x: CLAN_BATTLE_WIDTH - 1 - obstacle.x, y: CLAN_BATTLE_HEIGHT - 1 - obstacle.y })) ===
+			obstacle.stump
+	);
 }
 
 export const pickClanBattlePlace = (random: () => number): PlaceEnum =>
