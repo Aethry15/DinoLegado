@@ -575,9 +575,9 @@ export default defineComponent({
 	},
 	// What the others did shows on its own every few seconds, the same way as F5: the board stays on screen
 	// and the Dinoz that moved glide to their new squares.
-	async mounted() {
+	mounted() {
 		window.addEventListener('keydown', this.reloadKey);
-		await this.refresh();
+		void this.refresh();
 		this.timers.push(window.setInterval(this.autoRefresh, AUTO_REFRESH_MS));
 		this.timers.push(
 			window.setInterval(() => {
@@ -648,7 +648,7 @@ export default defineComponent({
 		},
 		async refresh(quiet = false) {
 			try {
-				const version = this.viewVersion;
+				const version = ++this.viewVersion;
 				const battle = await ClanBattleService.getBattle(this.battleId);
 				if (version === this.viewVersion && !this.replay) this.apply(battle);
 			} catch (e) {
