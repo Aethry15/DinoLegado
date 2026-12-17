@@ -6,6 +6,7 @@ import { dianKorgseyMissions } from './dianKorgsey.missions.js';
 import { elementalMasterMissions } from './elementalMaster.missions.js';
 import { forestGuardianMissions } from './forestGuardian.missions.js';
 import { guideMichelMissions } from './guideMichel.missions.js';
+import { gulomMissions } from './gulom.missions.js';
 import { hulotMissions } from './hulot.missions.js';
 import { infirmiereMissions } from './infirmiere.missions.js';
 import { madameXMissions } from './madameX.missions.js';
@@ -32,5 +33,6 @@ export const missionList: MissionDefinition[] = [
 	...pepperMissions,
 	...infirmiereMissions,
 	...brocMissions,
-	...amazonMissions
+	...amazonMissions,
+	...gulomMissions
 ];

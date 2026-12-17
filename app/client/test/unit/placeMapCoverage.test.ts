@@ -14,7 +14,6 @@ import FR from '../../src/i18n/locales/FR.json';
  * Si se agrega uno al mapa, hay que sacarlo de esta lista.
  */
 const PENDING_ON_MAP = new Set<number>([
-	PlaceEnum.GOSOMB,
 	PlaceEnum.ICEISL,
 	PlaceEnum.ICEIS2,
 	PlaceEnum.LABO,

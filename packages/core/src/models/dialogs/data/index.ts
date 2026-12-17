@@ -22,6 +22,7 @@ import { elementalMasterDialog } from './elementalMaster.dialog.js';
 import { forcebrutOrganizerDialog } from './forcebrutOrganizer.dialog.js';
 import { forestGuardianDialog } from './forestGuardian.dialog.js';
 import { guideMichelDialog } from './guideMichel.dialog.js';
+import { gulomDialogs } from './gulom.dialog.js';
 import { nicolasHulotDialog } from './hulot.dialog.js';
 import { hydargolDialog } from './hydargol.dialog.js';
 import { igorKabukiDecodedDialog, igorKabukiIngredientsDialog, igorKabukiIntroDialog } from './igorKabuki.dialog.js';
@@ -217,5 +218,7 @@ export const dialogDefinitions = [
 	// Búsqueda de Caushemesh (caush), parte 1
 	...caushDialogs,
 	// Invocaciones (invoc): el Maestro Zenit y los NPC de cada raza
-	...invocationDialogs
+	...invocationDialogs,
+	// Gulom y el Orbe Oscuro (Mundo Sombra)
+	...gulomDialogs
 ];
