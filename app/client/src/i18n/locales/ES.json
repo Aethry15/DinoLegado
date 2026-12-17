@@ -1396,6 +1396,7 @@
 		"egg": "Has abierto un huevo de {value}.",
 		"eggRanked": "¡Del huevo ha nacido un {value} de **rango {rank}**!",
 		"dinozAlreadySelling": "Tu Dino ya está a la venta.",
+		"rankedDinozNotSellable": "Los Dinos de rango no se pueden vender en el mercado.",
 		"pendingMarketPurchaseBeforeReset": "Debes resolver tus compras pendientes del mercado antes de reiniciar tu cuenta.",
 		"cannotEquipSellingDinoz": "No puedes equipar objetos a un dino que está en venta",
 		"noPDA": "Necesitas la Piedra en Diamantito Aglomerado para acceder a esta página.",

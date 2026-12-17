@@ -218,15 +218,51 @@ describe('market service transaction boundaries', () => {
 
 		expect(updateMany).not.toHaveBeenCalled();
 		if (mtDungeonRuns.length) {
-			expect(tx.mtDungeonRun.findMany).toHaveBeenCalledWith(expect.objectContaining({
-				where: {
-					OR: [
-						{ leaderDinozId: { in: [12] } },
-						{ leaderDinoz: { leaderId: { in: [12] } } }
-					]
-				}
-			}));
+			expect(tx.mtDungeonRun.findMany).toHaveBeenCalledWith(
+				expect.objectContaining({
+					where: {
+						OR: [{ leaderDinozId: { in: [12] } }, { leaderDinoz: { leaderId: { in: [12] } } }]
+					}
+				})
+			);
 		}
+		expect(create).not.toHaveBeenCalled();
+	});
+
+	it('rejects listing a Dinoz hatched from a rank egg before changing its state', async () => {
+		const updateMany = vi.fn();
+		const create = vi.fn();
+		const tx = {
+			user: { findUniqueOrThrow: vi.fn().mockResolvedValue({ id: seller, name: 'Seller' }) },
+			mtDungeonRun: { findMany: vi.fn().mockResolvedValue([]) },
+			dinoz: {
+				findMany: vi.fn().mockResolvedValue([{ id: 12, leaderId: null }]),
+				findFirst: vi.fn().mockResolvedValue({
+					id: 12,
+					placeId: PlaceEnum.PLACE_DU_MARCHE,
+					state: null,
+					leaderId: null,
+					followers: [],
+					items: [],
+					concentration: null,
+					devourerDefendedId: null,
+					DojoTeam: [],
+					clanEggRank: 'F'
+				}),
+				updateMany
+			},
+			offer: { findFirst: vi.fn(), create }
+		};
+		setupTransaction(tx);
+
+		await expect(
+			createMarketOffer(request(seller, {}, { dinozId: 12, total: 5000, items: [], ingredients: [] }), reply())
+		).rejects.toThrow('rankedDinozNotSellable');
+
+		expect(tx.dinoz.findFirst).toHaveBeenCalledWith(
+			expect.objectContaining({ select: expect.objectContaining({ clanEggRank: true }) })
+		);
+		expect(updateMany).not.toHaveBeenCalled();
 		expect(create).not.toHaveBeenCalled();
 	});
 

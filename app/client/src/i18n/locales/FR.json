@@ -1400,6 +1400,7 @@
 		"egg": "Vous avez ouvert un œuf de {value}.",
 		"eggRanked": "Un {value} de **rang {rank}** est sorti de l'œuf !",
 		"dinozAlreadySelling": "Votre Dinoz est déjà en vente.",
+		"rankedDinozNotSellable": "Les Dinoz de rang ne peuvent pas être vendus au marché.",
 		"pendingMarketPurchaseBeforeReset": "Terminez vos achats en attente sur le marché avant de réinitialiser votre compte.",
 		"cannotEquipSellingDinoz": "Vous ne pouvez pas équiper d'objet sur un dinoz en vente",
 		"noPDA": "Tu as besoin de la Pierre en Diamantite Agglomérée pour accéder à cette page.",

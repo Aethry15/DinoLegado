@@ -20,13 +20,19 @@
 				<td>{{ $t('common.dinoz') }}</td>
 				<td>
 					<div class="df aic">
-						<DZCheckbox id="sell-dinoz" v-model="sellDinoz" :disabled="isCursed" @change="toggleSellDinoz" />
+						<DZCheckbox
+							id="sell-dinoz"
+							v-model="sellDinoz"
+							:disabled="isCursed || isRanked"
+							@change="toggleSellDinoz"
+						/>
 						<label v-if="dinoz" for="sell-dinoz">
 							{{ $t('market.sellView.sellYourDinoz') }}
 							{{ dinoz.name }}
 						</label>
 					</div>
 					<p v-if="isCursed" role="status">{{ $t('toast.demyomRestriction.sell') }}</p>
+					<p v-else-if="isRanked" role="status">{{ $t('toast.rankedDinozNotSellable') }}</p>
 				</td>
 			</tr>
 			<tr>
@@ -161,6 +167,10 @@ export default defineComponent({
 	computed: {
 		isCursed(): boolean {
 			return this.dinoz?.status.some(status => status.statusId === DinozStatusId.CUSCOUZ_MALEDICTION) ?? false;
+		},
+		// A rank egg's Dinoz cannot be put up for sale.
+		isRanked(): boolean {
+			return !!this.dinoz?.clanEggRank;
 		}
 	},
 	methods: {
