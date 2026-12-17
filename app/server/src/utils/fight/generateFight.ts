@@ -107,6 +107,7 @@ export type DetailedFight = {
 	};
 	cursedWandTargets: number[];
 	captureBlockedByBoss?: boolean;
+	morgAmbush?: true;
 	grotoxPalaceEncounter?: true;
 	grotoxDefeated?: true;
 	monislOutpostGuardIds?: ReadonlySet<number>;
@@ -163,6 +164,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	const fightData: DetailedFight = {
 		rng,
 		outcome: null,
+		...(config.scriptedEncounter === 'nimbao_morg_ambush' ? { morgAmbush: true } : {}),
 		...(config.scriptedEncounter === 'monisl_grotox' ? { grotoxPalaceEncounter: true } : {}),
 		monislOutpostGuardIds: config.monislOutpostGuardIds,
 		steps: [] as FightStep[],

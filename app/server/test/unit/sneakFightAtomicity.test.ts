@@ -50,7 +50,11 @@ const progress = { progression: sneak.step, state: { sneak: { dinozId, key: snea
 
 beforeEach(() => {
 	vi.resetAllMocks();
-	mocks.transaction.dinoz.findFirst.mockResolvedValue({ ...fighter, leaderId: null, canRename: false });
+	mocks.transaction.dinoz.findFirst.mockImplementation(async ({ where }) =>
+		where.AND?.some((condition: { clanBattles?: unknown }) => condition.clanBattles)
+			? null
+			: { ...fighter, leaderId: null, canRename: false }
+	);
 	mocks.loadFighter.mockResolvedValue({ id: userId, dinoz: [fighter] });
 	mocks.readProgress.mockResolvedValue(progress);
 	mocks.replay.mockReturnValue({

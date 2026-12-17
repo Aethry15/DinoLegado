@@ -5076,6 +5076,13 @@ export const checkDeaths = (fightData: DetailedFight) => {
 					);
 					continue;
 				}
+				// Morg must survive this cutscene even when the Venerable lands repeated meteors.
+				if (fightData.morgAmbush && !fighter.attacker && fighter.monsterId === Boss.MORG) {
+					const restored = 1 - fighter.hp;
+					fighter.hp = 1;
+					fightData.steps.push({ action: 'heal', fighter: stepFighter(fighter), hp: restored, fx: LifeEffect.Heal });
+					continue;
+				}
 				if (
 					fightData.grotoxPalaceEncounter &&
 					!fighter.attacker &&
