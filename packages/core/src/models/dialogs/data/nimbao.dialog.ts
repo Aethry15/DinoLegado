@@ -362,7 +362,9 @@ export const nimbaoVenerableMorgDialog = defineDialog({
 		begin: { id: 'begin', text: 'npc.venerable.intro.dialog.begin', next: ['morg'] },
 		...phases('venerMorg', [
 			['morg', ['fight'], { name: `${NAMES}.morg`, pnj: MORG }],
-			['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['vener3'], friends: [] }] }],
+			// A petición del usuario, el combate se ve como la paliza que es: el Venerable debilitado contra Morg,
+			// sin el Dino (el servidor lo deja fuera, `scriptedEncounter: 'nimbao_morg_ambush'`), y Morg gana.
+			['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['morg'], friends: ['vener3'] }] }],
 			['fight_win', ['haha'], { textId: 'fight', pnj: VENER_HURT, effects: [scenario(13)] }],
 			['haha', ['aide'], { name: `${NAMES}.morg`, pnj: MORG }],
 			['aide', ['grr'], { name: `${NAMES}.morg`, pnj: MORG }],

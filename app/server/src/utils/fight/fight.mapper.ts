@@ -87,7 +87,12 @@ export const CLAN_BATTLE_RULES: FightRules = {
 };
 
 export type ScriptedEncounter =
-	'kabuki_yakuzi_forges' | 'kabuki_yakuzi_gorges' | 'kabuki_igor_corail' | 'monisl_grotox';
+	| 'kabuki_yakuzi_forges'
+	| 'kabuki_yakuzi_gorges'
+	| 'kabuki_igor_corail'
+	| 'monisl_grotox'
+	/** Nimbao step 12: the weakened Venerable alone against Morg; the player's Dinoz only watch. */
+	| 'nimbao_morg_ambush';
 
 export interface FightConfiguration {
 	/** Historical MT story encounter; intentionally opt-in. */

@@ -11,12 +11,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { clanEggFightPerks, isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { DetailedFighter, FighterResultFiche } from '@dinorpg/core/models/fight/detailedFighter.js';
-import { clanEggFightPerks, isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { FightOutcome, FightProcessResult, FightStats } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus, FightStatusLength } from '@dinorpg/core/models/fight/fightStatus.js';
@@ -321,6 +321,14 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	const reservedIgorCompanions =
 		config.scriptedEncounter === 'kabuki_igor_corail' ? reserveIgorKabukiCompanions(fightData) : [];
 
+	// Nimbao step 12: only the weakened Venerable fights Morg. The player's Dinoz stay out of the fight (no
+	// arrival, no turn, no damage) and come back after it, untouched, so the results still list them.
+	const benchedDinoz =
+		config.scriptedEncounter === 'nimbao_morg_ambush'
+			? fightData.fighters.filter(fighter => fighter.attacker && fighter.type === FighterType.DINOZ)
+			: [];
+	if (benchedDinoz.length) fightData.fighters = fightData.fighters.filter(fighter => !benchedDinoz.includes(fighter));
+
 	// Prepare the fight: fighters arrive, some special skills and items are handled *before* the start of the fight
 	prepareFight(fightData);
 	const startingSides = new Map(fightData.fighters.map(fighter => [fighter.id, fighter.attacker]));
@@ -485,6 +493,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	if (config.scriptedEncounter === 'kabuki_igor_corail') {
 		finishIgorKabukiCoralFight(fightData);
 	}
+	if (benchedDinoz.length) fightData.fighters.push(...benchedDinoz);
 
 	const fightOutcome = fightData.outcome;
 
@@ -519,7 +528,11 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	}
 
 	// Apply MT post-battle story effects before HP losses are calculated.
-	if (config.scriptedEncounter !== 'kabuki_igor_corail' && config.scriptedEncounter !== 'monisl_grotox') {
+	if (
+		config.scriptedEncounter !== 'kabuki_igor_corail' &&
+		config.scriptedEncounter !== 'monisl_grotox' &&
+		config.scriptedEncounter !== 'nimbao_morg_ambush'
+	) {
 		completeKabukiYakuziFight(fightData, config.scriptedEncounter);
 	}
 
