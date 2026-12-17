@@ -108,7 +108,7 @@ export default defineComponent({
 			randomHelpers: '' as string,
 			version: import.meta.env.VITE_APP_VERSION as string,
 			dinolegadoVersion: import.meta.env.VITE_DINOLEGADO_VERSION as string,
-			repoUrl: 'https://github.com/Aethry15/Dinorpg-Hispano',
+			repoUrl: 'https://github.com/Aethry15/DinoLegado',
 			release: import.meta.env.VITE_API_RELEASE_COMMIT as string,
 			channel: import.meta.env.VITE_API_RELEASE_CHANNEL as string
 		};

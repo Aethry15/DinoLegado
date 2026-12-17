@@ -322,7 +322,7 @@ export async function advanceGroupDinozMissionsOnFightWon(
 			tracking: activeMission.savedMission.tracking
 		});
 	}
-	// DinoRPG Hispano: cada monstruo vencido cuenta para TODOS los Dinos del grupo
+	// DinoLegado: cada monstruo vencido cuenta para TODOS los Dinos del grupo
 	// (el líder y sus seguidores), en vez de repartirse entre ellos.
 	for (const candidate of candidates) {
 		const expectedMonsterKeys = candidate.goal.kill.monsterKeys;

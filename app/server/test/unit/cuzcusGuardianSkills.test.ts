@@ -1,5 +1,5 @@
 /**
- * DinoRPG Hispano — restoration of the Cuzcous guardians' historical skills (Mantooze and Mouktiz).
+ * DinoLegado — restoration of the Cuzcous guardians' historical skills (Mantooze and Mouktiz).
  *
  * Historical reference (Motion Twin, CC BY-NC-SA 4.0):
  * - src/fight/SkillsImpl.hx: _mantoo (noPoison + addAttack(3, 15)), _mosqui (addEvent(10, 50) intangibility,

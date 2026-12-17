@@ -1068,7 +1068,7 @@
 			},
 			"GAME": {
 				"title": "Conversaciones sobre el juego",
-				"description": "Habla del mundo de DinoRPG Hispano: dinos, lugares, misiones, etc..."
+				"description": "Habla del mundo de DinoLegado: dinos, lugares, misiones, etc..."
 			},
 			"CLANS": {
 				"title": "Clanes",
@@ -1076,7 +1076,7 @@
 			},
 			"CHAOS": {
 				"title": "Taberna del Caos",
-				"description": "Aquí van las conversaciones que no tienen que ver con DinoRPG Hispano."
+				"description": "Aquí van las conversaciones que no tienen que ver con DinoLegado."
 			}
 		},
 		"favorites": {
@@ -1691,7 +1691,7 @@
 		"gender_male": "♂ Hombre",
 		"gender_female": "♀ Mujer",
 		"gender_other": "Sin preferencia",
-		"profil": "Perfil de DinoRPG Hispano",
+		"profil": "Perfil de DinoLegado",
 		"player": "Jugador:",
 		"dinoz": "Dinos:",
 		"inscription": "Inscrito el",
@@ -1703,12 +1703,12 @@
 		"edit": "Editar",
 		"descriptionUpdated": "¡Descripción actualizada!",
 		"goals": {
-			"title": "Estadísticas de DinoRPG Hispano",
+			"title": "Estadísticas de DinoLegado",
 			"points": "Puntos",
 			"linkStats": "Estatísticas",
 			"help": {
 				"question": "¿Qué significan estos contadores?",
-				"response": "Estos contadores aumentan al realizar determinadas acciones en DinoRPG Hispano. && **Ganas íconos, títulos y puntos al alcanzar ciertos niveles de contador.** && **¡Los contadores dorados** representan ganancias raras o difíciles de obtener!"
+				"response": "Estos contadores aumentan al realizar determinadas acciones en DinoLegado. && **Ganas íconos, títulos y puntos al alcanzar ciertos niveles de contador.** && **¡Los contadores dorados** representan ganancias raras o difíciles de obtener!"
 			},
 			"achievements": {
 				"reward": "{name} x {quantity}"
@@ -1732,7 +1732,7 @@
 		}
 	},
 	"userCard": {
-		"title": "Ir al perfil DinoRPG Hispano de {user}"
+		"title": "Ir al perfil DinoLegado de {user}"
 	},
 	"dinoz": {
 		"hud": {
@@ -3745,7 +3745,7 @@
 			"clover": "¡Este premio se te entregó por ser el maestro Dino con más suerte de Dinoland en un sorteo del DinoLoto! ¡Felicidades!",
 			"pac": "El Pergamino de las Aptitudes Compiladas es un artefacto elegante que recoge al instante todas las competencias que dominan tus Dinos, y te da una visión clara y detallada de sus talentos de un solo vistazo.",
 			"merguez_card": "Asada a la perfección y sellada por el mismísimo **Vendedor de Salchichas**, esta tarjeta sagrada premia a los estómagos más resistentes. Después de zamparte una cantidad indecente de salchichas, te ascienden al rango de **Gran Glotón Oficial**.",
-			"beta": "¡Felicidades! Fuiste uno de los pioneros de DinoRPG Hispano. Estás listo para afrontar nuevos desafíos, como este betasaurio. ¿O quizá fue un error, al final?",
+			"beta": "¡Felicidades! Fuiste uno de los pioneros de DinoLegado. Estás listo para afrontar nuevos desafíos, como este betasaurio. ¿O quizá fue un error, al final?",
 			"founder_gem": "Esta gema celebra a quienes dieron los primeros pasos en la beta de DinoLegado. Gracias por ser parte del comienzo de nuestra aventura."
 		}
 	},
@@ -5985,7 +5985,7 @@
 				"p10": "Las aletas Korgon te permitirán aceptar el desafío de Don Baobob. Pero te aconsejo que vayas bien preparado, porque no será pan comido.",
 				"p11": "Ahora que tienes la llave de la puerta de Sylvenoire, ¡por fin podrás llegar a las Estepas Magnéticas! Allí te esperan muchos peligros, espero que sobrevivas...",
 				"p12": "Ahora formas parte de los Grandes Aventureros. Seguro que todavía quedan muchos secretos ocultos en Dinoland, pero por ahora no tengo nada más que aconsejarte. Vuelve a verme de vez en cuando: ¡quizá entonces tenga información nueva!",
-				"p13": "¡Hola, Maestro Dino! Uy, uy, ¿estás perdido?\n¿Y si vas al foro a pedir ayuda?\nCientos de maestros Dinos han pasado antes que tú y su experiencia te será muy útil. ¡Además, algún día te tocará a ti compartir tu gran conocimiento del Universo DinoRPG Hispano!"
+				"p13": "¡Hola, Maestro Dino! Uy, uy, ¿estás perdido?\n¿Y si vas al foro a pedir ayuda?\nCientos de maestros Dinos han pasado antes que tú y su experiencia te será muy útil. ¡Además, algún día te tocará a ti compartir tu gran conocimiento del Universo DinoLegado!"
 			},
 			"choice": {
 				"pub": "¡Tengo sed de aventura!",

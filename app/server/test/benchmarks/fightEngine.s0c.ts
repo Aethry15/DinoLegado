@@ -325,7 +325,7 @@ const byCase = cases.map(testCase => {
 });
 
 const resultDocument = {
-	benchmark: 'DinoRPG Hispano S0c isolated fight engine',
+	benchmark: 'DinoLegado S0c isolated fight engine',
 	status: abortReason ? 'incomplete' : 'completed',
 	abortReason,
 	metadata: {

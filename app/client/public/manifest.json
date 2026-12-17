@@ -1,8 +1,8 @@
 {
 	"id": "/",
-	"name": "DinoRPG Hispano",
-	"short_name": "DinoRPG Hispano",
-	"description": "DinoRPG Hispano es una versión hecha por fans del juego original de Motion Twin. 100% gratuito: ¡ven a criar dinoz y conviértete en el mejor maestro de todo Dinoland!",
+	"name": "DinoLegado",
+	"short_name": "DinoLegado",
+	"description": "DinoLegado es una versión hecha por fans del juego original de Motion Twin. 100% gratuito: ¡ven a criar dinoz y conviértete en el mejor maestro de todo Dinoland!",
 	"lang": "es-ES",
 	"dir": "ltr",
 	"start_url": "/",
@@ -30,12 +30,12 @@
     {
       "name": "Inicio",
       "url": "/",
-      "description": "Página de inicio de DinoRPG Hispano"
+      "description": "Página de inicio de DinoLegado"
     },
 		{
 			"name": "Noticias",
 			"short_name": "News",
-			"description": "Ver las últimas noticias de DinoRPG Hispano",
+			"description": "Ver las últimas noticias de DinoLegado",
 			"url": "/news"
 		},
 		{
