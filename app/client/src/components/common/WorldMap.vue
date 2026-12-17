@@ -71,6 +71,14 @@
 					<line :x1="line.x1" :y1="line.y1" :x2="line.x2" :y2="line.y2" :id="line.name" class="svgLine" />
 				</template>
 			</svg>
+			<!-- Caushemesh: el Peñasco de la Gravedad flota en el centro de la ciudad (recorte del mapa original, gaceta de 2014). -->
+			<img
+				v-if="getMapImage() === 'zone_caush'"
+				class="map-deco"
+				:src="getImgURL('map/map', 'zone_caush_rock')"
+				alt=""
+				:style="{ left: '392px', top: '306px' }"
+			/>
 			<img class="map-img" ref="carte" :src="getImgURL('map/map', getMapImage())" :alt="getPlaceMap()" />
 		</div>
 	</div>
@@ -480,6 +488,11 @@ export default defineComponent({
 }
 .imgHidden {
 	display: none;
+}
+.map-deco {
+	position: absolute;
+	z-index: 50;
+	pointer-events: none;
 }
 .icon {
 	position: absolute;
