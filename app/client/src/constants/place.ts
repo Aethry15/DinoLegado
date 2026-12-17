@@ -1336,6 +1336,33 @@ export const placeList: Array<PlaceDisplayed> = [
 		xFactor: 10,
 		yFactor: 10
 	},
+	// Pasos entre las Estepas y Caushemesh (escenario caush, paso 17 en adelante). Sin un punto en el mapa,
+	// la línea del desplazamiento se dibujaba hacia la esquina superior izquierda y no había dónde hacer clic.
+	// Llevan al lugar del otro lado, como las demás puertas entre mapas.
+	{
+		placeId: 132,
+		name: 'gotost',
+		posLeft: 772,
+		posTop: 562,
+		icon: PlaceIcon.DOOR,
+		map: MapZone.CAUSHEMESH,
+		hidden: true,
+		xFactor: 2,
+		yFactor: 2,
+		alias: 70
+	},
+	{
+		placeId: 133,
+		name: 'gotoca',
+		posLeft: 22,
+		posTop: 4,
+		icon: PlaceIcon.DOOR,
+		map: MapZone.STEPPE,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 10,
+		alias: 134
+	},
 	// Ciudad de Caushemesh: posiciones e iconos del original (fr/map.xml, inf="x:y:icono"), menos 8 px como el resto.
 	...(
 		[

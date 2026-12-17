@@ -19,9 +19,7 @@ const PENDING_ON_MAP = new Set<number>([
 	PlaceEnum.ICEIS2,
 	PlaceEnum.LABO,
 	PlaceEnum.LABO2,
-	PlaceEnum.GODW,
-	PlaceEnum.GOTOST,
-	PlaceEnum.GOTOCA
+	PlaceEnum.GODW
 ]);
 
 const clientPlace = (placeId: number) => placeList.find(place => place.placeId === placeId);
