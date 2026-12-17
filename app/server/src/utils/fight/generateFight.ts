@@ -944,6 +944,13 @@ const startFight = (fightData: DetailedFight) => {
 					continue;
 				}
 
+				// El Napodino de Oro es un amuleto que se lleva encima: su efecto pasivo ya está en las
+				// estadísticas del Dino, pero no se «usa» en combate como un objeto ni como un poder.
+				if (item.itemId === Item.GOLDEN_NAPODINO) {
+					fighter.items.splice(index, 1);
+					continue;
+				}
+
 				if (item.itemType === ItemType.CLASSIC && item.passiveEffect) {
 					fightData.steps.push({
 						action: 'itemUse',
