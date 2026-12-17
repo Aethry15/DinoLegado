@@ -181,7 +181,7 @@ it('shows the account empty state without querying any Dinoz detail', async () =
 		dinoz: []
 	});
 	const { page } = await open();
-	expect(page.text()).toContain('Tu cuenta no tiene Dinoz.');
+	expect(page.text()).toContain('Tu cuenta no tiene Dinos.');
 	expect(page.findAll('[data-testid="pmi-dinoz-row"]')).toHaveLength(0);
 	expect(getPmiOverview).not.toHaveBeenCalled();
 });
