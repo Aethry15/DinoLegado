@@ -47,7 +47,20 @@
 									<p>{{ $t(`ingredients.description.${ingredient.name}`) }}</p>
 								</template>
 							</Tippy>
-							<div class="count">{{ selectedItems[ingredient.name]?.count || '' }}</div>
+							<input
+								type="text"
+								inputmode="numeric"
+								pattern="[0-9]*"
+								autocomplete="off"
+								class="count"
+								:aria-label="$t(`ingredients.name.${ingredient.name}`)"
+								:title="$t(`ingredients.name.${ingredient.name}`) + ' · ' + ingredient.quantity"
+								:value="selectedItems[ingredient.name]?.count || ''"
+								@focus="selectAmount"
+								@input="typeQuantity($event, 'ingredient', ingredient)"
+								@keydown.up.prevent="changeItemCount('ingredient', ingredient, 1)"
+								@keydown.down.prevent="changeItemCount('ingredient', ingredient, -1)"
+							/>
 							<div class="change-count">
 								<Tippy
 									tag="img"
@@ -75,7 +88,20 @@
 									<p>{{ $t(`items.description.${item.name}`) }}</p>
 								</template>
 							</Tippy>
-							<div class="count">{{ selectedItems[item.name]?.count || '' }}</div>
+							<input
+								type="text"
+								inputmode="numeric"
+								pattern="[0-9]*"
+								autocomplete="off"
+								class="count"
+								:aria-label="$t(`items.name.${item.name}`)"
+								:title="$t(`items.name.${item.name}`) + ' · ' + item.quantity"
+								:value="selectedItems[item.name]?.count || ''"
+								@focus="selectAmount"
+								@input="typeQuantity($event, 'item', item)"
+								@keydown.up.prevent="changeItemCount('item', item, 1)"
+								@keydown.down.prevent="changeItemCount('item', item, -1)"
+							/>
 							<div class="change-count">
 								<Tippy
 									tag="img"
@@ -103,7 +129,18 @@
 				<td>
 					<DZDisclaimer help :content="$t('market.sellView.minimalValueDisclaimer', { minValue: MARKET_MIN_VALUE })" />
 					<div class="total">
-						<DZInput type="number" v-model="totalValue" />
+						<input
+							class="price"
+							type="text"
+							inputmode="numeric"
+							pattern="[0-9]*"
+							autocomplete="off"
+							:aria-label="$t('market.sellView.offerMinimalValue')"
+							:value="totalValue || ''"
+							placeholder="0"
+							@focus="selectAmount"
+							@input="typePrice"
+						/>
 					</div>
 				</td>
 			</tr>
@@ -132,7 +169,6 @@ import { Tippy } from 'vue-tippy';
 import DZButton from '../utils/DZButton.vue';
 import DZCheckbox from '../utils/DZCheckbox.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
-import DZInput from '../utils/DZInput.vue';
 import { InventoryService } from '../../services';
 import { MarketService } from '../../services/market.service';
 import { dinozStore } from '../../store/dinozStore';
@@ -145,7 +181,7 @@ type SellableItem = ItemFiche & { quantity: number };
 
 export default defineComponent({
 	name: 'Sell',
-	components: { DZButton, DZCheckbox, DZDisclaimer, DZInput, Tippy },
+	components: { DZButton, DZCheckbox, DZDisclaimer, Tippy },
 	props: {
 		changeTab: {
 			type: Function,
@@ -177,6 +213,36 @@ export default defineComponent({
 		toggleSellDinoz() {
 			this.totalValue = this.getTotalValue();
 		},
+		selectAmount(event: FocusEvent) {
+			(event.target as HTMLInputElement).select();
+		},
+		readAmount(input: HTMLInputElement, previous: number): number | null {
+			const raw = input.value;
+			if (!/^[0-9]*$/.test(raw) || Number(raw) > 2147483647) {
+				input.value = String(previous || '');
+				input.select();
+				this.$toast.open({ message: this.$t('market.sellView.integerOnly'), type: 'error' });
+				return null;
+			}
+			return Number(raw);
+		},
+		typePrice(event: Event) {
+			const input = event.target as HTMLInputElement;
+			const next = this.readAmount(input, this.totalValue);
+			if (next === null) return;
+			this.totalValue = next;
+			if (input.value !== String(next || '')) input.value = String(next || '');
+		},
+		typeQuantity(event: Event, type: 'ingredient' | 'item', item: SellableIngredient | SellableItem) {
+			const input = event.target as HTMLInputElement;
+			const current = this.selectedItems[item.name]?.count ?? 0;
+			const next = this.readAmount(input, current);
+			if (next === null) return;
+			if (next !== current) this.changeItemCount(type, item, next - current);
+			const accepted = this.selectedItems[item.name]?.count ?? 0;
+			if (input.value !== String(accepted || '')) input.value = String(accepted || '');
+			if (accepted !== next) input.select();
+		},
 		changeItemCount(type: 'ingredient' | 'item', item: SellableIngredient | SellableItem, value: number) {
 			const name = item.name;
 			if (!this.selectedItems[name]) {
@@ -192,7 +258,7 @@ export default defineComponent({
 				return;
 			}
 			const positiveItems = Object.entries(this.selectedItems).filter(([, current]) => current.count > 0);
-			if (value === 1 && nextCount === 1 && positiveItems.length >= MARKET_MAX_ITEMS) {
+			if (this.selectedItems[name].count === 0 && nextCount > 0 && positiveItems.length >= MARKET_MAX_ITEMS) {
 				this.$toast.open({
 					message: formatText(this.$t('toast.market.tooManyItems', { items: MARKET_MAX_ITEMS })),
 					type: 'error'
@@ -227,7 +293,12 @@ export default defineComponent({
 				return;
 			}
 			const calculatedValue = this.getTotalValue();
-			if (this.totalValue < calculatedValue || calculatedValue < MARKET_MIN_VALUE) {
+			if (
+				!Number.isInteger(this.totalValue) ||
+				this.totalValue > 2147483647 ||
+				this.totalValue < calculatedValue ||
+				calculatedValue < MARKET_MIN_VALUE
+			) {
 				this.$toast.open({
 					message: formatText(this.$t('toast.market.minimalValueError')),
 					type: 'error'
@@ -326,6 +397,26 @@ h4 {
 	padding: 2px 4px;
 	font-weight: normal;
 }
+.price {
+	box-sizing: border-box;
+	width: 170px;
+	max-width: 100%;
+	height: 24px;
+	padding: 2px 8px;
+	font-weight: bold;
+	color: #ffee92;
+	border: none;
+	background:
+		url('../../assets/design/input/form_field_right.webp') right top / auto 100% no-repeat,
+		url('../../assets/design/input/form_field_left.webp') left top / auto 100% no-repeat,
+		url('../../assets/design/input/form_field_middle.webp') left top / auto 100% repeat-x;
+	&::placeholder {
+		color: #ffee92;
+	}
+	&:focus {
+		outline: 2px solid #80380c;
+	}
+}
 table {
 	width: 95%;
 	table-layout: fixed;
@@ -359,19 +450,26 @@ table {
 				padding: 1px;
 			}
 			.count {
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				background-color: #bc683c;
-				padding: 1px;
-				color: #ffee92;
-				box-sizing: border-box;
+				text-align: center;
+				background: #914723;
+				color: #fff7bc;
+				font:
+					bold 12px Arial,
+					sans-serif;
+				width: 44px;
+				min-width: 0;
 				height: 34px;
-				width: 34px;
-				outline: 1px solid #ebd18b;
-				outline-offset: -2px;
+				box-sizing: border-box;
+				border: 1px solid #ebd18b;
+				border-radius: 0;
+				padding: 1px;
 				margin-left: -1px;
-				user-select: none;
+				&:focus {
+					background: #fff4cf;
+					color: #61290e;
+					outline: 2px solid #80380c;
+					z-index: 1;
+				}
 			}
 			.change-count {
 				display: flex;

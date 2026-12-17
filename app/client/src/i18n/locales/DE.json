@@ -588,6 +588,7 @@
 		"bid": "Bieten",
 		"detail": "Details zeigen",
 		"sellView": {
+			"integerOnly": "Gib einen gültigen Betrag nur mit den Ziffern 0 bis 9 ein, ohne Punkte oder Kommas.",
 			"disclaimer": "Hier kannst du dein Angebot erstellen, das anderen Dinoz-Meistern unterbreitet wird. Falls du Dinoz oder Gegenstände anbietest, werden diese für die Dauer des Angebots nicht verfügbar sein.",
 			"prepareYourOffer": "Bereite dein Angebot vor",
 			"sellYourDinoz": "Verkaufe deinen Dinoz",

@@ -593,6 +593,7 @@
 		"bid": "Pujar",
 		"detail": "Ver detalles",
 		"sellView": {
+			"integerOnly": "Introduce una cantidad válida usando solo dígitos del 0 al 9, sin puntos ni comas.",
 			"disclaimer": "Aquí puedes crear tu oferta, que se enviará a los demás Maestros de Dinos. Si vendes un Dino o artículos, no estarán disponibles mientras dure la oferta.",
 			"prepareYourOffer": "Prepara tu oferta",
 			"sellYourDinoz": "Vender Dino",
