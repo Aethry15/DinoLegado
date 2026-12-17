@@ -784,9 +784,9 @@ async function settleFightRewards(
 		gold += (getRandomNumber(0, 36) + 43) * 10; // Gold base average: 610
 	}
 
-	// Napodinos de Oro: con uno o más en el grupo la suerte sube lo mismo (+10 %), no se acumulan.
+	// Napodinos de Oro: con uno o más en el grupo el ×10 pasa del 1 % al 5 % (el ×3 sigue en 10 %); no se acumulan.
 	const napo = team.some(d => d.items.some(i => i.itemId === Item.GOLDEN_NAPODINO)) ? 1 : 0;
-	const fprob = getRandomNumber(0, 100) - 10 * napo;
+	const fprob = getRandomNumber(0, 100) - 4 * napo;
 
 	let goldMultiplier = 1;
 	if (fprob < 1) goldMultiplier = 10;
