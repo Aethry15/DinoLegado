@@ -57,6 +57,7 @@
 				<DinozMissionHUD
 					v-if="!dinozInDungeon && didi.currentMission"
 					:currentMission="didi.currentMission"
+					:waitTime="missionTimes[didi.id]"
 					:dinozName="didi.name"
 					:dinozId="didi.id"
 					@abort="endMission(didi.id)"
@@ -375,6 +376,9 @@ export default defineComponent({
 			unfreezeSecondsLeft: 0,
 			restSecondsLeft: 0,
 			clinicSecondsLeft: null as number | null,
+			missionTimes: {} as Record<number, string>,
+			missionRefreshing: false,
+			missionLastRefresh: 0,
 			clinicRefreshInFlight: false,
 			clinicLastRefreshAt: 0,
 			intervals: [] as number[],
@@ -416,6 +420,24 @@ export default defineComponent({
 		}
 	},
 	methods: {
+		updateMissionCountdowns() {
+			const now = Date.now();
+			const times: Record<number, string> = {};
+			let expired = false;
+			for (const { id, currentMission } of this.dinozFullParty) {
+				if (currentMission?.currentGoal?.type !== 'WAIT' || currentMission.waitUntilMs == null) continue;
+				const left = Math.max(0, Math.ceil((currentMission.waitUntilMs - now) / 1000));
+				times[id] = left >= 3600 ? this.formatHHMMSS(left) : this.formatMMSS(left);
+				if (left === 0) expired = true;
+			}
+			if (Object.keys(times).length || Object.keys(this.missionTimes).length) this.missionTimes = times;
+			if (!expired || this.missionRefreshing || now - this.missionLastRefresh < 10000) return;
+			this.missionRefreshing = true;
+			this.missionLastRefresh = now;
+			void this.refreshDinoz().finally(() => {
+				this.missionRefreshing = false;
+			});
+		},
 		updateUnfreezeCountdown() {
 			if (this.dinoz.state !== DINOZ_STATE.unfreezing) {
 				this.unfreezeSecondsLeft = 0;
@@ -1530,6 +1552,8 @@ export default defineComponent({
 		}
 	},
 	async mounted() {
+		this.updateMissionCountdowns();
+		this.intervals.push(window.setInterval(() => this.updateMissionCountdowns(), 1000));
 		const intervalId = window.setInterval(() => this.updateUnfreezeCountdown(), 1000);
 		const intervalId2 = window.setInterval(() => this.updateRestCountdown(), 1000);
 		const clinicIntervalId = window.setInterval(() => this.updateClinicCountdown(), 1000);

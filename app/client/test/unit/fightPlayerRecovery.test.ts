@@ -19,15 +19,18 @@ const renderer = vi.hoisted(() => ({
 	getDisplay: vi.fn()
 }));
 
-vi.mock('@eternaltwin/dinorpg_animations', () => ({
-	Fight: class {
-		constructor() {
-			renderer.instances.push(this);
+vi.mock('../../src/utils/animationFonts', () => ({ ensureAnimationFonts: async () => undefined }));
+vi.mock('../../src/utils/animations', () => ({
+	loadAnimations: async () => ({
+		Fight: class {
+			constructor() {
+				renderer.instances.push(this);
+			}
+			onFightEnd?: () => void;
+			getDisplay = renderer.getDisplay;
+			destroy = renderer.destroy;
 		}
-		onFightEnd?: () => void;
-		getDisplay = renderer.getDisplay;
-		destroy = renderer.destroy;
-	}
+	})
 }));
 
 const route = { fullPath: '/fight/1?returnTo=2', params: { dinozId: '1' }, query: { returnTo: '2' }, hash: '' };
@@ -96,6 +99,7 @@ function renderPage({
 	const replace = vi.fn().mockResolvedValue(undefined);
 	const toast = vi.fn();
 	const wrapper = mount(FightPage, {
+		attachTo: document.body,
 		global: {
 			plugins: [pinia],
 			mocks: {
@@ -240,18 +244,12 @@ describe('fight player recovery', () => {
 		expect(session.getFightResult).toBeDefined();
 	});
 
-	it('honors the skip setting and permits a one-time visual retry after a full reload', async () => {
-		const skipped = renderPage({ skip: true });
-		expect(skipped.wrapper.getComponent(FightBounce).props('canShowAnimation')).toBe(true);
-		expect(skipped.wrapper.find('.spinner').exists()).toBe(false);
-		skipped.wrapper.unmount();
-
-		window.sessionStorage.setItem('fightAnimationRetry', route.fullPath);
-		const resumed = renderPage({ skip: true });
-		expect(window.sessionStorage.getItem('fightAnimationRetry')).toBeNull();
+	it('shows the direct result while still playing the fight when results from the start are enabled', async () => {
+		const { wrapper, session } = renderPage({ skip: true });
+		expect(wrapper.getComponent(FightBounce).props('directResult')).toBe(true);
 		await waitForMount();
-		expect(resumed.wrapper.find('#pixiCanvas canvas').exists()).toBe(true);
-		expect(resumed.wrapper.getComponent(FightBounce).props('canShowAnimation')).toBe(false);
-		resumed.wrapper.unmount();
+		expect(wrapper.find('#pixiCanvas canvas').exists()).toBe(true);
+		expect(wrapper.getComponent(FightBounce).props('fight')).toBe(session.getFightResult);
+		wrapper.unmount();
 	});
 });

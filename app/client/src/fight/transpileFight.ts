@@ -445,6 +445,15 @@ export function transpileFight(
 	const history: transpiled[] = [];
 	// Basic tracking of active fighters, this may not cover all cases.
 	const activeFighters: FighterRecap[] = [];
+	// Group Heal revives defeated allies with a heal step alone. The renderer's REGEN
+	// restores their sprite, so subsequent turns must also see them as active.
+	const fallen = new Map<number, FighterRecap>();
+	function restoreFighter(fid: number) {
+		const fighter = fallen.get(fid);
+		if (!fighter || withdrawnFighterIds.has(fid)) return;
+		fallen.delete(fid);
+		activeFighters.push(fighter);
+	}
 	const withdrawnFighterIds = new Set<number>();
 	// The old CATCH step had the target in both fields and stored its final side in the fighter recap.
 	const legacyCaptureSides = new Map<number, boolean>();
@@ -609,6 +618,7 @@ export function transpileFight(
 					console.warn(`Cannot find fighter ${step.fid}`);
 					return;
 				}
+				fallen.delete(step.fid);
 				withdrawnFighterIds.delete(step.fid);
 				activeFighters.push(myFighter);
 				history.push({
@@ -688,6 +698,7 @@ export function transpileFight(
 				});
 				const deathIndex = activeFighters.findIndex(f => f.id === step.fighter.id);
 				if (deathIndex !== -1) {
+					if (myFighter) fallen.set(myFighter.id, myFighter);
 					activeFighters.splice(deathIndex, 1);
 				}
 				myFighter = undefined;
@@ -743,6 +754,7 @@ export function transpileFight(
 			case 'heal':
 				// Post-fight healing is persisted, but a withdrawn fighter has no sprite to animate.
 				if (withdrawnFighterIds.has(step.fighter.id)) break;
+				if (step.hp > 0) restoreFighter(step.fighter.id);
 				history.push({
 					action: DinoAction.REGEN,
 					fid: step.fighter.id,
@@ -943,6 +955,7 @@ export function transpileFight(
 			case 'resist':
 				break;
 			case 'revive':
+				restoreFighter(step.fighter.id);
 				history.push({
 					action: DinoAction.REGEN,
 					fid: step.fighter.id,

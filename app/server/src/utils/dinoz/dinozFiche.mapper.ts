@@ -83,7 +83,9 @@ export const toDinozFiche = (
 			| 'gather'
 		> & {
 			clanEggRank?: string | null;
-			missions?: Pick<DinozMissions, 'missionKey' | 'progression' | 'tracking' | 'isCompleted'>[];
+			missions?: (Pick<DinozMissions, 'missionKey' | 'progression' | 'tracking' | 'isCompleted'> & {
+				updatedAt?: Date;
+			})[];
 			items: Pick<DinozItems, 'itemId' | 'equippedAt'>[];
 			status: Pick<DinozStatus, 'statusId'>[];
 			catches?: Pick<DinozCatch, 'id' | 'monsterId' | 'hp'>[];
@@ -315,7 +317,7 @@ export const canGoToThisPlace = (
 
 export const getCurrentMission = (dinoz: {
 	placeId: number | null;
-	missions?: Pick<DinozMissions, 'missionKey' | 'progression' | 'tracking' | 'isCompleted'>[];
+	missions?: (Pick<DinozMissions, 'missionKey' | 'progression' | 'tracking' | 'isCompleted'> & { updatedAt?: Date })[];
 }): DinozCurrentMission | null => {
 	const activeMission = dinoz.missions?.find(mission => !mission.isCompleted);
 	if (!activeMission) {
@@ -341,6 +343,9 @@ export const getCurrentMission = (dinoz: {
 		endKey: definition.endKey,
 		progression: activeMission.progression,
 		tracking: activeMission.tracking,
+		...(persistedGoal?.type === 'WAIT' && activeMission.updatedAt
+			? { waitUntilMs: activeMission.updatedAt.getTime() + persistedGoal.duration * 1000, serverNowMs: Date.now() }
+			: {}),
 		currentGoalIndex: displayedGoal.currentGoalIndex,
 		currentGoal: displayedGoal.currentGoal
 	};

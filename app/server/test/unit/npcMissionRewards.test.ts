@@ -66,7 +66,7 @@ describe('rewards for completing an NPC mission list', () => {
 	});
 
 	it('keeps the 300 in the chest when they do not fit, and fits what it can of the Dinoz potions', async () => {
-		const state = { potions: 980, rewarded: [] as string[], completed: { 7: papyKeys }, level: 10 };
+		const state = { potions: 1981, rewarded: [] as string[], completed: { 7: papyKeys }, level: 10 };
 		await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group: 'papy_joe' });
 		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([19]);
 		expect(state.rewarded).toEqual([]);

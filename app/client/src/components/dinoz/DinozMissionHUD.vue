@@ -4,6 +4,9 @@
 		<p class="name">{{ $t(currentMission.nameKey) }}</p>
 		<div v-if="currentGoalText" class="detail">
 			{{ currentGoalText }}
+			<span v-if="currentGoal?.type === 'WAIT' && waitTime" class="mission-clock" role="timer">
+				<img src="../../assets/icons/small_hourglass.webp" alt="" />{{ waitTime }}
+			</span>
 		</div>
 		<template #content>
 			<h1>{{ $t(currentMission.nameKey) }}</h1>
@@ -62,6 +65,7 @@ export default defineComponent({
 			required: false,
 			default: null
 		},
+		waitTime: { type: String, default: '' },
 		dinozName: { type: String, required: true },
 		dinozId: { type: Number, required: true }
 	},
@@ -334,6 +338,7 @@ export default defineComponent({
 	font-weight: bold;
 }
 .mission {
+	box-sizing: border-box;
 	padding: 0px 5px 5px 20px;
 	font-size: 10pt;
 	background-color: #bc683c;
@@ -357,6 +362,21 @@ export default defineComponent({
 	color: #fce3bc;
 	font-size: 9pt;
 	margin-top: -8px;
+}
+.mission-clock {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: #753519;
+	color: #ffedaa;
+	font: bold 12px monospace;
+	vertical-align: middle;
+	white-space: nowrap;
+	img {
+		height: 13px;
+	}
 }
 .previous-step {
 	margin-top: 8px;

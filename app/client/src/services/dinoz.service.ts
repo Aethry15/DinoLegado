@@ -17,6 +17,16 @@ import {
 } from '../utils/fightOperation';
 import { api } from '../utils/http';
 
+// Anchor the server deadline once on receipt, even if this fiche is later read from the store.
+function syncMissionClock(fiche: DinozFiche): DinozFiche {
+	const mission = fiche.currentMission;
+	if (mission?.waitUntilMs != null && mission.serverNowMs != null) {
+		mission.waitUntilMs = Date.now() + (mission.waitUntilMs - mission.serverNowMs);
+		delete mission.serverNowMs;
+	}
+	return fiche;
+}
+
 function towerKey(dinozId: number) {
 	return `tower-guardian:v1:${userStore().id}:${dinozId}`;
 }
@@ -28,10 +38,10 @@ export const DinozService = {
 		});
 	},
 	getDinozFiche(id: number, config?: AxiosRequestConfig): Promise<DinozFiche> {
-		return api.get<DinozFiche>(`/dinoz/fiche/${id}`, config);
+		return api.get<DinozFiche>(`/dinoz/fiche/${id}`, config).then(syncMissionClock);
 	},
 	getDinozMenu(config?: AxiosRequestConfig): Promise<DinozFiche[]> {
-		return api.get('/dinoz/menu', config);
+		return api.get<DinozFiche[]>('/dinoz/menu', config).then(list => list.map(syncMissionClock));
 	},
 	setSkillState(id: number, skillId: number, skillState: boolean): Promise<boolean> {
 		return api.patch<boolean>(`/dinoz/setskillstate/${id}`, {

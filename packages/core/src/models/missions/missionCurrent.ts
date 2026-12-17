@@ -9,6 +9,8 @@ export type DinozCurrentMission = {
 	endKey: string;
 	progression: number;
 	tracking: number;
+	waitUntilMs?: number;
+	serverNowMs?: number;
 	currentGoalIndex: number | null;
 	currentGoal: MissionGoal | null;
 };

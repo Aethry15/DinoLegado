@@ -305,6 +305,21 @@ describe('Monster Island fight presentation', () => {
 		expect(history).toEqual(original);
 	});
 
+	it('lets a Mantooze act again after group healing without a separate revive event', () => {
+		const ally = { ...caught, id: -2, attacker: false, name: 'mantoo' };
+		const history: FightStep[] = [
+			{ action: 'arrive', fid: ally.id },
+			{ action: 'death', fighter: ally },
+			{ action: 'heal', fighter: ally, hp: 1, fx: LifeEffect.Heal },
+			{ action: 'skillAnnounce', fid: ally.id, skill: Skill.M_HEAL_GROUP }
+		];
+		const animation = transpileFight([recap(ally)], history, t, true);
+		expect(animation?.filter(step => step.action === DinoAction.ADD)).toHaveLength(1);
+		expect(animation).toContainEqual(expect.objectContaining({ action: DinoAction.REGEN, fid: -2, amount: 1 }));
+		expect(animation).toContainEqual(expect.objectContaining({ action: DinoAction.ANNOUNCE, fid: -2 }));
+		expect(animation?.at(-1)?.action).toBe(DinoAction.FINISH);
+	});
+
 	it('keeps visual regeneration for revival and for a withdrawn fighter explicitly added again', () => {
 		const history: FightStep[] = [
 			{ action: 'arrive', fid: owner.id },

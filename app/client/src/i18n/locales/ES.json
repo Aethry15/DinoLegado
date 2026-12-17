@@ -10396,15 +10396,15 @@
 				"end": "La ley es la ley, y toda infracción merece castigo."
 			},
 			"mmex5": {
-				"name": "El Complot Ashpuk",
-				"begin": "Parece que hay un tráfico de reliquias falsas de la civilización Ashpouk, y podría haber gente importante implicada. Tenemos que enviar un agente al lugar para investigar. Por supuesto, tu Dino tiene que poder llegar hasta el Gran Todo Caliente.",
+				"name": "El complot Ashpuk",
+				"begin": "Alguien trafica con reliquias falsas de la civilización Ashpuk. Sospechamos que hay gente poderosa implicada. Envía a tu Dino a investigar. Para ello, debe poder llegar al Gran Todo Caliente.",
 				"informer": {
 					"name": "El Soplón",
-					"text": "Soy el encargado de reunir información para Madame X en este barrio. Nos han informado de que por la noche pasan cosas raras por la zona de las Ruinas Ashpouk..."
+					"text": "Soy el encargado de reunir información para Madame X en este barrio. Nos han informado de que por la noche pasan cosas raras por la zona de las Ruinas Ashpuk..."
 				},
 				"hide1": {
 					"name": "Esconderse",
-					"text": "Tu Dino se esconde y se prepara para seguir a los sospechosos que vienen a traficar por la zona."
+					"text": "Tu Dino se esconde en las Ruinas Ashpuk para vigilar a los sospechosos."
 				},
 				"suspects1": {
 					"name": "¡Sospechosos!",
@@ -10412,7 +10412,7 @@
 				},
 				"stalking1": {
 					"name": "Seguimiento",
-					"text": "Los sospechosos se alejan hacia el Norte"
+					"text": "Los sospechosos se alejan hacia el norte."
 				},
 				"stalking2": {
 					"name": "Seguimiento",
@@ -10420,18 +10420,18 @@
 				},
 				"suspects2": {
 					"name": "¡Sospechosos!",
-					"text": "¡Reconoces a uno de los sospechosos en una calle de Fosselave!"
+					"text": "¡Reconoces a uno de los sospechosos en una calle de Fosalava!"
 				},
 				"challenge": {
-					"name": "¡Echársele encima!"
+					"name": "¡Atrapar al sospechoso!"
 				},
 				"search": {
 					"name": "Registrarlo",
-					"text": "Tras vencer al sospechoso, encuentras encima de él varias bolsitas de tierra de las ruinas y una tarjeta de visita a nombre de \"El Signor Don Fuego\". ¡Es hora de informar a Madame X!"
+					"text": "Tras vencer al sospechoso, encuentras encima de él varias bolsitas de tierra de las ruinas y una tarjeta de visita a nombre de \"Don Fuego\". ¡Es hora de informar a Madame X!"
 				},
 				"madameX": {
 					"name": "Madame X",
-					"text": "¿El Signor Don Fuego? Vaya, qué casualidad tan curiosa... Es uno de los mercaderes más conocidos de Fosselave y tiene muchos apoyos en la Corte. Para hacerlo caer, habría que encontrar pruebas que lo impliquen directamente."
+					"text": "¿Don Fuego? Vaya, qué casualidad tan curiosa... Es uno de los mercaderes más conocidos de Fosalava y tiene muchos apoyos en la Corte. Para hacerlo caer, habría que encontrar pruebas que lo impliquen directamente."
 				},
 				"hide2": {
 					"name": "Esconderse",
@@ -10443,15 +10443,15 @@
 				},
 				"merguezSeller": {
 					"name": "Vendedor de Salchichas",
-					"text": "¿Qué querían esos turistas? Solo querían usar mi nuevo Horno de Pan, con el que pronto pienso hacer mis Bocadillos de Goblin... Al parecer cocieron unas cerámicas. Volvieron a Fosselave para llevárselas a su jefe."
+					"text": "¿Qué querían esos turistas? Solo querían usar mi nuevo Horno de Pan, con el que pronto pienso hacer mis Bocadillos de Goblin... Al parecer cocieron unas cerámicas. Volvieron a Fosalava para llevárselas a su jefe."
 				},
 				"suspects4": {
 					"name": "¡Sospechosos!",
-					"text": "¡Reconoces a los tres sospechosos en una calle de Fosselave!"
+					"text": "¡Reconoces a los tres sospechosos en una calle de Fosalava!"
 				},
 				"challenge2": {
-					"name": "¡Echárseles encima!",
-					"win": "Tras vencerlos, los sospechosos te confiesan que fabrican reliquias falsas con la tierra de las Ruinas Ashpouk. Más vale llevárselos a Madame X..."
+					"name": "¡Atrapar a los sospechosos!",
+					"win": "Tras vencerlos, los sospechosos te confiesan que fabrican reliquias falsas con la tierra de las Ruinas Ashpuk. Más vale llevárselos a Madame X..."
 				},
 				"end": "¡Genial, unos pardillos! Me encargaré de que testifiquen contra Don Fuego. Viene de perlas: justo se estaba haciendo demasiado rico, y era demasiado popular en la Corte para deshacerse de él por los medios clásicos... ¡Gracias por la ayuda!"
 			}
