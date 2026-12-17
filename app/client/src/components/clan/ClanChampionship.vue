@@ -45,7 +45,7 @@
 							class="bracket"
 							:style="{
 								gridTemplateColumns: `repeat(${bracket.length}, minmax(0, 1fr)) minmax(0, 0.9fr)`,
-								gridTemplateRows: `auto repeat(${bracketRows}, 24px)`
+								gridTemplateRows: `auto repeat(${bracketRows}, 40px)`
 							}"
 						>
 							<div
