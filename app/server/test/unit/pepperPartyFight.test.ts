@@ -1,3 +1,4 @@
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { pepperMissions } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { startMissionInteraction } from '../../src/Mission/Controller/missionInteract.controller.js';
@@ -21,23 +22,33 @@ function setup(progression: number, selected = 2, win = true) {
 	if (goal.type !== 'FIGHT_ACTION') throw Error();
 	const placeId = goal.fightAction.place;
 	const team = [1, 2, 3].map(id => ({ id, leaderId: id === 1 ? null : 1, state: null, life: 50, placeId }));
+	const fighters = team.map(d => ({ id: d.id, attacker: true, type: FighterType.DINOZ }));
+	const missions = team.map(d => ({
+		id: 100 + d.id,
+		missionKey: 'mcapt1',
+		progression,
+		tracking: 0,
+		dinoz: { placeId }
+	}));
 	const tx = {
 		dinoz: { findFirst: vi.fn(async () => team.find(d => d.id === selected)) },
 		dinozMissions: {
-			findFirst: vi.fn(async () => ({
-				id: 100 + selected,
-				missionKey: 'mcapt1',
-				progression,
-				tracking: 0,
-				dinoz: { placeId }
-			})),
+			findFirst: vi.fn(async ({ where }: { where: { dinozId: number } }) =>
+				missions.find(m => m.id === 100 + where.dinozId)
+			),
 			updateMany: vi.fn(async () => ({ count: 1 }))
 		},
 		pepperMissionReceipt: { findUnique: vi.fn(), createMany: vi.fn(async () => ({ count: 1 })) }
 	};
 	vi.mocked(getDinozFightDataRequest).mockResolvedValue({ dinoz: team } as never);
-	vi.mocked(rewardSpecialFightVsMonstersTx).mockResolvedValue({ result: win, fighters: [] } as never);
-	return { tx, team, start: () => startMissionInteraction('u', selected, false, tx as never, 'op') };
+	vi.mocked(rewardSpecialFightVsMonstersTx).mockResolvedValue({ result: win, fighters } as never);
+	return {
+		tx,
+		team,
+		fighters,
+		missions,
+		start: () => startMissionInteraction('u', selected, false, tx as never, 'op')
+	};
 }
 it.each([0, 2, 4])('runs Pepper training step %i from the follower with the real party', async progression => {
 	const { tx, team, start } = setup(progression);
@@ -56,7 +67,14 @@ it.each([0, 2, 4])('runs Pepper training step %i from the follower with the real
 	tx.pepperMissionReceipt.findUnique.mockResolvedValue(receipt[0].data[0]);
 	expect(await start()).toEqual(response);
 	expect(rewardSpecialFightVsMonstersTx).toHaveBeenCalledTimes(1);
-	expect(tx.dinozMissions.updateMany).toHaveBeenCalledTimes(1);
+	expect(tx.dinozMissions.updateMany).toHaveBeenCalledTimes(3);
+	for (const id of [101, 102, 103])
+		expect(tx.dinozMissions.updateMany).toHaveBeenCalledWith(
+			expect.objectContaining({
+				where: { id, progression, isCompleted: false },
+				data: expect.objectContaining({ progression: progression + 1 })
+			})
+		);
 });
 it('keeps leader fights working', async () => {
 	const { start } = setup(0, 1);
@@ -75,3 +93,23 @@ it.each(['absent', 'dead', 'away'])('rejects a party with a leader who is %s', a
 	await expect(start()).rejects.toThrow();
 	expect(rewardSpecialFightVsMonstersTx).not.toHaveBeenCalled();
 });
+
+it.each(['stage', 'mission', 'absent', 'clone', 'enemy', 'noMission'])(
+	'excludes an ineligible party member: %s',
+	async reason => {
+		const { tx, fighters, missions, start } = setup(0, 1);
+		if (reason === 'stage') missions[2].progression = 2;
+		if (reason === 'mission') missions[2].missionKey = 'mcapt2';
+		if (reason === 'absent') fighters.pop();
+		if (reason === 'clone') fighters[2].type = FighterType.CLONE;
+		if (reason === 'enemy') fighters[2].attacker = false;
+		if (reason === 'noMission') missions.pop();
+		fighters.push({ ...fighters[1] });
+		await start();
+		expect(tx.dinozMissions.updateMany).toHaveBeenCalledTimes(2);
+		for (const id of [101, 102])
+			expect(tx.dinozMissions.updateMany).toHaveBeenCalledWith(
+				expect.objectContaining({ where: { id, progression: 0, isCompleted: false } })
+			);
+	}
+);

@@ -1,3 +1,4 @@
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
 import { itemList } from '@dinorpg/core/models/items/itemList.js';
 import { missionList } from '@dinorpg/core/models/missions/data/index.js';
@@ -327,6 +328,24 @@ export async function startMissionInteraction(
 			const missionCompletion = fight.result
 				? await advanceMissionStateOnceTx(tx, currentMission, dinozId, userId)
 				: null;
+			if (fight.result && missionKey === 'mcapt1') {
+				// Use the settled roster, not post-fight HP: a fallen participant still took part.
+				const participants = new Set(
+					fight.fighters.filter(f => f.attacker && f.type === FighterType.DINOZ).map(f => f.id)
+				);
+				participants.delete(dinozId);
+				for (const memberId of participants) {
+					const member = await getActiveMissionState(userId, memberId, tx);
+					if (
+						member?.state.missionKey !== missionKey ||
+						member.state.progression !== progression ||
+						member.state.dinozPlaceId !== currentMission.state.dinozPlaceId
+					)
+						continue;
+					const access = await readPepperAccess(tx, userId, memberId);
+					if (access?.presented) await advanceMissionStateOnceTx(tx, member, memberId, userId);
+				}
+			}
 			const response = { mode: 'fight', goalType: 'FIGHT_ACTION', fight: { ...fight, missionCompletion } } as const;
 			await savePepperReceipt(tx, userId, dinozId, pepperStep, 'fight', !!autoReequip, response);
 			return response;
