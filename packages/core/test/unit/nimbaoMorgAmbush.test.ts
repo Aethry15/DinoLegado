@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { nimbaoVenerableMorgDialog } from '../../src/models/dialogs/data/nimbao.dialog.js';
 import { venerableDialog } from '../../src/models/dialogs/data/venerable.dialog.js';
 
-// Nimbao paso 12 (nimbao.xml): conversación inyectada en la del Venerable y combate `fight="vener3"`.
+// Nimbao paso 12 (nimbao.xml): conversación inyectada en la del Venerable. En el original el combate es
+// `fight="vener3"`; aquí, a petición del usuario, se ve al Venerable debilitado solo contra Morg.
 describe('Nimbao: la emboscada de Morg en la Guarida', () => {
 	it('es una conversación del Venerable, no un personaje aparte llamado Morg', () => {
 		expect(nimbaoVenerableMorgDialog.name).toBe('npc.venerable.name');
@@ -20,9 +21,9 @@ describe('Nimbao: la emboscada de Morg en la Guarida', () => {
 		}
 	});
 
-	it('el combate es contra el Venerable debilitado, sin aliados', () => {
+	it('el combate es el Venerable debilitado contra Morg (el Dino no pelea)', () => {
 		expect(nimbaoVenerableMorgDialog.phases.fight.special).toEqual([
-			{ type: 'fightGroup', monsters: ['vener3'], friends: [] }
+			{ type: 'fightGroup', monsters: ['morg'], friends: ['vener3'] }
 		]);
 		expect(nimbaoVenerableMorgDialog.phases.fight_win.effects).toEqual([
 			{ type: 'scenario', scenario: 'nimbao', phase: 13 }

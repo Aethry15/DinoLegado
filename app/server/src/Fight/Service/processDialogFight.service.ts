@@ -27,6 +27,7 @@ import { incrementUserStat } from '../../Stats/stats.service.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
 import { withUserGameplayLock } from '../../utils/database/userGameplayLock.js';
 import { isAlive } from '../../utils/dinoz/dinozFiche.mapper.js';
+import type { ScriptedEncounter } from '../../utils/fight/fight.mapper.js';
 import { ProcessDialogFightInput } from '../Schema/fightDialog.schema.js';
 import { calculateFightVsMonsters, rewardFightVsMonsters } from './fight.service.js';
 import { processMonislWarFight } from './monislWarFight.service.js';
@@ -253,14 +254,16 @@ export async function processDialogFightUnlocked(
 			)
 		: [];
 	const team = [dinozData, ...followers];
-	const scriptedEncounter: 'kabuki_yakuzi_forges' | 'kabuki_yakuzi_gorges' | 'kabuki_igor_corail' | undefined =
+	const scriptedEncounter: ScriptedEncounter | undefined =
 		dialogId === 'yakuzi_forges' && phaseId === 'ready'
 			? 'kabuki_yakuzi_forges'
 			: dialogId === 'yakuzi_gorges' && phaseId === 'combat'
 				? 'kabuki_yakuzi_gorges'
 				: dialogId === 'igor_kabuki_betrayal' && phaseId === 'attack'
 					? 'kabuki_igor_corail'
-					: undefined;
+					: dialogId === 'nimbao_vener_morg' && phaseId === 'fight'
+						? 'nimbao_morg_ambush'
+						: undefined;
 	const fightResult = calculateFightVsMonsters(team, user, dinozData.placeId, monsters, undefined, allies, {
 		scriptedEncounter
 	});
