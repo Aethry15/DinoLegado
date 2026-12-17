@@ -62,9 +62,9 @@ export async function rewardDevourerVictory(
 			tx
 		);
 	}
-	// Napodinos de Oro: con uno o más en el grupo el ×10 pasa del 1 % al 5 % (el ×3 sigue en 10 %); no se acumulan.
+	// Napodinos de Oro: con uno o más en el grupo la suerte sube lo mismo (+10 %), no se acumulan.
 	const napos = team.some(d => d.items.some(item => item.itemId === Item.GOLDEN_NAPODINO)) ? 1 : 0;
-	const roll = getRandomNumber(0, 100) - 4 * napos;
+	const roll = getRandomNumber(0, 100) - 10 * napos;
 	const multiplier = roll < 1 ? 10 : roll < 11 ? 3 : 1;
 	let groupFactor = 1;
 	for (let i = 2; i <= team.length; i++) groupFactor -= 0.5 * Math.pow(0.1, i - 2);
