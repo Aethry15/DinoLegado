@@ -324,7 +324,7 @@ h3,
 h4 {
 	margin: 12px 0 4px;
 	color: #a5512d;
-	font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+	font-family: Arial, sans-serif;
 	font-variant: small-caps;
 	font-weight: bold;
 }
@@ -381,7 +381,7 @@ h4 {
 		background: linear-gradient(#b9e45f, #79b52a 60%, #5e9a1c);
 		box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
 		color: #fff;
-		font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+		font-family: Arial, sans-serif;
 		font-size: 13px;
 		font-variant: small-caps;
 		text-align: left;
@@ -460,7 +460,7 @@ h4 {
 		padding: 2px 4px;
 		background: linear-gradient(#a8552c, #8a3d1b);
 		color: #fff;
-		font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+		font-family: Arial, sans-serif;
 		font-size: 12px;
 		font-variant: small-caps;
 		font-weight: bold;
