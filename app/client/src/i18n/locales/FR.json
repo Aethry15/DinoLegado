@@ -644,6 +644,22 @@
 			"parameters": "Paramètres"
 		},
 		"clanPages": {
+			"format": {
+				"b": "Gras",
+				"i": "Italique",
+				"u": "Souligné",
+				"center": "Centrer",
+				"color": "Couleur",
+				"link": "Lien",
+				"preview": "Aperçu",
+				"insert": "Insérer",
+				"invalid": "Saisis un lien HTTPS valide.",
+				"limit": "Réduis le formatage ou le texte (5 000 caractères maximum).",
+				"left": "Aligner à gauche",
+				"clear": "Effacer le format",
+				"unlink": "Retirer le lien",
+				"confirm": "Ouvrir un lien vers {domain} ?"
+			},
 			"button": {
 				"create": "Créer une page",
 				"edit": "Modifier la page",

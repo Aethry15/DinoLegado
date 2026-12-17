@@ -644,6 +644,22 @@
 			"parameters": "Configuración"
 		},
 		"clanPages": {
+			"format": {
+				"b": "Negrita",
+				"i": "Cursiva",
+				"u": "Subrayado",
+				"center": "Centrar",
+				"color": "Color",
+				"link": "Enlace",
+				"preview": "Vista previa",
+				"insert": "Insertar",
+				"invalid": "Solo se admiten enlaces HTTPS válidos.",
+				"limit": "Reduce el formato o el texto (máximo 5.000 caracteres).",
+				"left": "Alinear a la izquierda",
+				"clear": "Quitar formato",
+				"unlink": "Quitar enlace",
+				"confirm": "Vas a abrir un enlace a {domain}. ¿Continuar?"
+			},
 			"button": {
 				"create": "Crear nueva página",
 				"edit": "Editar página",

@@ -644,6 +644,22 @@
 			"parameters": "Settings"
 		},
 		"clanPages": {
+			"format": {
+				"b": "Bold",
+				"i": "Italic",
+				"u": "Underline",
+				"center": "Center",
+				"color": "Color",
+				"link": "Link",
+				"preview": "Preview",
+				"insert": "Insert",
+				"invalid": "Enter a valid HTTPS link.",
+				"limit": "Reduce formatting or text (maximum 5,000 characters).",
+				"left": "Align left",
+				"clear": "Clear formatting",
+				"unlink": "Remove link",
+				"confirm": "Open a link to {domain}?"
+			},
 			"button": {
 				"create": "Create new page",
 				"edit": "Edit page",

@@ -1,3 +1,4 @@
+import { clanMaxSize, validClanContent } from '@dinorpg/core/models/clan/pageDocument.js';
 import {
 	CLAN_DESCRIPTION_MAX_LENGTH,
 	CLAN_NAME_MAX_LENGTH,
@@ -76,7 +77,7 @@ export const pageIdParamSchema = z.object({
 
 export const createClanPageSchema = z.object({
 	name: z.string().min(3).max(50),
-	content: z.string().max(5000),
+	content: z.string().max(clanMaxSize).refine(validClanContent),
 	isPublic: z.boolean(),
 	clanId: z.coerce.number().int().positive()
 });
@@ -85,14 +86,14 @@ export const clanPageResponseSchema = z.object({
 	pageId: z.coerce.number().int().positive(),
 	name: z.string().min(3).max(50),
 	home: z.boolean(),
-	content: z.string().max(5000),
+	content: z.string().max(clanMaxSize),
 	isPublic: z.boolean(),
 	clanId: z.coerce.number().int().positive()
 });
 
 export const updateClanPageSchema = z.object({
 	name: z.string().min(3).max(50),
-	content: z.string().max(5000),
+	content: z.string().max(clanMaxSize).refine(validClanContent),
 	isPublic: z.boolean()
 });
 

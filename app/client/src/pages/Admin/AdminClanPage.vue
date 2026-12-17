@@ -131,7 +131,7 @@
 								<tr v-for="page in clan.pages" :key="page.id">
 									<td>{{ page.name }}</td>
 									<td>{{ page.home ? 'Accueil' : page.public ? 'Publique' : 'Privée' }}</td>
-									<td>{{ page.content.substring(0, 50) }}...</td>
+									<td>{{ clanText(readClanContent(page.content)).substring(0, 50) }}...</td>
 									<td>
 										<DZButton size="small" @click="clearPage(page)">{{
 											page.home ? 'Vider le contenu' : 'Supprimer'
@@ -177,6 +177,7 @@
 </template>
 
 <script setup lang="ts">
+import { clanText, readClanContent } from '@dinorpg/core/models/clan/pageDocument.js';
 import { ref, onMounted, getCurrentInstance } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { userStore } from '../../store/userStore';

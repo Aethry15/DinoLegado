@@ -20,7 +20,7 @@
 					<p>{{ $t('common.title') }}</p>
 					<DZInput v-model="page.name" />
 					<p>{{ $t('clan.clanPages.creation.content') }}</p>
-					<textarea class="dz-golden-box no-shadow" type="text" v-model="page.content"></textarea>
+					<ClanPageEditor v-model="page.content" @validity="contentValid = $event" />
 					<p>{{ $t('clan.clanPages.creation.public') }}</p>
 					<DZCheckbox id="clan-page-public" class="public" v-model="page.public" :disabled="page.home" />
 					<template v-if="editMode && page.home">
@@ -50,14 +50,29 @@
 			</div>
 		</div>
 		<div class="df">
-			<a class="button" @click="createClanPage()" v-if="!editMode">{{ $t('button.create') }}</a>
-			<a class="button" @click="updateClanPage()" v-if="editMode">{{ $t('clan.clanPages.creation.action.edit') }}</a>
+			<a
+				class="button"
+				:class="{ disabled: !contentValid }"
+				:aria-disabled="!contentValid"
+				@click="createClanPage()"
+				v-if="!editMode"
+				>{{ $t('button.create') }}</a
+			>
+			<a
+				class="button"
+				:class="{ disabled: !contentValid }"
+				:aria-disabled="!contentValid"
+				@click="updateClanPage()"
+				v-if="editMode"
+				>{{ $t('clan.clanPages.creation.action.edit') }}</a
+			>
 			<a class="button" @click="cancel()">{{ $t('button.cancel') }}</a>
 		</div>
 	</div>
 </template>
 
 <script lang="ts">
+import ClanPageEditor from './ClanPageEditor.vue';
 import { defineComponent } from 'vue';
 import { ClanService } from '../../services/clan.service.js';
 import { errorHandler } from '../../utils/errorHandler.js';
@@ -70,11 +85,13 @@ import { clanStore } from '../../store/clanStore';
 export default defineComponent({
 	name: 'ClanCreatePage',
 	components: {
+		ClanPageEditor,
 		DZInput,
 		DZCheckbox
 	},
 	data() {
 		return {
+			contentValid: true,
 			page: {
 				name: '',
 				content: '',
@@ -142,6 +159,7 @@ export default defineComponent({
 			}
 		},
 		async createClanPage() {
+			if (!this.contentValid) return;
 			try {
 				const page = await ClanService.createClanPage(
 					this.page.name,
@@ -157,6 +175,7 @@ export default defineComponent({
 			}
 		},
 		async updateClanPage() {
+			if (!this.contentValid) return;
 			try {
 				await ClanService.updateClanPage(
 					Number(this.$route.params.pageId),
@@ -205,7 +224,7 @@ export default defineComponent({
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: 150px 1fr;
+		grid-template-columns: 150px minmax(0, 1fr);
 		gap: 8px;
 		align-items: stretch;
 		p {
@@ -225,13 +244,8 @@ export default defineComponent({
 			border-radius: 10px;
 			-webkit-border-radius: 10px;
 		}
-		textarea {
-			padding: 4px 8px;
-			color: #ffee92;
-			font-size: 9pt;
-			font-weight: bold;
-			height: 100px;
-			resize: vertical;
+		@media (max-width: 539px) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	.home-image-editor {

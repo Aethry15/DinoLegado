@@ -639,6 +639,22 @@
 			"parameters": "Paramètres"
 		},
 		"clanPages": {
+			"format": {
+				"b": "Fett",
+				"i": "Kursiv",
+				"u": "Unterstrichen",
+				"center": "Zentrieren",
+				"color": "Farbe",
+				"link": "Link",
+				"preview": "Vorschau",
+				"insert": "Einfügen",
+				"invalid": "Bitte einen gültigen HTTPS-Link eingeben.",
+				"limit": "Weniger Formatierung oder Text verwenden (max. 5.000 Zeichen).",
+				"left": "Linksbündig",
+				"clear": "Formatierung entfernen",
+				"unlink": "Link entfernen",
+				"confirm": "Link zu {domain} öffnen?"
+			},
 			"button": {
 				"create": "Créer une page",
 				"edit": "Modifier la page",

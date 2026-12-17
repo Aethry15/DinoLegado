@@ -16,11 +16,12 @@
 		<figure v-if="homeImageUrl" class="home-image">
 			<img :src="homeImageUrl" :alt="$t('clan.homeImage.alt', { name: clanStore.getClan?.name ?? '' })" />
 		</figure>
-		<p style="white-space: pre-line; word-break: break-word">{{ page.content }}</p>
+		<ClanPageText :content="page.content" />
 	</div>
 </template>
 
 <script lang="ts">
+import ClanPageText from './ClanPageText';
 import { defineComponent } from 'vue';
 import type { ClanPage } from '@dinorpg/core/models/clan/clanPage.js';
 import { ClanService } from '../../services/clan.service.js';
@@ -29,7 +30,7 @@ import { clanStore } from '../../store/clanStore';
 
 export default defineComponent({
 	name: 'ClanPage',
-	components: {},
+	components: { ClanPageText },
 	data() {
 		return {
 			page: {} as ClanPage,
