@@ -619,7 +619,8 @@ export async function getAvailableActions(
 				followerMission?.currentGoal &&
 				followerMission.currentGoal.type !== 'WAIT' &&
 				(!isPepperMission(followerMission.definition.key) ||
-					(gameConfig.world.activeFeatures.includes('monisl') && followerMission.currentGoal.type !== 'FIGHT_ACTION'))
+					(gameConfig.world.activeFeatures.includes('monisl') &&
+						(followerMission.definition.key === 'mcapt1' || followerMission.currentGoal.type !== 'FIGHT_ACTION')))
 			) {
 				const missionAction = getMissionActionFiche(followerMission.currentGoal, actualPlace(dinoz).placeId);
 				if (missionAction) {

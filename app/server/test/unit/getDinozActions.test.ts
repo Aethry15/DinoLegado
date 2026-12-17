@@ -2,6 +2,8 @@ import { Action, actionList } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it, vi } from 'vitest';
+import { pepperMissions } from '@dinorpg/core/models/missions/data/pepper.missions.js';
+import gameConfig from '../../src/config/game.config.js';
 
 import { getAvailableActions } from '../../src/Dinoz/Service/getDinozActions.service.js';
 
@@ -130,7 +132,7 @@ describe('getAvailableActions - follower actions ordering', () => {
 		expect(followerActionIndex).toBe(actions.length - 1);
 	});
 
-	it('places follower mission actions after leader actions and before follower gather actions', async () => {
+	function missionParty() {
 		const follower: any = {
 			id: 2,
 			name: 'FollowerDinoz',
@@ -208,6 +210,29 @@ describe('getAvailableActions - follower actions ordering', () => {
 			dinoz: [leader, follower]
 		};
 
+		return { leader, user, follower };
+	}
+	it.each([0, 2, 4])('offers Pepper combat %i for the follower even without a leader mission', async progression => {
+		const { leader, user, follower } = missionParty();
+		const goal = pepperMissions[0].goals[progression];
+		if (goal.type !== 'FIGHT_ACTION') throw Error();
+		leader.placeId = follower.placeId = goal.fightAction.place;
+		follower.missions[0].missionKey = 'mcapt1';
+		follower.missions[0].progression = progression;
+		const old = gameConfig.world.activeFeatures;
+		const actions = () =>
+			getAvailableActions(leader, user, {}, { itinerantPlaceId: PlaceEnum.NOWHERE, followableDinozCandidates: [] });
+		try {
+			gameConfig.world.activeFeatures = [...old, 'monisl'];
+			expect(await actions()).toContainEqual(expect.objectContaining({ forDinoz: 2, label: goal.fightAction.nameKey }));
+			gameConfig.world.activeFeatures = old.filter(key => key !== 'monisl');
+			expect((await actions()).some(a => a.label === goal.fightAction.nameKey)).toBe(false);
+		} finally {
+			gameConfig.world.activeFeatures = old;
+		}
+	});
+	it('places follower mission actions after leader actions and before follower gather actions', async () => {
+		const { leader, user } = missionParty();
 		const actions = await getAvailableActions(
 			leader,
 			user,

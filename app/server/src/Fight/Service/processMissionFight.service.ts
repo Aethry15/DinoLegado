@@ -89,7 +89,17 @@ export async function processMissionFight(
 	input: StartMissionGoalFightInput,
 	pepperTx?: Prisma.TransactionClient
 ): Promise<FightResult> {
-	const user = await getDinozFightDataRequest(input.dinozId, input.userId, pepperTx);
+	// Pepper training belongs to the selected Dino, but the party must be loaded from its leader.
+	const training =
+		pepperTx && input.goal.type === 'FIGHT_ACTION' && input.goal.fightAction.actionKey?.startsWith('mcapt1-');
+	const source = training
+		? await pepperTx.dinoz.findFirst({
+				where: { id: input.dinozId, userId: input.userId },
+				select: { leaderId: true }
+			})
+		: null;
+	const partyId = source?.leaderId ?? input.dinozId;
+	const user = await getDinozFightDataRequest(partyId, input.userId, pepperTx);
 	if (!user) {
 		throw new ExpectedError('userNotFound', { params: { userId: input.userId } });
 	}
@@ -100,7 +110,9 @@ export async function processMissionFight(
 	const team = user.dinoz.filter(dinoz => dinoz.life > 0 && dinoz.state === null);
 	if (
 		pepperTx &&
-		(dinozData.leaderId !== null ||
+		((dinozData.leaderId ?? dinozData.id) !== partyId ||
+			!team.some(member => member.id === partyId && member.leaderId === null) ||
+			!team.includes(dinozData) ||
 			team.some(member => member.placeId !== dinozData.placeId || member.canRename || member.concentration))
 	)
 		throw new ExpectedError('unavailableDinoz', { statusCode: 409 });

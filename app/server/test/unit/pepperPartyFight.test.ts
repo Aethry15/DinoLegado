@@ -1,0 +1,77 @@
+import { pepperMissions } from '@dinorpg/core/models/missions/data/pepper.missions.js';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { startMissionInteraction } from '../../src/Mission/Controller/missionInteract.controller.js';
+import { getDinozFightDataRequest } from '../../src/Dinoz/Controller/getDinozFight.controller.js';
+import { generateMonsterList, rewardSpecialFightVsMonstersTx } from '../../src/Fight/Service/fight.service.js';
+
+vi.mock('../../src/Mission/Controller/pepperMission.access.js', () => ({
+	assertPepperAccess: vi.fn(),
+	readPepperAccess: async () => ({ presented: true })
+}));
+vi.mock('../../src/Dinoz/Controller/getDinozFight.controller.js', () => ({ getDinozFightDataRequest: vi.fn() }));
+vi.mock('../../src/Fight/Service/fight.service.js', () => ({
+	generateMonsterList: vi.fn(async () => []),
+	calculateFightVsMonsters: vi.fn(),
+	rewardSpecialFightVsMonstersTx: vi.fn()
+}));
+vi.mock('../../src/prisma.js', () => ({ prisma: {} }));
+beforeEach(() => vi.resetAllMocks());
+function setup(progression: number, selected = 2, win = true) {
+	const goal = pepperMissions[0].goals[progression];
+	if (goal.type !== 'FIGHT_ACTION') throw Error();
+	const placeId = goal.fightAction.place;
+	const team = [1, 2, 3].map(id => ({ id, leaderId: id === 1 ? null : 1, state: null, life: 50, placeId }));
+	const tx = {
+		dinoz: { findFirst: vi.fn(async () => team.find(d => d.id === selected)) },
+		dinozMissions: {
+			findFirst: vi.fn(async () => ({
+				id: 100 + selected,
+				missionKey: 'mcapt1',
+				progression,
+				tracking: 0,
+				dinoz: { placeId }
+			})),
+			updateMany: vi.fn(async () => ({ count: 1 }))
+		},
+		pepperMissionReceipt: { findUnique: vi.fn(), createMany: vi.fn(async () => ({ count: 1 })) }
+	};
+	vi.mocked(getDinozFightDataRequest).mockResolvedValue({ dinoz: team } as never);
+	vi.mocked(rewardSpecialFightVsMonstersTx).mockResolvedValue({ result: win, fighters: [] } as never);
+	return { tx, team, start: () => startMissionInteraction('u', selected, false, tx as never, 'op') };
+}
+it.each([0, 2, 4])('runs Pepper training step %i from the follower with the real party', async progression => {
+	const { tx, team, start } = setup(progression);
+	const response = await start();
+	expect(getDinozFightDataRequest).toHaveBeenCalledWith(1, 'u', tx);
+	expect(vi.mocked(rewardSpecialFightVsMonstersTx).mock.calls[0][1]).toEqual(team);
+	if (progression === 4) expect(vi.mocked(rewardSpecialFightVsMonstersTx).mock.calls[0][2]).toHaveLength(4);
+	else expect(generateMonsterList).toHaveBeenCalledWith(team, team[1].placeId, 2, undefined, tx);
+	expect(tx.dinozMissions.updateMany).toHaveBeenCalledWith(
+		expect.objectContaining({
+			where: { id: 102, progression, isCompleted: false },
+			data: expect.objectContaining({ progression: progression + 1 })
+		})
+	);
+	const receipt = tx.pepperMissionReceipt.createMany.mock.calls[0] as unknown as [{ data: unknown[] }];
+	tx.pepperMissionReceipt.findUnique.mockResolvedValue(receipt[0].data[0]);
+	expect(await start()).toEqual(response);
+	expect(rewardSpecialFightVsMonstersTx).toHaveBeenCalledTimes(1);
+	expect(tx.dinozMissions.updateMany).toHaveBeenCalledTimes(1);
+});
+it('keeps leader fights working', async () => {
+	const { start } = setup(0, 1);
+	expect(await start()).toMatchObject({ mode: 'fight' });
+});
+it('does not advance after defeat', async () => {
+	const { start, tx } = setup(0, 2, false);
+	await start();
+	expect(tx.dinozMissions.updateMany).not.toHaveBeenCalled();
+});
+it.each(['absent', 'dead', 'away'])('rejects a party with a leader who is %s', async problem => {
+	const { start, team } = setup(0);
+	if (problem === 'absent') team.shift();
+	if (problem === 'dead') team[0].life = 0;
+	if (problem === 'away') team[0].placeId = 1;
+	await expect(start()).rejects.toThrow();
+	expect(rewardSpecialFightVsMonstersTx).not.toHaveBeenCalled();
+});
