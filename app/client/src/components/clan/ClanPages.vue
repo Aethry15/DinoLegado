@@ -30,7 +30,7 @@
 		<Router-view :key="String($route.params.pageId)"></Router-view>
 	</div>
 	<div class="bottom-buttons">
-		<div v-if="hasPageManageRight">
+		<div v-if="hasPageManageRight" class="page-management">
 			<a class="button" @click="createClanPage()">{{ $t('clan.clanPages.button.create') }}</a>
 			<a v-if="$route.params.pageId != undefined" class="button" @click="enterEditMode()">{{
 				$t('clan.clanPages.button.edit')
@@ -243,6 +243,10 @@ export default defineComponent({
 	flex-wrap: wrap;
 	gap: 4px;
 	.page-title {
+		min-width: 0;
+		max-width: 100%;
+		box-sizing: border-box;
+		overflow-wrap: anywhere;
 		background-color: #bc683c;
 		cursor: pointer;
 		color: #fff798;
@@ -270,13 +274,49 @@ export default defineComponent({
 	height: 12px;
 }
 .bottom-buttons {
-	padding: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 8px;
 	display: flex;
+	justify-content: center;
 	flex-wrap: wrap;
-	gap: 5px;
+	gap: 6px;
+	container-type: inline-size;
 	> div {
 		display: flex;
-		gap: 5px;
+		max-width: 100%;
+		min-width: 0;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.button {
+		min-width: 0;
+		height: auto;
+		min-height: 30px;
+		padding: 6px 9px;
+		line-height: 1.15;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		background-size: 100% 100%;
+		margin: 0;
+	}
+	.page-management {
+		width: 100%;
+		padding-top: 10px;
+		border-top: 1px solid #d29657;
+	}
+	@container (max-width: 450px) {
+		.page-management {
+			flex-direction: column;
+			align-items: center;
+			gap: 8px;
+			.button {
+				width: min(100%, 260px);
+				min-height: 40px;
+				font-size: 14px;
+			}
+		}
 	}
 }
 
