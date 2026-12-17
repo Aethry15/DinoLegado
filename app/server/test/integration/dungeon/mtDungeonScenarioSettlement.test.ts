@@ -14,8 +14,8 @@ import { createTestUser } from '../../helpers/factories/user.factory.js';
 beforeEach(cleanDatabase);
 
 /** The pending event is seeded by trusted test code, never via HTTP. */
-async function prepareOriginalChest() {
-	const user = await createTestUser({ withTutorial: false });
+async function prepareOriginalChest(existingUserId?: string) {
+	const user = existingUserId ? { id: existingUserId } : await createTestUser({ withTutorial: false });
 	const dinoz = await createTestDinoz({ userId: user.id, canRename: false });
 	const identity = { userId: user.id, leaderDinozId: dinoz.id };
 	const cfg = getMtDungeonArchive().configuration('stepp_0');
@@ -76,6 +76,41 @@ describe('MT original chest settlement (PostgreSQL)', () => {
 				where: { itemId_userId: { itemId: item.itemId, userId: identity.userId } }
 			})
 		).toMatchObject({ quantity: count });
+	});
+
+	// Antes cada Dino líder nuevo volvía a encontrar el cofre lleno (un Napodino por Dino en las Katatombes).
+	it('el mismo cofre solo da su objeto una vez por cuenta, aunque lo abra otro Dino líder', async () => {
+		const first = await prepareOriginalChest();
+		expect((await resolveMtDungeonScenarioReward(first.identity, 1, 'fr')).reward).toEqual({
+			type: 'item',
+			itemId: first.item.itemId,
+			quantity: first.count
+		});
+
+		const second = await prepareOriginalChest(first.identity.userId);
+		expect(second.identity.leaderDinozId).not.toBe(first.identity.leaderDinozId);
+		const result = await resolveMtDungeonScenarioReward(second.identity, 1, 'fr');
+		expect(result.reward).toEqual({ type: 'none' });
+		// El cofre queda abierto para el segundo Dino, sin bloquear su recorrido.
+		const session = await prismaMtDungeonRunRepository.load(second.identity);
+		expect(session?.pending).toBeNull();
+		expect(session?.flags).toContain(getMtFlagIndex(second.cfg.map, second.point.l, second.point.x, second.point.y));
+		expect(
+			await prisma.userItems.findUnique({
+				where: { itemId_userId: { itemId: first.item.itemId, userId: first.identity.userId } }
+			})
+		).toMatchObject({ quantity: first.count });
+	});
+
+	it('otra cuenta sigue pudiendo abrir el mismo cofre', async () => {
+		const first = await prepareOriginalChest();
+		await resolveMtDungeonScenarioReward(first.identity, 1, 'fr');
+		const other = await prepareOriginalChest();
+		expect((await resolveMtDungeonScenarioReward(other.identity, 1, 'fr')).reward).toEqual({
+			type: 'item',
+			itemId: other.item.itemId,
+			quantity: other.count
+		});
 	});
 
 	it.each([0, 5])('awards the complete chest reward with inventory at max + %i', async extraQuantity => {
