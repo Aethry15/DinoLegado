@@ -413,7 +413,10 @@ export type ClanBattleReplayEvent = { id: number; at: string } & (
 			attackerWon: boolean;
 			losses: ClanBattleLoss[];
 			dead: number[];
-			/** Where the attacker ends up when it took the cell it fought for. */
+			/**
+			 * Only in fights from before the attacker stopped advancing: the cell it took.
+			 * New fights leave the attacker where it was and record no position.
+			 */
 			x?: number;
 			y?: number;
 	  }

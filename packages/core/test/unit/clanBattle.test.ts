@@ -398,7 +398,17 @@ describe('clanBattleReplayFrame', () => {
 		expect(frame.lines).toEqual({ left: 2, right: 1 });
 	});
 
-	it('removes the fallen, advances the winner and takes away those who left', () => {
+	it('keeps the attacker on its own cell when the fight records no new position', () => {
+		const fight = events[5]!;
+		const withoutPosition = [...events.slice(0, 5), { ...fight, x: undefined, y: undefined }];
+		const frame = clanBattleReplayFrame(withoutPosition, withoutPosition.length);
+		expect(frame.units).toEqual([
+			{ id: 20, side: 'right', x: 19, y: 4 },
+			{ id: 30, side: 'right', x: 19, y: 5 }
+		]);
+	});
+
+	it('old fights that recorded a position still move the winner there', () => {
 		const frame = clanBattleReplayFrame(events, events.length);
 		expect(frame.units).toEqual([{ id: 20, side: 'right', x: 1, y: 4 }]);
 		expect(frame.score).toEqual({ left: 4, right: 21 });

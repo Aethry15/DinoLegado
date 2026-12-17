@@ -728,13 +728,9 @@ export async function moveClanBattle(req: FastifyRequest, reply: FastifyReply) {
 				data: { state: 'dead' }
 			});
 		}
-		// The attacker takes the cell it fought for, if it is still standing and the cell is now empty.
-		const advances = !dead.has(mine.dinozId) && dead.has(target.dinozId);
+		// The attacker stays on its own cell, even when the defender dies.
 		if (!dead.has(mine.dinozId)) {
-			await tx.clanBattleDinoz.update({
-				where: { id: mine.id },
-				data: { ...spent, ...(advances ? { x: target.x, y: target.y } : {}) }
-			});
+			await tx.clanBattleDinoz.update({ where: { id: mine.id }, data: spent });
 		}
 
 		const archive = await tx.fightArchive.create({
@@ -788,8 +784,7 @@ export async function moveClanBattle(req: FastifyRequest, reply: FastifyReply) {
 			defenders: sides.defenders.map(row => row.id),
 			fromBehind: move.fromBehind,
 			losses: losses as unknown as Prisma.InputJsonArray,
-			dead: deadRows.map(row => row.id),
-			...(advances ? { x: target.x, y: target.y } : {})
+			dead: deadRows.map(row => row.id)
 		});
 		return { battle: await buildView(tx, battle, userId, now), fightArchiveId: archive.id };
 	}, TRANSACTION);
