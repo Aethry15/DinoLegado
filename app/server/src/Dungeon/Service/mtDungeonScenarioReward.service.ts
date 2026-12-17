@@ -45,6 +45,35 @@ function resolveOriginalItem(key: string) {
 	return item;
 }
 
+/**
+ * Cofres fuera de la Isla de los Monstruos: una sola vez por cuenta.
+ * El progreso de una mazmorra se guarda por Dino líder, así que cada Dino nuevo volvía a encontrar el
+ * cofre lleno (en las Katatombes, un Napodino de Oro por Dino). Se marca con una etiqueta de cuenta y,
+ * para los cofres abiertos antes de este cambio, se mira también el progreso de los demás líderes.
+ * El Dino sigue viendo el mensaje y el cofre queda abierto para él, pero sin objeto.
+ */
+export async function claimAccountChestTx(
+	tx: Pick<Prisma.TransactionClient, 'userTag' | 'mtDungeonProgress' | 'mtDungeonRun'>,
+	userId: string,
+	dungeonId: string,
+	mapId: string,
+	flag: number | null
+): Promise<boolean> {
+	if (flag === null || !Number.isSafeInteger(flag)) throw new MtDungeonScenarioSettlementError('conflict');
+	const claim = await tx.userTag.createMany({
+		data: [{ userId, tag: `chest:${mapId}:${flag}` }],
+		skipDuplicates: true
+	});
+	if (claim.count !== 1) return false;
+	const saved = await tx.mtDungeonProgress.findMany({ where: { userId, dungeonId }, select: { stageStates: true } });
+	for (const { stageStates } of saved) {
+		const flags = (stageStates as Record<string, { flags?: unknown }> | null)?.[mapId]?.flags;
+		if (Array.isArray(flags) && flags.includes(flag)) return false;
+	}
+	const live = await tx.mtDungeonRun.findMany({ where: { userId, mapId }, select: { flags: true } });
+	return !live.some(run => run.flags.includes(flag));
+}
+
 /** The account gameplay lock spans the serializable transaction that commits reward and discoveries. */
 export async function resolveMtDungeonScenarioReward(
 	identity: MtSessionIdentity,
@@ -102,7 +131,7 @@ export async function resolveMtDungeonScenarioReward(
 								effect.count
 							);
 							if (awarded) reward = { type: 'item', itemId, quantity: effect.count };
-						} else {
+						} else if (await claimAccountChestTx(tx, userId, dungeonId, session.mapId, session.pending?.flag ?? null)) {
 							// The legacy object rules outside Island still bypass the normal quantity cap.
 							await tx.userItems.upsert({
 								where: { itemId_userId: { itemId, userId } },
