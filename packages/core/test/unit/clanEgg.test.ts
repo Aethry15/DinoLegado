@@ -191,3 +191,12 @@ describe('rank egg life and demon skills', () => {
 		expect(clanEggBaseRaceSkills('SSS', RaceEnum.PIGMOU)).toEqual([]);
 	});
 });
+
+describe('rank eggs at the market', () => {
+	it('cannot be sold, whatever the rank', () => {
+		for (const rank of CLAN_EGG_RANKS) {
+			const item = Object.values(itemList).find(entry => entry.itemId === CLAN_EGG_ITEM_IDS[rank]);
+			expect(item?.sellable, rank).toBe(false);
+		}
+	});
+});

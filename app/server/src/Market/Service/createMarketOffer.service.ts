@@ -44,12 +44,15 @@ export async function createMarketOffer(req: FastifyRequest, reply: FastifyReply
 						items: { select: { id: true } },
 						concentration: { select: { dinozId: true } },
 						devourerDefendedId: true,
+						clanEggRank: true,
 						DojoTeam: { where: { fighted: false }, select: { id: true }, take: 1 }
 					}
 				});
 				if (!dinoz) throw new ExpectedError('invalidDinoz');
 				if (dinoz.placeId !== PlaceEnum.PLACE_DU_MARCHE) throw new ExpectedError('dinozNotAtMarket');
 				if (dinoz.state === DinozState.selling) throw new ExpectedError('dinozAlreadySelling');
+				// A Dinoz hatched from a Clan Championship rank egg stays with the account that earned it.
+				if (dinoz.clanEggRank) throw new ExpectedError('rankedDinozNotSellable');
 				if (dinoz.state !== null) throw new ExpectedError('invalidDinozState');
 				if (dinoz.leaderId || dinoz.followers.length > 0) throw new ExpectedError('dinozInGroup');
 				if (dinoz.items.length > 0) throw new ExpectedError('equippedItems');

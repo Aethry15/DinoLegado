@@ -1385,6 +1385,7 @@
 		"egg": "You opened a {value}'s Egg.",
 		"eggRanked": "A {value} of **rank {rank}** hatched from the egg!",
 		"dinozAlreadySelling": "Your Dinoz is already for sale.",
+		"rankedDinozNotSellable": "Rank Dinoz cannot be sold at the market.",
 		"pendingMarketPurchaseBeforeReset": "Resolve your pending market purchases before resetting your account.",
 		"cannotEquipSellingDinoz": "You cannot equip items on a Dinoz that is up for sale.",
 		"noPDA": "You need the Diamantite Pebble to access this page.",

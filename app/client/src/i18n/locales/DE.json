@@ -1348,6 +1348,7 @@
 		"egg": "Ein {value} ist aus dem Ei geschlüpft!",
 		"eggRanked": "Aus dem Ei ist ein {value} vom **Rang {rank}** geschlüpft!",
 		"dinozAlreadySelling": "Votre Dinoz est déjà en vente.",
+		"rankedDinozNotSellable": "Rang-Dinoz können nicht auf dem Markt verkauft werden.",
 		"pendingMarketPurchaseBeforeReset": "Schließe deine offenen Marktkäufe ab, bevor du dein Konto zurücksetzt.",
 		"cannotEquipSellingDinoz": "Vous ne pouvez pas équiper d'objet sur un dinoz en vente",
 		"noPDA": "Tu as besoin de la Pierre en Diamantite Agglomérée pour accéder à cette page.",
