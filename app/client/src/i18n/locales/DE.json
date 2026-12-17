@@ -601,9 +601,10 @@
 		"transactionView": {
 			"yourOngoingOffer": "Meine aktiven Angebote",
 			"yourWonOffer": "Gewonnene Auktionen",
-			"myExpiredOffers": "Abgelaufene Angebote",
-			"noExpiredOffer": "Artikel einsammeln.",
-			"claimExpired": "Artikel einsammeln",
+			"myExpiredOffers": "Verkauf beendet",
+			"noExpiredOffer": "Keine ausstehenden Verkäufe.",
+			"claimExpired": "Angebot zurückholen",
+			"collectGold": "Gold abholen",
 			"noOnGoingOffer": "Du hast keine laufenden Angebote.",
 			"noWonOffer": "Du hast keine Angebote zum Abholen",
 			"claim": "Gewinn einsammeln",

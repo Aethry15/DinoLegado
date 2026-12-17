@@ -22,7 +22,11 @@
 						{{ $t('toast.demyomRestriction.sell') }}
 					</p>
 					<DZButton v-else @click="claimOffer(myExpiredOffers[0].id)">
-						{{ $t('market.transactionView.claimExpired') }}
+						{{
+							myExpiredOffers[0].bids[0]?.userId
+								? $t('market.transactionView.collectGold')
+								: $t('market.transactionView.claimExpired')
+						}}
 					</DZButton>
 				</td>
 			</tr>
