@@ -1107,6 +1107,7 @@ export const placeListv2 = definePlaces({
 	 * ILE DES MONSTRES
 	 * ------------------------------------------------- */
 
+	// Las rutas de regreso al puerto quedan abiertas incluso para quien llegó antes de tiempo.
 	[PlaceEnum.PORT_MONSTRUEUX]: {
 		placeId: PlaceEnum.PORT_MONSTRUEUX,
 		name: 'mport',
@@ -1114,7 +1115,7 @@ export const placeListv2 = definePlaces({
 		moves: [
 			{ target: PlaceEnum.GO_TO_PORT_DE_PRECHE_THROUGHT_MONSTER_ISLAND },
 			{ target: PlaceEnum.AVANT_POSTE_FRUTOX, condition: 'dungeon(mbegin)' },
-			{ target: PlaceEnum.AVANT_POSTE_VEGETOX }
+			{ target: PlaceEnum.AVANT_POSTE_VEGETOX, condition: 'scenario(monisl,10+)' }
 		],
 		background: 'm_port'
 	},
@@ -1125,9 +1126,9 @@ export const placeListv2 = definePlaces({
 		map: MapZone.ILEMONSTRE,
 		moves: [
 			{ target: PlaceEnum.PORT_MONSTRUEUX },
-			{ target: PlaceEnum.PALAIS_DU_GROTOX },
-			{ target: PlaceEnum.FORET_KAZE_KAMI },
-			{ target: PlaceEnum.AVANT_POSTE_VEGETOX }
+			{ target: PlaceEnum.PALAIS_DU_GROTOX, condition: 'dungeon(mbegin)|scenario(monisl,1+)' },
+			{ target: PlaceEnum.FORET_KAZE_KAMI, condition: 'dungeon(mbegin)|scenario(monisl,1+)' },
+			{ target: PlaceEnum.AVANT_POSTE_VEGETOX, condition: 'scenario(monisl,10+)' }
 		],
 		background: 'm_outfrutox'
 	},
@@ -1136,7 +1137,10 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.PALAIS_DU_GROTOX,
 		name: 'mfpalc',
 		map: MapZone.ILEMONSTRE,
-		moves: [{ target: PlaceEnum.AVANT_POSTE_FRUTOX }, { target: PlaceEnum.FORET_KAZE_KAMI }],
+		moves: [
+			{ target: PlaceEnum.AVANT_POSTE_FRUTOX },
+			{ target: PlaceEnum.FORET_KAZE_KAMI, condition: 'dungeon(mbegin)|scenario(monisl,1+)' }
+		],
 		background: 'm_grotox'
 	},
 
@@ -1145,7 +1149,7 @@ export const placeListv2 = definePlaces({
 		name: 'mforst',
 		map: MapZone.ILEMONSTRE,
 		moves: [
-			{ target: PlaceEnum.PALAIS_DU_GROTOX },
+			{ target: PlaceEnum.PALAIS_DU_GROTOX, condition: 'dungeon(mbegin)|scenario(monisl,1+)' },
 			{ target: PlaceEnum.AVANT_POSTE_FRUTOX },
 			{ target: PlaceEnum.RUINES_DE_CUSCOUZ, condition: 'dungeon(mquetz)' }
 		],
@@ -1167,8 +1171,8 @@ export const placeListv2 = definePlaces({
 		map: MapZone.ILEMONSTRE,
 		moves: [
 			{ target: PlaceEnum.PORT_MONSTRUEUX },
-			{ target: PlaceEnum.PALAIX_D_ANTRAXOV },
-			{ target: PlaceEnum.AVANT_POSTE_FRUTOX }
+			{ target: PlaceEnum.PALAIX_D_ANTRAXOV, condition: 'scenario(monisl,10+)' },
+			{ target: PlaceEnum.AVANT_POSTE_FRUTOX, condition: 'dungeon(mbegin)|scenario(monisl,1+)' }
 		],
 		background: 'm_outvegetox'
 	},
@@ -1177,7 +1181,10 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.PALAIX_D_ANTRAXOV,
 		name: 'mvpalc',
 		map: MapZone.ILEMONSTRE,
-		moves: [{ target: PlaceEnum.AVANT_POSTE_VEGETOX }, { target: PlaceEnum.CAMP_D_ELITE }],
+		moves: [
+			{ target: PlaceEnum.AVANT_POSTE_VEGETOX },
+			{ target: PlaceEnum.CAMP_D_ELITE, condition: 'scenario(monisl,10+)' }
+		],
 		background: 'm_antraxov'
 	},
 
@@ -1197,7 +1204,10 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.CAMP_D_ELITE,
 		name: 'mcelit',
 		map: MapZone.ILEMONSTRE,
-		moves: [{ target: PlaceEnum.RUINES_DE_CUSCOUZ }, { target: PlaceEnum.PALAIX_D_ANTRAXOV }],
+		moves: [
+			{ target: PlaceEnum.RUINES_DE_CUSCOUZ, condition: 'dungeon(mquetz)' },
+			{ target: PlaceEnum.PALAIX_D_ANTRAXOV }
+		],
 		hide: true,
 		background: 'm_elit'
 	},

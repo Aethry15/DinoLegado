@@ -50,11 +50,12 @@ const legacyMonsterDisplays = new Map(
 	})
 );
 
-/**
- * Los lugares de la ciudad de Caushemesh guardan el nombre del decorado del mapa (cpuits...), que no es
- * un fondo de combate. Cada uno usa el fondo de combate original de la librería que le corresponde.
- */
-const CAUSHEMESH_FIGHT_BACKGROUNDS: Readonly<Record<string, string>> = {
+// Los mapas y los recibos antiguos pueden usar nombres distintos de los del motor de combate.
+const FIGHT_BACKGROUND_ALIASES: Readonly<Record<string, string>> = {
+	m_outfrutox: 'm_outpost_frutox',
+	m_outvegetox: 'm_outpost_vegetox',
+	m_forest: 'm_kazekami',
+	m_elit: 'm_campdelite',
 	cporte: 'c_porte',
 	cacrop: 'c_ville',
 	cgrav: 'c_rocher',
@@ -83,9 +84,8 @@ export function resolveFightingPlace(placeId: number, background?: string) {
 	if (bg && ['stowr1', 'stowr2', 'stowr3'].includes(bg)) {
 		bg = 's_devor';
 	}
-	// Sin esto los combates de la ciudad de Caushemesh se dibujan sobre una escena vacía.
-	if (bg && CAUSHEMESH_FIGHT_BACKGROUNDS[bg]) {
-		bg = CAUSHEMESH_FIGHT_BACKGROUNDS[bg];
+	if (bg && FIGHT_BACKGROUND_ALIASES[bg]) {
+		bg = FIGHT_BACKGROUND_ALIASES[bg];
 	}
 
 	return {

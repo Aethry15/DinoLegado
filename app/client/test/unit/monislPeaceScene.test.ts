@@ -1,6 +1,6 @@
 import { peaceInterventions } from '@dinorpg/core/models/dialogs/data/monislPeace.dialog.js';
 import { DinoAction, EntranceEffect, type preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
@@ -12,18 +12,21 @@ import fr from '../../src/i18n/locales/FR.json';
 
 const { createRenderer, destroy } = vi.hoisted(() => ({ createRenderer: vi.fn(), destroy: vi.fn() }));
 
-vi.mock('@eternaltwin/dinorpg_animations', () => ({
-	Fight: class {
-		constructor(config: preFightLoader) {
-			createRenderer(config);
+vi.mock('../../src/utils/animationFonts', () => ({ ensureAnimationFonts: async () => undefined }));
+vi.mock('../../src/utils/animations', () => ({
+	loadAnimations: async () => ({
+		Fight: class {
+			constructor(config: preFightLoader) {
+				createRenderer(config);
+			}
+			getDisplay() {
+				return document.createElement('canvas');
+			}
+			destroy() {
+				destroy();
+			}
 		}
-		getDisplay() {
-			return document.createElement('canvas');
-		}
-		destroy() {
-			destroy();
-		}
-	}
+	})
 }));
 
 vi.mock('vue-i18n', () => ({
@@ -34,8 +37,9 @@ beforeEach(() => vi.resetAllMocks());
 
 const firstLine = { phaseId: 'end_antrax1', speaker: 'antraxov', text: 'Grotox...' } as const;
 
-it('stages the eight historical models on the two sides of the ruins, with no combat actions', () => {
+it('stages the eight historical models on the two sides of the ruins, with no combat actions', async () => {
 	const scene = mount(MonislPeaceScene, { props: firstLine });
+	await flushPromises();
 	const config = createRenderer.mock.calls[0]?.[0] as Required<preFightLoader> & { settings: boolean };
 	expect(config).toMatchObject({ bg: 'm_cuzcous', lang: 'es', settings: false });
 	expect(config.history.map(step => step.action)).toEqual([DinoAction.DISPLAY, ...Array(8).fill(DinoAction.ADD)]);
@@ -60,6 +64,7 @@ it('stages the eight historical models on the two sides of the ruins, with no co
 
 it('updates one accessible caption for every intervention in each locale without resetting the stage', async () => {
 	const scene = mount(MonislPeaceScene, { props: firstLine });
+	await flushPromises();
 	const speakers = [
 		'antraxov',
 		'grotox',
@@ -104,6 +109,7 @@ it('reports an unavailable renderer without mounting a fight canvas', async () =
 		throw new Error('Renderer unavailable');
 	});
 	const scene = mount(MonislPeaceScene, { props: firstLine });
+	await flushPromises();
 	await nextTick();
 	expect(scene.find('canvas').exists()).toBe(false);
 	expect(scene.get('[role=status]').text()).toBe('npc.monislPeace.sceneUnavailable');
