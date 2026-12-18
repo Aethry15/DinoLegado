@@ -137,6 +137,7 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		zones: [],
 		canBeCaptured: false,
 		skills: [Skill.M_ELEMENTAL],
+		display: 'upgrd',
 		entrance: EntranceEffect.FALL
 	},
 	[Boss.LOWER_GUARDIAN]: {

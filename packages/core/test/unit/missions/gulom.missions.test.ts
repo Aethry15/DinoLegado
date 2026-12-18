@@ -69,6 +69,8 @@ describe('Gulom — misiones del Mundo Sombra', () => {
 
 	it('la Torre Sombra enfrenta al Guardián de la Cima en el primer torreón', () => {
 		expect(monsterByKey.upgrd).toBe(bossList[Boss.SUMMIT_GUARDIAN]);
+		// Sin gráfico el Guardián no se dibuja en el combate.
+		expect(bossList[Boss.SUMMIT_GUARDIAN].display).toBe('upgrd');
 		const fight = mission('monte').goals.find(goal => goal.type === 'FIGHT_ACTION');
 		expect(fight).toMatchObject({
 			fightAction: { monsterKeys: ['upgrd'], place: PlaceEnum.TOUR_SOMBRE_DONJON_1 }
