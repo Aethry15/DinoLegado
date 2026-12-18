@@ -974,8 +974,7 @@
 		},
 		"simulation": {
 			"intro": "Combate de práctica entre Dinos de este jugador, elegidos al azar. Sin objetos: solo sus competencias.",
-			"notEnoughDinoz": "Este jugador necesita al menos 2 Dinos disponibles para combatir en el dojo.",
-			"again": "Otra simulación"
+			"notEnoughDinoz": "Este jugador necesita al menos 2 Dinos disponibles para combatir en el dojo."
 		}
 	},
 	"manageDinoz": {

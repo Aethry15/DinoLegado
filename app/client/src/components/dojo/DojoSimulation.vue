@@ -1,4 +1,4 @@
-<!-- A random fight between a player's own Dinoz (up to 3 vs 3), opened from their profile. A new match on every visit. -->
+<!-- A random fight between a player's own Dinoz (up to 3 vs 3), opened from their profile. Reloading the page plays a new match. -->
 <template>
 	<div id="dojoSimulation">
 		<TitleHeader :title="$t('pageTitle.dojo')" />
@@ -12,9 +12,6 @@
 		</div>
 		<p v-else-if="empty" class="intro">{{ $t('dojo.simulation.notEnoughDinoz') }}</p>
 		<Loading v-else />
-		<div class="actions">
-			<DZButton @click="simulate()">{{ $t('dojo.simulation.again') }}</DZButton>
-		</div>
 	</div>
 </template>
 
@@ -27,7 +24,6 @@ import type { UserToolTip } from '@dinorpg/core/models/user/userToolTip.js';
 import { resolveFightingPlace, transpileFight } from '../../fight/transpileFight.js';
 import { DojoService } from '../../services/dojo.service.js';
 import { errorHandler } from '../../utils/errorHandler.js';
-import DZButton from '../utils/DZButton.vue';
 import Loading from '../utils/Loading.vue';
 import TitleHeader from '../utils/TitleHeader.vue';
 import FightHeader from '../fight/FightHeader.vue';
@@ -37,7 +33,6 @@ export default defineComponent({
 	components: {
 		TitleHeader,
 		FightHeader,
-		DZButton,
 		Loading,
 		FullFightAnimation: defineAsyncComponent(() => import('../fight/FightAnimation.vue'))
 	},
@@ -94,8 +89,7 @@ export default defineComponent({
 	text-align: center;
 	margin: 6px 0;
 }
-.content,
-.actions {
+.content {
 	display: flex;
 	justify-content: center;
 	margin-top: 6px;

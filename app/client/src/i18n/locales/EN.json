@@ -964,8 +964,7 @@
 		},
 		"simulation": {
 			"intro": "Practice fight between this player's Dinoz, picked at random. No items: only their skills.",
-			"notEnoughDinoz": "This player needs at least 2 available Dinoz to fight in the dojo.",
-			"again": "Another simulation"
+			"notEnoughDinoz": "This player needs at least 2 available Dinoz to fight in the dojo."
 		}
 	},
 	"manageDinoz": {
