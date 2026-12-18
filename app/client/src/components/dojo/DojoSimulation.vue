@@ -28,7 +28,7 @@ import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
 import { resolveFightingPlace, transpileFight } from '../../fight/transpileFight.js';
 import { DojoService } from '../../services/dojo.service.js';
-import { loadStoredSimulation, storeSimulation } from '../../utils/dojoSimulationStorage.js';
+import { loadStoredSimulation, remainingSeconds, storeSimulation } from '../../utils/dojoSimulationStorage.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import DZButton from '../utils/DZButton.vue';
 import Loading from '../utils/Loading.vue';
@@ -60,21 +60,26 @@ export default defineComponent({
 	},
 	async mounted() {
 		const stored = loadStoredSimulation(this.profileId);
-		if (stored) this.show(stored);
-		else await this.next();
+		if (stored) {
+			this.show(stored);
+			this.startWait(stored.readyAt ?? 0);
+		} else await this.next();
 	},
 	beforeUnmount() {
 		clearInterval(this.timer);
 	},
 	methods: {
 		async next() {
+			if (this.loading || this.waitSeconds > 0) return;
+			const profileId = this.profileId;
 			// The current animation is closed before the next one is built: two at once leave the new one loading.
 			this.fight = undefined;
 			this.loading = true;
 			this.busy = false;
 			this.empty = false;
 			try {
-				const { fight, busy } = await DojoService.getSimulation(this.profileId);
+				const { fight, busy } = await DojoService.getSimulation(profileId);
+				if (this.$route.params.userId !== profileId) return;
 				if (!fight) {
 					this.fight = undefined;
 					this.busy = busy === true;
@@ -91,11 +96,12 @@ export default defineComponent({
 			}
 		},
 		/** The server gives a new simulation at most this often; the button waits as long. */
-		startWait() {
+		startWait(readyAt = Date.now() + DOJO_SIMULATION_COOLDOWN_MS) {
 			clearInterval(this.timer);
-			this.waitSeconds = Math.ceil(DOJO_SIMULATION_COOLDOWN_MS / 1000);
+			this.waitSeconds = remainingSeconds(readyAt);
+			if (!this.waitSeconds) return;
 			this.timer = setInterval(() => {
-				this.waitSeconds--;
+				this.waitSeconds = remainingSeconds(readyAt);
 				if (this.waitSeconds <= 0) clearInterval(this.timer);
 			}, 1000);
 		},
