@@ -177,11 +177,15 @@
 						{{ $t('notifications.clearAll') }}
 					</button>
 				</div>
-				<div class="notification" v-for="notification in nStore.notifications" :key="notification.id">
+				<div class="notification" :class="{ announcement: notification.type === 'newsPublished' || notification.type === 'sofiaEther' }" v-for="notification in nStore.notifications" :key="notification.id">
 					<div class="element">
-						<span v-html="formatText(formatNotificationText(notification))"></span>
+						<span v-if="notification.type === 'newsPublished' || notification.type === 'sofiaEther'">{{ formatNotificationText(notification) }}</span>
+						<span v-else v-html="formatText(formatNotificationText(notification))"></span>
 					</div>
 					<div class="element notification-actions">
+						<button v-if="notification.type === 'newsPublished'" type="button" class="go" @click="openNewsNotification(notification)">
+							{{ $t('notifications.goNews') }}
+						</button>
 						<a
 							v-if="isForumTopicReplyNotification(notification)"
 							class="go"
@@ -368,6 +372,8 @@ export default defineComponent({
 			return translated;
 		},
 		formatNotificationText(notification: NotificationItem): string {
+			if (notification.type === 'newsPublished') return this.$t('notifications.newsPublished');
+			if (notification.type === 'sofiaEther') return this.$t('notifications.sofiaEther');
 			if (notification.type === 'forumTopicReply') {
 				const content = this.getForumTopicReplyContent(notification);
 				return this.$t('notifications.forumTopicReply', {
@@ -516,6 +522,12 @@ export default defineComponent({
 				topicTitle: String(content.topicTitle ?? ''),
 				authorName: String(content.authorName ?? '')
 			};
+		},
+		async openNewsNotification(notification: NotificationItem): Promise<void> {
+			await this.$router.push({ name: 'NewsPage' });
+			if (this.$router.currentRoute.value.name !== 'NewsPage') return;
+			this.menuCalled = false;
+			await this.cleanNotif(notification.id);
 		},
 		async openForumNotification(notification: NotificationItem): Promise<void> {
 			const content = this.getForumTopicReplyContent(notification);
@@ -747,6 +759,18 @@ export default defineComponent({
 		}
 	}
 	.notification {
+		&.announcement {
+			flex-wrap: wrap;
+			.element {
+				max-width: 100%;
+				overflow-wrap: anywhere;
+			}
+			.notification-actions {
+				margin-left: auto;
+				gap: 6px;
+				flex-wrap: wrap;
+			}
+		}
 		transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
 		justify-content: space-between;
 		gap: 5px;

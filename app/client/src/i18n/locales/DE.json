@@ -330,6 +330,9 @@
 	},
 	"notifications": {
 		"title": "Notifications",
+		"newsPublished": "Hallo, Meister! Es gibt Neuigkeiten in DinoLegado. Unter „Neuigkeiten“ erfährst du, was sich im Spiel ändert.",
+		"goNews": "Öffnen",
+		"sofiaEther": "Meister! In Caushemesh geht ein Gerücht um… Sofía soll deinen Dinos ab Stufe 50 helfen können, ihre Grenzen zu überwinden und Stufe 60 zu erreichen. Sie kennt auch das Geheimnis des Äthers, der einen neuen Fertigkeitsbaum freischaltet. Wähle mit Bedacht: Nach dem Ätherbad kann dein Dino keine alten Fertigkeiten mehr erlernen. Besuche Sofía!",
 		"newClanJoinRequest": "Le joueur {name} a demandé à rejoindre le clan.",
 		"newReward": "Vous avez reçu une récompense : {rewards}",
 		"xmasReward": "Fin de l'évènement, Joyeux Noël !<br><br>{rewards}",

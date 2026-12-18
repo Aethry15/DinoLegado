@@ -331,6 +331,9 @@
 	"notifications": {
 		"title": "Notificaciones",
 		"clearAll": "Ver todo",
+		"newsPublished": "¡Buenas, Maestro! Hay novedades en DinoLegado. Visita la sección de Noticias para descubrir qué cambia en el juego.",
+		"goNews": "Ir",
+		"sofiaEther": "¡Maestro! Corre un rumor por Caushemesh… Dicen que Sofía puede ayudar a tus Dinos de nivel 50 a superar sus límites y alcanzar el nivel 60. También conoce el secreto del éter, que abre un nuevo árbol de competencias. Elige con cuidado: al aceptar el baño de éter, dejarás de aprender las antiguas. ¡Ve a verla!",
 		"newClanJoinRequest": "El jugador {name} ha solicitado unirse al clan.",
 		"newReward": "Has recibido una recompensa: {rewards}",
 		"xmasReward": "¡Fin del evento, Feliz Navidad!<br><br>{rewards}",

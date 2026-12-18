@@ -331,6 +331,9 @@
 	"notifications": {
 		"title": "Notifications",
 		"clearAll": "Tout voir",
+		"newsPublished": "Bonjour, Maître ! Du nouveau sur DinoLegado ! Consulte les actualités pour découvrir ce qui change dans le jeu.",
+		"goNews": "Voir",
+		"sofiaEther": "Maître ! Une rumeur court à Caushemesh… Sofía pourrait aider tes Dinos de niveau 50 à dépasser leurs limites et à atteindre le niveau 60. Elle connaît aussi le secret de l’éther, qui ouvre un nouvel arbre de compétences. Réfléchis bien : après le bain d’éther, ton Dino ne pourra plus apprendre les anciennes compétences. Va la voir !",
 		"newClanJoinRequest": "Le joueur {name} a demandé à rejoindre le clan.",
 		"newReward": "Vous avez reçu une récompense : {rewards}",
 		"xmasReward": "Fin de l'évènement, Joyeux Noël !<br><br>{rewards}",
