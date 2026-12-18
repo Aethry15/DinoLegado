@@ -1,4 +1,4 @@
-import { DOJO_SIMULATION_TEAM_SIZE } from '@dinorpg/core/models/dojo/constants.js';
+import { DOJO_SIMULATION_COOLDOWN_MS, DOJO_SIMULATION_TEAM_SIZE } from '@dinorpg/core/models/dojo/constants.js';
 import type { DojoFightResume } from '@dinorpg/core/models/dojo/dojoFightResume.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
@@ -39,7 +39,7 @@ export function pickSimulationTeams(dinozIds: number[], random: () => number = M
 
 /** One new simulation per viewer every 5 s, and 15 per 10 s for the whole server. */
 const throttle = createSimulationThrottle<DojoFightResume | null>({
-	cooldownMs: 5_000,
+	cooldownMs: DOJO_SIMULATION_COOLDOWN_MS,
 	windowMs: 10_000,
 	maxPerWindow: 15
 });
