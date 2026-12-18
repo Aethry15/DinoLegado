@@ -4739,7 +4739,9 @@ const checkAfterAttackEffects = (
 
 	// Burn opponent if fighter has Skill.GRIFFES_INFERNALES and landed a hit with an assault that was not dodged
 	if (isCloseCombat && !isDodged && hasSkill(attacker, Skill.GRIFFES_INFERNALES)) {
-		const damage = target.stats.base[ElementType.FIRE];
+		// La quemadura usa el Fuego de quien quema (el Quetzu), no el del quemado: con el Fuego del
+		// objetivo, quien no tenía Fuego quedaba con llamas negras pero sin perder vida cada turno.
+		const damage = Math.max(1, attacker.stats.base[ElementType.FIRE]);
 
 		target.burnedBy = {
 			id: attacker.id,
