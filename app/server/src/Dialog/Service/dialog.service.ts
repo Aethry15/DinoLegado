@@ -17,7 +17,7 @@ import { prisma } from '../../prisma.js';
 import { applyMbeginActionTx, canOfferMbeginTx } from '../../Scenario/Service/mbeginProgress.service.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
-import { buildDialogContext, getScenarioProgress } from '../Controller/dialog.context.js';
+import { buildDialogContext, getScenarioProgress, isMorgAftermath } from '../Controller/dialog.context.js';
 import { applyDialogPhaseEffects } from '../Controller/dialog.effects.js';
 import { getDialogById, getDialogs } from '../Controller/dialog.registry.js';
 import {
@@ -194,7 +194,8 @@ export async function assertDialogAvailability(
 	dialog: RuntimeDialog,
 	userId: string,
 	dinozId: number,
-	now?: Date
+	now?: Date,
+	opening = false
 ) {
 	const dinoz = await tx.dinoz.findUnique({ where: { id: dinozId }, select: { state: true } });
 	if (dinoz?.state === DinozState.clinic) {
@@ -209,6 +210,10 @@ export async function assertDialogAvailability(
 		dialog,
 		now
 	});
+	if (isMorgAftermath(context)) {
+		if (!opening || context.dinoz.placeId !== dialog.place) throw new ExpectedError('dialogNotAvailable');
+		return getDialogPhase(dialog, 'fight_win');
+	}
 	if (
 		(dialog.cond && !checkDialogCondition(dialog.cond, context)) ||
 		(isMonislGuardDialog(dialog.id) && !(await canUseMonislGuard(tx, context))) ||
@@ -309,7 +314,15 @@ export async function startDialog(params: OpenDialogParams): Promise<DialogPhase
 		if (isMonislResearchDialog(dialog.id)) return interactWithMonislResearch(tx, dialog, params);
 		if (isMonislWarDialog(dialog.id)) return interactWithMonislWarDialog(tx, dialog, params);
 		if (isMonislPeaceDialog(dialog.id)) return interactWithMonislPeaceDialog(tx, dialog, params);
-		await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now);
+		const resume = await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now, true);
+		if (resume) {
+			return enterDialogPhase(tx, dialog, resume, params.userId, params.dinozId, {
+				applySpecials: false,
+				applyEffects: false,
+				advanceTalkMission: false,
+				now: params.now
+			});
+		}
 		const phase = getDialogPhase(dialog, dialog.first);
 		return enterDialogPhase(tx, dialog, phase, params.userId, params.dinozId, { now: params.now });
 	});

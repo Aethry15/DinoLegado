@@ -9,7 +9,7 @@ import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { buildDialogContext } from '../../Dialog/Controller/dialog.context.js';
+import { buildDialogContext, isMorgAftermath } from '../../Dialog/Controller/dialog.context.js';
 import { applyDialogPhaseEffects } from '../../Dialog/Controller/dialog.effects.js';
 import { getDialogById } from '../../Dialog/Controller/dialog.registry.js';
 import {
@@ -143,7 +143,7 @@ export async function processDialogFightUnlocked(
 	if (context.dinoz.placeId !== dialog.place) {
 		throw new ExpectedError(`Dialog "${dialog.id}" is not available at this place`);
 	}
-	if (dialog.cond && !checkDialogCondition(dialog.cond, context)) {
+	if (isMorgAftermath(context) || (dialog.cond && !checkDialogCondition(dialog.cond, context))) {
 		throw new ExpectedError(`Dialog "${dialog.id}" is not available`);
 	}
 	const { monsters, allies, rewardStatusKey } = extractDialogFightData(phase);

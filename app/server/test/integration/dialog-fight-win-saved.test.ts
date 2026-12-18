@@ -62,6 +62,31 @@ describe('tras ganar un combate de conversación, el avance ya está guardado', 
 	});
 });
 
+it('reopens the saved Morg ambush after the fight, even with another Dino, until Mandragore is available', async () => {
+	const { id: userId } = await createTestUser({ withTutorial: false });
+	const placeId = PlaceEnum.REPAIRE_DU_VENERABLE;
+	const first = await createTestDinoz({ userId, placeId });
+	const other = await createTestDinoz({ userId, placeId });
+	const ids = { userId, dinozId: first.id, dialogId: 'nimbao_vener_morg' };
+	const where = { scenarioKey_userId: { userId, scenarioKey: 'nimbao' } };
+	await prisma.userScenario.create({ data: { userId, scenarioKey: 'nimbao', progression: 12 } });
+	expect((await startDialog(ids)).phaseId).toBe('begin');
+	await prisma.userScenario.update({ where, data: { progression: 13 } });
+	expect((await startDialog(ids)).phaseId).toBe('fight_win');
+	await expect(selectDialogLink({ ...ids, phaseId: 'morg', linkId: 'fight' })).rejects.toMatchObject({
+		code: 'dialogNotAvailable'
+	});
+	const next = { ...ids, dinozId: other.id };
+	let phase = await startDialog(next);
+	expect(phase.phaseId).toBe('fight_win');
+	for (const linkId of ['haha', 'aide', 'grr', 'fin']) {
+		phase = await selectDialogLink({ ...next, phaseId: phase.phaseId, linkId });
+		expect(phase.actions.startFight).toBeUndefined();
+	}
+	expect((await prisma.userScenario.findUniqueOrThrow({ where })).progression).toBe(14);
+	await expect(startDialog(ids)).rejects.toMatchObject({ code: 'dialogNotAvailable' });
+});
+
 async function rewardId(key: string): Promise<number> {
 	const { rewardIdByKey } = await import('@dinorpg/core/models/rewards/rewardsKeyMap.js');
 	const id = rewardIdByKey[key as keyof typeof rewardIdByKey];

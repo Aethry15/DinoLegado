@@ -4803,6 +4803,7 @@
 				"goMarket": "Go to Dinotown’s Market Square and talk to the cousin.",
 				"talkMarket": "Talk to the cousin at Market Square.",
 				"waitMarket": "Wait and check back with the cousin at Market Square.",
+				"takeReturnBriefcase": "Take the briefcase from the cousin.",
 				"returnPort": "Return to Monster Port with the briefcase.",
 				"handBack": "Hand the briefcase back to the Shady Man.",
 				"enterSewers": "Enter the sewers of Monster Port."

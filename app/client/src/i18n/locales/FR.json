@@ -4937,6 +4937,7 @@
 				"goMarket": "Va à la Place du Marché de Dinoville et parle au cousin.",
 				"talkMarket": "Parle au cousin à la Place du Marché.",
 				"waitMarket": "Attends et reviens voir le cousin à la Place du Marché.",
+				"takeReturnBriefcase": "Récupère la mallette que te tend le cousin.",
 				"returnPort": "Retourne au Port Monstreux avec la malette.",
 				"handBack": "Remets la mallette à l'Homme Louche.",
 				"enterSewers": "Entre dans les égouts du Port Monstreux."
