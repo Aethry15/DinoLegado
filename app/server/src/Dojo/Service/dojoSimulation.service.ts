@@ -1,0 +1,70 @@
+import { DOJO_SIMULATION_TEAM_SIZE } from '@dinorpg/core/models/dojo/constants.js';
+import type { DojoFightResume } from '@dinorpg/core/models/dojo/dojoFightResume.js';
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
+import type { FastifyReply, FastifyRequest } from 'fastify';
+
+import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
+import { DOJO_CHALLENGE_RULES, FightRules } from '../../utils/fight/fight.mapper.js';
+import { availableDinozIds, getDojoFightPreparationRequest } from '../Controller/dojoFight.controller.js';
+import { dojoSimulationSchema } from '../Schema/dojo.schema.js';
+import { getDinozForDojoFight, toFighterRecaps } from './dojoTest.service.js';
+
+/** Every skill and status, but no equipment at all: no consumables, no magic or permanent objects. */
+export const DOJO_SIMULATION_RULES: FightRules = {
+	...DOJO_CHALLENGE_RULES,
+	enableStats: false,
+	canUseEquipment: false,
+	canUsePermanentEquipmentOnly: false
+};
+
+/** Picks two random teams from the player's fight-ready Dinoz: up to 3 vs 3, never two of the same Dinoz. */
+export function pickSimulationTeams(dinozIds: number[], random: () => number = Math.random): [number[], number[]] {
+	const pool = [...dinozIds];
+	for (let i = pool.length - 1; i > 0; i--) {
+		const j = Math.floor(random() * (i + 1));
+		[pool[i], pool[j]] = [pool[j], pool[i]];
+	}
+	const size = Math.min(DOJO_SIMULATION_TEAM_SIZE, Math.floor(pool.length / 2));
+	return [pool.slice(0, size), pool.slice(size, size * 2)];
+}
+
+/**
+ * A friendly fight between a player's own Dinoz, shown from their profile. Nothing is saved, paid or changed:
+ * each request (each page refresh) plays a new random match.
+ */
+export async function dojoSimulation(req: FastifyRequest, reply: FastifyReply) {
+	const { userId } = dojoSimulationSchema.parse(req.params);
+	const owner = await getDojoFightPreparationRequest(userId);
+	if (!owner) return reply.send({ fight: null });
+
+	const [leftIds, rightIds] = pickSimulationTeams(availableDinozIds(owner.dinoz));
+	if (leftIds.length === 0) return reply.send({ fight: null });
+
+	const [leftTeam, rightTeam] = await Promise.all([getDinozForDojoFight(leftIds), getDinozForDojoFight(rightIds)]);
+	[...leftTeam, ...rightTeam].forEach(d => {
+		d.life = d.maxLife;
+		d.items = [];
+	});
+
+	const result = calculateFightBetweenPlayers(
+		DOJO_SIMULATION_RULES,
+		leftTeam,
+		owner.cooker,
+		rightTeam,
+		owner.cooker,
+		PlaceEnum.DOJO
+	);
+	const player = { id: userId, name: owner.name };
+	const fight: DojoFightResume = {
+		id: result.seed,
+		fighters: toFighterRecaps(result),
+		history: result.steps,
+		result: result.outcome === FightOutcome.AttackerWin,
+		seed: result.seed,
+		leftPlayer: player,
+		rightPlayer: player,
+		place: PlaceEnum.DOJO
+	};
+	return reply.send({ fight });
+}

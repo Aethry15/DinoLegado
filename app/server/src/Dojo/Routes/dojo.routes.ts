@@ -4,6 +4,7 @@ import {
 	challengeFightSchema,
 	createMyTeamSchema,
 	dojoHistoryPageSchema,
+	dojoSimulationSchema,
 	dojoTournamentRequestSchema,
 	fightTestSchema,
 	sharedFightSchema,
@@ -18,6 +19,7 @@ import {
 	skipOpponent
 } from '../Service/dojoChallenge.service.js';
 import { getArchivedFight, getMyHistory, tournamentsHistory } from '../Service/dojoHistory.service.js';
+import { dojoSimulation } from '../Service/dojoSimulation.service.js';
 import { dojoTest } from '../Service/dojoTest.service.js';
 import {
 	createTournamentTeam,
@@ -53,6 +55,14 @@ export async function dojoRoutes(app: FastifyInstance) {
 			schema: { tags: ['Dojo'], body: fightTestSchema }
 		},
 		dojoTest
+	);
+	app.get(
+		'/simulation/:userId',
+		{
+			preHandler: app.authenticate,
+			schema: { tags: ['Dojo'], params: dojoSimulationSchema }
+		},
+		dojoSimulation
 	);
 	//History
 	app.get(

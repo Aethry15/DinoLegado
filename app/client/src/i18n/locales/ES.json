@@ -971,6 +971,11 @@
 				"poison": "Lástima, no lograste envenenar a tu adversario.",
 				"looseFight": "No lograste ganar el combate."
 			}
+		},
+		"simulation": {
+			"intro": "Combate de práctica entre Dinos de este jugador, elegidos al azar. Sin objetos: solo sus competencias.",
+			"notEnoughDinoz": "Este jugador necesita al menos 2 Dinos disponibles para combatir en el dojo.",
+			"again": "Otra simulación"
 		}
 	},
 	"manageDinoz": {
@@ -1747,7 +1752,9 @@
 			"active": "Activos",
 			"frozen": "Congelados",
 			"empty": "Ningún Dino coincide con los filtros."
-		}
+		},
+		"dojo": "Dojo:",
+		"goToDojo": "Ir al dojo"
 	},
 	"userCard": {
 		"title": "Ir al perfil DinoLegado de {user}"

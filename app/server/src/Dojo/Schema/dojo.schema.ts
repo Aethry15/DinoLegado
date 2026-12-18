@@ -32,6 +32,10 @@ export const dojoTournamentRequestSchema = z.object({
 	pool: z.coerce.number().int().min(0)
 });
 
+export const dojoSimulationSchema = z.object({
+	userId: z.string().uuid()
+});
+
 export const sharedFightSchema = z.object({
 	id: z.string().uuid()
 });
