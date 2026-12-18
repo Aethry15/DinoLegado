@@ -168,6 +168,16 @@ export function resolveFighterSize(fighter: FighterRecap) {
 	}
 }
 
+// The arena is 400 x 300. Random starting positions can crop these two oversized bosses.
+// Use the renderer's normalized scale and keep the supreme form larger than the transmuted one.
+function monsterPlacement(fighter: FighterRecap) {
+	if (fighter.type === FighterType.BOSS && !fighter.attacker && !fighter.costume) {
+		if (fighter.name === 'grizo2') return { scale: 0.64, x: 300, y: 200 };
+		if (fighter.name === 'grizo3') return { scale: 0.36, x: 320, y: 200 };
+	}
+	return { scale: resolveFighterSize(fighter) };
+}
+
 function hasDinozIndicator(fighter: FighterRecap): boolean {
 	const displayValue = fighter.display ?? fighter.name;
 	return typeof displayValue === 'string' && displayValue.startsWith(DINOZ_PREFIX);
@@ -596,7 +606,7 @@ export function transpileFight(
 									? myFighter.name
 									: resolveMonsterName(myFighter.name, t),
 							side: legacyCaptureSides.get(myFighter.id) ?? myFighter.attacker,
-							scale: resolveFighterSize(myFighter),
+							...monsterPlacement(myFighter),
 							fid: myFighter.id,
 							gfx: resolveFighterDisplay(myFighter),
 							entrance: myFighter.entrance ?? EntranceEffect.RUN // Default to RUN for post-display arrival
