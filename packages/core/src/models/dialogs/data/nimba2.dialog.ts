@@ -1133,7 +1133,7 @@ export const nimba2GrizorgHurtDialog = defineDialog({
 	phases: phases('grizorgHurt', [
 		['begin', ['lucet']],
 		['lucet', ['fight'], { name: `${NAMES}.mandragore`, pnj: MANDRA('serieuxbla', '8') }],
-		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizo3'], friends: [] }] }],
+		['fight', [], { text: '', special: [{ type: 'fightGroup', monsters: ['grizo3'], friends: ['mandra', 'lucet'] }] }],
 		['fight_win', [], { ...FAST, textId: 'battu', effects: [scenario(50)] }]
 	]),
 	links: links('grizorgHurt', [['lucet'], ['fight', 'fight', undefined, 'battu']])
