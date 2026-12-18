@@ -5507,10 +5507,10 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 		// Execute/apply environment
 		// TODO check the others if they need to be re-applied
 		if (fightData.environment.type === Skill.FEU_DE_ST_ELME) {
-			// Take 5% HP for LIGHTNING_STRUCK fighters
+			// Each LIGHTNING_STRUCK fighter loses 5% of its own HP (not the caster, once per struck fighter).
 			getFighters(fightData).forEach(f => {
-				if (hasStatus(f, FightStatus.LIGHTNING_STRUCK)) {
-					loseHp(fightData, attacker, Math.ceil(attacker.hp * 0.05), LifeEffect.Skull);
+				if (hasStatus(f, FightStatus.LIGHTNING_STRUCK) && f.hp > 0) {
+					loseHp(fightData, f, Math.ceil(f.hp * 0.05), LifeEffect.Skull);
 				}
 			});
 		}
