@@ -961,6 +961,9 @@
 				"poison": "Too bad, you failed to poison your opponent.",
 				"looseFight": "You failed to win the fight."
 			}
+		},
+		"simulation": {
+			"notEnoughDinoz": "This player needs at least 2 available Dinoz to fight in the dojo."
 		}
 	},
 	"manageDinoz": {
@@ -1731,7 +1734,9 @@
 			"active": "Active",
 			"frozen": "Frozen",
 			"empty": "No Dinoz matches the filters."
-		}
+		},
+		"dojo": "Dojo:",
+		"goToDojo": "Go to the dojo"
 	},
 	"userCard": {
 		"title": "Go to {user}'s DinoRPG profile"

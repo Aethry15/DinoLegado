@@ -950,6 +950,9 @@
 				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
 				"looseFight": "Vous n'avez pas réussi à gagner le combat."
 			}
+		},
+		"simulation": {
+			"notEnoughDinoz": "Dieser Spieler braucht mindestens 2 verfügbare Dinoz für einen Dojo-Kampf."
 		}
 	},
 	"manageDinoz": {
@@ -1641,7 +1644,9 @@
 			"active": "Actifs",
 			"frozen": "Congelés",
 			"empty": "Aucun Dinoz ne correspond aux filtres."
-		}
+		},
+		"dojo": "Dojo:",
+		"goToDojo": "Zum Dojo"
 	},
 	"userCard": {
 		"title": "Aller sur le profil DinoRPG de {user}"

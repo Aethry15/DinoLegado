@@ -12,7 +12,6 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { DOJO_FIGHT_FRIENDS_DINOZ_COST } from '@dinorpg/core/models/dojo/constants.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -22,6 +21,7 @@ import { itemList } from '@dinorpg/core/models/items/itemList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
 import { prisma } from '../../prisma.js';
 import { removeMoneyTx } from '../../User/Controller/money.controller.js';
@@ -132,6 +132,27 @@ export async function dojoTest(req: FastifyRequest, reply: FastifyReply) {
 	return reply.send({ fight: fightArchive, stats: fightResult.stats });
 }
 
+/** The fighters as a replay needs them (what the fight archive stores). */
+export function toFighterRecaps(fight: FightProcessResult): FighterRecap[] {
+	return fight.fighters.map(f => {
+		return {
+			id: f.id,
+			type: f.type,
+			name: f.name,
+			display: f.display,
+			attacker: f.attacker,
+			maxHp: f.maxHp,
+			startingHp: f.startingHp,
+			energy: f.energy,
+			maxEnergy: f.maxEnergy,
+			energyRecovery: f.energyRecovery,
+			dark: f.dark,
+			size: f.size,
+			entrance: f.entrance
+		};
+	});
+}
+
 export async function archiveFight(
 	fight: FightProcessResult,
 	winner: boolean,
@@ -142,25 +163,7 @@ export async function archiveFight(
 	const UserSelect = { select: { id: true, name: true } };
 	const archive = await prisma.fightArchive.create({
 		data: {
-			fighters: JSON.stringify(
-				fight.fighters.map(f => {
-					return {
-						id: f.id,
-						type: f.type,
-						name: f.name,
-						display: f.display,
-						attacker: f.attacker,
-						maxHp: f.maxHp,
-						startingHp: f.startingHp,
-						energy: f.energy,
-						maxEnergy: f.maxEnergy,
-						energyRecovery: f.energyRecovery,
-						dark: f.dark,
-						size: f.size,
-						entrance: f.entrance
-					};
-				})
-			),
+			fighters: JSON.stringify(toFighterRecaps(fight)),
 			steps: JSON.stringify(fight.steps),
 			seed: fight.seed,
 			result: winner,
