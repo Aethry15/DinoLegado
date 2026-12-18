@@ -972,7 +972,6 @@
 			}
 		},
 		"simulation": {
-			"intro": "Combat d'entraînement entre des Dinoz de ce joueur, tirés au hasard. Sans objets : seulement leurs compétences.",
 			"notEnoughDinoz": "Ce joueur a besoin d'au moins 2 Dinoz disponibles pour combattre au dojo."
 		}
 	},

@@ -952,7 +952,6 @@
 			}
 		},
 		"simulation": {
-			"intro": "Übungskampf zwischen zufällig gewählten Dinoz dieses Spielers. Ohne Gegenstände: nur ihre Fähigkeiten.",
 			"notEnoughDinoz": "Dieser Spieler braucht mindestens 2 verfügbare Dinoz für einen Dojo-Kampf."
 		}
 	},

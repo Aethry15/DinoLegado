@@ -2,8 +2,6 @@
 <template>
 	<div id="dojoSimulation">
 		<TitleHeader :title="$t('pageTitle.dojo')" />
-		<p class="intro">{{ $t('dojo.simulation.intro') }}</p>
-		<FightHeader v-if="fight" :leftPlayer="player" :rightPlayer="player" />
 		<div v-if="fight" class="content">
 			<Suspense :key="round">
 				<FullFightAnimation :fight="fight" />
@@ -20,26 +18,22 @@ import { defineAsyncComponent, defineComponent, toRaw } from 'vue';
 import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
-import type { UserToolTip } from '@dinorpg/core/models/user/userToolTip.js';
 import { resolveFightingPlace, transpileFight } from '../../fight/transpileFight.js';
 import { DojoService } from '../../services/dojo.service.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import Loading from '../utils/Loading.vue';
 import TitleHeader from '../utils/TitleHeader.vue';
-import FightHeader from '../fight/FightHeader.vue';
 
 export default defineComponent({
 	name: 'DojoSimulation',
 	components: {
 		TitleHeader,
-		FightHeader,
 		Loading,
 		FullFightAnimation: defineAsyncComponent(() => import('../fight/FightAnimation.vue'))
 	},
 	data() {
 		return {
 			fight: undefined as undefined | preFightLoader,
-			player: null as null | UserToolTip,
 			empty: false,
 			round: 0
 		};
@@ -67,7 +61,6 @@ export default defineComponent({
 					true
 				);
 				if (!history) return;
-				this.player = fight.leftPlayer;
 				this.round++;
 				this.fight = {
 					...resolveFightingPlace(fight.place, fight.background),
