@@ -171,7 +171,8 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 			ingredients(Ingredient.FEUILLES_DE_PELINAE, 5),
 			ingredients(Ingredient.BOLET_PHALISK_BLANC, 5, `skill(${skillKey(Skill.OEIL_DE_LYNX)})`),
 			ingredients(Ingredient.ORCHIDEE_FANTASQUE, 2, `skill(${skillKey(Skill.OEIL_DE_LYNX)})`),
-			ingredients(Ingredient.SPORE_ETHERAL, 5, `skill(${skillKey(Skill.OEIL_DE_LYNX)})+random(4)`)
+			// DinoLegado: half of the grids hold spores (the original gave 1 in 4).
+			ingredients(Ingredient.SPORE_ETHERAL, 5, `skill(${skillKey(Skill.OEIL_DE_LYNX)})+random(2)`)
 		]
 	},
 	[GatherType.CUEILLE4]: {

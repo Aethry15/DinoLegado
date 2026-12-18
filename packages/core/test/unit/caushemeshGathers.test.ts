@@ -15,6 +15,14 @@ describe('Caushemesh gathers', () => {
 		expect(placeListv2[place].gathers).toEqual([gather]);
 	});
 
+	it('half of the Ethereal Well grids hold ethereal spores', () => {
+		const spores = gatherListV2[GatherType.CUEILLE3].found.find(
+			f => f.reward.kind === 'ingredient' && f.reward.keys.includes('spore_etheral')
+		);
+		expect(spores?.condition).toContain('random(2)');
+		expect(spores?.count).toBe(5);
+	});
+
 	it('giant hunters find radioactive rock on Demon Skull Island', () => {
 		const rock = gatherListV2[GatherType.HUNT].found.find(
 			f => f.reward.kind === 'ingredient' && f.reward.keys.includes('roche_radio_active')
