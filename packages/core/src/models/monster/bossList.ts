@@ -1031,7 +1031,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.SERPETHER,
 		boss: true,
 		name: 'serpe',
-		level: 75,
+		// DinoLegado: bajado para que 3 Dinos de nivel 40 lo venzan la mayoría de las veces
+		// (antes nivel 75, 1000 PV, +60 ataque, +110 defensa).
+		level: 55,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1039,10 +1041,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 60,
-		bonus_defense: 110,
+		bonus_attack: 50,
+		bonus_defense: 50,
 		resilience: 0,
-		hp: 1000,
+		hp: 750,
 		xp: 500,
 		odds: 100,
 		noMove: true,
@@ -1629,7 +1631,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.BEHEMOTIN,
 		boss: true,
 		name: 'behemu',
-		level: 75,
+		// DinoLegado: bajado para que 3 Dinos de nivel 40 lo venzan la mayoría de las veces
+		// (antes nivel 75, 1000 PV, +90 ataque, +100 defensa).
+		level: 55,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1637,10 +1641,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 90,
-		bonus_defense: 100,
+		bonus_attack: 55,
+		bonus_defense: 60,
 		resilience: 0,
-		hp: 1000,
+		hp: 800,
 		xp: 500,
 		odds: 100,
 		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
@@ -1652,7 +1656,9 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.DWARF_ARCHELION,
 		boss: true,
 		name: 'arcadu',
-		level: 75,
+		// DinoLegado: bajado para que 3 Dinos de nivel 40 lo venzan la mayoría de las veces
+		// (antes nivel 75, 1000 PV, +80 ataque, +120 defensa).
+		level: 55,
 		elements: {
 			fire: 0,
 			wood: 0,
@@ -1660,10 +1666,10 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 80,
-		bonus_defense: 120,
+		bonus_attack: 55,
+		bonus_defense: 60,
 		resilience: 0,
-		hp: 1000,
+		hp: 800,
 		xp: 500,
 		odds: 100,
 		skills: [Skill.CELERITE, Skill.SOURCE_DE_VIE, Skill.COUP_DOUBLE],
