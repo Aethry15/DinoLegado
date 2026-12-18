@@ -1,5 +1,6 @@
 <template>
 	<section class="beta-admission" :class="{ 'official-admission': official }">
+		<p v-if="remaining" class="retry-wait" role="timer">{{ t('betaAdmission.retryWait', { time: countdown }) }}</p>
 		<p v-if="message" role="status">{{ t(message) }}</p>
 		<div
 			v-if="
@@ -71,7 +72,7 @@
 					<RouterLink :to="{ name: 'RulesPage' }" target="_blank">{{ GAME_RULES_VERSION }}</RouterLink>
 				</label>
 			</fieldset>
-			<button type="submit" :disabled="busy || (!official && needsChallenge && !challenge)">
+			<button type="submit" :disabled="busy || remaining > 0 || (!official && needsChallenge && !challenge)">
 				{{ t('betaAdmission.request') }}
 			</button>
 		</form>
@@ -89,7 +90,7 @@
 				<input v-model="acceptRules" type="checkbox" required /> {{ t('gameRules.registration.link') }}
 				<RouterLink :to="{ name: 'RulesPage' }" target="_blank" rel="noopener">{{ GAME_RULES_VERSION }}</RouterLink>
 			</label>
-			<button type="submit" :disabled="busy || (needsChallenge && !challenge)">
+			<button type="submit" :disabled="busy || remaining > 0 || (needsChallenge && !challenge)">
 				{{ t('betaAdmission.request') }}
 			</button>
 			<button type="button" :disabled="busy" @click="step = 'documents'">{{ t('common.back') }}</button>
@@ -111,7 +112,12 @@
 				/>
 			</label>
 			<button type="submit" :disabled="busy">{{ t('betaAdmission.confirm') }}</button>
-			<button v-if="handle" type="button" :disabled="busy || (needsChallenge && !challenge)" @click="reissue">
+			<button
+				v-if="handle"
+				type="button"
+				:disabled="busy || remaining > 0 || (needsChallenge && !challenge)"
+				@click="reissue"
+			>
 				{{ t('betaAdmission.reissue') }}
 			</button>
 			<button v-if="official" type="button" :disabled="busy" @click="leaveCodeStep">
@@ -123,7 +129,7 @@
 
 <script setup lang="ts">
 import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { type ProofOfWorkChallenge, solveProofOfWork } from '../../utils/proofOfWorkSolver.js';
@@ -252,6 +258,28 @@ function resetChallenge() {
 	if (!official && widget) turnstile()?.reset(widget);
 }
 
+class AdmissionError extends Error {}
+const remaining = ref(0);
+const countdown = computed(() =>
+	[Math.floor(remaining.value / 60), remaining.value % 60].map(n => String(n).padStart(2, '0')).join(':')
+);
+let timer: number | undefined;
+function stopTimer() {
+	window.clearInterval(timer);
+	remaining.value = 0;
+}
+onUnmounted(stopTimer);
+
+function startTimer(seconds: number) {
+	stopTimer();
+	const deadline = Date.now() + seconds * 1000;
+	remaining.value = seconds;
+	timer = window.setInterval(() => {
+		remaining.value = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+		if (!remaining.value) stopTimer();
+	}, 1000);
+}
+
 async function json<T>(route: string, body?: object): Promise<T> {
 	const response = await fetch('/api/admission' + route, {
 		method: body ? 'POST' : 'GET',
@@ -260,7 +288,20 @@ async function json<T>(route: string, body?: object): Promise<T> {
 		headers: body ? { 'Content-Type': 'application/json' } : undefined,
 		body: body ? JSON.stringify(body) : undefined
 	});
-	if (!response.ok) throw new Error('admission unavailable');
+	if (!response.ok) {
+		if (route === '/request' || route === '/reissue') {
+			if (response.status === 429) {
+				const seconds = Number(response.headers.get('Retry-After') || (await response.json()).retryAfter);
+				if (Number.isSafeInteger(seconds) && seconds > 0) {
+					startTimer(seconds);
+					throw new AdmissionError('');
+				}
+			}
+			if (response.status === 400) throw new AdmissionError('betaAdmission.invalidForm');
+		}
+		if (route === '/confirm' && response.status === 403) throw new AdmissionError('betaAdmission.invalidCode');
+		throw new Error('admission unavailable');
+	}
 	return response.json();
 }
 
@@ -321,9 +362,10 @@ async function run(action: () => Promise<void>) {
 	if (busy.value) return;
 	busy.value = true;
 	try {
+		message.value = '';
 		await action();
-	} catch {
-		message.value = 'betaAdmission.unavailable';
+	} catch (error) {
+		message.value = error instanceof AdmissionError ? error.message : 'betaAdmission.unavailable';
 	} finally {
 		password.value = '';
 		code.value = '';
@@ -332,6 +374,8 @@ async function run(action: () => Promise<void>) {
 }
 
 function continueRegistration() {
+	if (remaining.value) return;
+	message.value = '';
 	if (official) {
 		if (acceptPrivacy.value) step.value = 'requirements';
 		return;
@@ -340,6 +384,7 @@ function continueRegistration() {
 }
 
 function request() {
+	if (remaining.value) return;
 	const current = docs.value;
 	if (
 		!current ||
@@ -387,6 +432,7 @@ function request() {
 }
 
 function reissue() {
+	if (remaining.value) return;
 	if (needsChallenge.value && !challenge.value) return;
 	return run(async () => {
 		await json('/reissue', {
@@ -402,6 +448,7 @@ function confirm() {
 		await json('/confirm', shortCode.value ? { handle: handle.value, code: code.value } : { token: code.value });
 		if (shortCode.value) savePendingHandle('');
 		handle.value = '';
+		stopTimer();
 		step.value = 'done';
 		message.value = 'betaAdmission.confirmed';
 	});
@@ -414,6 +461,13 @@ watch(locale, () => {
 </script>
 
 <style scoped>
+.retry-wait {
+	padding: 0.65rem;
+	border: 1px solid currentColor;
+	border-radius: 0.4rem;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
 .beta-admission form,
 .beta-admission fieldset {
 	display: grid;

@@ -112,6 +112,22 @@ describe('official registration email codes', () => {
 		await Promise.all(apps.map(instance => instance.close()));
 	});
 
+	it('returns the shared cooldown without invalidating the last code', async () => {
+		const { handle, name, getCode } = await request();
+		const resend = () => send(replica, '/reissue', { handle, challenge: 'synthetic-challenge' });
+		for (let i = 0; i < 4; i++) expect((await resend()).statusCode).toBe(202);
+		const code = getCode();
+		const changed = await send(app, '/request', { ...requestForm(name), email: 'changed@example.test', codeLength: 6 });
+		for (const response of [changed, await resend()]) {
+			expect(response.statusCode).toBe(429);
+			const seconds = Number(response.headers['retry-after']);
+			expect(seconds).toBeGreaterThan(0);
+			expect(seconds).toBeLessThanOrEqual(60);
+			expect(response.json()).toEqual({ code: 'admissionWait', retryAfter: seconds });
+		}
+		expect((await send(app, '/confirm', { handle, code })).statusCode).toBe(200);
+	});
+
 	it('advertises six digits in all four languages and retains the Turnstile gate', async () => {
 		for (const language of admissionLanguages) {
 			const docs = await send(app, '/documents?language=' + language);
