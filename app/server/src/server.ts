@@ -4,6 +4,7 @@ import { GAME_LOG_MAINTENANCE_JOB_KEY } from '@dinorpg/core/models/gamelog/const
 import { MARKET_EXPIRATION_JOB_KEY } from '@dinorpg/core/models/market/constants.js';
 import { UserRole } from '@dinorpg/core/models/user/userRole.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
+import compress from '@fastify/compress';
 import fCookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import fjwt from '@fastify/jwt';
@@ -30,6 +31,7 @@ import { clanRoutes } from './Clan/Routes/clan.routes.js';
 import { clanBattleRoutes } from './Clan/Routes/clanBattle.routes.js';
 import { CLAN_BATTLE_JOB_KEY, settleDueClanBattles } from './Clan/Service/clanBattle.service.js';
 import { advanceClanChampionships } from './Clan/Service/clanChampionship.service.js';
+import { compressionOptions } from './config/compression.js';
 import { loadConfig } from './config/config.js';
 import { ACCESS_TOKEN_COOKIE } from './config/cookie.js';
 import gameConfig from './config/game.config.js';
@@ -199,6 +201,10 @@ async function buildServer(options: BuildServerOptions = {}) {
 		methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
 		allowedHeaders: ['Content-Type', 'Authorization']
 	});
+	//-------------------------------------------------------
+	// Response compression
+	//-------------------------------------------------------
+	await server.register(compress, compressionOptions);
 	//-------------------------------------------------------
 	// Rate limiting
 	//-------------------------------------------------------
