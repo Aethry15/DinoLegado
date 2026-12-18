@@ -4,9 +4,10 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import { DinozState } from '../../../../prisma/client.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
 import { DOJO_CHALLENGE_RULES, FightRules } from '../../utils/fight/fight.mapper.js';
-import { availableDinozIds, getDojoFightPreparationRequest } from '../Controller/dojoFight.controller.js';
+import { getDojoFightPreparationRequest } from '../Controller/dojoFight.controller.js';
 import { dojoSimulationSchema } from '../Schema/dojo.schema.js';
 import { getDinozForDojoFight, toFighterRecaps } from './dojoTest.service.js';
 
@@ -17,6 +18,11 @@ export const DOJO_SIMULATION_RULES: FightRules = {
 	canUseEquipment: false,
 	canUsePermanentEquipmentOnly: false
 };
+
+/** Frozen Dinoz may fight in the simulation too; sacrificed ones never do. */
+export function simulationDinozIds(dinoz: { id: number; state: DinozState | null }[]): number[] {
+	return dinoz.filter(d => d.state !== DinozState.sacrificed).map(d => d.id);
+}
 
 /** Picks two random teams from the player's fight-ready Dinoz: up to 3 vs 3, never two of the same Dinoz. */
 export function pickSimulationTeams(dinozIds: number[], random: () => number = Math.random): [number[], number[]] {
@@ -38,7 +44,7 @@ export async function dojoSimulation(req: FastifyRequest, reply: FastifyReply) {
 	const owner = await getDojoFightPreparationRequest(userId);
 	if (!owner) return reply.send({ fight: null });
 
-	const [leftIds, rightIds] = pickSimulationTeams(availableDinozIds(owner.dinoz));
+	const [leftIds, rightIds] = pickSimulationTeams(simulationDinozIds(owner.dinoz));
 	if (leftIds.length === 0) return reply.send({ fight: null });
 
 	const [leftTeam, rightTeam] = await Promise.all([getDinozForDojoFight(leftIds), getDinozForDojoFight(rightIds)]);
