@@ -13,6 +13,7 @@ beforeAll(async () => {
 	await app.register(compress, compressionOptions);
 	app.get('/big', async () => big);
 	app.get('/small', async () => ({ ok: true }));
+	app.post('/echo', async request => request.body);
 	await app.ready();
 });
 afterAll(() => app.close());
@@ -42,5 +43,14 @@ describe('API response compression', () => {
 		const res = await app.inject({ method: 'GET', url: '/small', headers: { 'accept-encoding': 'br, gzip' } });
 		expect(res.headers['content-encoding']).toBeUndefined();
 		expect(res.json()).toEqual({ ok: true });
+	});
+	it('preserves incoming payloads without enabling request decompression', async () => {
+		const res = await app.inject({
+			method: 'POST',
+			url: '/echo',
+			headers: { 'content-type': 'application/json', 'content-encoding': 'gzip' },
+			payload: JSON.stringify({ original: true })
+		});
+		expect(res.json()).toEqual({ original: true });
 	});
 });

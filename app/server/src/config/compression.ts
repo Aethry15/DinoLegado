@@ -8,7 +8,8 @@ import type { FastifyCompressOptions } from '@fastify/compress';
  * part of the CPU, so the server does not slow down to save bandwidth.
  */
 export const compressionOptions: FastifyCompressOptions = {
-	global: true,
+	globalCompression: true,
+	globalDecompression: false,
 	threshold: 1024,
 	encodings: ['br', 'gzip'],
 	brotliOptions: { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } }
