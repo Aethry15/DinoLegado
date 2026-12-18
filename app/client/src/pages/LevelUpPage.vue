@@ -221,7 +221,13 @@
 					</tbody>
 				</table>
 			</div>
-			<SkillTree v-if="userStore.canAccessSkillsPage" :type="availableSkills.element" :dinoz-skills="dinoz?.skills" />
+			<SkillTree
+				v-if="userStore.canAccessSkillsPage"
+				:type="availableSkills.element"
+				:tree-type="availableSkills.treeType"
+				:dinoz-skills="dinoz?.skills"
+				:offered-skills="availableSkills.learnableSkills"
+			/>
 		</div>
 	</div>
 </template>

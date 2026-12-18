@@ -331,6 +331,7 @@
 	"notifications": {
 		"title": "Notifications",
 		"clearAll": "View all",
+		"refreshRequired": "You have a new notification. Refresh the page to read it before pressing OK.",
 		"newsPublished": "Greetings, Master! There’s news in DinoLegado. Visit the News section to see what’s changing in the game.",
 		"goNews": "Go",
 		"sofiaEther": "Master! Rumour has it that Sofía in Caushemesh can help your level 50 Dinos break their limits and reach level 60. She also knows the secret of ether, which unlocks a new skill tree. Choose carefully: after the ether bath, your Dino can no longer learn skills from the old tree. Go and see her!",

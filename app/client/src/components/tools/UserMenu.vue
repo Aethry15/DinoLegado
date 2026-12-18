@@ -483,7 +483,7 @@ export default defineComponent({
 				}
 				return this.$t('notifications.elementalMasterSphere', { sphere: '' });
 			}
-			return '';
+			return this.$t('notifications.refreshRequired');
 		},
 		parseContent(content: any) {
 			if (typeof content !== 'string') return content;

@@ -12,9 +12,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import { ElementType } from '../enums/ElementType.js';
+import type { SkillTreeType } from '../enums/SkillTreeType.js';
 import { SkillType } from '../enums/SkillType.js';
 
 export interface DinozSkillOwnAndUnlockable {
+	treeType: SkillTreeType;
 	learnableSkills: { skillId: number; type: SkillType; element: ElementType[] }[];
 	unlockableSkills: { skillId: number; element: ElementType[] }[];
 	element: number;

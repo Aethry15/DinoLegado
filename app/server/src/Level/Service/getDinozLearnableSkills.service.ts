@@ -7,7 +7,7 @@ import { FastifyRequest } from 'fastify';
 
 import { Dinoz, DinozItems, DinozSkills, DinozSkillsUnlockable, DinozStatus, User } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
-import { getLearnableSkills, getUnlockableSkills } from '../../utils/dinoz/level.mapper.js';
+import { getLearnableSkills, getTreeType, getUnlockableSkills } from '../../utils/dinoz/level.mapper.js';
 
 export function getDinozLearnableSkills(
 	req: FastifyRequest,
@@ -75,6 +75,7 @@ export function getDinozLearnableSkills(
 	const learnableElement = tryNumber === 1 ? dinoz.nextUpElementId : dinoz.nextUpAltElementId;
 
 	return {
+		treeType: getTreeType(dinoz.status),
 		learnableSkills: getLearnableSkills(dinoz, learnableElement),
 		unlockableSkills: getUnlockableSkills(dinoz, learnableElement),
 		canRelaunch: hasCubeOrPdc,
