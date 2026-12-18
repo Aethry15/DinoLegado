@@ -8,6 +8,7 @@
 				<template #fallback> <Loading /> </template>
 			</Suspense>
 		</div>
+		<p v-else-if="busy" class="intro">{{ $t('dojo.simulation.busy') }}</p>
 		<p v-else-if="empty" class="intro">{{ $t('dojo.simulation.notEnoughDinoz') }}</p>
 		<Loading v-else />
 	</div>
@@ -35,6 +36,7 @@ export default defineComponent({
 		return {
 			fight: undefined as undefined | preFightLoader,
 			empty: false,
+			busy: false,
 			round: 0
 		};
 	},
@@ -45,10 +47,12 @@ export default defineComponent({
 		async simulate() {
 			this.fight = undefined;
 			this.empty = false;
+			this.busy = false;
 			try {
-				const { fight } = await DojoService.getSimulation(this.$route.params.userId.toString());
+				const { fight, busy } = await DojoService.getSimulation(this.$route.params.userId.toString());
 				if (!fight) {
-					this.empty = true;
+					this.busy = busy === true;
+					this.empty = !this.busy;
 					return;
 				}
 				const history = transpileFight(
