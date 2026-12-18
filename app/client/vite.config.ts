@@ -1,3 +1,4 @@
+import { dojoChampion } from './dojoChampion.ts';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, loadEnv } from 'vite';
 import VueDevTools from 'vite-plugin-vue-devtools';
@@ -8,7 +9,7 @@ const STATIC_DIR = 'public';
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd());
 	return {
-		plugins: [stripAnimationFonts(), vue(), VueDevTools()],
+		plugins: [dojoChampion(), stripAnimationFonts(), vue(), VueDevTools()],
 		publicDir: STATIC_DIR,
 		server: {
 			port: 8080,

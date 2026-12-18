@@ -6,6 +6,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState } from '../../../../prisma/client.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
+import { prisma } from '../../prisma.js';
 import { DOJO_CHALLENGE_RULES, FightRules } from '../../utils/fight/fight.mapper.js';
 import { getDojoFightPreparationRequest } from '../Controller/dojoFight.controller.js';
 import { dojoSimulationSchema } from '../Schema/dojo.schema.js';
@@ -50,7 +51,15 @@ async function simulate(userId: string): Promise<DojoFightResume | null> {
 	const [leftIds, rightIds] = pickSimulationTeams(simulationDinozIds(owner.dinoz));
 	if (leftIds.length === 0) return null;
 
-	const [leftTeam, rightTeam] = await Promise.all([getDinozForDojoFight(leftIds), getDinozForDojoFight(rightIds)]);
+	const [leftTeam, rightTeam, last] = await Promise.all([
+		getDinozForDojoFight(leftIds),
+		getDinozForDojoFight(rightIds),
+		prisma.dojoSettlement.findFirst({
+			where: { cancelled: false, completedAt: { not: null } },
+			orderBy: { completedAt: 'desc' },
+			select: { ranking: true }
+		})
+	]);
 	[...leftTeam, ...rightTeam].forEach(d => {
 		d.life = d.maxLife;
 		d.items = [];
@@ -73,7 +82,7 @@ async function simulate(userId: string): Promise<DojoFightResume | null> {
 		seed: result.seed,
 		leftPlayer: player,
 		rightPlayer: player,
-		place: PlaceEnum.DOJO
+		place: Array.isArray(last?.ranking) && last.ranking[0] === userId ? PlaceEnum.DOJO_WINNER : PlaceEnum.DOJO
 	};
 }
 
