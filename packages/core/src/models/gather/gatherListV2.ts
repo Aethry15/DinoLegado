@@ -278,7 +278,7 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 			ingredients(
 				Ingredient.ROCHE_RADIO_ACTIVE,
 				1,
-				`skill(${skillKey(Skill.CHASSEUR_DE_GEANT)})+pos(${placeKey(PlaceEnum.NOWHERE)})`
+				`skill(${skillKey(Skill.CHASSEUR_DE_GEANT)})+pos(${placeKey(PlaceEnum.CCRANE)})`
 			)
 		]
 	},

@@ -1487,6 +1487,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.CPORTE,
 		name: 'cporte',
 		map: MapZone.ALL,
+		gathers: [GatherType.SEEK],
 		activeKey: 'caush',
 		moves: [{ target: PlaceEnum.CACROP }, { target: PlaceEnum.GOTOST, condition: 'scenario(caush,17+)' }],
 		background: 'cporte'
@@ -1519,6 +1520,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.CPUITS,
 		name: 'cpuits',
 		map: MapZone.ALL,
+		gathers: [GatherType.CUEILLE3],
 		activeKey: 'caush',
 		moves: [{ target: PlaceEnum.CGRAV, condition: 'caushrock(1)|admin()' }],
 		background: 'cpuits'
@@ -1537,6 +1539,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.CCRANE,
 		name: 'ccrane',
 		map: MapZone.ALL,
+		gathers: [GatherType.HUNT],
 		activeKey: 'caush',
 		moves: [{ target: PlaceEnum.CTECNO }, { target: PlaceEnum.CEXTRA }],
 		background: 'ccrane'
@@ -1546,6 +1549,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.CEXTRA,
 		name: 'cextra',
 		map: MapZone.ALL,
+		gathers: [GatherType.ENERGY1],
 		activeKey: 'caush',
 		moves: [{ target: PlaceEnum.CCRANE }],
 		background: 'cextra'
