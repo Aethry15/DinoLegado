@@ -341,7 +341,7 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 					return false;
 				}
 			}
-			if (pending.consumedAt) return Boolean(pending.receipt);
+			if (pending.consumedAt) return official ? Boolean(pending.receipt?.userId) : Boolean(pending.receipt);
 			const admitted = await countAdmitted(tx, campaignId);
 			if (
 				!campaign.open ||
@@ -359,11 +359,22 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 				return false;
 			const invitationId = policy.invitationKey && (await openBetaInvitationForRequest(tx, pending.id, campaign.id));
 			if (policy.invitationKey && !invitationId) return false;
+			// The verified address may have changed after admission.
+			if (
+				official &&
+				(await tx.accountIdentity.findFirst({
+					where: { verifiedEmail: { equals: pending.email, mode: 'insensitive' } },
+					select: { userId: true }
+				}))
+			)
+				return false;
 			if (
 				(policy.allowedEmail || policy.invitationKey || gatedPublic) &&
 				(await tx.betaAdmissionReceipt.findFirst({
 					where: {
 						campaignId: campaign.id,
+						// Deletion nulls userId. Keep the historical seat and beta invitation rules intact.
+						...(official ? { userId: { not: null } } : {}),
 						request: {
 							OR: [{ identityHash: pending.identityHash }, { email: { equals: pending.email, mode: 'insensitive' } }]
 						}
