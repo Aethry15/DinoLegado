@@ -1,4 +1,4 @@
-<!-- A random fight between a player's own Dinoz (up to 3 vs 3), opened from their profile. Reloading the page plays a new match. -->
+<!-- A random fight between a player's own Dinoz (up to 3 vs 3), opened from their profile. Reloading the page shows the same match; the button asks for a new one. -->
 <template>
 	<div id="dojoSimulation">
 		<TitleHeader :title="$t('pageTitle.dojo')" />
@@ -11,17 +11,26 @@
 		<p v-else-if="busy" class="intro">{{ $t('dojo.simulation.busy') }}</p>
 		<p v-else-if="empty" class="intro">{{ $t('dojo.simulation.notEnoughDinoz') }}</p>
 		<Loading v-else />
+		<div class="actions">
+			<DZButton :disabled="loading || waitSeconds > 0" @click="next()">
+				{{ $t('dojo.simulation.next') }}<template v-if="waitSeconds > 0"> ({{ waitSeconds }})</template>
+			</DZButton>
+		</div>
 	</div>
 </template>
 
 <script lang="ts">
 import { defineAsyncComponent, defineComponent, toRaw } from 'vue';
+import type { DojoFightResume } from '@dinorpg/core/models/dojo/dojoFightResume.js';
+import { DOJO_SIMULATION_COOLDOWN_MS } from '@dinorpg/core/models/dojo/constants.js';
 import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
 import { resolveFightingPlace, transpileFight } from '../../fight/transpileFight.js';
 import { DojoService } from '../../services/dojo.service.js';
+import { loadStoredSimulation, storeSimulation } from '../../utils/dojoSimulationStorage.js';
 import { errorHandler } from '../../utils/errorHandler.js';
+import DZButton from '../utils/DZButton.vue';
 import Loading from '../utils/Loading.vue';
 import TitleHeader from '../utils/TitleHeader.vue';
 
@@ -30,6 +39,7 @@ export default defineComponent({
 	components: {
 		TitleHeader,
 		Loading,
+		DZButton,
 		FullFightAnimation: defineAsyncComponent(() => import('../fight/FightAnimation.vue'))
 	},
 	data() {
@@ -37,42 +47,74 @@ export default defineComponent({
 			fight: undefined as undefined | preFightLoader,
 			empty: false,
 			busy: false,
+			loading: false,
+			waitSeconds: 0,
+			timer: undefined as undefined | ReturnType<typeof setInterval>,
 			round: 0
 		};
 	},
+	computed: {
+		profileId(): string {
+			return this.$route.params.userId.toString();
+		}
+	},
 	async mounted() {
-		await this.simulate();
+		const stored = loadStoredSimulation(this.profileId);
+		if (stored) this.show(stored);
+		else await this.next();
+	},
+	beforeUnmount() {
+		clearInterval(this.timer);
 	},
 	methods: {
-		async simulate() {
+		async next() {
+			// The current animation is closed before the next one is built: two at once leave the new one loading.
 			this.fight = undefined;
-			this.empty = false;
+			this.loading = true;
 			this.busy = false;
+			this.empty = false;
 			try {
-				const { fight, busy } = await DojoService.getSimulation(this.$route.params.userId.toString());
+				const { fight, busy } = await DojoService.getSimulation(this.profileId);
 				if (!fight) {
+					this.fight = undefined;
 					this.busy = busy === true;
 					this.empty = !this.busy;
 					return;
 				}
-				const history = transpileFight(
-					structuredClone(toRaw(fight.fighters as FighterRecap[])),
-					fight.history as FightStep[],
-					this.$t,
-					fight.result,
-					undefined,
-					undefined,
-					true
-				);
-				if (!history) return;
-				this.round++;
-				this.fight = {
-					...resolveFightingPlace(fight.place, fight.background),
-					history: history.filter(step => step != undefined)
-				};
+				storeSimulation(this.profileId, fight);
+				this.show(fight);
+				this.startWait();
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
+			} finally {
+				this.loading = false;
 			}
+		},
+		/** The server gives a new simulation at most this often; the button waits as long. */
+		startWait() {
+			clearInterval(this.timer);
+			this.waitSeconds = Math.ceil(DOJO_SIMULATION_COOLDOWN_MS / 1000);
+			this.timer = setInterval(() => {
+				this.waitSeconds--;
+				if (this.waitSeconds <= 0) clearInterval(this.timer);
+			}, 1000);
+		},
+		show(fight: DojoFightResume) {
+			const history = transpileFight(
+				structuredClone(toRaw(fight.fighters as FighterRecap[])),
+				fight.history as FightStep[],
+				this.$t,
+				fight.result,
+				undefined,
+				undefined,
+				true
+			);
+			if (!history) return;
+			this.round++;
+			this.fight = {
+				...resolveFightingPlace(fight.place, fight.background),
+				history: history.filter(step => step != undefined)
+			};
 		}
 	}
 });
@@ -86,7 +128,8 @@ export default defineComponent({
 	text-align: center;
 	margin: 6px 0;
 }
-.content {
+.content,
+.actions {
 	display: flex;
 	justify-content: center;
 	margin-top: 6px;
