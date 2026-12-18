@@ -261,7 +261,8 @@ export type transpiled =
 			action: DinoAction.SKILL;
 			skill: SkillVisualEffect;
 			details: {
-				fid: number;
+				/** Optional only for scene-wide effects such as environments (ENV), which belong to no fighter. */
+				fid?: number;
 				targets?: {
 					id: number;
 					life?: number | null;
