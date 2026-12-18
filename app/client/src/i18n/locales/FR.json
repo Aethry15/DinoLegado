@@ -972,7 +972,8 @@
 			}
 		},
 		"simulation": {
-			"notEnoughDinoz": "Ce joueur a besoin d'au moins 2 Dinoz disponibles pour combattre au dojo."
+			"notEnoughDinoz": "Ce joueur a besoin d'au moins 2 Dinoz disponibles pour combattre au dojo.",
+			"busy": "Le dojo est occupé. Attends quelques secondes et recharge la page."
 		}
 	},
 	"manageDinoz": {

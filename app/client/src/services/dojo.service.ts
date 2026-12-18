@@ -35,7 +35,7 @@ export const DojoService = {
 		});
 	},
 
-	async getSimulation(userId: string): Promise<{ fight: DojoFightResume | null }> {
+	async getSimulation(userId: string): Promise<{ fight: DojoFightResume | null; busy?: boolean }> {
 		return api.get(`/dojo/simulation/${userId}`);
 	},
 

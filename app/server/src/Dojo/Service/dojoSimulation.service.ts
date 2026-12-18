@@ -9,6 +9,7 @@ import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.
 import { DOJO_CHALLENGE_RULES, FightRules } from '../../utils/fight/fight.mapper.js';
 import { getDojoFightPreparationRequest } from '../Controller/dojoFight.controller.js';
 import { dojoSimulationSchema } from '../Schema/dojo.schema.js';
+import { createSimulationThrottle } from './dojoSimulationThrottle.js';
 import { getDinozForDojoFight, toFighterRecaps } from './dojoTest.service.js';
 
 /** Every skill and status, but no equipment at all: no consumables, no magic or permanent objects. */
@@ -35,17 +36,19 @@ export function pickSimulationTeams(dinozIds: number[], random: () => number = M
 	return [pool.slice(0, size), pool.slice(size, size * 2)];
 }
 
-/**
- * A friendly fight between a player's own Dinoz, shown from their profile. Nothing is saved, paid or changed:
- * each request (each page refresh) plays a new random match.
- */
-export async function dojoSimulation(req: FastifyRequest, reply: FastifyReply) {
-	const { userId } = dojoSimulationSchema.parse(req.params);
+/** One new simulation per viewer every 5 s, and 15 per 10 s for the whole server. */
+const throttle = createSimulationThrottle<DojoFightResume | null>({
+	cooldownMs: 5_000,
+	windowMs: 10_000,
+	maxPerWindow: 15
+});
+
+async function simulate(userId: string): Promise<DojoFightResume | null> {
 	const owner = await getDojoFightPreparationRequest(userId);
-	if (!owner) return reply.send({ fight: null });
+	if (!owner) return null;
 
 	const [leftIds, rightIds] = pickSimulationTeams(simulationDinozIds(owner.dinoz));
-	if (leftIds.length === 0) return reply.send({ fight: null });
+	if (leftIds.length === 0) return null;
 
 	const [leftTeam, rightTeam] = await Promise.all([getDinozForDojoFight(leftIds), getDinozForDojoFight(rightIds)]);
 	[...leftTeam, ...rightTeam].forEach(d => {
@@ -62,7 +65,7 @@ export async function dojoSimulation(req: FastifyRequest, reply: FastifyReply) {
 		PlaceEnum.DOJO
 	);
 	const player = { id: userId, name: owner.name };
-	const fight: DojoFightResume = {
+	return {
 		id: result.seed,
 		fighters: toFighterRecaps(result),
 		history: result.steps,
@@ -72,5 +75,15 @@ export async function dojoSimulation(req: FastifyRequest, reply: FastifyReply) {
 		rightPlayer: player,
 		place: PlaceEnum.DOJO
 	};
-	return reply.send({ fight });
+}
+
+/**
+ * A friendly fight between a player's own Dinoz, shown from their profile. Nothing is saved, paid or changed:
+ * a page refresh plays a new random match, within the limits of the throttle above (`busy` when it says no).
+ */
+export async function dojoSimulation(req: FastifyRequest, reply: FastifyReply) {
+	const { userId } = dojoSimulationSchema.parse(req.params);
+	const pending = throttle.run(req.user.id, userId, () => simulate(userId));
+	if (!pending) return reply.send({ fight: null, busy: true });
+	return reply.send({ fight: await pending });
 }
