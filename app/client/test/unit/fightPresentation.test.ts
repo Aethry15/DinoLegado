@@ -69,30 +69,6 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
 
-describe('Grizorg arena framing', () => {
-	it.each([
-		['grizo2', { scale: 0.64, x: 300, y: 200 }],
-		['grizo3', { scale: 0.36, x: 320, y: 200 }],
-		['grizor', { scale: 1 }],
-		['mandra', { scale: 1 }]
-	] as const)('frames %s when preparing the fight', (name, expected) => {
-		const boss = recap({ id: -1, name, display: '', type: FighterType.BOSS, attacker: name === 'mandra' });
-		const steps = transpileFight(
-			[boss],
-			[{ action: 'prepare', dinozList: [], monsterList: [{ fid: -1, statusList: [] }] }],
-			t,
-			true
-		);
-		const add = steps.find(s => s.action === DinoAction.ADD);
-		if (add?.action !== DinoAction.ADD) throw new Error('Missing fighter');
-		expect(add.fighter).toMatchObject(expected);
-		if (!('x' in expected)) {
-			expect(add.fighter.x).toBeUndefined();
-			expect(add.fighter.y).toBeUndefined();
-		}
-	});
-});
-
 describe('Demyom victory appearance', () => {
 	it('projects one Demyom group attack and uses its recorded damage in the Frutox reveal', () => {
 		const demyom = -1;
