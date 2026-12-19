@@ -1008,7 +1008,7 @@
 			},
 			"items": {
 				"enabled": "Los objetos están activados",
-				"disabled": "les objets sont désactivés"
+				"disabled": "Los objetos están desactivados"
 			}
 		},
 		"event": {
