@@ -257,6 +257,30 @@ describe('getAvailableActions - follower actions ordering', () => {
 			gameConfig.world.activeFeatures = old;
 		}
 	});
+	it('shows a single Pepper action button when the leader is at the same step', async () => {
+		const { leader, user, follower } = missionParty();
+		const goal = pepperMissions[1].goals[3];
+		if (goal.type !== 'ACTION') throw Error();
+		leader.placeId = follower.placeId = goal.place;
+		follower.missions[0].missionKey = 'mcapt2';
+		follower.missions[0].progression = 3;
+		leader.missions = [{ ...follower.missions[0], id: 900, dinozId: leader.id }];
+		const old = gameConfig.world.activeFeatures;
+		try {
+			gameConfig.world.activeFeatures = [...old, 'monisl'];
+			const actions = await getAvailableActions(
+				leader,
+				user,
+				{},
+				{ itinerantPlaceId: PlaceEnum.NOWHERE, followableDinozCandidates: [] }
+			);
+			const buttons = actions.filter(a => a.label === goal.nameKey);
+			expect(buttons).toHaveLength(1);
+			expect(buttons[0].forDinoz).toBeUndefined();
+		} finally {
+			gameConfig.world.activeFeatures = old;
+		}
+	});
 	it('shows a single Pepper fight button when the leader is at the same step', async () => {
 		const { leader, user, follower } = missionParty();
 		const goal = pepperMissions[1].goals[2];
