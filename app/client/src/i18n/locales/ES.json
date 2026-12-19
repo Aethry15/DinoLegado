@@ -3153,6 +3153,7 @@
 			"cextra": "Complejo de Extracción",
 			"cpyra1": "Entrada de la Pirámide",
 			"cpyra2": "Interior de la Pirámide",
+			"gosomb": "Entrar en el Mundo Sombra",
 			"marche": "Plaza del Mercado",
 			"gogorg": "Volver a las Gargantas Profundas",
 			"sinto2": "Acercarse al Sifón"
@@ -9151,6 +9152,41 @@
 					"go": "¡De acuerdo, gracias!"
 				}
 			}
+		},
+		"gulom": {
+			"name": "Gulom",
+			"dialog": {
+				"chutes": {
+					"begin": "Un hombre extraño y demacrado mira a su alrededor. Se oculta bajo el follaje del árbol más grande, como si se resguardara de los rayos del sol. Su mirada es inexpresiva y, aunque tiene los ojos abiertos, le cuesta distinguirte.",
+					"hello": "Eeeehhh.... Hoooolaaa... Perdón, no me encuentro muy bien, tanto sol, no lo soporto... ¡Aquí siempre hace sol...! Sí, pero ten en cuenta que yo no soy de aquí, y cuando pasas demasiado tiempo en el Mundo Sombra, te desorientas rápidamente.",
+					"where": "Vosotros, los que vivís en la superficie, deberíais manteneros al margen de este problema, y sin duda es mejor que siga siendo así.",
+					"help": "Gracias, pero no quiero involucrar a inocentes en mis problemas... La situación podría descontrolarse por completo muy rápido, el equilibrio es muy delicado...",
+					"bye": "Te marchas, ¿qué podría estar esperando...?",
+					"dark": "¿Así que conoces el Mundo Sombra? Quizás seas la persona que estoy buscando... Perdí el rastro de mi compañero de viaje. Hace muchos años, mi maestro y yo partimos hacia las profundidades del Mundo Sombra para sellar ese mundo maligno para siempre. Nunca imaginamos que fuera tan inmenso, nos perdimos y al final lo perdí de vista. De eso hace ya más de diez años... Al fin encontré la salida de ese laberinto, pero por desgracia ya no puedo vivir en la superficie, pues mis ojos se han vuelto demasiado frágiles tras tanto tiempo adaptándose para ver en las sombras...",
+					"dreadful": "Tienes razón, no creo que pueda quedarme aquí mucho tiempo, necesito volver al Mundo Sombra. ¿Podrías darme un Elixir de Nimbao? Es el único remedio que hace efecto cuando has pasado tanto tiempo en el Mundo Sombra como yo.",
+					"noElixir": "Gulom empieza a darse la vuelta, parece realmente agotado, a punto de sufrir una insolación... ¡ponte a la sombra!",
+					"travel": "Gulom bebe el Elixir de un trago y sus ojos recuperan algo de brillo. «¡Gracias! Sígueme, conozco un paso bajo las cascadas...» Te sumerges tras él en el agua oscura, y al salir, la luz del sol ha desaparecido por completo."
+				},
+				"dark": {
+					"begin": "Aquí abajo Gulom parece otro: sus ojos ya no parpadean y se mueve entre la niebla con soltura. «Este lugar no perdona a los distraídos. Si quieres ayudarme a encontrar a mi maestro, hay mucho por hacer...»",
+					"orb": "«Has hecho mucho más de lo que nunca me atreví a pedirte. Toma, es un trozo del Orbe Oscuro que mi maestro llevaba consigo. Mientras lo tenga tu Dino, podrá entrar y salir del Mundo Sombra cuando quiera, sin necesidad de Elixir. Úsalo con prudencia...»\n\nTu Dino ha obtenido el **Trozo de Orbe Oscuro**.",
+					"leave": "«Ten cuidado ahí fuera. El Mundo Sombra no deja de cambiar...»"
+				}
+			},
+			"choice": {
+				"hello": "¿Señor? Hola... ¡No, estoy por aquí!",
+				"again": "Quiero volver al Mundo Sombra.",
+				"where": "¿De dónde vienes?",
+				"help": "¿Quizás pueda ayudarte?",
+				"bye": "Muy bien, entonces... Adiós.",
+				"dark": "¿Quieres hablar del Mundo Sombra?",
+				"dreadful": "¡La verdad es que tienes un aspecto terrible!",
+				"noElixir": "Lo siento, no tengo.",
+				"travel": "Toma, aquí tienes un Elixir de vida.",
+				"missions": "¿Cómo puedo ayudarte?",
+				"orb": "Ya he terminado todo lo que me pediste.",
+				"leave": "Hasta luego, Gulom."
+			}
 		}
 	},
 	"missions": {
@@ -11414,6 +11450,73 @@
 				},
 				"spore": {
 					"name": "Dar 5 × Espora etérea"
+				}
+			}
+		},
+		"gulom": {
+			"truci": {
+				"name": "Limpieza alrededor del campamento",
+				"begin": "Antes de buscar a mi maestro necesito un lugar seguro donde descansar. Los Pirhan-os merodean por el Remolino y al pie de la Torre Sombra, y unos Garouzore rondan el Portal. ¿Puedes despejar un poco la zona?",
+				"end": "¡Mucho mejor! Por fin podré cerrar los ojos un rato sin que nada me muerda. Gracias, amigo.",
+				"kill": {
+					"piraos": "Pirhan-os",
+					"garouz": "Garouzore"
+				}
+			},
+			"ouestu": {
+				"name": "Maestro, ¿dónde estás?",
+				"begin": "Mi maestro dejó señales en los lugares por los que pasó. Ven conmigo, vamos a buscarlas: primero en el Portal, después al pie de la Torre Sombra. Si las señales no mienten, nos llevarán a una isla que nadie se atreve a nombrar...",
+				"end": "Así que estuvo en la Isla de la Condena... Ya no me cabe duda: sigue en algún lugar de este mundo. Toma esto por tu ayuda.",
+				"portal": {
+					"name": "Hablar con Gulom",
+					"text": "«Mira estas marcas en la piedra: son las de mi maestro. Las grababa para no perderse. Siguen hacia el este, hacia la Torre...»"
+				},
+				"tower": {
+					"name": "Hablar con Gulom",
+					"text": "«Aquí la señal cambia de dirección... No subió a la Torre. Se fue hacia el sur, hacia la isla que siempre evitábamos. Hay un paso por el Remolino.»"
+				},
+				"island": {
+					"name": "Hablar con Gulom",
+					"text": "«La Isla de la Condena... Aquí terminan sus marcas. El aire pesa y se oyen lamentos. Volvamos al Remolino, necesito pensar.»"
+				}
+			},
+			"truci2": {
+				"name": "Lugar embrujado",
+				"begin": "Las almas en pena de la Isla de la Condena no me dejan examinar el lugar donde terminan las marcas de mi maestro. Mientras sigan ahí, no podré encontrar ninguna pista. ¿Te encargas de ellas?",
+				"end": "Gracias a ti la isla está tranquila, al menos por un tiempo. He podido mirar de cerca: mi maestro siguió hacia la Torre Sombra. Así que subió, después de todo...",
+				"kill": "Amenpenne"
+			},
+			"monte": {
+				"name": "Torre Sombra",
+				"begin": "Mi maestro subió a la Torre Sombra. Hay un camino que lleva al primer torreón, pero un guardián impide el paso a quien se acerque a la cima. Si llegas hasta allí, busca cualquier rastro de él.",
+				"end": "¡Este casco! Es el de mi maestro, lo reconocería en cualquier parte... Si lo dejó allí arriba, es que siguió aún más lejos. No me rendiré. Gracias, de verdad.",
+				"fight": {
+					"name": "Enfrentar al Guardián de la Cima",
+					"begin": "¡NADIE ALCANZA LA CIMA!",
+					"win": "El Guardián de la Cima se tambalea y se deja caer contra la muralla.",
+					"lost": "El Guardián de la Cima te obliga a retroceder. Tendrás que intentarlo de nuevo."
+				},
+				"guardian": {
+					"name": "Hablar con el Guardián de la Cima",
+					"text": "«Hace mucho tiempo... otro humano llegó hasta aquí. Se negó a retroceder, como tú. Siguió subiendo y dejó atrás lo que llevaba en la cabeza. Nadie ha vuelto a verlo.»"
+				},
+				"helmet": {
+					"name": "Recoger el casco",
+					"text": "Entre las piedras del torreón encuentras un viejo casco abollado, cubierto de polvo. Lleva grabadas las mismas marcas que viste en el Portal. Lo guardas para llevárselo a Gulom."
+				}
+			},
+			"lumi": {
+				"name": "La luuuuuz",
+				"begin": "Esta oscuridad me está consumiendo y mi maestro tampoco podrá volver si no ve el camino. Necesito encender tres faros: al pie de la Torre Sombra, en el Portal y en la Isla de la Condena. Una Energía Fuego en cada lugar bastará.",
+				"end": "¡Mira! ¡Las tres luces brillan en la oscuridad! Si mi maestro sigue con vida, las verá y sabrá volver. Has hecho más de lo que podía esperar... Habla conmigo antes de irte, tengo algo para ti.",
+				"tower": {
+					"name": "Encender el faro de la Torre Sombra"
+				},
+				"portal": {
+					"name": "Encender el faro del Portal"
+				},
+				"island": {
+					"name": "Encender el faro de la Isla de la Condena"
 				}
 			}
 		}

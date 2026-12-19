@@ -1351,6 +1351,19 @@ export const placeList: Array<PlaceDisplayed> = [
 		yFactor: 2,
 		alias: 70
 	},
+	// Entrada al Mundo Sombra desde las Caídas Mutantes, en el abismo de la cascada (solo con el Orbe Oscuro).
+	{
+		placeId: 122,
+		name: 'gosomb',
+		posLeft: 55,
+		posTop: 50,
+		icon: PlaceIcon.DOOR,
+		map: MapZone.ILES,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 10,
+		alias: 103
+	},
 	{
 		placeId: 133,
 		name: 'gotoca',

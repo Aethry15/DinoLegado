@@ -1,0 +1,3 @@
+Gulom portrait - Motion Twin (DinoRPG)
+Source: DinoArchivos capture of the original DinoRPG portrait of Gulom (mgulom/00 gulom.PNG, 104 x 104 px; SHA-256 22535B02BEB234A3ADA48B3928BA845B0A12F243519F409E4A7960E9EA9A5773).
+Original game art: only the 2 px screenshot frame was cropped (100 x 100 px) and the result encoded to lossless WebP for the static portrait loader.

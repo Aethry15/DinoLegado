@@ -3040,6 +3040,7 @@
 			"cextra": "Förderanlage",
 			"cpyra1": "Eingang der Pyramide",
 			"cpyra2": "Im Inneren der Pyramide",
+			"gosomb": "Die Dunkle Welt betreten",
 			"marche": "Marktplatz",
 			"gogorg": "Zurück zu den tiefen Schluchten",
 			"sinto2": "Sich dem Siphon nähern",
@@ -8886,6 +8887,41 @@
 					"go": "Einverstanden, danke!"
 				}
 			}
+		},
+		"gulom": {
+			"name": "Gulom",
+			"dialog": {
+				"chutes": {
+					"begin": "Ein seltsamer, abgezehrter Mann schaut sich überall um. Er versteckt sich unter dem Laub des größten Baumes, als wollte er sich vor den Sonnenstrahlen schützen. Sein Blick ist ausdruckslos, und obwohl seine Augen offen sind, kann er dich kaum erkennen.",
+					"hello": "Ääähhh.... Haaalloooo... Entschuldige, mir geht es nicht gut, all dieser Sonnenschein, ich ertrage ihn nicht... Hier scheint immer die Sonne...! Ja, aber bedenke, dass ich nicht von hier bin, und wenn man zu viel Zeit in der Dunklen Welt verbringt, verliert man schnell die Orientierung.",
+					"where": "Ihr, die ihr an der Oberfläche lebt, solltet von diesem Problem verschont bleiben, und es ist zweifellos besser, wenn es so bleibt.",
+					"help": "Danke, aber ich will keine Unschuldigen in meine Probleme verwickeln... Die Lage könnte schnell völlig außer Kontrolle geraten, das Gleichgewicht ist so empfindlich...",
+					"bye": "Du gehst los, worauf wartet er wohl...?",
+					"dark": "Du kennst also die Dunkle Welt? Vielleicht bist du die Person, die ich suche... Ich habe meinen Reisegefährten aus den Augen verloren. Vor vielen Jahren sind mein Meister und ich in die Tiefen der Dunklen Welt aufgebrochen, um diese böse Welt für immer zu versiegeln. Wir hätten nie gedacht, dass sie so riesig ist, wir haben uns verirrt und am Ende habe ich ihn aus den Augen verloren. Das ist jetzt über zehn Jahre her... Endlich habe ich den Ausgang aus diesem Labyrinth gefunden, aber leider kann ich nicht mehr an der Oberfläche leben, denn meine Augen sind nach all der Zeit im Schatten zu empfindlich geworden...",
+					"dreadful": "Du hast recht, ich glaube nicht, dass ich lange hierbleiben kann, ich muss in die Dunkle Welt zurück. Könntest du mir ein Elixier aus Nimbao geben? Es ist das einzige Heilmittel, das wirkt, wenn man so lange in der Dunklen Welt war wie ich.",
+					"noElixir": "Gulom wendet sich ab, er wirkt wirklich erschöpft, kurz vor einem Sonnenstich... geh in den Schatten!",
+					"travel": "Gulom trinkt das Elixier in einem Zug und seine Augen bekommen etwas Glanz zurück. „Danke! Folge mir, ich kenne einen Durchgang unter den Wasserfällen...\" Du tauchst ihm hinterher ins dunkle Wasser, und als du wieder auftauchst, ist das Sonnenlicht ganz verschwunden."
+				},
+				"dark": {
+					"begin": "Hier unten wirkt Gulom wie ausgewechselt: Seine Augen blinzeln nicht mehr und er bewegt sich mühelos durch den Nebel. „Dieser Ort verzeiht keine Unachtsamkeit. Wenn du mir helfen willst, meinen Meister zu finden, gibt es viel zu tun...\"",
+					"orb": "„Du hast viel mehr getan, als ich je zu fragen gewagt hätte. Hier, das ist ein Stück der Dunklen Kugel, die mein Meister bei sich trug. Solange dein Dino es besitzt, kann er die Dunkle Welt betreten und verlassen, wann er will, ganz ohne Elixier. Setze es weise ein...\"\n\nDein Dino hat das **Stück der Dunklen Kugel** erhalten.",
+					"leave": "„Sei vorsichtig da draußen. Die Dunkle Welt verändert sich ständig...\""
+				}
+			},
+			"choice": {
+				"hello": "Herr? Hallo... Nein, ich bin hier drüben!",
+				"again": "Ich will zurück in die Dunkle Welt.",
+				"where": "Woher kommst du?",
+				"help": "Vielleicht kann ich dir helfen?",
+				"bye": "Na gut... Auf Wiedersehen.",
+				"dark": "Willst du über die Dunkle Welt sprechen?",
+				"dreadful": "Du siehst wirklich furchtbar aus!",
+				"noElixir": "Tut mir leid, ich habe keins.",
+				"travel": "Hier, nimm dieses Lebenselixier.",
+				"missions": "Wie kann ich dir helfen?",
+				"orb": "Ich habe alles erledigt, worum du mich gebeten hast.",
+				"leave": "Bis später, Gulom."
+			}
 		}
 	},
 	"missions": {
@@ -11148,6 +11184,73 @@
 				},
 				"spore": {
 					"name": "5 × Spore éthéral geben"
+				}
+			}
+		},
+		"gulom": {
+			"truci": {
+				"name": "Aufräumen rund ums Lager",
+				"begin": "Bevor ich meinen Meister suche, brauche ich einen sicheren Ort zum Ausruhen. Pirhan-os treiben sich am Strudel und am Fuß des Dunklen Turms herum, und ein paar Garouzores streifen um das Portal. Kannst du die Gegend etwas säubern?",
+				"end": "Viel besser! Endlich kann ich eine Weile die Augen schließen, ohne dass mich etwas beißt. Danke, Freund.",
+				"kill": {
+					"piraos": "Pirhan-os",
+					"garouz": "Garouzores"
+				}
+			},
+			"ouestu": {
+				"name": "Meister, wo bist du?",
+				"begin": "Mein Meister hat an den Orten, an denen er war, Zeichen hinterlassen. Komm mit, wir suchen sie: zuerst am Portal, dann am Fuß des Dunklen Turms. Wenn die Zeichen nicht lügen, führen sie uns zu einer Insel, die niemand zu nennen wagt...",
+				"end": "Er war also auf der Insel der Verdammten... Jetzt habe ich keinen Zweifel mehr: Er ist noch irgendwo in dieser Welt. Nimm das für deine Hilfe.",
+				"portal": {
+					"name": "Mit Gulom sprechen",
+					"text": "„Sieh dir diese Zeichen im Stein an: Sie stammen von meinem Meister. Er ritzte sie ein, um sich nicht zu verirren. Sie führen nach Osten, zum Turm...\""
+				},
+				"tower": {
+					"name": "Mit Gulom sprechen",
+					"text": "„Hier ändert das Zeichen die Richtung... Er ist nicht auf den Turm gestiegen. Er ist nach Süden gegangen, zu der Insel, die wir immer gemieden haben. Es gibt einen Weg über den Strudel.\""
+				},
+				"island": {
+					"name": "Mit Gulom sprechen",
+					"text": "„Die Insel der Verdammten... Hier enden seine Zeichen. Die Luft ist schwer und man hört Klagen. Gehen wir zurück zum Strudel, ich muss nachdenken.\""
+				}
+			},
+			"truci2": {
+				"name": "Verwunschener Ort",
+				"begin": "Die verlorenen Seelen der Insel der Verdammten lassen mich die Stelle nicht untersuchen, an der die Zeichen meines Meisters enden. Solange sie dort sind, finde ich keine Spur. Kümmerst du dich um sie?",
+				"end": "Dank dir ist die Insel ruhig, zumindest für eine Weile. Ich konnte genau hinsehen: Mein Meister ist weiter zum Dunklen Turm gegangen. Er ist also doch hinaufgestiegen...",
+				"kill": "Amenpennes"
+			},
+			"monte": {
+				"name": "Dunkler Turm",
+				"begin": "Mein Meister ist auf den Dunklen Turm gestiegen. Ein Weg führt zum ersten Türmchen, aber ein Wächter versperrt jedem den Weg, der sich dem Gipfel nähert. Wenn du dort ankommst, suche nach jeder Spur von ihm.",
+				"end": "Dieser Helm! Er gehört meinem Meister, ich würde ihn überall erkennen... Wenn er ihn dort oben gelassen hat, ist er noch weiter gegangen. Ich gebe nicht auf. Danke, wirklich.",
+				"fight": {
+					"name": "Den Gipfelwächter herausfordern",
+					"begin": "NIEMAND ERREICHT DEN GIPFEL!",
+					"win": "Der Gipfelwächter taumelt und sinkt gegen die Mauer.",
+					"lost": "Der Gipfelwächter drängt dich zurück. Du musst es noch einmal versuchen."
+				},
+				"guardian": {
+					"name": "Mit dem Gipfelwächter sprechen",
+					"text": "„Vor langer Zeit... kam schon einmal ein Mensch bis hierher. Er weigerte sich umzukehren, so wie du. Er stieg weiter hinauf und ließ zurück, was er auf dem Kopf trug. Niemand hat ihn je wiedergesehen.\""
+				},
+				"helmet": {
+					"name": "Den Helm aufheben",
+					"text": "Zwischen den Steinen des Türmchens findest du einen alten, verbeulten und verstaubten Helm. Er trägt dieselben Zeichen, die du am Portal gesehen hast. Du nimmst ihn mit, um ihn Gulom zu bringen."
+				}
+			},
+			"lumi": {
+				"name": "Lichhhht",
+				"begin": "Diese Dunkelheit zehrt an mir, und mein Meister kann nicht zurückkehren, wenn er den Weg nicht sieht. Ich muss drei Leuchtfeuer entzünden: am Fuß des Dunklen Turms, am Portal und auf der Insel der Verdammten. Eine Feuerenergie an jedem Ort genügt.",
+				"end": "Sieh nur! Die drei Lichter leuchten in der Dunkelheit! Wenn mein Meister noch lebt, wird er sie sehen und zurückfinden. Du hast mehr getan, als ich hoffen konnte... Sprich mit mir, bevor du gehst, ich habe etwas für dich.",
+				"tower": {
+					"name": "Das Leuchtfeuer am Dunklen Turm entzünden"
+				},
+				"portal": {
+					"name": "Das Leuchtfeuer am Portal entzünden"
+				},
+				"island": {
+					"name": "Das Leuchtfeuer auf der Insel der Verdammten entzünden"
 				}
 			}
 		}

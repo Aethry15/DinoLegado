@@ -9,6 +9,7 @@
 export const NPC_PORTRAIT_VERSIONS: Readonly<Record<string, string>> = Object.freeze({
 	antraxov: '2afdbaf3e3ba',
 	grotox: '080ec5bb361f',
+	gulom: '984c4a736aaa',
 	indiana: '397b27d28a36',
 	master: '9a4b8ff209a3',
 	mayinca: '60ac2cba9ec7',

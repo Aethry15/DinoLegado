@@ -75,7 +75,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'nimbao',
 				'nimba2',
 				'caush',
-				'invoc'
+				'invoc',
+				'gulom'
 			]
 		},
 		general: {
@@ -117,7 +118,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'nimbao',
 				'nimba2',
 				'caush',
-				'invoc'
+				'invoc',
+				'gulom'
 			]
 		},
 		general: {

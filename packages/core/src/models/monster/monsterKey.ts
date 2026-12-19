@@ -135,6 +135,7 @@ export const monsterKeys = [
 	// Búsqueda de Nimbao
 	'lucet',
 	'vener3',
+	'upgrd',
 	'morg',
 	// Monster Hunt
 	'marca2',

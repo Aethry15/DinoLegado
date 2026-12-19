@@ -433,6 +433,13 @@ export const shopListV2: Readonly<Record<string, ShopFiche>> = {
 				price: 5000,
 				type: ItemShopType.ITEM,
 				condition: c('mission(morgu)|mission(dorou)')
+			},
+			{
+				// El pasaje de Gulom al Mundo Sombra: un Elixir por viaje.
+				id: itemList[Item.ELIXIR_OF_LIFE].itemId,
+				price: 10000,
+				type: ItemShopType.ITEM,
+				condition: c('active(gulom)')
 			}
 		],
 		condition: c('scenario(nimbao,42+)')

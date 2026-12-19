@@ -3152,6 +3152,7 @@
 			"cextra": "Complexe d'extraction",
 			"cpyra1": "Entrée de la Pyramide",
 			"cpyra2": "Intérieur de la Pyramide",
+			"gosomb": "Entrer dans le Monde Sombre",
 			"marche": "Place du Marché",
 			"gogorg": "Retourner aux Gorges profondes",
 			"sinto2": "S'approcher du Syphon"
@@ -9146,6 +9147,41 @@
 					"go": "D'accord, merci !"
 				}
 			}
+		},
+		"gulom": {
+			"name": "Gulom",
+			"dialog": {
+				"chutes": {
+					"begin": "Un homme étrange et hagard regarde tout autour de lui. Il se cache sous le feuillage du plus grand arbre, comme pour s'abriter des rayons du soleil. Son regard est inexpressif et, bien que ses yeux soient ouverts, il a du mal à te distinguer.",
+					"hello": "Eeuuuuuuh.... Bonjoouuur... Pardon, je ne vais pas très bien, tout ce soleil, je ne le supporte pas... Il fait toujours beau ici... ! Oui, mais il faut dire que je ne suis pas d'ici, et quand on passe trop de temps dans le Monde Sombre, on est vite désorienté.",
+					"where": "Vous autres, qui vivez à la surface, devriez être épargnés par ce problème, et c'est sans doute mieux qu'il en reste ainsi.",
+					"help": "Merci, mais je ne veux pas mêler des innocents à mes problèmes... La situation pourrait vite devenir incontrôlable, l'équilibre est si fragile...",
+					"bye": "Tu t'en vas, qu'est-ce qu'il peut bien attendre... ?",
+					"dark": "Tu connais donc le Monde Sombre ? Tu es peut-être la personne que je cherche... J'ai perdu la trace de mon compagnon de voyage. Il y a de longues années, mon maître et moi sommes partis vers les profondeurs du Monde Sombre pour sceller ce monde maléfique à jamais. Nous n'avions jamais imaginé qu'il puisse être aussi immense, nous nous sommes perdus et j'ai fini par le perdre de vue. Cela fait maintenant plus de dix ans... J'ai enfin trouvé la sortie de ce labyrinthe, mais je ne peux malheureusement plus vivre à la surface, car mes yeux sont devenus trop fragiles après tout ce temps à s'habituer à voir dans l'ombre...",
+					"dreadful": "Tu as raison, je ne pense pas pouvoir rester ici bien longtemps, je dois retourner dans le Monde Sombre. Pourrais-tu me donner un élixir de Nimbao ? C'est le seul remède qui fasse effet quand on a passé autant de temps que moi dans le Monde Sombre.",
+					"noElixir": "Gulom commence à se détourner, il semble vraiment épuisé, au bord de l'insolation... mets-toi à l'ombre !",
+					"travel": "Gulom boit l'Élixir d'une traite et ses yeux retrouvent un peu d'éclat. « Merci ! Suis-moi, je connais un passage sous les chutes... » Tu plonges derrière lui dans l'eau sombre, et quand tu en ressors, la lumière du soleil a complètement disparu."
+				},
+				"dark": {
+					"begin": "Ici, Gulom semble être un autre homme : ses yeux ne clignent plus et il se déplace dans la brume avec aisance. « Cet endroit ne pardonne pas aux distraits. Si tu veux m'aider à retrouver mon maître, il y a beaucoup à faire... »",
+					"orb": "« Tu as fait bien plus que ce que j'osais te demander. Tiens, c'est un morceau de l'Orbe Sombre que portait mon maître. Tant que ton Dinoz le possède, il pourra entrer et sortir du Monde Sombre quand il le voudra, sans Élixir. Utilise-le avec prudence... »\n\nTon Dinoz a obtenu le **Morceau d'Orbe Sombre**.",
+					"leave": "« Sois prudent là-dehors. Le Monde Sombre ne cesse de changer... »"
+				}
+			},
+			"choice": {
+				"hello": "Monsieur ? Bonjour... Non, je suis par ici !",
+				"again": "Je veux retourner dans le Monde Sombre.",
+				"where": "D'où viens-tu ?",
+				"help": "Je peux peut-être t'aider ?",
+				"bye": "Très bien, alors... Au revoir.",
+				"dark": "Tu veux parler du Monde Sombre ?",
+				"dreadful": "C'est vrai que tu as une mine affreuse !",
+				"noElixir": "Désolé, je n'en ai pas.",
+				"travel": "Tiens, voici un Élixir de Vie.",
+				"missions": "Comment puis-je t'aider ?",
+				"orb": "J'ai fini tout ce que tu m'as demandé.",
+				"leave": "À plus tard, Gulom."
+			}
 		}
 	},
 	"missions": {
@@ -11409,6 +11445,73 @@
 				},
 				"spore": {
 					"name": "Donner 5 × Spore éthéral"
+				}
+			}
+		},
+		"gulom": {
+			"truci": {
+				"name": "Nettoyage autour du camp",
+				"begin": "Avant de chercher mon maître, j'ai besoin d'un endroit sûr pour me reposer. Des Pirhan-os rôdent autour du Remous et au pied de la Tour Sombre, et des Garouzores traînent près du Portail. Peux-tu faire un peu de ménage ?",
+				"end": "Beaucoup mieux ! Je vais enfin pouvoir fermer les yeux un moment sans que rien ne me morde. Merci, l'ami.",
+				"kill": {
+					"piraos": "Pirhan-os",
+					"garouz": "Garouzores"
+				}
+			},
+			"ouestu": {
+				"name": "Maître, où es-tu ?",
+				"begin": "Mon maître a laissé des signes dans les endroits où il est passé. Viens avec moi, allons les chercher : d'abord au Portail, puis au pied de la Tour Sombre. Si les signes ne mentent pas, ils nous mèneront à une île que personne n'ose nommer...",
+				"end": "Il est donc passé par l'Île des Damnés... Je n'ai plus de doute : il est toujours quelque part dans ce monde. Prends ceci pour ton aide.",
+				"portal": {
+					"name": "Parler à Gulom",
+					"text": "« Regarde ces marques sur la pierre : ce sont celles de mon maître. Il les gravait pour ne pas se perdre. Elles partent vers l'est, vers la Tour... »"
+				},
+				"tower": {
+					"name": "Parler à Gulom",
+					"text": "« Ici, le signe change de direction... Il n'est pas monté dans la Tour. Il est parti au sud, vers l'île que nous évitions toujours. Il y a un passage par le Remous. »"
+				},
+				"island": {
+					"name": "Parler à Gulom",
+					"text": "« L'Île des Damnés... Ses marques s'arrêtent ici. L'air est lourd et on entend des plaintes. Retournons au Remous, j'ai besoin de réfléchir. »"
+				}
+			},
+			"truci2": {
+				"name": "Lieu hanté",
+				"begin": "Les âmes en peine de l'Île des Damnés m'empêchent d'examiner l'endroit où s'arrêtent les marques de mon maître. Tant qu'elles seront là, je ne trouverai aucun indice. Tu t'en occupes ?",
+				"end": "Grâce à toi l'île est calme, au moins pour un temps. J'ai pu regarder de près : mon maître est reparti vers la Tour Sombre. Il est donc monté, finalement...",
+				"kill": "Amenpennes"
+			},
+			"monte": {
+				"name": "Tour Sombre",
+				"begin": "Mon maître est monté dans la Tour Sombre. Un chemin mène au premier donjon, mais un gardien barre la route à quiconque s'approche du sommet. Si tu arrives là-haut, cherche la moindre trace de lui.",
+				"end": "Ce casque ! C'est celui de mon maître, je le reconnaîtrais entre mille... S'il l'a laissé là-haut, c'est qu'il est allé encore plus loin. Je n'abandonnerai pas. Merci, vraiment.",
+				"fight": {
+					"name": "Affronter le Gardien du Sommet",
+					"begin": "PERSONNE N'ATTEINT LE SOMMET !",
+					"win": "Le Gardien du Sommet vacille et s'effondre contre la muraille.",
+					"lost": "Le Gardien du Sommet te force à reculer. Il faudra réessayer."
+				},
+				"guardian": {
+					"name": "Parler au Gardien du Sommet",
+					"text": "« Il y a longtemps... un autre humain est arrivé jusqu'ici. Il a refusé de reculer, comme toi. Il a continué à monter et a laissé derrière lui ce qu'il portait sur la tête. Personne ne l'a revu. »"
+				},
+				"helmet": {
+					"name": "Ramasser le casque",
+					"text": "Parmi les pierres du donjon, tu trouves un vieux casque cabossé couvert de poussière. Il porte les mêmes marques que celles du Portail. Tu le gardes pour l'apporter à Gulom."
+				}
+			},
+			"lumi": {
+				"name": "Lumièreeee",
+				"begin": "Cette obscurité me ronge, et mon maître ne pourra pas revenir s'il ne voit pas le chemin. Je dois allumer trois phares : au pied de la Tour Sombre, au Portail et sur l'Île des Damnés. Une Énergie Feu à chaque endroit suffira.",
+				"end": "Regarde ! Les trois lumières brillent dans l'obscurité ! Si mon maître est encore en vie, il les verra et saura revenir. Tu as fait plus que je ne pouvais espérer... Parle-moi avant de partir, j'ai quelque chose pour toi.",
+				"tower": {
+					"name": "Allumer le phare de la Tour Sombre"
+				},
+				"portal": {
+					"name": "Allumer le phare du Portail"
+				},
+				"island": {
+					"name": "Allumer le phare de l'Île des Damnés"
 				}
 			}
 		}

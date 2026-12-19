@@ -3133,6 +3133,7 @@
 			"cextra": "Extraction Complex",
 			"cpyra1": "Pyramid Entrance",
 			"cpyra2": "Inside the Pyramid",
+			"gosomb": "Enter the Dark World",
 			"marche": "Market Place",
 			"gogorg": "Return to the Deep Gorges",
 			"sinto2": "Approach the Syphon",
@@ -9013,6 +9014,41 @@
 					"go": "Ok thank you!!"
 				}
 			}
+		},
+		"gulom": {
+			"name": "Gulom",
+			"dialog": {
+				"chutes": {
+					"begin": "A strange, haggard man is looking all around. He is hiding under the foliage of the largest tree, as if sheltering from the sun's rays. His gaze is inexpressive, and even though his eyes are open, he struggles to make you out.",
+					"hello": "Eeuuuuuuh.... Heuullooo... Sorry, I'm not very well, all this sunshine, I can't handle it... It's always sunny here...! Yes, but bear in mind that I'm not from here, and when you spend too much time in the Dark World, you quickly become disoriented.",
+					"where": "You people, who live on the surface, should be spared this problem, and it's doubtless for the best that it stays that way.",
+					"help": "Thank you, but I don't want to involve innocent people in my problems... The situation could quickly get completely out of hand, the balance is so delicate...",
+					"bye": "You set off, what could he be waiting for...?",
+					"dark": "You know the Dark World then? Maybe you're the person I'm looking for... I've lost touch with the fellow I was travelling with. Several long years ago, my master and I set off for the very depths of the Dark World to seal off that evil world forever. We had never imagined that it could be so huge, we got lost, and in the end I lost sight of him. That was over ten years ago now... I finally found the way out of that labyrinth, but unfortunately I can no longer live on the surface, as my eyes have become too fragile after all that time adapting to see in the shadows...",
+					"dreadful": "You're right, I don't think I can stay here for very long, I need to return to the Dark World. Could you give me some Nimbao elixir? It's the only remedy which has any effect when you've spent as much time in the Dark World as I have.",
+					"noElixir": "Gulom starts to turn away, he seems really tired, at risk of sunstroke... get into the shade!",
+					"travel": "Gulom drinks the Elixir in one gulp and his eyes regain a little shine. \"Thank you! Follow me, I know a passage under the falls...\" You dive after him into the dark water, and when you come out, the sunlight has vanished completely."
+				},
+				"dark": {
+					"begin": "Down here Gulom seems like another man: his eyes no longer blink and he moves through the fog with ease. \"This place does not forgive the careless. If you want to help me find my master, there is a lot to do...\"",
+					"orb": "\"You have done far more than I ever dared to ask. Here, this is a piece of the Dark Orb my master carried. As long as your Dino holds it, it can enter and leave the Dark World whenever it wants, with no Elixir needed. Use it wisely...\"\n\nYour Dino obtained the **Piece of Dark Orb**.",
+					"leave": "\"Be careful out there. The Dark World never stops changing...\""
+				}
+			},
+			"choice": {
+				"hello": "Sir? Hello... No, I'm over here!",
+				"again": "I want to go back to the Dark World.",
+				"where": "Where do you come from?",
+				"help": "Maybe I can help you?",
+				"bye": "Very well, then... Goodbye.",
+				"dark": "Do you want to talk about the dark world?",
+				"dreadful": "You do look pretty dreadful!",
+				"noElixir": "I'm sorry, I don't have any.",
+				"travel": "Here, take this Elixir of Life.",
+				"missions": "How can I help you?",
+				"orb": "I've done everything you asked.",
+				"leave": "See you later, Gulom."
+			}
 		}
 	},
 	"missions": {
@@ -11275,6 +11311,73 @@
 				},
 				"spore": {
 					"name": "Give 5 × Ethereal Spore"
+				}
+			}
+		},
+		"gulom": {
+			"truci": {
+				"name": "Cleaning around the camp",
+				"begin": "Before looking for my master I need a safe place to rest. Pirhan-os prowl around the Whirlpool and at the foot of the Dark Tower, and some Werezores roam the Portal. Can you clear the area a bit?",
+				"end": "Much better! At last I can close my eyes for a while without something biting me. Thank you, friend.",
+				"kill": {
+					"piraos": "Pirhan-os",
+					"garouz": "Werezores"
+				}
+			},
+			"ouestu": {
+				"name": "Master, where are you?",
+				"begin": "My master left signs in the places he passed through. Come with me, let's look for them: first at the Portal, then at the foot of the Dark Tower. If the signs don't lie, they will lead us to an island nobody dares to name...",
+				"end": "So he was on the Island of the Damned... I have no doubt now: he is still somewhere in this world. Take this for your help.",
+				"portal": {
+					"name": "Talk to Gulom",
+					"text": "\"Look at these marks on the stone: they are my master's. He carved them so as not to get lost. They go east, towards the Tower...\""
+				},
+				"tower": {
+					"name": "Talk to Gulom",
+					"text": "\"Here the sign changes direction... He did not climb the Tower. He went south, to the island we always avoided. There is a way through the Whirlpool.\""
+				},
+				"island": {
+					"name": "Talk to Gulom",
+					"text": "\"The Island of the Damned... His marks end here. The air is heavy and you can hear wailing. Let's go back to the Whirlpool, I need to think.\""
+				}
+			},
+			"truci2": {
+				"name": "Haunted place",
+				"begin": "The lost souls of the Island of the Damned won't let me examine the place where my master's marks end. As long as they are there, I won't find any clue. Will you take care of them?",
+				"end": "Thanks to you the island is quiet, at least for a while. I could take a close look: my master went on towards the Dark Tower. So he climbed it after all...",
+				"kill": "Amenciaos"
+			},
+			"monte": {
+				"name": "Dark Tower",
+				"begin": "My master climbed the Dark Tower. A path leads to the first turret, but a guardian bars the way to anyone who comes near the summit. If you get there, look for any trace of him.",
+				"end": "This helmet! It is my master's, I would recognise it anywhere... If he left it up there, he went even further. I won't give up. Thank you, truly.",
+				"fight": {
+					"name": "Face the Summit Guardian",
+					"begin": "NOBODY REACHES THE SUMMIT!",
+					"win": "The Summit Guardian staggers and slumps against the wall.",
+					"lost": "The Summit Guardian forces you back. You will have to try again."
+				},
+				"guardian": {
+					"name": "Talk to the Summit Guardian",
+					"text": "\"A long time ago... another human came this far. He refused to turn back, like you. He kept climbing and left behind what he wore on his head. No one has seen him since.\""
+				},
+				"helmet": {
+					"name": "Pick up the helmet",
+					"text": "Among the stones of the turret you find an old dented helmet covered in dust. It bears the same marks you saw at the Portal. You keep it to bring it to Gulom."
+				}
+			},
+			"lumi": {
+				"name": "Lumièreeee",
+				"begin": "This darkness is consuming me, and my master won't be able to come back if he can't see the way. I need to light three beacons: at the foot of the Dark Tower, at the Portal and on the Island of the Damned. One Fire Energy in each place will do.",
+				"end": "Look! The three lights are shining in the dark! If my master is still alive, he will see them and find his way back. You have done more than I could hope... Talk to me before you leave, I have something for you.",
+				"tower": {
+					"name": "Light the Dark Tower beacon"
+				},
+				"portal": {
+					"name": "Light the Portal beacon"
+				},
+				"island": {
+					"name": "Light the Island of the Damned beacon"
 				}
 			}
 		}
