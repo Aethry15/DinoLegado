@@ -1,7 +1,7 @@
 import { DinozStatusId as S } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
-import { beforeAll, beforeEach, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
 
 import gameConfig from '../../src/config/game.config.js';
 import { loadDialogs } from '../../src/Dialog/Controller/dialog.registry.js';
@@ -11,8 +11,15 @@ import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
 
+const configuredFeatures = gameConfig.world.activeFeatures;
 beforeAll(() => {
+	expect(configuredFeatures).not.toContain('gulom');
+	gameConfig.world.activeFeatures = [...configuredFeatures, 'gulom'];
 	loadDialogs();
+});
+
+afterAll(() => {
+	gameConfig.world.activeFeatures = configuredFeatures;
 });
 
 beforeEach(async () => {
