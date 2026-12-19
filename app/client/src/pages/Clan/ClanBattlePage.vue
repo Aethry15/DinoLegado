@@ -1291,10 +1291,14 @@ $right: #f08a24;
 		z-index: 6;
 		white-space: nowrap;
 		padding: 2px 6px;
-		border: 1px solid #c97d49;
+		border: 1px solid rgb(201 125 73 / 60%);
 		border-radius: 4px;
-		background: rgb(48 24 10 / 92%);
+		// See-through, so the squares under it stay visible; the shadow keeps the text readable.
+		background: rgb(48 24 10 / 55%);
 		color: #ffe9b3;
+		text-shadow:
+			0 1px 2px #000,
+			0 0 2px #000;
 		font-size: 11px;
 		line-height: 1.2;
 		pointer-events: none;
