@@ -1628,7 +1628,8 @@
 			"unavailable": "Ce coffre n'est plus disponible."
 		},
 		"caushUnionStopped": "Ton Dinoz a quitté la formation.",
-		"caushDoorEntered": "Ton Dinoz a franchi la porte, quel mystère se trouve derrière ?..."
+		"caushDoorEntered": "Ton Dinoz a franchi la porte, quel mystère se trouve derrière ?...",
+		"missionWaitPending": "Ton Dinoz est encore occupé par la mission. Reviens dans un moment."
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",

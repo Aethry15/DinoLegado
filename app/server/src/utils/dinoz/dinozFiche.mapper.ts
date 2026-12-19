@@ -8,6 +8,10 @@ import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import {
+	missionActionWaitGoal,
+	pendingMissionActionWaitUntil
+} from '@dinorpg/core/models/missions/missionActionWait.js';
 import { DinozCurrentMission } from '@dinorpg/core/models/missions/missionCurrent.js';
 import { getClinicDisplayPlaceId } from '@dinorpg/core/models/place/clinicPlace.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
@@ -326,6 +330,27 @@ export const getCurrentMission = (dinoz: {
 	const definition = getMissionDefinitionByKey(activeMission.missionKey);
 	const persistedGoalIndex = activeMission.progression;
 	const persistedGoal = definition.goals[persistedGoalIndex] ?? null;
+	// Acción con espera (MT `<action wait>`): se muestra como una espera con reloj, sin cambiar el paso.
+	const actionWaitUntilMs = pendingMissionActionWaitUntil(
+		definition.goals,
+		persistedGoalIndex,
+		activeMission.updatedAt
+	);
+	if (actionWaitUntilMs !== null) {
+		return {
+			key: definition.key,
+			group: definition.group,
+			nameKey: definition.nameKey,
+			beginKey: definition.beginKey,
+			endKey: definition.endKey,
+			progression: activeMission.progression,
+			tracking: activeMission.tracking,
+			waitUntilMs: actionWaitUntilMs,
+			serverNowMs: Date.now(),
+			currentGoalIndex: persistedGoalIndex,
+			currentGoal: missionActionWaitGoal(definition.goals, persistedGoalIndex)
+		};
+	}
 	const displayedGoal = resolveDisplayedMissionGoal({
 		missionKey: definition.key,
 		goals: definition.goals,

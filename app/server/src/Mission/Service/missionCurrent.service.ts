@@ -1,11 +1,20 @@
 import { missionList } from '@dinorpg/core/models/missions/data/index.js';
 import { isPepperMission } from '@dinorpg/core/models/missions/data/pepper.missions.js';
+import {
+	missionActionWaitGoal,
+	pendingMissionActionWaitUntil
+} from '@dinorpg/core/models/missions/missionActionWait.js';
 import type { MissionGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import type { DinozMissions } from '../../../../prisma/index.js';
 
-export type DinozMissionState = Pick<DinozMissions, 'id' | 'missionKey' | 'progression' | 'tracking' | 'isCompleted'>;
+export type DinozMissionState = Pick<
+	DinozMissions,
+	'id' | 'missionKey' | 'progression' | 'tracking' | 'isCompleted'
+> & {
+	updatedAt?: Date;
+};
 
 export type ResolvedCurrentMission = {
 	state: DinozMissionState;
@@ -27,6 +36,14 @@ export function resolveCurrentMission(
 	}
 	const currentGoalIndex = activeMission.progression;
 	const persistedCurrentGoal = definition.goals[currentGoalIndex] ?? null;
+	// Acción con espera (MT `<action wait>`): mientras dura, el Dino solo espera.
+	if (pendingMissionActionWaitUntil(definition.goals, currentGoalIndex, activeMission.updatedAt) !== null) {
+		return {
+			state: activeMission,
+			definition,
+			currentGoal: missionActionWaitGoal(definition.goals, currentGoalIndex)
+		};
+	}
 	const { currentGoal } = resolveDisplayedMissionGoal({
 		missionKey: activeMission.missionKey,
 		goals: definition.goals,
