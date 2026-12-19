@@ -5742,13 +5742,16 @@
 		"merguezSellerQuest": {
 			"name": "Vendeur de Merguez (quête)",
 			"choice": {
-				"ok": "...",
-				"star": "Ah ?"
+				"ok": "Écouter le vendeur",
+				"star": "Récupérer l’étoile magique",
+				"showBurger": "Montrer le Nuage Burger (Plume sidérale)",
+				"burgerHint": "Plume sidérale · Que dois-je équiper ?"
 			},
 			"dialog": {
 				"begin": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? A moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
 				"ok": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
-				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !"
+				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !",
+				"equipHint": "Équipe ce Dino d’un Nuage Burger et reviens me parler. Je veux juste le voir !"
 			}
 		},
 		"skullyQuest": {

@@ -5506,13 +5506,16 @@
 		"merguezSellerQuest": {
 			"name": "Vendeur de Merguez (quête)",
 			"choice": {
-				"ok": "...",
-				"star": "Ah ?"
+				"ok": "Dem Verkäufer zuhören",
+				"star": "Magischen Stern nehmen",
+				"showBurger": "Wolkenburger zeigen (Sternenfeder)",
+				"burgerHint": "Sternenfeder · Was soll ich ausrüsten?"
 			},
 			"dialog": {
 				"begin": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? A moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
 				"ok": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
-				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !"
+				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !",
+				"equipHint": "Rüste diesen Dino mit einem Wolkenburger aus und sprich mich erneut an. Ich möchte ihn nur sehen!"
 			}
 		},
 		"skullyQuest": {

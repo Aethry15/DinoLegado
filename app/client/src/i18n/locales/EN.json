@@ -5609,13 +5609,16 @@
 		"merguezSellerQuest": {
 			"name": "Merguez Seller (quest)",
 			"choice": {
-				"ok": "...",
-				"star": "Oh?"
+				"ok": "Listen to the seller",
+				"star": "Collect the magic star",
+				"showBurger": "Show the Cloud Burger (Sidereal Feather)",
+				"burgerHint": "Sidereal Feather · What should I equip?"
 			},
 			"dialog": {
 				"begin": "Oh, I see that your Dinoz is carrying a cloud burger! Did you know that they're bad for your health? Unless you want your Dinoz to become a Sumo?!?",
 				"ok": "Throw away your nasty Burger and taste my merguez instead! Take this item as a sign of loyalty. I found it on the ground!",
-				"star": "Great! The merguez seller has given you one of the seven magic stars!"
+				"star": "Great! The merguez seller has given you one of the seven magic stars!",
+				"equipHint": "Equip a Cloud Burger on this Dino and talk to me again. I just need to see it!"
 			}
 		},
 		"skullyQuest": {

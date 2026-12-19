@@ -267,11 +267,15 @@ export const starquestFinalDialog: DialogDefinition = {
 	}
 };
 
+const burgerStep = `pos(rashpk)+scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.MERGUEZ_SELLER})`;
+export const burgerReady = parseCondition(burgerStep + '+equip(burger)');
+export const burgerMissing = parseCondition(burgerStep + '+!equip(burger)');
+
 export const starquestMerguezSellerDialog: DialogDefinition = {
 	id: 'starquest_merguez_seller',
 	name: 'npc.merguezSellerQuest.name',
 	place: PlaceEnum.RUINES_ASHPOUK,
-	cond: parseCondition(`scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.MERGUEZ_SELLER})+equip(burger)`),
+	cond: burgerReady,
 	pnj: {
 		image: false,
 		gfx: 'merguez',

@@ -308,6 +308,33 @@ describe('Star scenario', () => {
 	});
 
 	describe('equipment-driven steps', () => {
+		it('offers the star through the regular seller only at the right step with this Dino equipped', async () => {
+			const user = await createTestUser({ withTutorial: false });
+			const userId = user.id;
+			const create = () => createTestDinoz({ userId, placeId: PlaceEnum.RUINES_ASHPOUK });
+			const dinoz = await create(),
+				other = await create();
+			const args = { userId, dinozId: dinoz.id, dialogId: 'merguez_seller' };
+			const options = async (dinozId = dinoz.id) => (await startDialog({ ...args, dinozId })).links.map(l => l.id);
+			expect(await options()).toContain('ah');
+			expect(await options()).not.toContain('burgerHint');
+			await setStarProgression(userId, STAR_SCENARIO_STEPS.MERGUEZ_SELLER);
+			await giveItem(userId, Item.CLOUD_BURGER);
+			expect(await options()).toContain('burgerHint');
+			expect(await options()).not.toContain('showBurger');
+			await completeDialog({ ...args, links: ['burgerHint'] });
+			expect(await getMagicStarQuantity(userId)).toBe(0);
+			expect((await equipItem(user, dinoz.id, Item.CLOUD_BURGER)).statusCode).toBe(200);
+			expect(await options(other.id)).toContain('burgerHint');
+			expect(await options()).toContain('showBurger');
+			expect(await options()).not.toContain('burgerHint');
+			await completeDialog({ ...args, links: ['showBurger', 'burgerOk', 'burgerStar'] });
+			expect(await getStarProgression(userId)).toBe(STAR_SCENARIO_STEPS.MEAT_PIE);
+			expect(await options()).not.toContain('showBurger');
+			await expect(completeDialog({ ...args, links: ['showBurger', 'burgerOk', 'burgerStar'] })).rejects.toThrow();
+			expect(await getMagicStarQuantity(userId)).toBe(1);
+		});
+
 		it('equipping Cloud Burger at Ruines Ashpouk unlocks the Merguez seller', async () => {
 			const user = await createTestUser({
 				withTutorial: false

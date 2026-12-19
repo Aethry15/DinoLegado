@@ -9,6 +9,9 @@ import {
 } from '../../scenarios/data/merguezScenario.js';
 import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
+import { burgerMissing, burgerReady, starquestMerguezSellerDialog } from './starQuest.dialog.js';
+
+const quest = starquestMerguezSellerDialog.phases;
 
 export const merguezSellerDialog = defineDialog({
 	id: 'merguez_seller',
@@ -23,10 +26,14 @@ export const merguezSellerDialog = defineDialog({
 		background: '1'
 	},
 	phases: {
+		showBurger: { ...quest.begin, id: 'showBurger', next: ['burgerOk'] },
+		burgerOk: { ...quest.ok, id: 'burgerOk', next: ['burgerStar'] },
+		burgerStar: { ...quest.star, id: 'burgerStar' },
+		burgerHint: { id: 'burgerHint', text: 'npc.merguezSellerQuest.dialog.equipHint', next: [] },
 		begin: {
 			id: 'begin',
 			text: 'npc.merguez.dialog.begin',
-			next: ['ah', 'merguez_step_1', 'merguez_step_2', 'merguez_step_3', 'merguez_step_4']
+			next: ['showBurger', 'burgerHint', 'ah', 'merguez_step_1', 'merguez_step_2', 'merguez_step_3', 'merguez_step_4']
 		},
 		ah: {
 			id: 'ah',
@@ -126,6 +133,25 @@ export const merguezSellerDialog = defineDialog({
 		}
 	},
 	links: {
+		showBurger: {
+			id: 'showBurger',
+			target: 'showBurger',
+			text: 'npc.merguezSellerQuest.choice.showBurger',
+			cond: burgerReady
+		},
+		burgerHint: {
+			id: 'burgerHint',
+			target: 'burgerHint',
+			text: 'npc.merguezSellerQuest.choice.burgerHint',
+			cond: burgerMissing
+		},
+		burgerOk: { id: 'burgerOk', target: 'burgerOk', text: 'npc.merguezSellerQuest.choice.ok', cond: burgerReady },
+		burgerStar: {
+			id: 'burgerStar',
+			target: 'burgerStar',
+			text: 'npc.merguezSellerQuest.choice.star',
+			cond: burgerReady
+		},
 		ah: {
 			id: 'ah',
 			text: 'npc.merguez.choice.ah',

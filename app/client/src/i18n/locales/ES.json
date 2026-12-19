@@ -5743,13 +5743,16 @@
 		"merguezSellerQuest": {
 			"name": "Vendedor de Salchichas (búsqueda)",
 			"choice": {
-				"ok": "...",
-				"star": "¿Ah?"
+				"ok": "Escuchar al vendedor",
+				"star": "Recoger la estrella mágica",
+				"showBurger": "Mostrar la Nube de Hamburguesa (Pluma Sideral)",
+				"burgerHint": "Pluma Sideral · ¿Qué debo equipar?"
 			},
 			"dialog": {
 				"begin": "¡Ohhh, veo que tu Dino lleva una Nube-Hamburguesa! ¿Sabías que es malísima para la salud? ¡¿A menos que quieras que tu Dino se ponga tan gordo como un luchador de Sumo?!",
 				"ok": "¡Quítame esa Hamburguesa horrible y ven mejor a probar mis salchichas! ¡Toma, te regalo por tu fidelidad esta cosa que encontré en el suelo!",
-				"star": "¡Genial! ¡El vendedor de salchichas te ha confiado una de las siete estrellas mágicas!"
+				"star": "¡Genial! ¡El vendedor de salchichas te ha confiado una de las siete estrellas mágicas!",
+				"equipHint": "Equipa una Nube de Hamburguesa en este Dino y vuelve a hablar conmigo. ¡Solo necesito verla!"
 			}
 		},
 		"skullyQuest": {
