@@ -684,7 +684,13 @@ export const placeListv2 = definePlaces({
 		map: MapZone.DARKWORLD,
 		moves: [
 			{ target: PlaceEnum.GOUFFRE },
-			{ target: PlaceEnum.TOUR_SOMBRE_ENTREE, condition: '!curmission(monte)|!curmission(roif)|!scenario(smog,15)' },
+			// The Tower Guardian's door and the climb to the keeps share the same spot on the map: only one is
+			// offered at a time. During the climb (Gulom's «Torre Sombra», «Visita al Mundo Sombra», Smog 15-16)
+			// the door is hidden, otherwise winning against the Tower Guardian sends the Dino out of the Dark World.
+			{
+				target: PlaceEnum.TOUR_SOMBRE_ENTREE,
+				condition: '!curmission(monte)+!curmission(roif)+!scenario(smog,15)+!scenario(smog,16)'
+			},
 			{
 				target: PlaceEnum.TOUR_SOMBRE_1,
 				condition: 'curmission(monte)|curmission(roif)|scenario(smog,15)|scenario(smog,16)'
