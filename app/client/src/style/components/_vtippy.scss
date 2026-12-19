@@ -54,6 +54,16 @@
 		color: #fbf261;
 	}
 }
+// Added to 'small' over boards (clan championship) so the squares under the tooltip stay visible.
+.tippy-box[data-theme~='small'][data-theme~='see-through'] {
+	background-color: rgb(188 104 60 / 55%);
+	outline-color: rgb(134 64 30 / 60%);
+	border-color: rgb(255 203 61 / 60%);
+	box-shadow: none;
+	text-shadow:
+		0 1px 2px #000,
+		0 0 2px #000;
+}
 .tippy-box[data-theme~='normal'] {
 	width: 250px;
 	min-height: 56px;

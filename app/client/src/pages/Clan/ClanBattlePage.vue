@@ -120,12 +120,12 @@
 						<div
 							class="scoreLine left"
 							:style="{ left: `${shownLines.left * cellPercent}%` }"
-							v-tippy="{ content: lineTip('left'), theme: 'small' }"
+							v-tippy="{ content: lineTip('left'), theme: 'small see-through' }"
 						/>
 						<div
 							class="scoreLine right"
 							:style="{ left: `${(battle.width - shownLines.right) * cellPercent}%` }"
-							v-tippy="{ content: lineTip('right'), theme: 'small' }"
+							v-tippy="{ content: lineTip('right'), theme: 'small see-through' }"
 						/>
 						<div
 							v-for="obstacle in battle.obstacles"
@@ -142,7 +142,7 @@
 							:class="[unit.side, { own: isOwn(unit), selected: selected?.id === unit.id }]"
 							:style="cellStyle(unit)"
 							:aria-label="unitLabel(unit)"
-							v-tippy="{ content: unitLabel(unit), theme: 'small' }"
+							v-tippy="{ content: unitLabel(unit), theme: 'small see-through' }"
 							@click="select(unit)"
 						>
 							<DinozMini
