@@ -2,7 +2,7 @@ if [ -n "$CI" ]; then
   exit 0
 fi
 
-# Nimbao está bloqueado: ver NIMBAO-BLOQUEADO.md
-node scripts/nimbao-bloqueo.mjs comprobar --preparados || exit 1
+# Nimbao y Caushemesh están bloqueados: ver BUSQUEDAS-BLOQUEADAS.md
+node scripts/bloqueo-busquedas.mjs comprobar --preparados || exit 1
 
 pnpm lint-staged --max-arg-length 6000
