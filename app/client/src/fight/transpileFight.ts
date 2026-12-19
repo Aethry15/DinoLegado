@@ -157,11 +157,17 @@ export function resolveMonsterName(monster: string, t: TFunction) {
 	return name && name !== key ? name : t('fight.monster.unknown');
 }
 
+// Yakuzi's 1 HP double inherits a monster sprite, not a Dino appearance string.
+function usesDinozModel(fighter: FighterRecap): boolean {
+	if (fighter.type !== FighterType.CLONE) return fighter.type === FighterType.DINOZ;
+	return (fighter.display || fighter.name) !== bossList[Boss.YAKUZI].display;
+}
+
 export function resolveFighterSize(fighter: FighterRecap) {
 	// The renderer applies the historical exponent 0.65 to this normalized size.
 	if (fighter.costume) {
 		return fighter.costume.size ? fighter.costume.size / 100 : 1;
-	} else if (fighter.type === FighterType.DINOZ || fighter.type === FighterType.CLONE) {
+	} else if (usesDinozModel(fighter)) {
 		return fighter.maxHp / 100;
 	} else {
 		return fighter.size ? fighter.size / 100 : isMinimouk(fighter.name) ? 0.5 : 1;
@@ -203,7 +209,7 @@ export function isFighterADinoz(fighter: FighterRecap) {
 	if (fighter.costume) {
 		return false;
 	} else {
-		return fighter.type === FighterType.DINOZ || fighter.type === FighterType.CLONE || hasDinozIndicator(fighter);
+		return usesDinozModel(fighter) || hasDinozIndicator(fighter);
 	}
 }
 
@@ -535,10 +541,7 @@ export function transpileFight(
 							dino: isFighterADinoz(myFighter),
 							life: myFighter.startingHp,
 							maxLife: myFighter.maxHp,
-							name:
-								myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE
-									? myFighter.name
-									: resolveMonsterName(myFighter.name, t),
+							name: usesDinozModel(myFighter) ? myFighter.name : resolveMonsterName(myFighter.name, t),
 							side: legacyCaptureSides.get(myFighter.id) ?? myFighter.attacker,
 							scale: resolveFighterSize(myFighter),
 							fid: myFighter.id,
@@ -591,10 +594,7 @@ export function transpileFight(
 							dino: isFighterADinoz(myFighter),
 							life: myFighter.startingHp,
 							maxLife: myFighter.maxHp,
-							name:
-								myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE
-									? myFighter.name
-									: resolveMonsterName(myFighter.name, t),
+							name: usesDinozModel(myFighter) ? myFighter.name : resolveMonsterName(myFighter.name, t),
 							side: legacyCaptureSides.get(myFighter.id) ?? myFighter.attacker,
 							scale: resolveFighterSize(myFighter),
 							fid: myFighter.id,
@@ -642,10 +642,7 @@ export function transpileFight(
 						dino: isFighterADinoz(myFighter),
 						life: myFighter.startingHp,
 						maxLife: myFighter.maxHp,
-						name:
-							myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE
-								? myFighter.name
-								: resolveMonsterName(myFighter.name, t),
+						name: usesDinozModel(myFighter) ? myFighter.name : resolveMonsterName(myFighter.name, t),
 						side: legacyCaptureSides.get(myFighter.id) ?? myFighter.attacker,
 						scale: resolveFighterSize(myFighter),
 						fid: myFighter.id,
@@ -1228,13 +1225,10 @@ export function transpileFight(
 					action: DinoAction.ADD,
 					fighter: {
 						props: [myFighter.type === FighterType.BOSS ? 'Boss' : null, myFighter.dark ? 'Dark' : null],
-						dino: myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE,
+						dino: usesDinozModel(myFighter),
 						life: step.currentHp,
 						maxLife: myFighter.maxHp,
-						name:
-							myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE
-								? myFighter.name
-								: resolveMonsterName(myFighter.name, t),
+						name: usesDinozModel(myFighter) ? myFighter.name : resolveMonsterName(myFighter.name, t),
 						side: myFighter.attacker,
 						scale: resolveFighterSize(myFighter),
 						fid: myFighter.id,

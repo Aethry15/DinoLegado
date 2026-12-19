@@ -91,7 +91,7 @@ Gehe nun zu den Mutierenden Sturzfluten. Es ist nicht sicher, ob hierzu die Perl
 
 ## Wo sollte man mit der Schaufel graben?
 
-Sobald du die Schaufel erhalten hast und unter Berücksichtigung, dass du nach jeder Benutzung zu den Korallenminen zurückkehren müssen wirst, um sie reparieren zu lassen, sollte man an vier Orten graben:
+Die Schaufel wird in den Korallenminen kostenlos oder bei der Schmiedin für 100 Gold repariert. Du kannst an vier Orten graben:
 
 1. Im Klebrigen Sumpf.
 
@@ -115,7 +115,7 @@ Er wird dich zu einem Kampf mit einem Tiefseeskorp mitnehmen und wenn es dir gel
 
 ## Wo finde ich die Zaubersterne?
 
-Befolge die Anweisungen des Seltsamen Wesens, das man am Jungbrunnen treffen kann.
+Sprich am Jungbrunnen mit dem Seltsamen Wesen, um die Suche zu beginnen. Es gibt keine Mindestanzahl an Anwesenheitstagen.
 **Zusatztipps:**
 Erster Stern: Bei der Hauptstadt handelt es sich um Dinoville. Du brauchst eine neue Aktion, um gegen den Megawolf zu kämpfen.
 Zweiter Stern: Der schmierige Enthusiast ist der Merguez-Verkäufer, der sich bei den Aschpuckruinen befindet.
@@ -146,7 +146,7 @@ Um nun eine Verbindung zwischen den zwei Bereichen herzustellen, musst du die Mi
 Hierfür benötigst du zunächst den Schwimmreifen.
 
 Vom Predigerhafen aus erreichst du die Atlantinischen Inseln, um dort zu den Korallenminen zu gelangen. Sprich mit dem Korallenschürfer und stimme ihm zu.
-Er wird dir daraufhin die Schaufel geben, allerdings wird sie jedes Mal, wenn du damit gräbst, kaputtgehen und du musst dann zu ihm zurückkehren, um sie reparieren zu lassen.
+Er gibt dir die Schaufel und repariert sie kostenlos. Die Schmiedin verlangt dafür 100 Gold.
 
 ## Was hat es mit den dunklen Dinoz und den Trophäen der Hippoklampen, Pteros und Rockys auf sich?
 

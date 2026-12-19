@@ -4311,6 +4311,13 @@
 				"fight": "Combattre"
 			}
 		},
+		"forgeSmith": {
+			"name": "Schmiedin",
+			"begin": "Deine Schaufel hat ganz schön was abbekommen! Ich repariere sie für 100 Gold. Der Korallenbergmann macht es auch kostenlos.",
+			"repair": "Schaufel für 100 Gold reparieren",
+			"repair2": "Verbesserte Schaufel für 100 Gold reparieren",
+			"done": "Fertig! Du kannst wieder graben."
+		},
 		"coralMiner": {
 			"name": "Mineur Coralien",
 			"dialog": {

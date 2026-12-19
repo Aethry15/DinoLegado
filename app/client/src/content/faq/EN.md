@@ -94,7 +94,7 @@ I'm unsure if you already need to have the Fountain Pearl, but it's preferable. 
 
 ## Where to use the shovel for digging?
 
-Once you've obtained the Shovel, and knowing that after each use you'll need to return it for repair at the Coral Mines, there are 4 places to dig:
+You can repair a broken shovel for free at the Coral Mines or for 100 gold at the Forges. There are four places to dig:
 
 1. At the Sticky Swamp.
 
@@ -122,7 +122,7 @@ He will take you to fight a Diver, and if you manage to kill it, he will give yo
 
 ## Where to find the Magic Stars?
 
-Follow the instructions given by the Strange Being you will randomly encounter at the Fountain of Youth.
+Talk to the Strange Being at the Fountain of Youth to start the quest. No minimum attendance is required.
 
 Additional hints:
 
@@ -149,7 +149,7 @@ You will need the Zors Glove, the Lily Pad, and the Buoy. Go to the Mutant Falls
 ## How to get the Shovel (to dig)?
 
 First you need the Buoy. À partir du port de Prêche, accédez aux Îles Atlantéinées, puis déplacez-vous aux Mines de Corail. Talk to the Coral Miner and say yes.
-He'll give you the shovel, but every time you dig it will break, and you'll have to come back to him to get it fixed.
+He gives you a shovel. When it breaks, he repairs it for free. The Blacksmith at the Forges charges 100 gold.
 
 ## Dark Dinoz and Hippoclamp, Pteroz and Rocky trophies
 

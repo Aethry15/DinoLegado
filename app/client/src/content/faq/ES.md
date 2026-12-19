@@ -103,7 +103,7 @@ Una vez que hayas obtenido la Pala, hay 4 lugares para excavar:
 
 4. En las Ruinas Ashpuk.
 
-Ten en cuenta que, cada vez que uses la pala, tendrás que volver a las Minas de Coral para repararla.
+Cada vez que caves, podrás reparar la pala gratis en las Minas de Coral o por 100 de oro con la Herrera de las Fraguas.
 
 ## ¿Dónde puedo encontrar el paquete desaparecido?
 
@@ -123,7 +123,7 @@ Este último te llevará a luchar contra un Rascafandro y, si logras matarlo, te
 
 ## ¿Dónde puedo encontrar las Estrellas Mágicas?
 
-Sigue las instrucciones dadas por el **Ser Extraño** que encontrarás al azar en la Fuente de la Juventud.
+Para empezar la búsqueda, habla con el **Ser Extraño** en la Fuente de la Juventud. No hace falta acumular días de asistencia.
 
 Pistas adicionales:
 
@@ -150,7 +150,7 @@ Necesitarás el Guante de los Zors, las Hojas de Nenúfar y el Salvavidas. Dirí
 ## ¿Cómo conseguir la Pala (Excavar)?
 
 Primero necesitarás el Salvavidas. Desde el Puerto de Santa Moría, accede a las Islas Atlanteidas y luego muévete hacia las **Minas de Coral**. Habla con el **Minero Coraliano** y respóndele que sí.
-Te dará la pala, pero cada vez que caves, se romperá y tendrás que volver a verlo para que la repare.
+Te dará la pala. Cuando se rompa, él la reparará gratis o la Herrera de las Fraguas lo hará por 100 de oro.
 
 ## Dinos Sombra y los Trofeos de los Hippoclamps, Teroz, Rokkys
 

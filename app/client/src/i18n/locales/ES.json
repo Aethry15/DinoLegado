@@ -4548,6 +4548,13 @@
 				"fight": "Combatir"
 			}
 		},
+		"forgeSmith": {
+			"name": "Herrera",
+			"begin": "¡Vaya golpe se ha llevado esa pala! Puedo repararla por 100 de oro. Si prefieres ahorrar, el Minero de Coral te la arreglará gratis.",
+			"repair": "Reparar la pala por 100 de oro",
+			"repair2": "Reparar la pala mejorada por 100 de oro",
+			"done": "¡Lista! Ya puedes volver a cavar."
+		},
 		"coralMiner": {
 			"name": "Minero de Coral",
 			"dialog": {

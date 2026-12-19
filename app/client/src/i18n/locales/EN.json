@@ -4414,6 +4414,13 @@
 				"fight": "Fight"
 			}
 		},
+		"forgeSmith": {
+			"name": "Blacksmith",
+			"begin": "That shovel took quite a beating! I can fix it for 100 gold. The Coral Miner can also repair it for free.",
+			"repair": "Repair the shovel for 100 gold",
+			"repair2": "Repair the enhanced shovel for 100 gold",
+			"done": "All done! You can dig again."
+		},
 		"coralMiner": {
 			"name": "Coral Miner",
 			"dialog": {

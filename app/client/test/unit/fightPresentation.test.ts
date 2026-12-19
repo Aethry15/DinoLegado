@@ -69,6 +69,31 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
 
+describe('Yakuzi clones', () => {
+	it.each(['yakuzi', undefined])('uses the boss sprite at normal scale for a 1 HP clone with display %s', display => {
+		const clone = recap({
+			id: -2,
+			type: FighterType.CLONE,
+			name: 'yakuzi',
+			display,
+			maxHp: 1,
+			startingHp: 1,
+			attacker: false
+		});
+		const visual = transpileFight([clone], [{ action: 'arrive', fid: clone.id }], t, false);
+		expect(visual?.find(step => step.action === DinoAction.ADD)).toMatchObject({
+			fighter: { fid: -2, dino: false, gfx: 'yakuzi', scale: 1, life: 1, maxLife: 1, side: false }
+		});
+	});
+	it('keeps the appearance of a cloned player Dino named yakuzi', () => {
+		const clone = recap({ type: FighterType.CLONE, name: 'yakuzi', display: 'dinoz:demo', maxHp: 150 });
+		const visual = transpileFight([clone], [{ action: 'arrive', fid: clone.id }], t, true);
+		expect(visual?.find(step => step.action === DinoAction.ADD)).toMatchObject({
+			fighter: { dino: true, gfx: 'demo', scale: 1.5 }
+		});
+	});
+});
+
 describe('Demyom victory appearance', () => {
 	it('projects one Demyom group attack and uses its recorded damage in the Frutox reveal', () => {
 		const demyom = -1;

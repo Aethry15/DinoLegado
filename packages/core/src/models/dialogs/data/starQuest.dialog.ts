@@ -15,9 +15,7 @@ export const starquestIntroDialog: DialogDefinition = {
 	id: 'starquest_intro',
 	name: 'npc.strangeBeing.name',
 	place: PlaceEnum.FOUTAINE_DE_JOUVENCE,
-	cond: parseCondition(
-		`scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.NOT_STARTED})+(admin()|time(30))+active(starquest)`
-	),
+	cond: parseCondition(`scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.NOT_STARTED})+active(starquest)`),
 	pnj: strangeBeingPnj,
 	phases: {
 		begin: {

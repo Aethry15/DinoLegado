@@ -4547,6 +4547,13 @@
 				"fight": "Combattre"
 			}
 		},
+		"forgeSmith": {
+			"name": "Forgeronne",
+			"begin": "Ta pelle a pris un sacré coup ! Je peux la réparer pour 100 pièces d’or. Le mineur de Corail la répare aussi gratuitement.",
+			"repair": "Réparer la pelle pour 100 pièces d’or",
+			"repair2": "Réparer la pelle améliorée pour 100 pièces d’or",
+			"done": "Et voilà ! Tu peux à nouveau creuser."
+		},
 		"coralMiner": {
 			"name": "Mineur Coralien",
 			"dialog": {

@@ -19,10 +19,10 @@ import {
 	advanceStarScenarioWithRewardTx
 } from '../../src/Scenario/Controller/starScenario.controller.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 
 let server: FastifyInstance;
 
@@ -141,7 +141,7 @@ async function equipItem(user: Awaited<ReturnType<typeof createTestUser>>, dinoz
 		method: 'PUT',
 		url: `/api/inventory/equip/${dinozId}`,
 		headers: {
-			cookie: createAuthCookie(server, user)
+			cookie: await createFixturePlayerSession(user.id)
 		},
 		payload: {
 			itemId,
@@ -271,7 +271,7 @@ describe('Star scenario', () => {
 	});
 
 	describe('intro', () => {
-		it('unlocks the Star scenario after 30 player days', async () => {
+		it.each([0, 29, 30])('allows starting once with %i attendance days', async days => {
 			const user = await createTestUser({
 				withTutorial: false
 			});
@@ -279,30 +279,15 @@ describe('Star scenario', () => {
 				userId: user.id,
 				placeId: PlaceEnum.FOUTAINE_DE_JOUVENCE
 			});
-			await prisma.userTracking.create({
-				data: {
-					userId: user.id,
-					stat: StatTracking.P_DAYS,
-					quantity: 29
-				}
-			});
-			let dialogs = await listAvailableDialogs({
-				userId: user.id,
-				dinozId: dinoz.id
-			});
-			expect(hasDialog(dialogs, 'starquest_intro')).toBe(false);
-			await prisma.userTracking.update({
-				where: {
-					stat_userId: {
+			if (days)
+				await prisma.userTracking.create({
+					data: {
+						userId: user.id,
 						stat: StatTracking.P_DAYS,
-						userId: user.id
+						quantity: days
 					}
-				},
-				data: {
-					quantity: 30
-				}
-			});
-			dialogs = await listAvailableDialogs({
+				});
+			const dialogs = await listAvailableDialogs({
 				userId: user.id,
 				dinozId: dinoz.id
 			});
@@ -314,6 +299,11 @@ describe('Star scenario', () => {
 				links: ['yes', 'nothing', 'dom', 'star', 'how', 'ah']
 			});
 			expect(await getStarProgression(user.id)).toBe(STAR_SCENARIO_STEPS.MEGAWOLF);
+			const introVisible = async () =>
+				hasDialog(await listAvailableDialogs({ userId: user.id, dinozId: dinoz.id }), 'starquest_intro');
+			expect(await introVisible()).toBe(false);
+			await setStarProgression(user.id, STAR_SCENARIO_STEPS.COMPLETED);
+			expect(await introVisible()).toBe(false);
 		});
 	});
 

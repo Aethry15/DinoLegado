@@ -1,4 +1,3 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import {
 	JOVEBOZE_ISLAND_DIALOG_ID,
 	jovebozeIslandCondition
@@ -25,6 +24,7 @@ import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { Prisma } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { beginClinicSurgery } from '../../Clinic/Service/clinicSurgery.service.js';
 import { beginClinicTreatment } from '../../Clinic/Service/clinicTreatment.service.js';
 import { addSkillToDinoz } from '../../Dinoz/Controller/addSkillToDinoz.controller.js';
@@ -802,6 +802,7 @@ async function applyDialogSpecial(
 			await removeUserIngredient(tx, context, special.ingredientId, special.count);
 			return;
 		case 'useGold':
+			if (dialogId === 'forge_smith' && context.user.gold < special.amount) throw new ExpectedError('notEnoughGold');
 			await removeUserGold(tx, context, special.amount);
 			return;
 		case 'startFight':

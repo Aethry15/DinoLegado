@@ -94,7 +94,7 @@ J'ignore si vous devez déjà avoir la Perle de la Fontaine, mais c'est préfér
 
 ## Où utiliser la pelle pour creuser ?
 
-Une fois la Pelle obtenue, et sachant qu'après chaque utilisation il faudra retourner la faire réparer aux Mines de Corail, il existe 4 endroits où creuser :
+La pelle se répare gratuitement aux Mines de Corail ou pour 100 pièces d’or aux Forges. Il existe quatre endroits où creuser :
 
 1. Au Marais Collant.
 
@@ -122,7 +122,7 @@ Ce dernier vous emmènera combattre un Rascaphandre, et si vous réussissez à l
 
 ## Où trouver les Étoiles Magiques ?
 
-Suivez bien les instructions données par l'Être Étrange que vous rencontrerez aléatoirement à la Fontaine de Jouvence.
+Pour commencer la quête, parlez à l’Être Étrange à la Fontaine de Jouvence. Aucun minimum de jours de présence n’est requis.
 
 Indices supplémentaires
 
@@ -149,7 +149,7 @@ Il vous faudra le Gant des Zors, une Feuille de Nénuphar et la Bouée. Rendez-v
 ## Comment obtenir la Pelle (Creuser) ?
 
 Il vous faudra tout d'abord la Bouée. À partir du port de Prêche, accédez aux Îles Atlantéinées, puis déplacez-vous aux Mines de Corail. Parlez au Mineur Coralien, et répondez-lui oui.
-Il vous donnera la pelle, mais à chaque fois que vous creuserez, elle se cassera, et vous devrez revenir le voir pour qu'il vous la répare.
+Il vous donnera la pelle. Il la répare gratuitement, et la forgeronne des Forges peut aussi la réparer pour 100 pièces d’or.
 
 ## Dinoz sombres et Trophées Hippoclamp, Pteroz et Rocky
 
