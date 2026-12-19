@@ -328,23 +328,14 @@ export async function startMissionInteraction(
 			const missionCompletion = fight.result
 				? await advanceMissionStateOnceTx(tx, currentMission, dinozId, userId)
 				: null;
-			if (fight.result && missionKey === 'mcapt1') {
+			if (fight.result) {
+				// Every Pepper fight is fought by the whole group: the members at the same step advance too.
 				// Use the settled roster, not post-fight HP: a fallen participant still took part.
 				const participants = new Set(
 					fight.fighters.filter(f => f.attacker && f.type === FighterType.DINOZ).map(f => f.id)
 				);
 				participants.delete(dinozId);
-				for (const memberId of participants) {
-					const member = await getActiveMissionState(userId, memberId, tx);
-					if (
-						member?.state.missionKey !== missionKey ||
-						member.state.progression !== progression ||
-						member.state.dinozPlaceId !== currentMission.state.dinozPlaceId
-					)
-						continue;
-					const access = await readPepperAccess(tx, userId, memberId);
-					if (access?.presented) await advanceMissionStateOnceTx(tx, member, memberId, userId);
-				}
+				await advancePepperMembersTx(tx, userId, [...participants], currentMission);
 			}
 			const response = { mode: 'fight', goalType: 'FIGHT_ACTION', fight: { ...fight, missionCompletion } } as const;
 			await savePepperReceipt(tx, userId, dinozId, pepperStep, 'fight', !!autoReequip, response);
@@ -533,10 +524,47 @@ export async function completeMissionInteraction(
 				throw new ExpectedError('fight_victory is deprecated. Fight goals are completed by the fight result.');
 		}
 		const response = await advanceMissionStateOnceTx(tx, currentMission, dinozId, pepper ? userId : undefined);
+		// A Pepper action or talk is done once for the whole group: the members at the same step advance too.
+		// Steps that use up an item stay one per Dino.
+		if (pepper && (goal.type === 'ACTION' || goal.type === 'TALK')) {
+			const group = await tx.dinoz.findFirst({ where: { id: dinozId, userId }, select: { leaderId: true } });
+			const leaderId = group?.leaderId ?? dinozId;
+			const members = await tx.dinoz.findMany({
+				where: { userId, OR: [{ id: leaderId }, { leaderId }], NOT: { id: dinozId } },
+				select: { id: true }
+			});
+			await advancePepperMembersTx(
+				tx,
+				userId,
+				members.map(member => member.id),
+				currentMission
+			);
+		}
 		if (pepperStep) await savePepperReceipt(tx, userId, dinozId, pepperStep, 'manual', false, response);
 		return response;
 	};
 	return gameplayTx ? complete(gameplayTx) : prisma.$transaction(complete);
+}
+
+/** Moves the other group members that are at the same Pepper step, at the same place, one step on. */
+async function advancePepperMembersTx(
+	tx: Prisma.TransactionClient,
+	userId: string,
+	memberIds: number[],
+	source: NonNullable<Awaited<ReturnType<typeof getActiveMissionState>>>
+) {
+	const { missionKey, progression, dinozPlaceId } = source.state;
+	for (const memberId of memberIds) {
+		const member = await getActiveMissionState(userId, memberId, tx);
+		if (
+			member?.state.missionKey !== missionKey ||
+			member.state.progression !== progression ||
+			member.state.dinozPlaceId !== dinozPlaceId
+		)
+			continue;
+		const access = await readPepperAccess(tx, userId, memberId);
+		if (access?.presented) await advanceMissionStateOnceTx(tx, member, memberId, userId);
+	}
 }
 
 function invalidPepperStep() {
