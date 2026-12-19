@@ -305,7 +305,9 @@ describe('capture and stored companions', () => {
 			const owner = fighters.find(member => member.id === input.id)!;
 			const target = fighters.find(member => member.type === FighterType.MONSTER)!;
 			expect(target.name).toBe('goupignon');
-			const data = fight([owner, target], random);
+			// The capture roll is not what this test checks: a roll of 0 always succeeds, so the result no
+			// longer depends on how many random numbers the rest of the fight engine draws first.
+			const data = fight([owner, target], () => 0);
 			expect(activateSkill(data, ownedCatch(owner)!)).toBe(true);
 			expect(target.catcher).toBe(input.id);
 			const result = generateFight(
