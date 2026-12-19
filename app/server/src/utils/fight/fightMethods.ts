@@ -2238,15 +2238,8 @@ export const addStatus = (
 	// Bad status
 	const isBad = BadFightStatus.includes(status);
 
-	// Negate if SELF_CONTROL
+	// Negate if SELF_CONTROL: passive immunity, silent in the fight log
 	if (isBad && hasSkill(fighter, Skill.SELF_CONTROL)) {
-		// Add announce step
-		fightData.steps.push({
-			action: 'skillAnnounce',
-			fid: fighter.id,
-			skill: Skill.SELF_CONTROL
-		});
-
 		return false;
 	}
 
