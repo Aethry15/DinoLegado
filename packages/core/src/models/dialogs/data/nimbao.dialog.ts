@@ -359,7 +359,9 @@ export const nimbaoVenerableMorgDialog = defineDialog({
 	first: 'begin',
 	pnj: pnj('vener'),
 	phases: {
-		begin: { id: 'begin', text: 'npc.venerable.intro.dialog.begin', next: ['morg'] },
+		// En el paso 13 el combate ya pasó: quien sale y vuelve retoma la conversación tras la emboscada
+		// («¿Cómo estás, Venerable?») en vez de pelear otra vez contra Morg, que lo dejaba en bucle.
+		begin: { id: 'begin', text: 'npc.venerable.intro.dialog.begin', next: ['morg', 'grr'] },
 		...phases('venerMorg', [
 			['morg', ['fight'], { name: `${NAMES}.morg`, pnj: MORG }],
 			// A petición del usuario, el combate se ve como la paliza que es: el Venerable debilitado contra Morg,
@@ -372,7 +374,14 @@ export const nimbaoVenerableMorgDialog = defineDialog({
 			['fin', [], { fast: true, pnj: VENER_HURT, effects: [scenario(14)] }]
 		])
 	},
-	links: links('venerMorg', [['morg'], ['fight'], ['haha'], ['aide'], ['grr'], ['fin']])
+	links: links('venerMorg', [
+		['morg', undefined, 'scenario(nimbao,12)'],
+		['fight'],
+		['haha'],
+		['aide'],
+		['grr', undefined, 'scenario(nimbao,13)'],
+		['fin']
+	])
 });
 
 // 13 — La Villa: avisar a Mandrágora.
