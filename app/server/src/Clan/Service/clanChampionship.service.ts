@@ -14,6 +14,7 @@ import {
 	CLAN_CHAMPIONSHIP_PRIZES,
 	clanChampionshipBracket,
 	type ClanChampionshipMatchView,
+	clanChampionshipOpponentPoints,
 	type ClanChampionshipOverview,
 	type ClanChampionshipPhase,
 	clanChampionshipPlacements,
@@ -340,7 +341,12 @@ async function advanceClanChampionship(tx: Tx, id: number, now: Date) {
 	let ties: ClanChampionshipTie[];
 	if (groups) {
 		const entries = await tx.clanChampionshipEntry.findMany({ where: { championshipId: id }, orderBy: { id: 'asc' } });
-		ties = clanChampionshipBracket(rankClanChampionship(entries).map(entry => entry.clanId));
+		const groupMatches = await tx.clanChampionshipMatch.findMany({
+			where: { championshipId: id, round: { lte: CLAN_CHAMPIONSHIP_GROUP_ROUNDS } }
+		});
+		ties = clanChampionshipBracket(
+			rankClanChampionship(withOpponentPoints(entries, groupMatches)).map(entry => entry.clanId)
+		);
 	} else if (matches.length > 1) {
 		ties = nextClanChampionshipTies(winners);
 	} else {
@@ -354,6 +360,22 @@ async function advanceClanChampionship(tx: Tx, id: number, now: Date) {
 	const nextThemes = roundThemes('finals', championship.round + 1, battleCount(ties), final);
 	await openTies(tx, id, championship.round + 1, ties, now, nextThemes, start);
 	await tx.clanChampionship.update({ where: { id }, data: { phase: 'finals', round: championship.round + 1 } });
+}
+
+/** Adds the strength of the rivals met to every group entry, which breaks ties after the points. */
+function withOpponentPoints<T extends { clanId: number; points: number }>(
+	entries: T[],
+	groupMatches: { leftClanId: number | null; rightClanId: number | null; resolvedAt: Date | null }[]
+): (T & { opponentPoints: number })[] {
+	const strength = clanChampionshipOpponentPoints(
+		entries,
+		groupMatches.map(match => ({
+			leftClanId: match.leftClanId,
+			rightClanId: match.rightClanId,
+			played: match.resolvedAt !== null
+		}))
+	);
+	return entries.map(entry => ({ ...entry, opponentPoints: strength.get(entry.clanId) ?? 0 }));
 }
 
 /** Scheduled: opens the edition whose registration has begun and moves the running ones forward. */
@@ -434,7 +456,12 @@ export async function getClanChampionship(req: FastifyRequest, reply: FastifyRep
 		registrationEndAt: championship.registrationEndAt.toISOString(),
 		startAt: championship.startAt.toISOString(),
 		serverTime: now.toISOString(),
-		standings: rankClanChampionship(championship.entries).map(entry => ({
+		standings: rankClanChampionship(
+			withOpponentPoints(
+				championship.entries,
+				championship.matches.filter(match => match.round <= CLAN_CHAMPIONSHIP_GROUP_ROUNDS)
+			)
+		).map(entry => ({
 			clanId: entry.clanId,
 			name: entry.clan.name,
 			points: entry.points,
@@ -444,6 +471,7 @@ export async function getClanChampionship(req: FastifyRequest, reply: FastifyRep
 			byes: entry.byes,
 			scoreFor: entry.scoreFor,
 			scoreAgainst: entry.scoreAgainst,
+			opponentPoints: entry.opponentPoints,
 			played: entry.wins + entry.draws + entry.losses
 		})),
 		matches,

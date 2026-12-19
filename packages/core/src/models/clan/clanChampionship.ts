@@ -6,13 +6,13 @@
  * battle per round against a rival drawn at random. The best clans then meet in knock-out finals,
  * the first against the last, the second against the one before last, and so on.
  */
+import { Reward } from '../rewards/rewardList.js';
 import {
 	CLAN_BATTLE_DRAW_POINTS,
 	CLAN_BATTLE_DURATION_MS,
 	CLAN_BATTLE_LOSS_POINTS,
 	CLAN_BATTLE_WIN_POINTS
 } from './clanBattle.js';
-import { Reward } from '../rewards/rewardList.js';
 
 /** Rounds of the group phase. */
 export const CLAN_CHAMPIONSHIP_GROUP_ROUNDS = 4;
@@ -96,16 +96,64 @@ export interface ClanChampionshipStanding {
 	/** Board points scored and conceded over the group phase: they break ties. */
 	scoreFor: number;
 	scoreAgainst: number;
+	/**
+	 * Strength of the rivals met: the points every group rival has now, added up. A round without
+	 * a rival counts as the average of the real rivals. First tie-break after the points.
+	 */
+	opponentPoints?: number;
+}
+
+/** A group-phase match as the strength of the rivals needs it. */
+export interface ClanChampionshipGroupMatch {
+	leftClanId: number | null;
+	rightClanId: number | null;
+	/** Whether the battle is over (a round without a rival always counts). */
+	played: boolean;
 }
 
 /**
- * The group table, best first: points, then the difference of board points, then the board points
- * scored. Clans still level keep the order they came in (their registration order).
+ * Strength of the rivals of every clan: the points that each group rival it already played has
+ * now, added up. Beating clans that went on to win counts for more than beating clans that hardly
+ * fought. A round without a rival counts as the average of its real rivals, so it neither helps
+ * nor harms.
+ */
+export function clanChampionshipOpponentPoints(
+	standings: Pick<ClanChampionshipStanding, 'clanId' | 'points'>[],
+	groupMatches: ClanChampionshipGroupMatch[]
+): Map<number, number> {
+	const points = new Map(standings.map(entry => [entry.clanId, entry.points]));
+	const rivals = new Map<number, number[]>(standings.map(entry => [entry.clanId, []]));
+	const byes = new Map<number, number>();
+	for (const match of groupMatches) {
+		const { leftClanId: left, rightClanId: right } = match;
+		if (left !== null && right !== null) {
+			if (!match.played) continue;
+			rivals.get(left)?.push(points.get(right) ?? 0);
+			rivals.get(right)?.push(points.get(left) ?? 0);
+		} else {
+			const alone = left ?? right;
+			if (alone !== null) byes.set(alone, (byes.get(alone) ?? 0) + 1);
+		}
+	}
+	const result = new Map<number, number>();
+	for (const [clanId, met] of rivals) {
+		const total = met.reduce((sum, value) => sum + value, 0);
+		const average = met.length > 0 ? total / met.length : 0;
+		result.set(clanId, Math.round((total + average * (byes.get(clanId) ?? 0)) * 10) / 10);
+	}
+	return result;
+}
+
+/**
+ * The group table, best first: points, then the strength of the rivals met, then the difference of
+ * board points, then the board points scored. Clans still level keep the order they came in (their
+ * registration order).
  */
 export function rankClanChampionship<T extends ClanChampionshipStanding>(standings: T[]): T[] {
 	return [...standings].sort(
 		(a, b) =>
 			b.points - a.points ||
+			(b.opponentPoints ?? 0) - (a.opponentPoints ?? 0) ||
 			b.scoreFor - b.scoreAgainst - (a.scoreFor - a.scoreAgainst) ||
 			b.scoreFor - a.scoreFor
 	);
@@ -151,8 +199,7 @@ export function drawClanChampionshipRound(
 		const bye = order.length % 2 === 1 ? order.pop()! : null;
 		const pairs: [number, number][] = [];
 		for (let i = 0; i < order.length; i += 2) pairs.push([order[i], order[i + 1]]);
-		const cost =
-			pairs.filter(([a, b]) => seen.has(pairKey(a, b))).length + (bye !== null && rested.has(bye) ? 1 : 0);
+		const cost = pairs.filter(([a, b]) => seen.has(pairKey(a, b))).length + (bye !== null && rested.has(bye) ? 1 : 0);
 		if (cost < bestCost) {
 			best = { pairs, bye };
 			bestCost = cost;

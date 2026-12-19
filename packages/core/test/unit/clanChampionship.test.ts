@@ -1,21 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { Reward, rewardList } from '../../src/models/rewards/rewardList.js';
+
 import {
 	clanChampionshipBracket,
-	FIRST_CLAN_CHAMPIONSHIP_CUPS,
+	clanChampionshipOpponentPoints,
 	clanChampionshipPlacements,
 	clanChampionshipPodium,
-	clanChampionshipPrizeClans,
-	isClanChampionshipShown,
 	clanChampionshipPoints,
+	clanChampionshipPrizeClans,
 	clanChampionshipStage,
 	drawClanChampionshipRound,
+	FIRST_CLAN_CHAMPIONSHIP_CUPS,
+	isClanChampionshipShown,
 	nextClanChampionshipRoundStart,
 	nextClanChampionshipTies,
 	nextClanChampionshipWindow,
 	openClanChampionshipWindow,
 	rankClanChampionship
 } from '../../src/models/clan/clanChampionship.js';
+import { Reward, rewardList } from '../../src/models/rewards/rewardList.js';
 
 function mulberry32(seed: number) {
 	return () => {
@@ -85,7 +87,15 @@ describe('clan championship group phase', () => {
 	it('avoids a rival already met and a second bye while it can', () => {
 		const random = mulberry32(21);
 		for (let i = 0; i < 30; i++) {
-			const draw = drawClanChampionshipRound([1, 2, 3, 4, 5], [[1, 2], [3, 4]], [5], random);
+			const draw = drawClanChampionshipRound(
+				[1, 2, 3, 4, 5],
+				[
+					[1, 2],
+					[3, 4]
+				],
+				[5],
+				random
+			);
 			expect(draw.bye).not.toBe(5);
 			for (const [a, b] of draw.pairs) {
 				expect([a, b].sort()).not.toEqual([1, 2]);
@@ -107,6 +117,53 @@ describe('clan championship group phase', () => {
 			standing(4, 6, 40, 20)
 		]);
 		expect(ranked.map(row => row.clanId)).toEqual([2, 4, 3, 1]);
+	});
+
+	it('puts first, among clans level on points, the one that beat stronger rivals', () => {
+		// A beat clans that hardly fought (7 points between them); B beat clans that won (31).
+		const ranked = rankClanChampionship([
+			{ ...standing(1, 12, 80, 10), opponentPoints: 7 },
+			{ ...standing(2, 12, 40, 30), opponentPoints: 31 }
+		]);
+		expect(ranked.map(row => row.clanId)).toEqual([2, 1]);
+	});
+
+	it('falls back to the board points when the rivals are as strong', () => {
+		const ranked = rankClanChampionship([
+			{ ...standing(1, 12, 40, 30), opponentPoints: 20 },
+			{ ...standing(2, 12, 80, 10), opponentPoints: 20 }
+		]);
+		expect(ranked.map(row => row.clanId)).toEqual([2, 1]);
+	});
+
+	it('adds up the points the rivals already played have now', () => {
+		const strength = clanChampionshipOpponentPoints(
+			[standing(1, 12), standing(2, 9), standing(3, 3), standing(4, 0)],
+			[
+				{ leftClanId: 1, rightClanId: 2, played: true },
+				{ leftClanId: 3, rightClanId: 4, played: true },
+				{ leftClanId: 1, rightClanId: 3, played: true },
+				{ leftClanId: 2, rightClanId: 4, played: false }
+			]
+		);
+		expect(strength.get(1)).toBe(12); // 9 + 3
+		expect(strength.get(2)).toBe(12); // only the played battle against 1
+		expect(strength.get(3)).toBe(12); // 0 + 12
+		expect(strength.get(4)).toBe(3);
+	});
+
+	it('counts a round without a rival as the average of the real rivals', () => {
+		const strength = clanChampionshipOpponentPoints(
+			[standing(1, 9), standing(2, 6), standing(3, 10), standing(4, 0)],
+			[
+				{ leftClanId: 1, rightClanId: 2, played: true },
+				{ leftClanId: 1, rightClanId: 3, played: true },
+				{ leftClanId: 1, rightClanId: null, played: false },
+				{ leftClanId: 4, rightClanId: null, played: false }
+			]
+		);
+		expect(strength.get(1)).toBe(24); // 6 + 10, plus their average 8
+		expect(strength.get(4)).toBe(0); // no real rival yet
 	});
 });
 
@@ -242,7 +299,15 @@ describe('clanChampionshipPrizeClans', () => {
 	});
 
 	it('falls back on the current members the history misses', () => {
-		const prize = clanChampionshipPrizeClans([1], start, [], [{ userId: 'leo', clanId: 1 }, { userId: 'max', clanId: 7 }]);
+		const prize = clanChampionshipPrizeClans(
+			[1],
+			start,
+			[],
+			[
+				{ userId: 'leo', clanId: 1 },
+				{ userId: 'max', clanId: 7 }
+			]
+		);
 		expect(prize.get('leo')).toBe(1);
 		expect(prize.has('max')).toBe(false);
 	});

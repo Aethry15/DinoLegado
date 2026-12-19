@@ -137,7 +137,7 @@
 			"noClans": "Todavía no hay clanes inscritos.",
 			"winner": "Ganador",
 			"groupTitle": "Clasificación del grupo",
-			"rowTip": "{rank}.º · {played} jugadas: {wins} ganadas, {draws} empatadas, {losses} perdidas · diferencia {diff}",
+			"rowTip": "{rank}.º · {played} jugadas: {wins} ganadas, {draws} empatadas, {losses} perdidas · fuerza de rivales {rivals} · diferencia {diff}",
 			"table": {
 				"clan": "Clan",
 				"played": "PJ",

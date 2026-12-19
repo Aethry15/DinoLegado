@@ -55,7 +55,7 @@
 			"noClans": "Aucun clan inscrit pour le moment.",
 			"winner": "Vainqueur",
 			"groupTitle": "Classement du groupe",
-			"rowTip": "{rank}e · {played} jouées : {wins} gagnées, {draws} nulles, {losses} perdues · différence {diff}",
+			"rowTip": "{rank}e · {played} jouées : {wins} gagnées, {draws} nulles, {losses} perdues · force des adversaires {rivals} · différence {diff}",
 			"table": {
 				"clan": "Clan",
 				"played": "J",
