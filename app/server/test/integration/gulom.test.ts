@@ -48,3 +48,23 @@ it('requires the key and one elixir, transports only the group, then awards the 
 	await expect(selectDialogLink(orb)).rejects.toThrow();
 	expect(await prisma.dinozStatus.count({ where: { dinozId, statusId: S.DARK_ORB } })).toBe(1);
 });
+
+it('takes three Dinos on the last Elixir of Life with only the leader holding the key', async () => {
+	const { id: userId } = await createTestUser({ withTutorial: false });
+	const opts = { userId, placeId: PlaceEnum.CHUTES_MUTANTES };
+	const { id: dinozId } = await createTestDinoz(opts);
+	const ids = [(await createTestDinoz(opts)).id, (await createTestDinoz(opts)).id];
+	await prisma.dinoz.updateMany({ where: { id: { in: ids } }, data: { leaderId: dinozId } });
+	await prisma.dinozStatus.create({ data: { dinozId, statusId: S.SYLVENOIRE_KEY } });
+	const args = { userId, dinozId, dialogId: 'gulom_chutes' };
+	const itemId = Item.ELIXIR_OF_LIFE;
+	const open = async () => selectDialogLink({ ...args, phaseId: (await startDialog(args)).phaseId, linkId: 'again' });
+	expect((await open()).links.map(l => l.id)).toEqual(['noElixir']);
+	await prisma.userItems.create({ data: { userId, itemId, quantity: 1 } });
+	const ready = await open();
+	expect(ready.links.map(l => l.id)).toEqual(['travel']);
+	await selectDialogLink({ ...args, phaseId: ready.phaseId, linkId: 'travel' });
+	expect(await prisma.userItems.count({ where: { userId, itemId, quantity: { gt: 0 } } })).toBe(0);
+	expect(await prisma.dinoz.count({ where: { userId, placeId: PlaceEnum.GOUFFRE } })).toBe(3);
+	expect(await prisma.dinoz.count({ where: { userId, leaderId: dinozId, placeId: PlaceEnum.GOUFFRE } })).toBe(2);
+});
