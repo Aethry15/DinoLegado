@@ -430,7 +430,7 @@ export const placeListv2 = definePlaces({
 			{ target: PlaceEnum.BAO_BOB, condition: 'fx(bouee)' },
 			{ target: PlaceEnum.MARAIS_COLLANT },
 			{ target: PlaceEnum.GO_TO_FOREST, condition: 'fx(chutes)' },
-			{ target: PlaceEnum.GOSOMB, condition: 'fx(morsso)' }
+			{ target: PlaceEnum.GOSOMB, condition: 'active(gulom)+fx(morsso)' }
 		],
 		gathers: [GatherType.FISH],
 		ground: GroundEnum.DIRT,
@@ -673,7 +673,7 @@ export const placeListv2 = definePlaces({
 		moves: [
 			{ target: PlaceEnum.PORTAIL },
 			{ target: PlaceEnum.TOUR_SOMBRE },
-			{ target: PlaceEnum.RETOUR_SURFACE, condition: 'active(gulom)' },
+			{ target: PlaceEnum.RETOUR_SURFACE },
 			{ target: PlaceEnum.DARK_FAKE, condition: 'curmission(ouestu)|curmission(lumi)|curmission(truci2)|fx(morsso)' }
 		],
 		background: 's_dkChutes'

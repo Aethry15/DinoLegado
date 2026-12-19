@@ -3,6 +3,7 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
 import { beforeAll, beforeEach, expect, it } from 'vitest';
 
+import gameConfig from '../../src/config/game.config.js';
 import { loadDialogs } from '../../src/Dialog/Controller/dialog.registry.js';
 import { selectDialogLink, startDialog } from '../../src/Dialog/Service/dialog.service.js';
 import { prisma } from '../../src/prisma.js';
@@ -67,4 +68,26 @@ it('takes three Dinos on the last Elixir of Life with only the leader holding th
 	expect(await prisma.userItems.count({ where: { userId, itemId, quantity: { gt: 0 } } })).toBe(0);
 	expect(await prisma.dinoz.count({ where: { userId, placeId: PlaceEnum.GOUFFRE } })).toBe(3);
 	expect(await prisma.dinoz.count({ where: { userId, leaderId: dinozId, placeId: PlaceEnum.GOUFFRE } })).toBe(2);
+});
+
+it('blocks an already opened passage without spending the elixir when Gulom is paused', async () => {
+	const { id: userId } = await createTestUser({ withTutorial: false });
+	const { id: dinozId } = await createTestDinoz({ userId, placeId: PlaceEnum.CHUTES_MUTANTES });
+	const itemId = Item.ELIXIR_OF_LIFE;
+	await prisma.userItems.create({ data: { userId, itemId, quantity: 1 } });
+	await prisma.dinozStatus.create({ data: { dinozId, statusId: S.SYLVENOIRE_KEY } });
+	const args = { userId, dinozId, dialogId: 'gulom_chutes' };
+	const ready = await selectDialogLink({ ...args, phaseId: (await startDialog(args)).phaseId, linkId: 'again' });
+	const previous = gameConfig.world.activeFeatures;
+	try {
+		gameConfig.world.activeFeatures = previous.filter(key => key !== 'gulom');
+		await expect(startDialog(args)).rejects.toThrow();
+		await expect(selectDialogLink({ ...args, phaseId: ready.phaseId, linkId: 'travel' })).rejects.toThrow();
+		expect((await prisma.userItems.findUniqueOrThrow({ where: { itemId_userId: { userId, itemId } } })).quantity).toBe(
+			1
+		);
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: dinozId } })).placeId).toBe(PlaceEnum.CHUTES_MUTANTES);
+	} finally {
+		gameConfig.world.activeFeatures = previous;
+	}
 });

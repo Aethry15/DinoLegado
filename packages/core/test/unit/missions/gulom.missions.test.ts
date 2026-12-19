@@ -91,7 +91,11 @@ describe('Gulom — misiones del Mundo Sombra', () => {
 		for (const key of ['ouestu', 'truci2', 'lumi']) expect(island).toContain(`"key":"${key}"`);
 		expect(moveCondition(PlaceEnum.TOUR_SOMBRE, PlaceEnum.TOUR_SOMBRE_1)).toContain('"key":"monte"');
 		expect(moveCondition(PlaceEnum.CHUTES_MUTANTES, PlaceEnum.GOSOMB)).toContain('"morsso"');
-		expect(moveCondition(PlaceEnum.GOUFFRE, PlaceEnum.RETOUR_SURFACE)).toContain('"gulom"');
+		expect(moveCondition(PlaceEnum.CHUTES_MUTANTES, PlaceEnum.GOSOMB)).toContain('"gulom"');
+		expect(placeListv2[PlaceEnum.GOUFFRE].moves).toContainEqual(
+			expect.objectContaining({ target: PlaceEnum.RETOUR_SURFACE })
+		);
+		expect(moveCondition(PlaceEnum.GOUFFRE, PlaceEnum.RETOUR_SURFACE)).toBe('null');
 	});
 });
 

@@ -142,4 +142,9 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 const env: GameEnv =
 	GLOBAL.config.isProduction || process.env.DINOLEGADO_PUBLIC_BETA === '1' ? 'production' : 'development';
 
+// Pause Gulom on the live server while keeping existing mission progress intact.
+if (env === 'production' && process.env.DINOLEGADO_PUBLIC_BETA !== '1') {
+	gameConfig[env].world.activeFeatures = gameConfig[env].world.activeFeatures.filter(feature => feature !== 'gulom');
+}
+
 export default gameConfig[env];
