@@ -1,8 +1,8 @@
 {
-	"aviso": "Nimbao está terminado y bloqueado. No edites este archivo a mano: usa «node scripts/nimbao-bloqueo.mjs desbloquear». Ver NIMBAO-BLOQUEADO.md.",
+	"aviso": "Nimbao está terminado y bloqueado. No edites este archivo a mano: usa «node scripts/bloqueo-busquedas.mjs desbloquear nimbao». Ver BUSQUEDAS-BLOQUEADAS.md.",
 	"archivos": {
-		".husky/pre-commit": "8d4aea107d71a7762e6b187fea1514f9de180dd8f02f72480ada06ce5df7c027",
-		"NIMBAO-BLOQUEADO.md": "51b6fc9bd6795d4e532a37fba4ae5ad9867c325cadbc53c68970a0d6ebbcbbbc",
+		".husky/pre-commit": "0bee76103948f11a0e6f3c4197694deac70f175839b08f41cae5ffd53e58e1be",
+		"BUSQUEDAS-BLOQUEADAS.md": "5ac4ceda6bd0b3a1aba7acaebc315e2ce3fb6b5c21e749acf4a25aaef1861ac0",
 		"app/client/public/img/pnj/grizorg.ATTRIBUTION.txt": "81cfd47ed0d71318e2fedd2fc43ad43e8fc102cfc8ba070e98499c3dd578f1f7",
 		"app/client/public/img/pnj/grizorg.webp": "fa59b4f65ff142181857b5986a0360219d13443a70e3e8bdb4b33192f5e9b553",
 		"app/client/public/img/pnj/grizorg_dead.webp": "c37f1d4e80f94324b4303d88df57b090b93836e27e5185b64270a954557efbf0",
@@ -44,11 +44,11 @@
 		"packages/core/src/models/sneak/levels/level9.ts": "067fe18e3fde37063cbf337817b61fc64a356dbe24267f73256a60ee9b035e8b",
 		"packages/core/src/models/sneak/sneakLevel.ts": "74245f8decc48235db19968839c5f313c1da979affc2582701560315f8a54a88",
 		"packages/core/src/models/sneak/sneakList.ts": "23dce398c2e6ea2bf4a099e2504d0b6f14d3f1ad4c4303d7154d986a523dfb26",
-		"packages/core/test/unit/nimbaoBloqueo.test.ts": "e064c41cf5e71bd927ac7084bec2d740ea3fea2591c78c2fd95db00f99dec82a",
+		"packages/core/test/unit/busquedasBloqueadas.test.ts": "4fe1db15103c491d67bb9904cb058b6c5702b2f70f37211033000bd0e91693b9",
 		"packages/core/test/unit/nimbaoMorgAmbush.test.ts": "1596ec46d15d569e74e3bdf590ce547fab250025c5255334b12317b11b820ba1",
 		"packages/core/test/unit/nimbaoWildMonsters.test.ts": "d5c7f5ee6dd9204cacbfc0b6b48d94b8f171428e9b1aadf2d76ebb60e074c84a",
 		"packages/core/test/unit/sneak.test.ts": "d10f3308c0aa2acfd7dec0ce81c68564b01d6dcad7cdcd54eeeddfced54e4c5d",
-		"scripts/nimbao-bloqueo.mjs": "e405dd9b7761b5bde4eef4b629d5dcd5d0f69ea74a91154368c182546fe8b6c4"
+		"scripts/bloqueo-busquedas.mjs": "e0b68eeba4273d273ab0d799495db8ecc63aa5d4e5156883aac2980e0437d7c1"
 	},
 	"textos": {
 		"ES:npc.nimbao": "09fe5670635d2075d1cdcfce17316a8ea3286947a1eff573df145b2ac721f44f",
@@ -74,7 +74,7 @@
 	},
 	"historial": [
 		{
-			"fecha": "2026-12-19T01:57:58.414Z",
+			"fecha": "2026-12-19T02:09:53.177Z",
 			"autor": "bloqueo inicial",
 			"motivo": "Nimbao completo y probado",
 			"cambios": []
