@@ -2911,7 +2911,7 @@
 	"place": {
 		"name": {
 			"port": "Predigerhafen",
-			"market": "Place du Marché",
+			"market": "Marktplatz",
 			"papy": "Chez Papy Joe",
 			"forcebrut": "Forcebrut",
 			"dnv": "Dinoville",
@@ -2931,7 +2931,7 @@
 			"jungle": "Jungle Sauvage",
 			"garde": "Porte de Sylvenoire",
 			"gostep": "Passer la Porte de Sylvenoire",
-			"goorg": "Retourner aux Gorges profondes",
+			"goorg": "Zurück zu den tiefen Schluchten",
 			"gochut": "Retourner vers les Chutes",
 			"gogrum": "Contourner les Chutes",
 			"chutes": "Chutes Mutantes",
@@ -2985,7 +2985,7 @@
 			"scampw": "Repaire de la Team-W",
 			"scaush": "Confins des Steppes",
 			"sport": "Portes de Caushemesh",
-			"sinto1": "S'approcher du Syphon",
+			"sinto1": "Sich dem Siphon nähern",
 			"iroche": "Tête de l'île",
 			"ipont": "Pont",
 			"iporte": "Porte du Niveau Supérieur",
@@ -3040,10 +3040,10 @@
 			"cextra": "Förderanlage",
 			"cpyra1": "Eingang der Pyramide",
 			"cpyra2": "Im Inneren der Pyramide",
-			"marche": "Place du Marché",
-			"gogorg": "Retourner aux Gorges profondes",
-			"sinto2": "S'approcher du Syphon",
-			"itotem": "Ile du Totem"
+			"marche": "Marktplatz",
+			"gogorg": "Zurück zu den tiefen Schluchten",
+			"sinto2": "Sich dem Siphon nähern",
+			"itotem": "Toteminsel"
 		},
 		"description": {
 			"port": "Mönche gründeten den Predigerhafen vor einigen Jahrzehnten. Der Handel mit den Atlantischen Inseln brachte ihm rasch Wohlstand. Wegen der reichen Fischgründe sind die Boote ständig unterwegs. Dein Dinoz braucht einen Schwimmreifen oder muss schwimmen lernen, um die erste Insel zu erreichen.",
