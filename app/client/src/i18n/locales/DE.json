@@ -55,7 +55,7 @@
 			"noClans": "Noch kein Klan angemeldet.",
 			"winner": "Sieger",
 			"groupTitle": "Gruppentabelle",
-			"rowTip": "Platz {rank} · {played} gespielt: {wins} gewonnen, {draws} unentschieden, {losses} verloren · Differenz {diff}",
+			"rowTip": "Platz {rank} · {played} gespielt: {wins} gewonnen, {draws} unentschieden, {losses} verloren · Gegnerstärke {rivals} · Differenz {diff}",
 			"table": {
 				"clan": "Klan",
 				"played": "Sp",

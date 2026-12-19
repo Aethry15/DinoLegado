@@ -55,7 +55,7 @@
 			"noClans": "No clan has registered yet.",
 			"winner": "Winner",
 			"groupTitle": "Group standings",
-			"rowTip": "#{rank} · {played} played: {wins} won, {draws} drawn, {losses} lost · difference {diff}",
+			"rowTip": "#{rank} · {played} played: {wins} won, {draws} drawn, {losses} lost · rivals strength {rivals} · difference {diff}",
 			"table": {
 				"clan": "Clan",
 				"played": "P",

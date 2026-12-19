@@ -126,7 +126,8 @@
 									wins: row.wins,
 									draws: row.draws,
 									losses: row.losses,
-									diff: row.scoreFor - row.scoreAgainst
+									diff: row.scoreFor - row.scoreAgainst,
+									rivals: row.opponentPoints ?? 0
 								}),
 								theme: 'small'
 							}"
