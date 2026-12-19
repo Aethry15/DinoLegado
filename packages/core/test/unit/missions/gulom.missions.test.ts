@@ -10,6 +10,8 @@ import { Boss, bossList } from '../../../src/models/monster/bossList.js';
 import { monsterByKey } from '../../../src/models/monster/monsterKeyMap.js';
 import { placeListv2 } from '../../../src/models/place/placeListv2.js';
 import { shopListV2 } from '../../../src/models/shop/shopListV2.js';
+import { evalCondition } from '../../../src/models/utils/conditions/evalConditions.js';
+import { parseCondition } from '../../../src/models/utils/conditions/parseConditions.js';
 
 const mission = (key: string) => gulomMissions.find(m => m.key === key)!;
 /** La condición ya viene parseada: se compara su forma serializada. */
@@ -123,5 +125,29 @@ describe('Gulom — diálogos y Elixir', () => {
 			item => item.id === itemList[Item.ELIXIR_OF_LIFE].itemId
 		);
 		expect(elixir?.price).toBe(10000);
+	});
+});
+
+describe('Torre Sombra: la puerta del Guardián de la Torre y la subida a los torreones', () => {
+	const doorAndClimb = (mission: string | null, smog = 0) => {
+		const context = {
+			missions: { currentMissionKey: mission, currentMissionStep: 0, finishedMissionKeys: new Set<string>() },
+			user: { scenarios: { smog: { progression: smog } } }
+		} as never;
+		const offered = (to: PlaceEnum) => {
+			const condition = placeListv2[PlaceEnum.TOUR_SOMBRE].moves.find(m => m.target === to)!.condition!;
+			return evalCondition(context, typeof condition === 'string' ? parseCondition(condition) : condition);
+		};
+		return [offered(PlaceEnum.TOUR_SOMBRE_ENTREE), offered(PlaceEnum.TOUR_SOMBRE_1)];
+	};
+
+	it('nunca ofrece los dos destinos a la vez: comparten el mismo punto del mapa', () => {
+		// Sin subida en curso: solo la puerta del Guardián de la Torre (Llave de Sylvanegra).
+		expect(doorAndClimb(null)).toEqual([true, false]);
+		// Misión «Torre Sombra» de Gulom, «Visita al Mundo Sombra» o Smog 15-16: solo la subida.
+		expect(doorAndClimb('monte')).toEqual([false, true]);
+		expect(doorAndClimb('roif')).toEqual([false, true]);
+		expect(doorAndClimb(null, 15)).toEqual([false, true]);
+		expect(doorAndClimb(null, 16)).toEqual([false, true]);
 	});
 });
