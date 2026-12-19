@@ -3132,7 +3132,11 @@
 			"ccrane": "Demon Skull Island",
 			"cextra": "Extraction Complex",
 			"cpyra1": "Pyramid Entrance",
-			"cpyra2": "Inside the Pyramid"
+			"cpyra2": "Inside the Pyramid",
+			"marche": "Market Place",
+			"gogorg": "Return to the Deep Gorges",
+			"sinto2": "Approach the Syphon",
+			"itotem": "Totem Island"
 		},
 		"description": {
 			"port": "Created by monks many years ago, Frish Port has flourished in recent years thanks to increased trade with the Atlanteid Islands. Unfortunately for you, the fish are so plentiful and easy to catch that there are no boats to take you to the nearby islands. The only ways to reach them are by learning to swim or finding a buoy.",

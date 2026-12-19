@@ -3152,7 +3152,10 @@
 			"ccrane": "Isla del Cráneo del Demonio",
 			"cextra": "Complejo de Extracción",
 			"cpyra1": "Entrada de la Pirámide",
-			"cpyra2": "Interior de la Pirámide"
+			"cpyra2": "Interior de la Pirámide",
+			"marche": "Plaza del Mercado",
+			"gogorg": "Volver a las Gargantas Profundas",
+			"sinto2": "Acercarse al Sifón"
 		},
 		"description": {
 			"port": "Fundado por unos monjes hace algunas décadas, el Puerto de Santa Moría prosperó rápidamente gracias al comercio con las Islas Atlanteínas. Como allí abunda el pescado, nunca hay un barco disponible para llevar a los Dinos hasta la primera isla. Así que tendrás que enseñar a nadar a tu Dino o, al menos, conseguirle un flotador antes de poder cruzar.",

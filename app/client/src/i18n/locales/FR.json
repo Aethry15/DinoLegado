@@ -3151,7 +3151,10 @@
 			"ccrane": "Île du crâne du démon",
 			"cextra": "Complexe d'extraction",
 			"cpyra1": "Entrée de la Pyramide",
-			"cpyra2": "Intérieur de la Pyramide"
+			"cpyra2": "Intérieur de la Pyramide",
+			"marche": "Place du Marché",
+			"gogorg": "Retourner aux Gorges profondes",
+			"sinto2": "S'approcher du Syphon"
 		},
 		"description": {
 			"port": "Créé par des moines quelques dizaines d'années auparavant, le Port de Prêche est rapidement devenu florissant grâce aux échanges avec les Iles Atlantéinées. Comme le poisson s'y trouve en grande quantité, aucun bateau n'est jamais disponible pour emmener les Dinoz jusqu'à la première île. Il vous faudra donc soit apprendre à nager à votre Dinoz soit au moins lui trouver une bouée avant de pouvoir traverser.",
