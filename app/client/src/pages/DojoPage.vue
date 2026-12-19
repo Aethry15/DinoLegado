@@ -22,7 +22,7 @@
 					v-if="tournamentState && tournamentState.phase === TournamentPhase.QUALIFICATION"
 				>
 					<img
-						:src="getImgURL('act', 'act_defi')"
+						:src="getImgURL('act/hd', 'act_defi')"
 						v-tippy="{
 							content: formatContent($t('dojo.accessChallenges')),
 							theme: 'small'
@@ -40,7 +40,7 @@
 					}"
 				>
 					<img
-						:src="getImgURL('act', 'act_tournament')"
+						:src="getImgURL('act/hd', 'act_tournament')"
 						v-tippy="{
 							content: formatContent($t('dojo.tournaments')),
 							theme: 'small'
@@ -49,7 +49,7 @@
 				</RouterLink>
 				<RouterLink to="/dojo/test/">
 					<img
-						:src="getImgURL('act', 'act_train')"
+						:src="getImgURL('act/hd', 'act_train')"
 						v-tippy="{
 							content: formatContent($t('dojo.testDinoz')),
 							theme: 'small'
@@ -58,7 +58,7 @@
 				</RouterLink>
 				<RouterLink to="/dojo/history/">
 					<img
-						:src="getImgURL('act', 'act_history')"
+						:src="getImgURL('act/hd', 'act_history')"
 						v-tippy="{
 							content: formatContent($t('dojo.fightHistory')),
 							theme: 'small'
@@ -67,7 +67,7 @@
 				</RouterLink>
 				<RouterLink to="/dojo/ranking/">
 					<img
-						:src="getImgURL('act', 'act_tournament')"
+						:src="getImgURL('act/hd', 'act_tournament')"
 						v-tippy="{
 							content: formatContent($t('dojo.ranking')),
 							theme: 'small'
@@ -76,7 +76,7 @@
 				</RouterLink>
 				<RouterLink to="/dojo/tournaments">
 					<img
-						:src="getImgURL('act', 'act_fav')"
+						:src="getImgURL('act/hd', 'act_fav')"
 						v-tippy="{
 							content: formatContent($t('dojo.tournamentHistory')),
 							theme: 'small'
@@ -90,7 +90,7 @@
 					}"
 				>
 					<img
-						:src="getImgURL('act', 'act_sun')"
+						:src="getImgURL('act/hd', 'act_sun')"
 						v-tippy="{
 							content: formatContent($t('common.myTeam')),
 							theme: 'small'
@@ -234,7 +234,7 @@ export default defineComponent({
 		display: flex;
 		gap: 8px;
 		padding: 8px;
-		height: 47px;
+		height: 41px;
 		align-self: baseline;
 
 		img {
@@ -242,7 +242,7 @@ export default defineComponent({
 			cursor: pointer;
 			flex-shrink: 0;
 			flex-grow: 0;
-			height: 50px;
+			height: 44px;
 
 			&.disabled {
 				filter: grayscale(100%);

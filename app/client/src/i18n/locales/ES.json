@@ -1220,6 +1220,8 @@
 		}
 	},
 	"button": {
+		"bank": "Banco",
+		"clan": "Clan",
 		"buyDinoz": "¡Comprar un Dino!",
 		"chose": "Comprar",
 		"name": "¡Confirmar!",
@@ -1599,7 +1601,7 @@
 		"dinozAlreadyConcentrating": "Este Dino ya se está concentrando.",
 		"dinozNotConcentrating": "Este Dino no se está concentrando.",
 		"dinozConcentrating": "Este Dino se está concentrando y no puede hacer ninguna otra acción.",
-		"concentrationInvalidPlace": "El Dino debe estar junto a Don Baobob.",
+		"concentrationInvalidPlace": "El Dino debe estar junto a Don Bao Bob.",
 		"concentrationDeadDinoz": "Un Dino muerto no puede concentrarse.",
 		"concentrationUnavailableDinoz": "Este Dino no está disponible en este momento.",
 		"concentrationMissingFlippers": "El Dino debe tener las Aletas para empezar esta concentración.",
@@ -3045,7 +3047,7 @@
 			"gogrum": "Rodear las Caídas",
 			"chutes": "Caídas Mutantes",
 			"rasca": "Llamar a un Rascafandra",
-			"baobob": "Casa de Don Baobob",
+			"baobob": "Casa de Don Bao Bob",
 			"dome": "Sulaflota",
 			"marais": "Pantano Pegajoso",
 			"marais_flood": "Pantano Pegajoso",
@@ -3170,7 +3172,7 @@
 			"jungle": "Antiguamente, en esta parte del bosque, que más bien parece una Jungla, vivían unas criaturas extrañas que, según los pocos testimonios, parecían una especie de Monos-Ninja. Pero hace ya décadas que no se ha visto a ninguna de ellas, hasta tal punto que hoy muchos dudan de que hayan existido alguna vez.",
 			"garde": "Esta parte de la Jungla es sin duda una de las más desconocidas de Dinoland. Pocos maestros Dinos se han aventurado en ella, y menos aún han vuelto con vida... ¡La vegetación es tan densa que forma una verdadera muralla infranqueable de varios kilómetros! La única abertura practicable es un pequeño portal construido al borde del bosque de Sylvenoire y protegido por una criatura extraña conocida como «Guardián del Bosque».",
 			"chutes": "Las Cataratas Mutantes son sin duda uno de los mayores misterios de Dinoland. El agua del océano se precipita todo el día en este inmenso agujero sin que su nivel baje. Grandes científicos han imaginado que existe un lugar muy lejano donde el agua vuelve al océano, pero nadie los ha creído nunca.",
-			"baobob": "Don Baobob es un personaje extraño. Asegura ser uno de los representantes de un antiguo pueblo de gigantes que desapareció de la superficie de Dinoland hace cientos de años. Su ojo probablemente ha sido testigo de los secretos mejor guardados de Dinoland. Las historias que cuenta son extraordinarias y divierten mucho a los niños.",
+			"baobob": "Don Bao Bob es un personaje extraño. Asegura ser uno de los representantes de un antiguo pueblo de gigantes que desapareció de la superficie de Dinoland hace cientos de años. Su ojo probablemente ha sido testigo de los secretos mejor guardados de Dinoland. Las historias que cuenta son extraordinarias y divierten mucho a los niños.",
 			"dome": "Una auténtica ciudad submarina: la Cúpula Soulaflotte alberga a los últimos supervivientes de la civilización de los Atlantes. Antiguamente dominaban las Islas Atlanteínas, pero una extraña enfermedad los exterminó casi por completo. Aun así, la Cúpula sigue siendo magnífica a pesar de los muchos siglos que han pasado.",
 			"marais_flood": "¡Este pantano, que ocupa el centro del archipiélago, es un auténtico problema para los viajeros! Cambia de estado según el día. Dicen que existe desde hace milenios, y algunos incluso piensan que es un gigantesco ser vivo con un sentido del humor pésimo. ¡Hoy el pantano está totalmente inundado! No puedes moverte por él. Tendrás que esperar a mañana para salir de este lodazal.",
 			"marais_fog": "¡Este pantano, que ocupa el centro del archipiélago, es un auténtico problema para los viajeros! Cambia de estado según el día. Dicen que existe desde hace milenios, y algunos incluso piensan que es un gigantesco ser vivo con un sentido del humor pésimo. Hoy el pantano está perdido en la niebla... Seguramente no encontrarás ningún monstruo con el que combatir.",
@@ -3574,7 +3576,7 @@
 			"labowi": "El profesor Henderson entregó el Trofeo de los Smogs durante la crisis del laboratorio corrupto. Por desgracia, solo se pudo crear un smog en esta búsqueda.",
 			"tour": "¡Este maillot amarillo premia tu magnífica Vuelta a Dinoland! Ahora formas parte de los grandes exploradores de Dinoland.",
 			"vener": "El Ojo del Venerable es un objeto rarísimo. ¡Solo los más grandes Guerreros pueden conseguirlo! Dicen que tiene propiedades mágicas increíblemente poderosas...",
-			"taurus": "Ayudaste a Don Baobob a devolver al poderoso Moueffe infernal Taurus a las profundidades del Mundo Oscuro. No lo volverás a ver en mucho tiempo, y tu valentía ya empieza a cruzar las fronteras de Dinoland.",
+			"taurus": "Ayudaste a Don Bao Bob a devolver al poderoso Moueffe infernal Taurus a las profundidades del Mundo Oscuro. No lo volverás a ver en mucho tiempo, y tu valentía ya empieza a cruzar las fronteras de Dinoland.",
 			"belius": "Has eliminado al poderoso Polvorón infernal Belius. Ha vuelto a las profundidades del Mundo Oscuro. Este trofeo te permite desbloquear 3 nuevas razas de Dinos demonio en la tienda demoníaca.",
 			"scorp": "Has expulsado al poderoso Winks infernal Scorpus. Ha vuelto a las profundidades del Mundo Oscuro.",
 			"msg": "Esta reserva ilimitada de sellos homologados por los Servicios Postales Dinozianos valida tu estancia en Dinovilla",
@@ -4069,7 +4071,7 @@
 			"darki2": "Pigmou Oscuro",
 			"darki3": "Winks Oscuro",
 			"taurus": "Taurus",
-			"bao": "Don Baobob",
+			"bao": "Don Bao Bob",
 			"gropi": "Gropión",
 			"mimic": "Mímico",
 			"earth2": "Elemental piernas",
@@ -4366,7 +4368,7 @@
 	},
 	"npc": {
 		"clinic": {
-			"name": "Anna Tomía",
+			"name": "Ana Tomía",
 			"nurseName": "Enfermera",
 			"sellerName": "Vendedor de vino",
 			"eugeneName": "Profesor Eugenio",
@@ -4386,11 +4388,11 @@
 				},
 				"intro": {
 					"begin": "Al cruzar las calles de Dinovilla, ves a una persona que te hace señas para que te acerques...",
-					"salut": "Hola, Maestro dino. Me llamo Anna Tomía, acabo de llegar a la ciudad y necesitaría tu ayuda.",
+					"salut": "Hola, Maestro dino. Me llamo Ana Tomía, acabo de llegar a la ciudad y necesitaría tu ayuda.",
 					"aide": "Pues verás, vengo a instalarme en Dinovilla para ejercer mi profesión. Me gustaría construir una clínica... Tengo el permiso del Rey, pero no encuentro dónde construirla.",
-					"info": "Vengo de una región más al Norte. Anna Tomía no es mi nombre real, quería darle un toque más local... Pero ¿me estabas escuchando, al menos?",
+					"info": "Vengo de una región más al Norte. Ana Tomía no es mi nombre real, quería darle un toque más local... Pero ¿me estabas escuchando, al menos?",
 					"blabla": "Si tuvieras la bondad de recorrer Dinovilla para preguntar a los vecinos dónde hay un lugar apartado para construir este edificio, serías un cielo.",
-					"end": "Anna Tomía ya se ha ido a hablar con otra persona. Si quieres impresionarla, ¡date prisa!",
+					"end": "Ana Tomía ya se ha ido a hablar con otra persona. Si quieres impresionarla, ¡date prisa!",
 					"quit": "Veo que no eres la persona que busco... Qué le vamos a hacer."
 				},
 				"eugene": {
@@ -4414,7 +4416,7 @@
 					"begin": "¡Ah, por fin noticias de mi campeón!",
 					"suite": "¡Me alegro muchísimo! Dime rápido dónde está ese lugar maravilloso.",
 					"vin": "¿El vendedor de vino? ¡Qué majo! Vamos a ver el terreno. Le daré las gracias como se merece.",
-					"end": "Anna Tomía ya se ha ido sin esperarte."
+					"end": "Ana Tomía ya se ha ido sin esperarte."
 				},
 				"site": {
 					"begin": "Este es un lugar adecuado para la clínica, pero ahora hay que encontrar mano de obra...",
@@ -5341,7 +5343,7 @@
 			}
 		},
 		"baoBob": {
-			"name": "Don Baobob",
+			"name": "Don Bao Bob",
 			"dialog": {
 				"begin": "Hola, hola, hola, ¿qué quieres de mí, Maestro Criador?",
 				"question": "¿Una pregunta? Mmmmmm.... ¿Y si mejor le doy una pequeña Misión a tu Dino? ¡Con unos amigos organizamos rallies por todo Dinoland!",
@@ -5380,9 +5382,9 @@
 		"baoFan": {
 			"name": "Fan de Bao",
 			"dialog": {
-				"begin": "¡Hola, señor! ¿Has hablado con Don Baobob? Es súper geniaaaaaal, ¿¿¿a que sí???",
+				"begin": "¡Hola, señor! ¿Has hablado con Don Bao Bob? Es súper geniaaaaaal, ¿¿¿a que sí???",
 				"ok": "¡¡A que sí!! ¡Es guay a tope! ¡Hasta crucé el Bosque de Grumhel a propósito para que me contara un montón de historias geniales! ¿Sabes qué? ¡Una vez dejó KO a un Gorilos demonio! ¡Que sí, que sí! ¡Y estaba rodeado de un montón de animales malos! ¿Y sabes qué? ¡Pues les ganó a todos!",
-				"wah": "¡Sí! ¡Y Don Baobob me quiso enseñar algunas cosas! ¡Dijo que tengo mucho talento para mi edad! Genial, ¿eh? Espera, mira... voy a hechizar algo, ¿quieres que te lo enseñe?",
+				"wah": "¡Sí! ¡Y Don Bao Bob me quiso enseñar algunas cosas! ¡Dijo que tengo mucho talento para mi edad! Genial, ¿eh? Espera, mira... voy a hechizar algo, ¿quieres que te lo enseñe?",
 				"yes": ".............. ¡Listo, ya está! ¿Lo quieres? Toma... ¡Es un Hechizo Bao! Así que cuídalo, ¿eh? Debería ayudar a tu Dino durante algunos combates. Cuando se agote todo el fluido espitrual, puedes volver a verme para que lo recargue.",
 				"spirit": "Eh... ¡sí, eso! ¡Espitri... peritel... espriti...! ¡Oh, qué complicadas son vuestras palabras tecnológicas!",
 				"thanks": "Ooo, ¿ya te vas?... Volverás, ¿eh? ¡Hasta pronto, entonces!",
@@ -5544,7 +5546,7 @@
 			"name": "Bao Babe"
 		},
 		"madameX": {
-			"name": "Madame X",
+			"name": "Señora X",
 			"dialog": {
 				"begin": "Al pasar por Fuerzabruta, te encuentras con una mujer que parecía estar esperándote justamente a ti.",
 				"talk": "Vaya, vaya, ¿así que este es el joven Maestro Criador del que tanto he oído hablar? Parece que Papy José habla muy bien de ti, por lo mucho que te esfuerzas en cumplir sus misiones.",
@@ -5752,7 +5754,7 @@
 			}
 		},
 		"baobobQuest": {
-			"name": "Don Baobob",
+			"name": "Don Bao Bob",
 			"choice": {
 				"ok": "Busco...",
 				"star": "???"
@@ -5760,7 +5762,7 @@
 			"dialog": {
 				"begin": "¿Qué vienes a hacer a mi casa a estas horas tan tempranas?",
 				"ok": "¡Ah! Sí, todavía estoy medio dormido, no me había dado cuenta. Toma, la había guardado para ti. Espero, en todo caso, que no te traiga demasiados problemas...",
-				"star": "¡Con estas extrañas palabras, Don Baobob te confía la 6.ª estrella mágica! ¡¡¡Solo falta una!!!"
+				"star": "¡Con estas extrañas palabras, Don Bao Bob te confía la 6.ª estrella mágica! ¡¡¡Solo falta una!!!"
 			}
 		},
 		"forcebrutOrganizer": {
@@ -6017,7 +6019,7 @@
 				"p7": "¡Felicidades por matar al Rascafandra! Para poder cruzar las Cataratas Mutantes, necesitarás un objeto especial. Quizá el Archisabio de la Cúpula Soulaflotte pueda contarte más al respecto...",
 				"p8": "¡Oh! ¡Has conseguido el Guante de los Zors! ¡Felicidades! Pero todavía te falta algo para poder cruzar las Cataratas Mutantes. Si no recuerdo mal, un Monje ZenZen podría serte útil.",
 				"p9": "Ya puedes llegar al Bosque de Grumhel. Espero que vivas allí muchas aventuras. Vuelve a verme un poco más tarde, cuando hayas conseguido el objeto de los Korgons.",
-				"p10": "Las aletas Korgon te permitirán aceptar el desafío de Don Baobob. Pero te aconsejo que vayas bien preparado, porque no será pan comido.",
+				"p10": "Las aletas Korgon te permitirán aceptar el desafío de Don Bao Bob. Pero te aconsejo que vayas bien preparado, porque no será pan comido.",
 				"p11": "Ahora que tienes la llave de la puerta de Sylvenoire, ¡por fin podrás llegar a las Estepas Magnéticas! Allí te esperan muchos peligros, espero que sobrevivas...",
 				"p12": "Ahora formas parte de los Grandes Aventureros. Seguro que todavía quedan muchos secretos ocultos en Dinoland, pero por ahora no tengo nada más que aconsejarte. Vuelve a verme de vez en cuando: ¡quizá entonces tenga información nueva!",
 				"p13": "¡Hola, Maestro Dino! Uy, uy, ¿estás perdido?\n¿Y si vas al foro a pedir ayuda?\nCientos de maestros Dinos han pasado antes que tú y su experiencia te será muy útil. ¡Además, algún día te tocará a ti compartir tu gran conocimiento del Universo DinoLegado!"
@@ -6036,9 +6038,9 @@
 		},
 		"intro": {
 			"names": {
-				"barPatron": "Borracho de la barra",
-				"baoBobFormal": "Don Baobob",
-				"baoBob": "Don Baobob",
+				"barPatron": "Barril sin fondo",
+				"baoBobFormal": "Don Bao Bob",
+				"baoBob": "Don Bao Bob",
 				"taurus": "Taurus",
 				"unknown": "???"
 			},
@@ -6059,7 +6061,7 @@
 				},
 				"choice": {
 					"poivrot": "¡Quiero ser el maestro dino más poderoso!",
-					"bao": "¿Bao? ¿Te refieres al mismísimo Don Baobob?",
+					"bao": "¿Bao? ¿Te refieres al mismísimo Don Bao Bob?",
 					"guerre": "He notado que había muchos monstruos por los alrededores.",
 					"boit": "¡No tengo miedo!",
 					"glop": "¿De verdad se puede decir eso en una web de juegos?",
@@ -6133,7 +6135,7 @@
 					"vade": "¡Déjamelo a mí, este es duro de pelar!",
 					"fightWin": "Cof... Gruf...\nNo creas que te has librado del gran Taurus, el Moueffe infernal. Volveré... y entonces...\nVuestro mundo se hundirá en una pesadilla permanente.\nPor ahora me retiro...",
 					"ouf": "¡Hasta nunca!...\nTodavía te queda mucho camino por recorrer, pero algún día, no lo dudo, serás más fuerte que yo,\ny entonces serás tú quien salve el mundo de Dinoland. Mientras tanto, ¡hazte más fuerte!",
-					"move": "Te desplomas, agotado por tantos combates. Don Baobob te lleva hasta Dinovilla.\nTodo ha vuelto a ser como antes, como si no hubiera pasado nada...",
+					"move": "Te desplomas, agotado por tantos combates. Don Bao Bob te lleva hasta Dinovilla.\nTodo ha vuelto a ser como antes, como si no hubiera pasado nada...",
 					"fight": ""
 				},
 				"choice": {
@@ -9723,7 +9725,7 @@
 				"kill": "Pirantas",
 				"sophie": {
 					"name": "La pequeña Sophie",
-					"text": "¡Oh! ¡Gracias! ¡Qué amable por traerme estas deliciosas Pirantas para mi cumpleaños! ¡Dale muchos besitos a Don Baobob de mi parte!"
+					"text": "¡Oh! ¡Gracias! ¡Qué amable por traerme estas deliciosas Pirantas para mi cumpleaños! ¡Dale muchos besitos a Don Bao Bob de mi parte!"
 				},
 				"end": "Me gusta hacer regalos... Toma, aquí tienes tu recompensa."
 			},
@@ -9768,19 +9770,19 @@
 				"kill": "Anguilloz",
 				"wineMerchant": {
 					"name": "Vendedor de Vinos",
-					"text": "¿Eh? ¿Vienes de parte de Don Baobob? ¿¿Buscas vinagre?? Toma, tengo este viejo Château Fuerzabruta que debería ser perfecto para cocinar."
+					"text": "¿Eh? ¿Vienes de parte de Don Bao Bob? ¿¿Buscas vinagre?? Toma, tengo este viejo Château Fuerzabruta que debería ser perfecto para cocinar."
 				},
 				"fisher": {
 					"name": "Pescador",
-					"text": "¿Buscas al amigo de Don Baobob? Me parece que se fue a visitar a la señora Seyche a Dinovilla."
+					"text": "¿Buscas al amigo de Don Bao Bob? Me parece que se fue a visitar a la señora Seyche a Dinovilla."
 				},
 				"madameSeyche": {
 					"name": "Señora Seyche",
-					"text": "¡¡¡Ooooh, qué Dino tan monito y chiquitín!!! ¿Qué? ¿Buscas al amigo de Don Baobob? Se fue a ver al bueno de Papy José: ¡dicen que tenían que hablar de cosas de hombres!"
+					"text": "¡¡¡Ooooh, qué Dino tan monito y chiquitín!!! ¿Qué? ¿Buscas al amigo de Don Bao Bob? Se fue a ver al bueno de Papy José: ¡dicen que tenían que hablar de cosas de hombres!"
 				},
 				"adamNature": {
 					"name": "Adam Nature",
-					"text": "¡Mmmm! ¡¡Anguilloz en vinagre!! ¡Me encantaaaan! Perdona por no haber esperado en el Puerto de Santa Moría. Voy a avisar a Don Baobob para que te recompense como es debido."
+					"text": "¡Mmmm! ¡¡Anguilloz en vinagre!! ¡Me encantaaaan! Perdona por no haber esperado en el Puerto de Santa Moría. Voy a avisar a Don Bao Bob para que te recompense como es debido."
 				},
 				"end": "¿Así que dando vueltas por todas partes durante una Misión, eh? Adam me lo ha contado todo. Esto es para ti."
 			},
@@ -9795,7 +9797,7 @@
 				"begin": "¡Participa en el Rally de las Sardinas! ¡Llega al Puerto de Santa Moría lo más rápido posible!",
 				"step": {
 					"name": "Etapa del Rally",
-					"description": "Has superado una etapa del Rally: ¡ahora debes volver a ver a Don Baobob!"
+					"description": "Has superado una etapa del Rally: ¡ahora debes volver a ver a Don Bao Bob!"
 				},
 				"end": "Felicidades por este Rally, aquí tienes tu premio."
 			},
@@ -9805,7 +9807,7 @@
 				"step": {
 					"name": "Etapa del Rally",
 					"description": "Has superado la primera etapa del Rally: ¡ahora debes ir a la Universidad!",
-					"description2": "Has superado la segunda etapa del Rally: ¡ahora debes volver a ver a Don Baobob!"
+					"description2": "Has superado la segunda etapa del Rally: ¡ahora debes volver a ver a Don Bao Bob!"
 				},
 				"end": "Felicidades por este Rally, aquí tienes tu premio."
 			},
@@ -9816,7 +9818,7 @@
 					"name": "Etapa del Rally",
 					"description": "Has superado la primera etapa del Rally: ¡ahora debes ir a Fuerzabruta!",
 					"description2": "Has superado la segunda etapa del Rally: ¡ahora debes ir a las Laderas de Basalto!",
-					"description3": "Has superado la última etapa del Rally: ¡ahora debes volver a ver a Don Baobob!"
+					"description3": "Has superado la última etapa del Rally: ¡ahora debes volver a ver a Don Bao Bob!"
 				},
 				"end": "Felicidades por este Rally, aquí tienes tu premio."
 			},
@@ -9825,7 +9827,7 @@
 				"begin": "¡Participa en el Rally de las Ballenas! ¡Ve a Fosselave y vuelve aquí lo más rápido posible!",
 				"step": {
 					"name": "Etapa del Rally",
-					"description": "Has superado la etapa del Rally: ¡ahora debes volver cuanto antes a casa de Don Baobob!"
+					"description": "Has superado la etapa del Rally: ¡ahora debes volver cuanto antes a casa de Don Bao Bob!"
 				},
 				"end": "Felicidades por este Rally, aquí tienes tu premio."
 			},
@@ -9839,7 +9841,7 @@
 					"description3": "Felicidades por superar la tercera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fosselave. ¡Suerte con la escalada del Gran Todo Caliente!",
 					"description4": "Felicidades por superar la cuarta etapa de la Vuelta a Dinoland. La siguiente etapa está en el Campamento Korgon del Bosque de Grumhel. ¡Que no te frenen esos bichos asquerosos!",
 					"description5": "Felicidades por superar la quinta etapa de la Vuelta a Dinoland. ¡La siguiente etapa está en el Lindero del Bosque! Cuidado no te pierdas por el Camino Oscuro...",
-					"description6": "¡Felicidades por superar la sexta etapa de la Vuelta a Dinoland! La última etapa consiste en llegar hasta Don Baobob para ganar esta Vuelta."
+					"description6": "¡Felicidades por superar la sexta etapa de la Vuelta a Dinoland! La última etapa consiste en llegar hasta Don Bao Bob para ganar esta Vuelta."
 				},
 				"end": "¡Bravo! Ha sido una Vuelta a Dinoland magnífica. ¡Aquí tienes una recompensa digna de tu hazaña!"
 			}
@@ -10318,13 +10320,13 @@
 					"text": "Has conseguido el Maletín Negro de manos de un hombre con una larga gabardina. ¡Esta misión parece bastante fácil!"
 				},
 				"madameX": {
-					"name": "Madame X",
+					"name": "Señora X",
 					"text": "Qué raro... Este maletín... ¡TIENE UNA TRAMPA!"
 				},
 				"trap": {
 					"name": "¡Trampa!",
-					"begin": "Habían metido un Gluon en el maletín, ¡seguramente para atacar a Madame X!",
-					"win": "¡Madame X está encantada de que hayas desactivado el maletín por ella!"
+					"begin": "Habían metido un Gluon en el maletín, ¡seguramente para atacar a Señora X!",
+					"win": "¡Señora X está encantada de que hayas desactivado el maletín por ella!"
 				},
 				"end": "Gracias por tu valiosa ayuda. ¡Aquí tienes tu recompensa!"
 			},
@@ -10347,7 +10349,7 @@
 				"attack2": {
 					"name": "¡Al Ataaaaque!",
 					"begin": "¡¡¡Aarrrgg!!!",
-					"win": "¡Has capturado al mercader! Habrá que llevárselo a Madame X"
+					"win": "¡Has capturado al mercader! Habrá que llevárselo a Señora X"
 				},
 				"end": "¡Gracias por traer a este traidor al Reino! No te preocupes, ¡ya sé cómo hacerlo confesar! Eso sí, espero que no te hayas equivocado de persona..."
 			},
@@ -10361,15 +10363,15 @@
 				"investigate": {
 					"name": "Investigar",
 					"begin": "¡Mientras buscabas pistas, unos mercaderes enfadados encuentran y atacan a tu Dino!",
-					"win": "La situación va a ser difícil de explicar... ¿quizá sea mejor informar a Madame X?"
+					"win": "La situación va a ser difícil de explicar... ¿quizá sea mejor informar a Señora X?"
 				},
 				"madameX": {
-					"name": "Madame X",
+					"name": "Señora X",
 					"text": ".... (le cuentas toda la historia) ... ¡¿Qué?! ¿¡Así que de verdad buscaban a tu Dino!? Hmm... entiendo. Me va a hacer falta tiempo para enterrar este asunto. Mientras tanto, ¡ve a esconderte a las Colinas Escarpadas!"
 				},
 				"wait": {
 					"name": "Esperar",
-					"text": "Esperas a que Madame X se ponga en contacto contigo..."
+					"text": "Esperas a que Señora X se ponga en contacto contigo..."
 				},
 				"messagemx": {
 					"name": "Mensaje MX",
@@ -10406,11 +10408,11 @@
 					"text": "Mis dos socios deseaban expresarle su gratitud y preguntarle humildemente si no sería posible algún arreglo para evitar los tormentos de la prisión, que nos harían desperdiciar lo que todos los grandes poetas han llamado \"nuestros mejores años\". Gracias por su comprensión."
 				},
 				"madameX1": {
-					"name": "Madame X",
+					"name": "Señora X",
 					"text": "¿QUÉ? ¿Te has hecho amigo de unos forajidos? ... Después de todo, no estoy segura de que seas muy buen agente... En fin: han infringido la ley, y aunque sean muy majos, ¡no dejan de ser culpables!"
 				},
 				"madameX2": {
-					"name": "Madame X",
+					"name": "Señora X",
 					"text": "Ya que insistes, haré lo posible para que se les concedan atenuantes, pero aun así tendrán que hacer trabajos comunitarios, ¡como ordenar la biblioteca de la Universidad! Y tú los vas a ayudar, ya que te caen tan bien."
 				},
 				"louisS2": {
@@ -10432,7 +10434,7 @@
 				"begin": "Alguien trafica con reliquias falsas de la civilización Ashpuk. Sospechamos que hay gente poderosa implicada. Envía a tu Dino a investigar. Para ello, debe poder llegar al Gran Todo Caliente.",
 				"informer": {
 					"name": "El Soplón",
-					"text": "Soy el encargado de reunir información para Madame X en este barrio. Nos han informado de que por la noche pasan cosas raras por la zona de las Ruinas Ashpuk..."
+					"text": "Soy el encargado de reunir información para Señora X en este barrio. Nos han informado de que por la noche pasan cosas raras por la zona de las Ruinas Ashpuk..."
 				},
 				"hide1": {
 					"name": "Esconderse",
@@ -10459,10 +10461,10 @@
 				},
 				"search": {
 					"name": "Registrarlo",
-					"text": "Tras vencer al sospechoso, encuentras encima de él varias bolsitas de tierra de las ruinas y una tarjeta de visita a nombre de \"Don Fuego\". ¡Es hora de informar a Madame X!"
+					"text": "Tras vencer al sospechoso, encuentras encima de él varias bolsitas de tierra de las ruinas y una tarjeta de visita a nombre de \"Don Fuego\". ¡Es hora de informar a Señora X!"
 				},
 				"madameX": {
-					"name": "Madame X",
+					"name": "Señora X",
 					"text": "¿Don Fuego? Vaya, qué casualidad tan curiosa... Es uno de los mercaderes más conocidos de Fosalava y tiene muchos apoyos en la Corte. Para hacerlo caer, habría que encontrar pruebas que lo impliquen directamente."
 				},
 				"hide2": {
@@ -10483,7 +10485,7 @@
 				},
 				"challenge2": {
 					"name": "¡Atrapar a los sospechosos!",
-					"win": "Tras vencerlos, los sospechosos te confiesan que fabrican reliquias falsas con la tierra de las Ruinas Ashpuk. Más vale llevárselos a Madame X..."
+					"win": "Tras vencerlos, los sospechosos te confiesan que fabrican reliquias falsas con la tierra de las Ruinas Ashpuk. Más vale llevárselos a Señora X..."
 				},
 				"end": "¡Genial, unos pardillos! Me encargaré de que testifiquen contra Don Fuego. Viene de perlas: justo se estaba haciendo demasiado rico, y era demasiado popular en la Corte para deshacerse de él por los medios clásicos... ¡Gracias por la ayuda!"
 			}
@@ -11623,15 +11625,15 @@
 			"pub": {
 				"title": "Vivir una aventura",
 				"begin": "¡Habla con los lugareños para quizá saber más sobre el mundo al que acabas de llegar!",
-				"end": "Sigue a Don Baobob en esta nueva aventura: seguro que te enseñará muchas cosas...",
+				"end": "Sigue a Don Bao Bob en esta nueva aventura: seguro que te enseñará muchas cosas...",
 				"helpers": {
 					"pilier": "¡Es él!"
 				}
 			},
 			"baobob": {
-				"title": "Sigue a Don Baobob",
+				"title": "Sigue a Don Bao Bob",
 				"begin": "",
-				"end": "Sigue a Don Baobob en esta nueva aventura: seguro que te enseñará muchas cosas...",
+				"end": "Sigue a Don Bao Bob en esta nueva aventura: seguro que te enseñará muchas cosas...",
 				"helpers": {
 					"intro4": "¡Es aquí!",
 					"intro5": "¡Es aquí!",
