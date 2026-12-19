@@ -235,6 +235,8 @@ export function dueClanBattleScoreCounts(lastCountAt: Date, now: Date, endAt: Da
  * What happens when a Dinoz steps onto a neighbouring cell. Stepping onto an opposing
  * Dinoz starts a fight joined by every Dinoz in the ten cells around the two of them;
  * attacked from behind, the defender fights alone against the attacker alone.
+ * Nobody can attack into an entry column, but the Dinoz standing there still join the
+ * fights around them, to help an ally who attacks as much as one who is attacked.
  */
 export function resolveClanBattleMove(
 	obstacles: readonly ClanBattleCell[],
@@ -274,12 +276,7 @@ export function resolveClanBattleMove(
 		type: 'fight',
 		target: target.id,
 		attackers: [unit.id, ...nearby.filter(other => other.side === unit.side).map(other => other.id)],
-		defenders: [
-			target.id,
-			...nearby
-				.filter(other => other.side === target.side && other.x !== clanBattleEntryColumn(other.side))
-				.map(other => other.id)
-		],
+		defenders: [target.id, ...nearby.filter(other => other.side === target.side).map(other => other.id)],
 		fromBehind
 	};
 }
@@ -413,7 +410,10 @@ export type ClanBattleReplayEvent = { id: number; at: string } & (
 			attackerWon: boolean;
 			losses: ClanBattleLoss[];
 			dead: number[];
-			/** Where the attacker ends up when it took the cell it fought for. */
+			/**
+			 * Only in fights from before the attacker stopped advancing: the cell it took.
+			 * New fights leave the attacker where it was and record no position.
+			 */
 			x?: number;
 			y?: number;
 	  }

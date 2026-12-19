@@ -3,7 +3,13 @@ import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
-import { AuraFxType, DinoAction, LifeEffect, StatusEffect } from '@dinorpg/core/models/fight/transpiler.js';
+import {
+	AuraFxType,
+	DinoAction,
+	LifeEffect,
+	SkillFxType,
+	StatusEffect
+} from '@dinorpg/core/models/fight/transpiler.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it } from 'vitest';
@@ -491,6 +497,46 @@ describe('Yakuzi fight dialogue', () => {
 				);
 				expect(line.text.text).toBe(text);
 			}
+		}
+	});
+});
+
+describe('field environments', () => {
+	const prepare: FightStep = { action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [] };
+
+	it("St. Elmo's Fire covers the field in lightning and the field clears when it ends", () => {
+		const visual = transpileFight(
+			[recap()],
+			[
+				prepare,
+				{ action: 'activateEnvironment', environment: Skill.FEU_DE_ST_ELME },
+				{ action: 'expireEnvironment', environment: Skill.FEU_DE_ST_ELME }
+			],
+			t,
+			true
+		);
+		const env = visual.filter(step => step.action === DinoAction.SKILL && step.skill === SkillVisualEffect.ENV);
+		expect(env).toEqual([
+			{ action: DinoAction.SKILL, skill: SkillVisualEffect.ENV, details: { type: SkillFxType.Lightning } },
+			{ action: DinoAction.SKILL, skill: SkillVisualEffect.ENV, details: { remove: true } }
+		]);
+	});
+
+	it('every environment has its own look', () => {
+		for (const [skill, type] of [
+			[Skill.PAYS_DE_CENDRE, SkillFxType.Fire],
+			[Skill.AMAZONIE, SkillFxType.Wood],
+			[Skill.ABYSSE, SkillFxType.Water],
+			[Skill.FEU_DE_ST_ELME, SkillFxType.Lightning],
+			[Skill.OURANOS, SkillFxType.Air]
+		] as const) {
+			const visual = transpileFight(
+				[recap()],
+				[prepare, { action: 'activateEnvironment', environment: skill }],
+				t,
+				true
+			);
+			expect(visual).toContainEqual({ action: DinoAction.SKILL, skill: SkillVisualEffect.ENV, details: { type } });
 		}
 	});
 });

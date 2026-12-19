@@ -497,6 +497,12 @@ const routes: RouteRecord[] = [
 				component: () => import('../components/devourer/DevourerShareFight.vue')
 			},
 			{
+				path: '/dojo/simulation/:userId',
+				name: 'DojoSimulation',
+				component: () => import('../components/dojo/DojoSimulation.vue'),
+				meta: { auth: true }
+			},
+			{
 				path: '/dojo',
 				name: 'DojoPage',
 				component: DojoPage,

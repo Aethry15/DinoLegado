@@ -185,21 +185,20 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 			.update(JSON.stringify([official ? 'official-admission' : 'beta-admission', kind, value]))
 			.digest('hex');
 
-	async function underLimit(tx: Tx, now: Date, candidate: { name: string; identityHash: string }, originHash: string) {
+	async function retryDelay(tx: Tx, now: Date, candidate: { name: string; identityHash: string }, originHash: string) {
 		const cutoff = new Date(now.getTime() - policy.limits.windowMs);
 		// The campaign is locked before checking issuance, including reissues, in every instance.
-		const [counts] = await tx.$queryRaw<{ volume: number; origin: number; identity: number }[]>`
-			SELECT count(*)::int AS volume,
-				count(*) FILTER (WHERE r."originHash" = ${originHash})::int AS origin,
-				count(*) FILTER (WHERE r."identityHash" = ${candidate.identityHash} OR r."name" = ${candidate.name})::int AS identity
+		// The Nth most recent issuance must leave each full window before another code can be sent.
+		const [window] = await tx.$queryRaw<{ retryAt: Date | null }[]>`
+			SELECT GREATEST(
+				(array_agg(issued.at ORDER BY issued.at DESC))[${policy.limits.volume}::int],
+				(array_agg(issued.at ORDER BY issued.at DESC) FILTER (WHERE r."originHash" = ${originHash}))[${policy.limits.origin}::int],
+				(array_agg(issued.at ORDER BY issued.at DESC) FILTER (WHERE r."identityHash" = ${candidate.identityHash} OR r."name" = ${candidate.name}))[${policy.limits.identity}::int]
+			) AS "retryAt"
 			FROM "BetaAdmissionRequest" r
 			CROSS JOIN LATERAL unnest(array_prepend(r."issuedAt", r."reissuedAt")) AS issued(at)
 			WHERE r."campaignId" = ${campaignId} AND r."expiresAt" > ${cutoff} AND issued.at > ${cutoff}`;
-		return (
-			counts.volume < policy.limits.volume &&
-			counts.origin < policy.limits.origin &&
-			counts.identity < policy.limits.identity
-		);
+		return window.retryAt ? Math.max(1, Math.ceil((window.retryAt.getTime() - cutoff.getTime()) / 1000)) : 0;
 	}
 
 	async function request(input: Application, origin: string) {
@@ -228,8 +227,8 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 				return { status: 'unavailable' as const };
 			const identityHash = pseudonym('email', input.email.toLowerCase());
 			const originHash = pseudonym('origin', origin);
-			if (!(await underLimit(tx, now, { name: input.name, identityHash }, originHash)))
-				return { status: 'limited' as const };
+			const retryAfter = await retryDelay(tx, now, { name: input.name, identityHash }, originHash);
+			if (retryAfter) return { status: 'limited' as const, retryAfter };
 			const invitationId = codeHash && (await findOpenBetaInvitation(tx, campaign.id, codeHash));
 			if (policy.invitationKey && !invitationId) return { status: 'unavailable' as const };
 			// Alias availability is checked only after ownership of the submitted mailbox is proved.
@@ -290,10 +289,11 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 				pending.consumedAt ||
 				pending.expiresAt <= now ||
 				!(await isOfficiallyAuthorized(tx, campaign.documentSetId)) ||
-				(await countAdmitted(tx, campaignId)) >= campaign.capacity ||
-				!(await underLimit(tx, now, pending, originHash))
+				(await countAdmitted(tx, campaignId)) >= campaign.capacity
 			)
 				return null;
+			const retryAfter = await retryDelay(tx, now, pending, originHash);
+			if (retryAfter) return official ? { retryAfter } : null;
 			if (policy.invitationKey && !(await openBetaInvitationForRequest(tx, pending.id, campaign.id))) return null;
 			const previous = official ? registrationCode(policy.attemptKey, handleHash, pending.credentialHash) : null;
 			const credential = previous
@@ -341,7 +341,7 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 					return false;
 				}
 			}
-			if (pending.consumedAt) return Boolean(pending.receipt);
+			if (pending.consumedAt) return official ? Boolean(pending.receipt?.userId) : Boolean(pending.receipt);
 			const admitted = await countAdmitted(tx, campaignId);
 			if (
 				!campaign.open ||
@@ -359,11 +359,22 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 				return false;
 			const invitationId = policy.invitationKey && (await openBetaInvitationForRequest(tx, pending.id, campaign.id));
 			if (policy.invitationKey && !invitationId) return false;
+			// The verified address may have changed after admission.
+			if (
+				official &&
+				(await tx.accountIdentity.findFirst({
+					where: { verifiedEmail: { equals: pending.email, mode: 'insensitive' } },
+					select: { userId: true }
+				}))
+			)
+				return false;
 			if (
 				(policy.allowedEmail || policy.invitationKey || gatedPublic) &&
 				(await tx.betaAdmissionReceipt.findFirst({
 					where: {
 						campaignId: campaign.id,
+						// Deletion nulls userId. Keep the historical seat and beta invitation rules intact.
+						...(official ? { userId: { not: null } } : {}),
 						request: {
 							OR: [{ identityHash: pending.identityHash }, { email: { equals: pending.email, mode: 'insensitive' } }]
 						}

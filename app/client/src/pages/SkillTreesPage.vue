@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { skillList, type Skill } from '@dinorpg/core/models/skills/skillList.js';
+import { computed, ref } from 'vue';
 
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { SkillTreeType } from '@dinorpg/core/models/enums/SkillTreeType.js';
@@ -9,6 +10,8 @@ import SkillTree from '../components/dinoz/SkillTree.vue';
 import { userStore } from '../store/userStore';
 
 const uStore = userStore();
+const showEther = ref(false);
+const hasEther = computed(() => uStore.discoveredSkills.some(id => skillList[id as Skill]?.tree === SkillTreeType.ETHER));
 
 const elements = [ElementType.FIRE, ElementType.WOOD, ElementType.WATER, ElementType.LIGHTNING, ElementType.AIR];
 
@@ -24,8 +27,12 @@ const hasDiscoveredSkills = computed(() => uStore.discoveredSkills.length > 0);
 		<p v-if="!hasDiscoveredSkills" class="empty">
 			{{ $t('skillTrees.empty') }}
 		</p>
+		<label v-if="hasEther" class="intro">
+			<input v-model="showEther" type="checkbox" />
+			{{ $t('status.name.53') }}
+		</label>
 		<section class="trees">
-			<SkillTree v-for="element in elements" :key="element" :type="element" :tree-type="SkillTreeType.VANILLA" />
+			<SkillTree v-for="element in elements" :key="element" :type="element" :tree-type="hasEther && showEther ? SkillTreeType.ETHER : SkillTreeType.VANILLA" />
 		</section>
 	</main>
 </template>

@@ -21,5 +21,11 @@ export const POOL_MATCH_HOURS_UTC: { hour: number; minute: number }[] = [
 	{ hour: 22, minute: 0 }
 ];
 
+/** Dinoz per side in the profile's random dojo simulation. */
+export const DOJO_SIMULATION_TEAM_SIZE = 3;
+
+/** A viewer gets a new profile simulation at most this often. */
+export const DOJO_SIMULATION_COOLDOWN_MS = 5_000;
+
 export const POOL_SCHEDULE_JOB_KEY_NOON = 'tournament-pool-schedule-noon';
 export const POOL_SCHEDULE_JOB_KEY_EVENING = 'tournament-pool-schedule-evening';

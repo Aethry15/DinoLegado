@@ -59,6 +59,14 @@
 					<a @click="goToClan(profile.clan.id)">{{ profile.clan.name }}</a>
 				</dd>
 				<dt>
+					{{ $t(`accountPage.dojo`) }}
+				</dt>
+				<dd>
+					<RouterLink :to="{ name: 'DojoSimulation', params: { userId: profile.id } }">
+						{{ $t(`accountPage.goToDojo`) }}
+					</RouterLink>
+				</dd>
+				<dt>
 					{{ $t(`common.completion`) }}
 				</dt>
 				<dd>

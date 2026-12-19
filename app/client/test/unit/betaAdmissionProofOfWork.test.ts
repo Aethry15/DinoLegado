@@ -45,7 +45,7 @@ beforeEach(async () => {
 	vi.stubGlobal('fetch', endpoints);
 });
 
-it('solves the game own puzzle and never loads Cloudflare in the registration form', async () => {
+async function readyForm() {
 	const page = { template: '<div />' };
 	const router = createRouter({
 		history: createMemoryHistory(),
@@ -67,10 +67,36 @@ it('solves the game own puzzle and never loads Cloudflare in the registration fo
 	await form.find('input[type="email"]').setValue('jugador@example.test');
 	await form.find('input[type="password"]').setValue('Sintetica-734');
 	for (const box of form.findAll('input[type="checkbox"]')) await box.setValue(true);
+	return form;
+}
+
+it('solves the game own puzzle and never loads Cloudflare in the registration form', async () => {
+	const form = await readyForm();
 	await form.find('form').trigger('submit');
 	await flushPromises();
 
 	const sent = endpoints.mock.calls.find(([url]) => url === '/api/admission/request');
 	const body = JSON.parse(String(sent![1]!.body));
 	expect(JSON.parse(atob(body.challenge))).toMatchObject({ number: 777, salt, signature: 'e'.repeat(64) });
+});
+
+it('counts down the server delay and permits a new request at zero', async () => {
+	const form = await readyForm();
+	vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+	try {
+		endpoints.mockResolvedValueOnce(
+			Response.json({ code: 'admissionWait' }, { status: 429, headers: { 'Retry-After': '62' } })
+		);
+		await form.find('form').trigger('submit');
+		await flushPromises();
+		expect(form.get('[role="timer"]').text()).toContain('01:02');
+		expect(form.get('button[type="submit"]').attributes('disabled')).toBeDefined();
+		await vi.advanceTimersByTimeAsync(61000);
+		expect(form.get('[role="timer"]').text()).toContain('00:01');
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(form.find('[role="timer"]').exists()).toBe(false);
+		expect(vi.getTimerCount()).toBe(0);
+	} finally {
+		vi.useRealTimers();
+	}
 });

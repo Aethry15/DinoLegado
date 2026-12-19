@@ -1,4 +1,6 @@
 export enum NotificationType {
+	NEWS_PUBLISHED = 'newsPublished',
+	SOFIA_ETHER = 'sofiaEther',
 	NEW_CLAN_JOIN_REQUEST = 'newClanJoinRequest',
 	NEW_REWARD = 'newReward',
 	MARKET_OFFER_WIN = 'marketOfferWin',

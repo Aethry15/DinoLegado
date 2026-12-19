@@ -35,6 +35,10 @@ export const DojoService = {
 		});
 	},
 
+	async getSimulation(userId: string): Promise<{ fight: DojoFightResume | null; busy?: boolean }> {
+		return api.get(`/dojo/simulation/${userId}`);
+	},
+
 	// history
 
 	async getMyHistory(page: number): Promise<{ archive: { id: string; fighters: FighterRecap[] }[]; quantity: number }> {

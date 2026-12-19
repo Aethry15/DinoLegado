@@ -143,7 +143,12 @@ function registerAdmission(app: FastifyInstance, policy: AdmissionQaPolicy, offi
 		if (!(await passesChallenge(body.data.challenge, req.ip)))
 			return reply.code(403).send({ code: 'admissionUnavailable' });
 		const result = await admission.request(body.data, clientOrigin(req));
-		if (result.status === 'limited') return reply.code(429).send({ code: 'admissionWait' });
+		if (result.status === 'limited')
+			return reply
+				.header('Retry-After', String(result.retryAfter))
+				.header('Cache-Control', 'no-store')
+				.code(429)
+				.send({ code: 'admissionWait', retryAfter: result.retryAfter });
 		if (result.status === 'unavailable') return reply.code(403).send({ code: 'admissionUnavailable' });
 		reply.code(202).send({ handle: result.handle });
 		if (result.message) void policy.mail(result.message).catch(() => req.log.warn('Admission mail failed'));
@@ -155,6 +160,12 @@ function registerAdmission(app: FastifyInstance, policy: AdmissionQaPolicy, offi
 		if (!(await passesChallenge(body.data.challenge, req.ip)))
 			return reply.code(403).send({ code: 'admissionUnavailable' });
 		const message = await admission.reissue(body.data.handle, clientOrigin(req));
+		if (message && 'retryAfter' in message)
+			return reply
+				.header('Retry-After', String(message.retryAfter))
+				.header('Cache-Control', 'no-store')
+				.code(429)
+				.send({ code: 'admissionWait', retryAfter: message.retryAfter });
 		reply.code(202).send({ accepted: true });
 		if (message) void policy.mail(message).catch(() => req.log.warn('Admission mail failed'));
 		return reply;

@@ -26,7 +26,7 @@ import { prisma } from '../../src/prisma.js';
 import { initialMonislScenarioState } from '../../src/Scenario/Service/monislScenarioState.service.js';
 import * as timers from '../../src/Scenario/Service/monislTimer.service.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -147,11 +147,11 @@ async function readyToDeliver(actor: Actor) {
 	});
 }
 
-function enterSewers(actor: Actor) {
+async function enterSewers(actor: Actor) {
 	return server.inject({
 		method: 'POST',
 		url: '/api/dungeon/mt/start',
-		headers: { cookie: createAuthCookie(server, actor.user) },
+		headers: { cookie: await createFixturePlayerSession(actor.user.id) },
 		payload: { leaderDinozId: actor.dinozId }
 	});
 }
@@ -160,7 +160,7 @@ async function visibleActions(actor: Actor) {
 	const response = await server.inject({
 		method: 'GET',
 		url: '/api/dinoz/fiche/' + actor.dinozId,
-		headers: { cookie: createAuthCookie(server, actor.user) }
+		headers: { cookie: await createFixturePlayerSession(actor.user.id) }
 	});
 	expect(response.statusCode, response.body).toBe(200);
 	return response.json<{ actions: { name: string }[] }>().actions.map(action => action.name);
@@ -248,6 +248,7 @@ describe('mbegin journey', () => {
 		expect(phase.phaseId).toBe('step8');
 		phase = await click(another, phase, done);
 		expect(phase.phaseId).toBe('step9');
+		expect(phase.contextualObjective?.text).toBe('npc.mbeginJourney.objective.takeReturnBriefcase');
 		phase = await click(another, phase, done);
 		expect(phase).toMatchObject({
 			phaseId: 'step10',
@@ -306,7 +307,7 @@ describe('mbegin journey', () => {
 	it('carries the contextual objective and signed action through the player HTTP routes', async () => {
 		const actor = await accountFixture();
 		await beginJourney(actor);
-		const headers = { cookie: createAuthCookie(server, actor.user) };
+		const headers = { cookie: await createFixturePlayerSession(actor.user.id) };
 		const query = '?dinozId=' + actor.dinozId;
 		const base = '/api/dialog/' + PORT;
 		const listing = await server.inject({ method: 'GET', url: '/api/dialog/' + query, headers });
@@ -586,12 +587,12 @@ describe('mbegin journey', () => {
 		const published = await server.inject({
 			method: 'PUT',
 			url: '/api/market/',
-			headers: { cookie: createAuthCookie(server, seller.user) },
+			headers: { cookie: await createFixturePlayerSession(seller.user.id) },
 			payload: { dinozId: seller.dinozId, total: MARKET_MIN_VALUE, items: [], ingredients: [] }
 		});
 		expect(published.statusCode, published.body).toBe(200);
 		const offerId = published.json<{ id: number }>().id;
-		const headers = { cookie: createAuthCookie(server, buyer.user) };
+		const headers = { cookie: await createFixturePlayerSession(buyer.user.id) };
 		const bid = await server.inject({
 			method: 'POST',
 			url: '/api/market/' + offerId + '/bid',

@@ -55,7 +55,7 @@
 			"noClans": "Aucun clan inscrit pour le moment.",
 			"winner": "Vainqueur",
 			"groupTitle": "Classement du groupe",
-			"rowTip": "{rank}e · {played} jouées : {wins} gagnées, {draws} nulles, {losses} perdues · différence {diff}",
+			"rowTip": "{rank}e · {played} jouées : {wins} gagnées, {draws} nulles, {losses} perdues · force des adversaires {rivals} · différence {diff}",
 			"table": {
 				"clan": "Clan",
 				"played": "J",
@@ -209,6 +209,9 @@
 		"haveCode": "J’ai déjà un code",
 		"haveVerificationCode": "J’ai mon code de vérification",
 		"verifyingHuman": "Vérification que vous n’êtes pas un robot…",
+		"retryWait": "Trop de tentatives. Vous pourrez demander un autre code dans {time}.",
+		"invalidForm": "Vérifiez vos informations et réessayez.",
+		"invalidCode": "Vérifiez le dernier code reçu.",
 		"verifiedHuman": "Vérification terminée",
 		"code": "Code de vérification",
 		"invitationCode": "Code d’invitation",
@@ -331,6 +334,10 @@
 	"notifications": {
 		"title": "Notifications",
 		"clearAll": "Tout voir",
+		"refreshRequired": "Une nouvelle notification est disponible. Actualise la page pour la lire avant de cliquer sur OK.",
+		"newsPublished": "Bonjour, Maître ! Du nouveau sur DinoLegado ! Consulte les actualités pour découvrir ce qui change dans le jeu.",
+		"goNews": "Voir",
+		"sofiaEther": "Maître ! Une rumeur court à Caushemesh… Sofía pourrait aider tes Dinos de niveau 50 à dépasser leurs limites et à atteindre le niveau 60. Elle connaît aussi le secret de l’éther, qui ouvre un nouvel arbre de compétences. Réfléchis bien : après le bain d’éther, ton Dino ne pourra plus apprendre les anciennes compétences. Va la voir !",
 		"newClanJoinRequest": "Le joueur {name} a demandé à rejoindre le clan.",
 		"newReward": "Vous avez reçu une récompense : {rewards}",
 		"xmasReward": "Fin de l'évènement, Joyeux Noël !<br><br>{rewards}",
@@ -970,6 +977,11 @@
 				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
 				"looseFight": "Vous n'avez pas réussi à gagner le combat."
 			}
+		},
+		"simulation": {
+			"notEnoughDinoz": "Ce joueur a besoin d'au moins 2 Dinoz disponibles pour combattre au dojo.",
+			"busy": "Le dojo est occupé. Attends quelques secondes et recharge la page.",
+			"next": "Simulation suivante"
 		}
 	},
 	"manageDinoz": {
@@ -1207,6 +1219,8 @@
 		}
 	},
 	"button": {
+		"bank": "Banque",
+		"clan": "Clan",
 		"buyDinoz": "Acheter un Dinoz !",
 		"chose": "Choisir",
 		"name": "Nommer !",
@@ -1746,7 +1760,9 @@
 			"active": "Actifs",
 			"frozen": "Congelés",
 			"empty": "Aucun Dinoz ne correspond aux filtres."
-		}
+		},
+		"dojo": "Dojo :",
+		"goToDojo": "Aller au dojo"
 	},
 	"userCard": {
 		"title": "Aller sur le profil DinoRPG de {user}"
@@ -3136,7 +3152,10 @@
 			"cextra": "Complexe d'extraction",
 			"cpyra1": "Entrée de la Pyramide",
 			"cpyra2": "Intérieur de la Pyramide",
-			"gosomb": "Entrer dans le Monde Sombre"
+			"gosomb": "Entrer dans le Monde Sombre",
+			"marche": "Place du Marché",
+			"gogorg": "Retourner aux Gorges profondes",
+			"sinto2": "S'approcher du Syphon"
 		},
 		"description": {
 			"port": "Créé par des moines quelques dizaines d'années auparavant, le Port de Prêche est rapidement devenu florissant grâce aux échanges avec les Iles Atlantéinées. Comme le poisson s'y trouve en grande quantité, aucun bateau n'est jamais disponible pour emmener les Dinoz jusqu'à la première île. Il vous faudra donc soit apprendre à nager à votre Dinoz soit au moins lui trouver une bouée avant de pouvoir traverser.",
@@ -4924,6 +4943,7 @@
 				"goMarket": "Va à la Place du Marché de Dinoville et parle au cousin.",
 				"talkMarket": "Parle au cousin à la Place du Marché.",
 				"waitMarket": "Attends et reviens voir le cousin à la Place du Marché.",
+				"takeReturnBriefcase": "Récupère la mallette que te tend le cousin.",
 				"returnPort": "Retourne au Port Monstreux avec la malette.",
 				"handBack": "Remets la mallette à l'Homme Louche.",
 				"enterSewers": "Entre dans les égouts du Port Monstreux."

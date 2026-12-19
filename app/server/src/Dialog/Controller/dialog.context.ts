@@ -140,6 +140,11 @@ function buildRewardKeySet(entries: Array<{ rewardId: number }>): Set<string> {
 	return set;
 }
 
+// The ambush is saved per account before playback. The dialogue ends at step 14.
+export function isMorgAftermath(context: DialogContext): boolean {
+	return context.dialog.id === 'nimbao_vener_morg' && getScenarioProgress(context, 'nimbao') === 13;
+}
+
 export function getScenarioProgress(context: DialogContext, scenarioKey: string): number {
 	return context.user.scenarios.get(scenarioKey)?.progression ?? 0;
 }

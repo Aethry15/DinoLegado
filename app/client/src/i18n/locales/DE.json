@@ -55,7 +55,7 @@
 			"noClans": "Noch kein Klan angemeldet.",
 			"winner": "Sieger",
 			"groupTitle": "Gruppentabelle",
-			"rowTip": "Platz {rank} · {played} gespielt: {wins} gewonnen, {draws} unentschieden, {losses} verloren · Differenz {diff}",
+			"rowTip": "Platz {rank} · {played} gespielt: {wins} gewonnen, {draws} unentschieden, {losses} verloren · Gegnerstärke {rivals} · Differenz {diff}",
 			"table": {
 				"clan": "Klan",
 				"played": "Sp",
@@ -209,6 +209,9 @@
 		"haveCode": "Ich habe bereits einen Code",
 		"haveVerificationCode": "Ich habe meinen Bestätigungscode",
 		"verifyingHuman": "Wir prüfen, dass du kein Roboter bist…",
+		"retryWait": "Zu viele Versuche. Du kannst in {time} einen neuen Code anfordern.",
+		"invalidForm": "Überprüfe deine Angaben und versuche es erneut.",
+		"invalidCode": "Prüfe den zuletzt erhaltenen Code.",
 		"verifiedHuman": "Prüfung abgeschlossen",
 		"code": "Bestätigungscode",
 		"invitationCode": "Einladungscode",
@@ -300,7 +303,7 @@
 		"dojo": "Dojo",
 		"gains": "Gains",
 		"gameRules": "Spielregeln",
-		"goldCoins": "Pièces d'or",
+		"goldCoins": "Goldmünzen",
 		"group": "Gruppe",
 		"ingredients": "Ingrédients",
 		"inventory": "Inventaire",
@@ -330,6 +333,10 @@
 	},
 	"notifications": {
 		"title": "Notifications",
+		"refreshRequired": "Du hast eine neue Nachricht. Lade die Seite neu, um sie zu lesen, bevor du auf OK klickst.",
+		"newsPublished": "Hallo, Meister! Es gibt Neuigkeiten in DinoLegado. Unter „Neuigkeiten“ erfährst du, was sich im Spiel ändert.",
+		"goNews": "Öffnen",
+		"sofiaEther": "Meister! In Caushemesh geht ein Gerücht um… Sofía soll deinen Dinos ab Stufe 50 helfen können, ihre Grenzen zu überwinden und Stufe 60 zu erreichen. Sie kennt auch das Geheimnis des Äthers, der einen neuen Fertigkeitsbaum freischaltet. Wähle mit Bedacht: Nach dem Ätherbad kann dein Dino keine alten Fertigkeiten mehr erlernen. Besuche Sofía!",
 		"newClanJoinRequest": "Le joueur {name} a demandé à rejoindre le clan.",
 		"newReward": "Vous avez reçu une récompense : {rewards}",
 		"xmasReward": "Fin de l'évènement, Joyeux Noël !<br><br>{rewards}",
@@ -950,6 +957,11 @@
 				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
 				"looseFight": "Vous n'avez pas réussi à gagner le combat."
 			}
+		},
+		"simulation": {
+			"notEnoughDinoz": "Dieser Spieler braucht mindestens 2 verfügbare Dinoz für einen Dojo-Kampf.",
+			"busy": "Das Dojo ist besetzt. Warte ein paar Sekunden und lade die Seite neu.",
+			"next": "Nächste Simulation"
 		}
 	},
 	"manageDinoz": {
@@ -1155,6 +1167,8 @@
 		}
 	},
 	"button": {
+		"bank": "Bank",
+		"clan": "Clan",
 		"buyDinoz": "Kaufe Dinoz!",
 		"chose": "Auswählen",
 		"name": "Benennen!",
@@ -1641,7 +1655,9 @@
 			"active": "Actifs",
 			"frozen": "Congelés",
 			"empty": "Aucun Dinoz ne correspond aux filtres."
-		}
+		},
+		"dojo": "Dojo:",
+		"goToDojo": "Zum Dojo"
 	},
 	"userCard": {
 		"title": "Aller sur le profil DinoRPG de {user}"
@@ -2895,7 +2911,7 @@
 	"place": {
 		"name": {
 			"port": "Predigerhafen",
-			"market": "Place du Marché",
+			"market": "Marktplatz",
 			"papy": "Chez Papy Joe",
 			"forcebrut": "Forcebrut",
 			"dnv": "Dinoville",
@@ -2915,7 +2931,7 @@
 			"jungle": "Jungle Sauvage",
 			"garde": "Porte de Sylvenoire",
 			"gostep": "Passer la Porte de Sylvenoire",
-			"goorg": "Retourner aux Gorges profondes",
+			"goorg": "Zurück zu den tiefen Schluchten",
 			"gochut": "Retourner vers les Chutes",
 			"gogrum": "Contourner les Chutes",
 			"chutes": "Chutes Mutantes",
@@ -2969,7 +2985,7 @@
 			"scampw": "Repaire de la Team-W",
 			"scaush": "Confins des Steppes",
 			"sport": "Portes de Caushemesh",
-			"sinto1": "S'approcher du Syphon",
+			"sinto1": "Sich dem Siphon nähern",
 			"iroche": "Tête de l'île",
 			"ipont": "Pont",
 			"iporte": "Porte du Niveau Supérieur",
@@ -3024,7 +3040,11 @@
 			"cextra": "Förderanlage",
 			"cpyra1": "Eingang der Pyramide",
 			"cpyra2": "Im Inneren der Pyramide",
-			"gosomb": "Die Dunkle Welt betreten"
+			"gosomb": "Die Dunkle Welt betreten",
+			"marche": "Marktplatz",
+			"gogorg": "Zurück zu den tiefen Schluchten",
+			"sinto2": "Sich dem Siphon nähern",
+			"itotem": "Toteminsel"
 		},
 		"description": {
 			"port": "Mönche gründeten den Predigerhafen vor einigen Jahrzehnten. Der Handel mit den Atlantischen Inseln brachte ihm rasch Wohlstand. Wegen der reichen Fischgründe sind die Boote ständig unterwegs. Dein Dinoz braucht einen Schwimmreifen oder muss schwimmen lernen, um die erste Insel zu erreichen.",
@@ -4687,6 +4707,7 @@
 				"goMarket": "Geh zum Marktplatz von Dinostadt und sprich mit dem Cousin.",
 				"talkMarket": "Sprich mit dem Cousin auf dem Marktplatz.",
 				"waitMarket": "Warte und frag den Cousin auf dem Marktplatz erneut.",
+				"takeReturnBriefcase": "Nimm den Koffer vom Cousin entgegen.",
 				"returnPort": "Kehre mit dem Koffer zum Monsterhafen zurück.",
 				"handBack": "Gib dem Zwielichtigen Mann den Koffer zurück.",
 				"enterSewers": "Betritt die Kanalisation des Monsterhafens."

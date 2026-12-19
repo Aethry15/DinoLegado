@@ -13,6 +13,7 @@
  */
 import type { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import type { FightProcessResult } from '@dinorpg/core/models/fight/fightResult.js';
+import { Boss } from '@dinorpg/core/models/monster/bossList.js';
 import type { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 
 import type { User } from '../../../../prisma/index.js';
@@ -55,10 +56,15 @@ export function calculateFightVsMonsters(
 	const rng = createXorShift32(hashStringToInt(rng_seed));
 	const canUseCapture = MONSTER_FIGHT_RULES.canUseCapture && options?.canUseCapture === true;
 
+	// Mandragore can assault in the two final duels only. Keep the shared Caushemesh fiche intact.
+	const escort =
+		monsters?.length === 1 && (monsters[0].id === Boss.MUTATED_GRIZORG || monsters[0].id === Boss.ULTIMATE_GRIZORG)
+			? allies?.map(ally => (ally.id === Boss.MANDRAGORE ? { ...ally, noMove: false } : ally))
+			: allies;
 	const fighters = getFighters(
 		{
 			dinozList: team,
-			monsterList: allies ?? []
+			monsterList: escort ?? []
 		},
 		{
 			dinozList: [],

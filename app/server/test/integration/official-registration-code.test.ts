@@ -9,6 +9,7 @@ import { createProofOfWork, type ProofOfWorkChallenge } from '../../src/Admissio
 import { registrationCode } from '../../src/Admission/registrationCode.js';
 import { officialAdmissionRoutes } from '../../src/Admission/routes.js';
 import { prisma } from '../../src/prisma.js';
+import { deleteUser } from '../../src/User/Controller/deleteUser.controller.js';
 import { accountTokenHash } from '../../src/User/Service/accountToken.service.js';
 
 const origin = 'https://www.dinolegado.com';
@@ -111,6 +112,22 @@ describe('official registration email codes', () => {
 		await Promise.all(apps.map(instance => instance.close()));
 	});
 
+	it('returns the shared cooldown without invalidating the last code', async () => {
+		const { handle, name, getCode } = await request();
+		const resend = () => send(replica, '/reissue', { handle, challenge: 'synthetic-challenge' });
+		for (let i = 0; i < 4; i++) expect((await resend()).statusCode).toBe(202);
+		const code = getCode();
+		const changed = await send(app, '/request', { ...requestForm(name), email: 'changed@example.test', codeLength: 6 });
+		for (const response of [changed, await resend()]) {
+			expect(response.statusCode).toBe(429);
+			const seconds = Number(response.headers['retry-after']);
+			expect(seconds).toBeGreaterThan(0);
+			expect(seconds).toBeLessThanOrEqual(60);
+			expect(response.json()).toEqual({ code: 'admissionWait', retryAfter: seconds });
+		}
+		expect((await send(app, '/confirm', { handle, code })).statusCode).toBe(200);
+	});
+
 	it('advertises six digits in all four languages and retains the Turnstile gate', async () => {
 		for (const language of admissionLanguages) {
 			const docs = await send(app, '/documents?language=' + language);
@@ -202,5 +219,47 @@ describe('official registration email codes', () => {
 		const token = getCode();
 		expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
 		expect((await send(app, '/confirm', { token })).statusCode).toBe(200);
+	});
+
+	it('releases a deleted official account email but preserves the receipt and permits only one new account', async () => {
+		const first = await request();
+		const original = { handle: first.handle, code: first.getCode() };
+		expect((await send(app, '/confirm', original)).statusCode).toBe(200);
+		const user = await prisma.user.findUniqueOrThrow({ where: { name: first.name } });
+		const retry = async () => {
+			const form = requestForm('retry' + randomBytes(5).toString('hex'));
+			const response = await send(app, '/request', { ...form, email: first.email.toUpperCase(), codeLength: 6 });
+			expect(response.statusCode).toBe(202);
+			const message = inbox.findLast(item => item.to.toLowerCase() === first.email)!;
+			return { handle: response.json().handle, code: message.token };
+		};
+		expect((await send(replica, '/confirm', await retry())).statusCode).toBe(403);
+		await deleteUser(
+			{ user: { id: user.id }, body: { password: requestForm(first.name).password } } as Parameters<
+				typeof deleteUser
+			>[0],
+			{ clearCookie: vi.fn(), send: vi.fn() } as unknown as Parameters<typeof deleteUser>[1]
+		);
+		const receipt = await prisma.betaAdmissionReceipt.findFirstOrThrow({ where: { accountId: user.id } });
+		expect(receipt.userId).toBeNull();
+		const a = await retry();
+		const b = await retry();
+		const responses = await Promise.all([send(app, '/confirm', a), send(replica, '/confirm', b)]);
+		expect(responses.map(r => r.statusCode).sort()).toEqual([200, 403]);
+		expect((await send(app, '/confirm', original)).statusCode).toBe(403);
+		const identities = await prisma.accountIdentity.findMany({
+			where: { verifiedEmail: { equals: first.email, mode: 'insensitive' } }
+		});
+		expect(identities).toHaveLength(1);
+		expect(identities[0].userId).not.toBe(user.id);
+	});
+
+	it('keeps a verified email protected even when the account originally registered with another address', async () => {
+		const first = await request();
+		expect((await send(app, '/confirm', { handle: first.handle, code: first.getCode() })).statusCode).toBe(200);
+		const other = await request();
+		const user = await prisma.user.findUniqueOrThrow({ where: { name: first.name } });
+		await prisma.accountIdentity.update({ where: { userId: user.id }, data: { verifiedEmail: other.email } });
+		expect((await send(replica, '/confirm', { handle: other.handle, code: other.getCode() })).statusCode).toBe(403);
 	});
 });

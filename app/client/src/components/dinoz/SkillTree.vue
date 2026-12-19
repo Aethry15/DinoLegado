@@ -43,10 +43,12 @@ const props = withDefaults(
   defineProps<{
     type: ElementType;
     treeType?: SkillTreeType;
+    offeredSkills?: DinozSkillLike[];
     dinozSkills?: DinozSkillLike[];
   }>(),
   {
     treeType: SkillTreeType.VANILLA,
+    offeredSkills: () => [],
     dinozSkills: () => [],
   },
 );
@@ -59,7 +61,9 @@ const maxLevel = ref(1);
 const elementName = computed(() => ElementNames[props.type]);
 
 const isDiscovered = (skillId: Skill) =>
-  uStore.discoveredSkills.includes(skillId);
+  uStore.discoveredSkills.includes(skillId) ||
+  (props.treeType === SkillTreeType.ETHER &&
+    (isLearned(skillId) || props.offeredSkills.some((skill) => skill.skillId === skillId)));
 
 const isLearned = (skillId: Skill) =>
   props.dinozSkills.some((skill) => skill.skillId === skillId);
@@ -151,6 +155,7 @@ watch(
     props.type,
     props.treeType,
     props.dinozSkills,
+    props.offeredSkills,
   ],
   init,
   {
@@ -168,6 +173,7 @@ watch(
     <p class="element">
       <img :src="getImgURL('elements', `elem_${elementName}`)" alt="" />
       {{ $t(`element.${elementName}`).replaceAll("**", "") }}
+      <span v-if="treeType === SkillTreeType.ETHER"> · {{ $t("status.name.53") }}</span>
     </p>
     <div class="tree-scroll" tabindex="0">
       <table>

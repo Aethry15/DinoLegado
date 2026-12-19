@@ -259,12 +259,28 @@ describe('moving on the board', () => {
 		expect(resolveClanBattleMove([], [enemy], enemy, home)).toEqual(blocked);
 		expect(resolveClanBattleMove([], [home, enemy], enemy, home)).toEqual(blocked);
 		expect(resolveClanBattleMove([], [home, enemy], home, enemy)).toMatchObject({ type: 'fight', target: 2 });
+		// Untouchable, but it still helps the ally attacked next to it.
 		expect(resolveClanBattleMove([], [home, enemy, near], enemy, near)).toMatchObject({
 			type: 'fight',
-			defenders: [3]
+			defenders: [3, 1]
 		});
 		expect(resolveClanBattleMove([], [near], near, { x, y: 6 })).toMatchObject({ type: 'move' });
 		expect(resolveClanBattleMove([], [home], home, { x, y: 4 })).toMatchObject({ type: 'move' });
+	});
+
+	it.each(['left', 'right'] as const)('the %s entry column helps its allies, attacking or attacked', side => {
+		const x = side === 'left' ? 0 : CLAN_BATTLE_WIDTH - 1;
+		const step = side === 'left' ? 1 : -1;
+		const other = side === 'left' ? 'right' : 'left';
+		const second = unit(1, side, x + step, 5); // 2nd column
+		const third = unit(2, other, x + 2 * step, 5); // 3rd column
+		const behind = unit(3, side, x, 5); // 1st column, behind the 2nd
+		const beside = unit(4, side, x, 6); // 1st column, one row down
+		const units = [second, third, behind, beside];
+		// The 2nd column attacks the 3rd: the 1st column joins the attack.
+		expect(resolveClanBattleMove([], units, second, third)).toMatchObject({ type: 'fight', attackers: [1, 3, 4] });
+		// The 3rd column attacks the 2nd: the 1st column joins the defence.
+		expect(resolveClanBattleMove([], units, third, second)).toMatchObject({ type: 'fight', defenders: [1, 3, 4] });
 	});
 
 	it('cannot cross an obstacle, an ally or the edge of the board', () => {
@@ -398,7 +414,17 @@ describe('clanBattleReplayFrame', () => {
 		expect(frame.lines).toEqual({ left: 2, right: 1 });
 	});
 
-	it('removes the fallen, advances the winner and takes away those who left', () => {
+	it('keeps the attacker on its own cell when the fight records no new position', () => {
+		const fight = events[5]!;
+		const withoutPosition = [...events.slice(0, 5), { ...fight, x: undefined, y: undefined }];
+		const frame = clanBattleReplayFrame(withoutPosition, withoutPosition.length);
+		expect(frame.units).toEqual([
+			{ id: 20, side: 'right', x: 19, y: 4 },
+			{ id: 30, side: 'right', x: 19, y: 5 }
+		]);
+	});
+
+	it('old fights that recorded a position still move the winner there', () => {
 		const frame = clanBattleReplayFrame(events, events.length);
 		expect(frame.units).toEqual([{ id: 20, side: 'right', x: 1, y: 4 }]);
 		expect(frame.score).toEqual({ left: 4, right: 21 });

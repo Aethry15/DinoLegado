@@ -55,7 +55,7 @@
 			"noClans": "No clan has registered yet.",
 			"winner": "Winner",
 			"groupTitle": "Group standings",
-			"rowTip": "#{rank} · {played} played: {wins} won, {draws} drawn, {losses} lost · difference {diff}",
+			"rowTip": "#{rank} · {played} played: {wins} won, {draws} drawn, {losses} lost · rivals strength {rivals} · difference {diff}",
 			"table": {
 				"clan": "Clan",
 				"played": "P",
@@ -209,6 +209,9 @@
 		"haveCode": "I already have a code",
 		"haveVerificationCode": "I have my verification code",
 		"verifyingHuman": "Checking that you are not a robot…",
+		"retryWait": "Too many attempts. Request another code in {time}.",
+		"invalidForm": "Check your details and try again.",
+		"invalidCode": "Check the latest code you received.",
 		"verifiedHuman": "Check completed",
 		"code": "Verification code",
 		"invitationCode": "Invitation code",
@@ -331,6 +334,10 @@
 	"notifications": {
 		"title": "Notifications",
 		"clearAll": "View all",
+		"refreshRequired": "You have a new notification. Refresh the page to read it before pressing OK.",
+		"newsPublished": "Greetings, Master! There’s news in DinoLegado. Visit the News section to see what’s changing in the game.",
+		"goNews": "Go",
+		"sofiaEther": "Master! Rumour has it that Sofía in Caushemesh can help your level 50 Dinos break their limits and reach level 60. She also knows the secret of ether, which unlocks a new skill tree. Choose carefully: after the ether bath, your Dino can no longer learn skills from the old tree. Go and see her!",
 		"newClanJoinRequest": "Player {name} requested to join the clan.",
 		"newReward": "You received a reward: {rewards}",
 		"xmasReward": "End of the event, Merry Christmas!<br><br>{rewards}",
@@ -961,6 +968,11 @@
 				"poison": "Too bad, you failed to poison your opponent.",
 				"looseFight": "You failed to win the fight."
 			}
+		},
+		"simulation": {
+			"notEnoughDinoz": "This player needs at least 2 available Dinoz to fight in the dojo.",
+			"busy": "The dojo is busy. Wait a few seconds and reload the page.",
+			"next": "Next simulation"
 		}
 	},
 	"manageDinoz": {
@@ -1192,6 +1204,8 @@
 		}
 	},
 	"button": {
+		"bank": "Bank",
+		"clan": "Clan",
 		"buyDinoz": "Buy a Dinoz!",
 		"chose": "Buy",
 		"name": "Confirm !",
@@ -1731,7 +1745,9 @@
 			"active": "Active",
 			"frozen": "Frozen",
 			"empty": "No Dinoz matches the filters."
-		}
+		},
+		"dojo": "Dojo:",
+		"goToDojo": "Go to the dojo"
 	},
 	"userCard": {
 		"title": "Go to {user}'s DinoRPG profile"
@@ -3117,7 +3133,11 @@
 			"cextra": "Extraction Complex",
 			"cpyra1": "Pyramid Entrance",
 			"cpyra2": "Inside the Pyramid",
-			"gosomb": "Enter the Dark World"
+			"gosomb": "Enter the Dark World",
+			"marche": "Market Place",
+			"gogorg": "Return to the Deep Gorges",
+			"sinto2": "Approach the Syphon",
+			"itotem": "Totem Island"
 		},
 		"description": {
 			"port": "Created by monks many years ago, Frish Port has flourished in recent years thanks to increased trade with the Atlanteid Islands. Unfortunately for you, the fish are so plentiful and easy to catch that there are no boats to take you to the nearby islands. The only ways to reach them are by learning to swim or finding a buoy.",
@@ -4790,6 +4810,7 @@
 				"goMarket": "Go to Dinotown’s Market Square and talk to the cousin.",
 				"talkMarket": "Talk to the cousin at Market Square.",
 				"waitMarket": "Wait and check back with the cousin at Market Square.",
+				"takeReturnBriefcase": "Take the briefcase from the cousin.",
 				"returnPort": "Return to Monster Port with the briefcase.",
 				"handBack": "Hand the briefcase back to the Shady Man.",
 				"enterSewers": "Enter the sewers of Monster Port."

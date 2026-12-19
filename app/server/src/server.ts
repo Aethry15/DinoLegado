@@ -69,6 +69,7 @@ import { messagingRoutes } from './Messaging/Routes/messaging.routes.js';
 import { missionsRoutes } from './Mission/Routes/mission.routes.js';
 import { MonsterHuntManager } from './MonsterHunt/Controller/monsterHuntManager.controller.js';
 import { newsRoutes } from './News/Routes/news.routes.js';
+import { dispatchNewsAlerts } from './News/Service/newsAlerts.service.js';
 import { officialNewsRoutes } from './News/Routes/officialNews.routes.js';
 import { officialEventSources } from './News/Service/officialEventNews.catalog.js';
 import { withOfficialEventNews } from './News/Service/officialEventNews.service.js';
@@ -465,6 +466,23 @@ async function buildServer(options: BuildServerOptions = {}) {
 	//------------------------------------------------------
 	if (startBackgroundJobs) {
 		await ensureJobsExist(clanChampionshipEnabled);
+		if (official) {
+			let pending: Promise<void> | undefined;
+			const checkNews = () => {
+				pending ??= dispatchNewsAlerts(newsSources)
+					.then(count => {
+						if (count) server.log.info({ count }, 'News alerts sent');
+					})
+					.catch(err => server.log.error({ err }, 'News alerts will retry'))
+					.finally(() => { pending = undefined; });
+			};
+			const interval = setInterval(checkNews, 30000);
+			interval.unref();
+			server.addHook('onClose', async () => {
+				clearInterval(interval);
+				await pending;
+			});
+		}
 		await ensureSecretsExist(server.log);
 		const eventJobs: Record<string, JobHandler> = {
 			'check-event-news': () => checkEventNews(),

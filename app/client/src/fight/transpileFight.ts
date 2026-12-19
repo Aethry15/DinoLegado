@@ -26,6 +26,7 @@ import {
 	EntranceEffect,
 	FinishState,
 	LifeEffect,
+	SkillFxType,
 	StatusEffect,
 	type transpiled
 } from '@dinorpg/core/models/fight/transpiler.js';
@@ -212,6 +213,19 @@ function isMonster(value: Monster | Boss): value is Monster {
 
 function isBoss(value: Monster | Boss): value is Boss {
 	return Object.values(Boss).includes(value as Boss);
+}
+
+/** The look of each field environment, by the element of the skill that creates it. */
+const ENVIRONMENT_FX: Partial<Record<number, SkillFxType>> = {
+	[Skill.PAYS_DE_CENDRE]: SkillFxType.Fire,
+	[Skill.AMAZONIE]: SkillFxType.Wood,
+	[Skill.ABYSSE]: SkillFxType.Water,
+	[Skill.FEU_DE_ST_ELME]: SkillFxType.Lightning,
+	[Skill.OURANOS]: SkillFxType.Air
+};
+
+export function environmentFxType(environment: number): SkillFxType | undefined {
+	return ENVIRONMENT_FX[environment];
 }
 
 export function resolveSkillVisualEffect(skillId: number) {
@@ -651,8 +665,14 @@ export function transpileFight(
 
 				myFighter = undefined;
 				break;
-			case 'activateEnvironment':
+			case 'activateEnvironment': {
+				// The environment covers the whole field (MT fx/Env.hx): lightning, leaves, ashes...
+				const type = environmentFxType(step.environment);
+				if (type !== undefined) {
+					history.push({ action: DinoAction.SKILL, skill: SkillVisualEffect.ENV, details: { type } });
+				}
 				break;
+			}
 			case 'addStatus':
 				const status = resolveStatus(step.status);
 				if (status) {
@@ -718,6 +738,7 @@ export function transpileFight(
 				});
 				break;
 			case 'expireEnvironment':
+				history.push({ action: DinoAction.SKILL, skill: SkillVisualEffect.ENV, details: { remove: true } });
 				break;
 			case 'fightText':
 				pushFightText(history, step.text, t);
