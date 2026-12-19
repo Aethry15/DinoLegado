@@ -234,7 +234,7 @@ export default defineComponent({
 		display: flex;
 		gap: 8px;
 		padding: 8px;
-		height: 47px;
+		height: 41px;
 		align-self: baseline;
 
 		img {
@@ -242,7 +242,7 @@ export default defineComponent({
 			cursor: pointer;
 			flex-shrink: 0;
 			flex-grow: 0;
-			height: 50px;
+			height: 44px;
 
 			&.disabled {
 				filter: grayscale(100%);
