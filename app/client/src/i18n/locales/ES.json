@@ -1220,6 +1220,8 @@
 		}
 	},
 	"button": {
+		"bank": "Banco",
+		"clan": "Clan",
 		"buyDinoz": "¡Comprar un Dino!",
 		"chose": "Comprar",
 		"name": "¡Confirmar!",

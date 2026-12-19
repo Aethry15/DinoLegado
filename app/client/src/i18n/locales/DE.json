@@ -1167,6 +1167,8 @@
 		}
 	},
 	"button": {
+		"bank": "Bank",
+		"clan": "Clan",
 		"buyDinoz": "Kaufe Dinoz!",
 		"chose": "Auswählen",
 		"name": "Benennen!",

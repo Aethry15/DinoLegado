@@ -15,7 +15,7 @@
 	<div id="accountList">
 		<div class="money">
 			<span class="moneyValue">{{ beautifulNumber(displayedAmount) }}</span>
-			<img class="wallet-icon" :src="walletIcon" :alt="selectedWallet" />
+			<img class="wallet-icon" :src="walletIcon" :alt="walletLabel" :title="walletLabel" />
 		</div>
 		<DZSelect id="wallet-select" class="moneySelect" v-model="selectedWallet" :options="walletOptions" />
 		<div class="iconMenu">
@@ -109,6 +109,9 @@ export default defineComponent({
 				{ value: 'GOLD' as const, label: this.$t('common.goldCoins') },
 				{ value: 'TREASURE_TICKET' as const, label: this.$t('leftPanel.wallets.treasureTicket') }
 			];
+		},
+		walletLabel(): string {
+			return this.walletOptions.find(option => option.value === this.selectedWallet)?.label ?? '';
 		},
 		displayedAmount(): number {
 			if (this.selectedWallet === 'TREASURE_TICKET') return (this.user as any).treasureTicket ?? 0;
