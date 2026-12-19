@@ -328,7 +328,8 @@ export async function startMissionInteraction(
 			const missionCompletion = fight.result
 				? await advanceMissionStateOnceTx(tx, currentMission, dinozId, userId)
 				: null;
-			if (fight.result && missionKey === 'mcapt1') {
+			if (fight.result) {
+				// Every Pepper fight is fought by the whole group: the members at the same step advance too.
 				// Use the settled roster, not post-fight HP: a fallen participant still took part.
 				const participants = new Set(
 					fight.fighters.filter(f => f.attacker && f.type === FighterType.DINOZ).map(f => f.id)

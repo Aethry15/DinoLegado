@@ -1,10 +1,10 @@
 import { Action, actionList } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { pepperMissions } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it, vi } from 'vitest';
-import { pepperMissions } from '@dinorpg/core/models/missions/data/pepper.missions.js';
-import gameConfig from '../../src/config/game.config.js';
 
+import gameConfig from '../../src/config/game.config.js';
 import { getAvailableActions } from '../../src/Dinoz/Service/getDinozActions.service.js';
 
 vi.mock('../../src/Dialog/Service/dialog.service.js', () => ({
@@ -227,6 +227,56 @@ describe('getAvailableActions - follower actions ordering', () => {
 			expect(await actions()).toContainEqual(expect.objectContaining({ forDinoz: 2, label: goal.fightAction.nameKey }));
 			gameConfig.world.activeFeatures = old.filter(key => key !== 'monisl');
 			expect((await actions()).some(a => a.label === goal.fightAction.nameKey)).toBe(false);
+		} finally {
+			gameConfig.world.activeFeatures = old;
+		}
+	});
+	it.each([
+		['mcapt2', 2],
+		['mcapt3', 3],
+		['mcapt3', 5],
+		['mcapt4', 4]
+	] as const)('offers the follower %s fight %i on the leader', async (missionKey, progression) => {
+		const { leader, user, follower } = missionParty();
+		const goal = pepperMissions.find(m => m.key === missionKey)!.goals[progression];
+		if (goal.type !== 'FIGHT_ACTION') throw Error();
+		leader.placeId = follower.placeId = goal.fightAction.place;
+		follower.missions[0].missionKey = missionKey;
+		follower.missions[0].progression = progression;
+		const old = gameConfig.world.activeFeatures;
+		try {
+			gameConfig.world.activeFeatures = [...old, 'monisl'];
+			const actions = await getAvailableActions(
+				leader,
+				user,
+				{},
+				{ itinerantPlaceId: PlaceEnum.NOWHERE, followableDinozCandidates: [] }
+			);
+			expect(actions).toContainEqual(expect.objectContaining({ forDinoz: 2, label: goal.fightAction.nameKey }));
+		} finally {
+			gameConfig.world.activeFeatures = old;
+		}
+	});
+	it('shows a single Pepper fight button when the leader is at the same step', async () => {
+		const { leader, user, follower } = missionParty();
+		const goal = pepperMissions[1].goals[2];
+		if (goal.type !== 'FIGHT_ACTION') throw Error();
+		leader.placeId = follower.placeId = goal.fightAction.place;
+		follower.missions[0].missionKey = 'mcapt2';
+		follower.missions[0].progression = 2;
+		leader.missions = [{ ...follower.missions[0], id: 900, dinozId: leader.id }] as typeof leader.missions;
+		const old = gameConfig.world.activeFeatures;
+		try {
+			gameConfig.world.activeFeatures = [...old, 'monisl'];
+			const actions = await getAvailableActions(
+				leader,
+				user,
+				{},
+				{ itinerantPlaceId: PlaceEnum.NOWHERE, followableDinozCandidates: [] }
+			);
+			const fights = actions.filter(a => a.label === goal.fightAction.nameKey);
+			expect(fights).toHaveLength(1);
+			expect(fights[0].forDinoz).toBeUndefined();
 		} finally {
 			gameConfig.world.activeFeatures = old;
 		}

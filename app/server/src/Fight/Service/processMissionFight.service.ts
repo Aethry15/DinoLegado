@@ -89,9 +89,10 @@ export async function processMissionFight(
 	input: StartMissionGoalFightInput,
 	pepperTx?: Prisma.TransactionClient
 ): Promise<FightResult> {
-	// Pepper training belongs to the selected Dino, but the party must be loaded from its leader.
+	// A Pepper fight belongs to the selected Dino, but the party must be loaded from its leader:
+	// a follower fights with its whole group, without having to become the leader.
 	const training =
-		pepperTx && input.goal.type === 'FIGHT_ACTION' && input.goal.fightAction.actionKey?.startsWith('mcapt1-');
+		pepperTx && input.goal.type === 'FIGHT_ACTION' && input.goal.fightAction.actionKey?.startsWith('mcapt');
 	const source = training
 		? await pepperTx.dinoz.findFirst({
 				where: { id: input.dinozId, userId: input.userId },

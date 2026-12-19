@@ -615,12 +615,19 @@ export async function getAvailableActions(
 				followerDinoz.missions as unknown as DinozMissionState[],
 				dinoz.placeId
 			);
+			// A Pepper fight is fought by the whole group and moves every member at the same step: when the
+			// leader is at that step too, its own button is enough.
+			const sameAsLeader =
+				!!followerMission &&
+				isPepperMission(followerMission.definition.key) &&
+				followerMission.currentGoal?.type === 'FIGHT_ACTION' &&
+				resolvedMission?.state.missionKey === followerMission.state.missionKey &&
+				resolvedMission.state.progression === followerMission.state.progression;
 			if (
+				!sameAsLeader &&
 				followerMission?.currentGoal &&
 				followerMission.currentGoal.type !== 'WAIT' &&
-				(!isPepperMission(followerMission.definition.key) ||
-					(gameConfig.world.activeFeatures.includes('monisl') &&
-						(followerMission.definition.key === 'mcapt1' || followerMission.currentGoal.type !== 'FIGHT_ACTION')))
+				(!isPepperMission(followerMission.definition.key) || gameConfig.world.activeFeatures.includes('monisl'))
 			) {
 				const missionAction = getMissionActionFiche(followerMission.currentGoal, actualPlace(dinoz).placeId);
 				if (missionAction) {

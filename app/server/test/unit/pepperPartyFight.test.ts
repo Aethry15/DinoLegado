@@ -1,9 +1,10 @@
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { pepperMissions } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { startMissionInteraction } from '../../src/Mission/Controller/missionInteract.controller.js';
+
 import { getDinozFightDataRequest } from '../../src/Dinoz/Controller/getDinozFight.controller.js';
 import { generateMonsterList, rewardSpecialFightVsMonstersTx } from '../../src/Fight/Service/fight.service.js';
+import { startMissionInteraction } from '../../src/Mission/Controller/missionInteract.controller.js';
 
 vi.mock('../../src/Mission/Controller/pepperMission.access.js', () => ({
 	assertPepperAccess: vi.fn(),
@@ -17,15 +18,16 @@ vi.mock('../../src/Fight/Service/fight.service.js', () => ({
 }));
 vi.mock('../../src/prisma.js', () => ({ prisma: {} }));
 beforeEach(() => vi.resetAllMocks());
-function setup(progression: number, selected = 2, win = true) {
-	const goal = pepperMissions[0].goals[progression];
+function setup(progression: number, selected = 2, win = true, missionIndex = 0) {
+	const definition = pepperMissions[missionIndex];
+	const goal = definition.goals[progression];
 	if (goal.type !== 'FIGHT_ACTION') throw Error();
 	const placeId = goal.fightAction.place;
 	const team = [1, 2, 3].map(id => ({ id, leaderId: id === 1 ? null : 1, state: null, life: 50, placeId }));
 	const fighters = team.map(d => ({ id: d.id, attacker: true, type: FighterType.DINOZ }));
 	const missions = team.map(d => ({
 		id: 100 + d.id,
-		missionKey: 'mcapt1',
+		missionKey: definition.key,
 		progression,
 		tracking: 0,
 		dinoz: { placeId }
@@ -110,6 +112,32 @@ it.each(['stage', 'mission', 'absent', 'clone', 'enemy', 'noMission'])(
 		for (const id of [101, 102])
 			expect(tx.dinozMissions.updateMany).toHaveBeenCalledWith(
 				expect.objectContaining({ where: { id, progression: 0, isCompleted: false } })
+			);
+	}
+);
+
+// Missions 2 to 4: «Levantar campo de minas» (mcapt2), «Matar los Moskits» (mcapt3) and Mr. Gupi's fights (mcapt4).
+const laterFights = [1, 2, 3].flatMap(missionIndex =>
+	pepperMissions[missionIndex].goals.flatMap((goal, progression) =>
+		// The last fight completes the mission (rewards are checked against the database).
+		goal.type === 'FIGHT_ACTION' && progression < pepperMissions[missionIndex].goals.length - 1
+			? [[pepperMissions[missionIndex].key, progression, missionIndex] as const]
+			: []
+	)
+);
+it.each(laterFights)(
+	'runs %s fight %i from a follower with the whole group',
+	async (_key, progression, missionIndex) => {
+		const { tx, team, start } = setup(progression, 2, true, missionIndex);
+		await start();
+		expect(getDinozFightDataRequest).toHaveBeenCalledWith(1, 'u', tx);
+		expect(vi.mocked(rewardSpecialFightVsMonstersTx).mock.calls[0][1]).toEqual(team);
+		for (const id of [101, 102, 103])
+			expect(tx.dinozMissions.updateMany).toHaveBeenCalledWith(
+				expect.objectContaining({
+					where: { id, progression, isCompleted: false },
+					data: expect.objectContaining({ progression: progression + 1 })
+				})
 			);
 	}
 );
