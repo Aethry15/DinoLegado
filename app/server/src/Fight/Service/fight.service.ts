@@ -1157,7 +1157,10 @@ export async function generateMonsterList(
 		if (monster.id === Monster.FEBREZA) {
 			return false;
 		}
-		if (monster.places && !monster.places.includes(place.placeId)) {
+		// A mission that names the place of its forced kill may also bring a place-bound monster there: in the
+		// original, `zones` and `places` add up (the Will-o'-the-Wisp lives in the whole Dark World and in fake2).
+		const forcedHere = missionKillAllowsOutsideZone && isLeaderMissionMonster(monster);
+		if (monster.places && !monster.places.includes(place.placeId) && !forcedHere) {
 			return false;
 		}
 		if (monster.events && monster.events.length > 0 && !monster.events.some(event => activeEventNames.has(event))) {
@@ -1169,7 +1172,7 @@ export async function generateMonsterList(
 		}
 		// Only geographically restricted missions may override
 		// the natural spawn zone of their targeted monsters.
-		return missionKillAllowsOutsideZone && isLeaderMissionMonster(monster);
+		return forcedHere;
 	});
 	const availableMonsterHuntMonsters =
 		dungeonRoster !== null

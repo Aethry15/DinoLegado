@@ -25,6 +25,7 @@ export type MissionInteractionStartResponse =
 			textKey: string;
 			gfx?: string | null;
 			background?: string | null;
+			frame?: string | null;
 			dialect?: MissionDialectKey | null;
 	  }
 	| {

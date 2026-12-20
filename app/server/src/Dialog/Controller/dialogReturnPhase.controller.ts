@@ -1,7 +1,34 @@
 import { RuntimeDialog, RuntimeDialogPhase } from '@dinorpg/core/models/dialogs/dialogRuntime.js';
 
+const RETURN_PHASES: Readonly<Record<string, string>> = {
+	water_fight: 'water_win',
+	fire_fight: 'fire_win',
+	attack: 'attack_win',
+	show: 'show_win',
+	fight: 'fight_win',
+	ready: 'ready_win',
+	combat: 'combat_win'
+};
+
+/**
+ * Fase a la que vuelve la conversación tras ganar el combate de `phaseId`.
+ * Una conversación inyectada en otra (`inject`) lleva sus fases con el prefijo `<diálogo>_`:
+ * `king_vener_fight` vuelve a `king_vener_fight_win`.
+ */
 export function resolveDialogReturnPhase(phaseId: string, won: boolean): string | undefined {
 	if (!won) return undefined;
+	const direct = resolveUnprefixedReturnPhase(phaseId);
+	if (direct) return direct;
+	for (const [fightPhase, returnPhase] of Object.entries(RETURN_PHASES)) {
+		const suffix = `_${fightPhase}`;
+		if (phaseId.length > suffix.length && phaseId.endsWith(suffix)) {
+			return `${phaseId.slice(0, -suffix.length)}_${returnPhase}`;
+		}
+	}
+	return undefined;
+}
+
+function resolveUnprefixedReturnPhase(phaseId: string): string | undefined {
 	switch (phaseId) {
 		case 'water_fight':
 			return 'water_win';

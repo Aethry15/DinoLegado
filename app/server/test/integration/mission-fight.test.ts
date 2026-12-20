@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { processMissionFight } from '../../src/Fight/Service/processMissionFight.service.js';
 import { startMissionInteraction } from '../../src/Mission/Controller/missionInteract.controller.js';
 import { prisma } from '../../src/prisma.js';
+import { withUserGameplayTransaction } from '../../src/utils/database/userGameplayLock.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -145,6 +146,34 @@ describe('mission fight goals', () => {
 		});
 		expect(mission.progression).toBe(progression + 1);
 	});
+
+	// The request holds the player's gameplay lock; the rewards of the last mission of an NPC list take it too.
+	it('completes the last mission of an NPC list with a FIGHT_ACTION inside the locked request', async () => {
+		const user = await createTestUser({ withTutorial: false });
+		const dinoz = await createTestDinoz({ userId: user.id, placeId: PlaceEnum.TOUR_SOMBRE_DONJON_2 });
+		for (const missionKey of ['roia', 'roib', 'roic', 'roid', 'roie']) {
+			await prisma.dinozMissions.create({
+				data: { dinozId: dinoz.id, missionKey, progression: 0, tracking: 0, isCompleted: true }
+			});
+		}
+		const roif = missionList.find(entry => entry.key === 'roif')!;
+		const progression = roif.goals.length - 1;
+		expect(roif.goals[progression].type).toBe('FIGHT_ACTION');
+		await createMissionState(dinoz.id, 'roif', progression);
+		processMissionFightMock.mockResolvedValue({ result: true, source: 'mission' } as never);
+
+		const result = await withUserGameplayTransaction(user.id, tx =>
+			startMissionInteraction(user.id, dinoz.id, false, tx)
+		);
+
+		expect(result.mode === 'fight' && result.fight.missionCompletion).toMatchObject({ ok: true, completed: true });
+		const mission = await prisma.dinozMissions.findUniqueOrThrow({
+			where: { missionKey_dinozId: { missionKey: 'roif', dinozId: dinoz.id } }
+		});
+		expect(mission.isCompleted).toBe(true);
+		const reward = await prisma.userNpcMissionReward.findMany({ where: { userId: user.id }, select: { group: true } });
+		expect(reward).toEqual([{ group: 'roi' }]);
+	}, 20_000);
 
 	it('rejects a FIGHT_ACTION from the wrong place', async () => {
 		const user = await createTestUser({

@@ -1,6 +1,8 @@
 import { Condition } from '@dinorpg/core/models/conditions/conditions.js';
 import { RuntimeDialog, RuntimeDialogLink, RuntimeDialogPhase } from '@dinorpg/core/models/dialogs/dialogRuntime.js';
 
+import { resolveDialogReturnPhase } from './dialogReturnPhase.controller.js';
+
 function cloneCondition(condition: Condition | null): Condition | null {
 	if (!condition) return null;
 	return structuredClone(condition);
@@ -44,6 +46,12 @@ function orConditions(...conditions: Array<Condition | null | undefined>): Condi
 	);
 }
 
+function isFightPhase(phase: RuntimeDialogPhase): boolean {
+	return phase.special.some(
+		special => special.type === 'startFight' || special.type === 'fight' || special.type === 'fightGroup'
+	);
+}
+
 function prefixedId(dialogId: string, id: string): string {
 	return `${dialogId}_${id}`;
 }
@@ -81,6 +89,12 @@ function copyPhase(sourceDialog: RuntimeDialog, destinationDialog: RuntimeDialog
 		needCheck: sourcePhase.needCheck
 	};
 	destinationDialog.phases[clonedPhaseId] = clonedPhase;
+	// Un combate vuelve a su fase de victoria (`fight` -> `fight_win`), a la que no lleva ningún
+	// enlace: se copia con él para que la conversación inyectada pueda seguir tras ganar.
+	const returnPhaseId = isFightPhase(sourcePhase) ? resolveDialogReturnPhase(sourcePhase.id, true) : undefined;
+	if (returnPhaseId && sourceDialog.phases[returnPhaseId]) {
+		copyPhase(sourceDialog, destinationDialog, returnPhaseId);
+	}
 	for (const sourceLinkId of sourcePhase.next) {
 		const sourceLink = sourceDialog.links[sourceLinkId];
 		if (!sourceLink) {
