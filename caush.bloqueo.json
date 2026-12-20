@@ -43,7 +43,7 @@
 		"packages/core/src/models/scenarios/data/caushColossus.ts": "22d408ced2c46bb42a5aeaf48af43e98c8dd40137bbebe12e17c03368ee37744",
 		"packages/core/src/models/scenarios/data/caushScenario.ts": "85176f939bba8f34c37ba7707a5b637261f1cd281126390ed54f8e9344e3d8e0",
 		"packages/core/test/unit/busquedasBloqueadas.test.ts": "4fe1db15103c491d67bb9904cb058b6c5702b2f70f37211033000bd0e91693b9",
-		"packages/core/test/unit/caushBelius.test.ts": "847e4cc147f04ae890f427fc21ac0e824f24c9447684b16e561487b7990876fc",
+		"packages/core/test/unit/caushBelius.test.ts": "a51b20b15c787afa80b209ee016092c3bb59eaa6a1210588f5bf0e0bb8a7c41e",
 		"packages/core/test/unit/caushColossus.test.ts": "82116e00e2741847b30805525c829398c6d6a750bd10dd084b7cc931ff03cd8f",
 		"packages/core/test/unit/caushKingFogCondition.test.ts": "de9096170573c2ca325784feb13d70b47d634e48f70a88c954e7dc15a0620901",
 		"packages/core/test/unit/caushMandragore.test.ts": "8f9383d304c55e990f285ddc9a7c5370a7eb82fa3d2ab3c062c8056799a7a1d9",
@@ -220,6 +220,14 @@
 			"fecha": "2026-12-20T04:37:05.305Z",
 			"autor": "Aethry15",
 			"motivo": "Ajuste de Belius PR 102",
+			"cambios": [
+				"modificado: packages/core/test/unit/caushBelius.test.ts"
+			]
+		},
+		{
+			"fecha": "2026-12-20T05:05:08.276Z",
+			"autor": "Aethry15",
+			"motivo": "Ajuste de Belius 2 y Taurus 2",
 			"cambios": [
 				"modificado: packages/core/test/unit/caushBelius.test.ts"
 			]

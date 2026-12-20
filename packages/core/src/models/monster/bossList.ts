@@ -1736,16 +1736,18 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.BELIUS_2,
 		boss: true,
 		name: 'beliu2',
-		level: 90,
+		// DinoLegado: bajado junto con Taurus 2 para que los Dinos del jugador sobrevivan al combate final
+		// (antes nivel 90, 1500 PV, elementos 10:10:20:10:40).
+		level: 55,
 		elements: {
-			fire: 10,
-			wood: 10,
-			water: 20,
-			lightning: 10,
-			air: 40
+			fire: 4,
+			wood: 4,
+			water: 8,
+			lightning: 4,
+			air: 16
 		},
 		resilience: 0,
-		hp: 1500,
+		hp: 750,
 		xp: 0,
 		gold: 0,
 		odds: 100,
@@ -1762,16 +1764,19 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.TAURUS_2,
 		boss: true,
 		name: 'tauru2',
-		level: 90,
+		// DinoLegado: el combate final se ganaba siempre gracias a Mandrágora y Sofía, pero los Dinos del
+		// jugador morían en todos. Bajado para que un grupo de 3 Dinos de nivel 40 suela sobrevivir
+		// (antes nivel 90, 2000 PV, elementos 40:10:10:10:10).
+		level: 55,
 		elements: {
-			fire: 40,
-			wood: 10,
-			water: 10,
-			lightning: 10,
-			air: 10
+			fire: 16,
+			wood: 4,
+			water: 4,
+			lightning: 4,
+			air: 4
 		},
 		resilience: 0,
-		hp: 2000,
+		hp: 1000,
 		xp: 0,
 		gold: 0,
 		odds: 100,

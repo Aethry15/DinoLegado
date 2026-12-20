@@ -6,6 +6,7 @@
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import { Boss, bossList } from '@dinorpg/core/models/monster/bossList.js';
+import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it } from 'vitest';
 
@@ -57,5 +58,22 @@ describe('Caushemesh Belius balance', () => {
 
 	it('a single level-40 Dinoz does not', () => {
 		expect(winRate([dinoz(1)], 'solo')).toBeLessThan(0.2);
+	}, 120_000);
+
+	it('in the final fight, with Mandragore and Sofia, the group wins and the player keeps a Dinoz alive', () => {
+		let kept = 0;
+		for (let n = 0; n < FIGHTS; n++) {
+			const fight = calculateFightVsMonsters(
+				[dinoz(1), dinoz(2), dinoz(3)],
+				{ id: 'balance-user', cooker: false },
+				PlaceEnum.CEXTRA,
+				[{ ...bossList[Boss.TAURUS_2] }, { ...bossList[Boss.BELIUS_2] }],
+				`belius-taurus-balance-${n}`,
+				[{ ...monsterByKey.mandra! }, { ...monsterByKey.sofia! }]
+			);
+			const alive = fight.attackers.filter(attacker => attacker.hpLost < 160).length;
+			if (fight.outcome === FightOutcome.AttackerWin && alive > 0) kept++;
+		}
+		expect(kept / FIGHTS).toBeGreaterThanOrEqual(0.8);
 	}, 120_000);
 });
