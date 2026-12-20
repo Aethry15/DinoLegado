@@ -1543,7 +1543,8 @@
 				"invalid": "Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPG-, WEBP- oder GIF-Datei.",
 				"tooLarge": "Das Bild ist zu groß (höchstens 1 MB)."
 			}
-		}
+		},
+		"missionWaitPending": "Dein Dinoz ist noch mit der Mission beschäftigt. Komm später wieder."
 	},
 	"tooltip": {
 		"gold": "Mit Gold kann man neue **Dinoz** oder **Gegenstände** in der Boutique kaufen.",

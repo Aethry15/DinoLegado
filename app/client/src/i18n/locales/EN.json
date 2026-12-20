@@ -1613,7 +1613,8 @@
 			"unavailable": "This chest is no longer available."
 		},
 		"caushUnionStopped": "Your Dinoz has left the formation.",
-		"caushDoorEntered": "Your Dinoz has opened the door... what mysteries are to be found behind it?"
+		"caushDoorEntered": "Your Dinoz has opened the door... what mysteries are to be found behind it?",
+		"missionWaitPending": "Your Dinoz is still busy with the mission. Come back in a while."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",

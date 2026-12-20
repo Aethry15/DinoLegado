@@ -4,6 +4,7 @@ import { itemList } from '@dinorpg/core/models/items/itemList.js';
 import { missionList } from '@dinorpg/core/models/missions/data/index.js';
 import { isPepperMission } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import type { MissionDefinition } from '@dinorpg/core/models/missions/mission.js';
+import { pendingMissionActionWaitUntil } from '@dinorpg/core/models/missions/missionActionWait.js';
 import type {
 	MissionGoal,
 	MissionUseIngredientGoal,
@@ -32,6 +33,7 @@ type MissionStateRow = {
 	progression: number;
 	tracking: number;
 	dinozPlaceId: number;
+	updatedAt: Date;
 };
 
 type ActiveMissionState = {
@@ -178,6 +180,7 @@ async function getActiveMissionState(
 			missionKey: true,
 			progression: true,
 			tracking: true,
+			updatedAt: true,
 			dinoz: {
 				select: {
 					placeId: true
@@ -204,7 +207,8 @@ async function getActiveMissionState(
 			missionKey: missionState.missionKey,
 			progression: missionState.progression,
 			tracking: missionState.tracking,
-			dinozPlaceId: missionState.dinoz.placeId
+			dinozPlaceId: missionState.dinoz.placeId,
+			updatedAt: missionState.updatedAt
 		},
 		definition: missionDefinition,
 		goal
@@ -228,6 +232,21 @@ function assertMissionGoalCanBeUsedAtPlace(goal: MissionGoal, placeId: number) {
 				throw new ExpectedError(`Mission action is not available at place "${placeId}".`);
 			}
 			break;
+	}
+}
+
+/** MT `<action wait>`: el objetivo siguiente no está disponible hasta que acaba la espera. */
+function assertNoPendingActionWait(currentMission: ActiveMissionState) {
+	const waitUntilMs = pendingMissionActionWaitUntil(
+		currentMission.definition.goals,
+		currentMission.state.progression,
+		currentMission.state.updatedAt
+	);
+	if (waitUntilMs !== null) {
+		throw new ExpectedError('missionWaitPending', {
+			statusCode: 409,
+			params: { seconds: Math.ceil((waitUntilMs - Date.now()) / 1000) }
+		});
 	}
 }
 
@@ -309,6 +328,7 @@ export async function startMissionInteraction(
 	}
 	const goal = currentMission.goal;
 	assertMissionGoalCanBeUsedAtPlace(goal, currentMission.state.dinozPlaceId);
+	assertNoPendingActionWait(currentMission);
 	if (isPepperMission(currentMission.definition.key)) {
 		if (!tx || !operationId) throw invalidPepperStep();
 		await assertPepperAccess(tx, userId, dinozId, { mission: currentMission.definition.key });
@@ -498,6 +518,7 @@ export async function completeMissionInteraction(
 			throw invalidPepperStep();
 		}
 		assertMissionGoalCanBeUsedAtPlace(goal, currentMission.state.dinozPlaceId);
+		assertNoPendingActionWait(currentMission);
 		switch (input.trigger) {
 			case 'manual':
 				if (
