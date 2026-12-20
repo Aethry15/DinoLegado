@@ -53,6 +53,19 @@ const SCRIPTED_OUTCOME_FIGHTS = new Set([
 	'caush_fallen_master:fight'
 ]);
 
+// Winnable Nimbao encounters. Lucette, the Venerable's ambush and the expulsion
+// are scripted losses. Infiltrations have their own individual participation rules.
+const NIMBAO_PARTY_FIGHTS = new Set([
+	'nimbao_summit_morg:fight',
+	'nimba2_fuego_meet:fight',
+	'nimba2_fuego_caught:fight',
+	'nimba2_nox:fight',
+	'nimba2_morg_summit:fight',
+	'nimba2_grizorg_final:fight',
+	'nimba2_grizorg_final:combat',
+	'nimba2_grizorg_hurt:fight'
+]);
+
 /**
  * Combates de conversación en los que el Dino pelea con su grupo (los Dinos que lo siguen,
  * vivos, libres y en el mismo lugar), como en el Kabuki.
@@ -61,6 +74,7 @@ const SCRIPTED_OUTCOME_FIGHTS = new Set([
  * la historia sigue igual y los acompañantes solo saldrían heridos.
  */
 const GROUP_DIALOG_FIGHTS = new Set([
+	...NIMBAO_PARTY_FIGHTS,
 	'caush_prowler_fight:fight',
 	'caush_king_recharge:fight',
 	'caush_mandra_villa:fight',
@@ -170,7 +184,14 @@ export async function processDialogFightUnlocked(
 			throw new ExpectedError(`Dialog fight "${dialogId}:${phaseId}" has already been completed.`);
 		}
 	}
-	const user = await getDinozFightDataRequest(dinozId, authed.id);
+	// A follower can speak to the NPC. Load the party from its leader but keep
+	// the selected Dino as the owner of the dialogue, return phase and rewards.
+	const nimbaoParty = NIMBAO_PARTY_FIGHTS.has(`${dialogId}:${phaseId}`);
+	const source = nimbaoParty
+		? await prisma.dinoz.findFirst({ where: { id: dinozId, userId: authed.id }, select: { leaderId: true } })
+		: null;
+	const partyId = source?.leaderId ?? dinozId;
+	const user = await getDinozFightDataRequest(partyId, authed.id);
 	if (!user) throw new ExpectedError('userNotFound', { params: { id: authed.id } });
 	const dinozData = user.dinoz.find(d => d.id === dinozId);
 	if (!dinozData) throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
@@ -247,13 +268,29 @@ export async function processDialogFightUnlocked(
 	/**
 	 * Traitement générique des autres combats de dialogue.
 	 */
-	const followers = dialogFightAllowsGroup(dialogId, phaseId)
+	const companions = dialogFightAllowsGroup(dialogId, phaseId)
 		? user.dinoz.filter(
 				dinoz =>
-					dinoz.leaderId === dinozId && dinoz.life > 0 && dinoz.state === null && dinoz.placeId === dinozData.placeId
+					dinoz.id !== dinozId &&
+					(dinoz.id === partyId || dinoz.leaderId === partyId) &&
+					dinoz.life > 0 &&
+					dinoz.state === null &&
+					dinoz.placeId === dinozData.placeId &&
+					(!nimbaoParty || (!dinoz.canRename && !dinoz.concentration))
 			)
 		: [];
-	const team = [dinozData, ...followers];
+	const team = [dinozData, ...companions];
+	if (nimbaoParty) {
+		if (dinozData.concentration || !team.some(member => member.id === partyId && member.leaderId === null)) {
+			throw new ExpectedError('unavailableDinoz', { statusCode: 409 });
+		}
+		if (companions.length) {
+			await assertNoActiveMtDungeon(
+				authed.id,
+				companions.map(member => member.id)
+			);
+		}
+	}
 	const scriptedEncounter: ScriptedEncounter | undefined =
 		dialogId === 'yakuzi_forges' && phaseId === 'ready'
 			? 'kabuki_yakuzi_forges'

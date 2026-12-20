@@ -14,7 +14,6 @@
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { GroundEnum } from '@dinorpg/core/models/enums/GroundEnum.js';
 import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.js';
-import { replayTextKey } from './sceneLanguage.js';
 import type { FightText } from '@dinorpg/core/models/fight/fightDialog.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import type { FighterRecap, PublicFightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
@@ -42,6 +41,7 @@ import {
 	ENERGY_RECOVERY_BASE_FACTOR
 } from '@dinorpg/core/utils/fightConstants.js';
 
+import { replayTextKey } from './sceneLanguage.js';
 import type { TFunction } from './translateFightStep';
 
 const DINOZ_PREFIX = 'dinoz:';
@@ -285,6 +285,34 @@ const equippedCostumeDisplays = [Monster.VEGETOX_GUARD, Monster.GOBLIN].map(id =
 });
 
 type VisualFighter = Extract<transpiled, { action: DinoAction.ADD }>['fighter'];
+
+// Frame of the native "hit" callback in each boss's attack animation (32 fps).
+const grizouHitFrame: Readonly<Record<string, number>> = {
+	morg2: 14,
+	grizor: 21,
+	grizo2: 7,
+	grizo3: 6,
+	serpe: 34,
+	sofia: 29
+};
+
+function playGrizou(
+	history: transpiled[],
+	caster: FighterRecap,
+	targets: Extract<FightStep, { action: 'skillActivate' }>['targets']
+) {
+	// FxAnim only plays the caster's sprite. It ignores targets and never updates their HP.
+	// Keep the boss stationary and play the attack once for the whole party.
+	const frame = grizouHitFrame[resolveFighterDisplay(caster)] ?? 14;
+	history.push(
+		{ action: DinoAction.SKILL, skill: SkillVisualEffect.ANIM, details: { fid: caster.id, anim: 'attack' } },
+		{ action: DinoAction.WAIT, time: Math.round((frame * 1000) / 32) }
+	);
+	for (const { tid, damages } of targets) {
+		if (damages == null || damages <= 0) continue;
+		history.push({ action: DinoAction.LOST, fid: tid, amount: damages, lifeFx: { fx: LifeEffect.Normal } });
+	}
+}
 
 // Skill targets carry values even when the installed renderer only animates an effect.
 const damagingSkillEffects = new Set([
@@ -1068,7 +1096,9 @@ export function transpileFight(
 					const isAttachedEffect =
 						visualEffect === SkillVisualEffect.ATTACH || visualEffect === SkillVisualEffect.ATTACHANIM;
 
-					if (isAttachedEffect) {
+					if (step.skill === Skill.M_GRIZOU) {
+						playGrizou(history, myFighter, step.targets);
+					} else if (isAttachedEffect) {
 						for (const target of step.targets) {
 							history.push({
 								action: DinoAction.SKILL,

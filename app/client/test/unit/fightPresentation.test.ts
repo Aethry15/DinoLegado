@@ -69,6 +69,43 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
 
+describe('Stationary boss attacks', () => {
+	it.each(['morg2', 'grizor', 'grizo2', 'grizo3', 'serpe', 'sofia'])(
+		'%s attacks once and applies only the recorded damage to each target',
+		name => {
+			const boss = recap({ id: -1, type: FighterType.BOSS, name, display: name, attacker: false });
+			const targets = [
+				{ tid: 1, damages: 13 },
+				{ tid: 2, damages: 0 },
+				{ tid: 3, damages: null },
+				{ tid: -2, damages: 19 }
+			];
+			const party = targets.map(({ tid }) => recap({ id: tid }));
+			const history = transpileFight(
+				[...party, boss],
+				[
+					{
+						action: 'prepare',
+						dinozList: party.map(f => ({ fid: f.id, statusList: [] })),
+						monsterList: [{ fid: boss.id, statusList: [] }]
+					},
+					{ action: 'skillActivate', fid: boss.id, skill: Skill.M_GRIZOU, targets }
+				],
+				t,
+				false
+			);
+			expect(history?.filter(step => step.action === DinoAction.SKILL)).toEqual([
+				{ action: DinoAction.SKILL, skill: SkillVisualEffect.ANIM, details: { fid: -1, anim: 'attack' } }
+			]);
+			expect(history?.filter(step => step.action === DinoAction.LOST)).toEqual([
+				{ action: DinoAction.LOST, fid: 1, amount: 13, lifeFx: { fx: LifeEffect.Normal } },
+				{ action: DinoAction.LOST, fid: -2, amount: 19, lifeFx: { fx: LifeEffect.Normal } }
+			]);
+			expect(history?.some(step => step.action === DinoAction.DAMAGES)).toBe(false);
+		}
+	);
+});
+
 describe('Yakuzi clones', () => {
 	it.each(['yakuzi', undefined])('uses the boss sprite at normal scale for a 1 HP clone with display %s', display => {
 		const clone = recap({
