@@ -76,7 +76,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'nimba2',
 				'caush',
 				'invoc',
-				'gulom'
+				'gulom',
+				'roi'
 			]
 		},
 		general: {
@@ -119,7 +120,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'nimba2',
 				'caush',
 				'invoc',
-				'gulom'
+				'gulom',
+				'roi'
 			]
 		},
 		general: {
@@ -141,8 +143,5 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 
 const env: GameEnv =
 	GLOBAL.config.isProduction || process.env.DINOLEGADO_PUBLIC_BETA === '1' ? 'production' : 'development';
-
-// Gulom stays paused until its implementation is complete, regardless of the runtime profile.
-gameConfig[env].world.activeFeatures = gameConfig[env].world.activeFeatures.filter(feature => feature !== 'gulom');
 
 export default gameConfig[env];

@@ -4106,7 +4106,10 @@
 			"mandr3": "Mandragore",
 			"belius": "Belius",
 			"beliu2": "Belius",
-			"tauru2": "Taurus"
+			"tauru2": "Taurus",
+			"vener4": "The Venerable",
+			"upgrd": "Summit Guardian",
+			"updwn": "Lower Guardian"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -9054,6 +9057,129 @@
 				"orb": "I've done everything you asked.",
 				"leave": "See you later, Gulom."
 			}
+		},
+		"king": {
+			"guard": {
+				"dialog": {
+					"begin": "A female soldier stops you in the street, she is wearing the uniform of the Royal Guard.\n\nShe looks at you aggressively, however, you've not done anything particularly illegal lately, so what could you have done to deserve this animosity...",
+					"humpf": "Dinoz master...!\n\nYes! You!. The one dragging all these dinoz through the streets! I'm sure you've never asked if all your dinoz were bothering the residents of Dinotown!\n\nIf it were up to me, I'd lock up the whole menagerie in the castle dungeons and have no qualms about it.",
+					"pf": "And he's asking ME questions now?\n\nAll these Dinoz masters are nothing but scumbags, I'm telling you.\n\nThey call themselves heroes too! Whatever... Save Dinoville once, and you never hear the end of it.\n\nLONG LIVE MODESTY!",
+					"chateau": "You should know that the Royal Guard is more than capable of defending Dinoville, we don't need Dinoz masters like you.\n\nAnd as Captain of the guard, I'm keeping my eye on you!\n\nI still don't understand why his Majesty the King wishes to see you.",
+					"viens": "If it were up to me, you'd be invited straight to the dungeons!\n\nAnyway, in the meantime, his Majesty the King wants to meet the Dinoz master that he's heard so much about.",
+					"go": "Hmmpf, you just follow the road to Dinoplaza, go past the Cinema Paradino, and you'll arrive at the border guard post.\n\nDon't get lost on the road, and whatever you do, don't keep the King waiting!",
+					"suis": "The captain has set off well ahead of you, her mission accomplished, she has no inclination to spend any more time at your side. Let's hope she's in a better mood the next time you meet her."
+				},
+				"choice": {
+					"humpf": "...?",
+					"pf": "What can I do for you?",
+					"chateau": "But what have I done?",
+					"viens": "I've been invited to the castle?",
+					"go": "Where is the castle?",
+					"suis": "I'm on my way!"
+				}
+			},
+			"captainLichen": {
+				"dialog": {
+					"begin": "You see a passage leading to a plateau which overlooks all of Dinoplaza, the castle must have been there the whole time! There is a troop of soldiers around the frontier guard post preventing access to the castle.",
+					"block": "There you are... You took your time!\n\nYour interview with the King is going to have to wait, access to the castle has been blocked again.",
+					"lichen": "As you can see, some kind of phosphorescent lichen is stopping us from going any further.",
+					"why": "This is happening more and more regularly. I did warn the King that he shouldn't stock so much mana in the castle.\n\nHowever, the astronomical quantity of mana created in the mana wars has to be stored somewhere.\n\nThanks once again, dinoz masters!",
+					"how": "You could make yourself useful, the soft shaman should have a solution for our problem!\n\nBe quick about it, the King waits for no man!",
+					"oue": "The captain watches you out of the corner of her eye all the while barking orders to other guards. If you want to avoid her wrath, you should maybe get this mission completed asap."
+				},
+				"choice": {
+					"block": "Let's see what she's been up to.",
+					"lichen": "Blocked?",
+					"why": "How did it manage to grow so quickly?",
+					"how": "Surely I can do something!",
+					"oue": "To the Lavapit!"
+				}
+			},
+			"shaman": {
+				"dialog": {
+					"potion": "Oh dear... be calm, friend, the sea is not on fire...\n\nWe don't see the King very often nowadays, is he enjoying himself in his castle?\n\nSounds like it's quite a place to be these days, what with all the mana you guys are producing...",
+					"trankil": "Is it still that glowing lichen stuff sprouting around the castle?\n\nPersonally I don't find it all that surprising... mana isn't exactly like a bad fix, but like most good gear, if you abuse it, it screws up your entire ecosystem man...\n\nI don't really know what the King is playing at, but you know what, he must know what he's doing, there are plenty boffins over there...",
+					"alors": "Well, look. The potion isn't that difficult to prepare, but it need a good shakeup, if you know what I mean.\n\n...\n\nNo, you don't know what I mean, do you...\n\nOK, the Venerable is apparently the cat you need to see so I'll give you the potion and you can go and discuss it with him!\n\nIf you've already defeated him once, it shouldn't be a problem for you.",
+					"remede": "You are given a potion containing a blue flame, it needs really well shaken up, remember!"
+				},
+				"choice": {
+					"potion": "We have a problem at the castle!",
+					"trankil": "True story, this level of production seems to have some pretty serious side effects!",
+					"alors": "Ok then, what can we do to solve the problem?",
+					"remede": "The Venerable? Gulp..."
+				}
+			},
+			"venerable": {
+				"dialog": {
+					"frappe": "Grumpf...ROOOOAAARR!!!\n\nYou disrupt my siesta for a damn potion!\n\nPrepare to feel my wrath! ROOOOAAARR!!!",
+					"pasgrr": "You set off, leaving the venerable to his own devices. It's best to be well prepared before interrupting his siestas.",
+					"grr": "Grumpf, still as strong as ever I see.\n\nFine then, you want my help. Tell me what you need.",
+					"cayest": "Go away then, I don't like it when you visit, I always end up with bruises.",
+					"done": "The potion now contains a red flame, ideal for burning man-a-ctive plants!"
+				},
+				"choice": {
+					"frappe": "Sorry to disturb you, but I've got this potion...",
+					"grr": "That works for me! Bring it!",
+					"pasgrr": "Euh, maybe I'll come back later.",
+					"cayest": "As it happens, it's already done!",
+					"done": "See you soon!"
+				}
+			},
+			"captainPotion": {
+				"dialog": {
+					"begin": "There you are... You took your time!\n\nWell, I hope you've found a solution for our problem.",
+					"etvous": "We stopped the man-a-ctive lichen spreading.\n\nAll that's left is for you to burn the source and then we'll finally be able to get to the castle.",
+					"lichenpouf": ".....\n\nThere we go, we're rid of the lichen. For now...",
+					"gocastle": "The captain has set off well ahead of you, you're finally going to meet the King of Dinoville. You've been waiting for this ever since grandpa joe told you stories of their golf games."
+				},
+				"choice": {
+					"etvous": "Yes Captain! (What exactly was the contribution from your end?)",
+					"lichenpouf": "use the potion",
+					"gocastle": "To the castle!"
+				}
+			},
+			"counselor": {
+				"dialog": {
+					"begin": "...\n\n...",
+					"rien": "The Counsellor only speaks to the King and doesn't seem interested in you at all. He wandered around constantly waiting for you to leave, and strangely enough, in spite of his blindness, he didn't bump into anything..."
+				},
+				"choice": {
+					"rien": "This counsellor isn't very chatty..."
+				}
+			},
+			"captainMissions": {
+				"dialog": {
+					"begin": "Stand to attention in the presence of the King!",
+					"end": "Hmpf, I suppose suppose I should congratulate you then.\n\nDon't use this as reason to be a smartass while you're within the castle walls, I've still got my eye on you!"
+				},
+				"choice": {
+					"mission": "Consult the list of Missions",
+					"end": "I've completed the missions"
+				}
+			},
+			"king": {
+				"dialog": {
+					"begin": "You enter a large room, and in the centre, you see the King sitting on his throne, with the captain, and an apparently eccentric individual at his sides. The King is trembling with anticipation of meeting you.",
+					"leroi": "Oh, oh, oh!\n\nFinally, the Dinoz master I've been hearing about for so long!\n\nYou must have many stories to tell me, please, take a seat and tell me everything!",
+					"story": "Majesty, it is unwise to delay at a time like this.\n\nThe kingdom needs your undivided attention...",
+					"toobad": "Dinoz master!\n\nThe Kingdom needs your help!\n\nCould you carry out some missions for me? You will be justly rewarded!\n\nIf you go and see my Captain, you can see the list of missions which are critical to the Kingdom's wellbeing!\n\n...Nonetheless, I'd like to visit this Dark World...",
+					"end": "Congratulations Dinoz master!\n\nYou really helped us out.\n\nThanks to you and our dear Captain, Dinoville is safer than ever before.\n\nAnd even better, I got to visit the Dark World...\n\nWhat a terrifying place, who would have thought an alternative Dinoland existed... for my money, we haven't heard the last of it..."
+				},
+				"choice": {
+					"leroi": "Your Majesty.",
+					"story": "I can tell you about my adventure in the Dark World!",
+					"toobad": "(...PFFFT!)",
+					"end": "I've completed the missions"
+				}
+			},
+			"names": {
+				"guard": "King's Guard",
+				"captain": "Captain of the Guard",
+				"counselor": "King's Counsel",
+				"king": "The King of Dinoville",
+				"lichen": "Burn Lichen",
+				"captainShort": "Captain"
+			}
 		}
 	},
 	"missions": {
@@ -11385,6 +11511,127 @@
 					"name": "Light the Island of the Damned beacon"
 				}
 			}
+		},
+		"roi": {
+			"roia": {
+				"name": "The Exorbitant Exodus",
+				"begin": "Mana causes unexpected things to happen sometimes. Mana has seeped into the castle walls as far as the treasure room thanks to an unfortunate leak.<br>All of a sudden the strongboxes are animated and belligerent, they're knocking around all over the place, but those near dinotown could hurt the locals.<br>Could you stop this nonsense and return them to the castle?",
+				"end": "You successfully returned some of the castle's treasure. Thanks to you, the monthly contribution paid by the citizens of Dinotown will not be increased this year.<br>You deserve a reward.",
+				"kill": "Mimic"
+			},
+			"roib": {
+				"name": "Mana Leak",
+				"begin": "A leak has been discovered in the mana reservoirs in the castle, we'll have to call on the mechanic from the Atlanteid Islands to repair it.<br>It was he who designed the mana storage system. Yet another imbecile...",
+				"end": "The mechanic came to repair the leak, I heard that you gave him all the materials he needed. Here is your reward, you've earned it.",
+				"broc1": {
+					"text": "The reservoirs are broken again? It's the same thing every time! I mean I'd like to repair it, but if you insist on storing too much mana, that's what you get!<br>Could you fetch me some ingredients so I can patch them up?"
+				},
+				"fish": {
+					"name": "Give 4 × Lujidanee Grouper"
+				},
+				"broc2": {
+					"text": "I bet you didn't know how to use fish to repair a mana reservoir?<br>In fact I use the mucus produced by the fish to seal the crack... and I eat the rest!"
+				},
+				"lightning": {
+					"name": "Give 2 × Lightning Energy"
+				},
+				"broc3": {
+					"text": "And that's to harden the mucus! Not just a pretty face..."
+				}
+			},
+			"roic": {
+				"name": "Man-a-ctive Lichen",
+				"begin": "Man-a-ctive lichen has surrounded the castle again, it's started to appear in other places around Dinoland too.<br>You must go and see the Soft Shaman again and wipe out all trace of it, we've managed to keep a route open clear of Dinoplaza, you should be able to go to Big All Hot without any dificulty.",
+				"end": "Good, the man-a-ctive lichen menace has been cntained for the moment, Here is your reward.",
+				"shaman": {
+					"text": "Is it the story about that lichen growing around the castle again?<br>Well yeah, I thought as much, I had kept enough stock aside, but you're still going to have to go and see the Venerable to shake it right up.<br>Off you go, good luck!"
+				},
+				"blue": {
+					"name": "Take a blue flame potion",
+					"text": "You have taken a potion containing a blue flame, it seems this thing needs a really good shakeup!"
+				},
+				"venerable": {
+					"name": "Fight the Venerable",
+					"begin": "You've come to bug me about another damn potion...\tI'll roast it properly this time, and you with it, one way or another you'll stop interrupting my siestas.",
+					"win": "Grumph... There you go, you've got your potion? Stop bothering me now."
+				},
+				"red": {
+					"name": "Pick up the red flame potion",
+					"text": "You have taken a potion containing a red flame, ideal for burning man-a-ctive plants!"
+				},
+				"lichen1": {
+					"text": "You have used some of the red potion, the lichen has been wiped out in this location."
+				},
+				"captain": {
+					"text": "Perfect. The situation has been calmed down for the time being. Two new cases of glowing lichen have been reported, so you'll need to go to Dinotown and Brutforce to fight the invasive menace."
+				},
+				"lichen2": {
+					"text": "You have used some of the red potion, the lichen has been wiped out in this location."
+				},
+				"lichen3": {
+					"text": "You have used the last of the red potion, the lichen has been wiped out in this location."
+				}
+			},
+			"roid": {
+				"name": "History of the Dark World",
+				"begin": "The King would love to hear about your adventures in the Dark World, but he doesn't have time to listen to you all day.<br>Could you recount your journey on parchment and accompany it with an ingredient which came straight from the Dark World itslf?",
+				"end": "Congratulations, I see you've got the courage to go back to the Dark World, you're maybe not as much of a lost cause as I thought you were... here is your reward.",
+				"gulom1": {
+					"text": "Hey, how are you, I've not seen you around here for ages...<br>Are you looking for somewhere you can find ingredients?<br>I seem to remember seeing some unusual plants growing on that piece of land just north of here..."
+				},
+				"gulom2": {
+					"text": "It's definitely here, you must be able to find an ingredient around here, and I'll dry it out for you so that you can conserve it with the chronicles of your voyage."
+				},
+				"sprout": {
+					"name": "Give 1 × Dark Shoot"
+				},
+				"gulom3": {
+					"text": "Voila, the dark cutting is sufficiently dry to resist the sunlight, you'll be able to show it to the King without worrying that it's going to spontaneously evaporate."
+				}
+			},
+			"roie": {
+				"name": "History of the Dark World 2",
+				"begin": "His Majesty would like to visit the Dark World, but his safety is the prime concern.<br>He's heard about a will-o-the-wisp that dinoz masters have seen over there, and he can't concentrate on the affairs of the Kingdom until he's seen it.<br>Could you temporarily secure the Dark World to make it safe for the King to visit?",
+				"end": "OK, the Dark World should be a lot safer for a while now. Here is your reward.",
+				"kill": {
+					"feufol": "Will-o-the-Wisp"
+				}
+			},
+			"roif": {
+				"name": "Visit to the Dark World",
+				"begin": "The King is determined to visit the Dark World to evaluate the menace posed to the citizens of Dinoville.<br>Could you escort him there and ensure his safe return? Obviously I'll stay by your side for the duration of the trip.",
+				"end": "Finally... back in the castle. I was really worried, but I must admit that you have earned my trust. Here is your reward.",
+				"king1": {
+					"text": "Oh, Oh, Oh, it's really pretty dark over here, let's have a closer look..."
+				},
+				"king2": {
+					"text": "Oh, Oh, Oh, you'd think we were at Bao's place at night..."
+				},
+				"king3": {
+					"text": "Oh, Oh, Oh, brrr, these tortured souls are frightful, is there no way to save them..."
+				},
+				"king4": {
+					"text": "Oh, Oh, Oh, wow - there are those will-o-the-wisp things we spoke about..."
+				},
+				"king5": {
+					"text": "What is this dark tower that stands where the sticky swamp should be?"
+				},
+				"king6": {
+					"text": "Interesting... Shall we go up?"
+				},
+				"king7": {
+					"text": "Have you never been up this high before?<br>This tower must get higher and higher by absorbing the darkness which surrounds it...<br>Watch out, I see something not good!"
+				},
+				"kill": {
+					"garouz": "Werezore",
+					"piraos": "Pirhan-os",
+					"amanpe": "Amenciao",
+					"feufol": "Will-o-the-Wisp",
+					"towgrd": "Tower Guardian",
+					"upgrd": "Summit Guardian",
+					"updwn": "Lower Guardian"
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -11523,6 +11770,9 @@
 		},
 		"invoc": {
 			"name": "Invocations"
+		},
+		"king": {
+			"name": "The King's Missions"
 		}
 	},
 	"reportModal": {

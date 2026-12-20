@@ -50,6 +50,8 @@ export type MissionTalkDialogGoal = MissionTalkGoalBase & {
 	npcNameKey: string;
 	gfx?: string;
 	background?: string;
+	/** Pose del retrato (`frame` del `<talk>` original); sin ella, la de siempre. */
+	frame?: string;
 };
 
 export type MissionTalkGoal = MissionTalkModalGoal | MissionTalkDialogGoal;

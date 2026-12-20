@@ -1,7 +1,7 @@
 import { DinozStatusId as S } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
-import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it } from 'vitest';
 
 import gameConfig from '../../src/config/game.config.js';
 import { loadDialogs } from '../../src/Dialog/Controller/dialog.registry.js';
@@ -11,15 +11,10 @@ import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
 
-const configuredFeatures = gameConfig.world.activeFeatures;
 beforeAll(() => {
-	expect(configuredFeatures).not.toContain('gulom');
-	gameConfig.world.activeFeatures = [...configuredFeatures, 'gulom'];
+	// Gulom is active in both profiles; the last test pauses it on its own to check the closed passage.
+	expect(gameConfig.world.activeFeatures).toContain('gulom');
 	loadDialogs();
-});
-
-afterAll(() => {
-	gameConfig.world.activeFeatures = configuredFeatures;
 });
 
 beforeEach(async () => {
