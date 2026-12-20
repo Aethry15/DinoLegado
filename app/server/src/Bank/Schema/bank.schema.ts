@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+const predictionId = z.number().int().positive().max(2147483647);
+export const predictionBody = z.strictObject({ matchId: predictionId, clanId: predictionId });
+export const predictionClaimBody = z.strictObject({ matchId: predictionId });
+
 export const convertTreasureTicketsBodySchema = z.object({
 	quantity: z.number().int().positive(),
 	operationId: z.uuid()

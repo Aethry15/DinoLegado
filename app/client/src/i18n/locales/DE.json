@@ -1296,8 +1296,36 @@
 		"cleanButtonDescription": "Supprimer le texte",
 		"buttonValidateAdvEditor": "Valider et envoyer le message"
 	},
+	"cdcPick": {
+		"tab": "Tipps",
+		"invitation": "Auf wen setzt du bei der Clanmeisterschaft? Unter „{tab}“ kannst du einmal pro Runde auf den Sieger eines Kampfes zwischen zwei anderen Clans tippen. Das kostet kein Gold. Liegst du richtig, erhältst du eine seltene Kiste und vielleicht sogar ein Rang-Ei!",
+		"title": "Clanmeisterschaft",
+		"box": "1 seltene Kiste",
+		"egg": "{chance} % Chance auf ein Rang-Ei",
+		"rules": "Tippe auf den Sieger eines Kampfes zwischen anderen Clans. Du hast einen kostenlosen Tipp pro Runde.",
+		"round": "Runde {n}",
+		"closes": "Tipps bis · {when}",
+		"choose": "Wähle einen Clan aus.",
+		"confirmHint": "Du hast {clan} gewählt. Nach der Bestätigung ist dein Tipp endgültig.",
+		"confirm": "Bestätigen",
+		"saved": "Dein Tipp ist {clan}",
+		"noMatch": "Für dich gibt es in dieser Runde keine weiteren offenen Kämpfe.",
+		"none": "Derzeit ist keine Runde offen.",
+		"result": "Bei einem richtigen Tipp kannst du deinen Preis hier abholen. Ohne offiziellen Sieger gibt es keinen Preis.",
+		"history": "Meine Tipps",
+		"picked": "Dein Tipp war {clan}",
+		"winner": "{clan} hat gewonnen",
+		"pending": "Ausstehend",
+		"won": "Richtig!",
+		"missed": "Falsch",
+		"draw": "Unentschieden",
+		"claimed": "Preis abgeholt",
+		"rank": "Rang {rank}",
+		"collect": "Preis abholen",
+		"refresh": "Aktualisieren"
+	},
 	"bankR6": {
-		"description": "Willkommen bei der Bank von Dinoland. Ich bin Rotshil. Du kannst Schatzscheine zu festen Preisen kaufen oder in Gold eintauschen. Bestehende Einlagen kannst du bei Fälligkeit abholen.",
+		"description": "Willkommen bei der Bank von Dinoland, Meister! Ich bin {name}. Hier kannst du Schatzscheine zu festen Preisen kaufen oder einlösen und fällige Einlagen abholen.",
 		"quantity": "Menge",
 		"retryTower": "Kampf am Turm wiederherstellen",
 		"operation": "Vorgang",
@@ -1310,6 +1338,11 @@
 		"resetSavingsWarning": "Du verlierst auch deine noch nicht ausgezahlten Bankeinlagen."
 	},
 	"toast": {
+		"predictionClosed": "Die Tippfrist ist vorbei. Aktualisiere deine Tipps.",
+		"predictionAlreadyPicked": "Du hast für diese Runde bereits einen Tipp abgegeben.",
+		"predictionOwnClan": "Du kannst nicht auf Kämpfe deines eigenen Clans tippen.",
+		"predictionNoPrize": "Für diesen Tipp ist kein Preis verfügbar.",
+		"predictionFull": "Schaffe Platz im Inventar. Dein Preis bleibt verfügbar.",
 		"clanChampionship": {
 			"closed": "Die Anmeldung ist nicht geöffnet.",
 			"noClan": "Du gehörst keinem Klan an.",
@@ -4164,8 +4197,8 @@
 	},
 	"bank": {
 		"title": "Banque de Dinoland",
-		"rotshil": "Rotshil",
-		"description": "Bienvenue à la Banque de Dinoland, je suis Rotshil, le banquier. && && Chaque jour, je vous offre la possibilité d'échanger vos bons du trésor contre de l'or. Bien sûr, le taux de change va fluctuer chaque jour, alors n'hésitez pas à revenir régulièrement pour profiter des meilleurs taux ! && && En plus de cela, je peux aussi vous proposer d'autres services financiers très intéressants, mais ils ne sont pas encore disponibles, alors un peu de patience !",
+		"banker": "Lucrecia Fortuna",
+		"description": "Willkommen bei der Bank von Dinoland, Meister! Ich bin Lucrecia Fortuna. Hier kannst du Schatzscheine zu festen Preisen kaufen oder einlösen und fällige Einlagen abholen.",
 		"tabs": {
 			"conversion": "Conversion",
 			"savings": "Epargner"

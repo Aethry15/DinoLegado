@@ -1349,8 +1349,36 @@
 		"cleanButtonDescription": "Borrar el texto",
 		"buttonValidateAdvEditor": "Validar y enviar el mensaje"
 	},
+	"cdcPick": {
+		"tab": "Pronósticos",
+		"invitation": "¿Por quién apuestas en el CDC? En {tab} puedes elegir al ganador de un combate entre otros clanes una vez por ronda, sin gastar oro. ¡Si aciertas, te espera una Caja rara y quizá un huevo de rango!",
+		"title": "Campeonato de Clanes",
+		"box": "1 Caja rara",
+		"egg": "Huevo de rango ({chance} %)",
+		"rules": "Elige al ganador de un combate entre otros clanes. Tienes un pronóstico gratis por ronda.",
+		"round": "Ronda {n}",
+		"closes": "Cierre · {when}",
+		"choose": "Elige un clan para continuar.",
+		"confirmHint": "Tu elección es {clan}. Una vez confirmada, no podrás cambiarla.",
+		"confirm": "Confirmar",
+		"saved": "Elegiste a {clan}",
+		"noMatch": "No quedan combates disponibles para ti en esta ronda.",
+		"none": "No hay ninguna ronda abierta.",
+		"result": "Si aciertas, recoge tu premio aquí. Los empates sin ganador oficial quedan sin premio.",
+		"history": "Mis pronósticos",
+		"picked": "Elegiste a {clan}",
+		"winner": "Ganó {clan}",
+		"pending": "Pendiente",
+		"won": "¡Acertaste!",
+		"missed": "Sin acierto",
+		"draw": "Empate",
+		"claimed": "Premio recogido",
+		"rank": "Rango {rank}",
+		"collect": "Recoger premio",
+		"refresh": "Actualizar"
+	},
 	"bankR6": {
-		"description": "Bienvenido al Banco de Dinoland. Soy Rotshil. Aquí puedes comprar Bonos del Tesoro o canjearlos por oro a precios fijos. Los depósitos anteriores se cobran a su vencimiento.",
+		"description": "¡Bienvenido al Banco de Dinoland, Maestro! Soy {name}. Aquí puedes comprar o canjear Bonos del Tesoro a precio fijo y cobrar tus depósitos cuando venzan.",
 		"quantity": "Cantidad",
 		"retryTower": "Recuperar el combate de la Torre",
 		"operation": "Operación",
@@ -1363,6 +1391,11 @@
 		"resetSavingsWarning": "Perderás también tus depósitos bancarios pendientes."
 	},
 	"toast": {
+		"predictionClosed": "El plazo para este combate terminó. Actualiza los pronósticos.",
+		"predictionAlreadyPicked": "Ya confirmaste un pronóstico en esta ronda.",
+		"predictionOwnClan": "No puedes elegir un combate de tu propio clan.",
+		"predictionNoPrize": "Este pronóstico no tiene un premio disponible.",
+		"predictionFull": "Haz espacio en el inventario. Tu premio seguirá aquí.",
 		"clanBattle": {
 			"notFound": "Esa batalla no existe.",
 			"notStarted": "La batalla todavía no ha empezado.",
@@ -4296,8 +4329,8 @@
 	},
 	"bank": {
 		"title": "Banco de Dinoland",
-		"rotshil": "Rotshil",
-		"description": "Bienvenido al Banco de Dinoland. Soy Rotshil, el banquero. && && Cada día te ofrezco la posibilidad de cambiar tus bonos del tesoro por oro. Por supuesto, el tipo de cambio variará cada día, ¡así que no dudes en volver a menudo para aprovechar los mejores tipos! && && Además, también puedo ofrecerte otros servicios financieros muy interesantes, pero todavía no están disponibles, ¡así que un poco de paciencia!",
+		"banker": "Lucrecia Fortuna",
+		"description": "¡Bienvenido al Banco de Dinoland, Maestro! Soy Lucrecia Fortuna. Aquí puedes comprar o canjear Bonos del Tesoro a precio fijo y cobrar tus depósitos cuando venzan.",
 		"tabs": {
 			"conversion": "Conversión",
 			"savings": "Ahorrar"

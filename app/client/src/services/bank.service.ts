@@ -5,6 +5,7 @@ import type {
 	ClaimBankSavingResponse
 } from '@dinorpg/core/models/bank/bank.js';
 import axios from 'axios';
+import type { ChampionshipPick, PredictionBoard } from '@dinorpg/core/models/bank/championshipPrediction.js';
 
 import { userStore } from '../store/userStore';
 import { newDirectFightOperationId as newOperationId } from '../utils/fightOperation';
@@ -37,6 +38,15 @@ function readPending(key: string): PendingExchange | null {
 }
 
 export const BankService = {
+	predictions(): Promise<PredictionBoard> {
+		return api.get('/bank/predictions');
+	},
+	predict(pick: ChampionshipPick): Promise<PredictionBoard> {
+		return api.post('/bank/predictions', pick);
+	},
+	claimPrediction(matchId: number): Promise<PredictionBoard> {
+		return api.post('/bank/predictions/claim', { matchId });
+	},
 	getExchangeRate(): Promise<BankExchangeRateResponse> {
 		return api.get('/bank/rate');
 	},

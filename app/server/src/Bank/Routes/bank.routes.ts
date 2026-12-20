@@ -1,6 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 
-import { claimBankSavingParamsSchema, convertTreasureTicketsBodySchema } from '../Schema/bank.schema.js';
+import { claimPrediction, predictionBoard, submitPrediction } from '../Controller/prediction.controller.js';
+import {
+	claimBankSavingParamsSchema,
+	convertTreasureTicketsBodySchema,
+	predictionBody,
+	predictionClaimBody
+} from '../Schema/bank.schema.js';
 import {
 	buyTreasureTicketsController,
 	convertTreasureTicketsController,
@@ -13,6 +19,25 @@ import {
 } from '../Service/bankSaving.service.js';
 
 export async function bankRoutes(app: FastifyInstance) {
+	app.get('/predictions', { preHandler: app.authenticate, schema: { tags: ['Bank'] } }, async (req, reply) => {
+		return reply.header('Cache-Control', 'private, no-store').send(await predictionBoard(req.user.id));
+	});
+	app.post(
+		'/predictions',
+		{ preHandler: app.authenticate, schema: { tags: ['Bank'], body: predictionBody } },
+		async (req, reply) => {
+			await submitPrediction(req.user.id, predictionBody.parse(req.body));
+			return reply.header('Cache-Control', 'private, no-store').send(await predictionBoard(req.user.id));
+		}
+	);
+	app.post(
+		'/predictions/claim',
+		{ preHandler: app.authenticate, schema: { tags: ['Bank'], body: predictionClaimBody } },
+		async (req, reply) => {
+			await claimPrediction(req.user.id, predictionClaimBody.parse(req.body).matchId);
+			return reply.header('Cache-Control', 'private, no-store').send(await predictionBoard(req.user.id));
+		}
+	);
 	app.get(
 		'/rate',
 		{

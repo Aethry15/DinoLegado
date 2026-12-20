@@ -4,24 +4,39 @@
 		<div class="dz-box bankDesc">
 			<h3 class="bankName">
 				<img :src="getImgURL('icons', 'info_button')" alt="info_button" />
-				{{ $t(`bank.rotshil`) }}
+				{{ $t('bank.banker') }}
 				<img :src="getImgURL('icons', 'info_button')" alt="info_button" />
 			</h3>
-			<img class="art" :src="getImgURL('shop', 'bank_rotshil')" :alt="formatContent($t(`bank.rotshil`))" />
-			<p class="shopText">{{ $t('bankR6.description') }}</p>
+			<img class="art" src="../assets/shop/bank_lucrecia.webp" :alt="$t('bank.banker')" />
+			<p class="shopText">{{ $t('bankR6.description', { name: $t('bank.banker') }) }}</p>
+			<i18n-t keypath="cdcPick.invitation" tag="p" scope="global" class="invitation">
+				<template #tab>
+					<button type="button" class="pickLink" @click="tabSelected = 3">{{ $t('cdcPick.tab') }}</button>
+				</template>
+			</i18n-t>
 		</div>
 	</div>
 	<div class="infos">
 		<ul class="onglets">
 			<li :class="tabSelected === 1 ? 'active' : ''">
-				<a @click="sStore.setTabAccount(1)">{{ $t('bank.tabs.conversion') }}</a>
+				<button type="button" :aria-pressed="tabSelected === 1" @click="tabSelected = 1">
+					{{ $t('bank.tabs.conversion') }}
+				</button>
 			</li>
 			<li :class="tabSelected === 2 ? 'active' : ''">
-				<a @click="sStore.setTabAccount(2)">{{ $t('bank.tabs.savings') }}</a>
+				<button type="button" :aria-pressed="tabSelected === 2" @click="tabSelected = 2">
+					{{ $t('bank.tabs.savings') }}
+				</button>
+			</li>
+			<li :class="{ active: tabSelected === 3 }">
+				<button type="button" :aria-pressed="tabSelected === 3" @click="tabSelected = 3">
+					{{ $t('cdcPick.tab') }}
+				</button>
 			</li>
 		</ul>
 		<BankTreasureTicketExchange v-if="tabSelected === 1" />
 		<BankSavings v-if="tabSelected === 2" />
+		<BankPredictions v-if="tabSelected === 3" />
 	</div>
 </template>
 
@@ -30,26 +45,18 @@ import { defineComponent } from 'vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import BankTreasureTicketExchange from '../components/bank/BankTreasureTicketExchange.vue';
 import BankSavings from '../components/bank/BankSavings.vue';
-import { sessionStore } from '../store/sessionStore.ts';
+import BankPredictions from '../components/bank/BankPredictions.vue';
 
 export default defineComponent({
 	name: 'BankOfDinoland',
-	setup() {
-		const sStore = sessionStore();
-		return { sStore };
-	},
 	components: {
 		TitleHeader,
+		BankPredictions,
 		BankTreasureTicketExchange,
 		BankSavings
 	},
 	data() {
-		return {};
-	},
-	computed: {
-		tabSelected(): number {
-			return this.sStore.getTabAccount;
-		}
+		return { tabSelected: 1 };
 	}
 });
 </script>
@@ -66,23 +73,51 @@ export default defineComponent({
 		color: #ffee92;
 		font-size: 10pt;
 		display: grid;
-		grid-template-rows: 17px auto;
-		grid-template-columns: 180px auto;
-		grid-template-areas: 'top top ' 'left center';
+		grid-template-rows: 17px auto 1fr;
+		grid-template-columns: 170px 1fr;
+		grid-template-areas: 'top top' 'left center' 'left invitation';
 		min-height: 160px;
 		max-width: 95%;
 		padding-right: 10px;
 		padding-bottom: 10px;
 		.art {
 			grid-area: left;
-			justify-self: center;
-			margin-top: 15px;
+			place-self: start center;
+			margin-top: 14px;
+			width: 128px;
+			aspect-ratio: 1;
+			object-fit: cover;
+			object-position: center top;
+			box-sizing: border-box;
+			border: 2px solid #f7cc61;
+			outline: 1px solid #733219;
+			background:
+				radial-gradient(ellipse at 50% 70%, #f5ac63, transparent 70%),
+				linear-gradient(145deg, #301c45, #77324d 55%, #412238);
+		}
+		.shopText,
+		.invitation {
+			margin: 0 6px 0 0;
+			line-height: 1.25;
 		}
 		.shopText {
 			grid-area: center;
-			margin: 0px;
-			justify-self: center;
-			margin-top: 15px;
+			margin-top: 14px;
+		}
+		.invitation {
+			grid-area: invitation;
+			margin-top: 8px;
+		}
+		.pickLink {
+			font: inherit;
+			font-weight: bold;
+			color: #fffbea;
+			background: none;
+			padding: 0;
+			border: 0;
+			text-decoration: underline;
+			text-underline-offset: 2px;
+			cursor: pointer;
 		}
 		.bankName {
 			grid-area: top;
@@ -94,11 +129,17 @@ export default defineComponent({
 }
 .onglets {
 	list-style: none;
-	height: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	padding: 0 0 0 4%;
+	margin: 14px auto 0;
+	max-width: 640px;
 	align-self: center;
 	background-color: transparent;
 	background-image: url('../assets/design/tabs/tabsBg.webp');
 	background-repeat: no-repeat;
+	background-size: 100% 100%;
 	border-bottom: 1.2px solid #ffe7aa;
 	li {
 		float: left;
@@ -109,27 +150,59 @@ export default defineComponent({
 			color: white;
 		}
 		&.active {
-			margin-top: 1px;
-			text-shadow: 1px 1px 0px #9a4029;
-			a {
-				background-color: #d69e68;
-				color: white;
+			button {
+				background-color: #ffd88f;
+				color: #743219;
+				font-weight: bold;
 				border-left-color: #ffe7aa;
 				border-top-color: #ffe7aa;
 				border-bottom: 1px solid #d69e68;
 			}
 		}
-		a {
-			color: #fce3bc;
+		button {
+			cursor: pointer;
+			font-family: inherit;
+			min-height: 27px;
+			border-bottom: 0;
+			color: #fff1c9;
 			text-decoration: none;
 			padding-left: 5px;
 			padding-right: 5px;
-			background-color: #bc683c;
+			background-color: #994622;
 			border-right: 1px solid black;
 			border-left: 1px solid #d39a65;
 			border-top: 1px solid #d39a65;
 			font-size: 10pt;
 			border-radius: 0px;
+		}
+	}
+}
+@media (max-width: 540px) {
+	.bank .bankDesc {
+		grid-template-columns: 31% 1fr;
+		grid-template-areas: 'top top' 'left center' 'invitation invitation';
+		grid-template-rows: 17px auto auto;
+		min-height: 0;
+		padding: 0 6px 10px;
+		.art {
+			width: 90%;
+		}
+		.shopText {
+			margin-top: 10px;
+		}
+		.invitation {
+			margin: 10px 7px 3px;
+		}
+	}
+	.onglets {
+		padding-left: 0;
+		li {
+			margin-right: 2px;
+		}
+		li button {
+			min-height: 34px;
+			padding: 0 4px;
+			font-size: 13px;
 		}
 	}
 }

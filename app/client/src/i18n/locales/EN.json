@@ -1333,8 +1333,36 @@
 		"cleanButtonDescription": "Clear text",
 		"buttonValidateAdvEditor": "Validate and send the message"
 	},
+	"cdcPick": {
+		"tab": "Predictions",
+		"invitation": "Who’s your pick for the Clan Championship? In {tab}, you can pick the winner of a battle between other clans once per round, without spending any gold. Get it right and you’ll earn a Rare Box and maybe even a rank egg!",
+		"title": "Clan Championship",
+		"box": "1 Rare Box",
+		"egg": "{chance}% chance of a rank egg",
+		"rules": "Pick the winner of a battle between other clans. You have one free prediction per round.",
+		"round": "Round {n}",
+		"closes": "Closes · {when}",
+		"choose": "Select a clan to continue.",
+		"confirmHint": "You picked {clan}. Once confirmed, your pick is final.",
+		"confirm": "Confirm",
+		"saved": "You picked {clan}",
+		"noMatch": "There are no more eligible battles for you this round.",
+		"none": "No round is open.",
+		"result": "If you guess right, collect your prize here. No prize is awarded without an official winner.",
+		"history": "My predictions",
+		"picked": "You picked {clan}",
+		"winner": "{clan} won",
+		"pending": "Pending",
+		"won": "Correct!",
+		"missed": "Missed",
+		"draw": "Draw",
+		"claimed": "Prize collected",
+		"rank": "Rank {rank}",
+		"collect": "Collect prize",
+		"refresh": "Refresh"
+	},
 	"bankR6": {
-		"description": "Welcome to the Bank of Dinoland. I’m Rotshil. You can buy Treasure Notes or redeem them for gold at fixed prices. Existing deposits can be collected when they mature.",
+		"description": "Welcome to the Bank of Dinoland, Master! I’m {name}. You can buy or redeem Treasure Notes at fixed prices and collect your deposits when they mature.",
 		"quantity": "Quantity",
 		"retryTower": "Recover the Tower fight",
 		"operation": "Transaction",
@@ -1347,6 +1375,11 @@
 		"resetSavingsWarning": "You will also lose any outstanding bank deposits."
 	},
 	"toast": {
+		"predictionClosed": "This battle is closed. Refresh your predictions.",
+		"predictionAlreadyPicked": "You already made a prediction this round.",
+		"predictionOwnClan": "You cannot pick a battle involving your clan.",
+		"predictionNoPrize": "There is no prize available for this prediction.",
+		"predictionFull": "Make room in your inventory. Your prize will wait here.",
 		"clanChampionship": {
 			"closed": "Registration is not open.",
 			"noClan": "You do not belong to a clan.",
@@ -4267,8 +4300,8 @@
 	},
 	"bank": {
 		"title": "The Bank of Dinoland",
-		"rotshil": "Rotshil",
-		"description": "Welcome to the Bank of Dinoland, I'm Rotshil, the banker. && && Every day, I offer you the opportunity to exchange your Treasury Notes for gold. Of course, the exchange rate changes every day, so don't hesitate to come back regularly to take advantage of the best rates! && && In addition to that, I can also offer you other very interesting financial services, but they aren't available yet, so please be patient!",
+		"banker": "Lucrecia Fortuna",
+		"description": "Welcome to the Bank of Dinoland, Master! I’m Lucrecia Fortuna. You can buy or redeem Treasure Notes at fixed prices and collect your deposits when they mature.",
 		"tabs": {
 			"conversion": "Converting",
 			"savings": "Saving"
