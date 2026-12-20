@@ -9584,7 +9584,7 @@
 				"dialog": {
 					"begin": "¡Hola! ¿Sabes algo más?",
 					"blabla": "¿Entonces piensas que emito ondas magnéticas y que son ellas el origen de mis desaventuras? Gracias. A partir de ahora me las arreglaré solo. Desafortunadamente no me queda más que esta foto para recompensarte por la ayuda que me has dado.",
-					"end": "Al te da un trozo de la foto desgarrada:. Curiosamente, te suena de algo...\n\nSiguiente paso: Enséñale la foto a Papy José, en la Casa de Papy José."
+					"end": "Al te da un trozo de la foto desgarrada. Curiosamente, te suena de algo...\n\nSiguiente paso: Enséñale la foto a Papy José, en la Casa de Papy José."
 				},
 				"choice": {
 					"blabla": "Contarle todo.",
@@ -9627,7 +9627,7 @@
 					"heureux": "¡Gracias por haber encontrado a mi hijo! Espero que a pesar de estos años te acuerdes de mí y me quieras... ¡Tenemos tanto que contarnos! Espero que te quedes algún tiempo conmigo.",
 					"fiston": "Va a ser difícil recuperar tantos años perdidos sin memoria. Vamos a empezar ahora mismo, ¡gracias de nuevo por la ayuda! Por cierto, ¿podrías ir a buscarme unas salchichas? ¡No, es broma! Ya has hecho suficiente por nosotros. Si quieres volver a verme, ¡no dudes en pasarte por aquí!",
 					"cadeau": "Por favor, acepta estos 6 tickets Taque. Úsalos para excavar en mi jardín. Mi tatarabuelo escondía muchas cosas de valor en él. Ji, ji, es verdad. Había quien metía su dinero en cofres o debajo de un colchón. Para mi tatarabuelo su jardín era su banco.",
-					"joie": "Papy Jose te ha dado 6 tickets Taque:. Con estos tickets puedes excavar en su jardín para buscar tesoros escondidos.",
+					"joie": "Papy Jose te ha dado 6 tickets Taque. Con estos tickets puedes excavar en su jardín para buscar tesoros escondidos.",
 					"end": "Bueno, bueno. Tampoco te hagas muchas ilusiones. Ya hace dos generaciones que buscamos como locos, sin ni siquiera pararnos a afeitarnos la barba.",
 					"end2": "Los dos parecen muy felices de volverse a encontrar. ¡Les dejas para retomar tu rumbo hacia nuevas aventuras!\n\nSiguiente paso: Usa los tickets Taque para excavar en el jardín de Papy José. Uno de sus rincones esconde un huevo de Mahamuti."
 				},

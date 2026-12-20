@@ -9446,7 +9446,7 @@
 				"dialog": {
 					"begin": "Did you find anything?",
 					"blabla": "So the magnetic waves are responsible for my misfortune? Thanks a lot, I'll solve the rest myself. Unfortunately I only have this photo to give you as a token of my thanks.",
-					"end": "Al has given you part of a torn photograph,. You immediately recognise the subject...\n\nNext step: Show the photo to Grandpa Joe, at Grandpa Joe's House."
+					"end": "Al has given you part of a torn photograph. You immediately recognise the subject...\n\nNext step: Show the photo to Grandpa Joe, at Grandpa Joe's House."
 				},
 				"choice": {
 					"blabla": "Tell him everything..........",

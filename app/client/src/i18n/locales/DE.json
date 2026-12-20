@@ -9319,7 +9319,7 @@
 				"dialog": {
 					"begin": "Hast du etwas entdeckt?",
 					"blabla": "Also sind die magnetischen Wellen der Grund von meinem Unglück? Danke vielmals, den Rest erledige ich alleine. Leider habe ich nur dieses Foto, welches ich dir als Danke anbieten kann.",
-					"end": "Al hat dir ein Teil von einem zerissenem Foto gegeben,. Du erkennst sofort das Foto.\n\nNächster Schritt: Zeig Papy Joe das Foto."
+					"end": "Al hat dir ein Teil von einem zerissenem Foto gegeben. Du erkennst sofort das Foto.\n\nNächster Schritt: Zeig Papy Joe das Foto."
 				},
 				"choice": {
 					"blabla": "Ihm alles erzählen...",
