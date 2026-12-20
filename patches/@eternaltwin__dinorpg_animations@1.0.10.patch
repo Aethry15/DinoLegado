@@ -1,0 +1,42 @@
+diff --git a/src/fight/actions/skills/SkillAura.js b/src/fight/actions/skills/SkillAura.js
+index 61543b2f3f16bc50d918eb5c599121c03f8d9889..a04fdd0ba0866cf75cfbe372821d0e85710390f3 100644
+--- a/src/fight/actions/skills/SkillAura.js
++++ b/src/fight/actions/skills/SkillAura.js
+@@ -23,7 +23,8 @@ export class SkillAura {
+ 	 * @type {GlowFilter}
+ 	 */
+ 	static SecondAura = new GlowFilter({
+-		quality: 1,
++		// DinoLegado: fewer samples per pixel; the glow looks the same and costs much less to draw.
++		quality: 0.3,
+ 		distance: 5
+ 	});
+ 	/**
+@@ -31,7 +32,8 @@ export class SkillAura {
+ 	 * @type {GlowFilter}
+ 	 */
+ 	static ThirdAura = new GlowFilter({
+-		quality: 1,
++		// DinoLegado: fewer samples per pixel; the glow looks the same and costs much less to draw.
++		quality: 0.15,
+ 		distance: 25
+ 	});
+ 
+diff --git a/src/fight/parts/skills/invocations/Invocation.js b/src/fight/parts/skills/invocations/Invocation.js
+index 54f4240b8d8c63f5c6551d9cedc385a287b345e8..c29b8bd1a06c8693ff0a60324190666077c6119d 100644
+--- a/src/fight/parts/skills/invocations/Invocation.js
++++ b/src/fight/parts/skills/invocations/Invocation.js
+@@ -81,9 +81,10 @@ export class Invocation extends Part {
+ 	 * Adds an aura around the invocation.
+ 	 * @param {number} type The type of aura based on SkillType.
+ 	 */
+-	addAura(type) {
+-		this._aura = new SkillAura(type, this._body);
+-	}
++	// DinoLegado: the summoned god no longer gets the glow aura. Three glow filters over a sprite that
++	// covers most of the scene made every invocation stutter; the caster keeps its aura.
++	// eslint-disable-next-line no-unused-vars
++	addAura(type) {}
+ 
+ 	/**
+ 	 * Updates the aura with the given coefficient if an aura is instantiated.

@@ -4,3 +4,6 @@ packages:
   - 'packages/*'
 overrides:
   typescript: 6.0.3
+
+patchedDependencies:
+  '@eternaltwin/dinorpg_animations@1.0.10': patches/@eternaltwin__dinorpg_animations@1.0.10.patch
