@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	CLAN_CHAMPIONSHIP_PRIZES,
 	clanChampionshipBracket,
 	clanChampionshipOpponentPoints,
 	clanChampionshipPlacements,
@@ -255,6 +256,10 @@ describe('clanChampionshipPlacements', () => {
 		for (const clanId of [2, 4, 6, 8]) expect(placements.get(clanId)).toBe('finals');
 		expect(placements.get(9)).toBe('groups');
 		expect(placements.get(10)).toBe('groups');
+		const podiumOrder = [3, 1, 5, 7, 2, 4, 6, 8, 9, 10];
+		expect(podiumOrder.map(id => CLAN_CHAMPIONSHIP_PRIZES[placements.get(id)!].gold)).toEqual([
+			400_000, 350_000, 300_000, 300_000, 200_000, 200_000, 200_000, 200_000, 0, 0
+		]);
 	});
 
 	it('counts a free pass of the final phases as reaching them', () => {

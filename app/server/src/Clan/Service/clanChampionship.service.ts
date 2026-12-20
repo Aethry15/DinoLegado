@@ -41,7 +41,14 @@ import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import type { ClanBattle, ClanChampionship, Prisma } from '../../../../prisma/index.js';
+import {
+	type ClanBattle,
+	type ClanChampionship,
+	GameLogType,
+	MoneyType,
+	type Prisma
+} from '../../../../prisma/index.js';
+import { createGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { publishClanChampionshipNews } from '../../News/Service/clanChampionshipNews.service.js';
 import { newNotif } from '../../Notification/Service/notification.service.js';
@@ -113,10 +120,37 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 	for (const [userId, clanId] of prizeClans) {
 		const placement = placements.get(clanId);
 		if (!placement) continue;
-		const user = await tx.user.findUnique({ where: { id: userId }, select: { id: true } });
+		const user = await tx.user.findUnique({ where: { id: userId }, select: { name: true } });
 		if (!user) continue;
 		const prize = CLAN_CHAMPIONSHIP_PRIZES[placement];
 		const rewards: { rewardType: RewardEnum; value: number; quantity: number }[] = [];
+		if (prize.gold > 0) {
+			const wallet = await tx.userWallet.upsert({
+				where: { userId_type: { userId, type: MoneyType.GOLD } },
+				create: { userId, type: MoneyType.GOLD, amount: prize.gold },
+				update: { amount: { increment: prize.gold } }
+			});
+			await createGameLog(
+				{
+					type: GameLogType.GoldWon,
+					userId,
+					userNameSnapshot: user.name,
+					values: [String(prize.gold)],
+					metadata: {
+						source: 'clanChampionship',
+						championshipId: id,
+						clanId,
+						placement,
+						amount: prize.gold,
+						wallet: MoneyType.GOLD,
+						previousAmount: wallet.amount - prize.gold,
+						newAmount: wallet.amount
+					}
+				},
+				tx
+			);
+			rewards.push({ rewardType: RewardEnum.GOLD, value: prize.gold, quantity: prize.gold });
+		}
 		// Napodinos stop at the inventory's limit, like every other prize.
 		const held = await tx.userItems.findUnique({
 			where: { itemId_userId: { itemId: napodino.itemId, userId } },

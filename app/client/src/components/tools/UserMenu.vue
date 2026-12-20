@@ -177,13 +177,25 @@
 						{{ $t('notifications.clearAll') }}
 					</button>
 				</div>
-				<div class="notification" :class="{ announcement: notification.type === 'newsPublished' || notification.type === 'sofiaEther' }" v-for="notification in nStore.notifications" :key="notification.id">
+				<div
+					class="notification"
+					:class="{ announcement: notification.type === 'newsPublished' || notification.type === 'sofiaEther' }"
+					v-for="notification in nStore.notifications"
+					:key="notification.id"
+				>
 					<div class="element">
-						<span v-if="notification.type === 'newsPublished' || notification.type === 'sofiaEther'">{{ formatNotificationText(notification) }}</span>
+						<span v-if="notification.type === 'newsPublished' || notification.type === 'sofiaEther'">{{
+							formatNotificationText(notification)
+						}}</span>
 						<span v-else v-html="formatText(formatNotificationText(notification))"></span>
 					</div>
 					<div class="element notification-actions">
-						<button v-if="notification.type === 'newsPublished'" type="button" class="go" @click="openNewsNotification(notification)">
+						<button
+							v-if="notification.type === 'newsPublished'"
+							type="button"
+							class="go"
+							@click="openNewsNotification(notification)"
+						>
 							{{ $t('notifications.goNews') }}
 						</button>
 						<a
@@ -412,7 +424,7 @@ export default defineComponent({
 				const formattedRewards = rewardsList
 					.map((r: any) => {
 						if (r.rewardType === 'gold') {
-							return `${r.value} or`;
+							return `${this.$n(Number(r.value))} :gold:`;
 						}
 						if (r.rewardType === 'treasureTicket') {
 							return `${r.value} :ticket:`;
@@ -878,9 +890,23 @@ export default defineComponent({
 			padding: 4px;
 			background: #282e3a;
 			color: #ffe79e;
-			img { width: 28px; height: 28px; object-fit: contain; }
-			strong { position: absolute; top: 0; right: 0; border-radius: 12px; background: #bc4626; color: white; padding: 2px 5px; }
-			&:hover { background: #394152; }
+			img {
+				width: 28px;
+				height: 28px;
+				object-fit: contain;
+			}
+			strong {
+				position: absolute;
+				top: 0;
+				right: 0;
+				border-radius: 12px;
+				background: #bc4626;
+				color: white;
+				padding: 2px 5px;
+			}
+			&:hover {
+				background: #394152;
+			}
 		}
 		display: flex;
 		flex-wrap: wrap;
