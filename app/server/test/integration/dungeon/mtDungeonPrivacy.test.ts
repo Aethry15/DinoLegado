@@ -136,11 +136,19 @@ it('restricts the catalog to titles and serves the owned introduction in the fou
 		expect(catalog).toHaveLength(6);
 		for (const entry of catalog) expect(Object.keys(entry).sort()).toEqual(['id', 'languageUsed', 'name', 'suspended']);
 		const historical = archive.localizedDefinition('labo', lang);
+		if (lang === 'es' || lang === 'de') {
+			expect(historical.definition.enter.text).toContain(lang === 'es' ? 'materia oscura' : 'dunkler Materie');
+			expect(historical.definition.exit.text).toContain(lang === 'es' ? 'ascensor' : 'Aufzug');
+			expect(historical.definition.stages[0].scenarios.map(s => s.text)).toEqual([
+				expect.stringContaining(lang === 'es' ? 'pociones' : 'Tränke'),
+				expect.stringContaining(lang === 'es' ? 'panes' : 'Brote')
+			]);
+		}
 		expect(json(await f.get('/introduction?lang=' + lang))).toEqual({
 			dungeonId: 'labo',
 			name: historical.definition.name,
 			text: historical.definition.enter.text,
-			languageUsed: lang === 'de' ? 'fr' : lang
+			languageUsed: lang
 		});
 	}
 });

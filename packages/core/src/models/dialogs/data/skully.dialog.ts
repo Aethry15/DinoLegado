@@ -1,6 +1,19 @@
 import { PlaceEnum } from '../../enums/PlaceEnum.js';
 import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
+import { pepperReady, starquestSkullyDialog } from './starQuest.dialog.js';
+
+const quest = starquestSkullyDialog.phases;
+const pepperPhases = {
+	showPepper: { ...quest.begin, id: 'showPepper', next: ['pepperOk'] },
+	pepperOk: { ...quest.ok, id: 'pepperOk', next: ['pepperStar'] },
+	pepperStar: { ...quest.star, id: 'pepperStar' }
+};
+const pepperLinks = {
+	showPepper: { id: 'showPepper', text: 'npc.skullyQuest.choice.showPepper', cond: pepperReady },
+	pepperOk: { id: 'pepperOk', text: 'npc.skullyQuest.choice.ok', cond: pepperReady },
+	pepperStar: { id: 'pepperStar', text: 'npc.skullyQuest.choice.star', cond: pepperReady }
+};
 
 const c = (source: string) => parseCondition(source);
 
@@ -22,14 +35,15 @@ export const skullyIntroDialog = defineDialog({
 	id: 'skully_intro',
 	place: PlaceEnum.CIMETIERE,
 	name: 'npc.skully.name',
-	cond: c('life(10-)+!fx(skull)'),
+	cond: c('life(10-)+!fx(skull)+!mission(skuend)'),
 	first: 'begin',
 	pnj: skullyPnj,
 	phases: {
+		...pepperPhases,
 		begin: {
 			id: 'begin',
 			text: 'npc.skully.dialog.begin',
-			next: ['arg', 'bye', 'shortcut']
+			next: ['showPepper', 'arg', 'bye', 'shortcut']
 		},
 		arg: {
 			id: 'arg',
@@ -108,6 +122,7 @@ export const skullyIntroDialog = defineDialog({
 		}
 	},
 	links: {
+		...pepperLinks,
 		arg: { id: 'arg', text: 'npc.skully.choice.arg' },
 		bye: { id: 'bye', text: 'npc.skully.choice.bye' },
 		shortcut: {
@@ -155,10 +170,11 @@ export const skullyMissionsDialog = defineDialog({
 	first: 'begin',
 	pnj: skullyPnj,
 	phases: {
+		...pepperPhases,
 		begin: {
 			id: 'begin',
 			text: 'npc.skully.dialog.unlocked',
-			next: ['missions']
+			next: ['showPepper', 'missions']
 		},
 		missions: {
 			id: 'missions',
@@ -167,6 +183,7 @@ export const skullyMissionsDialog = defineDialog({
 		}
 	},
 	links: {
+		...pepperLinks,
 		missions: { id: 'missions', text: 'npc.skully.choice.missions' }
 	}
 });
@@ -179,10 +196,11 @@ export const skullyEndDialog = defineDialog({
 	first: 'begin',
 	pnj: skullyPnj,
 	phases: {
+		...pepperPhases,
 		begin: {
 			id: 'begin',
 			text: 'npc.skully.dialog.endBegin',
-			next: ['pda', 'dinoz']
+			next: ['showPepper', 'pda', 'dinoz']
 		},
 		dinoz: {
 			id: 'dinoz',
@@ -195,6 +213,7 @@ export const skullyEndDialog = defineDialog({
 		}
 	},
 	links: {
+		...pepperLinks,
 		dinoz: {
 			id: 'dinoz',
 			text: 'npc.skully.choice.nothing',

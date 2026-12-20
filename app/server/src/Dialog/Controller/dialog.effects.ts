@@ -20,6 +20,7 @@ import {
 	MERGUEZ_SHOPKEEPER_MAX_QUANTITY,
 	SHOPKEEPER_MAX_QUANTITY
 } from '@dinorpg/core/models/scenarios/data/merguezScenario.js';
+import { STAR_SCENARIO_KEY, STAR_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/starScenario.js';
 import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
@@ -37,6 +38,7 @@ import {
 	getUrmaTrackingKey,
 	URMA_EGG_PURCHASE_LIMIT
 } from '../../Events/Service/easterUrma.service.js';
+import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { unlockDoubleSkills } from '../../Level/Controller/unlockDoubleSkills.controller.js';
 import { unlockSkillsFrom } from '../../Level/Controller/unlockSkillsFrom.controller.js';
 import { unlockDinozMission } from '../../Mission/Controller/mission.progress.js';
@@ -638,6 +640,32 @@ async function applyJovebozeIslandAccess(
 	await addStatusToDinoz(context.dinoz.id, DinozStatusId.MONISL, tx);
 }
 
+// Equipment has already left the inventory. Consume only the selected Dino's copy,
+// in the same locked transaction as the star grant and quest progression.
+async function consumeStarOffering(
+	tx: DialogTransaction,
+	context: DialogContext,
+	step: number,
+	itemId: Item,
+	placeId: PlaceEnum
+) {
+	if (getScenarioProgress(context, STAR_SCENARIO_KEY) !== step) {
+		throw new ExpectedError('dialogNotAvailable');
+	}
+	if ((context.user.items.get(Item.MAGIC_STAR) ?? 0) >= getDialogItemMaxQuantity(context, Item.MAGIC_STAR)) {
+		throw new ExpectedError('maxQuantityInventory');
+	}
+	const where = {
+		dinozId: context.dinoz.id,
+		itemId,
+		dinoz: { userId: context.user.id, placeId }
+	};
+	const equipped = await tx.dinozItems.findFirst({ where, select: { id: true }, orderBy: { id: 'asc' } });
+	if (!equipped || (await tx.dinozItems.deleteMany({ where: { ...where, id: equipped.id } })).count !== 1) {
+		throw new ExpectedError('dialogNotAvailable');
+	}
+}
+
 async function applyDialogEffect(
 	tx: DialogTransaction,
 	context: DialogContext,
@@ -680,6 +708,22 @@ async function applyDialogEffect(
 			});
 			return;
 		case 'giveItem':
+			// The one-time quest prize must not be clipped by the inventory limit.
+			if (dialogId === 'starquest_final' && phaseId === 'give' && effect.itemId === Item.GOLDEN_NAPODINO) {
+				await addItemToInventory(context.user.id, effect.itemId, effect.count, tx);
+				context.user.items.set(effect.itemId, (context.user.items.get(effect.itemId) ?? 0) + effect.count);
+				return;
+			}
+			if (dialogId === 'merguez_seller' && phaseId === 'burgerStar' && effect.itemId === Item.MAGIC_STAR) {
+				await consumeStarOffering(tx, context, STAR_SCENARIO_STEPS.MERGUEZ_SELLER, Item.CLOUD_BURGER, PlaceEnum.RUINES_ASHPOUK);
+			}
+			if (
+				effect.itemId === Item.MAGIC_STAR &&
+				((dialogId === 'starquest_skully' && phaseId === 'star') ||
+					(['skully_intro', 'skully_missions', 'skully_end'].includes(dialogId) && phaseId === 'pepperStar'))
+			) {
+				await consumeStarOffering(tx, context, STAR_SCENARIO_STEPS.SKULLY, Item.LITTLE_PEPPER, PlaceEnum.CIMETIERE);
+			}
 			await addUserItem(tx, context, effect.itemId, effect.count);
 			return;
 		case 'giveIngredient':

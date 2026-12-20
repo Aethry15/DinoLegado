@@ -3,11 +3,12 @@ import { DigReward } from '@dinorpg/core/models/dinoz/digTreasure.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
+import { STAR_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/starScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { MoneyType } from '../../../../prisma/index.js';
-import { readUrl } from '../../config/config.js';
+import { MoneyType, type Prisma } from '../../../../prisma/index.js';
+import { advanceStarScenarioWithRewardTx } from '../../Scenario/Controller/starScenario.controller.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { prisma } from '../../prisma.js';
@@ -49,17 +50,17 @@ async function applyDigReward(userId: string, dinozId: number, reward: DigReward
 	}
 }
 
-async function breakShovel(dinozId: number, statusIds: Set<number>): Promise<boolean> {
+async function breakShovel(dinozId: number, statusIds: Set<number>, db: Pick<Prisma.TransactionClient, 'dinozStatus'> = prisma): Promise<boolean> {
 	if (hasStatus(statusIds, DinozStatusId.SHOVEL)) {
-		await removeStatusFromDinoz(dinozId, DinozStatusId.SHOVEL);
-		await addStatusToDinoz(dinozId, DinozStatusId.BROKEN_SHOVEL);
+		await removeStatusFromDinoz(dinozId, DinozStatusId.SHOVEL, db);
+		await addStatusToDinoz(dinozId, DinozStatusId.BROKEN_SHOVEL, db);
 		return true;
 	}
 	if (hasStatus(statusIds, DinozStatusId.ENHANCED_SHOVEL)) {
 		const shouldBreak = Math.random() < 0.25;
 		if (shouldBreak) {
-			await removeStatusFromDinoz(dinozId, DinozStatusId.ENHANCED_SHOVEL);
-			await addStatusToDinoz(dinozId, DinozStatusId.BROKEN_ENHANCED_SHOVEL);
+			await removeStatusFromDinoz(dinozId, DinozStatusId.ENHANCED_SHOVEL, db);
+			await addStatusToDinoz(dinozId, DinozStatusId.BROKEN_ENHANCED_SHOVEL, db);
 			return true;
 		}
 	}
@@ -163,6 +164,20 @@ export async function digWithDinoz(userId: string, dinozId: number) {
 		if (!entry.cond) return true;
 		return checkCondition(entry.cond, conditionContext);
 	});
+	if (treasure?.id === 'fourth_star') {
+		return prisma.$transaction(async tx => {
+			const claimed = await advanceStarScenarioWithRewardTx(tx, {
+				userId,
+				expectedProgression: STAR_SCENARIO_STEPS.DIG,
+				nextProgression: STAR_SCENARIO_STEPS.SKULLY
+			});
+			if (!claimed) throw new ExpectedError('dialogNotAvailable');
+			if (await breakShovel(activeDinoz.id, statusIds, tx)) {
+				await incrementUserStat(StatTracking.BROKEN_SHOVEL, userId, 1, tx);
+			}
+			return { treasureId: treasure.id, rewards: treasure.rewards };
+		});
+	}
 	return prisma.$transaction(async () => {
 		const rewards = [];
 		if (treasure) {

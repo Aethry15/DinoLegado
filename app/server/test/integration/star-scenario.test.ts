@@ -9,7 +9,7 @@ import {
 	STAR_SCENARIO_STEPS
 } from '@dinorpg/core/models/scenarios/data/starScenario.js';
 import type { FastifyInstance } from 'fastify';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { listAvailableDialogs, selectDialogLink, startDialog } from '../../src/Dialog/Service/dialog.service.js';
 import { digWithDinoz } from '../../src/Dinoz/Service/dig.service.js';
@@ -18,6 +18,8 @@ import {
 	advanceStarScenarioOnNaturalResurrectTx,
 	advanceStarScenarioWithRewardTx
 } from '../../src/Scenario/Controller/starScenario.controller.js';
+import * as starController from '../../src/Scenario/Controller/starScenario.controller.js';
+import * as stats from '../../src/Stats/stats.service.js';
 import buildServer from '../../src/server.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -352,13 +354,17 @@ describe('Star scenario', () => {
 				userId: user.id,
 				dinozId: dinoz.id
 			});
-			expect(hasDialog(dialogs, 'starquest_merguez_seller')).toBe(true);
+			expect(hasDialog(dialogs, 'starquest_merguez_seller')).toBe(false);
+			expect(dialogs.filter(dialog => dialog.id === 'merguez_seller')).toHaveLength(1);
+			const where = { dinozId: dinoz.id, itemId: Item.CLOUD_BURGER };
+			expect(await prisma.dinozItems.count({ where })).toBe(1);
 			await completeDialog({
 				userId: user.id,
 				dinozId: dinoz.id,
-				dialogId: 'starquest_merguez_seller',
-				links: ['ok', 'star']
+				dialogId: 'merguez_seller',
+				links: ['showBurger', 'burgerOk', 'burgerStar']
 			});
+			expect(await prisma.dinozItems.count({ where })).toBe(0);
 			expect(await getStarProgression(user.id)).toBe(STAR_SCENARIO_STEPS.MEAT_PIE);
 			expect(await getMagicStarQuantity(user.id)).toBe(1);
 		});
@@ -395,13 +401,18 @@ describe('Star scenario', () => {
 				userId: user.id,
 				dinozId: dinoz.id
 			});
-			expect(hasDialog(dialogs, 'starquest_skully')).toBe(true);
+			const encounters = dialogs.filter(d => d.id.startsWith('skully_') || d.id === 'starquest_skully');
+			expect(encounters).toHaveLength(1);
+			const dialogId = encounters[0].id;
+			const where = { dinozId: dinoz.id, itemId: Item.LITTLE_PEPPER };
+			expect(await prisma.dinozItems.count({ where })).toBe(1);
 			await completeDialog({
 				userId: user.id,
 				dinozId: dinoz.id,
-				dialogId: 'starquest_skully',
-				links: ['ok', 'star']
+				dialogId,
+				links: dialogId === 'starquest_skully' ? ['ok', 'star'] : ['showPepper', 'pepperOk', 'pepperStar']
 			});
+			expect(await prisma.dinozItems.count({ where })).toBe(0);
 			expect(await getStarProgression(user.id)).toBe(STAR_SCENARIO_STEPS.BAO_BOB);
 			expect(await getMagicStarQuantity(user.id)).toBe(1);
 		});
@@ -431,24 +442,7 @@ describe('Star scenario', () => {
 	});
 
 	describe('Bao Bob', () => {
-		it.each([5, 6, 7])('shows Bao Bob at %s:00', async hour => {
-			const user = await createTestUser({
-				withTutorial: false
-			});
-			const dinoz = await createTestDinoz({
-				userId: user.id,
-				placeId: PlaceEnum.BAO_BOB
-			});
-			await setStarProgression(user.id, STAR_SCENARIO_STEPS.BAO_BOB);
-			const dialogs = await listAvailableDialogs({
-				userId: user.id,
-				dinozId: dinoz.id,
-				now: new Date(2026, 8, 22, hour, 30)
-			});
-			expect(hasDialog(dialogs, 'starquest_bao_bob')).toBe(true);
-		});
-
-		it.each([4, 8, 12, 23])('hides Bao Bob at %s:00 for a normal player', async hour => {
+		it.each([0, 4, 5, 6, 7, 8, 12, 23])('shows Bao Bob at %s:00', async hour => {
 			const user = await createTestUser({
 				withTutorial: false
 			});
@@ -463,9 +457,17 @@ describe('Star scenario', () => {
 				now: new Date(2026, 8, 22, hour, 30)
 			});
 			expect(hasDialog(dialogs, 'starquest_bao_bob')).toBe(false);
+			expect(dialogs.filter(d => d.id === 'bao_bob')).toHaveLength(1);
+			const start = await startDialog({
+				userId: user.id,
+				dinozId: dinoz.id,
+				dialogId: 'bao_bob',
+				now: new Date(2026, 8, 22, hour, 30)
+			});
+			expect(start.links.map(l => l.id)).toContain('askStar');
 		});
 
-		it('allows admin access to Bao Bob outside normal hours', async () => {
+		it('also allows admin access to Bao Bob', async () => {
 			const user = await createTestUser({
 				withTutorial: false,
 				role: 'ADMIN'
@@ -480,13 +482,20 @@ describe('Star scenario', () => {
 				dinozId: dinoz.id,
 				now: new Date(2026, 8, 22, 14, 0)
 			});
-			expect(hasDialog(dialogs, 'starquest_bao_bob')).toBe(true);
+			expect(hasDialog(dialogs, 'starquest_bao_bob')).toBe(false);
+			expect(dialogs.filter(d => d.id === 'bao_bob')).toHaveLength(1);
+			const start = await startDialog({
+				userId: user.id,
+				dinozId: dinoz.id,
+				dialogId: 'bao_bob',
+				now: new Date(2026, 8, 22, 14, 0)
+			});
+			expect(start.links.map(l => l.id)).toContain('askStar');
 		});
 
 		it('advances Bao Bob to the natural resurrection step', async () => {
 			const user = await createTestUser({
-				withTutorial: false,
-				role: 'ADMIN'
+				withTutorial: false
 			});
 			const dinoz = await createTestDinoz({
 				userId: user.id,
@@ -496,8 +505,8 @@ describe('Star scenario', () => {
 			await completeDialog({
 				userId: user.id,
 				dinozId: dinoz.id,
-				dialogId: 'starquest_bao_bob',
-				links: ['ok', 'star']
+				dialogId: 'bao_bob',
+				links: ['askStar', 'starOk', 'takeStar']
 			});
 			expect(await getStarProgression(user.id)).toBe(STAR_SCENARIO_STEPS.NATURAL_RESURRECT);
 			expect(await getMagicStarQuantity(user.id)).toBe(1);
@@ -540,7 +549,7 @@ describe('Star scenario', () => {
 	});
 
 	describe('final reward', () => {
-		it('exchanges seven Magic Stars and completes Star', async () => {
+		it.each([0, 100])('exchanges seven Magic Stars with %i Napodinos in stock', async coins => {
 			const user = await createTestUser({
 				withTutorial: false
 			});
@@ -551,6 +560,7 @@ describe('Star scenario', () => {
 			});
 			await setStarProgression(user.id, STAR_SCENARIO_STEPS.FINAL);
 			await giveItem(user.id, Item.MAGIC_STAR, STAR_MAGIC_STAR_COUNT);
+			if (coins) await giveItem(user.id, Item.GOLDEN_NAPODINO, coins);
 			await completeDialog({
 				userId: user.id,
 				dinozId: dinoz.id,
@@ -559,7 +569,7 @@ describe('Star scenario', () => {
 			});
 			expect(await getStarProgression(user.id)).toBe(STAR_SCENARIO_STEPS.COMPLETED);
 			expect(await getMagicStarQuantity(user.id)).toBe(0);
-			expect(await getItemQuantity(user.id, Item.GOLDEN_NAPODINO)).toBe(1);
+			expect(await getItemQuantity(user.id, Item.GOLDEN_NAPODINO)).toBe(coins + 1);
 			const plume = await prisma.userRewards.findUnique({
 				where: {
 					rewardId_userId: {
@@ -570,5 +580,57 @@ describe('Star scenario', () => {
 			});
 			expect(plume).not.toBeNull();
 		});
+	});
+});
+
+describe('atomic star exchanges', () => {
+	it('rolls back pie, life, progression and reward together, then allows one retry', async () => {
+		const { id: userId } = await createTestUser({ withTutorial: false });
+		const { id } = await createTestDinoz({ userId, placeId: PlaceEnum.MARAIS_COLLANT, life: 10, maxLife: 100 });
+		await setStarProgression(userId, STAR_SCENARIO_STEPS.MEAT_PIE);
+		await giveItem(userId, Item.MEAT_PIE);
+		const cookie = await createFixturePlayerSession(userId);
+		const use = () =>
+			server.inject({ method: 'GET', url: `/api/inventory/${id}/${Item.MEAT_PIE}`, headers: { cookie } });
+		const life = async () => (await prisma.dinoz.findUniqueOrThrow({ where: { id } })).life;
+		vi.spyOn(Date.prototype, 'getDay').mockReturnValue(4);
+		const original = starController.advanceStarScenarioWithRewardTx;
+		const failure = vi
+			.spyOn(starController, 'advanceStarScenarioWithRewardTx')
+			.mockImplementationOnce(async (tx, input) => {
+				await original(tx, input);
+				throw new Error('simulated star failure');
+			});
+		expect((await use()).statusCode).toBeGreaterThanOrEqual(400);
+		expect(failure).toHaveBeenCalledOnce();
+		expect(await life()).toBe(10);
+		expect(await getStarProgression(userId)).toBe(STAR_SCENARIO_STEPS.MEAT_PIE);
+		expect(await getItemQuantity(userId, Item.MEAT_PIE)).toBe(1);
+		expect(await getMagicStarQuantity(userId)).toBe(0);
+		expect((await use()).statusCode).toBe(200);
+		expect(await life()).toBeGreaterThan(10);
+		expect(await getItemQuantity(userId, Item.MEAT_PIE)).toBe(0);
+		expect(await getStarProgression(userId)).toBe(STAR_SCENARIO_STEPS.DIG);
+		expect((await use()).statusCode).toBeGreaterThanOrEqual(400);
+		expect(await getMagicStarQuantity(userId)).toBe(1);
+	});
+	it('rolls back even after the shovel breaks, then grants exactly one star under concurrent digs', async () => {
+		const { id: userId } = await createTestUser({ withTutorial: false });
+		const { id: dinozId } = await createTestDinoz({ userId, placeId: PlaceEnum.TUNNEL_SOUS_LA_BRANCHE });
+		await setStarProgression(userId, STAR_SCENARIO_STEPS.DIG);
+		await prisma.dinozStatus.create({ data: { dinozId, statusId: DinozStatusId.SHOVEL } });
+		const has = (statusId: number) => prisma.dinozStatus.count({ where: { dinozId, statusId } });
+		const dig = () => digWithDinoz(userId, dinozId);
+		vi.spyOn(stats, 'incrementUserStat').mockRejectedValueOnce(new Error('shovel failure'));
+		await expect(dig()).rejects.toThrow('shovel failure');
+		expect(await has(DinozStatusId.SHOVEL)).toBe(1);
+		expect(await has(DinozStatusId.BROKEN_SHOVEL)).toBe(0);
+		expect(await getMagicStarQuantity(userId)).toBe(0);
+		expect(await getStarProgression(userId)).toBe(STAR_SCENARIO_STEPS.DIG);
+		const results = await Promise.allSettled([dig(), dig()]);
+		expect(results.filter(r => r.status === 'fulfilled')).toHaveLength(1);
+		expect(await getMagicStarQuantity(userId)).toBe(1);
+		expect(await getStarProgression(userId)).toBe(STAR_SCENARIO_STEPS.SKULLY);
+		expect(await has(DinozStatusId.BROKEN_SHOVEL)).toBe(1);
 	});
 });

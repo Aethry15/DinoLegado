@@ -10,6 +10,7 @@ import { getAvailableClanActionsForDinoz } from '../../Clan/Service/clanActionDi
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import { finishReadyClinicOperations, getActiveClinicStatuses } from '../../Clinic/Service/clinicActivity.service.js';
 import { advanceDinozMissionOnWait } from '../../Mission/Controller/mission.progress.js';
+import { repairRecipeBookArrival } from '../../Mission/Controller/recipeBookArrival.js';
 import { prisma } from '../../prisma.js';
 import { toDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
 import TournamentManager from '../../utils/tournamentManager.js';
@@ -72,7 +73,10 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 		? { regen: restInfos.regen, next: restInfos.next.toISOString(), maxed: restInfos.maxed }
 		: null;
 	// 2) retrieve player from dinozId
-	const playerData = await getDinozFicheRequest(dinozId, authedId);
+	let playerData = await getDinozFicheRequest(dinozId, authedId);
+	if (playerData && (await repairRecipeBookArrival(prisma, authedId, dinozId, playerData.dinoz))) {
+		playerData = await getDinozFicheRequest(dinozId, authedId);
+	}
 	if (!playerData) {
 		throw new ExpectedError('userNotFound', { params: { authedId } });
 	}

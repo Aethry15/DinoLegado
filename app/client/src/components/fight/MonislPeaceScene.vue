@@ -18,6 +18,7 @@
 </template>
 
 <script setup lang="ts">
+import { sceneLanguage } from '../../fight/sceneLanguage.js';
 import { peaceCast } from '@dinorpg/core/models/dialogs/data/monislPeace.dialog.js';
 import type { DialogPhaseResponse } from '@dinorpg/core/models/dialogs/dialogResponse.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -104,7 +105,7 @@ onMounted(async () => {
 			bottom: ruins.bottom ?? 0,
 			ground: ruins.ground ?? 0,
 			history,
-			lang: locale.value.toLowerCase(),
+			lang: sceneLanguage(locale.value),
 			settings: false
 		});
 		const display = scene.getDisplay();

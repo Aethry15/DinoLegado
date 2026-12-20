@@ -1,3 +1,4 @@
+import { animationLocales } from './animationLocales.ts';
 import { dojoChampion } from './dojoChampion.ts';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, loadEnv } from 'vite';
@@ -9,7 +10,7 @@ const STATIC_DIR = 'public';
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd());
 	return {
-		plugins: [dojoChampion(), stripAnimationFonts(), vue(), VueDevTools()],
+		plugins: [animationLocales(), dojoChampion(), stripAnimationFonts(), vue(), VueDevTools()],
 		publicDir: STATIC_DIR,
 		server: {
 			port: 8080,

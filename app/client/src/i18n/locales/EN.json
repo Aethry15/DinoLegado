@@ -5595,7 +5595,7 @@
 					"star3": "Hitchhiker's Guide, page 879 indent B: \\\"When you get stuck up to the neck, nothing is better than a nice cake\\\". Pretty clear, right?",
 					"star4": "I quote: \\\"The shady hole call will serve you\\\"... Do you have any ideas??",
 					"star5": "The next one is written in small text. It says : \\\"The old bones seem to like the view of a... capsicum\\\", yup... that's what it says... (I think)",
-					"star6": "Erm... Appendix B of the Hitchhiker's Guide : \\\"Visit the god-man when it will be noon at Pek-1\\\". Mmmmmmm...",
+					"star6": "Appendix B of the Tourist Guide: “Visit the God-Man at home at any hour of the day or night.”",
 					"star7": "The last missing star! The Guide says: \\\"In the country of Saru, you will return from the dead without any artifice\\\". Sounds dangerous!",
 					"end": "Your language is a bit strange... I can't make sense of it!"
 				},
@@ -5610,32 +5610,34 @@
 			"name": "Merguez Seller (quest)",
 			"choice": {
 				"ok": "Listen to the seller",
-				"star": "Collect the magic star",
+				"star": "Trade 1 Cloud Burger for the star",
 				"showBurger": "Show the Cloud Burger (Sidereal Feather)",
 				"burgerHint": "Sidereal Feather · What should I equip?"
 			},
 			"dialog": {
 				"begin": "Oh, I see that your Dinoz is carrying a cloud burger! Did you know that they're bad for your health? Unless you want your Dinoz to become a Sumo?!?",
-				"ok": "Throw away your nasty Burger and taste my merguez instead! Take this item as a sign of loyalty. I found it on the ground!",
+				"ok": "Give me the Cloud Burger your Dino has equipped and I’ll give you this magic star.",
 				"star": "Great! The merguez seller has given you one of the seven magic stars!",
-				"equipHint": "Equip a Cloud Burger on this Dino and talk to me again. I just need to see it!"
+				"equipHint": "Equip a Cloud Burger on this Dino and come back to trade it for a magic star."
 			}
 		},
 		"skullyQuest": {
 			"name": "Skully (quest)",
 			"choice": {
 				"ok": "...",
-				"star": "Oh?"
+				"showPepper": "Show the Small Pepper (Sidereal Feather)",
+				"star": "Trade 1 Small Pepper for the star"
 			},
 			"dialog": {
 				"begin": "Oh oh!! What do we have here!!! It's a magnificent \\\"Capsicum annuum\\\"! What colors, what odors, it's absolutely beau-ti-ful!",
-				"ok": "Thank you so much! In exchange, I'm going to give you this item. I found it while searching for a lost bone! Take it!",
+				"ok": "What a beauty! Give me that Small Pepper and I’ll give you the magic star I found while looking for a lost bone.",
 				"star": "Congratulations! Thanks to Skully, you've found the 5th magic star! You only have two more to find!"
 			}
 		},
 		"baobobQuest": {
 			"name": "Bao Bob (quest)",
 			"choice": {
+				"askStar": "Ask about the sixth magic star",
 				"ok": "I'm looking for something...",
 				"star": "???"
 			},

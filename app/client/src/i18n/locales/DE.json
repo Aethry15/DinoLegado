@@ -3828,7 +3828,7 @@
 			"legacy": "Kampf beendet"
 		},
 		"lvlup": "Ein Dinoz ist **eine Stufe aufgestiegen**!",
-		"showAnimation": "Afficher le combat",
+		"showAnimation": "Kampf anzeigen",
 		"receipt": {
 			"title": "Kampfbeleg wiederherstellen",
 			"reference": "Genaue Kampfreferenz",
@@ -3844,13 +3844,13 @@
 			"display": "Kampfverlauf anzeigen",
 			"hide": "Kampfverlauf ausblenden"
 		},
-		"resume": "Vous avez combattu un {enemy}",
+		"resume": "Du hast gegen {enemy} gekämpft.",
 		"clone": "Clone",
 		"life": "Verlorene LP",
 		"experience": "Erfahrung",
 		"gold": "Or trouvé",
 		"goldEarned": "Erhaltenes Gold",
-		"statusReward": "Vous avez reçu : {reward}",
+		"statusReward": "Du hast erhalten: {reward}",
 		"monster": {
 			"unknown": "Monster",
 			"frking": "Grotox",
@@ -4027,39 +4027,39 @@
 		},
 		"step": {
 			"capture": "**{fighter}** wurde gefangen und hat die Seite gewechselt.",
-			"timeLimit": "Le combat durera au maximum {time} unité de temps.",
-			"timeOut": "Le combat s'est terminé car il a atteint sa durée maximale.",
-			"arrive": "**{name}** est arrivé !",
-			"resist": "**{dinoz}** a résisté et réduit les dégâts.",
-			"hit": "**{fighter}** a effectué un assaut {elements} et a infligé **{damage}** dégâts à **{target}**.",
-			"hit-critical": "**{fighter}** a effectué un assaut {elements} **critique** et a infligé **{damage}** dégâts à **{target}**.",
-			"hit-dodge": "**{target}** a esquivé l'attaque de **{fighter}**.",
-			"hit-skill": "**{fighter}** a infligé **{damage}** {elements} dégâts à **{target}** avec **{skill}**.",
-			"poison": "**{dinoz}** a infligé **{damage} poison** dégâts à **{target}**.",
-			"moveTo": "**{fighter}** déplacé à **{target}**.",
-			"moveBack": "**{fighter}** est retourné à sa position.",
-			"attemptHit": "**{fighter}** a essayé d'attaquer **{target}**.",
-			"evade": "**{fighter}** a esquivé le coup.",
-			"death": "**{fighter}** a succombé à ses blessures !",
-			"counter": "**{fighter}** a contré **{opponent}**.",
-			"survive": "**{dinoz}** a survécu à l'attaque.",
-			"skillAnnounce": "**{dinoz}** utilise **{skill}** (-{energy} energie).",
-			"skillActivate": "**{dinoz}** a utilisé **{skill}**.",
-			"skillActivate-hit-targets": "**{dinoz}** a utilisé **{skill}** sur **{targets}** et leur a respectivement infligé **{damages}**  {elements}.",
-			"skillActivate-heal-targets": "**{dinoz}** a utilisé **{skill}** sur **{targets}** et les a respectivement soigné **{heals}**  {elements}.",
-			"skillExpire": "**{dinoz}**'s **{skill}** a expiré.",
-			"looseHp": "**{fighter}** a perdu **{hp} HP**.",
-			"heal": "**{fighter}** s'est soigné de **{hp} HP**.",
-			"addStatus": "**{fighter}** a obtenu le statut **{status}**.",
-			"removeStatus": "**{fighter}** n'a plus le statut **{status}**.",
-			"itemUse": "**{fighter}** a utilisé **{item}**.",
-			"hypnotize": "**{fighter}** a été hypnotizé et a changé de camp.",
-			"endHypnotize": "**{fighter}** n'est plus hypnotizé et a regagné son camp d'origine.",
-			"gainEnergy": "**{fighter}** regagne de l'énergie et a maintenant **{energy}** énergie.",
-			"newTurn": "C'est au tour de **{fighter}**.",
-			"statusTurn": "Vérication des statuts avant le tour de **{fighter}**",
-			"tired": "**{fighter}** est fatigué et passe son tour.",
-			"loseCostume": "Le costume de **{fighter}** s'est déchiré!"
+			"timeLimit": "Der Kampf dauert höchstens {time} Zeiteinheiten.",
+			"timeOut": "Der Kampf endet, weil das Zeitlimit erreicht ist.",
+			"arrive": "**{name}** ist eingetroffen!",
+			"resist": "**{dinoz}** hat widerstanden und den Schaden verringert.",
+			"hit": "**{fighter}** greift mit {elements} an und fügt **{target}** **{damage}** Schaden zu.",
+			"hit-critical": "**{fighter}** landet einen **kritischen Treffer** mit {elements} und fügt **{target}** **{damage}** Schaden zu.",
+			"hit-dodge": "**{target}** weicht dem Angriff von **{fighter}** aus.",
+			"hit-skill": "**{fighter}** fügt **{target}** mit **{skill}** **{damage}** Schaden {elements} zu.",
+			"poison": "**{dinoz}** fügt **{target}** **{damage} Giftschaden** zu.",
+			"moveTo": "**{fighter}** bewegt sich zu **{target}**.",
+			"moveBack": "**{fighter}** kehrt auf seine Position zurück.",
+			"attemptHit": "**{fighter}** versucht, **{target}** anzugreifen.",
+			"evade": "**{fighter}** weicht dem Schlag aus.",
+			"death": "**{fighter}** erliegt seinen Verletzungen!",
+			"counter": "**{fighter}** kontert den Angriff von **{opponent}**.",
+			"survive": "**{dinoz}** überlebt den Angriff.",
+			"skillAnnounce": "**{dinoz}** setzt **{skill}** ein (-{energy} Energie).",
+			"skillActivate": "**{dinoz}** hat **{skill}** eingesetzt.",
+			"skillActivate-hit-targets": "**{dinoz}** setzt **{skill}** gegen **{targets}** ein und verursacht jeweils **{damages}** Schaden {elements}.",
+			"skillActivate-heal-targets": "**{dinoz}** setzt **{skill}** bei **{targets}** ein und heilt jeweils **{heals}** LP {elements}.",
+			"skillExpire": "Die Wirkung von **{skill}** bei **{dinoz}** endet.",
+			"looseHp": "**{fighter}** verliert **{hp} LP**.",
+			"heal": "**{fighter}** regeneriert **{hp} LP**.",
+			"addStatus": "**{fighter}** erhält den Status **{status}**.",
+			"removeStatus": "**{fighter}** verliert den Status **{status}**.",
+			"itemUse": "**{fighter}** benutzt **{item}**.",
+			"hypnotize": "**{fighter}** wurde hypnotisiert und wechselt die Seite.",
+			"endHypnotize": "**{fighter}** ist nicht mehr hypnotisiert und kehrt zu seinem Team zurück.",
+			"gainEnergy": "**{fighter}** erholt sich und hat jetzt **{energy}** Energie.",
+			"newTurn": "**{fighter}** ist am Zug.",
+			"statusTurn": "Statusprüfung vor dem Zug von **{fighter}**",
+			"tired": "**{fighter}** ist erschöpft und setzt eine Runde aus.",
+			"loseCostume": "Das Kostüm von **{fighter}** ist zerrissen!"
 		},
 		"event": {
 			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
@@ -5492,7 +5492,7 @@
 					"star3": "Guide du Touriste, page 879 alinéa b : \"quand on est englué jusqu'au cou, rien ne vaut un bon gâteau\". C'est clair, non ?",
 					"star4": "Je cite : \"L'appel au trou sombre te servira\" ... tu as une idée ??",
 					"star5": "Les vieux os apprécient parait-il la vue d'un ... capsicum.",
-					"star6": "Annexe B du Guide du Touriste : \"Visite l'homme-dieu quand il sera midi à Pek-1\".",
+					"star6": "Anhang B des Reiseführers: „Besuche den Halbgott zu Hause. Er empfängt dich zu jeder Tages- und Nachtzeit.“",
 					"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\".",
 					"end": "Votre langage local est tout de même bizarre... en tout cas, moi, je n'y comprends rien !"
 				},
@@ -5507,32 +5507,34 @@
 			"name": "Vendeur de Merguez (quête)",
 			"choice": {
 				"ok": "Dem Verkäufer zuhören",
-				"star": "Magischen Stern nehmen",
+				"star": "1 Wolkenburger gegen den Stern tauschen",
 				"showBurger": "Wolkenburger zeigen (Sternenfeder)",
 				"burgerHint": "Sternenfeder · Was soll ich ausrüsten?"
 			},
 			"dialog": {
 				"begin": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? A moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
-				"ok": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
+				"ok": "Gib mir den Wolkenburger, den dein Dino trägt, und ich gebe dir diesen magischen Stern.",
 				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !",
-				"equipHint": "Rüste diesen Dino mit einem Wolkenburger aus und sprich mich erneut an. Ich möchte ihn nur sehen!"
+				"equipHint": "Rüste diesen Dino mit einem Wolkenburger aus und komm zurück, um ihn gegen einen magischen Stern einzutauschen."
 			}
 		},
 		"skullyQuest": {
 			"name": "Skully (quête)",
 			"choice": {
 				"ok": "...",
-				"star": "Ah ?"
+				"showPepper": "Petit Poivron zeigen (Sternenfeder)",
+				"star": "1 Petit Poivron gegen den Stern tauschen"
 			},
 			"dialog": {
 				"begin": "Oh oh oh oh oh oh oh oh oh oh oh oh oh oh !! Mais que vois-je là !!! N'est-ce pas un magnifique exemplaire de \"Capsicum annuum\" ! Quelle couleur, quelle odeur, c'est ma-gni-fi-que !",
-				"ok": "Je te remercie vraiment ! oh oh oh ! En échange pour m'avoir offert cette vision splendide, je vais te donner un truc que j'ai trouvé en cherchant un os que j'avais perdu ! Tiens !",
+				"ok": "Wie schön! Gib mir diesen Petit Poivron und ich gebe dir den magischen Stern, den ich auf der Suche nach einem verlorenen Knochen gefunden habe.",
 				"star": "Félicitations ! Grâce à Skully, vous avez récupéré la 5ème étoile magique ! Plus que deux !"
 			}
 		},
 		"baobobQuest": {
 			"name": "Bao Bob (quête)",
 			"choice": {
+				"askStar": "Nach dem sechsten magischen Stern fragen",
 				"ok": "Je cherche...",
 				"star": "???"
 			},
@@ -9993,8 +9995,8 @@
 				},
 				"aaa": {
 					"name": "Réunion des A.A.A.",
-					"begin": "Alors que votre Dinoz s'approche, certaines Anguilloz se rendent compte de sa présence et l'attaquent !",
-					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
+					"begin": "Als dein Dino näher kommt, bemerken ihn einige Anguilloz und greifen an!",
+					"win": "Nach dem Sieg über die Anguilloz entdeckst du Spuren, die nach Westen führen ..."
 				},
 				"fisherman": {
 					"name": "Pêcheur",
@@ -10003,8 +10005,8 @@
 				},
 				"piranhozBay": {
 					"name": "Baie aux Piranhoz",
-					"begin": "A peine vous entrez dans la baie que de nombreux Piranhoz se précipitent pour vous mordiller... Qui peut bien avoir envie de venir pêcher ici ???",
-					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
+					"begin": "Kaum betrittst du die Bucht, knabbern schon die Pirantas an dir ... Wer kommt bloß auf die Idee, hier zu angeln?",
+					"win": "Die Pirantas sind besiegt. Du siehst dich um. Falls Mulder hier geangelt hat, ist er längst weg ..."
 				},
 				"swampSign": {
 					"name": "Panneau Indicateur",
@@ -10042,8 +10044,8 @@
 				},
 				"visitRuins": {
 					"name": "Visiter les Ruines",
-					"begin": "Que le pouvoir du Bambooz soit avec moi ! Sus aux infidèles !",
-					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
+					"begin": "Die Macht des Bambo sei mit mir! Auf die Ungläubigen!",
+					"win": "Bevor Barababor zusammenbricht, flüstert er dir zu: „Wir haben deinen Freund gefangen! Sie bringen ihn mit dem Schiff in unsere Heimatsteppe, um ihn dort als Sklaven zu verkaufen!“"
 				},
 				"suspiciousBoat": {
 					"name": "Chercher un Bateau louche",
@@ -10051,8 +10053,8 @@
 				},
 				"enterBoat": {
 					"name": "Entrer dans le Bateau",
-					"begin": "Que le pouvoir du Bambooz soit avec moi ! Je vengerais mon frère !!!",
-					"win": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau..."
+					"begin": "Die Macht des Bambo sei mit mir! Ich werde meinen Bruder rächen!",
+					"win": "Nach dem Sieg über die Banditen befreist du einen Mann, der auf dem Schiff gefesselt war ..."
 				},
 				"freedMan": {
 					"name": "Homme Libéré",
@@ -10082,8 +10084,8 @@
 				"giveFlames": "Donner 5 Flammèches",
 				"korgonSearch": {
 					"name": "Chercher un Korgon",
-					"begin": "Kwwiiiiiiik !",
-					"win": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
+					"begin": "Kwwiiiiiiik!",
+					"win": "Du hast einen richtig dicken Korgon gefangen ... Hoffentlich war das niemandes Abendessen!"
 				},
 				"end": "Merci pour ton aide ! oh oh oh ! Bientôt mes retrouvailles avec mon tendre Mouldeur !"
 			},
@@ -10109,8 +10111,8 @@
 				},
 				"trap": {
 					"name": "Piège !",
-					"begin": "Un Gluon avait été glissé dans la malette, sans doute dans le but d'attaquer Madame X !",
-					"win": "Madame X est ravie que vous ayez déminé la malette a sa place !"
+					"begin": "Im Koffer war ein Gluon versteckt, bestimmt für einen Anschlag auf Frau X!",
+					"win": "Frau X freut sich sehr, dass du den Koffer für sie entschärft hast!"
 				},
 				"end": "Merci pour ta précieuse aide, voici ta récompense !"
 			},
@@ -10123,8 +10125,8 @@
 				},
 				"attack1": {
 					"name": "A l'Attaaaaque !",
-					"begin": "Au secourrrss !!!",
-					"win": "Après vérification, ce Marchand était innocent ! Le pauvre..."
+					"begin": "Hiiilfe!",
+					"win": "Wie sich herausstellt, war dieser Händler unschuldig! Der Ärmste ..."
 				},
 				"search2": {
 					"name": "Chercher le Marchand",
@@ -10132,8 +10134,8 @@
 				},
 				"attack2": {
 					"name": "A l'Attaaaaque !",
-					"begin": "Aarrrgg !!!",
-					"win": "Vous avez capturé le marchand ! Il va falloir le ramener à Madame X"
+					"begin": "Aarrrgg!",
+					"win": "Du hast den Händler gefangen! Bring ihn zu Frau X."
 				},
 				"end": "Merci d'avoir ramené ce traître au Royaume ! Ne t'inquiete pas je sais comment je vais le faire avouer !! J'espère par contre que tu ne t'es pas trompé de personne..."
 			},
@@ -10146,8 +10148,8 @@
 				},
 				"investigate": {
 					"name": "Enquêter",
-					"begin": "Alors que vous cherchiez des indices, des marchands en colère trouvent et attaquent votre Dinoz !",
-					"win": "La situation va devenir complexe à expliquer... mieux vaut peut-être en informer Madame X ?"
+					"begin": "Während du nach Hinweisen suchst, entdecken einige wütende Händler deinen Dino und greifen ihn an!",
+					"win": "Das wird schwer zu erklären sein ... Vielleicht solltest du Frau X davon erzählen?"
 				},
 				"madameX": {
 					"name": "Madame X",
@@ -10176,8 +10178,8 @@
 				},
 				"fight": {
 					"name": "Les Neutraliser",
-					"begin": "Aarrg !! Un Borg ! Je pense qu'il vaudrait mieux combattre ensemble pour cette fois !!",
-					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
+					"begin": "Aarrg! Ein Borg! Diesmal kämpfen wir wohl besser zusammen!",
+					"win": "Nach eurem gemeinsamen Sieg wollen die drei Gauner offenbar mit dir reden ..."
 				},
 				"jeanH1": {
 					"name": "Jean-Hubert",
@@ -10269,7 +10271,7 @@
 				},
 				"challenge2": {
 					"name": "Leur foncer dessus !",
-					"win": "Après avoir vaincu les suspects, ils vous avouent fabriquer des fausses reliques à l'aide de la terre des Ruines Ashpouk ! Il vaut mieux les amener à Madame X..."
+					"win": "Die besiegten Verdächtigen gestehen, dass sie aus der Erde der Ashpuk-Ruinen falsche Reliquien herstellen. Bring sie besser zu Frau X ..."
 				},
 				"end": "Super, des pigeons ! Je vais m'arranger pour qu'ils témoignent contre Don Fuego. Cela tombe bien, il commencait justement à devenir beaucoup trop riche, et il était trop populaire à la Cour pour qu'on se débarrasse de lui par les moyens classiques... Merci pour le coup de main !"
 			}
@@ -10313,7 +10315,7 @@
 				},
 				"experiment": {
 					"name": "Expérimenter la Foudre",
-					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
+					"win": "Du hast den Blitz überlebt. Dank des Buches des Elementarmeisters verstehst du jetzt etwas besser, wie er wirkt ..."
 				},
 				"elmaTalk": "Seconde partie : il va aller tuer 3 Anguilloz du Marais pour étudier la façon dont leur peau génère de l'électricité !",
 				"eeloz": {
@@ -10337,8 +10339,8 @@
 				"elmaTalk5": "Pour la suite, il faut qu'il aille voir les Frères Pignuit des Ruines Ashpouk. Il y a quelques années, ils m'ont emprunté mon Super-Poivron-d'Invincibilité, et refusent toujours de me le rendre... Qu'il les écrase donc et me ramène au plus vite mon Poivron !",
 				"pignfight": {
 					"name": "Combattre les Frères Pignuit",
-					"begin": "Les Frères Pignuit sont des jumeaux Pigmous, particulièrement doués dans leur maîtrise du Feu...",
-					"win": "Vous avez vaincu les Frères Pignuit ! Leur caverne vous est grande-ouverte..."
+					"begin": "Die Pignight-Brüder sind Pigmou-Zwillinge, die das Feuer besonders gut beherrschen ...",
+					"win": "Du hast die Pignight-Brüder besiegt! Ihre Höhle steht dir nun offen ..."
 				},
 				"search": {
 					"name": "Fouiller la Caverne",
@@ -10359,8 +10361,8 @@
 				"elmaTalk4": "Qu'est-ce qu'il dit ?? Bien entendu que je sais qu'ils sont passés ici ! Ces saletés de Korgons m'ont volé ma Baguette de Bois-Maudit. Je ne sais pas ce qu'ils comptent en faire, mais il faut à tout prix que je la récupère au plus vite ! Qu'il s'occupe d'eux, ils se sont enfuis vers le Sud !",
 				"fight1": {
 					"name": "Combattre les Korgons Vengeurs",
-					"begin": "Alors que vous vous approchez, les cinq Korgons vengeurs se séparent en deux groupes : deux s'enfuient et trois restent sur place pour combattre...",
-					"win": "Où a bien pu s'enfuir le reste du Groupe..."
+					"begin": "Als du näher kommst, teilen sich die fünf Rache-Korgons auf. Zwei fliehen, drei stellen sich zum Kampf ...",
+					"win": "Wohin ist der Rest der Gruppe geflohen?"
 				},
 				"korven": {
 					"name": "Korgons Vengeurs",
@@ -10368,8 +10370,8 @@
 				},
 				"fight2": {
 					"name": "Combattre les Korgons Vengeurs",
-					"begin": "Vous avez enfin rattrapé le chef des Korgons-Vengeurs : le Korgon Masqué !",
-					"win": "Vous avez vaincu les Korgons-Vengeurs !!!"
+					"begin": "Endlich hast du den Anführer der Rache-Korgons eingeholt, den maskierten Korgon!",
+					"win": "Du hast die Rache-Korgons besiegt!"
 				},
 				"wand": {
 					"name": "Ramasser la Baguette Magique",
@@ -10388,19 +10390,19 @@
 				},
 				"fight1": {
 					"name": "Donner les Parchemins",
-					"begin": "Alors que vous alliez apporter les parchemins chez le Maître Elémentaire, vous tombez dans une embuscade !",
-					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
+					"begin": "Auf dem Weg zum Elementarmeister gerätst du mit den Schriftrollen in einen Hinterhalt!",
+					"win": "Im Kampfgetümmel hat dir offenbar jemand die wertvollen Schriftrollen gestohlen!"
 				},
 				"elmaTalk3": "Quoi ?!? Il s'est fait voler ce que je lui avais demandé de ramener ?!? Quelle incompétence !! Il ne sait même pas à quel point ces parchemins sont précieux ! Qu'il me les rapporte au plus vite ! Les voleurs n'ont pas pu aller bien loin...",
 				"fight2": {
 					"name": "Voleurs de Parchemins",
-					"begin": "Vous trouvez un des complices des voleurs des Parchemins...",
-					"win": "Vous avez récupéré une page des Parchemins... Où peuvent bien se trouver les autres ?!?"
+					"begin": "Du findest einen Komplizen der Schriftrollendiebe ...",
+					"win": "Eine Seite hast du zurück ... Wo sind die anderen?"
 				},
 				"fight3": {
 					"name": "Voleurs de Parchemins",
-					"begin": "Vous trouvez le cerveau des voleurs des Parchemins...",
-					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
+					"begin": "Du findest den Kopf der Diebesbande ...",
+					"win": "Dieser Dieb hatte zwei Seiten bei sich. Jetzt hast du drei von vier Seiten, doch die letzte bleibt verschwunden. Vielleicht reicht das dem Meister?"
 				},
 				"elmaTalk4": "Qu'il me laisse quelques instants pour étudier ces parchemins...",
 				"elmaTalk5": "........ Bien, j'ai terminé. C'est une incroyable découverte : ces documents parlent de l'Ile du Dragon. D'après les légendes de plusieurs pays, ce serait une île munie de grandes ailes et qui serait capable de se déplacer !",
@@ -10457,8 +10459,8 @@
 				},
 				"takeMoreNotes": {
 					"name": "Prendre d'autres notes",
-					"begin": "Alors que vous vous installez pour prendre quelques notes en profitant de cette position stratégique, un groupe de brigands en embuscade ici se jète sur vous !",
-					"win": "Ouf, c'était moins une ! Il faut à tout prix signaler leur présence à l'Avant-Poste..."
+					"begin": "Du willst gerade von deinem Aussichtspunkt aus Notizen machen, da stürzen sich Banditen aus ihrem Versteck auf dich!",
+					"win": "Puh, das war knapp! Du musst unbedingt den Außenposten warnen ..."
 				},
 				"end": "Tandis que vous lisez votre rapport, une inquiétude grandissante se lit sur le visage des marchands qui vous écoutent. Plusieurs d'entre eux s'empressent de rédiger de nouvelles annonces au Bureau."
 			},
@@ -10490,9 +10492,9 @@
 				},
 				"suspiciousNoise": {
 					"name": "Bruit suspect",
-					"begin": "Les caisses se brisent soudainement dans un grand fracas ! Une marée de Korgons énervés en sort en hurlant !",
-					"win": "On dirait bien que cette livraison cache un traffic de Korgons... Vous devriez aller prévenir l'Intendant.",
-					"lost": "Les Korgons se sont échappés ! Il va falloir les retrouver..."
+					"begin": "Plötzlich zerbersten die Kisten mit lautem Krachen! Eine Horde wütender Korgons stürmt schreiend heraus!",
+					"win": "Offenbar wurden mit dieser Lieferung Korgons geschmuggelt ... Du solltest den Quartiermeister informieren.",
+					"lost": "Die Korgons sind entkommen! Du musst sie wiederfinden ..."
 				},
 				"soulefMoissaEnd": {
 					"text": "Des Korgons vous dites ? Hmmm... C'est bien noté, je vais faire le nécessaire. Allez chercher votre paie maintenant."
@@ -10507,12 +10509,12 @@
 				},
 				"searchScorpwink": {
 					"name": "Chercher un scorpwink",
-					"begin": "Il ne vous faut pas longtemps pour tomber nez à nez avec un scorpwink...",
-					"win": "Malheureusement, le dard de ce scorpwink n'a pas tenu le choc du combat. Il va falloir en trouver un autre en meilleur état..."
+					"begin": "Schon bald stehst du einem Scorpwink gegenüber ...",
+					"win": "Leider hat der Stachel den Kampf nicht überstanden. Du musst einen besser erhaltenen finden ..."
 				},
 				"searchFurther": {
 					"name": "Chercher plus loin",
-					"begin": "Vous parvenez, non sans mal, en haut de l'amas rocailleux... pour tomber sur un scorpwink en plein combat contre un Longbrik ! Ils se retournent tous deux dans votre direction et se jettent sur vous."
+					"begin": "Mühsam erklimmst du den Felsenhaufen. Oben kämpft gerade ein Scorpwink gegen einen Longbrik! Beide drehen sich um und stürzen sich auf dich."
 				},
 				"collectStinger": {
 					"name": "Récupérez le dard",
@@ -10546,12 +10548,12 @@
 				},
 				"waitInShadows": {
 					"name": "Attendre dans les ombres",
-					"begin": "Après seulement quelques minutes, vous entendez un bruit s'approcher... Un scorpwink ! Il tient de la nourriture entre ses pinces !",
-					"win": "Le scorpwink a fui dans les dédales de la Citadelle !"
+					"begin": "Nach wenigen Minuten hörst du etwas näher kommen ... Ein Scorpwink! Er trägt Futter in den Scheren!",
+					"win": "Der Scorpwink ist in den Gängen der Zitadelle verschwunden!"
 				},
 				"chaseScorpwink": {
 					"name": "Poursuivre le scorpwink",
-					"begin": "Pourquoi il revient sans rien ? ... Hé... Regardez là-bas ! Un intrus !"
+					"begin": "Warum kommt er mit leeren Händen zurück? ... He ... Schaut mal da! Ein Eindringling!"
 				},
 				"end": "Un agent du Bureau des Requêtes vous accueille sans un sourire et vous tend votre prime pour ce travail."
 			},
@@ -10577,7 +10579,7 @@
 				"longbriksToEliminate": "Longbriks à éliminer",
 				"jumpIntoHole": {
 					"name": "Sauter dans le trou",
-					"begin": "Argh ! Une Matriarche Longbrik !"
+					"begin": "Argh! Eine Longbrik-Matriarchin!"
 				},
 				"returnToFadoua": "Retourner voir Fadoua Al-Hépluvit",
 				"end": "L'entreprise Caravoies de l'Est vous remercie pour votre intervention sur nos chantiers. En vous souhaitant un bon voyage sur nos routes !"
@@ -10597,13 +10599,13 @@
 				},
 				"enterHideout": {
 					"name": "Entrer dans le repaire",
-					"begin": "Intrus ! ALEEEEEEERTE !",
-					"win": "Vous avez éliminé la patrouille de l'entrée."
+					"begin": "Eindringling! ALAAAARM!",
+					"win": "Du hast die Patrouille am Eingang ausgeschaltet."
 				},
 				"exploreHideout": {
 					"name": "Explorer le repaire",
-					"begin": "Tiens tiens... Regardez qui nous a suivi jusqu'ici... Attrapez-le !",
-					"win": "Vous avez vaincu Sahalami le Trancheur !"
+					"begin": "Na, na ... Seht mal, wer uns bis hierher gefolgt ist ... Schnappt ihn euch!",
+					"win": "Du hast Sahalami den Schnetzler besiegt!"
 				},
 				"strangePendant": {
 					"name": "Pendentif étrange",
@@ -10659,8 +10661,8 @@
 				},
 				"waitLonger": {
 					"name": "Attendre un peu plus...",
-					"begin": "Allez les gars, détroussez-moi ce guignol !",
-					"win": "Vous apercevez Tripou, caché derrière ses hommes, à quelques pas de vous..."
+					"begin": "Los, Jungs, nehmt diesen Clown aus!",
+					"win": "Nur wenige Schritte entfernt siehst du Tripou hinter seinen Männern ..."
 				},
 				"tripou": {
 					"name": "Tripou",
@@ -10668,12 +10670,12 @@
 				},
 				"henchmen": {
 					"name": "Hommes de main",
-					"begin": "Il ne doit pas passer !"
+					"begin": "Er darf nicht durchkommen!"
 				},
 				"chargeTripou": {
 					"name": "Foncer sur Tripou !",
-					"begin": "Tu es courageux, mais ça ne te suffira pas... Finissons-en !",
-					"win": "Vous avez vaincu Tripou le pillard mou des nuits sans lune !"
+					"begin": "Du bist mutig, aber das wird nicht reichen ... Bringen wir es zu Ende!",
+					"win": "Du hast Tripou besiegt, den weichlichen Plünderer der mondlosen Nächte!"
 				},
 				"cleaverPendant": {
 					"name": "Pendentif du Couperet",
@@ -10686,8 +10688,8 @@
 				"begin": "« ON RECHERCHE : Boukané, l'intuable tortionnaire des abîmes insondables ! Il se terre dans son repaire en Extrême Occident, mission hautement périlleuse ! »",
 				"findBoukane": {
 					"name": "Trouver Boukané",
-					"begin": "Aaah ! Ce n'est pas moi ! Ce n'est pas moi ! Si vous cherchez Boukané, il est parti avec la bande à la Citadelle... Pitié, laissez-moi partir !",
-					"win": "Hmmm... Ce voleur a parlé de la Citadelle... Je devrais aller jeter un oeil là-bas."
+					"begin": "Aaah! Ich war es nicht! Ich war es nicht! Wenn du Boukané suchst, er ist mit der Bande zur Zitadelle gezogen ... Bitte lass mich gehen!",
+					"win": "Hmm ... Der Dieb hat die Zitadelle erwähnt ... Ich sollte mich dort umsehen."
 				},
 				"guard": {
 					"startText": "Boukané ? Ici ? Non c'est impossible. Mais jetez un oeil si vous pensez qu'il est à l'intérieur.",
@@ -10704,8 +10706,8 @@
 				},
 				"enterCellar": {
 					"name": "Descendre à la cave",
-					"begin": "Chut, quelqu'un vient... Raah, on est repérés ! Il ne faut pas les laisser s'enfuir !",
-					"win": "Vous avez vaincu Boukané l'intuable et ses hommes !"
+					"begin": "Psst, da kommt jemand ... Grr, sie haben uns entdeckt! Lasst sie nicht entkommen!",
+					"win": "Du hast Boukané den Unverwüstlichen und seine Männer besiegt!"
 				},
 				"cleaverPendant": {
 					"name": "Pendentif du Couperet",
@@ -10727,13 +10729,13 @@
 				},
 				"attackCamp": {
 					"name": "Attaquer le campement",
-					"begin": "Ciel !",
-					"win": "Aucune trace de Cervelah... Il doit pourtant se cacher dans les environs..."
+					"begin": "Du meine Güte!",
+					"win": "Keine Spur von Cervelah ... Dabei muss er sich ganz in der Nähe verstecken ..."
 				},
 				"circleSyphon": {
 					"name": "Faire le tour du Syphon",
-					"begin": "Retiens ce dinoz, je coure prévenir Cervelah !",
-					"win": "Il faut à tout prix retrouver ce brigand."
+					"begin": "Halt diesen Dino auf, ich warne Cervelah!",
+					"win": "Du musst diesen Banditen um jeden Preis finden."
 				},
 				"searchFugitive": {
 					"name": "Chercher le fuyard",
@@ -10742,8 +10744,8 @@
 				"findFugitive": "Trouver où est parti le fuyard",
 				"climb": {
 					"name": "Grimper",
-					"begin": "Chef ! Chef ! Il est là ! Il nous a retrouvé... Tuons-le !",
-					"win": "Quel combat ! Vous avez vaincu Cervelah l'empoisonneur et son fidèle Pikouz."
+					"begin": "Boss! Boss! Er ist hier! Er hat uns gefunden ... Machen wir ihn fertig!",
+					"win": "Was für ein Kampf! Du hast Cervelah den Giftmischer und seinen treuen Pikouz besiegt."
 				},
 				"cleaverPendant": {
 					"name": "Pendentif du Couperet",
@@ -11278,11 +11280,11 @@
 		"star": {
 			"name": "La Plume Sidérale",
 			"texts": {
-				"fightMegawolf": "Au moment où vous approchez, un immense loup apparait !",
-				"fightStarFound": "A la fin du combat, vous apercevez un objet brillant : il s'agit d'une des 7 étoiles magiques !",
-				"eatStarFound": "Après avoir avalé la Tarte, votre Dinoz aperçoit quelque chose qui brille à quelques mètres... Félicitations ! Vous avez trouvé l'une des 7 étoiles magiques !",
-				"digStarFound": "Au premier coup de pelle, vous entendez un bruit étrange. En creusant un peu vous trouvez l'une des 7 étoiles magiques ! Félicitations !",
-				"resurrectStarFound": "Alors qu'il se réveille à Dinoville, votre Dinoz s'aperçoit que quelqu'un lui a confié la dernière étoile magique ! Ses souvenirs sont troubles, mais il se rappelle de Dinoz étranges, inconnus jusque là, à l'allure de singes au pelage multicolore... Ce sont eux qui lui ont confié la 7ème étoile, mais qui sont-ils ?!?"
+				"fightMegawolf": "Gerade als du näher kommst, taucht ein riesiger Wolf auf!",
+				"fightStarFound": "Nach dem Kampf siehst du etwas glänzen. Es ist einer der sieben Zaubersterne!",
+				"eatStarFound": "Nachdem dein Dino den Kuchen verschlungen hat, sieht er ein paar Schritte entfernt etwas funkeln ... Glückwunsch! Du hast einen der sieben Zaubersterne gefunden!",
+				"digStarFound": "Schon beim ersten Spatenstich hörst du ein seltsames Geräusch. Du gräbst weiter und findest einen der sieben Zaubersterne. Glückwunsch!",
+				"resurrectStarFound": "Als dein Dino in Dinovilla aufwacht, merkt er, dass ihm jemand den letzten Zauberstern anvertraut hat. Er erinnert sich nur vage an seltsame, nie zuvor gesehene Dinos, die wie Affen mit buntem Fell aussahen ... Sie haben ihm den siebten Stern gegeben. Aber wer sind sie?"
 			}
 		},
 		"merguez": {
@@ -11319,22 +11321,22 @@
 		"magnet": {
 			"name": "La Magnétite",
 			"texts": {
-				"initialAmbush": "Alors que vous approchez du Syphon Siffleur, trois membres de la Team W surgissent et attaquent votre groupe !",
-				"initialAmbushRescue": "Attendez ! Ce Dinoz est bien trop faible pour faire partie des troupes d'élite du Roi Rocky... Nous avons dû faire une erreur sur notre adversaire, excusez nous !",
-				"initialAmbushRegeneration": "Electrosoins",
-				"fightWTeamStart": "Alors que vous approchez, un Dinoz de la Team-W apparaît... vous l'attaquez !",
-				"fightWTeamLost": "Vous ne passerez pas !",
-				"fightWTeamWon1": "Pourquoi vous attaquez-nous ? Nous saurons nous venger !",
-				"fightWTeamWon2": "Vous êtes surement des espions du Roi Rocky ! Vous ne perdez rien pour attendre !",
-				"fightWTeamWon3": "Vous voulez nous exterminer ?!? Vite ! Refugions-nous au camp du sud !",
-				"fightWTeamEnd": "Attends ! Groubourin n'est pas dans son état normal... Puisque tu nous as suivi jusqu'ici, arrêtons de combattre un instant et parlons entre gens civilisés...",
-				"fightDarkDinoz": "Alors que vous arrivez dans les Steppes Magnétiques, d'étranges ombres vous entourent tout à coup. Il semblerait que vous veniez de tomber dans une embuscade...",
-				"fightPotionStolen": "C'est une catastrophe ! Ces drôles de Goupignons enragés se sont emparés de votre Potion Anti-Sehd !",
-				"fightSkingStart": "Vous reconnaissez le Wanwan Grobourin de la Team-W... Il semble être contrôlé par les Goupignons sombres... mais sont-ils suffisamment intelligents pour faire cela seuls ???",
-				"fightCaptainHelp": "Il semble que vous ayez besoin d'un peu d'aide... Team-W : à l'attaaaaaaque !",
-				"fightSkingEnd1": "Après le combat, vous retrouvez sur le sol la Potion Anti-Sehd que vous aviez confectionnée. Vous l'utilisez sur Grobourin afin qu'il retrouve ses esprits...",
-				"fightSkingEnd2": "Le Roi des Rockys et le Capitaine vous attendent pour vous remercier de votre vaillant combat...",
-				"syphonDeath": "Alors que votre Dinoz tente de franchir le Syphon, une violente décharge magnétique le frappe de plein fouet. Sans protection, il s'effondre instantanément..."
+				"initialAmbush": "Als du dich dem Pfeifenden Siphon näherst, greifen plötzlich drei Mitglieder von Team W deine Gruppe an!",
+				"initialAmbushRescue": "Halt! Dieser Dino ist viel zu schwach für König Rokkys Elitetruppe ... Wir haben uns im Gegner geirrt. Verzeiht uns!",
+				"initialAmbushRegeneration": "Elektroheilung",
+				"fightWTeamStart": "Als du näher kommst, erscheint ein Dino von Team W ... und du greifst an!",
+				"fightWTeamLost": "Du kommst hier nicht durch!",
+				"fightWTeamWon1": "Warum greifst du uns an? Das wirst du büßen!",
+				"fightWTeamWon2": "Bestimmt sind das Spione von König Rokky! Das lassen wir uns nicht gefallen!",
+				"fightWTeamWon3": "Wollen sie uns ausrotten?! Schnell! Ins Lager im Süden!",
+				"fightWTeamEnd": "Warte! Mit Grobourin stimmt etwas nicht ... Jetzt, wo du uns bis hierher gefolgt bist, legen wir eine Kampfpause ein und reden wie vernünftige Leute ...",
+				"fightDarkDinoz": "In der Magnetsteppe umringen dich plötzlich seltsame Schatten. Du bist wohl in einen Hinterhalt geraten ...",
+				"fightPotionStolen": "Eine Katastrophe! Diese seltsamen, rasenden Gupions haben deinen Anti-Sehd-Trank gestohlen!",
+				"fightSkingStart": "Du erkennst Grobourin, den Wanwan von Team W ... Die dunklen Gupions scheinen ihn zu kontrollieren. Aber sind sie wirklich schlau genug, das allein zu schaffen?",
+				"fightCaptainHelp": "Du könntest wohl etwas Hilfe gebrauchen ... Team W, Aaangriff!",
+				"fightSkingEnd1": "Nach dem Kampf findest du den selbst gebrauten Anti-Sehd-Trank auf dem Boden. Du gibst ihn Grobourin, damit er wieder zu sich kommt ...",
+				"fightSkingEnd2": "Der König der Rokkys und der Hauptmann erwarten dich, um dir für deinen mutigen Einsatz zu danken ...",
+				"syphonDeath": "Als dein Dino den Siphon durchqueren will, trifft ihn ein heftiger magnetischer Schlag. Ohne Schutz bricht er sofort zusammen ..."
 			}
 		},
 		"jeromeTrader": {

@@ -3,6 +3,7 @@
 </template>
 
 <script lang="ts">
+import { sceneLanguage } from '../../fight/sceneLanguage.js';
 import { defineComponent, markRaw, toRaw, type PropType } from 'vue';
 import type { Fight } from '@eternaltwin/dinorpg_animations';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
@@ -50,7 +51,7 @@ export default defineComponent({
 			}
 			const [animations] = await Promise.all([loadAnimations(), ensureAnimationFonts()]);
 			if (!container.isConnected) return;
-			const loadedFight = markRaw(new animations.Fight({ ...toRaw(this.fight), settings: this.settings }));
+			const loadedFight = markRaw(new animations.Fight({ ...toRaw(this.fight), lang: sceneLanguage(this.$i18n?.locale ?? this.fight.lang), settings: this.settings }));
 			this.loadedFight = loadedFight;
 			(loadedFight as Fight & { onFightEnd?: () => void }).onFightEnd = () => {
 				if (this.loadedFight === loadedFight) this.$emit('animationEnded');

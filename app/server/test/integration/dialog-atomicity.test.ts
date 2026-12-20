@@ -62,29 +62,17 @@ describe('dialog atomicity', () => {
 				itemId: Item.CLOUD_BURGER
 			}
 		});
-		await startDialog({
-			userId: user.id,
-			dinozId: dinoz.id,
-			dialogId: 'starquest_merguez_seller'
-		});
-		await selectDialogLink({
-			userId: user.id,
-			dinozId: dinoz.id,
-			dialogId: 'starquest_merguez_seller',
-			phaseId: 'begin',
-			linkId: 'ok'
-		});
-		const executeReward = () =>
-			selectDialogLink({
-				userId: user.id,
-				dinozId: dinoz.id,
-				dialogId: 'starquest_merguez_seller',
-				phaseId: 'ok',
-				linkId: 'star'
-			});
+		const args = { userId: user.id, dinozId: dinoz.id, dialogId: 'merguez_seller' };
+		await startDialog(args);
+		await selectDialogLink({ ...args, phaseId: 'begin', linkId: 'showBurger' });
+		await selectDialogLink({ ...args, phaseId: 'showBurger', linkId: 'burgerOk' });
+		const where = { dinozId: dinoz.id, itemId: Item.CLOUD_BURGER };
+		expect(await prisma.dinozItems.count({ where })).toBe(1);
+		const executeReward = () => selectDialogLink({ ...args, phaseId: 'burgerOk', linkId: 'burgerStar' });
 		const results = await Promise.allSettled([executeReward(), executeReward()]);
 		expect(results.filter(result => result.status === 'fulfilled')).toHaveLength(1);
 		expect(results.filter(result => result.status === 'rejected')).toHaveLength(1);
+		expect(await prisma.dinozItems.count({ where })).toBe(0);
 		const scenario = await prisma.userScenario.findUniqueOrThrow({
 			where: {
 				scenarioKey_userId: {

@@ -155,6 +155,7 @@
 </template>
 
 <script setup lang="ts">
+import { sceneLanguage } from '../fight/sceneLanguage.js';
 import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -297,7 +298,7 @@ const cannotMove = computed(
 		!!session.value.pending ||
 		session.value.locked
 );
-const language = computed(() => locale.value.toLowerCase());
+const language = computed(() => sceneLanguage(locale.value));
 const isTowerDungeon = computed(() => view.value?.tower ?? false);
 const stairDirections = computed(() => {
 	if (!view.value || !session.value) return [] as string[];

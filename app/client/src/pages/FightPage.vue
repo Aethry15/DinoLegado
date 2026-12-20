@@ -84,7 +84,6 @@ export default defineComponent({
 			fight: null as FightResult | null,
 			receiptReviewRequired: false,
 			dinozId: Number(this.$route.params.dinozId),
-			lang: (localStore().getLanguage ?? 'fr').toLowerCase(),
 			showFightSummary: false,
 			fightTransformed: null as preFightLoader | null,
 			animationComponent: null as Component | null,
@@ -181,7 +180,6 @@ export default defineComponent({
 			this.fightTransformed = {
 				...resolveFightingPlace(fightResult.place, fightResult.background),
 				history,
-				lang: this.lang,
 				statusReward: fightResult.statusReward
 			};
 		} catch (error) {

@@ -323,11 +323,15 @@ export const starquestMerguezSellerDialog: DialogDefinition = {
 	}
 };
 
+const pepperStep = `scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.SKULLY})+equip(ppoiv)`;
+export const pepperReady = parseCondition(pepperStep);
+
+// Only offer a standalone encounter if none of Calavery's regular conversations is available.
 export const starquestSkullyDialog: DialogDefinition = {
 	id: 'starquest_skully',
-	name: 'npc.skullyQuest.name',
+	name: 'npc.skully.name',
 	place: PlaceEnum.CIMETIERE,
-	cond: parseCondition(`scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.SKULLY})+equip(ppoiv)`),
+	cond: parseCondition(pepperStep + '+!life(10-)+!fx(skull)+!mission(skuend)'),
 	pnj: {
 		image: false,
 		gfx: 'skully',
@@ -379,9 +383,7 @@ export const starquestBaoBobDialog: DialogDefinition = {
 	id: 'starquest_bao_bob',
 	name: 'npc.baobobQuest.name',
 	place: PlaceEnum.BAO_BOB,
-	cond: parseCondition(
-		`scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.BAO_BOB})+(admin()|hour(5)|hour(6)|hour(7))`
-	),
+	cond: parseCondition(`scenario(${STAR_SCENARIO_KEY},${STAR_SCENARIO_STEPS.BAO_BOB})`),
 	pnj: {
 		image: false,
 		gfx: 'bob',

@@ -5729,7 +5729,7 @@
 					"star3": "Guía del Turista, página 879, apartado b: \"cuando estás pringado hasta el cuello, no hay nada como un buen pastel\". Está claro, ¿no?",
 					"star4": "Cito: \"La llamada al agujero oscuro te servirá\"... ¿¿tienes alguna idea??",
 					"star5": "Dicen que a los huesos viejos les gusta ver un... capsicum.",
-					"star6": "Anexo B de la Guía del Turista: \"Visita al hombre-dios cuando sea mediodía en Pek-1\".",
+					"star6": "Anexo B de la Guía del Turista: «Visita al hombre-dios en su casa a cualquier hora del día o de la noche».",
 					"star7": "¡Solo falta la última estrella! La Guía dice: \"en el país de Saru volverás de entre los muertos sin artificios\".",
 					"end": "Vuestro idioma local es de lo más raro... en todo caso, ¡yo no entiendo nada!"
 				},
@@ -5744,32 +5744,34 @@
 			"name": "Vendedor de Salchichas (búsqueda)",
 			"choice": {
 				"ok": "Escuchar al vendedor",
-				"star": "Recoger la estrella mágica",
+				"star": "Entregar 1 Nube de Hamburguesa por la estrella",
 				"showBurger": "Mostrar la Nube de Hamburguesa (Pluma Sideral)",
 				"burgerHint": "Pluma Sideral · ¿Qué debo equipar?"
 			},
 			"dialog": {
 				"begin": "¡Ohhh, veo que tu Dino lleva una Nube-Hamburguesa! ¿Sabías que es malísima para la salud? ¡¿A menos que quieras que tu Dino se ponga tan gordo como un luchador de Sumo?!",
-				"ok": "¡Quítame esa Hamburguesa horrible y ven mejor a probar mis salchichas! ¡Toma, te regalo por tu fidelidad esta cosa que encontré en el suelo!",
+				"ok": "Te propongo un trato. Dame la Nube de Hamburguesa que lleva tu Dino y te daré esta estrella mágica.",
 				"star": "¡Genial! ¡El vendedor de salchichas te ha confiado una de las siete estrellas mágicas!",
-				"equipHint": "Equipa una Nube de Hamburguesa en este Dino y vuelve a hablar conmigo. ¡Solo necesito verla!"
+				"equipHint": "Equipa una Nube de Hamburguesa en este Dino y vuelve a hablar conmigo para cambiarla por una estrella mágica."
 			}
 		},
 		"skullyQuest": {
 			"name": "Calavery (búsqueda)",
 			"choice": {
 				"ok": "...",
-				"star": "¿Ah?"
+				"showPepper": "Mostrar el Pimiento explosivo (Pluma Sideral)",
+				"star": "Entregar 1 Pimiento explosivo por la estrella"
 			},
 			"dialog": {
 				"begin": "¡¡Oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh!! ¡¡¡Pero qué veo aquí!!! ¡¿No es un magnífico ejemplar de \"Capsicum annuum\"?! Qué color, qué olor, ¡es mag-ní-fi-co!",
-				"ok": "¡Te lo agradezco de verdad! ¡oh, oh, oh! A cambio de regalarme esta visión espléndida, te voy a dar una cosa que encontré buscando un hueso que había perdido. ¡Toma!",
+				"ok": "¡Qué maravilla! Si me das ese Pimiento explosivo, te daré la estrella mágica que encontré mientras buscaba un hueso perdido.",
 				"star": "¡Felicidades! ¡Gracias a Calavery has recuperado la 5.ª estrella mágica! ¡Solo faltan dos!"
 			}
 		},
 		"baobobQuest": {
 			"name": "Don Bao Bob",
 			"choice": {
+				"askStar": "Preguntar por la sexta estrella mágica",
 				"ok": "Busco...",
 				"star": "???"
 			},

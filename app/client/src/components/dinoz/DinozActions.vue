@@ -314,6 +314,7 @@
 </template>
 
 <script lang="ts">
+import { sceneLanguage } from '../../fight/sceneLanguage.js';
 import { Action, type ActionFiche } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
@@ -837,7 +838,7 @@ export default defineComponent({
 				case Action.DUNGEON_ENTER:
 					try {
 						const session = await MtDungeonService.startDungeon(this.dinozId);
-						const introduction = await MtDungeonService.getIntroduction(this.dinozId, this.$i18n.locale.toLowerCase());
+						const introduction = await MtDungeonService.getIntroduction(this.dinozId, sceneLanguage(this.$i18n.locale));
 						if (introduction.dungeonId !== session.mapId.split('_')[0])
 							throw new Error(this.$t('dungeon.entryTextUnavailable'));
 						await this.refreshDinoz();

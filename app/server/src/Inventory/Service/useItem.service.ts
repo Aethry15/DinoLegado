@@ -111,6 +111,7 @@ export async function useItemUnlocked(
 	const effects: ItemFeedBack[] = [];
 	let createdDinoz: UseItemResult['createdDinoz'];
 	let shouldRefreshTutorial = false;
+	let itemConsumed = false;
 	switch (item.effect?.category) {
 		case ItemEffect.ACTION: {
 			await assertNoActiveMtDungeon(authed.id, [dinozId]);
@@ -120,31 +121,36 @@ export async function useItemUnlocked(
 		}
 		case ItemEffect.HEAL: {
 			const initialLife = dinoz.life;
-			await updateDinoz(dinoz.id, heal(dinoz, item.effect.value * (dinoz.user.cooker ? 1.1 : 1)));
-			const refreshed = await getDinozFicheItemRequest(dinozId);
-			const newLife = refreshed?.life ?? initialLife;
-			const lifeHealed = Math.max(0, newLife - initialLife);
+			const healed = heal(dinoz, item.effect.value * (dinoz.user.cooker ? 1.1 : 1));
+			const lifeHealed = Math.max(0, healed.life - initialLife);
 			effects.push({ category: ItemEffect.HEAL, value: lifeHealed });
 			if (
 				item.itemId === Item.MEAT_PIE &&
 				dinoz.placeId === PlaceEnum.MARAIS_COLLANT &&
 				SWAMP_FLOODED_DAYS.includes(dayOfWeek)
 			) {
-				const progressed = await prisma.$transaction(tx =>
-					advanceStarScenarioWithRewardTx(tx, {
-						userId: dinoz.user!.id,
+				const progressed = await prisma.$transaction(async tx => {
+					const used = await tx.userItems.updateMany({
+						where: { userId: authed.id, itemId, quantity: { gt: 0 } },
+						data: { quantity: { decrement: 1 } }
+					});
+					if (used.count !== 1) throw new ExpectedError('notEnoughItems');
+					await tx.userItems.deleteMany({ where: { userId: authed.id, itemId, quantity: 0 } });
+					await updateDinoz(dinoz.id, healed, tx);
+					await incrementUserStat(StatTracking.HEAL_PV, authed.id, lifeHealed, tx);
+					await incrementUserStat(StatTracking.ITEM_USED, authed.id, 1, tx);
+					return advanceStarScenarioWithRewardTx(tx, {
+						userId: authed.id,
 						expectedProgression: STAR_SCENARIO_STEPS.MEAT_PIE,
 						nextProgression: STAR_SCENARIO_STEPS.DIG
-					})
-				);
-				if (progressed) {
-					effects.push({
-						category: ItemEffect.QUEST,
-						value: 'scenarios.star.texts.eatStarFound'
 					});
-				}
+				});
+				itemConsumed = true;
+				if (progressed) effects.push({ category: ItemEffect.QUEST, value: 'scenarios.star.texts.eatStarFound' });
+			} else {
+				await updateDinoz(dinoz.id, healed);
+				await incrementUserStat(StatTracking.HEAL_PV, authed.id, lifeHealed);
 			}
-			await incrementUserStat(StatTracking.HEAL_PV, dinoz.user.id, lifeHealed);
 			shouldRefreshTutorial = lifeHealed > 0;
 			break;
 		}
@@ -220,10 +226,10 @@ export async function useItemUnlocked(
 			throw new ExpectedError('Unsupported item effect', { statusCode: 400 });
 	}
 	// Boxes are already consumed within their reward transaction.
-	if (item.effect?.category !== ItemEffect.SPECIAL || item.effect.value !== 'box') {
+	if (!itemConsumed && (item.effect?.category !== ItemEffect.SPECIAL || item.effect.value !== 'box')) {
 		await removeItem(dinoz.user.id, itemData.itemId, 1);
 	}
-	await incrementUserStat(StatTracking.ITEM_USED, dinoz.user.id, 1);
+	if (!itemConsumed) await incrementUserStat(StatTracking.ITEM_USED, dinoz.user.id, 1);
 	/*
 	 * Un soin effectif peut valider l'objectif "burger".
 	 *

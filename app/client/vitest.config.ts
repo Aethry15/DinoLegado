@@ -1,8 +1,9 @@
+import { animationLocales } from './animationLocales.ts';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-	plugins: [vue()],
+	plugins: [animationLocales(), vue()],
 	test: {
 		environment: 'jsdom',
 		include: ['test/unit/**/*.test.ts'],

@@ -20,7 +20,7 @@ export const STAR_SCENARIO_STEPS = {
 	// Équiper le Petit Poivre au Cimetière.
 	SKULLY: 5,
 	// Cinquième étoile récupérée.
-	// Parler à Bao Bob entre 5h et 7h.
+	// Parler à Bao Bob à toute heure.
 	BAO_BOB: 6,
 	// Sixième étoile récupérée.
 	// Mourir dans la Jungle Sauvage puis ressusciter naturellement.

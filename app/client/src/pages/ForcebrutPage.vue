@@ -78,7 +78,6 @@ import { sessionStore } from '../store/sessionStore';
 import { userStore } from '../store/userStore';
 import { errorHandler } from '../utils/errorHandler';
 import { resolveFightingPlace, transpileFight } from '../fight/transpileFight';
-import { localStore } from '../store/localStore';
 import { getForcebrutTournamentName } from '../constants/forcebrutName';
 
 export default defineComponent({
@@ -100,8 +99,7 @@ export default defineComponent({
 			fight: undefined as any,
 			fightTransformed: undefined as preFightLoader | undefined,
 			fightEnded: false,
-			launchingFight: false,
-			lang: (localStore().getLanguage ?? 'fr').toLowerCase()
+			launchingFight: false
 		};
 	},
 	computed: {
@@ -146,7 +144,6 @@ export default defineComponent({
 				this.fightTransformed = {
 					...resolveFightingPlace(PlaceEnum.FORCEBRUT),
 					history: transformedFight.filter(Boolean),
-					lang: this.lang,
 					statusReward: this.fight.statusReward
 				};
 			} catch (e) {

@@ -14,6 +14,7 @@
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { GroundEnum } from '@dinorpg/core/models/enums/GroundEnum.js';
 import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.js';
+import { replayTextKey } from './sceneLanguage.js';
 import type { FightText } from '@dinorpg/core/models/fight/fightDialog.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import type { FighterRecap, PublicFightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
@@ -399,7 +400,7 @@ function pushFightText(history: transpiled[], fightText: FightText | undefined, 
 	if (!fightText) {
 		return;
 	}
-	const message = t(legacyKabukiText.get(fightText.text) ?? fightText.text);
+	const message = t(legacyKabukiText.get(fightText.text) ?? replayTextKey(fightText.text));
 	if (fightText.type === 'talk') {
 		history.push({
 			action: DinoAction.TALK,

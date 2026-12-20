@@ -87,7 +87,31 @@ export class MtDungeonArchive {
 		const language = normalizeMtDungeonLanguage(inputLanguage);
 		const canonical = this.definition(id);
 		if (language === 'fr') return { definition: canonical, languageUsed: 'fr' };
-		const translation = this.definitions(language).find(d => d.id === id);
+		let translation = this.definitions(language).find(d => d.id === id);
+		// Original archives: ES contains English lab text, DE omits the lab entirely.
+		if (id === 'labo' && (language === 'es' || language === 'de')) {
+			const es = language === 'es';
+			const messages = es
+				? ['En un pequeño cofre encuentras 5 pociones de la Bruja Lola.', '¡Cinco panes calientes! Están algo duros, pero te darán fuerzas para seguir... o eso esperas.']
+				: ['In einer kleinen Truhe findest du 5 Tränke von Frau Irma.', 'Fünf warme Brote! Etwas hart sind sie schon, aber für die Reise reichen sie hoffentlich noch.'];
+			translation = {
+				...canonical,
+				name: es ? 'Laboratorio submarino' : 'Unterwasserlabor',
+				enter: { ...canonical.enter, text: es
+					? 'El laboratorio está lleno de materia oscura. Por aquí merodean monstruos poderosos. ¡Buena suerte!'
+					: 'Das Labor ist voller dunkler Materie. Mächtige Monster streifen hier umher. Viel Glück!' },
+				exit: { ...canonical.exit, text: es
+					? 'Has llegado a las profundidades del laboratorio submarino. ¡Qué suerte! Hay un ascensor que te llevará a la superficie.'
+					: 'Du bist tief ins Unterwasserlabor vorgedrungen. Wie praktisch! Ein Aufzug bringt dich zurück an die Oberfläche.' },
+				stages: canonical.stages.map(stage => ({
+					...stage,
+					scenarios: stage.scenarios.map((event, i) => ({ ...event, text: messages[i] ?? event.text }))
+				}))
+			};
+		}
+		if (id === 'katak' && language === 'es' && translation) {
+			translation = { ...translation, exit: { ...translation.exit, text: translation.exit.text.replaceAll('Katatumbas', 'Katakumbas') } };
+		}
 		return localizeMtDungeonDefinition(canonical, translation, language);
 	}
 

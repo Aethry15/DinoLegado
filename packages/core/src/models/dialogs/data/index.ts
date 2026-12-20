@@ -80,11 +80,9 @@ import { shamanMouDialog } from './shamanMou.dialog.js';
 import { mouldeurDialog, skullyEndDialog, skullyIntroDialog, skullyMissionsDialog } from './skully.dialog.js';
 import { speleleologueDialog, speleleologueIceDialog } from './spelele.dialog.js';
 import {
-	starquestBaoBobDialog,
 	starquestFinalDialog,
 	starquestIntroDialog,
 	starquestMegawolfHintDialog,
-	starquestMerguezSellerDialog,
 	starquestProgressHintDialog,
 	starquestSkullyDialog
 } from './starQuest.dialog.js';
@@ -169,7 +167,6 @@ export const dialogDefinitions = [
 	hydargolDialog,
 	archisageDialog,
 	baoBobDialog,
-	starquestBaoBobDialog,
 	baoFanDialog,
 	// Quête Kabuki — Aura
 	igorKabukiAuraDialog,
@@ -180,7 +177,6 @@ export const dialogDefinitions = [
 	// GTC
 	strangePterozDialog,
 	merguezSellerDialog,
-	starquestMerguezSellerDialog,
 	shamanMouDialog,
 	strangeRangerIntroDialog,
 	strangeRangerTechDialog,

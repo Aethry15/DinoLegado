@@ -2,7 +2,10 @@ import { PlaceEnum } from '../../enums/PlaceEnum.js';
 import { MAGNETITE_SCENARIO_KEY, MagnetiteProgression } from '../../scenarios/data/magnetiteScenario.js';
 import { parseCondition } from '../../utils/conditions/parseConditions.js';
 import { defineDialog } from '../defineDialog.js';
+import { starquestBaoBobDialog } from './starQuest.dialog.js';
 
+const star = starquestBaoBobDialog.phases;
+const starReady = starquestBaoBobDialog.cond;
 const condition = (value: string) => parseCondition(value);
 
 export const baoBobDialog = defineDialog({
@@ -18,10 +21,13 @@ export const baoBobDialog = defineDialog({
 		background: '1'
 	},
 	phases: {
+		askStar: { ...star.begin, id: 'askStar', next: ['starOk'] },
+		starOk: { ...star.ok, id: 'starOk', next: ['takeStar'] },
+		takeStar: { ...star.star, id: 'takeStar' },
 		begin: {
 			id: 'begin',
 			text: 'npc.baoBob.dialog.begin',
-			next: ['question', 'nothing']
+			next: ['askStar', 'question', 'nothing']
 		},
 		question: {
 			id: 'question',
@@ -113,6 +119,9 @@ export const baoBobDialog = defineDialog({
 		}
 	},
 	links: {
+		askStar: { id: 'askStar', text: 'npc.baobobQuest.choice.askStar', cond: starReady },
+		starOk: { id: 'starOk', text: 'npc.baobobQuest.choice.ok', cond: starReady },
+		takeStar: { id: 'takeStar', text: 'npc.baobobQuest.choice.star', cond: starReady },
 		question: {
 			id: 'question',
 			text: 'npc.baoBob.choice.question'
