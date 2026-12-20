@@ -9114,6 +9114,280 @@
 				"lichen": "Burn Lichen",
 				"captainShort": "Captain"
 			}
+		},
+		"alzaim": {
+			"papyStart": {
+				"dialog": {
+					"hello": "Du kommst genau zum richtigen Zeitpunk! Ich brauche jemanden, der stark genug ist und eine Aufgabe für mich erledigen kann. Was meinst du, kannst Du mir helfen?",
+					"accept": "Tja, ich habe schon seit einigen Jahren Probleme mit meinem Gedächtnis. Ich habe standig ein komisches Gefühl, als ob ich etwas wichtiges verloren habe... verstehst du was ich meine?",
+					"more1": "Ich habe vor langer Zeit etwas in den Magnetischen Steppen verloren. Denkst du, dass du es für mich finden könntest?",
+					"more2": "Danke mein Freund, ich wusste, dass ich mich auf dich verlassen kann! Ich werde hier auf dich warten.\n\nNächster Schritt: Grabe mit einer Schaufel bei den Pylônes de Magnétite in der Magnetsteppe.",
+					"refuse3": "Ok, ich verstehe. Komm zurück, wenn du für diese Reise bereit bist.",
+					"quit": "Alles klar. Ciao..."
+				},
+				"choice": {
+					"hello": "Hallo!",
+					"accept": "Ja klar, worum geht es?",
+					"refuse": "Nein, leider fühle ich mich jetzt nicht besonders gut.",
+					"more1": "Einigermaßen, vielleicht kann ich dir helfen?",
+					"refuse2": "Verdammt, ich habe es total vergessen, ich habe einen äußerst wichtigen Termin bei meinem Frisör. Ciao.....",
+					"more2": "Natürlich!",
+					"refuse3": "Ich bin mir nicht sicher, es ist ziemlich weit entfernt."
+				}
+			},
+			"guide": {
+				"dialog": {
+					"p13": "Du suchst nach etwas in den Magnetischen Steppen, was vor 10 Jahren verloren ging? Mal schauen.. Da es sich um eine lange Zeit handelt, hat der Sand sicherlich schon alles bedeckt. Du wirst etwas zum Graben brauchen, um das verlorene Ding rauszuholen.\n\nNächster Schritt: Grabe mit einer Schaufel bei den Pylônes de Magnétite."
+				},
+				"choice": {
+					"p13": "Frag wie man den verlorenen Gegenstand in den Magnetische Steppen finden kann."
+				}
+			},
+			"papyPhoto": {
+				"dialog": {
+					"accept": "Mmmm, das ist ein schönes Foto, ist das dein Vater?",
+					"more1": "Oh mein Gott!? Du hast recht! Oh wie schön und jung ich damals doch war. Aber das ist nicht, was mich bedrückt. Ich habe schon immer diese Angewohnheit, alle meine Erinnerungen wegzusperren. Es muss dafür eine Erklärung geben.",
+					"more2": "Danke dir. Ich werde mein Gedächtniss auffrischen, indem ich einen Spaziergang an den Stränden der Atlantische Inseln mache, aber zu erst ruhe mache ich ein kleines Nickerchen.\n\nNächster Schritt: Im Marais Collant scheint jemand Hilfe zu brauchen."
+				},
+				"choice": {
+					"accept": "...... (Ihm das zerrissene Foto zeigen)",
+					"more1": "Was?!? Nein, das bist du!",
+					"more2": "Vielleicht solltest du dich ausruhen?"
+				}
+			},
+			"tiredMan": {
+				"dialog": {
+					"begin": "......(puff)....(puff)...Ent....ent .... entschuldige mich...Es tut mir..... leid, dass ich dich.... bei deinem Abenteuer störe... (puff)...(puff)... ..................",
+					"breath": "Ich habe mich mehrere Jahren in Kreisen bewegt. Ich bin erschöpft, ich kann kein Schritt mehr machen. Ich möchte gerne zurück nach Dinoville, aber ich bin zu schwach, um die Reise fortzusetzen. Kannst du mir helfen? Ich brauche nur etwas zum Trinken...",
+					"help": "Das wäre wirklich nett von dir. Obwohl, falls es dir keine Umstände macht, einen schönen Wein aus Dinoville wäre das Beste um mich wieder aufzufrischen, aber ich weiß nicht wo es welchen gibt...",
+					"end": "Du stellst dich der neuen Aufgabe des müden Mannes.\n\nNächster Schritt: Suche den Wine Merchant auf der Dinoplaza.",
+					"quit": "Waaaaaaaaaaaaa, ich werde alleine sterben! Waaaaaaaaaaaaa, was habe ich getan um das verdient zu haben?"
+				},
+				"choice": {
+					"breath": "Du wartest bis er zu Atem kommt.",
+					"help": "Klar, würde dir Wasser genügen?",
+					"not": "Mach es selbst. Ich habe keine Zeit für dich, ich muss mich um meine eigene Sachen kümmern.",
+					"end": "Ok, wenn du es nicht kannst, werde ich es für dich tun..."
+				}
+			},
+			"wineSeller": {
+				"dialog": {
+					"begin": "Guten Tag junger Dinozmeister! Erlaube mir unsere besten Weine zu präsentieren. Der Pompelope 142 ist sehr saftig, L'extremitédeau 144 ist sehr selten. Du solltest ein Paar Flaschen kaufen, bevor die Weinsammler meinen ganzen Vorrat aufkaufen.",
+					"vente": "Was? Der Dinoville Wein?! Wie ich sehe bist du kein Amateur, nicht jedem gefallen all diese subtilen Arome dieses schrecklichen... ähm *räusper* ähm.. fruchtvollen Weines... Glück für dich, ich habe noch ein paar Flaschen übrig...",
+					"stock": "Du kannst sie sehen? Ach.. na gut..... Die Wahrheit ist, dass der Wein wie Essig schmeckt. Die Winzer haben zu nahe an der Großen Dauerhitze gearbeitet und so die ganzen Trauben verdorben. Wie auch immer, er schmeckt sehr lecker wenn man ihn zu Goblinwürsten serviert!",
+					"merci": "Keine Sorge, nimm ihn dir einfach. Es wird mir möglicherweise dabei helfen meinen Vorrat zu verkaufen, wenn andere Leute dich mit dem Wein sehen!",
+					"quit": "Du erhältst eine Flasche Dinoville Wein.\n\nNächster Schritt: Bring den Wein zum Müder Mann, der sich jetzt bei den Chutes Mutantes ausruht."
+				},
+				"choice": {
+					"vente": "Eigentlich suche ich einen feinen Wein von Dinoville...",
+					"stock": "Noch ein Paar? Da sind hunderte von Flaschen hinter dir!",
+					"merci": "Echt? Das klingt perfekt! Was schulde ich dir?",
+					"quit": "Ok... aber du hast noch immer einen weiten Weg vor dir!"
+				}
+			},
+			"tiredManFalls": {
+				"dialog": {
+					"begin": ".....Gluck, gluck, gluck, aaaaaahhhhhh.... vielen Dank. Seitdem ich den Wein das erste Mal probiert habe, wollte ich nichts anderes mehr trinken! Um ehrlich zu sein, ich bin gerade auch ziemlich hungrig. Ich habe seit Tagen nichts gegessen...",
+					"aide": "Danke! Ja...... Goblinwürste! Ich esse die schon seitdem ich ein Kind war, aber ich weiß nicht mehr wo ich danach suchen soll. Ich gebe es zu, ich habe ein ziemlich verschwommenes Gedächtnis...",
+					"where": "Darum heiße ich Al Zaimeur! Du kannst mich Al nennen.",
+					"end": "Du begibst dich auf deine neueste Mission.\n\nNächster Schritt: Frag den Vendeur de Merguez in den Ruines Ashpouk nach verbrannten Würstchen."
+				},
+				"choice": {
+					"aide": "Brauchst du erneut meine Hilfe? Wenn ich dir jetzt nochmal helfe wird es das letzte... was soll's. Schwebt dir irgendetwas spezielles vor?",
+					"where": "Mach dir nichts drauß. Ich weiß wo ich welche finde...",
+					"end": "Was ein lustiger Name... Ich hole dann mal die Würstchen. Wir sehen uns später!"
+				}
+			},
+			"merguez": {
+				"dialog": {
+					"crame": "VERBRANNTE WAS??? Willst du mir etwa sagen, dass ich nicht weiß wie ich meine Würstchen zu braten habe? Pass auf was du sagst oder ich jage dich bis nach Nimbao!",
+					"quoi": "ICH BRATE MEINE WÜRSTCHEN IMMER PERFEKT!!!!!!",
+					"rate": "............Warte! Bleib hier!",
+					"uh": "(flüsternd) Hier, nimm welche, da sind einige Verbrannte ganz hinten..........",
+					"recuperation": "Psssssst, sei leise oder ich lasse dich auch mal anbrennen!",
+					"end": "Du machst dich auf den Weg. Al wird die verbrannte Goblinwurst \"genießen\"...\n\nNächster Schritt: Bring das Würstchen zu Al Zaimeur bei den Chutes Mutantes."
+				},
+				"choice": {
+					"crame": "Du hast nicht zufällig verbrannte Goblinwürste, oder?",
+					"quoi": "Tut mir ja leid, aber ich mag verbrannte Goblinwürste!",
+					"rate": "Ok, sorry, dann geh ich und hol sie mir woanders...",
+					"uh": "..................?",
+					"recuperation": "Aha! Also gibst du zu, dass du manchmal deine Würstchen anbrennen lässt!",
+					"end": "Ok, ok, ich geh dann, danke nochmal!"
+				}
+			},
+			"falls": {
+				"dialog": {
+					"begin": "....krach.... knack knack... mmmhh... das war fantastisch, danke, du bist mein Retter... Ich denke ich wäre tot wenn du nicht gewesen wärst!",
+					"ravie": "Du bist sehr nett, möchtest du meine Lebensgeschichte hören?",
+					"vie": "Keine Sorge, die ist nicht lang, da ich mich ja an kaum etwas erinnere... Ich habe AMNESIE! ...........glaubst du mir das?",
+					"pouf": "Ich kann mich an nichts erinnern, ich grübele seit Jahren wer ich sein könnte...",
+					"poiss": "Hmm.. jetzt wo du es erwähnst, angeblich kann der Salzheimon helfen Gedächtnisverlust zu heilen. Zusammen mit ein wenig Lavasalz, mhhh... das schmeckt so gut!",
+					"end": "Erneut begibst du dich auf eine Mission für Al... du bist ein wenig zu nett!\n\nNächster Schritt: Frag Jové Bozé im Predigerhafen nach Salzheimon."
+				},
+				"choice": {
+					"ravie": "Nicht der Rede wert...",
+					"vie": "......öööhm klar....",
+					"pouf": "........Ja sicher!",
+					"poiss": "Vielleicht kann ich ja helfen?",
+					"end": "Warte hier, ich werde die Sachen für dich holen."
+				}
+			},
+			"joveboze": {
+				"dialog": {
+					"begin": "Was ein toller Fisch, er hat sein Verfallsdatum noch nicht einmal erreicht!",
+					"poiss": "Salzheimon? Hm, das ist ein sehr seltener Fisch...................... Aber es scheint dein Glückstag zu sein. Ich habe zur Zeit einige im Sortiment. Ursprünglich sind sie von den Mutierenden Sturzfluten. Offenbar leben sie im Dunkeln und zeigen sich nur zum essen! Hier, nimm diesen Fisch, aber mach ihn vor dem Essen warm, sonst bekommst du Magenprobleme!",
+					"end": "Du begibst dich wieder auf den Weg. Denk daran was Jove Boze gesagt hat: Du musst den Fisch vor dem Essen erhitzen!\n\nNächster Schritt: Grabe mit einer Schaufel in Fosselave nach Lavasalz und bring den Fisch dann zu Al Zaimeur im Marais Collant."
+				},
+				"choice": {
+					"poiss": "Hast du Salzheimon im Sortiment?",
+					"end": "Vielen Dank!"
+				}
+			},
+			"swamp": {
+				"dialog": {
+					"begin": "schmatz, schmatz, rülps.... aaaahhhhh, das hat so gut geschmeckt, erst recht durch den Salz! Er fügt das gewisse etwas hinzu!",
+					"plat": "Öhh.......ja........ natürlich ist es ein Heilmittel. Ich spüre richtig wie mein Gehirn anfängt zu arbeiten! Ich glaube, ich erinnere mich an einen Unfall welcher zu meinem Gedächtnisverlust geführt hat. Vielleicht könntest du das für mich überprüfen...... Außerdem wüsste ich gerne warum mich ständig ein Papagaragak verfolgt!",
+					"end": "Wieder einmal übernimmt dich deine Freundlichkeit. Aber irgendein Geheimnis scheint dieser Wicht hinter sich zu verbergen...\n\nNächster Schritt: Frag Professeur Eugène nach dem Unfallarchiv."
+				},
+				"choice": {
+					"plat": "Bitte?! Ich dachte, dass wäre ein Heilmittel? Es ist also nur dein Lieblingsessen???",
+					"end": "Mal schauen was ich tun kann..."
+				}
+			},
+			"professor": {
+				"dialog": {
+					"demarch": "Unfallakten? Wo denkst du sollten wir so etwas aufbewahren?",
+					"arch": "Mit all den Dinozmeistern und ihren Dinoz brauchen wir nicht auch noch Unfälle an der Universität! Und außerdem haben wir gar nicht genug Platz umd so etwas in unserem Archiv zu führen. Meinst du wirklich wir sind dazu verpflichtet ein Archiv dafür zu führen?",
+					"stock": "Ich habe keine Ahnung... Vielleicht können dir die älteren Leute aus der Umgebung mehr helfen als ich es kann...",
+					"idee": "Naja, es gibt zwei mögliche Theorien. Entweder hat er ein Korgonensteak an seinem Bein, was nebenbei eine alte Trainingsmethode für Dinoz ist...",
+					"champ": "Es könnte sein, dass dieses Monster von den Magnetischen Steppen kommt. Das würde bedeuten, dass sein inneres magnetisches Feld beschädigt wurde...",
+					"soit": "Monster aus den Magnetischen Steppen benutzen diese innere magnetische Felder, um ihre Lage zu bestimmen. Außerdem benutzen sie diese um essen zu finden und... um zu brüten!",
+					"vite": "Ok ich überlasse es dir, ich muss noch diese Couscousische Gleichung lösen Ich habe eine Wette mit meinen Kollegen. Die denken, dass die eine klassische Bozz Methode benutzen können um diese Gleichung zu lösen, was ich natürlich lächerlich finde. Ich bin mir sicher, dass die Tria-Landerer Transformation viel besser ist. Du fragst warum? Nun es ist ja offensichtlich, schau die Koeffizienten...",
+					"end": "Du brichst auf, die Stimme des Professors wird leiser und leiser.\n\nNächster Schritt: Frag Papy Joe nach dem Archiv."
+				},
+				"choice": {
+					"demarch": "Frage nach dem Zugriff auf die Unfallakten.",
+					"arch": ".......",
+					"stock": "Okay! Wüsstest du wo es so etwas geben könnte?",
+					"idee": "Und was ist mit dem Papagaragak?",
+					"champ": "......oder?",
+					"soit": "Was meinst du damit?",
+					"vite": "Ah..... Okay ....dann beeile ich mich besser!",
+					"end": "Renn so schnell wie du kannst!"
+				}
+			},
+			"papyArchives": {
+				"dialog": {
+					"recher": "Du suchst nach alten Dokumenten? Hast du daran gedacht, die Archive der Dino-Tageszeitung durchzublättern? Es ist die lokale Zeitung von Dinoville.",
+					"paper": "Warte, ich glaube ich habe alte Kopien hier. Als ich jung war habe ich angefangen sie wegen Nono, der Witze der Dinoz, zu sammeln. Die Witze waren sehr populär damals. Ich kann mich sogar an ein Paar erinnern. Warte mal... Wie war das noch gleich..",
+					"joke": "Ok, du hast recht, wir sprechen später darüber. Komm her und hilf mir diese alte Kopien auszusortieren, vielleicht finden wir etwas, was du brauchst.",
+					"end": "Du hilfst Papy Joe die Kopien von alten Ausgaben der Dino-Tageszeitung durchzusuchen. Wer weiß wie lange es dauern wird...\n\nNächster Schritt: Papy Joe braucht etwa 2 Stunden, um die Zeitungen durchzusehen. Sprich wieder mit ihm, wenn die Zeit um ist."
+				},
+				"choice": {
+					"recher": "Ihn fragen, wo man die Archive finden kann.",
+					"paper": "Eh, nein..",
+					"joke": "Hm hm.....",
+					"end": "Ok, ich komme!"
+				}
+			},
+			"papyWait": {
+				"dialog": {
+					"alors": "Es tut mir leid, aber es sieht so aus, als ob da nichts nützliches für dich wäre. Die guten Neuigkeiten sind, dass ich es geschafft habe meine alte Witze zu finden. Ich kann es kaum erwarten die alle wieder zu lesen...",
+					"paper": "Du verlässt Papy Joe Haus verärgert und mürrisch. Wer könnte noch etwas über Dinoville wissen?\n\nNächster Schritt: Vielleicht erinnert sich Skully auf dem Cimetière du Crépuscule an etwas. Um mit ihm zu sprechen, brauchst du Souvenir de Skully."
+				},
+				"choice": {
+					"alors": "Hast du irgendwas gefunden?",
+					"paper": "........................"
+				}
+			},
+			"skully": {
+				"dialog": {
+					"accidents": "Oooooohhhhh! Ein Unfall, der einen Gedächtnisverlust verursachen kann? Ja. Das passiert manchmal während der Schlachten, aber ich erinnere mich auch an die Zeit, als der Kraftgleichgewichtszustand des Magnetischen Feldes in den Magnetischen Steppen gestört wurde, was zu einer Reihe von Unfällen geführt hat.",
+					"triste": "Ja, Ich erinnere mich sogar an einen Jungen, der dabei... verschwand. ... wie traurig!",
+					"dispa": "Jaa, das passierte vor mehreren Jahren. (Sie kratzt ihren Kopf...entschuldigung, ihren Schädel!) Warte. Ich denke, er könnte dein Überlebender sein! Das ist die einzig logische Erklärung.",
+					"end": "Skully bietet ihre knochige Hand an, aber Du drehst dich schnell um und verschwindest..\n\nNächster Schritt: Erzähl Al Zaimeur bei den Chutes Mutantes alles."
+				},
+				"choice": {
+					"accidents": "Über den Unfall nachfragen.",
+					"triste": "Wirklich?",
+					"dispa": "Ein Junge ist... verschwunden?",
+					"end": "Das passt zu dem, was der Professor gesagt hat. Ich gehe und sage es Al, danke!"
+				}
+			},
+			"tornPhoto": {
+				"dialog": {
+					"begin": "Hast du etwas entdeckt?",
+					"blabla": "Also sind die magnetischen Wellen der Grund von meinem Unglück? Danke vielmals, den Rest erledige ich alleine. Leider habe ich nur dieses Foto, welches ich dir als Danke anbieten kann.",
+					"end": "Al hat dir ein Teil von einem zerissenem Foto gegeben,. Du erkennst sofort das Foto.\n\nNächster Schritt: Zeig Papy Joe das Foto."
+				},
+				"choice": {
+					"blabla": "Ihm alles erzählen...",
+					"end": "Vielen Dank."
+				}
+			},
+			"papySon": {
+				"dialog": {
+					"photo": "Hallo junger Dinozmeister.. Bist du gekommen um meine Witze zu hören?",
+					"paper": "Ah! Nettes Foto, aber du sollst wirklich besser auf deine Sachen aufpassen. Ist das deine Mutter?",
+					"autre": "Mmmmm.... eigentlich, erinnert es mich an etwas. Warte! Ja das ist es!.. Nein! Das kann nicht sein!",
+					"suite": "(Er setzt seine Brille auf) Das ist die andere Hälfte von dem Foto, das du mir gegeben hast!",
+					"suite2": "Oh! Jetzt erinnere ich mich.. das bin ich und. mein.. mein Sohn! Oh nein! Wie könnte ich ihn nur über all diese Jahre vergessen!",
+					"suite3": "Ja, Al ist mein Sohn. Vor mehreren Jahren haben wir einen Unfall in der Näheder Pylonen in den Magnetischen Steppen gehabt. Seitdem habe ich Gedächtnisprobleme, immer wenn ich mich an mein Leben vor dem Unfall zu erinnern versuche. Aber sobald ich all diese alten Zeitungen wieder gelesen habe und dieses altes Familienfoto angeschaut habe, sind die Erinnerungen plötzlich züruck. Hast du gesagt, dass du ihn gefunden hast?",
+					"suite4": "Ja, danke. Ich kann es kaum erwarten, ihn wieder zu sehen! Ich hoffe er ist nicht sehr böse auf mich. Es ist schon fast 10 Jahren vergangen, seit ich ihn letztes Mal gesehen habe.\n\nNächster Schritt: Suche Al Zaimeur im Marais Collant. Mach dich auf einen Kampf gefasst!"
+				},
+				"choice": {
+					"photo": "Hallo!",
+					"paper": ".......Ihm das Foto vorzeigen.",
+					"rien": "....... Es erinnert dich an niemanden?",
+					"suite": "Schau genau hin!!",
+					"suite2": "....... (ENDLICH!)......",
+					"suite3": "Dein Sohn?",
+					"suite4": "Glücklicherweise, ja. Er ist in Ordnung. Ich gehe und hole ihn."
+				}
+			},
+			"fight": {
+				"dialog": {
+					"begin": "Hilfe! Hier ist ein Papagaragak! Ich bin aufs Klo gegangen und es hat ein magnetisches Feld generiert, welches das Monster herbeigerufen hat! Bitte rette mich vor diesem Ungeheuer!",
+					"suite": "Der Papagaragak steigt aus dem Sumpfboden. Er versteckt sich unter den Seerosenblättern. Du kannst den Kampf nicht vermeiden!",
+					"fight": "Du hast den Papagaragak besiegt. Jetzt musst du nur noch den Vater und den Sohn wiedervereinen.\n\nNächster Schritt: Geh mit Al Zaimeur zurück zu Papy Joe."
+				},
+				"choice": {
+					"suite": "Du kannst dich auf mich verlassen!",
+					"fight": "Kampf!"
+				}
+			},
+			"papyReward": {
+				"dialog": {
+					"heureux": "Toll! Danke sehr fürs Zurückbringen meines Sohnes. Ich hoffe, er ist nicht sehr böse auf mich, da ich mich alle diese Jahre nicht an ihn erinnert habe... Wir haben viel zu Besprechen, ich denke er wird eine Weile bei mir bleiben.",
+					"fiston": "Es wird schwer alles nachzuholen, wass wir verpasst haben, während mein Gedächtnis nicht in Ordnung war, aber wir werden unseres Bestes tun. Vielen Dank für deine Hilfe! Apropos, könntest du mir vielleicht ein Paar Goblinwürste holen? Das war nur ein Scherz. Du hast genug für uns getan. Zögere nicht zurückzukommen und mich zu besuchen!",
+					"cadeau": "Bitte, nimm diese 6 Taktickets als ein Zeichen meiner Dankbarkeit. Du kannst sie benutzen, um in meinem Garten zu graben. Es sieht so aus, als ob mein Großvater dort einen Schatz versteckt hat. Ja ich weiß, komisch oder? Manche verstecken ihre wertvolle Sachen im Tresor oder unter der Matratze, aber er hat es im Garten vergraben.",
+					"joie": "Papy Joe hat dir 6 Taktickets gegeben. Du kannst sie benutzen, um in seinem Garten nach dem verstecktem Schatz zu suchen.",
+					"end": "Gern geschehen, aber freu nicht zu früh. Zwei Generationen meiner Familie haben lebenslang den ganzen Garten durchgesucht, aber nichts gefunden!",
+					"end2": "Es sieht so aus, als ob die beiden glücklich sind. Du brichst auf, um andere Abenteuer zu erleben.\n\nNächster Schritt: Benutze die Taque-Tickets, um im Garten von Papy Joe zu graben. In einer seiner Ecken ist ein Mahamuti-Ei versteckt."
+				},
+				"choice": {
+					"heureux": "Wie gehts euch?",
+					"fiston": "(fortsetzen)",
+					"cadeau": "Sicherlich mache ich das!",
+					"joie": "Cool! Danke für die Tickets.",
+					"end": "(fortsetzen)",
+					"end2": "Ich hoffe, dass ich mehr Glück haben werde!"
+				}
+			},
+			"papyTooEarly": {
+				"dialog": {
+					"wait": "Geduld, junger Freund! Ich sehe die alten Zeitungen noch durch, und es sind ganze Stapel. Komm später wieder: Ich brauche etwa 2 Stunden."
+				},
+				"choice": {
+					"wait": "Und, was ist mit den alten Zeitungen?"
+				}
+			},
+			"names": {
+				"tiredMan": "Müder Mann",
+				"wineSeller": "Wine Merchant",
+				"al": "Al Zaimeur"
+			}
 		}
 	},
 	"missions": {
@@ -11707,6 +11981,13 @@
 		},
 		"king": {
 			"name": "The King's Missions"
+		},
+		"alzaim": {
+			"name": "Die Mahamuti-Quest",
+			"texts": {
+				"dig_photo": "Unter dem Sand findest du die Hälfte eines alten, zerrissenen Fotos. Darauf ist ein junger Mann zu sehen, der Papy Joe sehr ähnlich sieht... Bring es ihm.",
+				"dig_salt": "In der abgekühlten Lava sammelst du eine Handvoll Lavasalz. Perfekt, um den Fisch zu braten! Bring ihn zu Al Zaimeur im Marais Collant."
+			}
 		}
 	},
 	"reportModal": {

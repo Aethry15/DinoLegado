@@ -78,7 +78,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'invoc',
 				'gulom',
 				'roi',
-				'mine'
+				'mine',
+				'alzaim'
 			]
 		},
 		general: {
@@ -123,7 +124,8 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'invoc',
 				'gulom',
 				'roi',
-				'mine'
+				'mine',
+				'alzaim'
 			]
 		},
 		general: {

@@ -9374,6 +9374,280 @@
 				"lichen": "Lichen",
 				"captainShort": "Capitaine"
 			}
+		},
+		"alzaim": {
+			"papyStart": {
+				"dialog": {
+					"hello": "Tu tombes bien, j'aurai besoin d'un jeune en pleine force de l'âge pour m'aider. Tu as une minute ?",
+					"accept": "Et bien vois-tu, je rencontre des problèmes de mémoire depuis quelques années. J'ai une impression très étrange qui revient de plus en plus souvent, tu sais... comme si j'avais oublié quelque chose d'important... je sais pas si tu vois ce que je veux dire.",
+					"more1": "Pourrais-tu te rendre dans les Steppes Magnétiques pour y chercher quelque chose, un objet que j'aurais pu perdre là-bas par exemple ?",
+					"more2": "Merci mon petit. Je savais qu'on pouvait faire confiance aux jeunes de nos jours ! Je t'attend ici.\n\nProchaine étape : Creuse avec une pelle aux Pylônes de Magnétite, dans les Steppes Magnétiques.",
+					"refuse3": "Ok je comprends... reviens me voir si jamais tu pense aller y faire un tour plus tard.",
+					"quit": "Bon ben salut...."
+				},
+				"choice": {
+					"hello": "Tiens au fait....",
+					"accept": "Oui bien entendu, de quoi s'agit'il ?",
+					"refuse": "Non merci, je suis pas en grande forme...",
+					"more1": "Plus ou moins, je peux peut être vous aider ?",
+					"refuse2": "Oh, j'avais oublié, j'ai un rendez-vous chez le coiffeur. Bye.",
+					"more2": "Avec plaisir",
+					"refuse3": "C'est à dire, ça fait un peu loin là..."
+				}
+			},
+			"guide": {
+				"dialog": {
+					"p13": "Tu dois trouver un objet perdu depuis près de 10 ans aux Steppes Magnétiques ? Voyons voir ... comme cela fait longtemps, le sable a dû tout recouvrir et tu auras surement besoin d'un outil solide...\n\nProchaine étape : Creuse avec une pelle aux Pylônes de Magnétite."
+				},
+				"choice": {
+					"p13": "Demander comment trouver un objet perdu dans les steppes."
+				}
+			},
+			"papyPhoto": {
+				"dialog": {
+					"accept": "Hum, c'est une jolie photo.... C'est ton père ?",
+					"more1": "Oh par la barbe de Mère Lain... tu as raison. Aahhh j'étais jeune et beau à l'époque. Mais ce n'était pas ça, j'ai toujours cette drôle de sensation de souvenir enfoui en moi. Il doit forcément y avoir une raison...",
+					"more2": "Oui, je te remercie mon petit, j'irai faire un tour sur les plages des Iles Atlantéinées pour me rafraîchir la mémoire, mais maintenant, je vais aller dormir un peu...\n\nProchaine étape : Quelqu'un semble avoir besoin d'aide au Marais Collant."
+				},
+				"choice": {
+					"accept": "...... (Lui montrer la photo déchirée)",
+					"more1": "..... Heu non, c'est vous !",
+					"more2": "Vous devriez peut être vous reposer ?"
+				}
+			},
+			"tiredMan": {
+				"dialog": {
+					"begin": "......(souffle)....(souffle)...ha....excusez .... excusez moi...désolé .....de vous déranger ....dans votre aventure... (souffle)...(souffle)... ..................",
+					"breath": "Ca fait des années que je tourne en rond, Je suis exténué, je ne peux plus faire un pas, j'aimerais rejoindre Dinoville, mais je suis trop faible pour continuer mon voyage... Pourriez vous me donner un petit coup de main ? il faudrait juste me rapporter de quoi boire quelque chose...",
+					"help": "Ce serait tellement aimable à vous, cela dit, si je pouvais abuser un petit peu plus de votre temps, un grand cru classé Dinoville serait l'idéal pour me requinquer, je ne sais plus où en trouver par contre...",
+					"end": "Vous vous éloignez en quête du service qu'il vous a demandé.\n\nProchaine étape : Va voir le Vendeur de vin sur la Dinoplaza.",
+					"quit": "Ouin, je vais mourir isolé dans mon coin complétement seul, ouin, qu'est ce que j'ai fait pour mériter ça!"
+				},
+				"choice": {
+					"breath": "Le laisser reprendre son souffle.",
+					"help": "Bien sur, si je vous apporte de l'eau ça ira ?",
+					"not": "Débrouillez vous tous seul, je n'ai pas le temps de m'occuper de vous, j'ai une mission à finir moi !",
+					"end": "Bon, s'il ne vous faut que ça, je peux faire un effort..."
+				}
+			},
+			"wineSeller": {
+				"dialog": {
+					"begin": "Bonjour à vous amateur de bonnes choses ! Laissez moi vous guider parmi notre sélection des meilleurs crus, le pompelope 142 est succulent, le extremitédeau 144 devient rare, Il faut absolument se le procurer avant que je ... enfin qu'un connaisseur de goût prenne tout le stock !",
+					"vente": "COMMENT ? Le Grand Cru Dinoville ! Je vois que vous n'êtes pas n'importe qui, tout le monde n'arrive pas forcément à reconnaître toutes les subtilités de ce mélange de saveurs... Vous avez de la chance, il me reste quelques bouteilles...",
+					"stock": "Ah ? vous avez vu, hum bon d'accord, pour tout vous dire, il a un goût de vinaigre... il paraît que les viticulteurs se trouvent tout près du mont tout chaud, du coup, toutes leurs récoltes tournent. Cela dit sur un plat typique de là-bas, comme des merguez, c'est très goûtu !",
+					"merci": "Bof, allez-y prenez le, vous n'avez qu'à faire de la pub pour cette bouteille, j'arriverai peut être à écouler mon stock !",
+					"quit": "Vous obtenez une bouteille Dinoville grand cru (non) classé.\n\nProchaine étape : Apporte le vin à l'Homme fatigué, qui se repose maintenant aux Chutes Mutantes."
+				},
+				"choice": {
+					"vente": "en fait je suis à la recherche d'une bouteille de Dinoville...",
+					"stock": "Quelques ? je vois une centaine de bouteilles derrière vous !!!",
+					"merci": "Merci beaucoup, combien je vous dois ?",
+					"quit": "D'accord... mais c'est pas gagné !"
+				}
+			},
+			"tiredManFalls": {
+				"dialog": {
+					"begin": ".....Glou glou glou, haaaaa.... merci beaucoup, impossible de boire autre chose, une fois qu'on y a gouté..! Mais j'avoue que j'ai très faim aussi, je n'ai rien avalé depuis des jours...",
+					"aide": "Merci énormement, c'est vrai, il y a un plat qui me ferait plaisir, des merguez cramées, comme dans mon enfance, je ne sais plus où on en trouve, j'avoue que ma mémoire est un peu floue...",
+					"where": "Au fait, je m'appelle Al zaimeur !",
+					"end": "Vous vous éloignez en quête du service qu'il vous a demandé.\n\nProchaine étape : Demande des merguez cramées au Vendeur de Merguez, aux Ruines Ashpouk."
+				},
+				"choice": {
+					"aide": "Vous avez encore besoin de moi ? Bon mais ce sera la dernière fois alors... j'imagine qu'il y a un plat que vous préférez...?",
+					"where": "Ne vous inquiétez pas, je sais où trouver ça...",
+					"end": "Drôle de nom...enfin je vais vous chercher ça ! A plus tard !"
+				}
+			},
+			"merguez": {
+				"dialog": {
+					"crame": "COMMENT CA CRAME ? tu sous-entends que je ne sais pas faire cuire mes merguez ? Je vais te botter l'arrière-train moi !",
+					"quoi": "SACHE QUE JE NE RATE JAMAIS LA CUISSON DE MES MERGUEZ.....",
+					"rate": "............Attends, t'en vas pas comme ça.............",
+					"uh": "(chuchotte) Tiens tu peux te servir là derrière, y'en a plein..........",
+					"recuperation": "CHuuuuuuteuuuuh, sinon je te crame avec !",
+					"end": "Vous vous éloignez en emportant une merguez cramée prête à être \"dégustée\"...\n\nProchaine étape : Apporte la merguez à Al zaimeur, aux Chutes Mutantes."
+				},
+				"choice": {
+					"crame": "Et parmi vos merguez, vous en auriez pas quelque-unes qui auraient cramé?",
+					"quoi": "HA, excusez moi, mais j'aime les merguez cramées moi...",
+					"rate": "ha bon, alors pardon, je vais aller chercher ailleurs...",
+					"uh": "..................?",
+					"recuperation": "ha donc vous admettez en avoir raté !",
+					"end": "D'accord, d'accord, je m'en vais, merci encore !"
+				}
+			},
+			"falls": {
+				"dialog": {
+					"begin": "....crunch.... crack... mmm... C'était fameux, merci beaucoup, vous êtes mon sauveur... Grâce à vous, je ne suis plus à l'article de la mort...",
+					"ravie": "en fait, vous êtes tellement sympa, ça vous dérangerait d'écouter ma vie ?",
+					"vie": "en fait ce n'est pas vraiment long, vu que je ne me souviens de pas grand chose... Je suis AMNESIQUE ! ........... comment......... vous vous en doutiez ?",
+					"pouf": "oui, mais là, je ne me souviens de rien, ça fait des années que je cherche à savoir qui je suis...",
+					"poiss": "Il parait que le poisson esdérame a des facultés curatives, .... accompagné de sel de lave, ça .... hum.... décuple ses effets !",
+					"end": "Une fois de plus, vous vous éloignez avec une tâche à accomplir...vous êtes du genre serviable vous, non ?\n\nProchaine étape : Demande du poisson esdérame à Jovébozé, au Port de Prêche."
+				},
+				"choice": {
+					"ravie": "ravi de vous avoir aidé...",
+					"vie": "........",
+					"pouf": "........pas du tout !",
+					"poiss": "Qu'est ce que je pourrai bien faire pour vous aider dans ce cas ?",
+					"end": "Ok, attendez moi là, je vais vous chercher ça !"
+				}
+			},
+			"joveboze": {
+				"dialog": {
+					"begin": "l'est bo l'poiscaille, passepérim !",
+					"poiss": "esdérame, dis ? Crévindiou, pas fretin ct bête là ! chance va, j'en ai max, zont montés chutmut, pondent dan l'noir i paré, i remont pour s'faire graillou ! cado, vlà un mork, mais vaut plus le graillou cho, mal au bide sinon !",
+					"end": "Vous vous éloignez avec un poisson esdérame dans votre sac, visiblement il faut le faire cuire avant de le consommer...\n\nProchaine étape : Creuse avec une pelle à Fosselave pour trouver du sel de lave, puis apporte le poisson à Al zaimeur, au Marais Collant."
+				},
+				"choice": {
+					"poiss": "Aurais-tu du poisson esdérame ?",
+					"end": "Ben, merci !"
+				}
+			},
+			"swamp": {
+				"dialog": {
+					"begin": "Miam, miam, crunch, slurp, burp.... haa ça fait du bien, surtout ce sel, c'est vraiment le petit plus pour ravir mes papilles !",
+					"plat": "Euh, si évidemment, je sens déjà que mon cerveau est en ébullition ! Je crois me souvenir d'un accident qui m'aurait fait perdre la mémoire, peut-être pourriez-vous en apprendre d'avantage en cherchant des archives... D'ailleurs j'aimerais savoir pourquoi j'ai perdu la mémoire et pourquoi depuis, un rapacarapace fait une fixette sur moi !",
+					"end": "Encore une fois votre bonté vous perdra... Mais ce pauvre hère semble cacher un bien mystérieux secret...\n\nProchaine étape : Interroge le Professeur Eugène sur les archives des accidents, à l'Université."
+				},
+				"choice": {
+					"plat": "Comment ? C'était juste votre plat favori ? ce n'est pas du tout curatif ?",
+					"end": "Je vais voir ce que je peux faire..."
+				}
+			},
+			"professor": {
+				"dialog": {
+					"demarch": "Des archives d'accidents ? Mais où voulez vous que l'on stocke tout ça ?",
+					"arch": "M'enfin vous imaginez bien qu'avec tous ces maitres dinoz et tous ces monstres dans les parages, les accidents c'est pas ce qui manque ! Non, nous n'avons vraiment pas la place pour stocker tout ceci. Et puis de toute façon vous croyez franchement que c'est le rôle d'une université ??",
+					"stock": "Je n'en ai aucune idée... Les anciens de Dinoville vous aideront plus que moi sur le sujet...",
+					"idee": "J'ai deux théories à ce sujet. Soit il porte un steak de Gorgon attaché à la cuisse comme faisaient certains maitres dinoz à l'époque pour entrainer leurs élèves....",
+					"champ": "Il serait possible que ce soit un monstre des steppes magnétiques qui aurait son champ intrinsèque perturbé...",
+					"soit": "En fait, les monstres des steppes magnétiques se servent justement de ces champs de courant pour s'orienter. Et notament pour trouver de la nourriture ou ........ se reproduire !",
+					"vite": "Bon je vous laisse, j'ai une équation Couscouzienne à résoudre. Oui un petit pari avec mes collègues ! Eux ils pensent pouvoir résoudre ça avec la méthode de Goss classique, c'est ridicule, moi je suis sûr que l'approche diophantienne est plus adaptée parce que....",
+					"end": "Vous vous éloignez rapidement, la voix du professeur se fait lointaine...\n\nProchaine étape : Interroge Papy Joe sur les archives, chez Papy Joe."
+				},
+				"choice": {
+					"demarch": "Demander à accéder aux archives d'accidents.",
+					"arch": ".......",
+					"stock": "Ok ! Mais où je peux trouver ça alors ?",
+					"idee": "Et pour le monstre ?",
+					"champ": "......Soit ?",
+					"soit": "Comment ça ?",
+					"vite": "Ah..... D'accord....il vaut mieux que je me dépêche !",
+					"end": "S'enfuir en courant !!!!"
+				}
+			},
+			"papyArchives": {
+				"dialog": {
+					"recher": "Tu recherches des traces de vieux documents ? As-tu pensé à regarder dans les archives du DailyDino, le journal de DinoVille ?",
+					"paper": "Attends, je pense avoir des vieux numéros ici-même, je les conservais plus jeune pour faire la collection des blagues à Nono le dino, fort populaires à l'époque, je m'en souviens même d'une...",
+					"joke": "Oui tu as raison, on en reparleras plus tard. Voyons, vient m'aider à trier tout ça, on va chercher un évènement qui peut correspondre...",
+					"end": "Vous accompagnez Papy Joe pour l'aider à trier les archives. Dieu sait combien de temps cela va prendre...\n\nProchaine étape : Papy Joe aura besoin d'environ 2 heures pour éplucher les journaux. Reviens lui parler une fois ce temps écoulé."
+				},
+				"choice": {
+					"recher": "Demander où trouver des archives.",
+					"paper": "Euh, non...",
+					"joke": "Hum hum.....",
+					"end": "Ok, je viens vous aider !"
+				}
+			},
+			"papyWait": {
+				"dialog": {
+					"alors": "Je suis désolé, mais il semblerait qu'il n'y ait rien de noté à ce sujet... Le bon côté des choses c'est que j'ai retrouvé toutes mes blagues, je vais pouvoir m'occuper en les relisant...",
+					"paper": "Vous vous éloignez de chez Papy Joe en grommelant... Qui d'autre pourrait en savoir plus à Dinoville ?\n\nProchaine étape : Skully, au Cimetière du Crépuscule, se souviendra peut-être de quelque chose. Il te faut le Souvenir de Skully pour lui parler."
+				},
+				"choice": {
+					"alors": "Alors ces vieux journaux ?",
+					"paper": "........................"
+				}
+			},
+			"skully": {
+				"dialog": {
+					"accidents": "Oh oh oh oh oh oh oh ??!! Un accident qui aurait fait perdre la mémoire à quelqu'un ? Oui cela est déjà arrivé quelques fois lors d'un combat, mais je me souviens aussi d'une période où l'équilibre des steppes magnétiques avait été perturbé et cela avait provoqué une série d'accidents.",
+					"triste": "Oui je me souviens même d'un jeune garçon qui avait ... disparu. ... Quelle tristesse !",
+					"dispa": "Oui, c'était il y a une dizaine d'années je dirai. (Se gratte la tête... enfin le crâne) Mais j'y pense... cela pourrait être ton survivant !! Tout semble correspondre.",
+					"end": "Skully vous fait un mouvement de l'os de la main à mesure que vous vous éloignez...\n\nProchaine étape : Raconte tout à Al zaimeur, aux Chutes Mutantes."
+				},
+				"choice": {
+					"accidents": "Demander à propos d'un accident.",
+					"triste": "Ah ?",
+					"dispa": "Un jeune homme ... disparu ?",
+					"end": "ça coïncide avec les propos du professeur. Je vais prevenir Al ! Merci !"
+				}
+			},
+			"tornPhoto": {
+				"dialog": {
+					"begin": "Alors est-ce que tu as appris des choses ?",
+					"blabla": "Donc ce serait les ondes magnétiques que je dégage qui seraient responsables de ma mésaventure ? Merci à toi, je vais me débrouiller pour le reste, je n'ai que ce bout de photo pour te récompenser de tout ce que tu as fait pour moi malheureusement.",
+					"end": "Al vous a remis un bout de photo déchirée, cette photo vous rappelle quelque chose...\n\nProchaine étape : Montre la photo à Papy Joe, chez Papy Joe."
+				},
+				"choice": {
+					"blabla": "Tout lui raconter..........",
+					"end": "Je la prends avec plaisir."
+				}
+			},
+			"papySon": {
+				"dialog": {
+					"photo": "Bonjour mon ami éleveur de Dinoz...... Tu viens enfin écouter mes blagues?",
+					"paper": "Ah ! Très jolie photo, mais tu devrais prendre plus soin de tes objets ! C'est ta maman ?",
+					"autre": "Hum.... en y regardant de plus près, cela me dit quelque chose en effet... MAIS !!! C'est !!! ........... Ah non c'est pas ça ....",
+					"suite": "(Il remet ses lunettes) Mais !!!! C'est l'autre moitié de la photo que tu m'a ramenée !!",
+					"suite2": "Oh ! Mais je me rappelle maintenant... Il s'agit de moi et de ... mon ... mon fils ! Oh mon Dieu, comme ai-je pu l'oublier durant toutes ces années ... ?",
+					"suite3": "Oui Al est mon fils. Nous avons été victimes d'un accident des années auparavant alors que nous étions en voyage aux steppes près des Pylônes de Magnétite. Depuis cet accident, j'éprouve beaucoup de mal à me souvenir de ma vie d'avant. Mais relire ces vieux journaux, avoir retrouvé cette photo de famille, tout ça vient de faire ressurgir ces souvenirs enfouis ! Et tu l'a retrouvé alors ?",
+					"suite4": "Oh oui, merci mon petit. J'ai vraiment hâte de le retrouver ! J'espère qu'il ne m'en veut pas trop, ça va faire 10 ans quand même...\n\nProchaine étape : Retrouve Al zaimeur au Marais Collant. Prépare-toi à combattre !"
+				},
+				"choice": {
+					"photo": "Bonjour !",
+					"paper": ".......Lui montrer la photo.",
+					"rien": "....... Elle ne vous rappelle rien ?",
+					"suite": "Regardez mieux !!!",
+					"suite2": "(ENFIN)",
+					"suite3": "Votre fils ??",
+					"suite4": "Oui par hasard. Il va bien ! Je vais le chercher si vous voulez !"
+				}
+			},
+			"fight": {
+				"dialog": {
+					"begin": "Au secours, revoilà le Rapacarapace, je suis allé aux toilettes et ça a généré un champ magnétique, qui a de suite alerté le monstre ! S'il te plait, débarrasse moi une bonne fois pour toute de cette sangsue.",
+					"suite": "Le Rapacarapace surgit du fond des marais, caché par un nénuphar. Le combat est inévitable !",
+					"fight": "Tu as réussi à vaincre le Rapacarapace qui terrorisait Al. Vous le mettez au courant de l'incroyable découverte que vous avez faites, et vous lui annoncé que son père l'attend à Dinoville. Il ne vous reste plus qu'à réunir les deux parents !\n\nProchaine étape : Retourne avec Al zaimeur chez Papy Joe."
+				},
+				"choice": {
+					"suite": "Tu peux compter sur moi !",
+					"fight": "Combattre"
+				}
+			},
+			"papyReward": {
+				"dialog": {
+					"heureux": "Merci de m'avoir ramené mon fils, j'espère qu'il ne m'en voudra pas trop de l'avoir oublié durant toutes ces années... Nous avons tant à nous dire, je pense qu'il va rester avec moi quelque temps.",
+					"fiston": "Toutes ces années perdues à retrouver la mémoire vont être difficiles à rattraper, nous allons y remédier tout de suite, merci encore de m'avoir aidé ! Au fait, tu voudrais pas aller me chercher des merguez par hasard ?......... Non, je plaisante, tu en as assez fait pour nous.... enfin....si tu veux revenir me voir, ne te gêne pas !",
+					"cadeau": "Pour te remercier je te donne 6 Tickets Taque, tu peux les utiliser pour creuser dans mon jardin... parait que mon arrière grand-père y cachait plein de choses de valeur. Oui je sais... certains mettent ça dans des coffres ou sous un matelas, lui c'était dans son jardin.",
+					"joie": "Papy Joe vous a remis 6 Tickets taque, ces tickets permettent de creuser dans son jardin à la recherche de trésors enfouis...",
+					"end": "Mais bon, n'aies pas de grands espoir, ça fait déjà deux générations que l'on cherche comme des fous, sans même prendre le temps de se raser la barbe.",
+					"end2": "Les deux parents semblent heureux de s'être retrouvés, vous les laissez entre eux pour partir vers de nouvelles aventures...\n\nProchaine étape : Utilise les tickets Taque pour creuser dans le jardin de Papy Joe. L'un de ses recoins cache un œuf de Mahamuti."
+				},
+				"choice": {
+					"heureux": "Alors ces retrouvailles ?",
+					"fiston": "(continuer)",
+					"cadeau": "Avec plaisir !",
+					"joie": "Cool, merci pour ce cadeau !",
+					"end": "(continuer)",
+					"end2": "Hummm, Ok !"
+				}
+			},
+			"papyTooEarly": {
+				"dialog": {
+					"wait": "Patience, jeune homme ! J'épluche encore les vieux journaux, et il y en a des piles. Reviens dans un moment : il me faut environ 2 heures."
+				},
+				"choice": {
+					"wait": "Alors, ces vieux journaux ?"
+				}
+			},
+			"names": {
+				"tiredMan": "Homme fatigué",
+				"wineSeller": "Vendeur de vin",
+				"al": "Al zaimeur"
+			}
 		}
 	},
 	"missions": {
@@ -11968,6 +12242,13 @@
 		},
 		"king": {
 			"name": "Les missions du Roi"
+		},
+		"alzaim": {
+			"name": "La quête du Mahamuti",
+			"texts": {
+				"dig_photo": "Sous le sable, tu trouves la moitié d'une vieille photo déchirée. On y voit un jeune homme qui ressemble beaucoup à Papy Joe... Apporte-la-lui.",
+				"dig_salt": "Dans la lave refroidie, tu récupères une poignée de sel de lave. Parfait pour cuire le poisson ! Apporte-le à Al zaimeur, au Marais Collant."
+			}
 		}
 	},
 	"reportModal": {

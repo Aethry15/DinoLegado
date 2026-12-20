@@ -3,6 +3,7 @@ import { DigTreasure } from '@dinorpg/core/models/dinoz/digTreasure.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import { ALZAIM_SCENARIO_KEY, ALZAIM_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/alzaimScenario.js';
 import { STAR_SCENARIO_KEY, STAR_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/starScenario.js';
 import { parseCondition } from '@dinorpg/core/models/utils/conditions/parseConditions.js';
 
@@ -18,6 +19,24 @@ const fuegoDig = (id: string, place: PlaceEnum, step: number): DigTreasure => ({
 	cond: c(`scenario(nimba2,${step})`),
 	rewards: [
 		{ type: 'scenario', scenarioKey: 'nimba2', progression: step + 1, messageKey: `scenarios.nimba2.texts.dig_${id}` }
+	]
+});
+
+/**
+ * alzaim paso 1: la foto vieja de Papy José en los Pilares de Magnetita; paso 9: la sal de lava de
+ * Fosalava para cocinar el pescado de Al Zeimuera. Cada excavación avanza un solo paso.
+ */
+const alzaimDig = (id: string, place: PlaceEnum, step: number): DigTreasure => ({
+	id: `alzaim_${id}`,
+	place,
+	cond: c(`scenario(${ALZAIM_SCENARIO_KEY},${step})`),
+	rewards: [
+		{
+			type: 'scenario',
+			scenarioKey: ALZAIM_SCENARIO_KEY,
+			progression: step + 1,
+			messageKey: `scenarios.alzaim.texts.dig_${id}`
+		}
 	]
 });
 
@@ -67,5 +86,10 @@ export const digTreasures: DigTreasure[] = [
 	fuegoDig('sand', PlaceEnum.PORT_DE_PRECHE, 10),
 	fuegoDig('clay', PlaceEnum.CHUTES_MUTANTES, 11),
 	fuegoDig('salt', PlaceEnum.FOSSELAVE, 12),
-	fuegoDig('ice', PlaceEnum.GORGES_PROFONDES, 13)
+	fuegoDig('ice', PlaceEnum.GORGES_PROFONDES, 13),
+	// Búsqueda del Mahamuti (alzaimeur.xml). Van detrás de las de nimba2: si un jugador está a la vez en
+	// el paso 12 de nimba2 y en el 9 de alzaim, la primera pala en Fosalava da la sal de Don Fuego y la
+	// siguiente la de Al Zeimuera; ninguna de las dos búsquedas se salta ni se bloquea.
+	alzaimDig('photo', PlaceEnum.PYLONES_DE_MAGNETITES, ALZAIM_SCENARIO_STEPS.DIG_PHOTO),
+	alzaimDig('salt', PlaceEnum.FOSSELAVE, ALZAIM_SCENARIO_STEPS.DIG_SALT)
 ];

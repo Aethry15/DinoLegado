@@ -9379,6 +9379,280 @@
 				"lichen": "Liquen",
 				"captainShort": "Capitana"
 			}
+		},
+		"alzaim": {
+			"papyStart": {
+				"dialog": {
+					"hello": "Sí, sí... Qué bien verte por aquí. Necesito un joven en plena forma para ayudarme. ¿Tienes un minuto?",
+					"accept": "Verás, hace ya algunos años que tengo problemas de memoria. Tengo una sensación muy extraña que se repite y cada vez más a menudo. Siento que he olvidado algo importante y nunca sé lo que es. ¿Sabes a lo que me refiero?",
+					"more1": "¿Podrías dirigirte a las Estepas Magnéticas para buscarme algo? Por ejemplo, ¿un objeto que habría perdido por allí?",
+					"more2": "Gracias, hijo. ¡Sabía que podría confiar en la juventud de hoy en día! Te espero aquí.\n\nSiguiente paso: Excava con una pala en los Pilares de Magnetita, en las Estepas Magnéticas.",
+					"refuse3": "De acuerdo, te entiendo. Vuelve a verme si cambias de opinión.",
+					"quit": "Bueno entonces... ¡hasta pronto!"
+				},
+				"choice": {
+					"hello": "¿Alguna novedad últimamente?",
+					"accept": "Sí, por supuesto. ¿De qué se trata?",
+					"refuse": "No, gracias. Estoy en baja forma.",
+					"more1": "Sí, más o menos. ¿Y cómo puedo ayudarle?",
+					"refuse2": "¡Ah! Lo olvidaba. Tengo cita en el peluquero. ¡Hasta luego!",
+					"more2": "Por supuesto.",
+					"refuse3": "¿Perdón? Está un poco lejos..."
+				}
+			},
+			"guide": {
+				"dialog": {
+					"p13": "¿Tienes que encontrar un objeto perdido desde hace más de 10 años en las Estepas Magnéticas? Veamos... puesto que hace ya mucho tiempo de eso, la arena habrá recubierto toda la zona y necesitarás una herramienta adecuada para ello.\n\nSiguiente paso: Excava con una pala en los Pilares de Magnetita."
+				},
+				"choice": {
+					"p13": "Preguntar sobre cómo encontrar un objeto perdido en las Estepas."
+				}
+			},
+			"papyPhoto": {
+				"dialog": {
+					"accept": "Mmm. Bonita foto, ¿es tu padre?",
+					"more1": "Oh, por la gloria de la Madre Lain... llevas razón. Aahhh, qué joven y guapo era yo entonces. Siento decirte que no es éste el objeto que busco. Qué extraña es esta sensación de olvido. Debe de haber una razón...",
+					"more2": "Te agradezco el consejo, hijo. Iré a dar un paseo a las playas de las Islas Atlanteidas para refrescarme la memoria. Pero antes iré a echarme un ratito...\n\nSiguiente paso: Alguien parece necesitar ayuda en el Pantano Pegajoso."
+				},
+				"choice": {
+					"accept": "... (Mostrarle la foto desgarrada)",
+					"more1": "... ¡No! ¡Es usted!",
+					"more2": "Quizás le vendría bien un poco de descanso."
+				}
+			},
+			"tiredMan": {
+				"dialog": {
+					"begin": "......(suspiro)....(suspiro)... ah... perdón... perdón... siento... importunar... tu aventura... (suspiro)...(suspiro)... ..................",
+					"breath": "Hace años que estoy dando vueltas sin cesar. Estoy extenuado. Ya no puedo dar un paso más. Me gustaría ir a Dinovilla, pero estoy demasiado cansado para continuar. ¿Podrías echarme una mano? Solo necesito algo para beber...",
+					"help": "Sería muy amable por tu parte si me permitieras abusar un poco más de tu tiempo. Necesitaría un Gran Reserva Dinovilla para animarme. El problema es que ya no sé dónde encontrar uno de estos...",
+					"end": "Te alejas dispuesto a averiguar cómo puedes ayudarle.\n\nSiguiente paso: Busca al Vendedor de vino en la Dinoplaza.",
+					"quit": "Síii, moriré aislado en esta esquina del mundo totalmente solo. ¿Qué he hecho yo para merecer esto?"
+				},
+				"choice": {
+					"breath": "Dejarle recuperar el aliento.",
+					"help": "Sin problema. Aquí tienes agua...",
+					"not": "Arréglatelas tú solo. No tengo tiempo para ocuparme de ti. ¡Tengo una misión que terminar!",
+					"end": "Bueno, si tan sólo se trata de eso, puedo hacer un esfuerzo."
+				}
+			},
+			"wineSeller": {
+				"dialog": {
+					"begin": "Hola, ¡amante de las buenas cosas de la vida! Déjeme guiarle en la selección de nuestros mejores vinos: el pomelo 142 es suculento, ¡y el extremidagua 144 es único! Hay que llevárselos antes de que... en fin, ¡antes de que un buen conocedor se lleve todo!",
+					"vente": "¿CÓMO? ¡¿El Gran Reserva Dinovilla?! Veo que usted no es un cualquiera. No todo el mundo sabe reconocer la sutilidad de esa mezcla de sabores... Tiene suerte. Me quedan varias botellas.",
+					"stock": "¿Ah? Sí, las ha visto, de acuerdo. Pero, a decir verdad, tienen sabor a vinagre. Parece que los viticultores se encuentran cerca de las Fraguas del Gran Señor-Todo-Quema. No obstante, ¡hay que admitir que con unas salchichas este vino resulta muy suculento!",
+					"merci": "Bah, da igual. Llévese una y hágame publicidad. ¡Quizás consiga vacíar el almacén!",
+					"quit": "Obtienes una botella Gran Reserva Dinovilla (sin denominación de origen).\n\nSiguiente paso: Lleva el vino al Hombre cansado, que ahora descansa en las Caídas Mutantes."
+				},
+				"choice": {
+					"vente": "En realidad estoy buscando una botella de Dinovilla...",
+					"stock": "¿Varias? ¡Pero si estoy viendo una centena detrás suya!",
+					"merci": "Muchas gracias. ¿Cuánto le debo?",
+					"quit": "De acuerdo... ¡pero no será fácil!"
+				}
+			},
+			"tiredManFalls": {
+				"dialog": {
+					"begin": "Glu, glu, glu, aaaaah... Muchas gracias. ¡Es imposible beber otra cosa cuando se prueba esto! Debo decir que también tengo mucha hambre. No he comido nada desde hace días...",
+					"aide": "Muchas gracias. Sí, es cierto. Hay un plato que me hace mucha ilusión: salchichas quemadas, como en mi infancia. No sé dónde encontrarlas, mi memoria es muy confusa.",
+					"where": "Por cierto, ¡mi nombre es Al Zeimuera!",
+					"end": "Te marchas para buscar las salchichas.\n\nSiguiente paso: Pide salchichas quemadas al Vendedor de Salchichas, en las Ruinas Ashpuk."
+				},
+				"choice": {
+					"aide": "¿Necesitas mi ayuda de nuevo? De acuerdo, pero que sea la última vez... Me imagino que tienes una preferencia...",
+					"where": "No te preocupes. Sé dónde encontrar eso...",
+					"end": "Qué nombre más simpático... ¡Voy a buscarte las salchichas! ¡Hasta luego!"
+				}
+			},
+			"merguez": {
+				"dialog": {
+					"crame": "¿QUÉ QUIERES DECIR CON SALCHICHAS QUEMADAS? ¿Estás diciendo que no sé cocinar salchichas? ¡Te voy a echar de una patada!",
+					"quoi": "PUES QUE SEPAS QUE NUNCA QUEMO MIS SALCHICHAS...",
+					"rate": "... Espera. No te vayas así...",
+					"uh": "(en susurros) Puedes coger una cuantas ahí detrás. Tengo muchas.",
+					"recuperation": "Ssssss, ¡silencio! ¡Que te quemo junto a las salchichas!",
+					"end": "Te alejas con una salchicha quemada, lista para ser \"degustada\".\n\nSiguiente paso: Lleva la salchicha a Al Zeimuera, en las Caídas Mutantes."
+				},
+				"choice": {
+					"crame": "¿No tendrás algunas salchichas quemadas?",
+					"quoi": "Ah, perdón. Pero es que me gustan las salchichas quemadas.",
+					"rate": "Bueno, bueno. Perdóname, entonces. Iré a buscar a otro lugar.",
+					"uh": "¿...?",
+					"recuperation": "¡Entonces admites que se te han quemado más de una vez!",
+					"end": "De acuerdo, de acuerdo. Tranquilo. Me voy, ¡muchas gracias!"
+				}
+			},
+			"falls": {
+				"dialog": {
+					"begin": "... crunch... crack... mmm... Qué rico. Gracias, me has salvado. He sobrevivido gracias a ti.",
+					"ravie": "Ya que eres tan agradable... ¿te importaría si te contara mi vida?",
+					"vie": "En realidad no hay mucho que contar, puesto que no me acuerdo de gran cosa. ¡Tengo AMNESIA! ... ¿Cómo? ¿Ya lo sabías?",
+					"pouf": "La verdad es que no me acuerdo de nada. Hace años que estoy buscando quién soy.",
+					"poiss": "Parece que el pescado Esderram tiene facultades curativas. ¡Con sal de lava aumenta sus efectos!",
+					"end": "Una vez más, te alejas con una tarea que cumplir. Eres muy servicial, ¿no crees?\n\nSiguiente paso: Pide un pescado Esderram a Jovebozé, en el Puerto de Santa Moría."
+				},
+				"choice": {
+					"ravie": "Ha sido un placer conocerte.",
+					"vie": "Esto...",
+					"pouf": "... no, no, ¡para nada!",
+					"poiss": "¿Y qué puedo hacer yo para ayudarte?",
+					"end": "Vale. Espérame aquí. ¡Te lo voy a buscar!"
+				}
+			},
+			"joveboze": {
+				"dialog": {
+					"begin": "¡Er bonico pes'kaaiiiito, veni veni veni!",
+					"poiss": "¿Esderram, dicessssh? Pouldió, ¡tú sí queeee shakbes, tú! Shuerteeee aaah, tengo un mooontóm. ¡Luranchee la miioche parece, suben pa' dejarse pillarrrg! Caito, caito y reghaallito: akí tie' un trojo. Mejón comelllo caliente, zi no, ¡barriga que duelllle!",
+					"end": "Te alejas con un pescado Esderram en tu mochila. Parece que hay que cocinarlo si se quiere consumir.\n\nSiguiente paso: Excava con una pala en Fosalava para conseguir sal de lava y lleva el pescado a Al Zeimuera, en el Pantano Pegajoso."
+				},
+				"choice": {
+					"poiss": "¿Tienes pescado Esderram?",
+					"end": "¡Gracias!"
+				}
+			},
+			"swamp": {
+				"dialog": {
+					"begin": "Miam, miam, crunch, glup... ah qué bien. Sobre todo con la sal. ¡Es realmente el condimento fundamental para alegrar mis papilas gustativas!",
+					"plat": "Sí, sí. Sí que es curativo. ¡Ya siento mi cerebro en ebullición! Creo recordar un accidente que me hizo perder la memoria. Quizás puedas investigar un poco sobre lo que ocurrió... Me gustaría saber por qué perdí la memoria, y por cierto me gustaría también saber por qué hay un caparrapaz por ahí que siempre me mira mal.",
+					"end": "Parece que una vez más tu bondad te llevará a un callejón sin salida... Pero este curioso tipo parece esconder un gran secreto a fin de cuentas.\n\nSiguiente paso: Pregunta por los archivos de accidentes al Profesor Eugenio, en la Universidad."
+				},
+				"choice": {
+					"plat": "¿Cómo? ¿Tan sólo se trata de tu plato favorito? ¿No era un plato curativo?",
+					"end": "Veré lo que puedo hacer..."
+				}
+			},
+			"professor": {
+				"dialog": {
+					"demarch": "¿Archivos de accidentes? ¿Pero dónde crees que se puede guardar tanta información?",
+					"arch": "Como podrás imaginarte, con todos estos maestros y monstruos alrededor, ¡hay accidentes para todos los gustos! Así que no, no tenemos espacio para archivar esa información aquí. ¿Y qué te hace pensar que la universidad pueda hacer algo así?",
+					"stock": "No tengo ni idea. Quizás los mayores que viven en Dinovilla puedan ayudarte.",
+					"idee": "Tengo dos teorías. O lleva un filete de korgón atado al muslo como hacían algunos maestros para entrenar a sus alumnos...",
+					"champ": "O si no, es posible que sea un monstruo de las Estepas Magnéticas con su campo intrínseco perturbado.",
+					"soit": "En realidad los monstruos de las Estepas Magnéticas utilizan los campos de corriente para orientarse. Especialmente para encontrar comida o... ¡reproducirse!",
+					"vite": "Está bien, ya nos veremos. Tengo una ecuación cuzcusiana que resolver. Je, je. Se trata de una pequeña apuesta con mis coleguillas. Creen que pueden resolverlo con el método de Goss clásico, ¡pero es ridículo! Estoy seguro de que la teoría diofántica está más adaptada por su base...",
+					"end": "Te alejas rápidamente y la voz del profesor desaparece a medida que aumenta la distancia...\n\nSiguiente paso: Pregunta a Papy José por los archivos, en la Casa de Papy José."
+				},
+				"choice": {
+					"demarch": "Solicitar el acceso a los archivos de accidentes.",
+					"arch": "...",
+					"stock": "Está bien. Entonces, ¿dónde puedo encontrar eso?",
+					"idee": "¿Y no sabrás algo sobre el Caparrapaz que ataca a Al Zeimuera?",
+					"champ": "¿O si no?",
+					"soit": "¿Qué quieres decir?",
+					"vite": "Ah... de acuerdo... ¡más vale que me dé prisa!",
+					"end": "¡Salir corriendo!"
+				}
+			},
+			"papyArchives": {
+				"dialog": {
+					"recher": "¿Buscas pistas sobre documentos antiguos? Ajá... ¿Has pensado en mirar en el DailyDino, el periódico de Dinovilla?",
+					"paper": "Espera. Creo tener números viejos aquí mismo. Los conservo desde que era joven para mi colección de chistes de Nono el Dino. Eran muy famosos por aquel entonces. Me acuerdo de uno que cuenta...",
+					"joke": "Sí, tienes razón. Ya hablaremos más tarde de ello. Vamos, ven a ayudarme. Buscaremos algo que pueda corresponderse con lo que buscas.",
+					"end": "Acompañas a Papy Jose a los archivos para ayudarle. Quién sabe cuánto vais a tardar...\n\nSiguiente paso: Papy José tardará unas 2 horas en revisar los periódicos. Vuelve a hablar con él cuando pase ese tiempo."
+				},
+				"choice": {
+					"recher": "Preguntar sobre los archivos.",
+					"paper": "Esto... no.",
+					"joke": "Ejem, ejem...",
+					"end": "Vale, ¡te ayudo!"
+				}
+			},
+			"papyWait": {
+				"dialog": {
+					"alors": "Lo siento, pero me parece que no hay nada sobre un tema parecido. Lo bueno es que he encontrado todos los chistes. ¡Voy a entretenerme ahora releyéndolos!",
+					"paper": "Dejas a Papy Jose con sus cosas... ¿Quién podría saber algo más sobre este tema?\n\nSiguiente paso: Quizá Calavery, en el Cementerio del Crepúsculo, recuerde algo. Para hablar con él necesitas el Recuerdo de Calaveri."
+				},
+				"choice": {
+					"alors": "Bueno, ¿y esos viejos periódicos?",
+					"paper": "..."
+				}
+			},
+			"skully": {
+				"dialog": {
+					"accidents": "¡¡¿¿Oh, oh, oh, oh, oh, oh, oh ??!! ¿Un accidente que hizo perder la memoria a alguien? Sí, alguna que otra vez sí que pasa. En los combates sobre todo. Recuerdo un periodo en el que el equilibrio de las Estepas Magnéticas estuvo perturbado y provocó accidentes.",
+					"triste": "Sí, recuerdo incluso un joven chico que... desapareció... ¡Qué pena!",
+					"dispa": "Sí, hace 10 años, creo (se rasca la cabeza). Pero ahora que lo pienso... ¡¡quizás se trate de quien hablas!! Parece que todo se corresponde.",
+					"end": "Calaveri se despide de ti y te dice adiós con su mano huesuda.\n\nSiguiente paso: Cuéntaselo todo a Al Zeimuera, en las Caídas Mutantes."
+				},
+				"choice": {
+					"accidents": "Hablarle sobre el accidente de Al Zeimuera.",
+					"triste": "¿Ah, sí?",
+					"dispa": "¿Un joven que desapareció?",
+					"end": "Coincide con las pistas del profesor. ¡Voy a informar a Al! ¡Gracias!"
+				}
+			},
+			"tornPhoto": {
+				"dialog": {
+					"begin": "¡Hola! ¿Sabes algo más?",
+					"blabla": "¿Entonces piensas que emito ondas magnéticas y que son ellas el origen de mis desaventuras? Gracias. A partir de ahora me las arreglaré solo. Desafortunadamente no me queda más que esta foto para recompensarte por la ayuda que me has dado.",
+					"end": "Al te da un trozo de la foto desgarrada:. Curiosamente, te suena de algo...\n\nSiguiente paso: Enséñale la foto a Papy José, en la Casa de Papy José."
+				},
+				"choice": {
+					"blabla": "Contarle todo.",
+					"end": "No te preocupes. Me conformo con poco."
+				}
+			},
+			"papySon": {
+				"dialog": {
+					"photo": "Querido joven Maestro de Dinos, ¿al fin vienes a escuchar mis chistes?",
+					"paper": "¡Ah! Qué foto más bonita. Tendrías que prestar más atención a tus objetos... ¿Es tu madre?",
+					"autre": "Hmm... sí que es verdad que mirando más de cerca me recuerda a algo... ¡PERO! Es... Ah, no, no se trata de eso.",
+					"suite": "(Se pone las gafas) ¡Pero! ¡Se trata de la otra mitad de la foto que me trajiste!",
+					"suite2": "Ya me acuerdo. Perdí a mi hijo cuando fuimos de viaje a los Pilares de Magnetita. Desde entonces, nunca más lo vi.",
+					"suite3": "Sí, Al es mi hijo. Fuimos víctimas de un accidente durante un viaje en los Pilares de Magnetita. Desde este accidente no recuerdo nada de mi vida anterior. Pero ahora, al leer estos viejos periódicos y al ver esta foto de familia, todo vuelve a resurgir. ¿Entonces, lo has visto?",
+					"suite4": "¿Sigue con vida y se encuentra en Dinoland? Espero que no me odie... ¡ya han pasado 10 años! ¡Me muero de ganas por verlo de nuevo!\n\nSiguiente paso: Busca a Al Zeimuera en el Pantano Pegajoso. ¡Ve preparado para luchar!"
+				},
+				"choice": {
+					"photo": "¡Tengo noticias interesantes!",
+					"paper": "Enseñarle la foto.",
+					"rien": "¿No te suena de algo esta foto?",
+					"suite": "¡Fíjate mejor!",
+					"suite2": "(¡por fin!)",
+					"suite3": "¿Tu hijo?",
+					"suite4": "Sí, por casualidad. Está bien. Si quiere, voy a buscarlo."
+				}
+			},
+			"fight": {
+				"dialog": {
+					"begin": "¡Socorro! Ahí tienes otra vez el caparrapaz. ¡Fui al baño y eso generó un campo magnético que alertó enseguida al monstruo! Por favor, ¡líbrame de una vez por todas de este horror!",
+					"suite": "El caparrapaz, oculto por un nenúfar, surge del fondo del pantano. ¡El combate es inminente!",
+					"fight": "Has conseguido vencer al caparrapaz que terrorizaba a Al. ¡Ya no tienes más que reunir a la familia!\n\nSiguiente paso: Vuelve con Al Zeimuera a la Casa de Papy José."
+				},
+				"choice": {
+					"suite": "¡Cuenta conmigo!",
+					"fight": "Combatir."
+				}
+			},
+			"papyReward": {
+				"dialog": {
+					"heureux": "¡Gracias por haber encontrado a mi hijo! Espero que a pesar de estos años te acuerdes de mí y me quieras... ¡Tenemos tanto que contarnos! Espero que te quedes algún tiempo conmigo.",
+					"fiston": "Va a ser difícil recuperar tantos años perdidos sin memoria. Vamos a empezar ahora mismo, ¡gracias de nuevo por la ayuda! Por cierto, ¿podrías ir a buscarme unas salchichas? ¡No, es broma! Ya has hecho suficiente por nosotros. Si quieres volver a verme, ¡no dudes en pasarte por aquí!",
+					"cadeau": "Por favor, acepta estos 6 tickets Taque. Úsalos para excavar en mi jardín. Mi tatarabuelo escondía muchas cosas de valor en él. Ji, ji, es verdad. Había quien metía su dinero en cofres o debajo de un colchón. Para mi tatarabuelo su jardín era su banco.",
+					"joie": "Papy Jose te ha dado 6 tickets Taque:. Con estos tickets puedes excavar en su jardín para buscar tesoros escondidos.",
+					"end": "Bueno, bueno. Tampoco te hagas muchas ilusiones. Ya hace dos generaciones que buscamos como locos, sin ni siquiera pararnos a afeitarnos la barba.",
+					"end2": "Los dos parecen muy felices de volverse a encontrar. ¡Les dejas para retomar tu rumbo hacia nuevas aventuras!\n\nSiguiente paso: Usa los tickets Taque para excavar en el jardín de Papy José. Uno de sus rincones esconde un huevo de Mahamuti."
+				},
+				"choice": {
+					"heureux": "(Al Zeimuera se encuentra a tu lado) Presentarle a Al Zeimuera.",
+					"fiston": "(continuar)",
+					"cadeau": "Por supuesto, ¡será un placer!",
+					"joie": "¡Qué bien! ¡Gracias por el regalo!",
+					"end": "(continuar)",
+					"end2": "De acuerdo."
+				}
+			},
+			"papyTooEarly": {
+				"dialog": {
+					"wait": "¡Paciencia, joven! Todavía estoy revisando los periódicos viejos, y hay montones. Vuelve dentro de un rato: necesito unas 2 horas."
+				},
+				"choice": {
+					"wait": "Bueno, ¿y esos viejos periódicos?"
+				}
+			},
+			"names": {
+				"tiredMan": "Hombre cansado",
+				"wineSeller": "Vendedor de vino",
+				"al": "Al Zeimuera"
+			}
 		}
 	},
 	"missions": {
@@ -11973,6 +12247,13 @@
 		},
 		"king": {
 			"name": "Las misiones del Rey"
+		},
+		"alzaim": {
+			"name": "La búsqueda del Mahamuti",
+			"texts": {
+				"dig_photo": "Bajo la arena encuentras la mitad de una foto vieja y desgarrada. En ella aparece un hombre joven que se parece mucho a Papy José... Llévasela.",
+				"dig_salt": "Entre la lava enfriada consigues un puñado de sal de lava. ¡Perfecta para cocinar el pescado! Llévaselo a Al Zeimuera, en el Pantano Pegajoso."
+			}
 		}
 	},
 	"reportModal": {
