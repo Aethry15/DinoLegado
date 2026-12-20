@@ -15,7 +15,7 @@ const cv = document.getElementById('stage'),
 let g = cv.getContext('2d');
 const pi = Math.PI,
 	tau = 2 * pi,
-	{ sin, cos, exp } = Math;
+	{ sin, cos } = Math;
 
 function group(x, y, a, s, draw) {
 	g.save();
@@ -808,10 +808,15 @@ function tail(t, d) {
 	ribbon(-1, 1, plume('#ed7928'), plume('#792c19'));
 	ribbon(0.31, 0.83, plume('#ca511c'));
 }
-function wing(flap, far, d) {
+function wing(flap, far, d, pose) {
 	const f = (flap + 0.7) / 1.7;
-	group(far ? -11 : -21, far ? 0 : 10, (far ? 0.05 : -0.31) + (far ? 0.87 : 1.05) * f - 0.39 * d, far ? 0.8 : 1, () => {
-		g.scale(1 + d * 0.1, 0.86 + 0.15 * sin(pi * f));
+	const fold = pose.fold ?? 0,
+		brace = far ? 0 : (pose.brace ?? 0);
+	const turn = (far ? 0.05 : -0.31) + (far ? 0.87 : 1.05) * f - 0.39 * d;
+	const angle = turn * (1 - fold) + fold * (-0.21 + sin(tau * pose.clock) * 0.01);
+
+	group((far ? -11 : -21) + brace * 16, far ? 0 : 10, angle * (1 - brace) + brace * 2.56, far ? 0.8 : 1, () => {
+		g.scale(1 + d * 0.1 - 0.29 * fold - 0.13 * brace, 0.86 + 0.15 * sin(pi * f) - 0.22 * fold + 0.43 * brace);
 		plumage(
 			'M0 -14 Q-17 -26 -54 -23 Q-75 -23 -91 -32 Q-88 -13 -65 -6 Q-79 -4 -88 -8 Q-77 11 -55 11 L-77 16 Q-62 30 -39 24 L-50 34 Q-23 39 -6 22 Q6 9 0 -14Z',
 			far ? plume('#e98225') : plume('#ffbb42'),
@@ -885,7 +890,16 @@ function face(t, d, blink, attacking) {
 	);
 	ellipse(45, -13, 2.3, 1.4, '#9c5625');
 }
-function picori(t, flap, d, blink, attacking) {
+function picori(t, flap, d, blink, attacking, pose = { clock: t }) {
+	// La cola pivota en la base y descansa detrás del cuerpo al tomar tierra.
+	g.save();
+	const rest = pose.rest ?? 0;
+	if (rest || pose.tailDrop) {
+		g.translate(-30, 26);
+		g.rotate(-0.25 * (pose.tailDrop ?? 0));
+		g.transform(1, -0.16 * rest, 0, 1 - 0.62 * rest, 0, 0);
+		g.translate(30, -26);
+	}
 	if (traits[3] === 1) tail(t, d);
 	else
 		group(-30, 26, 0, 0.585, () => {
@@ -898,18 +912,25 @@ function picori(t, flap, d, blink, attacking) {
 			}
 			variantTail(false, t, d);
 		});
-	wing(flap, true, d);
+	g.restore();
+	wing(flap, true, d, pose);
 	plumage(
 		'M-40 -29Q-77 -5 -62 25L-71 30L-54 35L-57 48L-39 44L-37 56L-23 49Q6 59 23 42L30 43L29 35Q40 27 42 9L36 -15Z',
 		plume('#ffb237'),
 		'M-70 -25 L40 -22 L45 18Q24 19 7 12L14 21Q-9 18 -19 9 Q-12 34 22 41Q-28 68 -69 50Z',
 		plume('#e47721')
 	);
-	group(5, -9, 0.042 * sin((t * tau * 5) / 3 + 0.6) - d * 0.11, 1, () => {
-		g.translate(-5, 9);
-		face(t, d, blink, attacking);
-	});
-	wing(flap, false, d);
+	group(
+		5 + (pose.nod ?? 0),
+		-9 + 7 * rest,
+		(pose.tilt ?? 0) + 0.042 * sin((t * tau * 5) / 3 + 0.6) - d * 0.11,
+		1,
+		() => {
+			g.translate(-5, 9);
+			face(t, d, blink, attacking);
+		}
+	);
+	wing(flap, false, d, pose);
 }
 
 // Simulación local con los Dinos de referencia.
@@ -939,8 +960,7 @@ const originalFrames = actorSet.frames.map(imageFrom),
 const pressed = b => b.getAttribute('aria-pressed') === 'true',
 	flip = b => b.setAttribute('aria-pressed', !pressed(b));
 const scaleFor = max => Math.pow(max / 100, 0.65),
-	base = 0.187,
-	cycleTime = () => 6;
+	base = 0.187;
 let start = 0,
 	last = 0,
 	playing = true,
@@ -957,33 +977,7 @@ const originalModels = actorSet.models,
 function config() {
 	maxlabel.value = maximum.value + ' PV';
 }
-function motion(t, mx) {
-	const s = scaleFor(mx),
-		u = t - 3,
-		homeX = 166,
-		homeY = 211 - 18 * s - 3;
-	const hitX = 318 - 10.5 * s,
-		hitY = 211 - 11 * s;
-	const ff = Math.floor(u * 40 + 0.00001) + 5,
-		attacking = ff >= 0 && ff < 15;
-	const frames = 240,
-		flyT = (((ff - 15 + frames) % frames) / (frames - 15)) * 9 * 26;
-	const k = Math.floor(flyT);
-	const wing = attacking ? strike[ff] : fly[k % 26] + (fly[(k + 1) % 26] - fly[k % 26]) * (flyT - k);
-	const angle = attacking ? (strikeY[ff] + 9) * 0.024 : 0.036 * sin((tau * t * 5) / 3);
-	const end = hitX - [0, 21.9, 21.9, 18.3, 22.5, 15.3, 20.5][traits[2]] * s,
-		dy = hitY - [0, 9.8, 9.8, 10.6, 14, 7.6, 3.4][traits[2]] * s - homeY,
-		dx = end - homeX;
-	const time = Math.hypot(dx, dy) / 236;
-	const step = E(u, -0.125 - time, -0.125) - E(u, 0.28, 0.28 + time);
-	const x = homeX + dx * step + (attacking ? (2.55 - strikeX[ff]) * 0.5 * s : 0);
-	const y =
-		homeY + dy * step + (attacking ? (strikeY[ff] + 9) * 0.35 : 2.7 * sin((tau * t * 5) / 3)) * s - 11 * sin(pi * step);
-	const d = step * (1 - 0.4 * E(u, -0.12, 0.03) + 0.4 * E(u, 0.19, 0.32));
-	const blink = (t * 40 + 30) % 120 < 3 && !attacking && step === 0;
-	return { s, x, y, angle, d, wing, blink, attacking, shadowY: 211, step, hitX, hitY };
-}
-function flash(u, hitX, hitY) {
+function flash(u, hitX, hitY, amount) {
 	if (u < 0 || u > 0.57) return;
 	group(hitX, hitY, 0, 1, () => {
 		for (let j = 0; j < 9; j++) {
@@ -1009,8 +1003,8 @@ function flash(u, hitX, hitY) {
 	g.strokeStyle = '#922e17';
 	g.font = 'bold 13px Arial';
 	g.fillStyle = '#fff9e4';
-	g.strokeText('18', hitX + 6, hitY - 30 - 32 * u);
-	g.fillText('18', hitX + 6, hitY - 30 - 32 * u);
+	g.strokeText(String(amount), hitX + 6, hitY - 30 - 32 * u);
+	g.fillText(String(amount), hitX + 6, hitY - 30 - 32 * u);
 	g.restore();
 }
 function card() {
@@ -1075,8 +1069,9 @@ function paintPicori(m, t) {
 	g.translate(240, 191);
 	g.rotate(m.angle);
 	g.scale(base * actorSet.N, base * actorSet.N);
-	const drawModel = picori;
-	drawModel(t, m.wing, m.d, m.blink, m.attacking);
+	const squash = m.squash ?? 0;
+	g.scale(1 + 0.46 * squash, 1 - squash);
+	picori(m.clock ?? t, m.wing, m.d, m.blink, m.attacking, m);
 	g = main;
 	const f = m.s / actorSet.N;
 	g.drawImage(buffer, m.x - 240 * f, m.y - 191 * f, buffer.width * f, buffer.height * f);
@@ -1088,13 +1083,12 @@ function drawShade(x, y, w, s) {
 	g.drawImage(shade, x - 23.55 * sc, y - 5.9 * sc, 47.1 * sc, 11.8 * sc);
 	g.restore();
 }
-function scene(t) {
-	const u = t - 3,
-		pv = Number(maximum.value),
-		m = motion(t, pv),
+function scene(t, key, progress) {
+	const pv = Number(maximum.value),
+		m = actionPose(key, t, pv, traits[2]),
 		s = m.s;
 	const loc = home.map(([x, y]) => [x, y]);
-	loc[3][0] += u > 0 && u < 0.45 ? 10 * sin((pi * u) / 0.45) * exp(-u * 3) : 0;
+	loc[3][0] += m.enemyPush - 13 * m.enemyStep;
 	g.setTransform(cv.width / 488, 0, 0, cv.width / 488, 0, 0);
 	g.clearRect(0, 0, 488, 300);
 	g.lineJoin = 'round';
@@ -1105,20 +1099,21 @@ function scene(t) {
 	g.rect(34, 0, 420, 300);
 	g.clip();
 	if (pressed(zoom)) {
+		// El encuadre fijo incluye el ápice del vuelo y la caída a 250 PV.
 		g.translate(244, 150);
-		g.scale(1.62, 1.62);
-		g.translate(-243, -186);
+		g.scale(1.35, 1.35);
+		g.translate(-223, -149);
 	}
 	g.fillStyle = '#ffe5bc';
 	g.fillRect(34, 0, 420, 300);
 	g.drawImage(pressed(volcan) ? otherBG : land, 34, -10, 420, 320);
 	for (const [i, model] of originalModels.entries())
 		if (!pressed(zoom) || i === 3) drawShade(loc[i][0], loc[i][1], model.width, s);
-	drawShade(m.x, m.shadowY, 27, s);
+	drawShade(m.x, m.shadowY, 27, s * m.shadow);
 	function fighter(i) {
 		const model = originalModels[i],
 			[x, y] = loc[i],
-			hit = i === 3 && u >= 0 && u < 0.2;
+			hit = i === 3 && m.dealt > 0 && m.impact < 0.2;
 		const frames = hit ? model.hit : model.stand;
 		const [k, dx, dy] = frames[(Math.floor(t * 40 + 0.0001) + i * 7) % frames.length];
 		const frame = originalFrames[k],
@@ -1135,7 +1130,7 @@ function scene(t) {
 		fighter(1);
 		fighter(4);
 	}
-	flash(u, m.hitX, m.hitY);
+	effects(m, t);
 	if (pressed(showNames)) {
 		function label(text, x, y, chosen) {
 			g.save();
@@ -1169,11 +1164,11 @@ function scene(t) {
 	g.fillStyle = '#ffc32a';
 	g.fillRect(55, 4, 293, 9);
 	g.fillStyle = '#fdec58';
-	g.fillRect(55, 5, 292 * (1 - t / cycleTime()), 7);
+	g.fillRect(55, 5, 292 * (1 - progress), 7);
 	g.fillStyle = '#fffab8';
-	g.fillRect(55, 6, 292 * (1 - t / cycleTime()), 3);
-	[0, -1, 1].forEach((num, i) => panel(false, i, 1, num));
-	[2, 3, 4].forEach((num, i) => panel(true, i, u >= 0 && num === 3 ? 1 - 18 / pv : 1, num));
+	g.fillRect(55, 6, 292 * (1 - progress), 3);
+	[0, -1, 1].forEach((num, i) => panel(false, i, num === -1 ? 1 - m.taken / pv : 1, num));
+	[2, 3, 4].forEach((num, i) => panel(true, i, num === 3 ? 1 - m.dealt / pv : 1, num));
 }
 
 function drawSheet(t = 0) {
@@ -1253,7 +1248,7 @@ function groupArena(t) {
 			loc = [119, 173, 109][j],
 			x = side ? 488 - loc : loc,
 			y = [116, 193, 269][j];
-		const a = motion(0.35, +maximum.value);
+		const a = motion(t, +maximum.value);
 		a.x = 0;
 		a.y = y - 18 * s - 3 + 2.7 * s * sin((t * tau * 5) / 3);
 		a.angle = 0.036 * sin((tau * t * 5) / 3);
@@ -1333,6 +1328,8 @@ function gallery() {
 				ellipse(x, 16.65, 1.9, 1.9, '#ffce63');
 			}
 			const a = motion(0.35, 200);
+			// Conserva el fotograma de referencia de la lámina dorada.
+			a.wing = flapAt(0.96);
 			a.x = 0;
 			a.y = -18 * a.s - 3 + 2.7 * a.s * sin((0.35 * tau * 5) / 3);
 			group(W / 2, 433, 0, 1.66, () => {
@@ -1355,15 +1352,18 @@ function gallery() {
 const traitLabels = ['Ojos', 'Cresta', 'Pico', 'Cola'];
 const presets = [],
 	options = [];
-const allButton = $('all');
+const allButton = $('all'),
+	animation = $('animation');
 function mode(team) {
 	allButton.setAttribute('aria-pressed', team);
 	allButton.textContent = team ? 'Volver al combate' : 'Ver los seis';
 	$('mode').textContent = team ? 'Los seis modelos' : 'Combate';
-	for (const ctl of [dojo.parentNode, zoom]) ctl.hidden = team;
+	for (const ctl of [dojo.parentNode, zoom, $('actions')]) ctl.hidden = team;
 }
 allButton.onclick = () => {
 	mode(!pressed(allButton));
+	start = 0;
+	playing = true;
 	refresh();
 };
 function showTraits() {
@@ -1395,15 +1395,25 @@ function drawPresets() {
 	g = original;
 	traits = selection;
 }
+const paletas = { picori: plumages, juego: gamePlumages };
+const lastColors = { picori: plumages[0], juego: gamePlumages[2] };
 function selectPlumage(palette) {
+	const family = gamePlumages.includes(palette) ? 'juego' : 'picori';
+	$('paleta').value = family;
+	if (!paletas[family].includes(activePlumage) || !$('swatches').childElementCount) {
+		showSwatches(paletas[family]);
+	}
+	lastColors[family] = palette;
 	activePlumage = palette;
 	$('plumageName').textContent = palette.name;
 	$('plumageHex').textContent = palette.tones[5].toUpperCase();
-	$('swatches').children[plumages.indexOf(palette)].checked = true;
+	$('swatches').children[paletas[family].indexOf(palette)].checked = true;
 	drawPresets();
 }
-function init() {
-	for (const palette of plumages) {
+function showSwatches(list) {
+	$('swatches').replaceChildren();
+	$('swatches').classList.toggle('classic', list === gamePlumages);
+	for (const palette of list) {
 		const { name, tones } = palette;
 		const swatch = document.createElement('input');
 		swatch.type = 'radio';
@@ -1420,6 +1430,13 @@ function init() {
 		};
 		$('swatches').append(swatch);
 	}
+}
+function init() {
+	for (const a of actions) animation.add(new Option(a.label, a.key));
+	$('paleta').onchange = () => {
+		selectPlumage(lastColors[$('paleta').value]);
+		refresh();
+	};
 	for (let i = 1; i <= 6; i++) {
 		const btn = document.createElement('button'),
 			thumb = document.createElement('canvas');
@@ -1451,7 +1468,8 @@ function init() {
 		options.push(sel);
 	});
 	$('mix').onclick = () => {
-		selectPlumage(plumages[Math.floor(Math.random() * plumages.length)]);
+		const list = paletas[$('paleta').value];
+		selectPlumage(list[Math.floor(Math.random() * list.length)]);
 		traits = traits.map(() => 1 + Math.floor(Math.random() * 6));
 		showTraits();
 	};
@@ -1472,23 +1490,50 @@ function init() {
 	config();
 	showTraits();
 }
+function cycleTime() {
+	if (pressed(allButton)) return 3;
+	return (actions.find(a => a.key === animation.value)?.ms ?? sequenceLength) / 1000;
+}
 function refresh() {
+	const length = Math.round(cycleTime() * 1000);
+	seek.max = length - 1;
+	start = Math.min(start, length - 1);
 	seek.value = start;
 	if (pressed(allButton)) groupArena(start / 1000);
-	else scene(start / 1000);
+	else {
+		const { action, time } = clipAt(animation.value, start);
+		$('current').textContent = action.label;
+		scene(time, action.key, start / length);
+	}
 	drawSheet((start % 3000) / 1000);
-	play.textContent = playing ? 'Pausar' : 'Reproducir';
+	play.textContent = playing ? 'Pausar' : start >= length - 1 ? 'Repetir' : 'Reproducir';
 }
 function frame(ms) {
 	if (playing && ms - last >= 24) {
-		start = (start + Math.min(ms - last, 80) * speed) % 6000;
+		const length = Math.round(cycleTime() * 1000);
+		start += Math.min(ms - last, 80) * speed;
+		if (start >= length - 1 && !pressed(allButton) && ['demo', 'dead'].includes(animation.value)) {
+			start = length - 1;
+			playing = false;
+		} else start %= length;
 		refresh();
 		last = ms;
 	}
 	if (!playing) last = ms;
 	requestAnimationFrame(frame);
 }
+function playAction(key) {
+	mode(false);
+	animation.value = key;
+	start = 0;
+	playing = true;
+	last = performance.now();
+	refresh();
+}
+animation.onchange = () => playAction(animation.value);
+$('repeat').onclick = () => playAction(animation.value);
 play.onclick = () => {
+	if (!playing && start >= Number(seek.max)) start = 0;
 	playing = !playing;
 	refresh();
 };
@@ -1505,12 +1550,7 @@ dojo.onclick = volcan.onclick = e => {
 	for (const b of [volcan, dojo]) b.setAttribute('aria-pressed', e.currentTarget === b);
 	refresh();
 };
-attack.onclick = () => {
-	mode(false);
-	start = 2090;
-	playing = true;
-	refresh();
-};
+attack.onclick = () => playAction('attack');
 slow.onclick = () => {
 	flip(slow);
 	speed = pressed(slow) ? 0.35 : 1;

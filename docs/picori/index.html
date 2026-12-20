@@ -368,6 +368,56 @@
 					margin-right: auto;
 				}
 			}
+			#actions {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+				flex-wrap: wrap;
+				padding: 10px 13px 0;
+			}
+			#actions select {
+				flex: 1 1 140px;
+				min-width: 0;
+			}
+			#current {
+				font-size: 14px;
+				min-width: 122px;
+				text-align: right;
+			}
+			#paleta {
+				width: 100%;
+				font-size: 13px;
+				padding: 5px;
+			}
+			#swatches.classic {
+				grid-template-columns: repeat(13, 1fr);
+			}
+			@media (max-width: 800px) {
+				#swatches.classic {
+					grid-template-columns: repeat(7, 1fr);
+				}
+			}
+			@media (max-width: 580px) {
+				#paleta {
+					width: 135px;
+					margin-right: auto;
+				}
+				#plumageInfo {
+					align-items: center;
+				}
+				#current {
+					text-align: left;
+					min-width: 0;
+				}
+				#plumageName {
+					font-size: 14px;
+				}
+			}
+			@media (max-width: 500px) {
+				#current {
+					width: 100%;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -386,9 +436,12 @@
 			<div id="selector"></div>
 			<div id="plumage">
 				<div id="plumageInfo">
-					<span class="cap" id="plumageLabel">Plumaje</span><span id="plumageName"></span><span id="plumageHex"></span>
+					<select id="paleta" aria-label="Paleta de plumaje">
+						<option value="picori">Picori · 12</option>
+						<option value="juego">DinoLegado · 13</option></select
+					><span id="plumageName"></span><span id="plumageHex"></span>
 				</div>
-				<div id="swatches" role="radiogroup" aria-labelledby="plumageLabel"></div>
+				<div id="swatches" role="radiogroup" aria-label="Plumaje"></div>
 			</div>
 			<div id="panes">
 				<section>
@@ -404,6 +457,12 @@
 						</nav>
 					</div>
 					<canvas width="1220" height="750" id="stage" aria-label="Picori en combate junto a los demás Dinos"></canvas>
+					<div id="actions">
+						<select id="animation" aria-label="Animación">
+							<option value="demo">Secuencia completa</option>
+						</select>
+						<button id="repeat">Reiniciar</button><output id="current"></output>
+					</div>
 					<footer>
 						<button id="play">Pausar</button><button id="attack">Atacar</button
 						><button id="slow" aria-pressed="false">Cámara lenta</button
@@ -418,12 +477,14 @@
 				</section>
 			</div>
 			<p>
-				Elige un modelo o combina sus rasgos. El Picori combate en el centro del equipo izquierdo. Los PV máximos
-				ajustan el tamaño de los seis Dinos en esta simulación.
+				Cambia de paleta para comparar el mismo Picori. Los PV máximos ajustan la escala. El daño de cada escena es
+				ilustrativo. La secuencia se detiene al morir.
 			</p>
 		</main>
 		<script src="./assets/recursos.js"></script>
 		<script src="./plumajes.js"></script>
+		<script src="./animaciones.js"></script>
+		<script src="./efectos.js"></script>
 		<script src="./picori.js"></script>
 	</body>
 </html>
