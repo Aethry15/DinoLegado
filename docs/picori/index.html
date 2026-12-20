@@ -283,6 +283,91 @@
 					gap: 5px;
 				}
 			}
+			#plumage {
+				display: grid;
+				grid-template-columns: 152px 1fr;
+				align-items: center;
+				gap: 12px;
+				margin: 14px 0 0;
+				padding: 10px 12px;
+				background: #1b2a35;
+				border: 1px solid #384850;
+				border-radius: 12px;
+			}
+			#plumageName {
+				font-weight: bold;
+			}
+			#plumageHex {
+				color: #b2c3cc;
+				font:
+					13px Consolas,
+					monospace;
+			}
+			#swatches {
+				display: grid;
+				grid-template-columns: repeat(12, 1fr);
+				gap: 6px;
+			}
+			#swatches input {
+				appearance: none;
+				margin: 0;
+				width: 100%;
+				height: 40px;
+				border-radius: 8px;
+				background: linear-gradient(135deg, var(--highlight) 0 18%, var(--color) 18% 70%, var(--shade) 70%);
+				box-shadow: inset 0 0 0 1px #ffffff2e;
+				display: grid;
+				place-items: center;
+			}
+			#swatches input:hover {
+				outline: 1px solid #ffe3a8;
+				outline-offset: 1px;
+			}
+			#swatches input:checked {
+				outline: 2px solid #ffe3a8;
+				outline-offset: 1px;
+			}
+			#swatches input:checked::after {
+				content: '✓';
+				font: bold 14px Arial;
+				color: white;
+				display: grid;
+				place-items: center;
+				border-radius: 50%;
+				width: 21px;
+				height: 21px;
+				background: #08131dd1;
+			}
+			#swatches input:focus-visible {
+				outline: 2px dashed white;
+				outline-offset: 2px;
+			}
+			#plumageInfo {
+				display: flex;
+				flex-wrap: wrap;
+				column-gap: 8px;
+				row-gap: 3px;
+				align-items: baseline;
+			}
+			#plumageInfo .cap {
+				width: 100%;
+			}
+			@media (max-width: 800px) {
+				#swatches {
+					grid-template-columns: repeat(6, 1fr);
+					gap: 8px;
+				}
+			}
+			@media (max-width: 580px) {
+				#plumage {
+					grid-template-columns: 1fr;
+					padding: 10px;
+				}
+				#plumageInfo .cap {
+					width: auto;
+					margin-right: auto;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -299,6 +384,12 @@
 			</header>
 			<div id="presets" aria-label="Modelos de ejemplo"></div>
 			<div id="selector"></div>
+			<div id="plumage">
+				<div id="plumageInfo">
+					<span class="cap" id="plumageLabel">Plumaje</span><span id="plumageName"></span><span id="plumageHex"></span>
+				</div>
+				<div id="swatches" role="radiogroup" aria-labelledby="plumageLabel"></div>
+			</div>
 			<div id="panes">
 				<section>
 					<div class="bar"><strong>Ficha</strong><button id="save">Guardar PNG</button></div>
@@ -332,6 +423,7 @@
 			</p>
 		</main>
 		<script src="./assets/recursos.js"></script>
+		<script src="./plumajes.js"></script>
 		<script src="./picori.js"></script>
 	</body>
 </html>
