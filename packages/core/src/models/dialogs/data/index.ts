@@ -1,3 +1,4 @@
+import { alzaimDialogs } from './alzaim.dialog.js';
 import { archisageDialog } from './archisage.dialog.js';
 import { atlanteGuardDialog } from './atlanteGuard.dialog.js';
 import { baoBobDialog } from './baoBob.dialog.js';
@@ -221,5 +222,6 @@ export const dialogDefinitions = [
 	// Gulom y el Orbe Oscuro (Mundo Sombra)
 	...gulomDialogs,
 	// Búsqueda del Rey de Dinovilla (king): del Guardia del Rey al castillo
-	...kingDialogs
+	...kingDialogs,
+	...alzaimDialogs
 ];

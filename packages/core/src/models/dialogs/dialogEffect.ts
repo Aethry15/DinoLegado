@@ -14,7 +14,8 @@ export type DialogEffect =
 	| { type: 'scenarioDelta'; scenario: string; delta: number }
 	| { type: 'tutorialEvent'; event: TutorialEvent }
 	| { type: 'tutorialRefresh' }
-	| { type: 'giveItem'; itemId: number; count: number }
+	/** `ignoreLimit`: premio único que se entrega entero aunque supere el límite de la mochila. */
+	| { type: 'giveItem'; itemId: number; count: number; ignoreLimit?: boolean }
 	| { type: 'giveRandomItem'; itemIds: number[] }
 	| { type: 'unlockMission'; mission: string }
 	| { type: 'friend'; monster: string | null }

@@ -714,8 +714,21 @@ async function applyDialogEffect(
 				context.user.items.set(effect.itemId, (context.user.items.get(effect.itemId) ?? 0) + effect.count);
 				return;
 			}
+			// Premios únicos (p. ej. los 6 tickets Taque de la búsqueda del Mahamuti): enteros, sin recortar.
+			if (effect.ignoreLimit) {
+				assertPositiveCount(effect.count, 'Item count');
+				await addItemToInventory(context.user.id, effect.itemId, effect.count, tx);
+				context.user.items.set(effect.itemId, (context.user.items.get(effect.itemId) ?? 0) + effect.count);
+				return;
+			}
 			if (dialogId === 'merguez_seller' && phaseId === 'burgerStar' && effect.itemId === Item.MAGIC_STAR) {
-				await consumeStarOffering(tx, context, STAR_SCENARIO_STEPS.MERGUEZ_SELLER, Item.CLOUD_BURGER, PlaceEnum.RUINES_ASHPOUK);
+				await consumeStarOffering(
+					tx,
+					context,
+					STAR_SCENARIO_STEPS.MERGUEZ_SELLER,
+					Item.CLOUD_BURGER,
+					PlaceEnum.RUINES_ASHPOUK
+				);
 			}
 			if (
 				effect.itemId === Item.MAGIC_STAR &&

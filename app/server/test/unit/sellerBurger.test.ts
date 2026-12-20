@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest';
+
 import { dialogDefinitions } from '../../../../packages/core/src/models/dialogs/data/index.js';
 import { merguezSellerDialog as dialog } from '../../../../packages/core/src/models/dialogs/data/merguezSeller.dialog.js';
 import { applyDialogPhaseEffects } from '../../src/Dialog/Controller/dialog.effects.js';
@@ -24,9 +25,13 @@ function setup(stars = 1) {
 	return { tx, run, context };
 }
 it('registers one seller and leaves his regular options available', () => {
-	expect(dialogDefinitions.filter(d => d.pnj?.gfx === 'merguez' && d.place === dialog.place).map(d => d.id)).toEqual([
-		'merguez_seller'
-	]);
+	// Las conversaciones inyectadas (p. ej. la de la búsqueda del Mahamuti) solo añaden respuestas a la
+	// suya: nunca salen como un vendedor aparte en el lugar.
+	expect(
+		dialogDefinitions
+			.filter(d => d.pnj?.gfx === 'merguez' && d.place === dialog.place && !d.inject?.length)
+			.map(d => d.id)
+	).toEqual(['merguez_seller']);
 	expect(dialogDefinitions.some(d => d.id === 'starquest_merguez_seller')).toBe(false);
 	expect(dialog.phases.begin.next).toEqual(expect.arrayContaining(['showBurger', 'burgerHint', 'ah']));
 });
