@@ -143,4 +143,29 @@ describe('Mission monster spawn restrictions', () => {
 			expect(monsters.some(monster => monster.id === Monster.COQDUR)).toBe(true);
 		});
 	});
+
+	// The Will-o'-the-Wisp only lives in fake2 here; in the original it lives in the whole Dark World too.
+	describe('King of Dinoville - roie (Will-o-the-Wisp)', () => {
+		async function containsWillO(placeId: PlaceEnum, missions: MissionState[] = []): Promise<boolean> {
+			const monsters = await generateMonsterList([{ id: 1, level: 60, placeId, missions }], placeId);
+			return monsters.some(monster => monster.id === Monster.WILL_O);
+		}
+
+		it.each([
+			[1, PlaceEnum.DARK_FAKE_2],
+			[3, PlaceEnum.DARK_FAKE],
+			[5, PlaceEnum.TOUR_SOMBRE],
+			[7, PlaceEnum.PORTAIL]
+		])('forces it at the place of the goal (progression %s)', async (progression, place) => {
+			expect(await containsWillO(place, [createMission('roie', { progression })])).toBe(true);
+		});
+
+		it('does not bring it to a place that is not the one of the current goal', async () => {
+			expect(await containsWillO(PlaceEnum.PORTAIL, [createMission('roie', { progression: 3 })])).toBe(false);
+		});
+
+		it('keeps it out of the other Dark World places without the mission', async () => {
+			expect(await containsWillO(PlaceEnum.PORTAIL)).toBe(false);
+		});
+	});
 });

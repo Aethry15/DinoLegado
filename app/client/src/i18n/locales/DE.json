@@ -4007,7 +4007,9 @@
 			"belius": "Belius",
 			"beliu2": "Belius",
 			"tauru2": "Taurus",
-			"vener4": "Der Ehrwürdige"
+			"vener4": "Der Ehrwürdige",
+			"upgrd": "Turmwächter",
+			"updwn": "Lower Guardian"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -11441,6 +11443,66 @@
 				},
 				"lichen3": {
 					"text": "You have used the last of the red potion, the lichen has been wiped out in this location."
+				}
+			},
+			"roid": {
+				"name": "History of the Dark World",
+				"begin": "The King would love to hear about your adventures in the Dark World, but he doesn't have time to listen to you all day.<br>Could you recount your journey on parchment and accompany it with an ingredient which came straight from the Dark World itslf?",
+				"end": "Congratulations, I see you've got the courage to go back to the Dark World, you're maybe not as much of a lost cause as I thought you were... here is your reward.",
+				"gulom1": {
+					"text": "Hey, how are you, I've not seen you around here for ages...<br>Are you looking for somewhere you can find ingredients?<br>I seem to remember seeing some unusual plants growing on that piece of land just north of here..."
+				},
+				"gulom2": {
+					"text": "It's definitely here, you must be able to find an ingredient around here, and I'll dry it out for you so that you can conserve it with the chronicles of your voyage."
+				},
+				"sprout": {
+					"name": "1 × Pousse sombre geben"
+				},
+				"gulom3": {
+					"text": "Voila, the dark cutting is sufficiently dry to resist the sunlight, you'll be able to show it to the King without worrying that it's going to spontaneously evaporate."
+				}
+			},
+			"roie": {
+				"name": "History of the Dark World 2",
+				"begin": "His Majesty would like to visit the Dark World, but his safety is the prime concern.<br>He's heard about a will-o-the-wisp that dinoz masters have seen over there, and he can't concentrate on the affairs of the Kingdom until he's seen it.<br>Could you temporarily secure the Dark World to make it safe for the King to visit?",
+				"end": "OK, the Dark World should be a lot safer for a while now. Here is your reward.",
+				"kill": {
+					"feufol": "Feu-Folle"
+				}
+			},
+			"roif": {
+				"name": "Visit to the Dark World",
+				"begin": "The King is determined to visit the Dark World to evaluate the menace posed to the citizens of Dinoville.<br>Could you escort him there and ensure his safe return? Obviously I'll stay by your side for the duration of the trip.",
+				"end": "Finally... back in the castle. I was really worried, but I must admit that you have earned my trust. Here is your reward.",
+				"king1": {
+					"text": "Oh, Oh, Oh, it's really pretty dark over here, let's have a closer look..."
+				},
+				"king2": {
+					"text": "Oh, Oh, Oh, you'd think we were at Bao's place at night..."
+				},
+				"king3": {
+					"text": "Oh, Oh, Oh, brrr, these tortured souls are frightful, is there no way to save them..."
+				},
+				"king4": {
+					"text": "Oh, Oh, Oh, wow - there are those will-o-the-wisp things we spoke about..."
+				},
+				"king5": {
+					"text": "What is this dark tower that stands where the sticky swamp should be?"
+				},
+				"king6": {
+					"text": "Interesting... Shall we go up?"
+				},
+				"king7": {
+					"text": "Have you never been up this high before?<br>This tower must get higher and higher by absorbing the darkness which surrounds it...<br>Watch out, I see something not good!"
+				},
+				"kill": {
+					"garouz": "Garouzore",
+					"piraos": "Pirhan-os",
+					"amanpe": "Amenpenne",
+					"feufol": "Feu-Folle",
+					"towgrd": "Gardien de la Tour",
+					"upgrd": "Turmwächter",
+					"updwn": "Lower Guardian"
 				}
 			}
 		}

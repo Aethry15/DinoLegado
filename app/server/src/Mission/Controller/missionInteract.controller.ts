@@ -283,6 +283,15 @@ function advanceMissionStateOnce(currentMission: ActiveMissionState, dinozId: nu
 	return prisma.$transaction(tx => advanceMissionStateOnceTx(tx, currentMission, dinozId));
 }
 
+/**
+ * Advances the mission after a won mission fight. When the request has its own transaction, the step is saved in it:
+ * that transaction holds the player's gameplay lock, and the rewards of the last mission of an NPC list take that
+ * lock too, so a second transaction would wait for the first one until both timed out.
+ */
+function advanceAfterFight(currentMission: ActiveMissionState, dinozId: number, tx?: Prisma.TransactionClient) {
+	return tx ? advanceMissionStateOnceTx(tx, currentMission, dinozId) : advanceMissionStateOnce(currentMission, dinozId);
+}
+
 export async function startMissionInteraction(
 	userId: string,
 	dinozId: number,
@@ -345,14 +354,15 @@ export async function startMissionInteraction(
 		if (response.mode !== 'modal') throw invalidPepperStep();
 		return { ...response, pepperStep };
 	}
-	return describeMissionInteraction(currentMission, userId, dinozId, autoReequip);
+	return describeMissionInteraction(currentMission, userId, dinozId, autoReequip, tx);
 }
 
 async function describeMissionInteraction(
 	currentMission: ActiveMissionState,
 	userId: string,
 	dinozId: number,
-	autoReequip?: boolean
+	autoReequip?: boolean,
+	tx?: Prisma.TransactionClient
 ): Promise<MissionInteractionStartResponse> {
 	const { goal } = currentMission;
 	switch (goal.type) {
@@ -404,7 +414,7 @@ async function describeMissionInteraction(
 				goal,
 				autoReequip
 			});
-			const completion = fight.result ? await advanceMissionStateOnce(currentMission, dinozId) : null;
+			const completion = fight.result ? await advanceAfterFight(currentMission, dinozId, tx) : null;
 			return {
 				mode: 'fight',
 				goalType: 'FIGHT',
@@ -441,7 +451,7 @@ async function describeMissionInteraction(
 				goal,
 				autoReequip
 			});
-			const completion = fight.result ? await advanceMissionStateOnce(currentMission, dinozId) : null;
+			const completion = fight.result ? await advanceAfterFight(currentMission, dinozId, tx) : null;
 			return {
 				mode: 'fight',
 				goalType: 'FIGHT_ACTION',

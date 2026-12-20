@@ -4135,7 +4135,9 @@
 			"belius": "Belius",
 			"beliu2": "Belius",
 			"tauru2": "Taurus",
-			"vener4": "Le Vénérable"
+			"vener4": "Le Vénérable",
+			"upgrd": "Gardien supérieur",
+			"updwn": "Gardien inférieur"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -11702,6 +11704,66 @@
 				},
 				"lichen3": {
 					"text": "Vous venez d'utiliser le reste de la potion rouge, le lichen vient de disparaitre à cet endroit."
+				}
+			},
+			"roid": {
+				"name": "Histoire du monde sombre",
+				"begin": "Le roi voudrait entendre parler de tes aventures dans le monde sombre, mais il n'a pas le temps de t'écouter la journée.<br>Peux-tu écrire un parchemin relatant tes aventures en l'accompagnant d'un ingrédient directement issu du monde sombre ?",
+				"end": "Félicitations, je vois que tu as assez de nerf pour aller dans le monde sombre, tu n'es peut-être pas aussi irrécupérable que je ne le pensais...Voilà ta récompense.",
+				"gulom1": {
+					"text": "Tiens, comment vas-tu, je ne t'ai pas vu depuis quelque temps par ici...<br>Tu cherches un endroit où récolter des ingrédients ?<br>Il me semble avoir vu des pousses étranges sur le morceaux de terre au nord d'ici..."
+				},
+				"gulom2": {
+					"text": "C'est bien ici, il te faut trouver un ingrédient par ici, je le sécherai pour toi pour que tu puisses le conserver avec ton récit."
+				},
+				"sprout": {
+					"name": "Donner 1 × Pousse sombre"
+				},
+				"gulom3": {
+					"text": "Et voilà, la pousse sombre est suffisamment bien séchée pour resister aux rayons du soleil, tu pourras la montrer au Roi sans craindre une évaporation spontanée."
+				}
+			},
+			"roie": {
+				"name": "Histoire du monde sombre 2",
+				"begin": "Sa majesté aimerait visiter le monde sombre, mais sa sécurité est une priorité absolue.<br>Il a entendu parler d'un feu-follet que des maîtres dinoz auraient apercu là-bas, il ne veut plus s'occuper des affaires du royaume avant d'en avoir vu.<br>Peux-tu sécuriser temporairement le monde sombre pour préparer sa visite ?",
+				"end": "Bien, le monde sombre devrait être plus sûr pendant quelques temps. Voilà ta récompense.",
+				"kill": {
+					"feufol": "Feu-Folle"
+				}
+			},
+			"roif": {
+				"name": "Visite du monde sombre",
+				"begin": "Le roi veut absolument visiter le monde sombre pour évaluer la menace qui pèse sur les habitants de Dinoville.<br>Peux-tu l'escorter et le ramener ensuite ? Je resterai bien entendu avec vous tout le temps.",
+				"end": "Enfin de retour au château, j'étais très inquiète, mais je dois reconnaître que tu es digne de confiance. Voilà ta récompense.",
+				"king1": {
+					"text": "Oh, Oh, Oh, il fait bien sombre par ici, voyons voir de plus près..."
+				},
+				"king2": {
+					"text": "Oh, Oh, Oh, on se croirait presque chez Bao la nuit..."
+				},
+				"king3": {
+					"text": "Oh, Oh, Oh, brrr, ces âmes en peine sont effroyables, n'y a t'il pas un moyen de les sauver..."
+				},
+				"king4": {
+					"text": "Oh, Oh, Oh, voilà donc enfin ces feu-follets dont on m'a longuement parlé..."
+				},
+				"king5": {
+					"text": "Quelle est donc cette tour sombre qui se dresse à la place du marais collant ?"
+				},
+				"king6": {
+					"text": "Intéressant... On monte ?"
+				},
+				"king7": {
+					"text": "Tu n'es jamais monté aussi haut ?<br>Cette tour grandit de plus en plus en absorbant les ténèbres autour d'elle...<br>Attention, je vois quelque chose de pas net !"
+				},
+				"kill": {
+					"garouz": "Garouzore",
+					"piraos": "Pirhan-os",
+					"amanpe": "Amenpenne",
+					"feufol": "Feu-Folle",
+					"towgrd": "Gardien de la Tour",
+					"upgrd": "Gardien supérieur",
+					"updwn": "Gardien inférieur"
 				}
 			}
 		}

@@ -4136,7 +4136,9 @@
 			"belius": "Belius",
 			"beliu2": "Belius",
 			"tauru2": "Taurus",
-			"vener4": "El Venerable"
+			"vener4": "El Venerable",
+			"upgrd": "Guardián de la Cima",
+			"updwn": "Guardián Inferior"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -11707,6 +11709,66 @@
 				},
 				"lichen3": {
 					"text": "Acabas de usar el resto de la poción roja, el liquen ha desaparecido en ese lugar."
+				}
+			},
+			"roid": {
+				"name": "Historia del Mundo Sombra",
+				"begin": "El rey quisiera disfrutar de una de tus aventuras en el Mundo Sombra, pero no tiene mucho tiempo.<br>¿Podrías escribir en un pergamino tus aventuras y acompañarlas de un ingrediente extraído directamente de allá?",
+				"end": "Felicitaciones, veo que eres uno de los valientes que fueron al Mundo Sombra, ¡me sorprendes! Toma tu recompensa.",
+				"gulom1": {
+					"text": "Hola, ¿cómo te va?, hace mucho que no te veía por aquí...<br>¿Buscas un lugar para recoltar ingredientes?<br>Me parece haber visto brotes de plantas extrañas creciendo al norte de aquí..."
+				},
+				"gulom2": {
+					"text": "Sí aquí es, encuentra un ingrediente y lo secaré para que lo puedas colocar en tus escritos."
+				},
+				"sprout": {
+					"name": "Dar 1 × Brote oscuro"
+				},
+				"gulom3": {
+					"text": "Listo, el brote oscuro está suficientemente seco para resistir a los rayos del sol, podrás mostrárselo al Rey sin que se evapore."
+				}
+			},
+			"roie": {
+				"name": "Historia del Mundo Sombra 2",
+				"begin": "Su majestad quisiera visitar el Mundo Sombra, pero su seguridad es la prioridad absoluta.<br>Ha oído hablar de una extraña flama que los Maestros de Dinos habrían visto por allá, y quiere verla.<br>¿Podrías eliminar todo peligro que pueda arruinar su visita?",
+				"end": "¡Bien! El Mundo Sombra es un lugar seguro y el Rey estará a salgo. ¡Recibe esta recompensa!",
+				"kill": {
+					"feufol": "Fuego Fatuo"
+				}
+			},
+			"roif": {
+				"name": "Visita al Mundo Sombra",
+				"begin": "El Rey está empecinado en visitar el Mundo Sombra para evaluar la amenaza que existe en Dinovilla.<br>¿Puedes acompañarle y traerle de regreso? Desde luego, estaré con vosotros.",
+				"end": "Al fin de vuelta al castillo, estaba muy preocupado, pero debo reconocer que eres digo de confianza. Aquí tienes tu recompensa.",
+				"king1": {
+					"text": "Oooooh, está muy oscuro por aquí, avancemos un poco más..."
+				},
+				"king2": {
+					"text": "Oooooh, es como si estuviéramos en la casa de Bao..."
+				},
+				"king3": {
+					"text": "Ooooh, brrr, estas almas en pena me angustian, ¿habría una manera de salvarlas?..."
+				},
+				"king4": {
+					"text": "Oooooh, por fin, las flamas misteriosas que tanto quería ver..."
+				},
+				"king5": {
+					"text": "¿Qué es esta torre oscura que está donde había un pantano pegajoso?"
+				},
+				"king6": {
+					"text": "Interesante... ¿Subimos?"
+				},
+				"king7": {
+					"text": "¿Nunca has subido tan alto?<br>Esta torre crece y crece absorbiendo las tinieblas alrededor de ella...<br>¡Cuidado, presiento que algo no anda bien!"
+				},
+				"kill": {
+					"garouz": "Garouzore",
+					"piraos": "Pirhan-os",
+					"amanpe": "Amenpenne",
+					"feufol": "Fuego Fatuo",
+					"towgrd": "Guardián de la Torre",
+					"upgrd": "Guardián de la Cima",
+					"updwn": "Guardián Inferior"
 				}
 			}
 		}

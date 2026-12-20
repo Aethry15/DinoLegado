@@ -151,6 +151,8 @@ export const monsterIdByKey: Readonly<Record<MonsterKey, MonsterLikeId>> = {
 	lucet: Boss.LUCETTE,
 	vener3: Boss.VENERABLE_3,
 	vener4: Boss.VENERABLE_4,
+	towgrd: Boss.TOWER_GUARDIAN,
+	updwn: Boss.LOWER_GUARDIAN,
 	upgrd: Boss.SUMMIT_GUARDIAN,
 	morg: Boss.MORG,
 

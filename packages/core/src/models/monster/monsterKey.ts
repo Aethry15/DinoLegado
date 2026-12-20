@@ -137,6 +137,8 @@ export const monsterKeys = [
 	'vener3',
 	// Búsqueda del Rey de Dinovilla
 	'vener4',
+	'towgrd',
+	'updwn',
 	'upgrd',
 	'morg',
 	// Monster Hunt

@@ -92,11 +92,14 @@ describe('Búsqueda del Rey de Dinovilla — escenario y diálogos (roi.xml)', (
 });
 
 describe('Búsqueda del Rey de Dinovilla — misiones de la Capitana, parte 1 (missions/roi.xml)', () => {
-	it('registra roia, roib y roic encadenadas en el grupo roi, con su experiencia original', () => {
+	it('registra las seis misiones encadenadas en el grupo roi, con su experiencia original', () => {
 		expect(kingMissions.map(m => [m.key, m.condition ?? null, m.rewards])).toEqual([
 			['roia', null, [{ type: 'XP', value: 50 }]],
 			['roib', 'mission(roia)', [{ type: 'XP', value: 80 }]],
-			['roic', 'mission(roib)', [{ type: 'XP', value: 100 }]]
+			['roic', 'mission(roib)', [{ type: 'XP', value: 100 }]],
+			['roid', 'mission(roic)', [{ type: 'XP', value: 100 }]],
+			['roie', 'mission(roid)', [{ type: 'XP', value: 80 }]],
+			['roif', 'mission(roie)', [{ type: 'XP', value: 200 }]]
 		]);
 		for (const m of kingMissions) {
 			expect(m.group).toBe(KING_MISSION_GROUP);
@@ -143,6 +146,88 @@ describe('Búsqueda del Rey de Dinovilla — misiones de la Capitana, parte 1 (m
 	});
 });
 
+/** Objetivos de una misión en una línea legible: lugar + lo que se pide. */
+const route = (key: string) =>
+	mission(key).goals.map(goal => {
+		switch (goal.type) {
+			case 'AT':
+				return `ir ${placeListv2[goal.place!].name}`;
+			case 'TALK':
+				return `hablar ${goal.display === 'dialog' ? `${goal.gfx}/${goal.background}/${goal.frame ?? '-'}` : ''}`;
+			case 'KILL':
+				return `matar ${goal.kill.count} ${goal.kill.monsterKeys} en ${placeListv2[goal.kill.place!].name}`;
+			case 'FIGHT_ACTION':
+				return `combate ${goal.fightAction.monsterKeys} en ${placeListv2[goal.fightAction.place!].name}`;
+			case 'USE_INGREDIENT':
+				return `dar ${goal.quantity} ${goal.ingredientKey}`;
+			default:
+				return goal.type;
+		}
+	});
+
+describe('Búsqueda del Rey de Dinovilla — misiones del Mundo Sombra, parte 2', () => {
+	it('Historia del Mundo Sombra: Gulom (survivor) seca un Brote oscuro en fake2', () => {
+		expect(route('roid')).toEqual([
+			'ir dkchut',
+			'hablar survivor/1/-',
+			'ir fake2',
+			'hablar survivor/1/-',
+			'dar 1 pousse_sombre',
+			'hablar survivor/1/-'
+		]);
+		const ingredientNames = new Set(Object.values(ingredientList).map(ingredient => ingredient.name));
+		expect(ingredientNames.has('pousse_sombre')).toBe(true);
+		// fake2 solo se abre desde el Portal con esta misión en curso o hecha.
+		expect(moveCondition(PlaceEnum.PORTAIL, PlaceEnum.DARK_FAKE_2)).toBe(
+			JSON.stringify(parseCondition('curmission(roid)|mission(roid)'))
+		);
+	});
+
+	it('Historia del Mundo Sombra 2: 4, 2, 4 y 6 fuegos fatuos, también fuera de fake2', () => {
+		expect(route('roie')).toEqual([
+			'ir fake2',
+			'matar 4 feufol en fake2',
+			'ir fake',
+			'matar 2 feufol en fake',
+			'ir dktow',
+			'matar 4 feufol en dktow',
+			'ir dkbao',
+			'matar 6 feufol en dkbao'
+		]);
+	});
+
+	it('Visita al Mundo Sombra: el Rey (blabla) recorre el Mundo Sombra y sube a la Torre Sombra', () => {
+		expect(route('roif')).toEqual([
+			'ir dkchut',
+			'hablar roi/3/blabla',
+			'matar 2 garouz en dkchut',
+			'ir dkbao',
+			'hablar roi/3/blabla',
+			'matar 10 piraos en dkbao',
+			'ir fake',
+			'hablar roi/3/blabla',
+			'matar 5 amanpe en fake',
+			'ir fake2',
+			'hablar roi/3/blabla',
+			'matar 3 feufol en fake2',
+			'hablar roi/3/blabla',
+			'ir dktow',
+			'hablar roi/3/blabla',
+			'ir dktow3',
+			'combate towgrd en dktow3',
+			'ir dktow4',
+			'combate upgrd en dktow4',
+			'ir dktowa',
+			'hablar roi/4/blabla',
+			'combate updwn en dktowa'
+		]);
+		// Los guardianes son jefes: existen como monstruos de misión.
+		for (const key of ['towgrd', 'upgrd', 'updwn'] as const) expect(monsterByKey[key]).toBeDefined();
+		// Durante la visita se sube por dentro de la torre, no por la puerta del Guardián.
+		expect(moveCondition(PlaceEnum.TOUR_SOMBRE, PlaceEnum.TOUR_SOMBRE_1)).toContain('roif');
+	});
+});
+
 describe('Búsqueda del Rey de Dinovilla — textos', () => {
 	it('todos los textos existen en los cuatro idiomas', () => {
 		const localesDir = join(dirname(fileURLToPath(import.meta.url)), '../../../../../app/client/src/i18n/locales');
@@ -170,7 +255,9 @@ describe('Búsqueda del Rey de Dinovilla — textos', () => {
 				}
 				if (goal.type === 'USE_INGREDIENT') keys.add(goal.nameKey);
 				if (goal.type === 'KILL' && goal.kill.displayNameKey) keys.add(goal.kill.displayNameKey);
+				if (goal.type === 'KILL') for (const key of goal.kill.monsterKeys ?? []) keys.add(`fight.monster.${key}`);
 				if (goal.type === 'FIGHT_ACTION') {
+					for (const key of goal.fightAction.monsterKeys ?? []) keys.add(`fight.monster.${key}`);
 					keys.add(goal.fightAction.nameKey);
 					if (goal.fightAction.beginText) keys.add(goal.fightAction.beginText);
 					if (goal.fightAction.winText) keys.add(goal.fightAction.winText);

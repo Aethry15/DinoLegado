@@ -15,8 +15,13 @@ import type { MissionMonsterKey } from '../missionKey.js';
  * Motion Twin: DinoRPG/xml/<idioma>/missions/roi.xml (WebGamesArchives 8b8e2f20), claves MT sin cambios.
  * Textos: missions.roi.* generados desde esos XML por qa/mt-original/generar-textos-rey.mjs.
  *
- * Parte 1: las tres primeras (roia, roib y roic), que no pisan el Mundo Sombra. Las tres
- * siguientes (roid, roie y roif) transcurren allí y llegarán cuando Gulom esté activo.
+ * Parte 1: las tres primeras (roia, roib y roic), que no pisan el Mundo Sombra.
+ * Parte 2: las tres siguientes (roid, roie y roif), en el Mundo Sombra. Su entrada (`gosomb`) pide
+ * `active(gulom)`, así que solo se pueden jugar con Gulom activo.
+ *
+ * Diferencia con el original: los guardianes de la Torre Sombra (`towgrd`, `upgrd`, `updwn`) son jefes y
+ * un objetivo KILL solo hace aparecer monstruos normales; sus `<kill>` son combates de acción, como el
+ * `upgrd` de la misión `monte` de Gulom. El texto del botón es el nombre del guardián.
  */
 export const KING_MISSION_GROUP = 'roi';
 
@@ -27,6 +32,29 @@ const at = (place: PlaceEnum): MissionAtGoal => ({ type: 'AT', place, hidden: fa
 const kill = (mission: string, place: PlaceEnum, monsterKeys: MissionMonsterKey[], count: number): MissionKillGoal => ({
 	type: 'KILL',
 	kill: { monsterKeys, count, force: true, place, displayNameKey: k(mission, 'kill') }
+});
+
+/** `<kill>` de las misiones del Mundo Sombra: cada monstruo con su nombre (`kill.<monstruo>`). */
+const killMonster = (
+	mission: string,
+	place: PlaceEnum,
+	monsterKey: MissionMonsterKey,
+	count: number
+): MissionKillGoal => ({
+	type: 'KILL',
+	kill: { monsterKeys: [monsterKey], count, force: true, place, displayNameKey: k(mission, `kill.${monsterKey}`) }
+});
+
+/** Guardián de la Torre Sombra: combate de acción sin textos (el original solo pide matarlo). */
+const guardian = (place: PlaceEnum, monsterKey: MissionMonsterKey): MissionFightActionGoal => ({
+	type: 'FIGHT_ACTION',
+	fightAction: {
+		actionKey: `roi_roif_${monsterKey}`,
+		nameKey: k('roif', `kill.${monsterKey}`),
+		place,
+		monsterKeys: [monsterKey],
+		allyKeys: []
+	}
 });
 
 const action = (mission: string, id: string, place: PlaceEnum): MissionActionGoal => ({
@@ -115,6 +143,11 @@ const BROC = (id: string) => talk('roib', id, PlaceEnum.ATELIER_BROC, 'npc.broc.
 /** El liquen y la Capitana: `garde_dnv` con la pose de la poción (`pouf`) o hablando (`talk`). */
 const lichen = (id: string, place: PlaceEnum, background: string) =>
 	talk('roic', id, place, `${NAMES}.lichen`, 'garde_dnv', background, 'pouf');
+/** Gulom con su retrato de superviviente (`survivor`), como en el `<talk>` original. */
+const GULOM = (id: string, place: PlaceEnum) => talk('roid', id, place, 'npc.gulom.name', 'survivor');
+/** El Rey de visita en el Mundo Sombra: `roi` con la pose `blabla`. */
+const KING = (id: string, place: PlaceEnum, background = '3') =>
+	talk('roif', id, place, `${NAMES}.king`, 'roi', background, 'blabla');
 
 export const kingMissions: MissionDefinition[] = [
 	// Los baúles están locos: mímicos escapados del salón de los tesoros.
@@ -166,5 +199,65 @@ export const kingMissions: MissionDefinition[] = [
 			lichen('lichen3', PlaceEnum.FORCEBRUT, '4')
 		],
 		[{ type: 'XP', value: 100 }]
+	),
+	// Historia del Mundo Sombra: un brote oscuro secado por Gulom para el Rey.
+	mission(
+		'roid',
+		'mission(roic)',
+		[
+			at(PlaceEnum.GOUFFRE),
+			GULOM('gulom1', PlaceEnum.GOUFFRE),
+			at(PlaceEnum.DARK_FAKE_2),
+			GULOM('gulom2', PlaceEnum.DARK_FAKE_2),
+			give('roid', 'sprout', PlaceEnum.DARK_FAKE_2, 'pousse_sombre', 1),
+			GULOM('gulom3', PlaceEnum.DARK_FAKE_2)
+		],
+		[{ type: 'XP', value: 100 }]
+	),
+	// Historia del Mundo Sombra 2: limpiar de fuegos fatuos el camino del Rey.
+	mission(
+		'roie',
+		'mission(roid)',
+		[
+			at(PlaceEnum.DARK_FAKE_2),
+			killMonster('roie', PlaceEnum.DARK_FAKE_2, 'feufol', 4),
+			at(PlaceEnum.DARK_FAKE),
+			killMonster('roie', PlaceEnum.DARK_FAKE, 'feufol', 2),
+			at(PlaceEnum.TOUR_SOMBRE),
+			killMonster('roie', PlaceEnum.TOUR_SOMBRE, 'feufol', 4),
+			at(PlaceEnum.PORTAIL),
+			killMonster('roie', PlaceEnum.PORTAIL, 'feufol', 6)
+		],
+		[{ type: 'XP', value: 80 }]
+	),
+	// Visita al Mundo Sombra: el Rey recorre el Mundo Sombra y sube a la Torre Sombra.
+	mission(
+		'roif',
+		'mission(roie)',
+		[
+			at(PlaceEnum.GOUFFRE),
+			KING('king1', PlaceEnum.GOUFFRE),
+			killMonster('roif', PlaceEnum.GOUFFRE, 'garouz', 2),
+			at(PlaceEnum.PORTAIL),
+			KING('king2', PlaceEnum.PORTAIL),
+			killMonster('roif', PlaceEnum.PORTAIL, 'piraos', 10),
+			at(PlaceEnum.DARK_FAKE),
+			KING('king3', PlaceEnum.DARK_FAKE),
+			killMonster('roif', PlaceEnum.DARK_FAKE, 'amanpe', 5),
+			at(PlaceEnum.DARK_FAKE_2),
+			KING('king4', PlaceEnum.DARK_FAKE_2),
+			killMonster('roif', PlaceEnum.DARK_FAKE_2, 'feufol', 3),
+			KING('king5', PlaceEnum.DARK_FAKE_2),
+			at(PlaceEnum.TOUR_SOMBRE),
+			KING('king6', PlaceEnum.TOUR_SOMBRE),
+			at(PlaceEnum.TOUR_SOMBRE_2),
+			guardian(PlaceEnum.TOUR_SOMBRE_2, 'towgrd'),
+			at(PlaceEnum.TOUR_SOMBRE_DONJON_1),
+			guardian(PlaceEnum.TOUR_SOMBRE_DONJON_1, 'upgrd'),
+			at(PlaceEnum.TOUR_SOMBRE_DONJON_2),
+			KING('king7', PlaceEnum.TOUR_SOMBRE_DONJON_2, '4'),
+			guardian(PlaceEnum.TOUR_SOMBRE_DONJON_2, 'updwn')
+		],
+		[{ type: 'XP', value: 200 }]
 	)
 ];
