@@ -35,8 +35,8 @@ describe('Caushemesh parte 5: Belius, Taurus y el final', () => {
 		expect(monsterByKey.belius).toBe(bossList[Boss.BELIUS]);
 		expect(monsterByKey.beliu2).toBe(bossList[Boss.BELIUS_2]);
 		expect(monsterByKey.tauru2).toBe(bossList[Boss.TAURUS_2]);
-		// DinoLegado: Belius bajado a nivel 60 en proporción para pelearlo en grupo (MT: 90, 1000, 10:10:20:10:40).
-		expect(pick(Boss.BELIUS)).toEqual([60, 670, 1000, 'belius', [7, 7, 13, 7, 27]]);
+		// DinoLegado: Belius ajustado para tres Dinos de nivel 40 para pelearlo en grupo (MT: 90, 1000, 10:10:20:10:40).
+		expect(pick(Boss.BELIUS)).toEqual([50, 400, 1000, 'belius', [5, 5, 10, 5, 20]]);
 		expect(pick(Boss.BELIUS_2)).toEqual([90, 1500, 0, 'belius', [10, 10, 20, 10, 40]]);
 		expect(pick(Boss.TAURUS_2)).toEqual([90, 2000, 0, 'taurus', [40, 10, 10, 10, 10]]);
 	});

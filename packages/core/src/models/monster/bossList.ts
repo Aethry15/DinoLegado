@@ -1709,17 +1709,18 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		id: Boss.BELIUS,
 		boss: true,
 		name: 'belius',
-		// DinoLegado: bajado a nivel 60 en proporción (antes nivel 90, 1000 PV, elementos 10:10:20:10:40).
-		level: 60,
+		// DinoLegado: ajustado para que un grupo de 3 Dinos de nivel 40 gane cerca del 80 % (antes nivel 60,
+		// 670 PV, elementos 7:7:13:7:27, que casi nunca se ganaba; original nivel 90, 1000 PV, 10:10:20:10:40).
+		level: 50,
 		elements: {
-			fire: 7,
-			wood: 7,
-			water: 13,
-			lightning: 7,
-			air: 27
+			fire: 5,
+			wood: 5,
+			water: 10,
+			lightning: 5,
+			air: 20
 		},
 		resilience: 0,
-		hp: 670,
+		hp: 400,
 		xp: 1000,
 		odds: 100,
 		skills: [Skill.SOURCE_DE_VIE, Skill.HALEINE_FETIVE, Skill.RAYON_KAAR_SHER, Skill.BRAVE, Skill.ACROBATE],
