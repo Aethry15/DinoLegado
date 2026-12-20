@@ -5,6 +5,7 @@ import { MapZone } from '@dinorpg/core/models/enums/MapZone.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { ShopType } from '@dinorpg/core/models/enums/ShopType.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import { MINE_FEATURE, MINE_PLACE } from '@dinorpg/core/models/mine/mine.js';
 import { isPepperMission } from '@dinorpg/core/models/missions/data/pepper.missions.js';
 import { MissionGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
@@ -305,6 +306,10 @@ export async function getAvailableActions(
 	if (dinoz.state === DinozState.resting) {
 		return [actionList[Action.STOP_REST]];
 	}
+	// En la mina: solo puede ver su jornada.
+	if (dinoz.state === DinozState.mining) {
+		return [actionList[Action.MINE]];
+	}
 	if (dinoz.leaderId) {
 		availableActions.push(actionList[Action.UNFOLLOW]);
 		availableActions.push(actionList[Action.CHANGE_LEADER]);
@@ -443,6 +448,15 @@ export async function getAvailableActions(
 		if (passes) {
 			pushUniqueAction(availableActions, getGatherActionFiche(gatherFound));
 		}
+	}
+	// La mina de las Minas de Coral: el Dino entra solo, sin grupo.
+	if (
+		dinoz.placeId === MINE_PLACE &&
+		!dinoz.leaderId &&
+		dinoz.followers.length === 0 &&
+		gameConfig.world.activeFeatures.includes(MINE_FEATURE)
+	) {
+		availableActions.push(actionList[Action.MINE]);
 	}
 	if (dinoz.placeId === PlaceEnum.FORCEBRUT && dinoz.status.some(s => s.statusId === DinozStatusId.TOURNA)) {
 		availableActions.push(actionList[Action.FB_TOURNAMENT]);

@@ -1,4 +1,3 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { IRMA_BATCH } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
@@ -7,8 +6,10 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState, type Prisma } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { removeItem } from '../../Inventory/Controller/removeItem.controller.js';
+import { assertNotMining } from '../../Mine/mineGuard.js';
 import { prisma } from '../../prisma.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { ownsDinoz } from '../../User/Controller/ownsDinoz.controller.js';
@@ -88,6 +89,7 @@ async function useWorldIrma(userId: string, dinozId: number, batchTx?: Prisma.Tr
 	if (team.some(member => member.state === DinozState.clinic)) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}
+	assertNotMining(team.map(member => member.state));
 	for (const teamDinoz of team) {
 		if (batchTx) await assertDinozNotConcentratingTx(batchTx, teamDinoz.id);
 		else await assertDinozNotConcentrating(teamDinoz.id);

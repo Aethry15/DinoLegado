@@ -66,6 +66,7 @@ const ShopItinerant = () => import('../pages/ShopItinerant.vue');
 const SkillTreesPage = () => import('../pages/SkillTreesPage.vue');
 const TrainingCenterPage = () => import('../pages/TrainingCenterPage.vue');
 const SneakPage = () => import('../pages/SneakPage.vue');
+const MinePage = () => import('../pages/MinePage.vue');
 
 const routes: RouteRecord[] = [
 	{
@@ -220,6 +221,13 @@ const routes: RouteRecord[] = [
 				path: '/dinoz/:id/sneak',
 				name: 'SneakPage',
 				component: SneakPage,
+				meta: { auth: true },
+				beforeEnter: requireOwnedDinozByParam('id')
+			},
+			{
+				path: '/dinoz/:id/mine',
+				name: 'MinePage',
+				component: MinePage,
 				meta: { auth: true },
 				beforeEnter: requireOwnedDinozByParam('id')
 			},

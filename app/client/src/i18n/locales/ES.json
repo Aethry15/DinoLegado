@@ -356,6 +356,11 @@
 			"dinoz": "¡{name} completó todas las misiones de {npc}! Recompensa: {potions} Pociones de la Bruja Lola.",
 			"account": "¡Es la primera vez que tu cuenta completa las misiones de {npc}! Recompensa extra: {potions} Pociones de la Bruja Lola.",
 			"chestWaiting": "Tu recompensa por completar por 1.ª vez las misiones de {npc} no cabe en tu inventario: te espera en un cofre en el lugar de {npc}."
+		},
+		"mineShift": {
+			"saved": "{name} terminó {shifts} jornada(s) en la mina ({zone}). Lleva guardado: {loot}.",
+			"paid": "{name} salió de la mina ({zone}) tras {shifts} jornada(s) y cobró: {loot}.",
+			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
 		}
 	},
 	"homepage": {
@@ -572,7 +577,8 @@
 		"clansList": "DinoLegado [ Clanes ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Foro ]",
-		"missions": "Misiones"
+		"missions": "Misiones",
+		"mine": "DinoLegado [ Mina ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1662,7 +1668,26 @@
 			"unavailable": "Este cofre ya no está disponible."
 		},
 		"caushUnionStopped": "Tu Dino ha salido de las filas.",
-		"caushDoorEntered": "Tu Dino ha cruzado la puerta. ¿Qué misterios encontrará?..."
+		"caushDoorEntered": "Tu Dino ha cruzado la puerta. ¿Qué misterios encontrará?...",
+		"mine": {
+			"dinozMining": "Tu Dino está trabajando en la mina y no puede hacer nada más hasta que acabe la jornada.",
+			"notMining": "Tu Dino no está en la mina.",
+			"unknownZone": "Esa zona no existe.",
+			"blocked": {
+				"feature": "La mina está cerrada por ahora.",
+				"place": "Tu Dino tiene que estar en las Minas de Coral.",
+				"dead": "Tu Dino no tiene vida.",
+				"busy": "Tu Dino está ocupado.",
+				"group": "Tu Dino tiene que ir solo, sin grupo.",
+				"actions": "Tu Dino necesita las 3 acciones del día sin usar.",
+				"cooldown": "Tu Dino acaba de salir de la mina: podrá volver a entrar mañana."
+			},
+			"locked": {
+				"level": "Tu Dino no tiene el nivel necesario para esa zona.",
+				"quest": "Tu cuenta no ha terminado la búsqueda de esa zona.",
+				"skill": "Tu Dino no tiene ninguna habilidad para recolectar en esa zona."
+			}
+		}
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -1815,7 +1840,8 @@
 			"dojoTeam": "Este Dino está inscrito en un Torneo Inter-Dojo. No puede superar el nivel {max} mientras el torneo en curso no haya terminado.",
 			"unfreezeCountdown": "Tu Dino se está descongelando y estará disponible en {time}",
 			"defendingDevourer": "Tu Dino está ocupado defendiendo la Devorosa.",
-			"registeredTID": "Tu dino está inscrito en el próximo TID."
+			"registeredTID": "Tu dino está inscrito en el próximo TID.",
+			"mining": "Tu Dino está trabajando en la mina. La jornada termina en {time}."
 		},
 		"stateReason": {
 			"frozen": "Tu Dino está congelado",
@@ -3912,7 +3938,8 @@
 			"demon_shop": "Consulta los demonios disponibles e invoca uno con tickets.",
 			"sneak": "Atraviesa la zona sin que te vean los guardias de Grizorg.",
 			"stop_union": "Tu Dino espera refuerzos frente a la puerta de Caushemesh. Hacen falta 14 Dinos para derribarla.",
-			"enter_door": "¡14 Dinos se han reunido para derribar la puerta que lleva a Caushemesh!"
+			"enter_door": "¡14 Dinos se han reunido para derribar la puerta que lleva a Caushemesh!",
+			"mine": "Manda a tu Dino a recolectar solo durante jornadas de 24 horas, o mira cómo va su jornada."
 		},
 		"name": {
 			"fight": "Combatir",
@@ -3961,7 +3988,8 @@
 			"demon_shop": "Tienda Demonio",
 			"sneak": "Infiltrarse",
 			"stop_union": "Salir de las filas",
-			"enter_door": "Atravesar la puerta"
+			"enter_door": "Atravesar la puerta",
+			"mine": "Mina"
 		}
 	},
 	"fight": {
@@ -12307,6 +12335,64 @@
 				"fightWon": "Esos guardias ya no serán un problema, ¡ahora debes continuar tu camino para llegar al trono de Grizorg!",
 				"fightLost": "Grizorg está a solo unos pasos, no desmayes hasta llegar a él ¡Ánimo!"
 			}
+		}
+	},
+	"mine": {
+		"title": "Minas de Coral",
+		"intro": "Desde aquí puedes mandar a tu Dino a recolectar a otra zona del mapa. Trabaja solo durante jornadas de 24 horas: cada jornada gasta las acciones del día y da oro e ingredientes, pero no experiencia. Lo recolectado se guarda en la mina y se cobra todo junto cuando lo retiras. Mientras trabaja no puede hacer nada más, y no se le puede sacar antes de que acabe la jornada.",
+		"rules": "Cada jornada dura {hours} horas, gasta {actions} acciones del día y da un botín de {gold} monedas, más lo que recolecte en cada acción.",
+		"skills": {
+			"title": "Habilidades de recolección (necesita al menos una):",
+			"hunt": "caza",
+			"seek": "rebusca",
+			"fish": "pesca",
+			"energy": "absorbe energía",
+			"cueille": "recoge plantas"
+		},
+		"level": "Nivel {level}",
+		"quest": {
+			"nimbao": "Las dos búsquedas de Nimbao terminadas",
+			"caush": "La búsqueda de Caushemesh terminada"
+		},
+		"confirm": "¿Mandar a tu Dino a recolectar a {zone}? Trabajará {hours} horas, gastará sus {actions} acciones del día y no podrás sacarlo antes de que acabe la jornada.",
+		"shift": {
+			"endsIn": "Tu Dino recolecta en {zone}. La jornada termina en {time}.",
+			"continues": "Al acabar cada jornada, lo recolectado se guarda en la mina y empieza otra, que gasta las acciones de ese día. Lo cobrarás todo junto cuando lo retires.",
+			"leave": "Salir de la mina",
+			"leavingNotice": "Tu Dino saldrá de la mina al acabar esta jornada y cobrarás todo lo guardado.",
+			"stay": "Seguir en la mina"
+		},
+		"back": "Volver a la ficha",
+		"blocked": {
+			"feature": "La mina está cerrada por ahora.",
+			"place": "Tu Dino tiene que estar en las Minas de Coral.",
+			"dead": "Tu Dino no tiene vida.",
+			"busy": "Tu Dino está ocupado.",
+			"group": "Tu Dino tiene que ir solo, sin grupo.",
+			"actions": "Tu Dino necesita las 3 acciones del día sin usar.",
+			"cooldown": "Tu Dino acaba de salir de la mina: podrá volver a entrar mañana."
+		},
+		"zone": {
+			"dinoland": "Dinoland",
+			"jungle": "Jungla de Grumhel",
+			"iles": "Islas Atlanteidas",
+			"gtc": "Gran Todo Caliente",
+			"steppe": "Estepas Magnéticas",
+			"nimbao": "Nimbao",
+			"caush": "Caushemesh"
+		},
+		"locked": {
+			"level": "Nivel insuficiente",
+			"quest": "Búsqueda sin terminar",
+			"skill": "Sin habilidad para recolectar aquí"
+		},
+		"pending": {
+			"title": "Guardado en la mina: {shifts} jornada(s)"
+		},
+		"report": {
+			"title": "Cobrado al salir: {shifts} jornada(s)",
+			"noIngredients": "No encontró ingredientes.",
+			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
 		}
 	}
 }

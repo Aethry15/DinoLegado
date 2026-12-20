@@ -66,11 +66,12 @@ import { getMaintenanceMode } from './Maintenance/Controller/maintenance.control
 import { maintenanceRoutes } from './Maintenance/Routes/maintenance.routes.js';
 import { marketRoutes } from './Market/Routes/market.routes.js';
 import { messagingRoutes } from './Messaging/Routes/messaging.routes.js';
+import { mineRoutes } from './Mine/Routes/mine.routes.js';
 import { missionsRoutes } from './Mission/Routes/mission.routes.js';
 import { MonsterHuntManager } from './MonsterHunt/Controller/monsterHuntManager.controller.js';
 import { newsRoutes } from './News/Routes/news.routes.js';
-import { dispatchNewsAlerts } from './News/Service/newsAlerts.service.js';
 import { officialNewsRoutes } from './News/Routes/officialNews.routes.js';
+import { dispatchNewsAlerts } from './News/Service/newsAlerts.service.js';
 import { officialEventSources } from './News/Service/officialEventNews.catalog.js';
 import { withOfficialEventNews } from './News/Service/officialEventNews.service.js';
 import { notificationRoutes } from './Notification/Routes/notification.routes.js';
@@ -450,6 +451,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	server.register(messagingRoutes, { prefix: 'api/messaging' });
 	server.register(reportRoutes, { prefix: 'api/reports' });
 	server.register(trainingCenterRoutes, { prefix: 'api/cef' });
+	server.register(mineRoutes, { prefix: 'api/mine' });
 	server.register(marketRoutes, { prefix: 'api/market' });
 	server.register(forcebrutRoutes, { prefix: 'api/forcebrut' });
 	server.register(clanRoutes, { prefix: 'api/clan' });
@@ -474,7 +476,9 @@ async function buildServer(options: BuildServerOptions = {}) {
 						if (count) server.log.info({ count }, 'News alerts sent');
 					})
 					.catch(err => server.log.error({ err }, 'News alerts will retry'))
-					.finally(() => { pending = undefined; });
+					.finally(() => {
+						pending = undefined;
+					});
 			};
 			const interval = setInterval(checkNews, 30000);
 			interval.unref();

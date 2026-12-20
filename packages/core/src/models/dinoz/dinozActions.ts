@@ -69,7 +69,9 @@ export enum Action {
 	NPC_MISSION_CHEST = 'npc_mission_chest',
 	DEMON_SHOP = 'demon_shop',
 	/** Nimbao infiltration: `prop` is the sneak key. */
-	SNEAK = 'sneak'
+	SNEAK = 'sneak',
+	/** La mina de las Minas de Coral: elegir zona, o ver la jornada en curso. */
+	MINE = 'mine'
 }
 
 /** Potions of the Bruja Lola used at once by the x5 option, per Dinoz. */
@@ -375,5 +377,9 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 		imgName: 'act_construct',
 		confirm: true,
 		confirmMessageKey: 'action.clanAction.confirmBatch'
+	},
+	[Action.MINE]: {
+		name: Action.MINE,
+		imgName: 'act_explore'
 	}
 };

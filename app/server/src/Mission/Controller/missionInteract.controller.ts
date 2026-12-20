@@ -20,6 +20,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import type { Prisma } from '../../../../prisma/index.js';
 import { processMissionFight } from '../../Fight/Service/processMissionFight.service.js';
+import { assertNotMining } from '../../Mine/mineGuard.js';
 import { prisma } from '../../prisma.js';
 import { recordMonislTrainingMilestoneTx } from '../../Scenario/Service/monislTrainingMilestone.service.js';
 import { removeMoneyTx, removeTreasureTicketTx } from '../../User/Controller/money.controller.js';
@@ -32,6 +33,7 @@ type MissionStateRow = {
 	progression: number;
 	tracking: number;
 	dinozPlaceId: number;
+	dinozState?: string | null;
 };
 
 type ActiveMissionState = {
@@ -180,7 +182,8 @@ async function getActiveMissionState(
 			tracking: true,
 			dinoz: {
 				select: {
-					placeId: true
+					placeId: true,
+					state: true
 				}
 			}
 		}
@@ -188,6 +191,8 @@ async function getActiveMissionState(
 	if (!missionState) {
 		return null;
 	}
+	// Un Dino en la mina no avanza sus misiones hasta que acaba su jornada.
+	assertNotMining([missionState.dinoz.state]);
 	const missionDefinition = missionList.find(mission => mission.key === missionState.missionKey) ?? null;
 	if (!missionDefinition) {
 		throw new ExpectedError(`Unknown mission definition "${missionState.missionKey}".`);
@@ -204,7 +209,8 @@ async function getActiveMissionState(
 			missionKey: missionState.missionKey,
 			progression: missionState.progression,
 			tracking: missionState.tracking,
-			dinozPlaceId: missionState.dinoz.placeId
+			dinozPlaceId: missionState.dinoz.placeId,
+			dinozState: missionState.dinoz.state
 		},
 		definition: missionDefinition,
 		goal

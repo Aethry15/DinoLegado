@@ -74,7 +74,8 @@ const UNAVAILABLE_STATES: DinozState[] = [
 	DinozState.sacrificed,
 	DinozState.selling,
 	DinozState.clinic,
-	DinozState.unfreezing
+	DinozState.unfreezing,
+	DinozState.mining
 ];
 const FIGHTER = {
 	items: true,

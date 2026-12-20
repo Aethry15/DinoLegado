@@ -227,6 +227,7 @@ import { clearClientSession, startLogoutSession, stopLogoutSession } from '../..
 import { messagingStore } from '../../store/messagingStore.js';
 import { localStore } from '../../store/localStore.js';
 import type { NotificationItem } from '../../services/notification.service.js';
+import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { notificationStore } from '../../store/notificationStore.js';
@@ -408,6 +409,26 @@ export default defineComponent({
 				} else if (content?.chestWaiting) {
 					parts.push(this.$t('notifications.npcMissionsCompleted.chestWaiting', { npc }));
 				}
+				return parts.join('<br><br>');
+			}
+			if (notification.type === 'mineShift') {
+				const content = this.parseContent(notification.content);
+				const zone = content?.zone ? this.$t(`mine.zone.${content.zone}`) : '';
+				const loot = [`${this.$n(Number(content?.gold ?? 0))} :gold:`];
+				for (const entry of content?.ingredients ?? []) {
+					const name = Object.values(ingredientList).find(i => i.ingredientId === entry.ingredientId)?.name;
+					loot.push(`${entry.quantity} ${name ? this.$t(`ingredients.name.${name}`) : ''}`);
+				}
+				// Mientras sigue en la mina, lo recolectado se guarda; al salir se cobra todo junto.
+				const parts = [
+					this.$t(content?.ended ? 'notifications.mineShift.paid' : 'notifications.mineShift.saved', {
+						name: content?.dinozName ?? '',
+						shifts: content?.shifts ?? 0,
+						zone,
+						loot: loot.join(', ')
+					})
+				];
+				if (content?.lost) parts.push(this.$t('notifications.mineShift.lost', { count: content.lost }));
 				return parts.join('<br><br>');
 			}
 			if (notification.type === 'newClanJoinRequest') {

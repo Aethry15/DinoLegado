@@ -356,6 +356,11 @@
 			"dinoz": "{name} a terminé toutes les missions de {npc} ! Récompense : {potions} Potions de Madame Irma.",
 			"account": "C'est la première fois que ton compte termine les missions de {npc} ! Récompense bonus : {potions} Potions de Madame Irma.",
 			"chestWaiting": "Ta récompense de première complétion des missions de {npc} ne rentre pas dans ton inventaire : elle t'attend dans un coffre chez {npc}."
+		},
+		"mineShift": {
+			"saved": "{name} a terminé {shifts} journée(s) à la mine ({zone}). Gardé jusqu’ici : {loot}.",
+			"paid": "{name} est sorti de la mine ({zone}) après {shifts} journée(s) et a reçu : {loot}.",
+			"lost": "{count} ingrédients ne tenaient pas dans l'inventaire et ont été perdus."
 		}
 	},
 	"homepage": {
@@ -572,7 +577,8 @@
 		"clansList": "DinoLegado [ Clans ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
-		"missions": "DinoLegado [ Missions ]"
+		"missions": "DinoLegado [ Missions ]",
+		"mine": "DinoLegado [ Mine ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1661,7 +1667,26 @@
 			"unavailable": "Ce coffre n'est plus disponible."
 		},
 		"caushUnionStopped": "Ton Dinoz a quitté la formation.",
-		"caushDoorEntered": "Ton Dinoz a franchi la porte, quel mystère se trouve derrière ?..."
+		"caushDoorEntered": "Ton Dinoz a franchi la porte, quel mystère se trouve derrière ?...",
+		"mine": {
+			"dinozMining": "Ton Dinoz travaille à la mine et ne peut rien faire d'autre avant la fin de la journée.",
+			"notMining": "Ton Dinoz n'est pas à la mine.",
+			"unknownZone": "Cette zone n'existe pas.",
+			"blocked": {
+				"feature": "La mine est fermée pour le moment.",
+				"place": "Ton Dinoz doit être aux Mines de Corail.",
+				"dead": "Ton Dinoz n'a plus de vie.",
+				"busy": "Ton Dinoz est occupé.",
+				"group": "Ton Dinoz doit y aller seul, sans groupe.",
+				"actions": "Ton Dinoz a besoin de ses 3 actions du jour, non utilisées.",
+				"cooldown": "Ton Dinoz vient de sortir de la mine : il pourra y retourner demain."
+			},
+			"locked": {
+				"level": "Ton Dinoz n'a pas le niveau nécessaire pour cette zone.",
+				"quest": "Ton compte n'a pas terminé la quête de cette zone.",
+				"skill": "Ton Dinoz n'a aucune compétence pour récolter dans cette zone."
+			}
+		}
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",
@@ -1814,7 +1839,8 @@
 			"dojoTeam": "Ce Dinoz est inscrit dans un tournoi. Il ne peut dépasser le niveau {max} tant que le tournoi en cours n'est pas terminé.",
 			"unfreezeCountdown": "Votre Dinoz est en train de se réveiller et sera disponible dans {time}",
 			"defendingDevourer": "Votre Dinoz est occupé à défendre la Dévoreuse.",
-			"registeredTID": "Votre dinoz est inscrit pour le prochain TID."
+			"registeredTID": "Votre dinoz est inscrit pour le prochain TID.",
+			"mining": "Ton Dinoz travaille à la mine. La journée se termine dans {time}."
 		},
 		"stateReason": {
 			"frozen": "Votre Dinoz est congelé",
@@ -3911,7 +3937,8 @@
 			"demon_shop": "Consultez les démons disponibles et invoquez-en un avec des tickets.",
 			"sneak": "Traversez la zone sans vous faire repérer par les gardes de Grizorg.",
 			"stop_union": "Votre Dinoz attend du renfort devant la porte de Caushemesh. Il faut 14 Dinoz pour l’enfoncer.",
-			"enter_door": "14 dinoz se sont réunis pour enfoncer la porte menant à Caushemesh !"
+			"enter_door": "14 dinoz se sont réunis pour enfoncer la porte menant à Caushemesh !",
+			"mine": "Envoie ton Dinoz récolter tout seul pendant des journées de 24 heures, ou regarde où en est sa journée."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3960,7 +3987,8 @@
 			"demon_shop": "Boutique des démons",
 			"sneak": "S'infiltrer",
 			"stop_union": "Quitter la formation",
-			"enter_door": "Franchir la porte"
+			"enter_door": "Franchir la porte",
+			"mine": "Mine"
 		}
 	},
 	"fight": {
@@ -12301,6 +12329,64 @@
 				"fightWon": "Ces gardes ne poseront plus de problème, il faut continuer votre chemin pour accéder jusqu'au trône de Grizorg !",
 				"fightLost": "Grizorg n'est plus qu'à quelques pas, il faut persévérer pour arriver jusqu'à lui ! Courage !"
 			}
+		}
+	},
+	"mine": {
+		"title": "Mines de Corail",
+		"intro": "D'ici, tu peux envoyer ton Dinoz récolter dans une autre zone de la carte. Il travaille seul pendant des journées de 24 heures : chaque journée utilise les actions du jour et rapporte de l'or et des ingrédients, mais pas d'expérience. La récolte est gardée à la mine et payée en une seule fois quand tu le retires. Pendant qu'il travaille, il ne peut rien faire d'autre, et on ne peut pas le sortir avant la fin de la journée.",
+		"rules": "Chaque journée dure {hours} heures, utilise {actions} actions du jour et rapporte {gold} pièces d'or, plus ce qu'il récolte à chaque action.",
+		"skills": {
+			"title": "Compétences de récolte (il en faut au moins une) :",
+			"hunt": "chasse",
+			"seek": "fouille",
+			"fish": "pêche",
+			"energy": "absorbe l'énergie",
+			"cueille": "cueille des plantes"
+		},
+		"level": "Niveau {level}",
+		"quest": {
+			"nimbao": "Les deux quêtes de Nimbao terminées",
+			"caush": "La quête de Caushemesh terminée"
+		},
+		"confirm": "Envoyer ton Dinoz récolter à {zone} ? Il travaillera {hours} heures, utilisera ses {actions} actions du jour et tu ne pourras pas le sortir avant la fin de la journée.",
+		"shift": {
+			"endsIn": "Ton Dinoz récolte à {zone}. La journée se termine dans {time}.",
+			"continues": "À la fin de chaque journée, la récolte est gardée à la mine et une autre commence, qui utilise les actions de ce jour-là. Tu recevras tout en une seule fois quand tu le retireras.",
+			"leave": "Quitter la mine",
+			"leavingNotice": "Ton Dinoz sortira de la mine à la fin de cette journée et tu recevras tout ce qui est gardé.",
+			"stay": "Rester à la mine"
+		},
+		"back": "Retour à la fiche",
+		"blocked": {
+			"feature": "La mine est fermée pour le moment.",
+			"place": "Ton Dinoz doit être aux Mines de Corail.",
+			"dead": "Ton Dinoz n'a plus de vie.",
+			"busy": "Ton Dinoz est occupé.",
+			"group": "Ton Dinoz doit y aller seul, sans groupe.",
+			"actions": "Ton Dinoz a besoin de ses 3 actions du jour, non utilisées.",
+			"cooldown": "Ton Dinoz vient de sortir de la mine : il pourra y retourner demain."
+		},
+		"zone": {
+			"dinoland": "Dinoland",
+			"jungle": "Forêt de Grumhel",
+			"iles": "Îles Atlantéinées",
+			"gtc": "Grand Tout Chaud",
+			"steppe": "Steppes Magnétiques",
+			"nimbao": "Nimbao",
+			"caush": "Caushemesh"
+		},
+		"locked": {
+			"level": "Niveau insuffisant",
+			"quest": "Quête non terminée",
+			"skill": "Aucune compétence pour récolter ici"
+		},
+		"pending": {
+			"title": "Gardé à la mine : {shifts} journée(s)"
+		},
+		"report": {
+			"title": "Payé à la sortie : {shifts} journée(s)",
+			"noIngredients": "Il n'a trouvé aucun ingrédient.",
+			"lost": "{count} ingrédients ne tenaient pas dans l'inventaire et ont été perdus."
 		}
 	}
 }

@@ -19,6 +19,7 @@ import { addIngredientToInventory } from '../../Inventory/Controller/addIngredie
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { removeItem } from '../../Inventory/Controller/removeItem.controller.js';
 import { getIngredientMaxQuantity, hasIngredientKeeper } from '../../Inventory/ingredientCapacity.js';
+import { assertNotMining } from '../../Mine/mineGuard.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { addMoney } from '../../User/Controller/money.controller.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
@@ -95,6 +96,7 @@ async function gatherWithDinozUnlocked(
 		throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	}
 	await assertNoActiveMtDungeon(authed.id, [dinozId]);
+	assertNotMining([dinozData.state]);
 	const place = actualPlace(dinozData);
 	const availableGatherTypes = place.gathers ?? [];
 	const requestedGatherAction = req.body.type.toString().toLowerCase();
