@@ -368,6 +368,7 @@ async function describeMissionInteraction(
 					textKey: goal.textKey,
 					gfx: goal.gfx ?? null,
 					background: goal.background ?? null,
+					frame: goal.frame ?? null,
 					dialect: goal.dialect ?? null
 				};
 			}

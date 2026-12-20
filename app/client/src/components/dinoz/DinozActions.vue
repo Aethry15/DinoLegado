@@ -680,6 +680,7 @@ export default defineComponent({
 							missionTextKey: result.textKey,
 							missionGfx: result.gfx ?? '',
 							missionBackground: result.background ?? '1',
+							...(result.frame ? { missionFrame: result.frame } : {}),
 							missionNpcNameKey: result.npcNameKey ?? ''
 						}
 					});

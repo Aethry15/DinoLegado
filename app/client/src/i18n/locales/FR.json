@@ -4134,7 +4134,8 @@
 			"mandr3": "Mandragore",
 			"belius": "Belius",
 			"beliu2": "Belius",
-			"tauru2": "Taurus"
+			"tauru2": "Taurus",
+			"vener4": "Le Vénérable"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -9187,6 +9188,129 @@
 				"orb": "J'ai fini tout ce que tu m'as demandé.",
 				"leave": "À plus tard, Gulom."
 			}
+		},
+		"king": {
+			"guard": {
+				"dialog": {
+					"begin": "Une femme soldat vous interpelle dans la rue, elle porte l'uniforme de la garde Royale.\n\nElle vous regarde agressivement, vous n'avez pourtant rien fait de mal dernièrement, à quoi devez-vous cette animosité...",
+					"humpf": "Maître dinoz...!\n\nOui ! Toi. Celui qui traîne tous ces dinoz dans les rues ! Je suis sûre que tu ne t'es jamais demandé si tous tes dinoz ne dérangeait pas les habitants de Dinoville !\n\nSi ça ne tenait qu'à moi, je t'enfermerai tout ça dans les geôles du château sans état d'âme.",
+					"pf": "Parce qu'en plus il me demande ?\n\nDe la racaille tous ces maîtres dinoz, je vous le dis.\n\nDes héros, n'importe quoi... Alors ça sauve Dinoville une fois, et ça se sent plus.\n\nVIVE LA MODESTIE HEIN !",
+					"chateau": "Sache que la garde Royale peut tout à fait s'occuper de la sécurité de Dinoville, nous n'avons pas besoin de maître Dinoz comme toi.\n\nEt en tant que Capitaine de cette garde, je te garde à l'oeil !\n\nJe ne comprends toujours pas pourquoi sa majesté le Roi demande à te voir.",
+					"viens": "Si ça ne tenait qu'à moi, tu serais invité directement dans les géôles !\n\nEnfin, en attendant, sa majesté le Roi veut rencontrer le maître dinoz dont il entend parler depuis longtemps.",
+					"go": "Humpf, tu n'as qu'à suivre le chemin vers Dinoplaza, en passant par le cinema Paradino, tu arriveras au poste frontière pour accéder au château.\n\nNe te perds pas en route, et surtout ne fais pas attendre sa majesté le Roi !",
+					"suis": "Le capitaine est déjà partie loin devant, sa mission accomplie, elle n'a aucune envie de rester plus longtemps à vos côtés. Espérons qu'elle soit de meilleure humeur la prochaine fois que vous la rencontrerez."
+				},
+				"choice": {
+					"humpf": "...?",
+					"pf": "Que puis-je faire pour vous ?",
+					"chateau": "Mais enfin qu'est ce que j'ai fait ?",
+					"viens": "Je suis invité au château ?",
+					"go": "Où se trouve le château ?",
+					"suis": "En route !"
+				}
+			},
+			"captainLichen": {
+				"dialog": {
+					"begin": "Vous voyez un passage menant vers un large plateau surplombant tout Dinoplaza, Le château serait donc là depuis tout ce temps ! Il y a un attroupement de soldats autour du poste frontière protégeant l'accès au château.",
+					"block": "Te voilà... On peut dire que tu auras mis le temps !\n\nTon entrevue avec sa majesté le Roi va devoir attendre, l'accès au château est de nouveau bloqué.",
+					"lichen": "Comme tu peux le voir, un espèce de lichen phosphorescent nous empêche de continuer plus loin.",
+					"why": "Ca arrive de plus en plus régulièrement. J'avais pourtant déjà signalé à sa majesté qu'il ne fallait pas stocker autant de mana dans le château.\n\nForcément, la quantité astronomique de mana récolté durant vos Guerres du Mana doit être entreposé quelque part.\n\nMerci les maîtres dinoz encore une fois !",
+					"how": "Tu peux effectivement te rendre utile, le shaman mou doit avoir la solution à notre problème !\n\nEt dépêche toi, le Roi n'attend pas !",
+					"oue": "Le capitaine vous regarde du coin de l'oeil tout en donnant des instructions aux autres gardes en poste. Si vous voulez éviter ces foudres, il vaut mieux régler ce problème au plus vite."
+				},
+				"choice": {
+					"block": "Voyons voir de quoi il retourne.",
+					"lichen": "Bloqué ?",
+					"why": "Quelle est la raison de cette pousse aussi rapide ?",
+					"how": "Je peux sûrement faire quelque chose !",
+					"oue": "Direction fosselave !"
+				}
+			},
+			"shaman": {
+				"dialog": {
+					"potion": "Ohhh là... du calme l'ami, y'a pas le feu au lac...\n\nOn le voit pas bien souvent le Roi d'ailleurs, il s'amuse bien dans son château ?\n\nParaît que ça bouge pas mal ces temps-si, avec tout ce mana que vous produisez vous autres...",
+					"trankil": "Encore cette histoire de lichen qui pousse autour du château ?\n\nMoi, perso, ça m'étonne pas tellement... Le mana c'est pas de la mauvaise came, mais faut pas en abuser, sinon ça te bousille ton écosystème...\n\nJe sais pas trop à quoi i' joue le Roi, mais bon, tu sais quoi, il doit savoir ce qu'il fait, y'a des cerveaux là-bas...",
+					"alors": "Bah, écoute, la potion est pas très dure à préparer, mais il faut qu'elle soit bien frappée, si tu vois ce que je veux dire.\n\n...\n\nNan, tu vois pas ce que je veux dire...\n\nBen, le vénérable, il est sensé être au courant, donc je te donne la potion et tu vas voir avec lui !\n\nSi tu l'as déjà battu, ça ne devrait pas être un problème pour toi.",
+					"remede": "Vous obtenez une potion contenant une flamme bleu, il faut bien la frapper paraît-il !"
+				},
+				"choice": {
+					"potion": "On a un proooblème au château !",
+					"trankil": "Justement, cette récolte commence à avoir ces effets secondaires !",
+					"alors": "Espérons, en attendant, comment on résout ce problème ?",
+					"remede": "Le vénérable ? Gloups..."
+				}
+			},
+			"venerable": {
+				"dialog": {
+					"frappe": "Groumpf...GROOOOAAARRH !!!\n\nTu me déranges dans ma sieste pour une simple potion !\n\nPrépare toi à subir mon courroux ! GROOOOAAARRH !!!",
+					"pasgrr": "Vous vous éloignez du vénérable, mieux vaut être bien préparé avant d'aller le déranger.",
+					"grr": "Groumpf, toujours aussi puissant à ce que je vois.\n\nTrès bien, tu veux que je te rende service. Demande moi ce que tu veux.",
+					"cayest": "Alors disparaît, je n'aime pas quand tu viens me rendre visite, je finis toujours avec des bosses.",
+					"done": "Vous obtenez la potion contenant une flamme rouge, idéale pour brûler des plantes mana-ctives !"
+				},
+				"choice": {
+					"frappe": "Excusez moi de vous déranger, j'ai une potion...",
+					"grr": "Ha, ben ça tombe bieeeeennnn !",
+					"pasgrr": "Euh, je reviendrai plus tard finalement.",
+					"cayest": "En fait, c'est déjà fait !",
+					"done": "A bientôt !"
+				}
+			},
+			"captainPotion": {
+				"dialog": {
+					"begin": "Te revoilà, tu en auras mis du temps.\n\nBien, j'espère que tu as trouvé une solution à notre problème.",
+					"etvous": "Nous avons stoppé la prolifération de ce lichen mana-ctif.\n\nTu n'as plus qu'à brûler la source pour que l'on puisse enfin accéder au château.",
+					"lichenpouf": "...........\n\nNous voilà débarassé de ce lichen pour l'instant.",
+					"gocastle": "Le capitaine est partie loin devant vous, vous allez enfin faire la connaissance du Roi de Dinoville. Depuis le temps que Papy joe vous parle de ces parties de golf."
+				},
+				"choice": {
+					"etvous": "Oui capitaine ! (et de votre côté ?)",
+					"lichenpouf": "utiliser la potion",
+					"gocastle": "En route pour le château !"
+				}
+			},
+			"counselor": {
+				"dialog": {
+					"begin": "...\n\n...",
+					"rien": "Le Conseiller ne parle qu'au Roi et ne semble pas s'intéresser à vous. Il fait les 100 pas en attendant que vous partiez, étrangement, malgré sa cécité, il ne se cogne nulle part..."
+				},
+				"choice": {
+					"rien": "Pas très causant ce conseiller..."
+				}
+			},
+			"captainMissions": {
+				"dialog": {
+					"begin": "Tiens toi correctement en présence du Roi !",
+					"end": "Humpf, je suppose que je dois te féliciter.\n\nN'en profite pas pour faire le malin dans l'enceinte du château, je continue à avoir un oeil sur toi !"
+				},
+				"choice": {
+					"mission": "Consulter la liste des Missions",
+					"end": "J'ai terminé les missions"
+				}
+			},
+			"king": {
+				"dialog": {
+					"begin": "Vous entrez dans une large pièce, en son centre, vous apercevez le Roi, assis sur son trône, avec à ses côtés, le capitaine, ainsi qu'une personne énigmatique. Le Roi trépigne d'impatience de vous voir.",
+					"leroi": "Oh, oh, oh !\n\nVoilà enfin le maître dinoz dont j'entend parler depuis quelques temps !\n\nTu dois avoir énormément d'histoire à raconter, je t'en prie, installe-toi et raconte !",
+					"story": "Majesté, il n'est pas raisonnable de perdre du temps maintenant.\n\nLes affaires du royaume nécessitent votre attention...",
+					"toobad": "Vous avez malheureusement raison cher conseiller.\n\nMaître dinoz !\n\nLe royaume a besoin de toi !\n\nPourrais-tu réaliser quelques missions, tu seras récompensé à juste titre !\n\nTu peux aller voir mon capitaine pour consulter les missions importantes du royaume !\n\n...N'empêche, j'aimerais bien le visiter ce monde sombre...",
+					"end": "Félicitations maître dinoz !\n\nTu nous as rendu un bon coup de main.\n\nGrâce à toi et à notre chère capitaine, Dinoville est plus en sécurité que jamais.\n\nEt en plus j'ai pu visiter le monde sombre...\n\nQuel monde effrayant, qui aurait pu imaginer qu'il existe un Dinoland alternatif... à mon avis, nous n'avons pas fini d'en entendre parler..."
+				},
+				"choice": {
+					"leroi": "Votre majesté.",
+					"story": "Je peux vous raconter mon aventure dans le monde sombre !",
+					"toobad": "(...OUF)",
+					"end": "J'ai terminé les missions"
+				}
+			},
+			"names": {
+				"guard": "Garde du Roi",
+				"captain": "Capitaine de la garde",
+				"counselor": "Conseiller du Roi",
+				"king": "Roi de Dinoville",
+				"lichen": "Lichen",
+				"captainShort": "Capitaine"
+			}
 		}
 	},
 	"missions": {
@@ -11519,6 +11643,67 @@
 					"name": "Allumer le phare de l'Île des Damnés"
 				}
 			}
+		},
+		"roi": {
+			"roia": {
+				"name": "Les malles se font la malle",
+				"begin": "Le mana provoque des effets inattendus parfois, du mana s'est infiltré dans les murs du château jusqu'à la salle des trésors lors d'une fuite malencontreuse.<br>Maintenant, les coffres sont animés et belliqueux, ils se sont éparpillés partout, mais ceux qui trainent près de dinoville pourraient blesser des habitants.<br>Peux-tu supprimer les coffres et les ramener au château ?",
+				"end": "Tu as pu récupérer une partie des trésors du château, grâce à toi, la contribution mensuelle dinovillienne n'augmentera pas cette année.<br>Tu mérites une récompense.",
+				"kill": "Mimic"
+			},
+			"roib": {
+				"name": "Fuite de mana",
+				"begin": "Une fuite dans les cuves de mana du château a été repérée, il faudrait faire appel au mécanicien des îles atlantéinées pour réparer ça.<br>C'est lui qui a conçu le système de stockage du mana. Encore un incapable...",
+				"end": "Le mécanicien est venu réparer la fuite, j'ai entendu dire que tu lui avais fourni le matériel dont il avait besoin. Voilà une juste récompense.",
+				"broc1": {
+					"text": "les cuves du château sont encore cassées ? A chaque fois c'est la même chose, je veux bien réparer ça, mais à trop stocker de mana, voilà ce qui arrive !<br>Pourrais-tu me ramener des ingrédients pour que je puisse réparer ces cuves ?"
+				},
+				"fish": {
+					"name": "Donner 4 × Mérou Lujidané"
+				},
+				"broc2": {
+					"text": "Comment ? Un poisson pour réparer une cuve de mana ?<br>En fait, je me sers du mucus produit par le poisson pour colmater la brêche ... Et je mange le reste !"
+				},
+				"lightning": {
+					"name": "Donner 2 × Energie Foudre"
+				},
+				"broc3": {
+					"text": "Et ça c'est pour durcir le mucus ! Ca me paraissait pourtant évident..."
+				}
+			},
+			"roic": {
+				"name": "Lichen mana-ctif",
+				"begin": "Le lichen mana-ctif a de nouveau encerclé le château, il est apparu dans d'autres lieux de dinoville aussi.<br>Il faut de nouveau que tu ailles voir le shaman-mou et que tu éradiques la source de chaque pousse, nous avons réussi à maintenir un chemin hors du plateau de Dinoplaza, tu pourras aller<br>au grand tout chaud sans difficulté.",
+				"end": "Bien, la menace du lichen mana-ctif est contenu pour le moment, voilà ta récompense.",
+				"shaman": {
+					"text": "Encore cette histoire de lichen qui pousse autour du château ?<br>Bon ben, je m'en doutais un peu, j'ai prévu le stock, enfin, faut quand même que t'ailles voir le vénérable pour bien la frapper.<br>Allez, bon courage !"
+				},
+				"blue": {
+					"name": "Prendre une potion de flamme bleue",
+					"text": "Vous obtenez une potion contenant une flamme bleu, il faut bien la frapper paraît-il !"
+				},
+				"venerable": {
+					"name": "Combattre le Vénérable",
+					"begin": "Tu viens encore me déranger pour une histoire de potion...\nJe vais bien la rôtir cette fois-ci, et toi avec, tu arrêteras de venir troubler ma sieste.",
+					"win": "Groumph... Ca y est, tu es content, tu as ta potion ? Ne viens plus me déranger maintenant."
+				},
+				"red": {
+					"name": "Ramasser la potion de flamme rouge",
+					"text": "Vous obtenez la potion contenant une flamme rouge, idéale pour brûler des plantes mana-ctives !"
+				},
+				"lichen1": {
+					"text": "Vous venez d'utiliser une partie de la potion rouge, le lichen vient de disparaitre à cet endroit."
+				},
+				"captain": {
+					"text": "Parfait, la situation est stabilisé par ici pour le moment. Deux nouveaux cas de lichen sont apparu aux alentours, il faut maintenant aller à Dinoville et à Forcebrut pour lutter contre cette<br>menace envahissante."
+				},
+				"lichen2": {
+					"text": "Vous venez d'utiliser une partie de la potion rouge, le lichen vient de disparaitre à cet endroit."
+				},
+				"lichen3": {
+					"text": "Vous venez d'utiliser le reste de la potion rouge, le lichen vient de disparaitre à cet endroit."
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -11657,6 +11842,9 @@
 		},
 		"invoc": {
 			"name": "Les invocations"
+		},
+		"king": {
+			"name": "Les missions du Roi"
 		}
 	},
 	"reportModal": {

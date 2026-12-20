@@ -65,7 +65,9 @@ const GROUP_DIALOG_FIGHTS = new Set([
 	'caush_king_recharge:fight',
 	'caush_mandra_villa:fight',
 	'caush_belius:fight',
-	'caush_belius_taurus:fight'
+	'caush_belius_taurus:fight',
+	// Búsqueda del Rey: «fightgroup» del original contra el Venerable (inyectado en su conversación).
+	'venerable:king_vener_fight'
 ]);
 
 export function dialogFightAllowsGroup(dialogId: string, phaseId: string): boolean {

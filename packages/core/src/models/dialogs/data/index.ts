@@ -39,6 +39,7 @@ import {
 import { invocationDialogs } from './invoc.dialog.js';
 import { jeromeKDinovilleDialog, jeromeKSteppesDialog } from './jeromeTrader.dialog.js';
 import { jovebozeDialog, jovebozeIslandDialog } from './joveboze.dialog.js';
+import { kingDialogs } from './king.dialog.js';
 import { madameXDialog } from './madameX.dialog.js';
 import {
 	magnetiteCitadelGuardAssaultDialog,
@@ -218,5 +219,7 @@ export const dialogDefinitions = [
 	// Invocaciones (invoc): el Maestro Zenit y los NPC de cada raza
 	...invocationDialogs,
 	// Gulom y el Orbe Oscuro (Mundo Sombra)
-	...gulomDialogs
+	...gulomDialogs,
+	// Búsqueda del Rey de Dinovilla (king): del Guardia del Rey al castillo
+	...kingDialogs
 ];

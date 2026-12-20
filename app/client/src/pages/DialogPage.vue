@@ -100,6 +100,13 @@ const missionNpcNameKey = computed(() =>
 	typeof route.query.missionNpcNameKey === 'string' ? route.query.missionNpcNameKey : ''
 );
 
+/** Pose del retrato en una conversación de misión (`frame` del `<talk>` original). */
+const missionFrame = computed(() =>
+	typeof route.query.missionFrame === 'string' && route.query.missionFrame.length > 0
+		? route.query.missionFrame
+		: 'speak'
+);
+
 const isTerminalPhase = computed(() => {
 	const phase = dialogState.value;
 
@@ -159,7 +166,7 @@ function buildInlineMissionDialogState(): DialogPhaseResponse {
 		pnj: {
 			image: false,
 			gfx: missionGfx.value,
-			frame: 'speak',
+			frame: missionFrame.value,
 			background: missionBackground.value
 		},
 		links: [],
@@ -335,7 +342,8 @@ watch(
 		route.query.missionNameKey,
 		route.query.missionNpcNameKey,
 		route.query.missionGfx,
-		route.query.missionBackground
+		route.query.missionBackground,
+		route.query.missionFrame
 	],
 	() => {
 		void loadDialog();
