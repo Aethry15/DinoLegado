@@ -1,11 +1,12 @@
-import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState } from '../../../../prisma/index.js';
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import { finishReadyClinicOperations, getActiveClinicStatuses } from '../../Clinic/Service/clinicActivity.service.js';
+import { settleMine } from '../../Mine/Service/mineSettlement.js';
 import { prisma } from '../../prisma.js';
 import { toDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
 import TournamentManager from '../../utils/tournamentManager.js';
@@ -35,6 +36,7 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 		const clinicIds = dinozIds.filter(dinoz => dinoz.state === DinozState.clinic).map(dinoz => dinoz.id);
 		await finishReadyClinicOperations(tx, authedId, clinicIds);
 		for (const dinoz of dinozIds) {
+			if (dinoz.state === DinozState.mining) await settleMine(tx, dinoz.id);
 			await applyUnfreezeIfNeeded(tx, dinoz.id);
 			const restInfo = await applyRestIfNeeded(tx, dinoz.id);
 			if (restInfo) {
@@ -81,10 +83,14 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
 	const currentTournament = await TournamentManager.getCurrentTournamentState(prisma);
 	const dinozList: DinozFiche[] = [];
-	const occupied = new Set((await prisma.clanBattleDinoz.findMany({
-		where: { dinozId: { in: playerData.dinoz.map(d => d.id) }, ...activeChampionshipSlot() },
-		select: { dinozId: true }
-	})).map(slot => slot.dinozId));
+	const occupied = new Set(
+		(
+			await prisma.clanBattleDinoz.findMany({
+				where: { dinozId: { in: playerData.dinoz.map(d => d.id) }, ...activeChampionshipSlot() },
+				select: { dinozId: true }
+			})
+		).map(slot => slot.dinozId)
+	);
 	for (const dinoz of playerData.dinoz) {
 		const fiche = toDinozFiche(
 			playerData,

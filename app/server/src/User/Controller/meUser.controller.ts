@@ -1,4 +1,3 @@
-import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
@@ -8,7 +7,8 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getMaxXp, orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { GameLogType } from '../../../../prisma/index.js';
+import { DinozState, GameLogType } from '../../../../prisma/index.js';
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
 import { claimPendingDojoPrizes } from '../../Dojo/Service/pendingDojoPrize.service.js';
 import { claimAnniversaryCandles } from '../../Events/Service/anniversaryCandles.service.js';
@@ -16,6 +16,7 @@ import { claimChristmasDailyTicket } from '../../Events/Service/christmasDailyTi
 import { getEventEdition } from '../../Events/Service/eventTracking.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+import { settleUserMines } from '../../Mine/Service/mineSettlement.js';
 import { prisma } from '../../prisma.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { isSameDay } from '../../utils/dateHelpers.js';
@@ -32,6 +33,9 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply, _official
 			await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId}::uuid FOR NO KEY UPDATE`;
 			const [clock] = await tx.$queryRaw<{ at: Date }[]>`SELECT clock_timestamp() AS at`;
 			connectedAt = clock.at;
+			// Jornadas de la mina terminadas: antes del reinicio diario, para que un Dino que acaba de salir
+			// reciba las acciones de hoy y uno que sigue dentro no las reciba.
+			await settleUserMines(tx, userId, connectedAt);
 			const user = await tx.user.findUnique({
 				where: { id: userId },
 				select: {
@@ -43,6 +47,7 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply, _official
 							life: true,
 							maxLife: true,
 							remaining: true,
+							state: true,
 							items: { select: { itemId: true } },
 							skills: { select: { skillId: true, state: true } },
 							followers: { select: { id: true } }
@@ -151,8 +156,9 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply, _official
 					data: { life: newHp }
 				});
 			}
-			// Reset remaining for each dinoz
+			// Reset remaining for each dinoz. Las acciones de un Dino en la mina las gasta su jornada.
 			for (const d of user.dinoz) {
+				if (d.state === DinozState.mining) continue;
 				let remaining = 3;
 				if (user.matelasseur) remaining++;
 				await tx.dinoz.update({

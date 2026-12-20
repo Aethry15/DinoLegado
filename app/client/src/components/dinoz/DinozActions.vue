@@ -85,6 +85,12 @@
 				help
 			/>
 			<DZDisclaimer
+				v-if="dinoz.state === DINOZ_STATE.mining"
+				content="dinoz.hud.mining"
+				:params="{ time: unfreezeCountdown }"
+				timer
+			/>
+			<DZDisclaimer
 				v-if="dinoz.actions?.some(a => a.name === Action.STOP_REST) && !dinoz.rest?.maxed"
 				:content="$t('dinoz.hud.resting', { hp: dinoz.rest?.regen ?? 1, min: restCountdown })"
 				timer
@@ -439,8 +445,9 @@ export default defineComponent({
 				this.missionRefreshing = false;
 			});
 		},
+		// También cuenta el final de la jornada de la mina: los dos estados guardan su fecha en stateTimer.
 		updateUnfreezeCountdown() {
-			if (this.dinoz.state !== DINOZ_STATE.unfreezing) {
+			if (this.dinoz.state !== DINOZ_STATE.unfreezing && this.dinoz.state !== DINOZ_STATE.mining) {
 				this.unfreezeSecondsLeft = 0;
 				return;
 			}
@@ -1298,6 +1305,9 @@ export default defineComponent({
 						params: { id: this.dinozId },
 						query: typeof action.prop === 'string' ? { sneak: action.prop } : {}
 					});
+					break;
+				case Action.MINE:
+					this.$router.push({ name: 'MinePage', params: { id: this.dinozId } });
 					break;
 				case Action.CEF:
 					this.$router.push({

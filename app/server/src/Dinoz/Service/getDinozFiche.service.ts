@@ -1,4 +1,3 @@
-import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { Action } from '@dinorpg/core/models/dinoz/dinozActions.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
@@ -6,9 +5,11 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState } from '../../../../prisma/index.js';
+import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { getAvailableClanActionsForDinoz } from '../../Clan/Service/clanActionDinoz.service.js';
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import { finishReadyClinicOperations, getActiveClinicStatuses } from '../../Clinic/Service/clinicActivity.service.js';
+import { settleMine } from '../../Mine/Service/mineSettlement.js';
 import { advanceDinozMissionOnWait } from '../../Mission/Controller/mission.progress.js';
 import { repairRecipeBookArrival } from '../../Mission/Controller/recipeBookArrival.js';
 import { prisma } from '../../prisma.js';
@@ -66,6 +67,9 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 		if (targetDinoz.state === DinozState.clinic) {
 			await finishReadyClinicOperations(tx, authedId, [dinozId]);
 		}
+		if (targetDinoz.state === DinozState.mining) {
+			await settleMine(tx, dinozId);
+		}
 		await advanceDinozMissionOnWait(tx, dinozId);
 		return applyRestIfNeeded(tx, dinozId);
 	});
@@ -97,7 +101,9 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 	// Create the answer that will be sent back
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
 	const ret = toDinozFiche(playerData, dinozId, ficheRest, currentTournament, completedClanActionKeys);
-	if (await prisma.clanBattleDinoz.findFirst({ where: { dinozId, ...activeChampionshipSlot() }, select: { id: true } })) {
+	if (
+		await prisma.clanBattleDinoz.findFirst({ where: { dinozId, ...activeChampionshipSlot() }, select: { id: true } })
+	) {
 		ret.championshipOccupied = true;
 		ret.actions = [];
 		return reply.send(ret);

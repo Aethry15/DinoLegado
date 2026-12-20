@@ -356,6 +356,11 @@
 			"dinoz": "{name} completed all of {npc}'s missions! Reward: {potions} Madam Irma's Potions.",
 			"account": "This is the first time your account completes {npc}'s missions! Extra reward: {potions} Madam Irma's Potions.",
 			"chestWaiting": "Your first-completion reward for {npc}'s missions does not fit in your inventory: it is waiting in a chest at {npc}'s place."
+		},
+		"mineShift": {
+			"saved": "{name} finished {shifts} shift(s) in the mine ({zone}). Stored so far: {loot}.",
+			"paid": "{name} left the mine ({zone}) after {shifts} shift(s) and got: {loot}.",
+			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		}
 	},
 	"homepage": {
@@ -572,7 +577,8 @@
 		"clansList": "DinoLegado [ Clan: ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
-		"missions": "DinoLegado [ Missions ]"
+		"missions": "DinoLegado [ Missions ]",
+		"mine": "DinoLegado [ Mine ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1646,7 +1652,26 @@
 			"unavailable": "This chest is no longer available."
 		},
 		"caushUnionStopped": "Your Dinoz has left the formation.",
-		"caushDoorEntered": "Your Dinoz has opened the door... what mysteries are to be found behind it?"
+		"caushDoorEntered": "Your Dinoz has opened the door... what mysteries are to be found behind it?",
+		"mine": {
+			"dinozMining": "Your Dinoz is working in the mine and cannot do anything else until the shift ends.",
+			"notMining": "Your Dinoz is not in the mine.",
+			"unknownZone": "That area does not exist.",
+			"blocked": {
+				"feature": "The mine is closed for now.",
+				"place": "Your Dinoz has to be at the Coral Mines.",
+				"dead": "Your Dinoz has no life left.",
+				"busy": "Your Dinoz is busy.",
+				"group": "Your Dinoz has to go alone, without a group.",
+				"actions": "Your Dinoz needs today's 3 actions unused.",
+				"cooldown": "Your Dinoz has just left the mine: it can go back in tomorrow."
+			},
+			"locked": {
+				"level": "Your Dinoz does not have the level needed for that area.",
+				"quest": "Your account has not finished the quest of that area.",
+				"skill": "Your Dinoz has no skill to gather in that area."
+			}
+		}
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -1799,7 +1824,8 @@
 			"dojoTeam": "This Dinoz is registered to a tournament. It cannot surpass the level {max} until this tournament is finished.",
 			"unfreezeCountdown": "This Dinoz is waking up and will be available in {time}",
 			"defendingDevourer": "Your Dinoz is busy defending the Devourer.",
-			"registeredTID": "Your Dinoz is registered for the next TID."
+			"registeredTID": "Your Dinoz is registered for the next TID.",
+			"mining": "Your Dinoz is working in the mine. The shift ends in {time}."
 		},
 		"stateReason": {
 			"frozen": "You Dinoz is frozen",
@@ -3891,7 +3917,8 @@
 			"demon_shop": "Browse the available demons and summon one with tickets.",
 			"sneak": "Cross the area without being seen by Grizorg's guards.",
 			"stop_union": "Your Dinoz is waiting for reinforcements in front of the gate of Caushemesh. It takes 14 Dinoz to break it down.",
-			"enter_door": "14 Dinoz have gathered to break down the gate leading to Caushemesh!"
+			"enter_door": "14 Dinoz have gathered to break down the gate leading to Caushemesh!",
+			"mine": "Send your Dinoz to gather on its own for 24-hour shifts, or see how its shift is going."
 		},
 		"name": {
 			"fight": "Fight",
@@ -3940,7 +3967,8 @@
 			"demon_shop": "Demon Shop",
 			"sneak": "Infiltrate",
 			"stop_union": "Leave the formation",
-			"enter_door": "Go through the gate"
+			"enter_door": "Go through the gate",
+			"mine": "Mine"
 		}
 	},
 	"fight": {
@@ -12167,6 +12195,64 @@
 				"fightWon": "These guards won't be a problem any more, you must continue on your way if you ever want to make it to grizorg's throne!",
 				"fightLost": "Grizorg is really close now, you must persevere if you want to reach him! Be strong!"
 			}
+		}
+	},
+	"mine": {
+		"title": "Coral Mines",
+		"intro": "From here you can send your Dinoz to gather in another area of the map. It works on its own for 24-hour shifts: each shift uses the day’s actions and gives gold and ingredients, but no experience. What it gathers is stored in the mine and paid all at once when you take it out. While it works it cannot do anything else, and it cannot be taken out before the shift ends.",
+		"rules": "Each shift lasts {hours} hours, uses {actions} of the day’s actions and gives {gold} gold, plus what it gathers with each action.",
+		"skills": {
+			"title": "Gathering skills (it needs at least one):",
+			"hunt": "hunts",
+			"seek": "searches",
+			"fish": "fishes",
+			"energy": "absorbs energy",
+			"cueille": "picks plants"
+		},
+		"level": "Level {level}",
+		"quest": {
+			"nimbao": "Both Nimbao quests finished",
+			"caush": "The Caushemesh quest finished"
+		},
+		"confirm": "Send your Dinoz to gather in {zone}? It will work for {hours} hours, use its {actions} actions of the day, and you will not be able to take it out before the shift ends.",
+		"shift": {
+			"endsIn": "Your Dinoz is gathering in {zone}. The shift ends in {time}.",
+			"continues": "When each shift ends, what it gathered is stored in the mine and another one starts, using that day’s actions. You will get it all at once when you take it out.",
+			"leave": "Leave the mine",
+			"leavingNotice": "Your Dinoz will leave the mine when this shift ends and you will get everything stored.",
+			"stay": "Stay in the mine"
+		},
+		"back": "Back to the Dinoz",
+		"blocked": {
+			"feature": "The mine is closed for now.",
+			"place": "Your Dinoz has to be at the Coral Mines.",
+			"dead": "Your Dinoz has no life left.",
+			"busy": "Your Dinoz is busy.",
+			"group": "Your Dinoz has to go alone, without a group.",
+			"actions": "Your Dinoz needs today's 3 actions unused.",
+			"cooldown": "Your Dinoz has just left the mine: it can go back in tomorrow."
+		},
+		"zone": {
+			"dinoland": "Dinoland",
+			"jungle": "Grumhel Jungle",
+			"iles": "Atlanteid Islands",
+			"gtc": "Great Hot All",
+			"steppe": "Magnetic Steppes",
+			"nimbao": "Nimbao",
+			"caush": "Caushemesh"
+		},
+		"locked": {
+			"level": "Level too low",
+			"quest": "Quest not finished",
+			"skill": "No skill to gather here"
+		},
+		"pending": {
+			"title": "Stored in the mine: {shifts} shift(s)"
+		},
+		"report": {
+			"title": "Paid on leaving: {shifts} shift(s)",
+			"noIngredients": "It found no ingredients.",
+			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		}
 	}
 }

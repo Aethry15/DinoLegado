@@ -86,6 +86,7 @@ model Dinoz {
   stateTimer         DateTime?             @db.Timestamptz(3)
   catches            DinozCatch[]
   concentration      DinozConcentration?
+  mine               DinozMine?
   fight              Boolean               @default(true)
   gather             Boolean               @default(true)
   leaderId           Int?                  @map("following")
@@ -146,6 +147,27 @@ model DinozConcentration {
 
   @@index([sessionId])
   @@map("dinoz_concentration")
+}
+
+// Mina de las Minas de Coral. Una fila por Dino: la jornada en curso mientras el Dino está en estado
+// `mining`, y después la fecha en que salió, para que no vuelva a entrar hasta el cambio de día.
+model DinozMine {
+  dinozId     Int       @id
+  zone        String    @db.VarChar(16)
+  startedAt   DateTime  @db.Timestamptz(3)
+  // Fin de la jornada en curso: entonces se guarda lo recolectado y, si nadie lo retiró, empieza la siguiente.
+  shiftEndsAt        DateTime  @db.Timestamptz(3)
+  // El jugador pidió retirarlo: sale al acabar la jornada en curso y cobra todo lo guardado.
+  leaving            Boolean   @default(false)
+  shifts             Int       @default(0)
+  // Lo recolectado en las jornadas terminadas, que se cobra al salir: oro y { ingredientId: cantidad }.
+  pendingGold        Int       @default(0)
+  pendingIngredients Json      @default("{}")
+  lastReport         Json?
+  endedAt            DateTime? @db.Timestamptz(3)
+  dinoz              Dinoz     @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+
+  @@map("dinoz_mine")
 }
 
 model DinozConcentrationSession {
@@ -2345,6 +2367,8 @@ enum DinozState {
 
 
   clinic
+
+  mining
 }
 
 

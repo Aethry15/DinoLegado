@@ -25,6 +25,7 @@ export async function getDinozGatherData(dinozId: number, userId: string) {
 					placeId: true,
 					level: true,
 					life: true,
+					state: true,
 					items: { select: { itemId: true } },
 					gather: true,
 					user: {},

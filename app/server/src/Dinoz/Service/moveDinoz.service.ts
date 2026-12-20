@@ -17,6 +17,7 @@ import { requireStoredFightReceipt } from '../../Fight/Service/fightReceipt.serv
 import { movementListener } from '../../Fight/Service/movementListener.service.js';
 import { settleTowerGuardianFight } from '../../Fight/Service/towerGuardianFight.service.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+import { assertNotMining } from '../../Mine/mineGuard.js';
 import { prisma } from '../../prisma.js';
 import { processScenarioMoveFight } from '../../Scenario/Service/scenarioMoveFight.service.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
@@ -44,6 +45,7 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 	// lock (moveDinozHandler) on fresh data and before any side effect (follower release, fights,
 	// movement events, Syphon, missions, stats or logs). Publication takes the same lock.
 	if (dinoz.state === DinozState.selling) throw new ExpectedError('invalidDinozState');
+	assertNotMining([dinoz.state]);
 	if (dinoz.canRename) throw new ExpectedError(`Dinoz has to be named`);
 	if (dinoz.leaderId) {
 		throw new ExpectedError('notLeader', { params: { dinozId } });

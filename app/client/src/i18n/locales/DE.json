@@ -355,6 +355,11 @@
 			"dinoz": "{name} hat alle Missionen von {npc} abgeschlossen! Belohnung: {potions} Tränke (Potion de Madame Irma).",
 			"account": "Dein Konto hat die Missionen von {npc} zum ersten Mal abgeschlossen! Zusatzbelohnung: {potions} Tränke (Potion de Madame Irma).",
 			"chestWaiting": "Deine Belohnung für den ersten Abschluss der Missionen von {npc} passt nicht in dein Inventar: Sie wartet in einer Truhe bei {npc}."
+		},
+		"mineShift": {
+			"saved": "{name} hat {shifts} Schicht(en) in der Mine beendet ({zone}). Bisher aufbewahrt: {loot}.",
+			"paid": "{name} hat die Mine verlassen ({zone}) nach {shifts} Schicht(en) und bekam: {loot}.",
+			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		}
 	},
 	"homepage": {
@@ -567,7 +572,8 @@
 		"clansList": "DinoLegado [ Clans ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
-		"missions": "Missions"
+		"missions": "Missions",
+		"mine": "DinoLegado [ Mine ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1576,6 +1582,25 @@
 				"invalid": "Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPG-, WEBP- oder GIF-Datei.",
 				"tooLarge": "Das Bild ist zu groß (höchstens 1 MB)."
 			}
+		},
+		"mine": {
+			"dinozMining": "Dein Dinoz arbeitet in der Mine und kann bis zum Ende der Schicht nichts anderes tun.",
+			"notMining": "Dein Dinoz ist nicht in der Mine.",
+			"unknownZone": "Dieses Gebiet gibt es nicht.",
+			"blocked": {
+				"feature": "Die Mine ist vorerst geschlossen.",
+				"place": "Dein Dinoz muss in den Korallenminen sein.",
+				"dead": "Dein Dinoz hat keine Lebenspunkte mehr.",
+				"busy": "Dein Dinoz ist beschäftigt.",
+				"group": "Dein Dinoz muss allein gehen, ohne Gruppe.",
+				"actions": "Dein Dinoz braucht seine 3 heutigen Aktionen, unbenutzt.",
+				"cooldown": "Dein Dinoz hat die Mine gerade verlassen: Er kann morgen wieder hinein."
+			},
+			"locked": {
+				"level": "Dein Dinoz hat nicht die nötige Stufe für dieses Gebiet.",
+				"quest": "Dein Konto hat die Quest dieses Gebiets nicht abgeschlossen.",
+				"skill": "Dein Dinoz hat keine Fähigkeit, um in diesem Gebiet zu sammeln."
+			}
 		}
 	},
 	"tooltip": {
@@ -1709,7 +1734,8 @@
 			"dojoTeam": "Dieser Dinoz ist bei einem Wettkampf angemeldet. Er kann die Stufe {max} nicht überschreiten bis der laufende Wettkampf beendet ist.",
 			"unfreezeCountdown": "Dieser Dinoz ist am Aufwachen und wird um {time} verfügbar sein",
 			"defendingDevourer": "Dein Dinoz verteidigt gerade die Verschlingerin.",
-			"registeredTID": "Votre dinoz est inscrit pour le prochain TID."
+			"registeredTID": "Votre dinoz est inscrit pour le prochain TID.",
+			"mining": "Dein Dinoz arbeitet in der Mine. Die Schicht endet in {time}."
 		},
 		"stateReason": {
 			"frozen": "Dein Dinoz ist eingefroren.",
@@ -3798,7 +3824,8 @@
 			"demon_shop": "Sieh dir die verfügbaren Dämonen an und beschwöre einen mit Tickets.",
 			"sneak": "Durchquere das Gebiet, ohne von Grizorgs Wachen gesehen zu werden.",
 			"stop_union": "Dein Dinoz wartet vor dem Tor von Caushemesh auf Verstärkung. Es braucht 14 Dinoz, um es einzureißen.",
-			"enter_door": "14 Dinoz haben sich versammelt, um das Tor nach Caushemesh einzureißen!"
+			"enter_door": "14 Dinoz haben sich versammelt, um das Tor nach Caushemesh einzureißen!",
+			"mine": "Schicke deinen Dinoz für Schichten von 24 Stunden allein zum Sammeln, oder sieh nach, wie seine Schicht läuft."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3847,7 +3874,8 @@
 			"demon_shop": "Dämonenladen",
 			"sneak": "Infiltrieren",
 			"stop_union": "Formation verlassen",
-			"enter_door": "Durch das Tor gehen"
+			"enter_door": "Durch das Tor gehen",
+			"mine": "Mine"
 		}
 	},
 	"fight": {
@@ -12024,6 +12052,64 @@
 				"fightWon": "Diese Wachen werden keine Probleme mehr machen. Du musst deinen Weg fortsetzen, wenn du jemals den Thron von Grizorg erreichen willst!",
 				"fightLost": "Grizorg ist wirklich nah. Du must dich jetzt zusammenreißen, wenn du ihn erreichen willst! Sei stark!"
 			}
+		}
+	},
+	"mine": {
+		"title": "Mines de Corail",
+		"intro": "Von hier aus kannst du deinen Dinoz zum Sammeln in ein anderes Gebiet der Karte schicken. Er arbeitet allein in Schichten von 24 Stunden: Jede Schicht verbraucht die Aktionen des Tages und bringt Gold und Zutaten, aber keine Erfahrung. Das Gesammelte wird in der Mine aufbewahrt und auf einmal ausgezahlt, wenn du ihn herausholst. Während er arbeitet, kann er nichts anderes tun, und er kann nicht vor dem Ende der Schicht herausgeholt werden.",
+		"rules": "Jede Schicht dauert {hours} Stunden, verbraucht {actions} Aktionen des Tages und bringt {gold} Gold, dazu was er bei jeder Aktion sammelt.",
+		"skills": {
+			"title": "Sammelfähigkeiten (er braucht mindestens eine):",
+			"hunt": "jagt",
+			"seek": "sucht",
+			"fish": "angelt",
+			"energy": "nimmt Energie auf",
+			"cueille": "pflückt Pflanzen"
+		},
+		"level": "Stufe {level}",
+		"quest": {
+			"nimbao": "Beide Nimbao-Quests abgeschlossen",
+			"caush": "Die Caushemesh-Quest abgeschlossen"
+		},
+		"confirm": "Deinen Dinoz zum Sammeln nach {zone} schicken? Er arbeitet {hours} Stunden, verbraucht seine {actions} Aktionen des Tages, und du kannst ihn nicht vor dem Ende der Schicht herausholen.",
+		"shift": {
+			"endsIn": "Dein Dinoz sammelt in {zone}. Die Schicht endet in {time}.",
+			"continues": "Am Ende jeder Schicht wird das Gesammelte in der Mine aufbewahrt und eine neue beginnt, die die Aktionen dieses Tages verbraucht. Du bekommst alles auf einmal, wenn du ihn herausholst.",
+			"leave": "Die Mine verlassen",
+			"leavingNotice": "Dein Dinoz verlässt die Mine am Ende dieser Schicht und du bekommst alles Aufbewahrte.",
+			"stay": "In der Mine bleiben"
+		},
+		"back": "Zurück zum Dinoz",
+		"blocked": {
+			"feature": "Die Mine ist vorerst geschlossen.",
+			"place": "Dein Dinoz muss in den Korallenminen sein.",
+			"dead": "Dein Dinoz hat keine Lebenspunkte mehr.",
+			"busy": "Dein Dinoz ist beschäftigt.",
+			"group": "Dein Dinoz muss allein gehen, ohne Gruppe.",
+			"actions": "Dein Dinoz braucht seine 3 heutigen Aktionen, unbenutzt.",
+			"cooldown": "Dein Dinoz hat die Mine gerade verlassen: Er kann morgen wieder hinein."
+		},
+		"zone": {
+			"dinoland": "Dinoland",
+			"jungle": "Grumhel-Dschungel",
+			"iles": "Atlanteiden-Inseln",
+			"gtc": "Großer Heißer",
+			"steppe": "Magnetische Steppen",
+			"nimbao": "Nimbao",
+			"caush": "Caushemesh"
+		},
+		"locked": {
+			"level": "Stufe zu niedrig",
+			"quest": "Quest nicht abgeschlossen",
+			"skill": "Keine Fähigkeit zum Sammeln hier"
+		},
+		"pending": {
+			"title": "In der Mine aufbewahrt: {shifts} Schicht(en)"
+		},
+		"report": {
+			"title": "Beim Verlassen ausgezahlt: {shifts} Schicht(en)",
+			"noIngredients": "Er hat keine Zutaten gefunden.",
+			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		}
 	}
 }

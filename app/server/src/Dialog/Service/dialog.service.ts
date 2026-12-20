@@ -12,6 +12,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
+import { assertNotMining } from '../../Mine/mineGuard.js';
 import { advanceDinozMissionOnTalk } from '../../Mission/Controller/mission.progress.js';
 import { prisma } from '../../prisma.js';
 import { applyMbeginActionTx, canOfferMbeginTx } from '../../Scenario/Service/mbeginProgress.service.js';
@@ -201,6 +202,7 @@ export async function assertDialogAvailability(
 	if (dinoz?.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}
+	assertNotMining([dinoz?.state]);
 	if (dialog.inject.length > 0) {
 		throw new ExpectedError('dialogNotAvailable');
 	}
