@@ -66,15 +66,21 @@ describe('Actions de clan sur la fiche Dinoz', () => {
 		});
 	});
 
-	it('conserve un affichage de chantier terminé et suit le clan actuel', async () => {
+	it('cache un chantier terminé par le clan et suit le clan actuel', async () => {
 		const user = await createTestUser({ withTutorial: false });
 		const oldClan = await createClanWithMember(user.id);
 		await setClinicStep(user.id, 8);
 		await prisma.clanActionProgress.create({
 			data: { clanId: oldClan.id, actionKey: 'hopita', progress: 600, completedAt: new Date() }
 		});
-		const oldActions = await getAvailableClanActionsForDinoz(user.id, PlaceEnum.CLINIQUE);
-		expect(oldActions[0]?.clanAction?.completed).toBe(true);
+		// Ni le compteur ni la contribution x10 : la clinique de ce clan est construite.
+		const oldActions = await getAvailableClanActionsForDinoz(user.id, PlaceEnum.CLINIQUE, {
+			fight: true,
+			gather: true,
+			remaining: 10,
+			irmaStock: 10
+		});
+		expect(oldActions).toEqual([]);
 
 		const newLeader = await createTestUser({ withTutorial: false });
 		const newClan = await prisma.clan.create({
