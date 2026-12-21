@@ -529,10 +529,54 @@ function variantTail(detail, t, d = 0) {
 		}
 	});
 }
-// Detailed model. Each shape shares one contour with its clipped color layers.
+// Los rasguños y los morados se dibujan en las coordenadas de cada pieza.
+// Sus colores son independientes del plumaje.
+function scratches(x, y, angle, scale) {
+	group(x, y, angle, scale, () => {
+		const cuts = 'M-14 -3Q-5 -6 14 -5Q1 -3 -12 0ZM-11 5Q-3 2 10 2L-8 8Z';
+		group(0, 1.8, 0, 1, () => path(cuts, '#ffe0a7bc'));
+		path(cuts, '#72261f');
+		trace('M-8 -8L-4 0M2 1L5 6', '#712327', 1.7);
+	});
+}
+
+function cheekWound() {
+	// El moretón se limita al plumaje de la mejilla.
+	const shadow = g.createRadialGradient(178, 99, 1, 178, 99, 18);
+	shadow.addColorStop(0, '#492035b8');
+	shadow.addColorStop(0.53, '#78375494');
+	shadow.addColorStop(1, '#9a344100');
+	path('M161 90L176 94L172 89Q185 97 198 97Q192 104 178 106L183 103Q171 105 161 99L170 99Z', shadow);
+	path('M138 83L166 93L157 93L164 98Q150 94 138 83Z', '#8c393274');
+	path('M137 83Q148 89 170 95L156 94L160 97L149 93Z M143 95L156 100L151 100Z', '#791d21');
+	path('M147 89Q158 92 156 96C153 103 157 110 151 112Q146 111 150 104Q153 96 147 89Z', '#a31516');
+	path('M154 94L153 104L152 99L150 92Z M150 109Q151 105 153 106L152 110Z', '#f4522a');
+}
+
+function wingWound() {
+	path('M100 155Q115 132 143 129L137 135L155 131Q136 148 119 151L124 145Z', '#86323f77');
+	path('M98 159L124 136L121 142L145 130Q133 141 113 149Z M119 157L140 144L135 150Z', '#782125');
+	path('M101 157L120 143L117 147L131 141Q120 150 112 151L99 164Z', '#b41c13');
+	path('M98 161L111 154L106 158Z M129 154L140 147L136 151Z', '#ffda8a');
+}
+
+// La vida solo selecciona marcas sobre el mismo dibujo y la misma animación.
+const sheetMarks = {
+	scratched: {
+		chest: () => scratches(194, 169, -0.34, 0.82),
+		cheek: () => scratches(157, 93, 0.56, 1.05),
+		wing: () => scratches(115, 151, -0.72, 1.17)
+	},
+	critical: {
+		chest: () => path('M184 177L202 166L198 171Z M194 178L208 170L204 174Z', '#812727'),
+		cheek: cheekWound,
+		wing: wingWound
+	}
+};
 
 // Modelo detallado para la ficha y el retrato junto a las barras.
-function detailedPicori(t = 0, icon = false) {
+function detailedPicori(t = 0, icon = false, marks) {
+	const blink = !icon && t > 2.64 && t < 2.77;
 	const phase = t * tau,
 		breath = icon ? 0 : sin(phase),
 		flap = icon ? 0 : sin(phase * 2);
@@ -615,6 +659,7 @@ function detailedPicori(t = 0, icon = false) {
 			mark('M169 183Q198 185 216 171M175 199Q194 195 206 183M214 146L231 156', plume('#b55720'));
 		}
 	);
+	marks?.chest();
 	group(171, 110, 0.028 * breath, 1, () => {
 		g.translate(-171, -110);
 		if (traits[1] === 1)
@@ -667,9 +712,10 @@ function detailedPicori(t = 0, icon = false) {
 			2.95
 		);
 		if (traits[1] !== 1) variantCrest(true, icon ? 0 : t);
+		marks?.cheek();
 		function iris(x, y, scale, angle) {
 			group(x, y, angle, scale, () => {
-				if (!icon && t > 2.64 && t < 2.77) {
+				if (blink) {
 					mark('M-15 1Q0 7 15 -2', '#682016', 2.85);
 					return;
 				}
@@ -689,8 +735,8 @@ function detailedPicori(t = 0, icon = false) {
 			});
 		}
 		if (traits[0] !== 1) {
-			group(237, traits[0] === 3 ? 76 : 79, 0.16, 1, () => newGaze(true, true, !icon && t > 2.64 && t < 2.77));
-			group(193, traits[0] === 3 ? 78 : 81, 0.058, 1, () => newGaze(true, false, !icon && t > 2.64 && t < 2.77));
+			group(237, traits[0] === 3 ? 76 : 79, 0.16, 1, () => newGaze(true, true, blink));
+			group(193, traits[0] === 3 ? 78 : 81, 0.058, 1, () => newGaze(true, false, blink));
 		} else {
 			group(237, 79, 0.16, 1, () => {
 				g.scale(-0.45, 0.84);
@@ -745,6 +791,7 @@ function detailedPicori(t = 0, icon = false) {
 			plume('#923a18'),
 			2.6
 		);
+		marks?.wing();
 	});
 }
 
@@ -974,7 +1021,39 @@ const home = [
 ];
 const originalModels = actorSet.models,
 	lifeBar = imageFrom(resources.LIFE);
+const life = $('life'),
+	lifePresets = document.querySelectorAll('#health [data-life]');
+function sheetHealth(pv, max) {
+	if (pv < 10) return 'critical';
+	return pv * 2 <= max ? 'scratched' : 'healthy';
+}
+function presetLife(key) {
+	if (key === 'full') return +maximum.value;
+	if (key === 'half') return Math.floor(maximum.value / 2);
+	return Number(key);
+}
+function updateLife() {
+	$('lifeLabel').value = life.value + ' / ' + maximum.value;
+	for (const btn of lifePresets) {
+		const value = presetLife(btn.dataset.life);
+		btn.setAttribute('aria-pressed', btn.dataset.life === '9' ? +life.value <= value : +life.value === value);
+	}
+}
+life.oninput = () => {
+	updateLife();
+	refresh();
+};
+for (const btn of lifePresets) {
+	btn.onclick = () => {
+		life.value = presetLife(btn.dataset.life);
+		life.oninput();
+	};
+}
 function config() {
+	const full = life.value === life.max;
+	life.max = maximum.value;
+	if (full) life.value = life.max;
+	updateLife();
 	maxlabel.value = maximum.value + ' PV';
 }
 function flash(u, hitX, hitY, amount) {
@@ -1172,6 +1251,9 @@ function scene(t, key, progress) {
 }
 
 function drawSheet(t = 0) {
+	const pv = +life.value,
+		max = +maximum.value,
+		marks = sheetMarks[sheetHealth(pv, max)];
 	const saved = g;
 	g = sheetCanvas.getContext('2d');
 	g.save();
@@ -1197,10 +1279,12 @@ function drawSheet(t = 0) {
 	g.restore();
 	group(dx, 164 - bob * 2, 0, 0.463, () => {
 		g.translate(-166, -142);
-		detailedPicori(t);
+		detailedPicori(t, false, marks);
 	});
 	g.drawImage(frame, 43, 262, 225, 50);
-	g.drawImage(lifeBar, 129.25, 270.75, 122.5, 13.75);
+	// El aviso rojo de la barra sigue el umbral de DinozBars del juego.
+	if (pv <= Math.round(max * 0.1)) g.drawImage(hp, 129.25, 270.75, 122.5, 13.75);
+	else g.drawImage(lifeBar, 129.25, 270.75, Math.round((pv / max) * 98) * 1.25, 13.75);
 	g.drawImage(xp, 129.25, 289.5, Math.round((195 / 567) * 98) * 1.25, 13.75);
 	g.textAlign = 'center';
 	g.textBaseline = 'middle';
@@ -1212,7 +1296,7 @@ function drawSheet(t = 0) {
 		g.fillText(text, x, y);
 	}
 	label('25', 68, 288, 28, '#faf1c5', '#581a10', -1, -2);
-	label(maximum.value + ' / ' + maximum.value, 190.5, 279, 15, '#fef4d4', '#8f5203', 1, 1);
+	label(pv + ' / ' + max, 190.5, 279, 15, '#fef4d4', '#8f5203', 1, 1);
 	label('195 / 567', 190.5, 297.5, 15, '#fbd7ff', '#812b56', 1, 1);
 	g.restore();
 	g = saved;
@@ -1474,6 +1558,8 @@ function init() {
 		showTraits();
 	};
 	$('reset').onclick = () => {
+		life.value = maximum.value;
+		updateLife();
 		selectPlumage(plumages[0]);
 		traits = uniform(1);
 		showTraits();
@@ -1482,7 +1568,7 @@ function init() {
 		const a = document.createElement('a');
 		a.href = sheetCanvas.toDataURL();
 		const suffix = activePlumage === plumages[0] ? '' : '-' + activePlumage.name;
-		a.download = 'Picori-' + traits.join('-') + suffix + '.png';
+		a.download = 'Picori-' + traits.join('-') + suffix + '-' + life.value + 'PV.png';
 		a.click();
 	};
 	start = 350;

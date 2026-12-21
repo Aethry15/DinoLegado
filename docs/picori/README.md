@@ -12,7 +12,16 @@ Conserva la carpeta `docs/picori` completa y abre [index.html](./index.html) en 
 2. Cambia los ojos, la cresta, el pico o la cola. Hay seis opciones por rasgo y 1.296 combinaciones de formas.
 3. Elige la paleta **Picori** o **DinoLegado** y pulsa una muestra. Las plumas de la cabeza, el cuerpo, las alas, la cresta y la cola cambian a la vez. Cada pico conserva su tono marfil y sus sombras. El color de los ojos depende de la variante de ojos seleccionada.
 4. Usa **Ver los seis** para comparar los diseños con el mismo plumaje. En **Combate** puedes cambiar de escenario, ver el ataque a cámara lenta y ajustar los PV máximos para comparar tamaños.
-5. Pulsa **Guardar PNG** para exportar la ficha. El nombre del archivo incluye los cuatro números de la selección y, si cambiaste el dorado original, el color elegido.
+5. Ajusta **PV actuales** debajo de la ficha. Puedes mover el control hasta 0 PV o saltar a vida completa, media vida o estado crítico (9 PV). Este control solo cambia la ficha.
+6. Pulsa **Guardar PNG** para exportar la ficha. El nombre del archivo incluye los cuatro números de la selección, los PV actuales y, si cambiaste el dorado original, el color elegido.
+
+## Heridas en la ficha
+
+![La misma postura del Picori con 230, 115 y 9 PV de un máximo de 230](./estados-ficha.png)
+
+Al llegar a la mitad de la vida máxima aparecen rasguños. De 0 a 9 PV se ven las heridas del estado crítico, con sangre y un moretón en la mejilla. Los tres estados comparten el mismo dibujo, postura y movimiento, incluso a 0 PV. Solo cambian las marcas sobre las plumas y el indicador de vida. Al recuperar vida, las marcas desaparecen según los mismos límites.
+
+La barra de PV conserva el aviso rojo del juego al llegar al 10 % de la vida máxima. Por ejemplo, con un máximo de 230 PV la barra avisa desde 23 PV y los moretones aparecen desde 9 PV.
 
 ## Animaciones de combate
 
