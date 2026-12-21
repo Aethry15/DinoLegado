@@ -4,7 +4,7 @@ import type { MissionGroupKey, MissionKey } from './missionKey.js';
 export type DinozMissionStatus = 'LOCKED' | 'AVAILABLE' | 'IN_PROGRESS' | 'COMPLETED';
 
 export type PmiMissionReward =
-	| { type: 'XP' | 'GOLD'; value: number }
+	| { type: 'XP' | 'GOLD' | 'TREASURE_TICKET'; value: number }
 	| { type: 'ITEM'; itemKey: string; quantity: number }
 	| { type: 'INGREDIENT'; ingredientKey: string; quantity: number }
 	| { type: 'COLLECTION'; collectionKey: string }

@@ -3224,7 +3224,9 @@
 			"gosomb": "Entrer dans le Monde Sombre",
 			"marche": "Place du Marché",
 			"gogorg": "Retourner aux Gorges profondes",
-			"sinto2": "S'approcher du Syphon"
+			"sinto2": "S'approcher du Syphon",
+			"temple": "Temple céleste",
+			"godw": "Retourner à la surface"
 		},
 		"description": {
 			"port": "Créé par des moines quelques dizaines d'années auparavant, le Port de Prêche est rapidement devenu florissant grâce aux échanges avec les Iles Atlantéinées. Comme le poisson s'y trouve en grande quantité, aucun bateau n'est jamais disponible pour emmener les Dinoz jusqu'à la première île. Il vous faudra donc soit apprendre à nager à votre Dinoz soit au moins lui trouver une bouée avant de pouvoir traverser.",
@@ -3334,7 +3336,9 @@
 			"ccrane": "Certains caushemeshens pensent que ce crâne appartiendrait à un antique démon qui aurait voulu se réchauffer les pieds dans de l'éther. Malheureusement, s'étant endormi pendant ce moment de détente, il aurait été pris dans la roche et serait mort d'ennui... Ce bout de roche flotte maintenant pour toujours au-dessus de la mer d'éther.",
 			"cextra": "La grande catastrophe prend ses origines en ce lieu. Voulant absorber un maximum d'éther du monde sombre, les scientifiques de Caushemesh se sont lancés dans la surexploitation en créant une brèche. Ne pouvant gérer un débit toujours croissant d'éther s'écoulant du monde sombre sur Caushemesh, le laboratoire a explosé, ouvrant la première faille vers le monde sombre.",
 			"cpyra1": "De ce point de vue, on peut remarquer que Caushemesh, bien qu'évolué technologiquement, est un monde à l'agonie. Villes détruites, usines englouties, laboratoire en ruines... Quelles surprises vous réserve l'intérieur du palais...",
-			"cpyra2": "L'entretien laisse à désirer dans ce palais, les couloirs sont déserts, il n'y a pas âme qui vive. Les salles sont richement décorées, on devine l'extraordinaire beauté des lieux sous l'épaisse couche de poussière. Une beauté qui fut bien éphémère visiblement. Seule la salle du trône est éclairée..."
+			"cpyra2": "L'entretien laisse à désirer dans ce palais, les couloirs sont déserts, il n'y a pas âme qui vive. Les salles sont richement décorées, on devine l'extraordinaire beauté des lieux sous l'épaisse couche de poussière. Une beauté qui fut bien éphémère visiblement. Seule la salle du trône est éclairée...",
+			"temple": "Un temple, taillé dans la roche de Nimbao, se dresse devant vous. Longtemps caché par une masse nuageuse, celui-ci offre désormais le spectacle de ses murs aux voyageurs imprudents.",
+			"godw": "D'ici vous pouvez descendre au portail de Dinoville Ouest, la chute sera ralentie par la lumière du pentacle."
 		},
 		"hint": {
 			"marais": {
@@ -4210,7 +4214,8 @@
 			"tauru2": "Taurus",
 			"vener4": "Le Vénérable",
 			"upgrd": "Gardien supérieur",
-			"updwn": "Gardien inférieur"
+			"updwn": "Gardien inférieur",
+			"rhubar": "Esprit de Rhubarbapapa"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -9660,12 +9665,450 @@
 				"wineSeller": "Vendeur de vin",
 				"al": "Al zaimeur"
 			}
+		},
+		"fmedal": {
+			"pistache": {
+				"dialog": {
+					"begin": "Je suis Archidorogon !\n\nBon qu'est ce que je vais faire........\n\nLa piscine de chocolat, il en était où ce projet ?",
+					"bored": "On s'ennuie un peu quand même, Menthos me barbe avec mon devoir et blablabli et blablabla...\n\nPff, moi je suis jeune, à peine cinquante quatre ans ! J'ai besoin d'aventure, de liberté, d'exostisme !",
+					"caush": "C'est vrai que tu en as fait du voyage depuis notre dernière entrevue, mais tu sais bien que du haut de l'île celeste, je peux voir tout ce qui se passe à Dinoland.\n\nJ'ai pu voir que tu t'es bien amusé sans moi ! Je ne t'en veux pas, c'est ma faute, je suis bloqué ici sur mon trône...Snif...",
+					"dos": "Je te le fais pas dire, ce trône est juste atroce, ils auraient pu rajouter un peu de mousse de la forêt de Gruhmel.\n\nEst ce que tu penses trouver de quoi me distraire dans ces temps difficiles ?",
+					"biblio": "Parfait, je te charge d'aller me trouver une nouvelle aventure immédiatement et de revenir le plus vite possible...\n\nAvant que je meurs d'ennuiiiiie !",
+					"wtf": "Oui, je t'en supplie, va à la bibliothèque de Dinoville !"
+				},
+				"choice": {
+					"bored": "Alors, comment va notre nouvel Archidorogon ?",
+					"caush": "Je peux vous parler de Caushemesh...",
+					"dos": "Bonjour les problèmes de dos !",
+					"biblio": "Il doit bien y avoir des histoires à lire à la bibliothèque de Dinoville.",
+					"wtf": "Ca doit pas être évident de rester assis toute la journée !"
+				}
+			},
+			"profBook": {
+				"dialog": {
+					"legend": "Bah, c'est pas ce qui manque les bouquins d'histoire dans cette université, je veux pas dire, mais vous les maîtres dinoz vous avez quand même bien retourné toutes les terres connues ici bas...\n\nJe vous conseille pas d'aller plus loin d'ailleurs, le froid vous gèlerait sur place.",
+					"book": "Je peux te proposer la légende du poisson carré, elle est pas decongelée celle là !\n\n...\n\nAttend ne part pas ! J'en ai encore plein.\nRegarde, j'ai même les pérégrinations d'un vieux dorogon !",
+					"old": "Et bien accroche toi, celui là serait de la génération du premier Archidorogon !\n\nC'est tout ce que j'ai pu traduire, il faudrait demander à un expert dans le langage des dorogons pour connaître la suite.",
+					"doro": "Bon, tu peux emprunter ce livre, mais si tu pouvais le rendre avec sa traduction, je te serais reconnaissant, et ça me permettrait de justifier son absence au grand conseil de dinoville.\n\nCeux là quand ils s'y mettent, impossible d'obtenir quoi que ce soit d'eux... Ils arriveraient même à faire perdre patience à un dorogon.\n\nProchaine étape : apportez le livre au Sage Menthos, au Palais de l'Archidorogon."
+				},
+				"choice": {
+					"legend": "Je cherche un livre sur les contes et légendes de dinoland !",
+					"book": "Même pas une petite légende de rien du tout ?",
+					"old": "...Ils sont tous vieux les dorogons !",
+					"doro": "Je connais la personne parfaite pour ça !"
+				}
+			},
+			"menthosPalace": {
+				"dialog": {
+					"biblio": "Je n'ai pas le matériel pour t'aider ici, mais si tu me rejoins à l'observatoire, je pourrais sûrement t'aider.\n\nProchaine étape : cherchez le Sage Menthos à l'Observatoire."
+				},
+				"choice": {
+					"biblio": "J'ai besoin de vos connaissances !"
+				}
+			},
+			"menthosBook": {
+				"dialog": {
+					"ques5": "Montre moi ce livre...\n\nTiens tiens, je te retrouve enfin toi !\n\nCe livre a été emprunté il y a une cinquantaine d'années par Mandragore, mais il ne l'a jamais rendu !",
+					"alors": "C'est la deuxième partie des tribulations du premier sage dorogon, l'honorable Rhubarbapapa.\n\nOn dit qu'il aurait parcouru le monde durant toute sa vie, et qu'il aurait répertorié toutes les formes de vie primitives de cette époque !",
+					"ermite": "N'est ce pas ?\n\nIl a réussi à engrenger une quantité de savoir phénoménale durant sa longue vie, inutile de te dire que je cherche à suivre ses pas.\n\nSi seulement il pouvait être encore là. Il pourrait nous transmettre ses connaissances.",
+					"livre": "Voyons voir...\n\nLe premier parlait de son voyage et de la première moitié de sa vie, le deuxième pourrait compléter la fin de son existence.\n\nSi tu me laisses quelques heures, je pourrais déchiffrer le reste du livre et je pourrais donc en savoir plus sur ce qu'il est devenu.\n\nProchaine étape : revenez à l'Observatoire dans 1 heure."
+				},
+				"choice": {
+					"ques5": "Ce livre est écrit en dorogon ancien !",
+					"alors": "De quoi parle le livre ?",
+					"ermite": "C'est incroyable !",
+					"livre": "Et que dit le deuxième livre ?"
+				}
+			},
+			"menthosTranslated": {
+				"dialog": {
+					"missing": "Je viens de finir de traduire une partie du livre, je me suis arraché les cornes pour avoir quelque chose le plus complet possible.\n\nJ'ai appris qu'il serait l'un de ceux qui ont limité la croissance des dinoz pour éviter une surpopulation de cette faune trop dangeureuse pour la race naissante des hommes.\n\nIntéressant n'est ce pas ?",
+					"omg": "La dernière partie est intéressante, il aurait trouvé un moyen d'enregistrer ses mémoires dans une neuroche, une pierre capable de capter et de conserver l'esprit d'une personne ayant rejoint le flux de la terre.\n\nTu imagines si nous pouvions retrouver l'endroit exact où il aurait sauvegardé son esprit ?\n\nJe n'ai plus été aussi excité depuis mon premier siècle d'existence.",
+					"roche": "Hélas, le dernier chapitre parle juste d'un portail menant vers un temple secret. Sans doute, l'endroit où il repose maintenant.\n\nIl manque la toute dernière page, quelqu'un l'a visiblement déchirée.\n\nNous étions si près du but...\n\nJe te donne la traduction en attendant, tu pourras la donner à l'université de Dinoville."
+				},
+				"choice": {
+					"missing": "Des nouvelles du sage Rhubarbapapa ?",
+					"omg": "Limiter la puissance des dinoz... Voyez vous ça !",
+					"roche": "Il n'y a aucun indice ?"
+				}
+			},
+			"profPage": {
+				"dialog": {
+					"page": "Je vois que le sage Dorogon a souhaité conserver l'original, je comprends.",
+					"part": "Tu peux demander à la dernière personne ayant emprunté le livre ici...\n\nVoyons voir, il s'agirait de M. Bao Bob.",
+					"bao": "il est temps d'en savoir un peu plus sur cette fameuse page manquante.\n\nProchaine étape : parlez à M. Bao Bob, chez lui."
+				},
+				"choice": {
+					"page": "Voilà la traduction du livre.",
+					"part": "Il manque une page !",
+					"bao": "Baobob, Mandragore, ce livre nous cache encore des choses !"
+				}
+			},
+			"mandraDenies": {
+				"dialog": {
+					"missing": "....\n\n...........\n\nJe ne vois pas de quoi tu parles.\n\nAllez, ouste !"
+				},
+				"choice": {
+					"missing": "Je cherche la page manquante."
+				}
+			},
+			"bobPage": {
+				"dialog": {
+					"envol": "....\n\n...........\n\nHaha, mais n'est on pas tous à la recherche de quelque chose dans la vie ?",
+					"tous": "Tu as rendu le livre au sage Menthos ?\nMais tu es fou ma parole, Mandragore va être furieux !",
+					"why": "C'est lui qui a perdu la page...",
+					"hasard": "J'imagine que tu cherches cette page pour connaître l'emplacement du temple céleste.\n\nSache qu'il y a déjà vingt ans, un peu avant de reprendre le rôle de gardien, j'ai moi même tenté de percer le secret de ce livre.\n\nJe n'ai pu le lire, mais mon maître a accepté de m'en faire un résumé, il semble qu'il en avait entendu parler lors de son apprentissage avec un des anciens Archidorogon.",
+					"isee": "Toi qui peux encore parcourir le monde, tu peux sûrement retrouver la trace de cette page, ou du moins des informations menant au portail sacré.",
+					"hopenot": "Il faut rassembler un maximum d'informations pour connaître le contenu de cette page manquante. Courage !\n\nProchaine étape : retournez voir Mandragore, à sa Villa."
+				},
+				"choice": {
+					"envol": "Je cherche la page manquante.",
+					"tous": "Pas d'échappatoire, le sage Menthos en a besoin !",
+					"why": "Quel rapport avec Mandragore ?",
+					"hasard": "Comme par hasard...",
+					"isee": "Je suis donc bloqué moi aussi ?",
+					"hopenot": "Je trouverai ce portail !"
+				}
+			},
+			"mandraCocktail": {
+				"dialog": {
+					"missing": "....\n\n...........\n\nJe ne vois pas de quoi tu parles...",
+					"rep1": "J'ai du écrire la liste des courses derrière...\n\nJ'en ai utilisé du papier depuis cinquante ans, tu ne penses pas ?",
+					"rep2": "HA, HA, HA ! Tu es drôle maître dinoz !\n\nFermer les yeux...\n\nTu ne le sais peut-être pas, mais il est aveugle depuis plusieurs dizaines d'années !",
+					"next2": "Tu sous-estimes les Dorogons jeune maître dinoz !\n\nA son âge, les yeux deviennent inutiles, il peut ressentir le contenu du texte et le transcrire directement dans une langue commune.\n\nIl n'usurpe certainement pas son statut de Sage Dorogon !",
+					"rep3": "Plein de bonnes choses si tu veux tout savoir, 1 brin de gingembre en poudre, 1/4 de tequila et 3/4 de rhum ambré, avec un petit piment pour décorer !\n\nJe me souviens avoir fait goûter ça à Bao... hahaha, sacré Bao...\nIl aurait pu faire attention à son tapis !",
+					"next3": "Tu veux en prendre un peu ?\n\nAttention, c'est pas pour les petites natures, y'en a qui finissent à la clinique de Dinoland !\n\nJe ne serais pas responsable du résultat, c'est à tes risques et périls.",
+					"nouch": "HAHAHA, je m'en doutais...\n\nT'es une petite lavette, comme Bao...huhu.",
+					"ouch": "Je vois, tu es soit courageux, soit suicidaire..!\n\nTu es vraiment sûr de toi ?",
+					"sur": "Vous buvez cul sec (c'est le mieux à faire dans ces cas là) la large rasade que Mandragore vous a servie.\nSoudain, tout devient noir, vous tombez dans les vapes.\n\nProchaine étape : retournez à la Villa de Mandragore.",
+					"rep4": "C'est une sacré somme dis moi, peut-être que si tu paies à ma place, je serais enclin à te révèler ce dont je me souviens...",
+					"next4": "HA, HA, HA !\n\nAlors jeune maître dinoz, on se fait prendre à son propre jeu ?\n\nRassure toi, les Dorogons ne sont pas intéressés par les pièces d'or, il est donc impossible que je leur doive de l'argent."
+				},
+				"choice": {
+					"missing": "J'ai rendu le livre au sage...",
+					"rep1": "Il manque une page, qu'est ce que vous en avez fait ?",
+					"rep2": "Le sage a promis de fermer les yeux si vous lui dîtes ce que contenait la dernière page.",
+					"rep3": "Il est à quoi votre cocktail ?",
+					"rep4": "Les frais d'emprunt s'élèvent à un million de pièces d'or à l'observatoire.",
+					"next2": "Impossible, comment fait-il pour lire et traduire les livres ?",
+					"next3": "Un peu comme un réveille-les-morts en gros...",
+					"ouch": "Pourquoi pas !",
+					"nouch": "non merci...",
+					"sur": "Je suis sûr de moi !",
+					"pasur": "Euh... Finalement...",
+					"next4": "euh... hé bien... Un million de pièces d'or quand même..."
+				}
+			},
+			"nurse": {
+				"dialog": {
+					"cuite": "Je vous ai trouvé ce matin dans le caniveau près de la clinique, c'est un de vos dinoz qui vous a trainé là.\n\nJ'ai dû vous mettre sous surveillance quelque temps, vous étiez un peu pâle, c'est passé après deux petits lavements d'estomac...",
+					"back": "Peut-être devriez vous faire plus attention la prochaine fois.",
+					"go": "Il est temps de repartir voir Mandragore !\nIl ne va pas s'en tirer comme ça !"
+				},
+				"choice": {
+					"cuite": "Où suis je ?",
+					"back": "Ha ben, merci alors.",
+					"go": "C'était pour la bonne cause... Enfin j'espère."
+				}
+			},
+			"mandraKey": {
+				"dialog": {
+					"dur": "Je vois, je vois...\n\nTrès bien, tu en as visiblement dans le ventre, peut-être as tu ce qu'il faut pour le rencontrer.",
+					"medal": "Très bien, voilà ce dont je me souviens...\n\nIl existe pas très loin d'ici, un lieu où l'on peut ouvrir un portail.\n\nUne fois que je suis parvenu à ouvrir ce portail, j'ai été téléporté non loin de Nimbao, sur une petite île flottante.\n\nSi tu parviens à y arriver, tu trouveras le temple céleste, je ne t'en dirais pas plus.",
+					"info": "Je ne peux malheureusement pas t'aider, l'endroit exact du portail varie en fonction de l'éloignement de nimbao.\n\nA l'époque, c'était en plein milieu du cratère du Grand Tout Chaud, je te raconte pas la galère pour y aller.\n\nIl te faut trouver le nouvel endroit... Et bien sûr, il te faut la clé !",
+					"courage": "Evidemment, pour empêcher le commun des mortels de troubler l'esprit qui habite les lieux.\n\nLe problème, c'est que cette clé, le médaillon à trois yeux, a été fragmenté en 7 parties. Suite à mon retour du temple, je l'admets.",
+					"arf": "Ces parties de médaillon ont été dissiminées dans tout dinoland, il faut creuser à la pelle un peu partout et avec un peu de chance tu trouveras ces fragments.\n\nUne fois que tu auras reconstitué ce médaillon, je te conseille de l'amener aux forges du Grand Tout Chaud. Tu n'auras plus qu'à tester le médaillon pour ouvrir le portail.\n\nBien, maintenant que tout est dit, tu peux me laisser tranquille, j'ai des choses à faire moi.\n\n...\n\nPoupougne, t'étais parti où, et elles sont où mes économies ?",
+					"tapluska": "Il est temps de partir à la chasse aux fragments, Mandragore a été clair, il ne veut plus être dérangé, il va falloir se retrousser les manches et chercher par soi-même.\n\nProchaine étape : réunissez les 7 fragments en creusant avec une pelle. Demandez où chercher au Sage Menthos, à M. Bao Bob, à Sofia, au Mineur de Corail, au Roi de Dinoville et à Gulom. La tombe de l'Archidorogon se trouve au Sommet du Mont sacré, et le septième fragment brille au fond du Lac Céleste."
+				},
+				"choice": {
+					"dur": "J'ai survécu !",
+					"medal": "le rencontrer ?",
+					"info": "Et ce portail ?",
+					"courage": "Une clé ?",
+					"arf": "Fragmenté en 7 !",
+					"tapluska": "Bon ben, je vais peut-être y aller"
+				}
+			},
+			"mandraReminder": {
+				"dialog": {
+					"dur": "Une fois que tu auras reconstitué ce médaillon, je te conseille de l'amener aux forges du Grand Tout Chaud. Tu n'auras plus qu'à tester le médaillon pour ouvrir le portail."
+				},
+				"choice": {
+					"dur": "Que faire avec ces fragments ?"
+				}
+			},
+			"menthosHint": {
+				"dialog": {
+					"fragment": "Tu as pu avoir des renseignements sur la dernière page manquante...\n\nUn portail vers le temple céleste qu'une clé en forme de médaillon ouvrirait...\n\nIntéressant...",
+					"ou": "Je ne sais malheureusement pas...\n\nEn général, dans ces cas là, je vais souvent me recueillir sur la tombe d'un ancêtre Archidorogon.\n\nBon courage dans ta quête, je te souhaite un bon soleil.",
+					"goforit": "Espérons que ces conseils seront utiles, en attendant, il faut continuer à récolter les 7 fragments du médaillon."
+				},
+				"choice": {
+					"fragment": "Lui parler du médaillon.",
+					"ou": "Vous ne sauriez pas où je pourrais creuser par hasard ?",
+					"goforit": "Merci pour tout."
+				}
+			},
+			"bobHint": {
+				"dialog": {
+					"picole": "Alors comme ça, toi aussi tu as eu droit au test du cocktail ?\n\nHa ha ha, que de souvenir !\n\nEt tu cherches la clé du portail...\n\nIl me semble que j'en avais trouvé une partie à l'époque, mais je ne me souviens plus où je l'ai mise.\n\nIl va falloir que tu te débrouilles sans moi.",
+					"creuse": "Espérons que ces conseils seront utiles, en attendant, il faut continuer à récolter les 7 fragments du médaillon."
+				},
+				"choice": {
+					"picole": "Lui parler du médaillon.",
+					"creuse": "Merci quand même."
+				}
+			},
+			"sofiaHint": {
+				"dialog": {
+					"stuff": "......\n\n.............\n\n...Ecoute mon petit, moi aussi je cherche un truc, la paix, si tu veux tout savoir.\n\nAlors si tu veux, tu peux aller fouiller dans la pyramide autant que tu veux, mais arrête de me casser les oreilles si tu ne veux pas finir au fond de l'océan.",
+					"dsl": "Il est temps de partir discrètement, les pieds dans le béton au fond de l'eau, ça n'aide pas à trouver les 7 fragments de médaillon..."
+				},
+				"choice": {
+					"stuff": "Excusez moi, je cherche un morceau de médaillon...",
+					"dsl": "Désolé maîtresse..."
+				}
+			},
+			"minerHint": {
+				"dialog": {
+					"medal": "Bah pardi, j'en vois tout le temps des trucs brillants !\n\nSi tu creuses dans le coin, t'es sûr d'en trouver !"
+				},
+				"choice": {
+					"medal": "Vous auriez pas vu un truc brillant dans le coin ?"
+				}
+			},
+			"kingHint": {
+				"dialog": {
+					"roi": "Comment ? Tu es à la recherche d'un fragment de médaillon pour ouvrir la voie vers un temple oublié ?\n\nOh oh oh, ça m'a tout l'air passionnant cette histoire !\n\nTu peux aller fouiller dans les salles des coffres, en creusant un peu la question, tu trouveras surement ce que tu cherches !",
+					"tresor": "Voyons voir ce que l'on peut dénicher dans cette salle..."
+				},
+				"choice": {
+					"roi": "Votre majesté, j'ai besoin de vous !",
+					"tresor": "Merci votre majesté !"
+				}
+			},
+			"gulomHint": {
+				"dialog": {
+					"medal": "Tu me demandes si j'ai vu un truc qui brille par ici ?\n\nTu as peut-être oublié que je n'y vois rien !\n\nEnfin, si tu cherches quelque chose, ça ne coute pas grand chose d'aller fouiller du côté de la tour. En général, tout ce qui traîne à la surface fini tôt ou tard par descendre par la brêche."
+				},
+				"choice": {
+					"medal": "Je cherche un objet brillant."
+				}
+			},
+			"forge": {
+				"dialog": {
+					"medal": "Salut ptit gars, t'as besoin d'un coup d'enclume ?\n\nPas de problème, avec un peu de pièces d'or et du temps on forge n'importe quoi.\n\nTu as les fragments de l'objet que tu veux forger ?",
+					"frag": "Parfait !\n\nIl ne manque plus que le réglement, pour cet objet ce sera 10 000 pièces d'or... Qu'en penses tu ?",
+					"nosou": "Reviens avec les poches pleines ptit gars, tu nous fais perdre notre temps !",
+					"sou": "Parfait, t'es un bon gars !\n\nReviens dans quelques heures, tu auras ton médaillon !\n\nProchaine étape : revenez aux Forges dans 3 heures.",
+					"begin": "Vous entrez dans les forges de Fosselave. la chaleur qui règne ici n'a rien à envier à l'intérieur du cratère du Grand Tout Chaud.\nIci rien ne se crée, tout se transforme, à grand coup de marteau !"
+				},
+				"choice": {
+					"medal": "Bonjour, je souhaite reforger un objet !",
+					"frag": "J'ai tous les fragments !",
+					"nofrag": "Je n'en ai pas encore trouvé.",
+					"sou": "J'ai 10 000 pièces d'or pour forger le médaillon",
+					"nosou": "Je reviendrai plus tard."
+				}
+			},
+			"forgeDone": {
+				"dialog": {
+					"medal": "le voilà, on en a pris soin, on peut voir qu'il émet une lueur pas commune !\n\nChais pas où t'as trouvé ça, mais fait gaffe que ca te pète pas à la gueule mon gars.\n\nAllez, je retourne bosser moi...\n\nIl faut maintenant trouver le lieu et la manière pour utiliser cet objet...\n\nProchaine étape : montrez le médaillon à M. Bao Bob."
+				},
+				"choice": {
+					"medal": "Alors, ce médaillon ?"
+				}
+			},
+			"bobRitual": {
+				"dialog": {
+					"sang": "Bien maître dinoz, tu as su aller plus loin que moi.\n\nSais-tu comment t'en servir maintenant ?",
+					"how": "Dans les légendes d'antan, il fallait faire un sacrifice et verser le sang d'un dinoz sur le médaillon pour activer son pouvoir.\n\nSerais tu prêt à sacrifier ton dinoz le plus puissant pour voir ce temple ?\n\nIl faut que l'âme du dinoz soit puissante ! Ca ne peut marcher qu'avec un dinoz vaillant que tu as élevé avec soin et patience.",
+					"yes": "Je vois que tu es prêt à tout, mais sache que tu ne pourras plus jamais revoir ton dinoz...\n\n...\n\nTrès bien, je vais donc choisir le plus vaillant de tous tes dinoz et je vais le sacrifier pour t'ouvrir la voie.\n\nIl faudra que tu essaies à plusieurs endroits pour ouvrir ce portail, si tu te trompes plus de 5 fois, il faudra que tu sacrifies un autre dinoz.\n\nTu es toujours sûr de toi ?",
+					"no": "Reviens me voir quand tu seras prêt à aller jusqu'au bout.",
+					"ready": "Très bien, je vois que rien ne peux t'arrêter. Qu'il en soit ainsi, il n'y a plus de retour possible...\n\n...............\n\n...........\n\n.....\n\n...\n\n..",
+					"noo": "Trop tard, tu viens de perdre.......\n\n.............\n\n....\n\nHAHAHAHAHA, tu verrais ta tête !\n\nJe plaisante, haha, comme si je pouvais sacrifier des dinoz, on est plus dans l'antiquité !\n\nTu m'as pris pour un monstre ou quoi ?",
+					"vin": "Haha, je te taquine, t'inquiète pas, on va trouver une solution moins sanguinolente.\n\nLes légendes parlent d'un liquide rouge, mais ce n'est pas forcément du sang, essaie de trouver un liquide qui ferait illusion, ça marchera sûrement.\n\nFoi de Bao !",
+					"find": "Vous partez, soulagé de ne pas avoir dû faire l'ultime sacrifice. Il ne vous reste plus qu'à trouver de quoi tremper le médaillon...\n\nProchaine étape : achetez du vin rouge à Dinoplaza et cherchez l'endroit où le verser sur le médaillon."
+				},
+				"choice": {
+					"sang": "J'ai trouvé la clé !",
+					"how": "En fait pas vraiment...",
+					"yes": "Je suis déterminé",
+					"no": "Je ne peux pas faire ça.",
+					"ready": "...Je... J'accepte.",
+					"noready": "Je ne suis pas prêt à faire ce sacrifice.",
+					"noo": "Mon dinoz non !",
+					"vin": "...hein ?",
+					"find": "Du liquide rouge..."
+				}
+			},
+			"wineSeller": {
+				"dialog": {
+					"begin": "Bonyour à vous amateur de liquide coloré !\n\nQue puis-je faire pour vous en ce jour ?",
+					"vin": "Voui, je vois, monsieur n'est pas trop regardant sur la qualité du produit...\nDans ce cas, je peux donner à titre exceptionnel une bouteille de Cru de Dinoville qui doit traîner dans notre stock.",
+					"rouge": "Par contre, je n'aime pas le gaspillage, donc tu ne peux en prendre qu'une à la fois.",
+					"out": "Vous partez avec une bouteille de vin de Dinoville, il faut trouver le bon endroit où verser le vin maintenant."
+				},
+				"choice": {
+					"vin": "J'aurais besoin d'un peu de rouge qui tâche.",
+					"rouge": "Ha ben je veux bien alors.",
+					"out": "Pas de problème, je reviendrai si besoin."
+				}
+			},
+			"pourRight": {
+				"dialog": {
+					"begin": "Une vaste étendue de terre est visible non loin du poste frontière, peut-être est ce l'endroit idéal pour essayer d'activer le médaillon et ouvrir le portail.",
+					"nosearch": "Vous partez de ce lieu, ce n'est sûrement pas le bon endroit.",
+					"search": "Vous versez le contenu de la bouteille sur le médaillon à 3 yeux...",
+					"so": "Soudain, une énergie fabuleuse émane du médaillon.\nVous le posez à plat. Un faisceau lumineux augmente de volume jusqu'à former une colonne de lumière.\nUn pentacle se dessine sur le sol. Loin dans le ciel, vous apercevez Nimbao...\nLes nuages se sont dissipés. Une nouvelle zone est sûrement accessible.\nHélas, le faisceau n'est pas assez puissant pour transporter quelqu'un jusqu'aux cieux.\n\nProchaine étape : demandez à Broc, dans son atelier, de vous emmener en Flying Brocky."
+				},
+				"choice": {
+					"search": "Verser du vin sur le médaillon",
+					"nosearch": "Ne pas verser du vin sur le médaillon",
+					"so": "...."
+				}
+			},
+			"pourWrong": {
+				"dialog": {
+					"begin": "Cet endroit semble propice à l'ouverture du portail...",
+					"nosearch": "Vous partez de ce lieu, ce n'est sûrement pas le bon endroit.",
+					"search": "Vous versez le contenu de la bouteille sur le médaillon à 3 yeux...",
+					"so": "Mais rien de se passe. Il faut revenir chez le vendeur de vin prendre une nouvelle bouteille et essayer à un autre endroit."
+				},
+				"choice": {
+					"search": "Verser du vin sur le médaillon",
+					"nosearch": "Ne pas verser du vin sur le médaillon",
+					"so": "...."
+				}
+			},
+			"broc": {
+				"dialog": {
+					"travel": "Des nouvelles contrées à explorer ?\n\nY'a pas de problème, mon flying Brocky 5 a fait ses preuves plus d'une fois !\n\nEt c'est un peu grâce à toi, alors accroche toi, on part dès que tu es prêt !",
+					"payahoo": "C'est toi qui vois.\n\nJe reste dans le coin si tu as besoin de moi.",
+					"yahoo": "Le flying Brocky 5 démarre en trombe, c'est parti pour une petite virée dans le ciel dégagé de Nimbao !"
+				},
+				"choice": {
+					"travel": "Y'a du nouveau sur Nimbao, Broc !",
+					"payahoo": "Attend un petit peu, je me prépare.",
+					"yahoo": "C'est parti !"
+				}
+			},
+			"templeArrival": {
+				"dialog": {
+					"begin": "Te voilà arrivé sur la nouvelle partie de l'île.\n\nCa a l'air sympa, mais ça me fait des frissons dans le dos, je retourne à l'atelier.\n\nTu me diras comment c'était hein ?\n\nA la prochaine !",
+					"tchao": "Broc reprend son envol et vous laisse seul sur cette île isolée."
+				},
+				"choice": {
+					"tchao": "Merci Broc !"
+				}
+			},
+			"mandraAfter": {
+				"dialog": {
+					"lvlup": "Je vois que ton dinoz a évolué...\n\nUn jour viendra où je pourrais te considérer comme mon égal...\n\n...En attendant, si tu pouvais aller me chercher une bière !"
+				},
+				"choice": {
+					"lvlup": "J'ai vu Le sage du temple céleste."
+				}
+			},
+			"bobAfter": {
+				"dialog": {
+					"lvlup": "Ainsi tu as pu aller au bout de ta quête.\n\nFélicitations, tu deviens de plus en plus puissant. Je ne pourrais bientôt plus être à ta hauteur.\n\nIl faudrait que je puisse à nouveau m'entrainer un peu...\n\nTu voudrais pas un petit job mal payé, du genre être gardien des îles atlantéinnées ?\n\nC'est pas compliqué, faut juste pas bouger de la journée et regarder vers les chutes mutantes.... Snif...",
+					"run": "Vous partez vite loin de Bao.\nMieux vaut le laisser tranquille pour le moment."
+				},
+				"choice": {
+					"lvlup": "J'ai vu Le sage du temple céleste.",
+					"run": "Euh... non merci, vraiment !"
+				}
+			},
+			"rhubarbeAwaken": {
+				"dialog": {
+					"begin": "L'intérieur du temple paraît désert.\nDes flammes immortelles crépitent devant une stèle immense.\nIl n'y a pas âme qui vive... Soudain une voix se fait entendre.",
+					"ohe": "Qui ooose troubler mon repoooos éternel ?",
+					"nolvl": "Tu n'es pas digne pour le moooooment de venir me voir.\nReviens quand un de tes dinoz aura dépassé la limite de son poooootentiel...",
+					"lvl": "Bien, approche donc par iciiiii...\n\nN'ai paaaaas peur...",
+					"yo": "...\n\nEt toi, qui est tuuuu ?\n\n...\n\n...Hum, je vois que tuuuuu as fait de grandes choses, que tu as parcouruuuuu de nombreux lieux.\n\nTes dinoz sont puissants mais ils n'ont pas atteint leur vrai potentiel...\n\nJe suppoooooose que tu viens pour lever cette limite...",
+					"limite": "Je n'en doute pas, tu n'es pas le premier à venir me voir iciiiii.\n\nJe peux te rendre plus fort... Mais il faudra en payer le priiiiiix.\n\nMontre moi d'abord si tu es assez puissant.\n\nTes capaciiiités sont elles suffisantes pour pouvoir me battre ?",
+					"nofight": "Reviens me voir quand tu seras prêt.",
+					"fight": "Bien... Tu as su prouver ta valeur.\n\nL'initiation peut commencer..."
+				},
+				"choice": {
+					"ohe": "Qui me parle ?",
+					"nolvl": "C'est moi !",
+					"lvl": "Ce doit être moi...?",
+					"yo": "Vous êtes le sage Rhubarbapapa ?",
+					"limite": "Je veux devenir plus fort !",
+					"fight": "Oui !",
+					"nofight": "Je ne pense pas."
+				}
+			},
+			"rhubarbeMissions": {
+				"dialog": {
+					"begin": "Un squelette de dorogon pris dans la roche vous fait face.\nUn esprit l'habite encore, ses yeux vous scrutent avec la plus grande attention.",
+					"yo": "Siiiiii tu veux briser les limites de ton dinoz, il te faudra subir mooooon initiation.\n\nEs-tu prêt ?",
+					"mission": ""
+				},
+				"choice": {
+					"yo": "Sage Rhubarbapapa ?",
+					"mission": "accéder aux missions"
+				}
+			},
+			"rhubarbeLimit": {
+				"dialog": {
+					"begin": "Ainsi ton dinoz a réussi à terminer mon initiation. Je te félicite de l'avoir conduit sur cette voie.\n\nJe vais dès à présent, avec ton accord, lever la limite de son niveau maximum.",
+					"non": "Très bien, reviens me voir quand tu seras sûr de toi.",
+					"oui": "Qu'il en soit ainsi !\n\nQue ton dinoz révèle son potentiel latent. Que se brise le verrou que j'ai depuis longtemps posé !",
+					"up": "_(L'esprit du sage pénètre le dinoz... Un flash lumineux apparait...)_\n_(Votre dinoz est libéré, une aura émane de lui, ses limites sont une nouvelle fois brisées, comment va t'il évoluer ?)_\n\nTon dinoz peut désormais aller au delà de ses capacités. Utilise son nouveau pouvoir avec sagesse.\nEt ne te laisse pas trop emporter par les bas instincts de la guerre.",
+					"notyet": "Malheureusement, ton dinoz n'a pas encore la force requise pour voir sa 2ème limite brisée.\n\nReviens me voir quand il sera à son niveau maximal !"
+				},
+				"choice": {
+					"oui": "Mon dinoz est prêt !",
+					"non": "Attendez encore un instant s'il vous plait.",
+					"notyet": "Mon dinoz est prêt !",
+					"up": "C'est parti !"
+				}
+			},
+			"rhubarbeDone": {
+				"dialog": {
+					"begin": "Un squelette de dorogon pris dans la roche vous fait face.\nUn esprit l'habite encore, ses yeux vous scrutent avec la plus grande attention.",
+					"yo": "Je ne peux plus t'être d'une grande utilité.\n\nReviens me voir avec un dinoz quiiii n'aura pas encore brisé sa limite."
+				},
+				"choice": {
+					"yo": "Sage Rhubarbapapa ?"
+				}
+			},
+			"menthosTooEarly": {
+				"dialog": {
+					"wait": "Je suis encore en train de déchiffrer le texte, le vieux dorogon ne se lit pas si vite...\n\nRevenez dans un moment."
+				},
+				"choice": {
+					"wait": "Avez-vous terminé la traduction ?"
+				}
+			},
+			"forgeTooEarly": {
+				"dialog": {
+					"wait": "Ton médaillon est encore au feu, mon petit. Ces choses-là prennent du temps.\n\nReviens plus tard !"
+				},
+				"choice": {
+					"wait": "Et mon médaillon ?"
+				}
+			},
+			"names": {
+				"pistache": "Pistache l'Archidorogon",
+				"menthos": "Sage Menthos",
+				"mandragore": "Mandragore",
+				"sofia": "Sofia",
+				"wineSeller": "Vendeur de vin",
+				"useWine": "Utiliser le vin",
+				"unknown": "...",
+				"rhubarbe": "Rhubarbapapa le sage"
+			}
 		}
 	},
 	"missions": {
 		"rewardDisplay": {
 			"xp": "{value} point d’expérience | {value} points d’expérience",
-			"gold": "{value} pièce d’or | {value} pièces d’or"
+			"gold": "{value} pièce d’or | {value} pièces d’or",
+			"treasureTicket": "{value} Bon du Trésor | {value} Bons du Trésor"
 		},
 		"items": {
 			"danger_detector": "Détecteur de Danger",
@@ -12113,6 +12556,94 @@
 					"updwn": "Gardien inférieur"
 				}
 			}
+		},
+		"rhubar": {
+			"rhub1": {
+				"name": "Une petite mousse ?",
+				"begin": "Mes os me font mal, ils grincent, ce qui est très désagréable. Peux tu aller me chercher de la mousse dans les Collines hantées de la forêt de Grumhel.<br>Si tu pouvais en profiter pour me ramener un peu de glace des gorges profondes... Sans insister bien sûr !",
+				"end": "Haaa, je me sens beaucoup mieux maintenant, dommage que cette mousse sèche et devienne rapidement inutilisable.<br>Je te remercie, mes articulations se reposent enfin...<br>Tu peux aller chercher ta récompense dans la salle du trésor derrière moi.",
+				"latex": {
+					"name": "prélever de la mousse",
+					"text": "Vous avez prélevé un peu de mousse sur les grands arbres sombres."
+				},
+				"ice": {
+					"name": "extraire de la glace",
+					"text": "Vous trouvez une pioche sur le sol et commencez à piocher de la glace."
+				},
+				"arcadu": {
+					"name": "combattre l'Archelion adulte nain",
+					"begin": "Le bruit, amplifié par toutes les cavités de la grotte, s'est répandu partout. l'écho a fait venir une vieille connaissance.",
+					"win": "l'Archélion a compris la leçon, vous aller pouvoir continuer à extraire la glace tranquillement."
+				}
+			},
+			"rhub2": {
+				"name": "Une petite goutte d'ether ?",
+				"begin": "Mon énergie ectoplasmique faiblit de siècle en siècle, bientôt, je ne pourrais plus transmettre mon savoir...<br>Toi qui es allé au-delà des steppes, pourrais tu me ramener de l'éther, cette substance me permettrait de recharger mes batteries.",
+				"end": "Voilà qui devrait me permettre de garder la flamme encore quelque temps. Merci beaucoup, tu peux te servir dans la salle du trésor pour ta récompense.",
+				"extract": {
+					"name": "Utiliser l'extracteur",
+					"text": "Vous commencez l'extraction d'un peu d'éther."
+				},
+				"serpe": {
+					"name": "combattre le Serpether",
+					"begin": "L'extraction a réveillé un vieil ami... Il faut absolument s'en débarrasser si vous voulez continuer l'extraction.",
+					"win": "L'extraction est terminée, il ne reste plus qu'à rejoindre le sage Rhubarbapapa..."
+				}
+			},
+			"rhub3": {
+				"name": "Eclat de magnétite",
+				"begin": "L'éther que tu m'as ramené s'évapore plus vite que je ne le pensais, il faudrait utiliser un éclat de magnétite pour le fossiliser.<br>Je sens que tu en possèdes un, mais il ne doit pas être assez chargé pour accomplir cette action. Peux tu aller le recharger et revenir ici ?",
+				"end": "Merci, L'éther ne devrait plus s'évaporer grâce à ton aide. Je peux maintenant me focaliser sur ton initiation.<br>Tu peux aller chercher ta récompense dans la salle du trésor.",
+				"place": {
+					"name": "Déposer l'éclat de Magnétite",
+					"text": "Vous venez de déposer l'éclat de magnétite sur une stèle constamment frappée par la foudre.\nIl ne reste plus qu'à attendre..."
+				},
+				"fossilize": {
+					"name": "Fossiliser l'éther",
+					"text": "En approchant l'éclat de l'éther, celui-ci se rétracte et se durcit. Mission accomplie !"
+				},
+				"behemu": {
+					"name": "combattre le Behemotin",
+					"begin": "Jamais deux sans trois, vous vous en doutiez, il était écrit que vous deviez à nouveau faire face au 3ème colosse...",
+					"win": "Espérons qu'il vous laisse tranquille désormais."
+				}
+			},
+			"rhub4": {
+				"name": "Qu'est devenu Dinoland ?",
+				"begin": "Maintenant que mon petit confort est assuré... Il est temps de me prouver que tu as fait le tour de Dinoland.<br>Ramène moi un objet de chaque monde que tu as visité, j'en apprendrais plus sur ce qui s'est passé durant les siècles passés.",
+				"end": "Tu m'as fourni de nombreux objets, à moi de te récompenser avec un objet rare que j'ai ramassé depuis quelques siècles.",
+				"give": {
+					"potion_irma": "Donner 1 × Potion de Madame Irma",
+					"meat_pie": "Donner 1 × Tarte à la Viande",
+					"fight_ration": "Donner 1 × Ration de Combat",
+					"goblin_merguez": "Donner 1 × Merguez de Gobelin",
+					"sos_helmet": "Donner 1 × Casque de Secours",
+					"monochromatic": "Donner 1 × Monochromatique",
+					"danger_detector": "Donner 1 × Détecteur de Danger",
+					"devil_ointment": "Donner 1 × Onguent du Démon",
+					"land_of_ashes": "Donner 1 × Pays de cendre",
+					"amnesic_rice": "Donner 1 × Riz Amnésique"
+				}
+			},
+			"rhub5": {
+				"name": "Méditation",
+				"begin": "Il est temps de se préparer pour le rituel. Tu dois maintenant rester immobile pendant 10 heures...<br>Tu ne dois plus toucher ton navigateur web, il ne faut pas non plus que tu le fermes, sinon tu devras recommencer.",
+				"end": "Bravo, tu as réussi à atteindre la paix intérieur... Au fait, tu as vraiment tenu sans fermer ton navigateur ? Tu n'étais pas vraiment obligé en fait ! Hahahaha !",
+				"meditate": {
+					"name": "Commencer la méditation",
+					"text": "Vous commencez votre méditation... PAS BOUGER !"
+				}
+			},
+			"rhuba": {
+				"name": "Combat de l'esprit",
+				"begin": "Maintenant que tu as eu le temps de méditer, tu as bientôt terminé ta préparation.<br>Il ne reste que l'ultime test, je vais utiliser ma force pour matérialiser une projection de mon corps d'antan.",
+				"end": "Félicitations, ton initiation est maintenant terminée.",
+				"spirit": {
+					"name": "combattre L'esprit de Rhubarbapapa",
+					"begin": "Prépare toi à subir mes assauts. Seras-tu assez puissant ?",
+					"win": "Je te félicite. Tu m'as vaincu. Tu es digne de recevoir ma récompense ultime."
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -12261,6 +12792,9 @@
 				"dig_photo": "Sous le sable, tu trouves la moitié d'une vieille photo déchirée. On y voit un jeune homme qui ressemble beaucoup à Papy Joe... Apporte-la-lui.",
 				"dig_salt": "Dans la lave refroidie, tu récupères une poignée de sel de lave. Parfait pour cuire le poisson ! Apporte-le à Al zaimeur, au Marais Collant."
 			}
+		},
+		"fmedal": {
+			"name": "La voie du Temple céleste"
 		}
 	},
 	"reportModal": {

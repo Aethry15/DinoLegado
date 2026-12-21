@@ -20,6 +20,7 @@ import { clinicAnnaServicesDialog } from './clinicServices.dialog.js';
 import { coralMinerDialog } from './coralMiner.dialog.js';
 import { dianKorgseyDialog } from './dianKorgsey.dialog.js';
 import { elementalMasterDialog } from './elementalMaster.dialog.js';
+import { fmedalDialogs } from './fmedal.dialog.js';
 import { forcebrutOrganizerDialog } from './forcebrutOrganizer.dialog.js';
 import { forestGuardianDialog } from './forestGuardian.dialog.js';
 import { forgeSmithDialog } from './forgeSmith.dialog.js';
@@ -223,5 +224,7 @@ export const dialogDefinitions = [
 	...gulomDialogs,
 	// Búsqueda del Rey de Dinovilla (king): del Guardia del Rey al castillo
 	...kingDialogs,
-	...alzaimDialogs
+	...alzaimDialogs,
+	// El medallón de tres ojos, el Templo Celeste y Rhubarbapapa (fmedal)
+	...fmedalDialogs
 ];

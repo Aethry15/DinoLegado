@@ -8,11 +8,11 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
 import { MoneyType, type Prisma } from '../../../../prisma/index.js';
-import { advanceStarScenarioWithRewardTx } from '../../Scenario/Controller/starScenario.controller.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { prisma } from '../../prisma.js';
 import { setUserScenarioProgression } from '../../Scenario/Controller/scenarioProgress.controller.js';
+import { advanceStarScenarioWithRewardTx } from '../../Scenario/Controller/starScenario.controller.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { addMoney } from '../../User/Controller/money.controller.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
@@ -50,7 +50,11 @@ async function applyDigReward(userId: string, dinozId: number, reward: DigReward
 	}
 }
 
-async function breakShovel(dinozId: number, statusIds: Set<number>, db: Pick<Prisma.TransactionClient, 'dinozStatus'> = prisma): Promise<boolean> {
+async function breakShovel(
+	dinozId: number,
+	statusIds: Set<number>,
+	db: Pick<Prisma.TransactionClient, 'dinozStatus'> = prisma
+): Promise<boolean> {
 	if (hasStatus(statusIds, DinozStatusId.SHOVEL)) {
 		await removeStatusFromDinoz(dinozId, DinozStatusId.SHOVEL, db);
 		await addStatusToDinoz(dinozId, DinozStatusId.BROKEN_SHOVEL, db);
@@ -152,9 +156,6 @@ export async function digWithDinoz(userId: string, dinozId: number) {
 	if (!hasStatus(statusIds, DinozStatusId.SHOVEL) && !hasStatus(statusIds, DinozStatusId.ENHANCED_SHOVEL)) {
 		throw new ExpectedError(`Dinoz ${dinozId} cannot dig`);
 	}
-	if (activeDinoz.placeId === PlaceEnum.MINES_DE_CORAIL) {
-		throw new ExpectedError('shovelMine');
-	}
 	if (activeDinoz.life <= 0) {
 		throw new ExpectedError('dead');
 	}
@@ -164,6 +165,10 @@ export async function digWithDinoz(userId: string, dinozId: number) {
 		if (!entry.cond) return true;
 		return checkCondition(entry.cond, conditionContext);
 	});
+	// En las Minas de Coral solo se excava si una búsqueda manda hacerlo (fragmento del medallón).
+	if (!treasure && activeDinoz.placeId === PlaceEnum.MINES_DE_CORAIL) {
+		throw new ExpectedError('shovelMine');
+	}
 	if (treasure?.id === 'fourth_star') {
 		return prisma.$transaction(async tx => {
 			const claimed = await advanceStarScenarioWithRewardTx(tx, {

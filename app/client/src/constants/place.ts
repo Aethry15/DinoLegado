@@ -1376,6 +1376,30 @@ export const placeList: Array<PlaceDisplayed> = [
 		yFactor: 10,
 		alias: 134
 	},
+	// Templo Celeste (escenario fmedal): se llega volando con Broc y se baja al portal de Dinovilla Oeste.
+	{
+		placeId: 130,
+		name: 'temple',
+		posLeft: 37,
+		posTop: 272,
+		icon: PlaceIcon.CAVERN,
+		map: MapZone.NIMBAO,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 4
+	},
+	{
+		placeId: 131,
+		name: 'godw',
+		posLeft: 37,
+		posTop: 412,
+		icon: PlaceIcon.SOUTH,
+		map: MapZone.NIMBAO,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 4,
+		alias: 41
+	},
 	// Ciudad de Caushemesh: posiciones e iconos del original (fr/map.xml, inf="x:y:icono"), menos 8 px como el resto.
 	...(
 		[

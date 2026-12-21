@@ -1460,7 +1460,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.TEMPLE,
 		name: 'temple',
 		map: MapZone.NIMBAO,
-		condition: 'scenario(fmedal,12)',
+		condition: 'scenario(fmedal,13+)',
 		moves: [{ target: PlaceEnum.GODW }],
 		hide: true,
 		background: 'i_temple'

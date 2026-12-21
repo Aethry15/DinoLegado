@@ -82,6 +82,14 @@ async function applyMissionGoldReward(tx: MissionTransaction, userId: string, go
 	});
 }
 
+async function applyMissionTreasureTicketReward(tx: MissionTransaction, userId: string, amount: number) {
+	await tx.userWallet.upsert({
+		where: { userId_type: { userId, type: MoneyType.TREASURE_TICKET } },
+		create: { userId, type: MoneyType.TREASURE_TICKET, amount },
+		update: { amount: { increment: amount } }
+	});
+}
+
 async function applyMissionItemReward(
 	tx: MissionTransaction,
 	userId: string,
@@ -197,6 +205,7 @@ export async function applyMissionRewards(
 		userId: dinoz.userId,
 		xp: 0,
 		gold: 0,
+		treasureTickets: 0,
 		items: [] as { itemKey: string; itemId: number; quantity: number }[],
 		ingredients: [] as {
 			ingredientKey: string;
@@ -241,6 +250,11 @@ export async function applyMissionRewards(
 						wallet: MoneyType.GOLD
 					}
 				});
+				break;
+			}
+			case 'TREASURE_TICKET': {
+				await applyMissionTreasureTicketReward(tx, dinoz.userId, reward.value);
+				rewardSummary.treasureTickets += reward.value;
 				break;
 			}
 			case 'ITEM': {

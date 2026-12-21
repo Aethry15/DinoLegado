@@ -69,7 +69,11 @@ const FIGHT_BACKGROUND_ALIASES: Readonly<Record<string, string>> = {
 	ccrane: 'c_skull',
 	cextra: 'c_labo',
 	cpyra1: 'c_palais',
-	cpyra2: 'c_trone'
+	cpyra2: 'c_trone',
+	dw_cine: 's_cinema',
+	dw_portal: 'dnv_portal',
+	dw_chato: 'dnv_chateau',
+	dw_trone: 'dnv_trone'
 };
 
 /**

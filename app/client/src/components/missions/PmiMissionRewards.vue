@@ -45,6 +45,8 @@ function rewardText(reward: PmiMissionReward): string {
 			return t('pmi.rewards.xp', { value: n(reward.value) });
 		case 'GOLD':
 			return t('pmi.rewards.gold', { value: n(reward.value) });
+		case 'TREASURE_TICKET':
+			return t('missions.rewardDisplay.treasureTicket', { value: n(reward.value) }, reward.value);
 		case 'ITEM':
 			return t('pmi.rewards.quantity', { quantity: n(reward.quantity), name: itemName(reward.itemKey) });
 		case 'INGREDIENT':

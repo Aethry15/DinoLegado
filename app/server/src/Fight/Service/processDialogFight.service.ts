@@ -83,7 +83,9 @@ const GROUP_DIALOG_FIGHTS = new Set([
 	// Búsqueda del Rey: «fightgroup» del original contra el Venerable (inyectado en su conversación).
 	'venerable:king_vener_fight',
 	// Búsqueda del Mahamuti: «fightgroup» del original contra el Rapacarapace del Pantano Pegajoso.
-	'alzaim_fight:fight'
+	'alzaim_fight:fight',
+	// Templo Celeste: «fightgroup» del original contra el espíritu de Rhubarbapapa.
+	'fmedal_awaken:fight'
 ]);
 
 export function dialogFightAllowsGroup(dialogId: string, phaseId: string): boolean {

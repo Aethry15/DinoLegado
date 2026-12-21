@@ -14,6 +14,7 @@ import { madameXMissions } from './madameX.missions.js';
 import { papyJoeMissions } from './papyJoe.missions.js';
 import { pepperMissions } from './pepper.missions.js';
 import { requestOfficeMissions } from './requestOffice.missions.js';
+import { rhubarbeMissions } from './rhubarbe.missions.js';
 import { rodeurMissions } from './rodeur.missions.js';
 import { shamanMouMissions } from './shamanMou.missions.js';
 import { skullyMissions } from './skully.missions.js';
@@ -36,5 +37,6 @@ export const missionList: MissionDefinition[] = [
 	...brocMissions,
 	...amazonMissions,
 	...gulomMissions,
-	...kingMissions
+	...kingMissions,
+	...rhubarbeMissions
 ];
