@@ -1,0 +1,227 @@
+[
+	{
+		"color": "#FFF2DF",
+		"name": "Marfil",
+		"ink": "#A35D4A",
+		"deep": "#CC9C89",
+		"shade": "#E0BEAB",
+		"mid": "#F2DDCA",
+		"light": "#FFF2DF"
+	},
+	{
+		"color": "#FFCC79",
+		"name": "Miel",
+		"ink": "#A33700",
+		"deep": "#CC7623",
+		"shade": "#E09845",
+		"mid": "#F2B764",
+		"light": "#FFCC79"
+	},
+	{
+		"color": "#FFAA1E",
+		"name": "Ámbar",
+		"ink": "#A31500",
+		"deep": "#CC5400",
+		"shade": "#E07600",
+		"mid": "#F29509",
+		"light": "#FFAA1E"
+	},
+	{
+		"color": "#ECFFD9",
+		"name": "Menta",
+		"ink": "#906A44",
+		"deep": "#B9A983",
+		"shade": "#CDCBA5",
+		"mid": "#DFEAC4",
+		"light": "#ECFFD9"
+	},
+	{
+		"color": "#CBFF97",
+		"name": "Pistacho",
+		"ink": "#6F6A02",
+		"deep": "#98A941",
+		"shade": "#ACCB63",
+		"mid": "#BEEA82",
+		"light": "#CBFF97"
+	},
+	{
+		"color": "#D5EAFF",
+		"name": "Hielo",
+		"ink": "#79556A",
+		"deep": "#A294A9",
+		"shade": "#B6B6CB",
+		"mid": "#C8D5EA",
+		"light": "#D5EAFF"
+	},
+	{
+		"color": "#97CBFF",
+		"name": "Celeste",
+		"ink": "#3B366A",
+		"deep": "#6475A9",
+		"shade": "#7897CB",
+		"mid": "#8AB6EA",
+		"light": "#97CBFF"
+	},
+	{
+		"color": "#8BA3D7",
+		"name": "Acero",
+		"ink": "#2F0E42",
+		"deep": "#584D81",
+		"shade": "#6C6FA3",
+		"mid": "#7E8EC2",
+		"light": "#8BA3D7"
+	},
+	{
+		"color": "#DF7E37",
+		"name": "Arcilla",
+		"ink": "#830000",
+		"deep": "#AC2800",
+		"shade": "#C04A03",
+		"mid": "#D26922",
+		"light": "#DF7E37"
+	},
+	{
+		"color": "#B85F1D",
+		"name": "Avellana",
+		"ink": "#5C0000",
+		"deep": "#850900",
+		"shade": "#992B00",
+		"mid": "#AB4A08",
+		"light": "#B85F1D"
+	},
+	{
+		"color": "#D31818",
+		"name": "Rubí",
+		"ink": "#770000",
+		"deep": "#A00000",
+		"shade": "#B40000",
+		"mid": "#C60303",
+		"light": "#D31818"
+	},
+	{
+		"color": "#FFF9AE",
+		"name": "Limón",
+		"ink": "#A36419",
+		"deep": "#CCA358",
+		"shade": "#E0C57A",
+		"mid": "#F2E499",
+		"light": "#FFF9AE"
+	},
+	{
+		"color": "#F0DC99",
+		"name": "Trigo",
+		"ink": "#944704",
+		"deep": "#BD8643",
+		"shade": "#D1A865",
+		"mid": "#E3C784",
+		"light": "#F0DC99"
+	},
+	{
+		"color": "#D1F49B",
+		"name": "Brote",
+		"ink": "#755F06",
+		"deep": "#9E9E45",
+		"shade": "#B2C067",
+		"mid": "#C4DF86",
+		"light": "#D1F49B"
+	},
+	{
+		"color": "#BBDB71",
+		"name": "Oliva",
+		"ink": "#5F4600",
+		"deep": "#88851B",
+		"shade": "#9CA73D",
+		"mid": "#AEC65C",
+		"light": "#BBDB71"
+	},
+	{
+		"color": "#CC5858",
+		"name": "Coral",
+		"ink": "#700000",
+		"deep": "#990202",
+		"shade": "#AD2424",
+		"mid": "#BF4343",
+		"light": "#CC5858"
+	},
+	{
+		"color": "#CC7695",
+		"name": "Rosa",
+		"ink": "#700000",
+		"deep": "#99203F",
+		"shade": "#AD4261",
+		"mid": "#BF6180",
+		"light": "#CC7695"
+	},
+	{
+		"color": "#952F04",
+		"name": "Caoba",
+		"ink": "#390000",
+		"deep": "#620000",
+		"shade": "#760000",
+		"mid": "#881A00",
+		"light": "#952F04"
+	},
+	{
+		"color": "#A2886F",
+		"name": "Arena",
+		"ink": "#460000",
+		"deep": "#6F3219",
+		"shade": "#83543B",
+		"mid": "#95735A",
+		"light": "#A2886F"
+	},
+	{
+		"color": "#FBCD15",
+		"name": "Girasol",
+		"ink": "#9F3800",
+		"deep": "#C87700",
+		"shade": "#DC9900",
+		"mid": "#EEB800",
+		"light": "#FBCD15"
+	},
+	{
+		"color": "#4F677D",
+		"name": "Pizarra",
+		"ink": "#000000",
+		"deep": "#1C1127",
+		"shade": "#303349",
+		"mid": "#425268",
+		"light": "#4F677D"
+	},
+	{
+		"color": "#D2D2D2",
+		"name": "Plata",
+		"ink": "#763D3D",
+		"deep": "#9F7C7C",
+		"shade": "#B39E9E",
+		"mid": "#C5BDBD",
+		"light": "#D2D2D2"
+	},
+	{
+		"color": "#FFEF79",
+		"name": "Sol",
+		"ink": "#A35A00",
+		"deep": "#CC9923",
+		"shade": "#E0BB45",
+		"mid": "#F2DA64",
+		"light": "#FFEF79"
+	},
+	{
+		"color": "#939393",
+		"name": "Grafito",
+		"ink": "#370000",
+		"deep": "#603D3D",
+		"shade": "#745F5F",
+		"mid": "#867E7E",
+		"light": "#939393"
+	},
+	{
+		"color": "#FAD96E",
+		"name": "Oro",
+		"ink": "#9E4400",
+		"deep": "#C78318",
+		"shade": "#DBA53A",
+		"mid": "#EDC459",
+		"light": "#FAD96E"
+	}
+]
