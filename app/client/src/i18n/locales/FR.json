@@ -604,6 +604,12 @@
 		"time": "{days}j {hours}h {minutes}m {seconds}s",
 		"currency": "Les **Bons du Trésor** nécessaires aux achats sur le Marché des Éleveurs peuvent être obtenus de diverses façons dans Dinoland. La **Banque de Dinoland** peut vous les racheter au taux de **1** :ticket: **= 1000** :gold: mais elle n'en émet plus.",
 		"bid": "Enchérir",
+		"bidReview": {
+			"title": "Confirmer l’enchère ?",
+			"cancel": "Annuler",
+			"confirm": "Confirmer",
+			"changed": "Cette offre a changé ou a expiré. Vérifie ton enchère avant de continuer."
+		},
 		"detail": "Voir détails",
 		"sellView": {
 			"integerOnly": "Saisis un montant valide en chiffres de 0 à 9, sans point ni virgule.",

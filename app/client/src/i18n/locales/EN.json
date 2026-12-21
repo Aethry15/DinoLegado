@@ -604,6 +604,12 @@
 		"time": "{days}d {hours}h {minutes}m {seconds}s",
 		"currency": "**Treasure Coupons** needed for purchases at the Tamer Market can be obtained for the equivalent of **1** :ticket: **= 1000** :gold: from the **Dinoland Bank**.",
 		"bid": "Bid",
+		"bidReview": {
+			"title": "Confirm bid?",
+			"cancel": "Cancel",
+			"confirm": "Confirm",
+			"changed": "This offer has changed or ended. Review the bid before continuing."
+		},
 		"detail": "See Details",
 		"sellView": {
 			"integerOnly": "Enter a valid amount using digits 0–9 only, without commas or periods.",

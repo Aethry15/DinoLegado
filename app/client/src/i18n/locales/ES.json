@@ -604,6 +604,12 @@
 		"time": "{days}D {hours}h {minutes}m {seconds}s",
 		"currency": "Los **Bonos del Tesoro** necesarios para compras en el Mercado de los Maestros se pueden obtener por el equivalente de **1** :ticket: **= 1000** :gold: del **Banco de Dinoland**.",
 		"bid": "Pujar",
+		"bidReview": {
+			"title": "¿Confirmar la puja?",
+			"cancel": "Cancelar",
+			"confirm": "Confirmar",
+			"changed": "La oferta ha cambiado o ha terminado. Revisa la puja antes de continuar."
+		},
 		"detail": "Ver detalles",
 		"sellView": {
 			"integerOnly": "Introduce una cantidad válida usando solo dígitos del 0 al 9, sin puntos ni comas.",

@@ -599,6 +599,12 @@
 		"time": "{days}T {hours}Std. {minutes}Min. {seconds}Sek",
 		"currency": "Die **Schatzbriefe**, die zum Handeln auf dem Züchtermarkt benötigt werden, können bei der **Dinoländischen Bank** in einem Verhältnis von **1** :ticket: **= 1000** :gold: erworben werden.",
 		"bid": "Bieten",
+		"bidReview": {
+			"title": "Gebot bestätigen?",
+			"cancel": "Abbrechen",
+			"confirm": "Bestätigen",
+			"changed": "Das Angebot hat sich geändert oder ist abgelaufen. Prüfe dein Gebot erneut."
+		},
 		"detail": "Details zeigen",
 		"sellView": {
 			"integerOnly": "Gib einen gültigen Betrag nur mit den Ziffern 0 bis 9 ein, ohne Punkte oder Kommas.",

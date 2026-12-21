@@ -77,14 +77,48 @@
 		<td class="bid-action">
 			<div v-if="!isExpired && !ownOffer">
 				<p v-if="offer.demyomRestricted" role="status">{{ $t('toast.demyomRestriction.buy') }}</p>
-				<template v-else>
-					<DZInput type="number" min="1" v-model="bidValue" />
-					<button class="button-component" @click="bid">
+				<form v-else @submit.prevent="reviewBid">
+					<DZInput
+						v-model="bidValue"
+						type="number"
+						inputmode="numeric"
+						:min="minimumBid"
+						step="1"
+						required
+						:aria-label="$t('market.transactionView.bid')"
+						:disabled="submittingBid"
+					/>
+					<button type="submit" class="button-component" :disabled="submittingBid">
 						{{ $t('market.bid') }}
-						<img :src="getImgURL('icons', 'ticket', true)" />
+						<img :src="getImgURL('icons', 'ticket', true)" alt="" />
 					</button>
-				</template>
+				</form>
 			</div>
+			<Teleport v-if="pendingBid" to="body">
+				<dialog
+					ref="bidDialog"
+					class="bid-review dz-box"
+					:aria-label="$t('market.bidReview.title')"
+					@close="pendingBid = null"
+				>
+					<h3>{{ $t('market.bidReview.title') }}</h3>
+					<p v-if="!canConfirmBid" role="alert">{{ $t('market.bidReview.changed') }}</p>
+					<div class="bid-buttons">
+						<DZButton autofocus @click="closeBid">
+							<svg class="bid-icon" viewBox="0 0 20 20" aria-hidden="true" stroke="#ce2115">
+								<path d="M5.5 5.5l9 9m0-9-9 9" />
+							</svg>
+							{{ $t('market.bidReview.cancel') }}
+						</DZButton>
+						<DZButton :disabled="!canConfirmBid" @click="confirmBid">
+							<svg class="bid-icon" viewBox="0 0 20 20" aria-hidden="true" stroke="#16802b">
+								<path d="M4 10l4 4.5L16 5.5" />
+							</svg>
+							{{ $t('market.bidReview.confirm') }}
+						</DZButton>
+					</div>
+				</dialog>
+			</Teleport>
 		</td>
 	</tr>
 	<tr v-if="details && offer.dinoz" class="dinoz-details">
@@ -214,6 +248,8 @@ export default defineComponent({
 			skillList,
 			ElementNames,
 			bidValue: 0,
+			pendingBid: null as { offerId: number; value: number } | null,
+			submittingBid: false,
 			details: false
 		};
 	},
@@ -223,6 +259,21 @@ export default defineComponent({
 		},
 		isExpired() {
 			return isOfferExpired(this.offer, this.now);
+		},
+		minimumBid() {
+			return Math.max(1, getOfferMinimumBid(this.offer));
+		},
+		canConfirmBid(): boolean {
+			const bid = this.pendingBid;
+			return (
+				!!bid &&
+				bid.offerId === this.offer.id &&
+				bid.value >= this.minimumBid &&
+				!this.submittingBid &&
+				!this.isExpired &&
+				!this.ownOffer &&
+				!this.offer.demyomRestricted
+			);
 		},
 		ownOffer() {
 			return this.offer.seller?.id === this.userStore.id || this.offer.sellerId === this.userStore.id;
@@ -285,15 +336,32 @@ export default defineComponent({
 			const name = item.name ?? '';
 			return item.isIngredient ? this.$t(`ingredients.description.${name}`) : this.$t(`items.description.${name}`);
 		},
-		async bid() {
-			if (!this.bidValue || this.bidValue <= 0) return;
+		async reviewBid() {
+			if (this.pendingBid || this.submittingBid || this.isExpired || this.ownOffer || this.offer.demyomRestricted)
+				return;
+			if (!Number.isSafeInteger(this.bidValue) || this.bidValue < this.minimumBid) return;
+			// Keep the entered amount fixed while the market refreshes behind the dialog.
+			this.pendingBid = { offerId: this.offer.id, value: this.bidValue };
+			await this.$nextTick();
+			(this.$refs.bidDialog as HTMLDialogElement | undefined)?.showModal();
+		},
+		closeBid() {
+			(this.$refs.bidDialog as HTMLDialogElement | undefined)?.close();
+			this.pendingBid = null;
+		},
+		async confirmBid() {
+			if (!this.pendingBid || !this.canConfirmBid) return;
+			const { offerId, value } = this.pendingBid;
+			this.closeBid();
+			if (this.offer.endDate.getTime() <= Date.now()) return;
+			this.submittingBid = true;
 			try {
-				await MarketService.bidOffer(this.offer.id, this.bidValue);
+				await MarketService.bidOffer(offerId, value);
 				const nextOffer: EnhancedMarketOffer = {
 					...this.offer,
 					bids: [
 						{
-							value: this.bidValue,
+							value,
 							userId: this.userStore.id,
 							userName: this.userStore.name ?? '',
 							user:
@@ -303,23 +371,77 @@ export default defineComponent({
 					]
 				};
 				this.updateOffer?.(nextOffer);
-				this.$emit('bid', {
-					offerId: this.offer.id,
-					bidValue: this.bidValue
-				});
-				this.bidValue++;
+				this.$emit('bid', { offerId, bidValue: value });
+				this.bidValue = value + 1;
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
+			} finally {
+				this.submittingBid = false;
 			}
 		}
 	},
 	mounted() {
-		this.bidValue = getOfferMinimumBid(this.offer);
+		this.bidValue = this.minimumBid;
 	}
 });
 </script>
 
 <style lang="scss" scoped>
+.bid-review {
+	box-sizing: border-box;
+	width: min(380px, 94vw);
+	max-height: 90dvh;
+	margin: auto;
+	border: none;
+	padding: 0 18px 16px;
+	text-align: center;
+	color: #351707;
+	font:
+		14px/1.4 Arial,
+		sans-serif;
+	overflow-wrap: anywhere;
+	&::backdrop {
+		background: rgb(33 13 5 / 58%);
+	}
+	h3 {
+		margin: 0 0 16px;
+		font-size: 15px;
+	}
+	p {
+		margin: 8px 0;
+	}
+	.bid-buttons {
+		display: flex;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 12px;
+		:deep(.content) {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+		}
+		.bid-icon {
+			flex: none;
+			width: 18px;
+			height: 18px;
+			border-radius: 50%;
+			background: #fff3c6;
+			box-shadow: 0 1px 2px #752b11;
+			fill: none;
+			stroke-width: 3.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+		:deep(button) {
+			min-height: 38px;
+			font-size: 14px;
+			&:focus-visible {
+				outline: 2px solid #fff5c0;
+				outline-offset: 2px;
+			}
+		}
+	}
+}
 .details {
 	display: none;
 }
