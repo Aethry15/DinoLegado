@@ -22,7 +22,8 @@ export const rewardIdByKey: Record<string, Reward> = {
 	belius: Reward.BELIUS,
 	caush: Reward.CAUSH,
 	tid: Reward.TID1,
-	demon: Reward.DEMON
+	demon: Reward.DEMON,
+	fmedal: Reward.FMEDAL
 };
 
 export const rewardKeyById: Partial<Record<number, string>> = Object.fromEntries(
@@ -47,5 +48,6 @@ export const statTrackingByCollectionKey: Partial<Record<string, StatTracking>> 
 	belius: StatTracking.BELIUS,
 	caush: StatTracking.CAUSH,
 	tid: StatTracking.TID1,
-	demon: StatTracking.DEMON
+	demon: StatTracking.DEMON,
+	fmedal: StatTracking.FMEDAL
 };

@@ -2,6 +2,7 @@ import { dinozStatusIdByKey } from '@dinorpg/core/models/dinoz/statusKeyMap.js';
 import type { MissionConditionSource } from '@dinorpg/core/models/missions/missionCondition.js';
 import type { MonsterKey } from '@dinorpg/core/models/monster/monsterKey.js';
 import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
+import { rewardIdByKey } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import type { Prisma } from '../../../../prisma/index.js';
@@ -20,7 +21,8 @@ type ParsedMissionStartCondition =
 	| { type: 'MISSION_COMPLETED'; missionKey: string }
 	| { type: 'CAN_FIGHT'; monsterKey: MonsterKey; requiredLevel?: number }
 	| { type: 'HAS_EFFECT'; effectKey: string }
-	| { type: 'LEVEL'; level: number };
+	| { type: 'LEVEL'; level: number }
+	| { type: 'HAS_COLLECTION'; collectionKey: string };
 
 type ParsedMissionStartConditionPart = {
 	negated: boolean;
@@ -101,6 +103,16 @@ function parseMissionStartConditionPart(part: string): ParsedMissionStartConditi
 				}
 			};
 		}
+		case 'collec': {
+			const [collectionKey] = args;
+			if (!collectionKey || args.length !== 1) {
+				throw new Error(`Invalid collec condition "${part}"`);
+			}
+			return {
+				negated,
+				condition: { type: 'HAS_COLLECTION', collectionKey }
+			};
+		}
 		default:
 			throw new Error(`Unsupported mission condition type "${type}"`);
 	}
@@ -162,6 +174,23 @@ function checkLevelCondition(dinoz: OwnedDinozForMissionStart, level: number): b
 	return dinoz.level >= level;
 }
 
+/** Las colecciones son de la cuenta: se busca la del jugador dueño del Dino. */
+async function checkCollectionCondition(
+	tx: MissionTransaction,
+	dinozId: number,
+	collectionKey: string
+): Promise<boolean> {
+	const rewardId = rewardIdByKey[collectionKey];
+	if (!rewardId) {
+		throw new Error(`Unknown collection key "${collectionKey}"`);
+	}
+	const owned = await tx.userRewards.findFirst({
+		where: { rewardId, user: { dinoz: { some: { id: dinozId } } } },
+		select: { id: true }
+	});
+	return owned !== null;
+}
+
 async function checkSingleMissionStartCondition(
 	tx: MissionTransaction,
 	params: {
@@ -182,6 +211,8 @@ async function checkSingleMissionStartCondition(
 			return checkEffectCondition(params.dinoz, params.condition.effectKey);
 		case 'LEVEL':
 			return checkLevelCondition(params.dinoz, params.condition.level);
+		case 'HAS_COLLECTION':
+			return checkCollectionCondition(tx, params.dinoz.id, params.condition.collectionKey);
 	}
 }
 

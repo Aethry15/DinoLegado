@@ -87,7 +87,8 @@ export enum Boss {
 	// Caushemesh, parte 5: Belius sale de la grieta del Complejo de Extracción y Taurus viene a ayudarlo.
 	BELIUS = 'BELIUS',
 	BELIUS_2 = 'BELIUS_2',
-	TAURUS_2 = 'TAURUS_2'
+	TAURUS_2 = 'TAURUS_2',
+	RHUBARBAPAPA = 'RHUBARBAPAPA'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1784,5 +1785,33 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		zones: [],
 		canBeCaptured: false,
 		display: 'taurus'
+	},
+	/**
+	 * Espíritu de Rhubarbapapa (Templo Celeste). MT monsters.xml: rhubar level="75" elts="100:120" life="1200"
+	 * xp="800" skills="bdefeu:focus:double:gromst:esquiv" nomove="1". `gromst` es la resistencia de los
+	 * Gromsters: aquí, como en ellos, `resilience` 40.
+	 */
+	[Boss.RHUBARBAPAPA]: {
+		id: Boss.RHUBARBAPAPA,
+		boss: true,
+		name: 'rhubar',
+		level: 75,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 100,
+		bonus_defense: 120,
+		resilience: 40,
+		hp: 1200,
+		xp: 800,
+		odds: 100,
+		noMove: true,
+		skills: [Skill.BOULE_DE_FEU, Skill.CONCENTRATION, Skill.COUP_DOUBLE, Skill.ESQUIVE],
+		zones: [],
+		canBeCaptured: false
 	}
 };

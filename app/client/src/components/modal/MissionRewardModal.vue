@@ -30,6 +30,10 @@
 								<img :src="getImgURL('icons', 'small_gold')" alt="" />
 								{{ $t('missions.rewardDisplay.gold', { value: $n(reward.value) }, reward.value) }}
 							</template>
+							<template v-else-if="reward.type === 'TREASURE_TICKET'">
+								<img :src="getImgURL('icons', 'ticket')" alt="" />
+								{{ $t('missions.rewardDisplay.treasureTicket', { value: $n(reward.value) }, reward.value) }}
+							</template>
 							<template v-else-if="reward.type === 'ITEM'">
 								<img class="item" :src="getImgURL('item', `item_${getItemImageKey(reward.itemKey)}`)" alt="" />
 								<span

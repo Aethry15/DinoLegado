@@ -18,6 +18,8 @@ const rewardLogSchema = z.object({
 		userId: key,
 		xp: z.number().int().nonnegative(),
 		gold: z.number().int().nonnegative(),
+		// Los registros anteriores a los Bonos del Tesoro no traen este dato.
+		treasureTickets: z.number().int().nonnegative().default(0),
 		items: z.array(z.object({ itemKey: key, itemId: id, quantity })),
 		ingredients: z.array(z.object({ ingredientKey: key, ingredientId: id, quantity })),
 		collections: z.array(z.object({ collectionKey: key, rewardId: id, created: z.boolean() })),
@@ -36,6 +38,7 @@ function publicNominalRewards(definition: MissionDefinition): PmiMissionReward[]
 		switch (reward.type) {
 			case 'XP':
 			case 'GOLD':
+			case 'TREASURE_TICKET':
 			case 'ITEM':
 			case 'INGREDIENT':
 			case 'COLLECTION':
@@ -86,7 +89,7 @@ function readReceivedRewards(
 	const log = rewardLogSchema.safeParse(match.metadata);
 	if (!log.success || log.data.group !== definition.group || log.data.rewards.userId !== userId) return null;
 
-	const { xp, gold, items, ingredients, collections, effects } = log.data.rewards;
+	const { xp, gold, treasureTickets, items, ingredients, collections, effects } = log.data.rewards;
 	if (
 		items.some(item => itemIds.get(item.itemKey) !== item.itemId) ||
 		ingredients.some(ingredient => ingredientIds.get(ingredient.ingredientKey) !== ingredient.ingredientId) ||
@@ -98,6 +101,7 @@ function readReceivedRewards(
 	const rewards: PmiMissionReward[] = [];
 	if (xp > 0) rewards.push({ type: 'XP', value: xp });
 	if (gold > 0) rewards.push({ type: 'GOLD', value: gold });
+	if (treasureTickets > 0) rewards.push({ type: 'TREASURE_TICKET', value: treasureTickets });
 	for (const { itemKey, quantity } of items) rewards.push({ type: 'ITEM', itemKey, quantity });
 	for (const { ingredientKey, quantity } of ingredients) rewards.push({ type: 'INGREDIENT', ingredientKey, quantity });
 	for (const { collectionKey, created } of collections) {

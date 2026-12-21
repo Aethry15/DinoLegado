@@ -2,6 +2,7 @@ import { alzaimScenario } from './data/alzaimScenario.js';
 import { caushScenario } from './data/caushScenario.js';
 import { clinicScenario } from './data/clinicScenario.js';
 import { dojoScenario } from './data/dojoScenario.js';
+import { fmedalScenario } from './data/fmedalScenario.js';
 import { introScenario } from './data/introScenario.js';
 import { invocScenario } from './data/invocScenario.js';
 import { jeromeTraderScenario } from './data/jeromeTraderScenario.js';
@@ -30,7 +31,8 @@ export const scenarioList = {
 	caush: caushScenario,
 	invoc: invocScenario,
 	king: kingScenario,
-	alzaim: alzaimScenario
+	alzaim: alzaimScenario,
+	fmedal: fmedalScenario
 } as const;
 
 export type ScenarioKey = keyof typeof scenarioList;

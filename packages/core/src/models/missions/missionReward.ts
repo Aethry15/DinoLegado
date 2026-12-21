@@ -17,6 +17,12 @@ export type MissionGoldReward = {
 	value: number;
 };
 
+/** Bonos del Tesoro (`<item v="tix">` del original). */
+export type MissionTreasureTicketReward = {
+	type: 'TREASURE_TICKET';
+	value: number;
+};
+
 export type MissionItemReward = {
 	type: 'ITEM';
 	itemKey: MissionItemKey;
@@ -58,6 +64,7 @@ export type MissionIngredientReward = {
 export type MissionReward =
 	| MissionXpReward
 	| MissionGoldReward
+	| MissionTreasureTicketReward
 	| MissionItemReward
 	| MissionCollectionReward
 	| MissionEffectReward
