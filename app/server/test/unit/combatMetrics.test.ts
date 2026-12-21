@@ -173,7 +173,8 @@ describe('S2 combat metrics', () => {
 
 	it('separates announcements from successful Mouktiz invocations and initial Minimouks', () => {
 		const profile = profileMap().get('P6')!;
-		const fight = runSyntheticProfileFight(profile, [Monster.MOUKTIZ], 's1-coverage-001');
+		// Keep a summon in the encounter when Tai-Chi changes the order of P6's turns.
+		const fight = runSyntheticProfileFight(profile, [Monster.MOUKTIZ], 's1-coverage-003');
 		const metrics = fight.metrics.deterministic;
 		expect(metrics.mouktiz.announcements).toBeGreaterThan(0);
 		expect(metrics.mouktiz.activationSteps).toBeGreaterThan(0);
@@ -253,7 +254,7 @@ describe('S2 combat metrics', () => {
 			const fight = runSyntheticProfileFight(
 				profiles.get(profileId)!,
 				[Monster.FRUKOPTER, Monster.WOLF, Monster.PIRA],
-				's1-coverage-001'
+				's1-coverage-003'
 			);
 			const flight = fight.metrics.deterministic.flight;
 			expect(flight.antiAirPotential).toBe(true);

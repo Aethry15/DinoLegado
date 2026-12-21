@@ -154,7 +154,8 @@ describe('effective synthetic fight coverage', () => {
 			user,
 			place,
 			[cloneMonster(Monster.MOUKTIZ)],
-			fightSeed
+			// The summon must occur before P6 ends the fight, including with Tai-Chi's Air delay.
+			's1-coverage-003'
 		);
 		const mouktiz = result.fighters.find(fighter => fighter.name === monsterList[Monster.MOUKTIZ].name);
 		const summoned = result.fighters.find(fighter => fighter.name === monsterList[Monster.MINIMOUK_2].name);

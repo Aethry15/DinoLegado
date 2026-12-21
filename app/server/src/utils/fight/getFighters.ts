@@ -99,6 +99,10 @@ export const initializeDinoz = (
 		items: dinoz.items.map(item => item.itemId)
 	};
 
+	// Turn scheduling uses a delay multiplier, so values below 1 make the next turn arrive sooner.
+	const airTurnDelay =
+		getSpecialStat(dinozWithItems, [], skills, SpecialStat.AIR_SPEED)?.value ?? BaseSpecialStats[SpecialStat.AIR_SPEED];
+
 	const fighter: DetailedFighter = {
 		id: dinoz.id,
 		userId: dinoz.userId,
@@ -185,9 +189,7 @@ export const initializeDinoz = (
 				[SpecialStat.LIGHTNING_SPEED]:
 					getSpecialStat(dinozWithItems, [], skills, SpecialStat.LIGHTNING_SPEED)?.value ??
 					BaseSpecialStats[SpecialStat.LIGHTNING_SPEED],
-				[SpecialStat.AIR_SPEED]:
-					getSpecialStat(dinozWithItems, [], skills, SpecialStat.AIR_SPEED)?.value ??
-					BaseSpecialStats[SpecialStat.AIR_SPEED],
+				[SpecialStat.AIR_SPEED]: airTurnDelay,
 				[SpecialStat.BUBBLE_RATE]:
 					getSpecialStat(dinozWithItems, dinozStatus, skills, SpecialStat.BUBBLE_RATE)?.value ??
 					BaseSpecialStats[SpecialStat.BUBBLE_RATE],
@@ -205,7 +207,7 @@ export const initializeDinoz = (
 					BaseSpecialStats[SpecialStat.CRITICAL_HIT_BONUS]
 			},
 			speed: {
-				[ElementType.AIR]: 1,
+				[ElementType.AIR]: airTurnDelay,
 				[ElementType.FIRE]: 1,
 				[ElementType.LIGHTNING]: 1,
 				[ElementType.WATER]: 1,
@@ -480,10 +482,13 @@ export const initializeMonster = (
 		items: []
 	};
 
+	const airTurnDelay =
+		getSpecialStat(similiDinoz, [], skills, SpecialStat.AIR_SPEED)?.value ?? BaseSpecialStats[SpecialStat.AIR_SPEED];
+
 	const fighter: DetailedFighter = {
 		id: -memory.existingMonsters,
 		userId: null,
-	display: monster.display ?? '',
+		display: monster.display ?? '',
 		dark: monster.dark,
 		size: monster.size,
 		entrance: monster.entrance,
@@ -567,9 +572,7 @@ export const initializeMonster = (
 				[SpecialStat.LIGHTNING_SPEED]:
 					getSpecialStat(similiDinoz, [], skills, SpecialStat.LIGHTNING_SPEED)?.value ??
 					BaseSpecialStats[SpecialStat.LIGHTNING_SPEED],
-				[SpecialStat.AIR_SPEED]:
-					getSpecialStat(similiDinoz, [], skills, SpecialStat.AIR_SPEED)?.value ??
-					BaseSpecialStats[SpecialStat.AIR_SPEED],
+				[SpecialStat.AIR_SPEED]: airTurnDelay,
 				[SpecialStat.BUBBLE_RATE]:
 					getSpecialStat(similiDinoz, [], skills, SpecialStat.BUBBLE_RATE)?.value ??
 					BaseSpecialStats[SpecialStat.BUBBLE_RATE],
@@ -587,7 +590,7 @@ export const initializeMonster = (
 					BaseSpecialStats[SpecialStat.CRITICAL_HIT_BONUS]
 			},
 			speed: {
-				[ElementType.AIR]: 1,
+				[ElementType.AIR]: airTurnDelay,
 				[ElementType.FIRE]: 1,
 				[ElementType.LIGHTNING]: 1,
 				[ElementType.WATER]: 1,
