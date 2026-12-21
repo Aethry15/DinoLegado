@@ -1143,6 +1143,51 @@ const clanLifeSteal = (fightData: DetailedFight, attacker: DetailedFighter, dama
 	if (share > 0) teammates.forEach(ally => heal(fightData, ally, share, undefined, LifeEffect.Heal));
 };
 
+/**
+ * Clan Championship: the rank D shockwave. Like Crush, one blast hits every opponent but the target of the
+ * assault, reinforcements included, with the same damage as the assault's first blow. It cannot be dodged
+ * or countered and does not chain. A rank F target still takes 1 less, and a rank SS spirit still takes it
+ * for its Dinoz.
+ */
+const clanShockwave = (
+	fightData: DetailedFight,
+	attacker: DetailedFighter,
+	mainTarget: DetailedFighter,
+	damage: number
+) => {
+	const targets = getOpponents(fightData, attacker).filter(opponent => opponent.id !== mainTarget.id);
+	if (!targets.length) return;
+	fightData.steps.push({ action: 'aura', fid: attacker.id, type: AuraFxType.Line, color: '0xFF7A1A' });
+
+	const oldHistory = fightData.steps;
+	const hitSteps: FightStep[][] = [];
+	fightData.steps = [];
+	for (const target of targets) {
+		const dealt = target.clanPerks?.armor ? Math.max(1, damage - target.clanPerks.armor) : damage;
+		const spirit = clanShieldKorgons(fightData, target)[0];
+		if (spirit) {
+			spirit.hp = 0;
+		} else {
+			target.hp = Math.max(0, target.hp - dealt);
+			updateStat(fightData, target, 'hpLost', dealt);
+		}
+		fightData.steps.push({
+			action: 'hit',
+			fighter: stepFighter(attacker),
+			target: stepFighter(spirit ?? target),
+			damage: dealt,
+			critical: false,
+			elements: [ElementType.VOID],
+			skill: Skill.ECRASEMENT
+		});
+		if (spirit) clanSpiritFallen(fightData, target);
+		else checkClanShield(fightData, target);
+		hitSteps.push(fightData.steps);
+		fightData.steps = [];
+	}
+	consolidateSkillHitSteps(fightData, oldHistory, hitSteps, attacker, Skill.ECRASEMENT);
+};
+
 /** Clan Championship: rank S immobilizes a random opposing Dinoz. */
 const clanImmobilize = (fightData: DetailedFight, attacker: DetailedFighter) => {
 	const targets = getOpponents(fightData, attacker, [FighterType.DINOZ]).filter(f => !f.clanImmobilized);
@@ -4262,6 +4307,10 @@ const attackTarget = (
 
 	let totalDamage = 0;
 	let totalEnergyCost = 0;
+	// Clan Championship: damage of the first blow of this assault (rank D shockwave) and whether rank C
+	// already stole life during it (once per assault, whatever the number of blows).
+	let firstBlowDamage: number | null = null;
+	let lifeStolen = false;
 	let evasion = false;
 
 	// TODO: rework multiple attackers (part of whistle rework)
@@ -4400,6 +4449,7 @@ const attackTarget = (
 		}
 
 		totalDamage += damage;
+		if (firstBlowDamage === null) firstBlowDamage = evasion ? 0 : shieldKorgon ? shieldedDamage : damage;
 
 		// Add hit step
 		fightData.steps.push({
@@ -4454,8 +4504,10 @@ const attackTarget = (
 
 		// Clan Championship: ranks C and A act on each hit that lands
 		if (attacker.clanPerks && damage > 0 && !evasion && attacker.hp > 0) {
-			if (attacker.clanPerks.lifeStealChance && fightData.rng() < attacker.clanPerks.lifeStealChance) {
+			// Rank C steals life at most once per assault, even when it chains several blows.
+			if (!lifeStolen && attacker.clanPerks.lifeStealChance && fightData.rng() < attacker.clanPerks.lifeStealChance) {
 				clanLifeSteal(fightData, attacker, damage);
+				lifeStolen = true;
 			}
 			if (attacker.clanPerks.immobilizeChance && fightData.rng() < attacker.clanPerks.immobilizeChance) {
 				clanImmobilize(fightData, attacker);
@@ -4506,20 +4558,17 @@ const attackTarget = (
 		}
 	}
 
-	// Clan Championship: the basic attack of a rank D Dinoz may also hit every other opponent
+	// Clan Championship: the basic attack of a rank D Dinoz may send a shockwave, like Crush, that hits every
+	// other opponent (reinforcements included) with the damage of this assault's first blow.
 	if (
 		isAssault &&
 		!clanSplash &&
 		attacker.clanPerks?.splashChance &&
 		attacker.hp > 0 &&
+		(firstBlowDamage ?? 0) > 0 &&
 		fightData.rng() < attacker.clanPerks.splashChance
 	) {
-		fightData.steps.push({ action: 'aura', fid: attacker.id, type: AuraFxType.Line, color: '0xFF7A1A' });
-		getOpponents(fightData, attacker)
-			.filter(opponent => opponent.id !== target.id)
-			.forEach(opponent => {
-				if (attacker.hp > 0) attackTarget(fightData, attacker, opponent, true, undefined, undefined, true);
-			});
+		clanShockwave(fightData, attacker, target, firstBlowDamage ?? 0);
 	}
 
 	// The target can attempt a counter with the following conditions:
