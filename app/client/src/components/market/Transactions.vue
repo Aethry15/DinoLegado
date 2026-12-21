@@ -21,7 +21,7 @@
 					<p v-if="myExpiredOffers[0].demyomRestricted && myExpiredOffers[0].bids[0]?.userId" role="status">
 						{{ $t('toast.demyomRestriction.sell') }}
 					</p>
-					<DZButton v-else @click="claimOffer(myExpiredOffers[0].id)">
+					<DZButton v-else @click="claimOffer(myExpiredOffers[0])">
 						{{
 							myExpiredOffers[0].bids[0]?.userId
 								? $t('market.transactionView.collectGold')
@@ -51,7 +51,7 @@
 						</p>
 						<p v-else>{{ $t('market.transactionView.noBidYet') }}</p>
 						<p v-if="offer.demyomRestricted" role="status">{{ $t('toast.demyomRestriction.buy') }}</p>
-						<DZButton v-else @click="claimOffer(offer.id)">
+						<DZButton v-else @click="claimOffer(offer)">
 							{{ $t('market.transactionView.claim') }}
 						</DZButton>
 					</td>
@@ -126,6 +126,7 @@ import DZTable from '../utils/DZTable.vue';
 import DZUser from '../utils/DZUser.vue';
 import OfferLine from './OfferLine.vue';
 import { MarketService } from '../../services/market.service';
+import { dinozStore } from '../../store/dinozStore';
 import { userStore } from '../../store/userStore';
 import { errorHandler } from '../../utils/errorHandler';
 import { formatText } from '../../utils/formatText';
@@ -189,9 +190,16 @@ export default defineComponent({
 				errorHandler.handle(error, this.$toast);
 			}
 		},
-		async claimOffer(offerId: number) {
+		async claimOffer(offer: EnhancedMarketOffer) {
 			try {
-				const data = await MarketService.claimOffer(offerId);
+				const data = await MarketService.claimOffer(offer.id);
+				if (offer.dinozId != null) {
+					void dinozStore()
+						.refreshDinozMenu({ silent: true }, { force: true })
+						.catch(error => {
+							console.error('[market] Dinoz menu refresh failed', error);
+						});
+				}
 				if (data.discoveredSkills?.length) {
 					this.userStore.addDiscoveredSkills(data.discoveredSkills);
 				}

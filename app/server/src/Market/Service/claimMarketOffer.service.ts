@@ -253,9 +253,18 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 			}
 			if (!missingAdvertisedDinoz && offer.dinozId && offer.dinoz && sellerId) {
 				if (hasValidWinner) {
+					const active = await tx.dinoz.findMany({
+						where: {
+							userId: targetUserId,
+							OR: [{ state: null }, { state: { notIn: [DinozState.frozen, DinozState.sacrificed] } }]
+						},
+						select: { id: true, order: true }
+					});
+					// Match orderDinozList, including accounts that never set a custom order.
+					const order = active.reduce((last, dino) => Math.max(last, dino.order ?? dino.id), -1) + 1;
 					const transferred = await tx.dinoz.updateMany({
 						where: { id: offer.dinozId, userId: sellerId, state: DinozState.selling },
-						data: { userId: targetUserId, state: null, leaderId: null }
+						data: { userId: targetUserId, state: null, leaderId: null, order }
 					});
 					if (transferred.count !== 1) throw new ExpectedError('invalidDinozState');
 					if (provisionalFollowerIds.length > 0) {

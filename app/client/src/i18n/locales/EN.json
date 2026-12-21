@@ -1552,7 +1552,7 @@
 			"box_epic": "The epic box contained {qty} {value} !",
 			"box_legendary": "The legendary box contained {qty} {value} !",
 			"devil_ointment": "You have removed the cursed status from your Dinoz.",
-			"amnesic_rice": "Your Dinoz doesn't remember its name anymore and also lost all of its experience :xp:!",
+			"amnesic_rice": "You can now rename your Dinoz! It kept all its experience.",
 			"pampleboum": "Ouch! There was a pit in this grapeboom!",
 			"easter_egg": "Urma's Egg contained {qty} {value}!",
 			"box_treasure_ticket": "The legendary box contained {qty} treasury notes!"
@@ -2944,7 +2944,7 @@
 			"smog_egg_christmas_green": "This strange egg seems ready to hatch into a truly exceptional Dinoz...",
 			"triceragnon_baby": "This strange little egg seems to be ready to transform into an amazing Dino!",
 			"christmas_egg": "This Christmas egg will surprise you by transforming into either a Santaz or a Triceratops. What a surprise!",
-			"amnesic_rice": "This rice will cause a Dinoz to have amnesia. After eating it a Dinoz forgets its name along with the experience it has gained since its last level up.&&&&//Some urban legend says that this rice can affect the destiny of young Dinoz...//",
+			"amnesic_rice": "Lets you rename your Dinoz once. It keeps all its experience, even when the XP bar is full.",
 			"tik_bracelet": "This bracelet, created using Caushemesh technology, can restore up to 10 health points each day to the Dinoz who wears it!",
 			"magic_star": "These mysterious stars are scattered throughout Dinoland. Will you be able to find all 7?",
 			"golden_napodino": "Gold Napodinos are solid gold coins dating back to a pre-dinotown civilization. They are highly desired by collectors, and people say that they give luck to Dinoz who choose to carry them.",
