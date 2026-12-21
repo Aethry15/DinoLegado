@@ -139,6 +139,13 @@ export const itemNameList: Record<number, string> = {
 	128: 'gold20000',
 	129: 'gold50000',
 	130: 'christmas_egg',
+	133: 'fragment_a',
+	134: 'fragment_b',
+	135: 'fragment_c',
+	136: 'fragment_d',
+	137: 'fragment_e',
+	138: 'fragment_f',
+	139: 'fragment_g',
 	143: 'void_sphere',
 	145: 'scale_discharged',
 	150: 'clan_egg_f', // x

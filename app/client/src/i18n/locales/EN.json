@@ -2835,7 +2835,14 @@
 			"box_epic": "Epic box",
 			"box_legendary": "Legendary box",
 			"undefined": "Unknown",
-			"sage_point": "Wisdom Point"
+			"sage_point": "Wisdom Point",
+			"fragment_a": "Medallion Fragment",
+			"fragment_b": "Medallion Fragment",
+			"fragment_c": "Medallion Fragment",
+			"fragment_d": "Medallion Fragment",
+			"fragment_e": "Medallion Fragment",
+			"fragment_f": "Medallion Fragment",
+			"fragment_g": "Medallion Fragment"
 		},
 		"description": {
 			"gold": "{quantity} gold coins.",
@@ -2974,7 +2981,14 @@
 			"box_legendary": "Could this legendary box contain a legend?",
 			"empty": "There is no item at this spot.",
 			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence.",
-			"sage_point": "Earned by helping the inhabitants of the Dorogon city. With 5 points, the guards let you ask for an audience with the Archdorogon."
+			"sage_point": "Earned by helping the inhabitants of the Dorogon city. With 5 points, the guards let you ask for an audience with the Archdorogon.",
+			"fragment_a": "You have found the first fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_b": "You have found the second fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_c": "You have found the third fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_d": "You have found the fourth fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_e": "You have found the fifth fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_f": "You have found the sixth fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_g": "You have found the seventh fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”."
 		},
 		"empty": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//",
 		"scaleDischargedNotice": "//This item is currently discharged. It will automatically recharge at midnight.//",

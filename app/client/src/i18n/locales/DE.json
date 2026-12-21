@@ -2744,7 +2744,14 @@
 			"box_epic": "Boîte épique",
 			"box_legendary": "Boîte légendaire",
 			"undefined": "Unbekannt",
-			"sage_point": "Weisheitspunkt"
+			"sage_point": "Weisheitspunkt",
+			"fragment_a": "Medaillonfragment",
+			"fragment_b": "Medaillonfragment",
+			"fragment_c": "Medaillonfragment",
+			"fragment_d": "Medaillonfragment",
+			"fragment_e": "Medaillonfragment",
+			"fragment_f": "Medaillonfragment",
+			"fragment_g": "Medaillonfragment"
 		},
 		"description": {
 			"gold": "{quantity} pièces d'or.",
@@ -2882,7 +2889,14 @@
 			"box_legendary": "Cette boîte légendaire contiendrait-elle une légende ?",
 			"empty": "Il n'y a aucun objet dans cette case.",
 			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence.",
-			"sage_point": "Man erhält ihn, wenn man den Bewohnern der Dorogon-Stadt hilft. Mit 5 Punkten lassen dich die Wachen beim Erzdorogon vorsprechen."
+			"sage_point": "Man erhält ihn, wenn man den Bewohnern der Dorogon-Stadt hilft. Mit 5 Punkten lassen dich die Wachen beim Erzdorogon vorsprechen.",
+			"fragment_a": "Du hast das erste Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“.",
+			"fragment_b": "Du hast das zweite Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“.",
+			"fragment_c": "Du hast das dritte Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“.",
+			"fragment_d": "Du hast das vierte Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“.",
+			"fragment_e": "Du hast das fünfte Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“.",
+			"fragment_f": "Du hast das sechste Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“.",
+			"fragment_g": "Du hast das siebte Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“."
 		},
 		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
 		"magicItemHomesickTooltip": "//Cet Objet Magique souffre du mal du pays. Il doit encore s'habituer à son porteur avant de pouvoir être retiré.//&&**Temps restant : {time}**"

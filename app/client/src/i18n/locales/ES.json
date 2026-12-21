@@ -2853,7 +2853,14 @@
 			"box_epic": "Caja épica",
 			"box_legendary": "Caja legendaria",
 			"undefined": "Desconocido",
-			"sage_point": "Punto de sabiduría"
+			"sage_point": "Punto de sabiduría",
+			"fragment_a": "Fragmento de medallón",
+			"fragment_b": "Fragmento de medallón",
+			"fragment_c": "Fragmento de medallón",
+			"fragment_d": "Fragmento de medallón",
+			"fragment_e": "Fragmento de medallón",
+			"fragment_f": "Fragmento de medallón",
+			"fragment_g": "Fragmento de medallón"
 		},
 		"description": {
 			"gold": "{quantity} monedas de oro.",
@@ -2992,7 +2999,14 @@
 			"box_legendary": "¿Contendrá una leyenda esta caja legendaria?",
 			"empty": "No hay ningún objeto en esta casilla.",
 			"undefined": "Este objeto es desconocido. Es muy raro, y a los desarrolladores les interesará mucho saber que existe.",
-			"sage_point": "Se gana ayudando a los habitantes de la ciudad Dorogón. Con 5 puntos, los guardias te dejan pedir audiencia al Archidorogón."
+			"sage_point": "Se gana ayudando a los habitantes de la ciudad Dorogón. Con 5 puntos, los guardias te dejan pedir audiencia al Archidorogón.",
+			"fragment_a": "Has encontrado el primer fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_b": "Has encontrado el segundo fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_c": "Has encontrado el tercer fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_d": "Has encontrado el cuarto fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_e": "Has encontrado el quinto fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_f": "Has encontrado el sexto fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_g": "Has encontrado el séptimo fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)»."
 		},
 		"empty": "Este espacio está vacío. Elige un objeto del inventario para equiparlo.&&//Tu Dino podrá usar los objetos equipados en combate.//",
 		"scaleDischargedNotice": "//Este objeto está descargado. Se recargará automáticamente a medianoche.//",

@@ -66,6 +66,10 @@ export default defineComponent({
 			if (itemId >= 120 && itemId <= 129) {
 				return 'gold';
 			}
+			// The seven fragments share the medallion's icon, as in the original.
+			if (itemNameList[itemId]?.startsWith('fragment_')) {
+				return 'fmedal';
+			}
 			return itemNameList[itemId];
 		},
 		getItemDescriptionKey(item: ItemFiche) {

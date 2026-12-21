@@ -2852,7 +2852,14 @@
 			"box_epic": "Boîte épique",
 			"box_legendary": "Boîte légendaire",
 			"undefined": "Inconnu",
-			"sage_point": "Point de Sagesse"
+			"sage_point": "Point de Sagesse",
+			"fragment_a": "Fragment de médaillon",
+			"fragment_b": "Fragment de médaillon",
+			"fragment_c": "Fragment de médaillon",
+			"fragment_d": "Fragment de médaillon",
+			"fragment_e": "Fragment de médaillon",
+			"fragment_f": "Fragment de médaillon",
+			"fragment_g": "Fragment de médaillon"
 		},
 		"description": {
 			"gold": "{quantity} pièces d'or.",
@@ -2991,7 +2998,14 @@
 			"box_legendary": "Cette boîte légendaire contiendrait-elle une légende ?",
 			"empty": "Il n'y a aucun objet dans cette case.",
 			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence.",
-			"sage_point": "S'obtient en rendant service aux habitants de la cité Dorogon. Avec 5 points, les gardes vous laissent demander audience à l'Archidorogon."
+			"sage_point": "S'obtient en rendant service aux habitants de la cité Dorogon. Avec 5 points, les gardes vous laissent demander audience à l'Archidorogon.",
+			"fragment_a": "Vous avez retrouvé le premier fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) ».",
+			"fragment_b": "Vous avez retrouvé le deuxième fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) ».",
+			"fragment_c": "Vous avez retrouvé le troisième fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) ».",
+			"fragment_d": "Vous avez retrouvé le quatrième fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) ».",
+			"fragment_e": "Vous avez retrouvé le cinquième fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) ».",
+			"fragment_f": "Vous avez retrouvé le sixième fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) ».",
+			"fragment_g": "Vous avez retrouvé le septième fragment du médaillon à 3 yeux. D'après l'Archidorogon, si vous arrivez à le reconstituer, vous pourrez accéder au « lieu de recueil en terre sainte (?) »."
 		},
 		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
 		"scaleDischargedNotice": "//Cet objet est actuellement déchargé. Il se rechargera automatiquement à minuit.//",
