@@ -1563,7 +1563,7 @@
 			"box_epic": "¡La caja épica contenía {qty} {value}!",
 			"box_legendary": "¡La caja legendaria contenía {qty} {value}!",
 			"devil_ointment": "Has eliminado el estado maldito de tu Dino.",
-			"amnesic_rice": "¡Tu Dino ha olvidado su nombre y además perdió todo su :xp: !",
+			"amnesic_rice": "¡Ya puedes cambiar el nombre de tu Dino! Conserva toda su experiencia.",
 			"pampleboum": "¡Ay! ¡Había un hoyo en este Pomelum!",
 			"easter_egg": "¡El Huevo de la Bruja Lula contenía {qty} {value}!",
 			"box_treasure_ticket": "¡La caja legendaria contenía {qty} bonos del tesoro!"
@@ -2962,7 +2962,7 @@
 			"smog_egg_christmas_green": "Este huevo de Smog no es como los demás. Recién salido del equipo de Papá Noel, ¡parece capaz de repartir algo más que regalos!",
 			"triceragnon_baby": "¡Este huevo extraño parece a punto de convertirse en un Dino excepcional!",
 			"christmas_egg": "Este huevo de Navidad te guarda una sorpresa: se convertirá en un Polvorón o en un Tricerithumps. ¡Ya lo verás!",
-			"amnesic_rice": "Esta variedad rarísima de arroz provoca amnesia. Al comerlo, un Dino olvida su nombre y también pierde la experiencia acumulada desde su último nivel…&&&&//Hay rumores de que este arroz también podría afectar al destino de los Dinos jóvenes…//",
+			"amnesic_rice": "Permite cambiar el nombre de tu Dino una vez. Conserva toda su experiencia, incluso con la barra llena.",
 			"tik_bracelet": "Este objeto, fruto de la tecnología de Caushemesh, puede devolver cada día hasta 10 puntos de vida al Dino que lo lleva.",
 			"magic_star": "Estas misteriosas estrellas están repartidas por todo el mundo de Dinoland. ¿Lograrás reunir las 7?",
 			"golden_napodino": "Los Napodinos de oro son monedas de oro macizo de una civilización anterior a Dinovilla. Los coleccionistas las valoran muchísimo, y se dice que dan suerte a los Dinos que las llevan.",

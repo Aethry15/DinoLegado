@@ -1,4 +1,5 @@
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { Prisma } from '../../../prisma/index.js';
@@ -411,48 +412,98 @@ describe('market service transaction boundaries', () => {
 		);
 	});
 
-	it('transfers the Dinoz conditionally and detaches residual followers without rewriting their data', async () => {
-		const dinoz = {
-			id: 12,
-			userId: seller,
-			level: 20,
-			state: DinozState.selling,
-			skills: [{ skillId: 9 }],
-			followers: [{ id: 13, userId: 'residual-owner' }]
-		};
-		const endedOffer = offer({ dinozId: 12, dinoz });
+	it.each([
+		{ claimant: buyer, manualOrder: null, expected: 501 },
+		{ claimant: seller, manualOrder: 5, expected: 6 }
+	])(
+		'appends the purchase after the active group when claimed by $claimant and detaches residual followers',
+		async ({ claimant, manualOrder, expected }) => {
+			const active = [
+				{ id: 500, order: manualOrder, name: 'Leader', followers: [{ id: 302 }] },
+				{ id: 302, order: 0, name: 'Follower', leaderId: 500 },
+				{ id: 880, order: 3, name: 'Other' }
+			];
+			const dinoz = {
+				id: 12,
+				userId: seller,
+				level: 20,
+				order: 0,
+				name: 'Bought',
+				experience: 100,
+				state: DinozState.selling,
+				skills: [{ skillId: 9 }],
+				followers: [{ id: 13, userId: 'residual-owner' }]
+			};
+			const endedOffer = offer({ dinozId: 12, dinoz });
+			mocks.findOffer.mockResolvedValue(endedOffer);
+			const dinozUpdateMany = vi.fn().mockResolvedValue({ count: 1 });
+			const tx = {
+				offer: {
+					findFirst: vi.fn().mockResolvedValue(endedOffer),
+					updateMany: vi.fn().mockResolvedValue({ count: 1 })
+				},
+				user: { findUnique: vi.fn().mockResolvedValue({ id: buyer }) },
+				userWallet: { update: vi.fn() },
+				dinoz: {
+					updateMany: dinozUpdateMany,
+					findMany: vi
+						.fn()
+						.mockResolvedValueOnce([{ id: 12, leaderId: null }])
+						.mockResolvedValue(active)
+				},
+				mtDungeonRun: { findMany: vi.fn().mockResolvedValue([]) },
+				dinozStatus: { findFirst: vi.fn().mockResolvedValue(null) }
+			};
+			mocks.discoverSkills.mockResolvedValue({ discoveredSkills: [], rewardUnlocked: undefined });
+			setupTransaction(tx);
+
+			await claimMarketOffer(request(claimant, { offerId: '73' }), reply());
+
+			expect(tx.dinoz.findMany).toHaveBeenCalledWith({
+				where: {
+					userId: buyer,
+					OR: [{ state: null }, { state: { notIn: [DinozState.frozen, DinozState.sacrificed] } }]
+				},
+				select: { id: true, order: true }
+			});
+			expect(dinozUpdateMany).toHaveBeenNthCalledWith(1, {
+				where: { id: 12, userId: seller, state: DinozState.selling },
+				data: { userId: buyer, state: null, leaderId: null, order: expected }
+			});
+			const bought = { ...dinoz, ...dinozUpdateMany.mock.calls[0][0].data, followers: [] };
+			const frozen = { id: 1, name: 'Frozen', state: DinozState.frozen, order: 0 };
+			const menu = orderDinozList([...active, bought, frozen], { keepFollowersAfterLeader: true });
+			expect(menu.map(d => d.id)).toEqual([880, 500, 302, 12, 1]);
+			expect(bought.experience).toBe(100);
+			expect(dinozUpdateMany).toHaveBeenNthCalledWith(2, {
+				where: { id: { in: [13] }, leaderId: 12 },
+				data: { leaderId: null }
+			});
+			expect(mocks.transferRanking).toHaveBeenCalledOnce();
+			expect(mocks.createGameLog).toHaveBeenCalledWith(
+				expect.objectContaining({ type: 'OfferWon', userId: buyer, actorUserId: claimant }),
+				tx
+			);
+			expect(mocks.addContent).toHaveBeenCalledWith(tx, buyer, [], []);
+		}
+	);
+
+	it('keeps the original position when the seller recovers an unsold Dinoz', async () => {
+		const dinoz = { id: 12, userId: seller, state: DinozState.selling, order: 2, followers: [] };
+		const endedOffer = offer({ dinozId: dinoz.id, dinoz, bids: [] });
 		mocks.findOffer.mockResolvedValue(endedOffer);
-		const dinozUpdateMany = vi.fn().mockResolvedValue({ count: 1 });
 		const tx = {
-			offer: {
-				findFirst: vi.fn().mockResolvedValue(endedOffer),
-				updateMany: vi.fn().mockResolvedValue({ count: 1 })
-			},
-			user: { findUnique: vi.fn().mockResolvedValue({ id: buyer }) },
-			userWallet: { update: vi.fn() },
-			dinoz: { updateMany: dinozUpdateMany, findMany: vi.fn().mockResolvedValue([{ id: 12, leaderId: null }]) },
-			mtDungeonRun: { findMany: vi.fn().mockResolvedValue([]) },
-			dinozStatus: { findFirst: vi.fn().mockResolvedValue(null) }
+			offer: { findFirst: vi.fn().mockResolvedValue(endedOffer), updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
+			dinoz: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) }
 		};
-		mocks.discoverSkills.mockResolvedValue({ discoveredSkills: [], rewardUnlocked: undefined });
 		setupTransaction(tx);
 
-		await claimMarketOffer(request(buyer, { offerId: '73' }), reply());
+		await claimMarketOffer(request(seller, { offerId: '73' }), reply());
 
-		expect(dinozUpdateMany).toHaveBeenNthCalledWith(1, {
+		expect(tx.dinoz.updateMany).toHaveBeenCalledExactlyOnceWith({
 			where: { id: 12, userId: seller, state: DinozState.selling },
-			data: { userId: buyer, state: null, leaderId: null }
+			data: { state: null }
 		});
-		expect(dinozUpdateMany).toHaveBeenNthCalledWith(2, {
-			where: { id: { in: [13] }, leaderId: 12 },
-			data: { leaderId: null }
-		});
-		expect(mocks.transferRanking).toHaveBeenCalledOnce();
-		expect(mocks.createGameLog).toHaveBeenCalledWith(
-			expect.objectContaining({ type: 'OfferWon', userId: buyer, actorUserId: buyer }),
-			tx
-		);
-		expect(mocks.addContent).toHaveBeenCalledWith(tx, buyer, [], []);
 	});
 
 	it('preserves ticket conversion and only debits after the protected offer reread', async () => {

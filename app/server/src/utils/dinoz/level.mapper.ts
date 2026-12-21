@@ -12,7 +12,6 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import { DinozRace } from '@dinorpg/core/models/dinoz/dinozRace.js';
-import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -238,35 +237,8 @@ export const reincarnateDinoz = (
 	}
 };
 
-export const useRice = async (
-	dinoz: Pick<Dinoz, 'id' | 'level' | 'raceId'> & {
-		status: Pick<DinozStatus, 'statusId'>[];
-		skills: Pick<DinozSkills, 'skillId'>[];
-		unlockableSkills: Pick<DinozSkillsUnlockable, 'skillId'>[];
-	}
-) => {
-	const newDinozData: Prisma.DinozUpdateInput = {
-		name: '?',
-		experience: 0,
-		canRename: true
-	};
-
-	// if (dinoz.level === 1) {
-	// 	const dinozRace = Object.values(raceList).find(race => race.raceId === dinoz.raceId);
-
-	// 	if (!dinozRace) {
-	// 		throw new ExpectedError(`Dinoz race ${dinoz.raceId} doesn't exist.`);
-	// 	}
-
-	// 	const learnableSkills = getLearnableSkills(dinoz);
-	// 	const unlockableSkills = getUnlockableSkills(dinoz);
-	// 	const upChance = getDinozUpChance(learnableSkills, unlockableSkills, dinozRace);
-
-	// 	newDinozData.seed = randomUUID();
-	// 	newDinozData.nextUpElementId = getRandomUpElement(upChance, newDinozData.seed + GLOBAL.config.salt);
-	// 	newDinozData.nextUpAltElementId = getRandomUpElement(upChance, newDinozData.seed + GLOBAL.config.salt + 'pdc');
-	// }
-	await updateDinoz(dinoz.id, newDinozData);
+export const useRice = async (dinoz: Pick<Dinoz, 'id'>) => {
+	await updateDinoz(dinoz.id, { name: '?', canRename: true });
 };
 
 export const learnNextSphereSkill = (
