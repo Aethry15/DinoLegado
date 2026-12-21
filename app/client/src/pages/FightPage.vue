@@ -45,6 +45,7 @@
 </template>
 
 <script lang="ts">
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { isPlayableFightReceipt } from '@dinorpg/core/models/fight/fightReceipt.js';
 import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
@@ -171,7 +172,7 @@ export default defineComponent({
 				fightResult.result,
 				fightResult.startText,
 				fightResult.endText,
-				fightResult.bothStand,
+				fightResult.bothStand || fightResult.place === PlaceEnum.GO_TO_KARINBAO_TOWER,
 				fightResult.outcome
 			)?.filter(step => step != null);
 			if (!history?.length) {

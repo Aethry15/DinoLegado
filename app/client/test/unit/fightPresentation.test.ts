@@ -1,3 +1,4 @@
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
@@ -6,15 +7,18 @@ import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightSte
 import {
 	AuraFxType,
 	DinoAction,
+	FinishState,
 	LifeEffect,
 	SkillFxType,
 	StatusEffect
 } from '@dinorpg/core/models/fight/transpiler.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
+import { createPinia, setActivePinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 import { createI18n } from 'vue-i18n';
 
+import translateFightStep from '../../src/fight/translateFightStep';
 import {
 	DEFAULT_FIGHT_MARGIN_BOTTOM,
 	resolveFighterDisplay,
@@ -27,6 +31,7 @@ import DE from '../../src/i18n/locales/DE.json';
 import EN from '../../src/i18n/locales/EN.json';
 import ES from '../../src/i18n/locales/ES.json';
 import FR from '../../src/i18n/locales/FR.json';
+import { sessionStore } from '../../src/store/sessionStore';
 
 const keys = [
 	'frking',
@@ -68,6 +73,95 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'cursed', fighter: owner },
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
+
+describe('Rapacarapace attacks', () => {
+	it.each(Object.entries({ ES, EN, DE, FR }))('names the attacker and spell in both views (%s)', (locale, messages) => {
+		setActivePinia(createPinia());
+		const { global } = createI18n({ legacy: false, locale, messages: { [locale]: messages }, fallbackLocale: false });
+		const translate = (key: string, data = {}) => global.t(key, data);
+		for (const [name, skill, label, effect] of [
+			['rapaca', Skill.M_AIR_BLADE, messages.skill.name.AirBlade, SkillVisualEffect.MISTRAL],
+			['rapac2', Skill.M_TORNADO, messages.skill.name.Tornado, SkillVisualEffect.TORNADE]
+		] as const) {
+			const enemy = recap({ id: -1, name, attacker: false, type: FighterType.MONSTER, display: name });
+			expect(resolveFighterDisplay(enemy)).toBe('rapaca');
+			if (locale === 'ES' && skill === Skill.M_AIR_BLADE) expect(label).toBe('Cuchilla de aire');
+			const fighters = [recap(), enemy];
+			const steps: FightStep[] = [
+				{ action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [{ fid: -1, statusList: [] }] },
+				{ action: 'skillAnnounce', fid: -1, skill },
+				{ action: 'skillActivate', fid: -1, skill, targets: [{ tid: 1, damages: 41 }] }
+			];
+			sessionStore().setFightResult({
+				fighters,
+				history: steps,
+				result: true,
+				goldEarned: 0,
+				xpEarned: 0,
+				levelUp: false,
+				totalHpLost: 41,
+				hpLost: [],
+				itemsUsed: [],
+				place: PlaceEnum.DINOVILLE
+			});
+			const lines = steps.slice(1).map(step => translateFightStep(step, translate).join(' '));
+			for (const line of lines) {
+				expect(line).toContain(messages.fight.monster[name]);
+				expect(line).toContain(label);
+				expect(line).not.toContain('skill.name.');
+			}
+			expect(lines[1]).toContain('41');
+			expect(lines[1]).toContain('Brizna');
+			const history = transpileFight(fighters, steps, translate, true);
+			expect(history).toContainEqual({ action: DinoAction.ANNOUNCE, fid: -1, message: label });
+			expect(history?.filter(s => s.action === DinoAction.SKILL)).toMatchObject([
+				{ skill: effect, details: { fid: -1, targets: [{ id: 1, life: 41 }] } }
+			]);
+		}
+	});
+});
+
+describe('Karinbao and roaming Colossi', () => {
+	it('uses available scenes for the tower and both directions of travel', () => {
+		expect(resolveFightingPlace(PlaceEnum.GO_TO_KARINBAO_TOWER)?.bg).toBe('tourbt');
+		expect(resolveFightingPlace(PlaceEnum.TOURUP)?.bg).toBe('tourbt');
+		expect(resolveFightingPlace(PlaceEnum.GO_TO_CELESTIAL_ISLAND)?.bg).toBe('i_voie');
+		expect(resolveFightingPlace(PlaceEnum.GO_TO_GORGES_PROFONDES)?.bg).toBe('gorges');
+		expect(resolveFightingPlace(PlaceEnum.GO_TO_STEPPES)?.bg).toBe('s_desertEnt');
+		expect(resolveFightingPlace(PlaceEnum.GOTOST)?.bg).toBe('s_caushDoor');
+		expect(resolveFightingPlace(PlaceEnum.GO_TO_KARINBAO_TOWER, 's_dnv')?.bg).toBe('s_dnv');
+	});
+
+	it.each(['arcadu', 'behemu', 'serpe'])(
+		'shows the five allies before %s enters and keeps survivors on screen',
+		name => {
+			const party = Array.from({ length: 5 }, (_, i) => recap({ id: i + 1 }));
+			const boss = recap({ id: -1, name, type: FighterType.BOSS, attacker: false, display: name });
+			const steps: FightStep[] = [
+				{
+					action: 'prepare',
+					dinozList: party.map(f => ({ fid: f.id, statusList: [] })),
+					monsterList: [{ fid: boss.id, statusList: [] }]
+				}
+			];
+			const history = transpileFight([...party, boss], steps, t, true)!;
+			const allies = history
+				.slice(
+					0,
+					history.findIndex(s => s.action === DinoAction.DISPLAY)
+				)
+				.flatMap(s => (s.action === DinoAction.ADD ? [s.fighter] : []));
+			expect(allies.map(f => f.fid)).toEqual([1, 2, 3, 4, 5]);
+			expect(new Set(allies.map(f => f.y)).size).toBe(5);
+			expect(allies.every(f => f.dino && f.side && f.x !== undefined && f.x > 0 && f.x < 200)).toBe(true);
+			expect(history.at(-1)).toMatchObject({ action: DinoAction.FINISH, left: FinishState.STAND });
+		}
+	);
+
+	it('keeps the usual victory exit in other encounters', () => {
+		expect(transpileFight([], [], t, true)?.at(-1)).toMatchObject({ left: FinishState.RUN });
+	});
+});
 
 describe('Stationary boss attacks', () => {
 	it.each(['morg2', 'grizor', 'grizo2', 'grizo3', 'serpe', 'sofia'])(

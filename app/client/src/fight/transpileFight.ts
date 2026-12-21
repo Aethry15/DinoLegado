@@ -13,6 +13,7 @@
  */
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { GroundEnum } from '@dinorpg/core/models/enums/GroundEnum.js';
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.js';
 import type { FightText } from '@dinorpg/core/models/fight/fightDialog.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
@@ -46,7 +47,7 @@ import type { TFunction } from './translateFightStep';
 
 const DINOZ_PREFIX = 'dinoz:';
 const legacyMonsterDisplays = new Map(
-	[Monster.VEGETOX_GUARD_2, Monster.DEMYOM_2].map(id => {
+	[Monster.VEGETOX_GUARD_2, Monster.DEMYOM_2, Monster.RAPACARAPACE_2].map(id => {
 		const monster = monsterList[id];
 		return [monster.name, monster.display] as const;
 	})
@@ -54,6 +55,8 @@ const legacyMonsterDisplays = new Map(
 
 // Los mapas y los recibos antiguos pueden usar nombres distintos de los del motor de combate.
 const FIGHT_BACKGROUND_ALIASES: Readonly<Record<string, string>> = {
+	st_enter: 's_desertEnt',
+	sporte: 's_caushDoor',
 	m_outfrutox: 'm_outpost_frutox',
 	m_outvegetox: 'm_outpost_vegetox',
 	m_forest: 'm_kazekami',
@@ -81,7 +84,10 @@ export function resolveFightingPlace(placeId: number, background?: string) {
 	const place = Object.values(placeListv2).find(p => p.placeId === placeId);
 	if (!place) return;
 
-	let bg = background ?? place.background;
+	let bg = background || place.background;
+	if (bg === 'toursk') {
+		bg = place.gotoPlaceId === PlaceEnum.GO_TO_KARINBAO_TOWER ? 'tourbt' : 'i_voie';
+	}
 	// Backward compatibility: map specific devoreuse backgrounds to the one bundled in the animation library
 	if (bg && ['stowr1', 'stowr2', 'stowr3'].includes(bg)) {
 		bg = 's_devor';
@@ -236,6 +242,8 @@ export function environmentFxType(environment: number): SkillFxType | undefined 
 }
 
 export function resolveSkillVisualEffect(skillId: number) {
+	if (skillId === Skill.M_AIR_BLADE) return SkillVisualEffect.MISTRAL;
+	if (skillId === Skill.M_TORNADO) return SkillVisualEffect.TORNADE;
 	return Object.values(skillList).find(skill => skill.id === skillId)?.visualEffect ?? SkillVisualEffect.TODO; // Default to TODO
 }
 
@@ -285,6 +293,16 @@ const equippedCostumeDisplays = [Monster.VEGETOX_GUARD, Monster.GOBLIN].map(id =
 });
 
 type VisualFighter = Extract<transpiled, { action: DinoAction.ADD }>['fighter'];
+
+const roamingColossi = new Set([Boss.DWARF_ARCHELION, Boss.BEHEMOTIN, Boss.SERPETHER].map(id => bossList[id].name));
+
+// Stagger the party on the left, clear of the giant sprite. Scene Y coordinates are half-scale.
+function colossusPartyPosition(index: number, count: number) {
+	return {
+		x: index % 2 === 0 ? 50 : 125,
+		y: count === 1 ? 120 : 20 + (200 * index) / (count - 1)
+	};
+}
 
 // Frame of the native "hit" callback in each boss's attack animation (32 fps).
 const grizouHitFrame: Readonly<Record<string, number>> = {
@@ -491,6 +509,7 @@ export function transpileFight(
 	outcome?: PublicFightOutcome
 ) {
 	const fight = holdRevivedLife(rawFight);
+	const hasColossus = fighters.some(f => !f.attacker && f.type === FighterType.BOSS && roamingColossi.has(f.name));
 	const history: transpiled[] = [];
 	// Basic tracking of active fighters, this may not cover all cases.
 	const activeFighters: FighterRecap[] = [];
@@ -551,7 +570,7 @@ export function transpileFight(
 				break;
 			case 'prepare':
 				// Prepare all Dinoz that participate in the fight
-				step.dinozList.forEach(d => {
+				step.dinozList.forEach((d, index) => {
 					myFighter = fighters.find(f => f.id === d.fid);
 					if (!myFighter) {
 						console.warn(`Cannot find fighter ${d.fid}`);
@@ -575,6 +594,7 @@ export function transpileFight(
 							scale: resolveFighterSize(myFighter),
 							fid: myFighter.id,
 							gfx: resolveFighterDisplay(myFighter),
+							...(hasColossus && myFighter.attacker ? colossusPartyPosition(index, step.dinozList.length) : {}),
 							entrance: myFighter.entrance ?? EntranceEffect.STAND // Default to STAND for pre-display arrival
 						}
 					});
@@ -607,6 +627,7 @@ export function transpileFight(
 				history.push({
 					action: DinoAction.DISPLAY
 				});
+				if (hasColossus) history.push({ action: DinoAction.WAIT, time: 500 });
 
 				// Introduce the other fighters to the scene
 				step.monsterList.forEach(m => {
@@ -1279,7 +1300,7 @@ export function transpileFight(
 	} else if (outcome === 'tie' || outcome === 'timeout') {
 		history.push({ action: DinoAction.TEXT, message: t(`fight.outcome.${outcome}`) });
 	}
-	if (bothStand) {
+	if (bothStand || hasColossus) {
 		history.push({
 			action: DinoAction.FINISH,
 			right: FinishState.STAND,

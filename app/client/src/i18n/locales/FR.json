@@ -2253,6 +2253,8 @@
 			"Faster": "Plus vite",
 			"Boom": "Boum",
 			"LastBreath": "Dernier souffle",
+			"AirBlade": "Lame d’air",
+			"Tornado": "Tornade",
 			"Untouchable": "Intangibilité",
 			"HealGroup": "Soin de groupe",
 			"Grizou": ""
@@ -2559,6 +2561,8 @@
 			"WormCall": "Appelle un bébé worm",
 			"MouktizSummon": "Invoque un Minimouk pour combattre à ses côtés.",
 			"LastBreath": "Empoisonne tous les adversaires.",
+			"AirBlade": "Attaque un adversaire avec une puissance d’Air de 25.",
+			"Tornado": "Fait tomber les adversaires en vol et attaque tous les adversaires avec une puissance d’Air de 40.",
 			"Untouchable": "Rend un allié intangible pendant une durée moyenne.",
 			"HealGroup": "Soigne chaque allié de 1 PV et ressuscite les alliés tombés avec 1 PV."
 		}
@@ -4039,6 +4043,8 @@
 			"minim2": "Minimouk",
 			"mosqui": "Mouktiz",
 			"mantoo": "Mantooze",
+			"rapaca": "Rapacarapace",
+			"rapac2": "Rapacarapace",
 			"ffrutx": "Frukoptère",
 			"goupi": "Goupignon",
 			"goupignon": "Goupignon",
