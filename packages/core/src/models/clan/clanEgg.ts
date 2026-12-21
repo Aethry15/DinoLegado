@@ -166,10 +166,11 @@ export function drawClanEggRace(rank: ClanEggRank, random: () => number = Math.r
  *
  *   F   each hit it takes deals 1 less damage
  *   E   every heal it receives is 15 % stronger
- *   D   15 % chance that its basic attack also hits every other opponent (counters too, not the
- *       extra blows of a multi-hit)
- *   C   10 % chance, on each hit that lands, to steal 20 % of the damage: 15 % heals
- *       itself, the other 5 % is shared among its living teammates
+ *   D   15 % chance that its basic attack (counters too) sends a shockwave, like Crush, that hits every
+ *       other opponent, reinforcements included, with the damage of the assault's first blow; the
+ *       extra blows of a multi-hit do not add to it
+ *   C   10 % chance, on a hit that lands, to steal 20 % of the damage: 15 % heals itself, the other
+ *       5 % is shared among its living teammates; at most once per assault, whatever its blows
  *   B   during its first 4 turns it cannot lose turns, be poisoned, slowed or drained of energy
  *   A   once per war (once per fight elsewhere), on reaching 0 HP it comes back with half its life, at most 150 HP
  *   S   15 % chance, on each hit that lands (counters included), to immobilize a random opposing

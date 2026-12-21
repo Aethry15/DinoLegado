@@ -109,6 +109,56 @@ describe('Clan Championship egg ranks in fights', () => {
 		expect(count('F', steps => auras(steps, 1, '0xFF7A1A') + auras(steps, 1, '0xD0243C'))).toBe(0);
 	});
 
+	it('D sends one shockwave, like Crush, that hits every other opponent with the damage of the first blow', () => {
+		let waves = 0;
+		for (const seed of Array.from({ length: 120 }, (_, i) => `clan-egg-shockwave-${i}`)) {
+			const steps = fight(CLAN_BATTLE_RULES, [dinoz(1, 'D')], [dinoz(2), dinoz(3), dinoz(4)], seed).steps;
+			let firstBlow: { target: number; damage: number } | null = null;
+			for (let i = 0; i < steps.length; i++) {
+				const step = steps[i];
+				if (step.action === 'moveTo' || step.action === 'counter' || step.action === 'newTurn') firstBlow = null;
+				if (step.action === 'hit' && step.fighter.id === 1 && firstBlow === null && step.damage !== null)
+					firstBlow = { target: step.target.id, damage: step.damage };
+				if (step.action !== 'aura' || step.fid !== 1 || step.color !== '0xFF7A1A') continue;
+				const wave = steps.slice(i + 1).find(s => s.action === 'skillActivate');
+				expect(wave?.action).toBe('skillActivate');
+				if (wave?.action !== 'skillActivate') continue;
+				waves++;
+				expect(wave.skill).toBe(Skill.ECRASEMENT);
+				expect(firstBlow).not.toBeNull();
+				// Every other opponent, never the target of the assault, all with the damage of its first blow
+				expect(wave.targets.some(t => t.tid === firstBlow!.target)).toBe(false);
+				expect(wave.targets.length).toBeGreaterThan(0);
+				for (const t of wave.targets) expect(t.damages).toBe(firstBlow!.damage);
+			}
+		}
+		expect(waves).toBeGreaterThan(0);
+	});
+
+	it('C steals life at most once per assault, even with several blows', () => {
+		let multiBlowAssaults = 0;
+		for (const seed of Array.from({ length: 200 }, (_, i) => `clan-egg-steal-${i}`)) {
+			// Fièvre brûlante raises the combo chance to 30 %: several blows in one assault.
+			const striker = { ...dinoz(1, 'C'), skills: [{ skillId: Skill.FIEVRE_BRULANTE }] };
+			const steps = fight(CLAN_BATTLE_RULES, [striker], [dinoz(2)], seed).steps;
+			let blows = 0;
+			let steals = 0;
+			const close = () => {
+				if (blows > 1) multiBlowAssaults++;
+				expect(steals).toBeLessThanOrEqual(1);
+				blows = 0;
+				steals = 0;
+			};
+			for (const step of steps) {
+				if (step.action === 'moveTo' || step.action === 'counter' || step.action === 'newTurn') close();
+				if (step.action === 'hit' && step.fighter.id === 1) blows++;
+				if (step.action === 'aura' && step.fid === 1 && step.color === '0xD0243C') steals++;
+			}
+			close();
+		}
+		expect(multiBlowAssaults).toBeGreaterThan(0);
+	});
+
 	it('S can also immobilize with a counter', () => {
 		let fromCounters = 0;
 		for (const seed of Array.from({ length: 300 }, (_, i) => `clan-egg-counter-${i}`)) {
