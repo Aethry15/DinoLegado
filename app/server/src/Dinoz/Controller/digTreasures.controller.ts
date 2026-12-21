@@ -43,8 +43,8 @@ const alzaimDig = (id: string, place: PlaceEnum, step: number): DigTreasure => (
 
 /**
  * fmedal paso 8: los 7 fragmentos del medallón de tres ojos (medalquest.xml), en cualquier orden y uno de
- * cada uno. El original no conserva dónde estaba la tumba del Archidorogón: aquí es la Cima de la
- * Montaña Sagrada.
+ * cada uno. medalquest.xml no da los lugares exactos de la tumba del Archidorogón ni del lago: son la
+ * Puerta de Sylvenoire y las Cataratas del Nirvana (infosdinorpg.wordpress.com/quete-temple-celeste).
  */
 const fragmentDig = (fragment: Item, place: PlaceEnum): DigTreasure => ({
 	id: `fmedal_${itemList[fragment].name}`,
@@ -105,11 +105,11 @@ export const digTreasures: DigTreasure[] = [
 	// siguiente la de Al Zeimuera; ninguna de las dos búsquedas se salta ni se bloquea.
 	alzaimDig('photo', PlaceEnum.PYLONES_DE_MAGNETITES, ALZAIM_SCENARIO_STEPS.DIG_PHOTO),
 	alzaimDig('salt', PlaceEnum.FOSSELAVE, ALZAIM_SCENARIO_STEPS.DIG_SALT),
-	fragmentDig(Item.FRAGMENT_A, PlaceEnum.SOMMET_DU_MONT_SACRE),
+	fragmentDig(Item.FRAGMENT_A, PlaceEnum.PORTE_DE_SYLVENOIRE),
 	fragmentDig(Item.FRAGMENT_B, PlaceEnum.BAO_BOB),
 	fragmentDig(Item.FRAGMENT_C, PlaceEnum.CPYRA2),
 	fragmentDig(Item.FRAGMENT_D, PlaceEnum.MINES_DE_CORAIL),
 	fragmentDig(Item.FRAGMENT_E, PlaceEnum.CHATEAU_DE_DINOVILLE),
-	fragmentDig(Item.FRAGMENT_F, PlaceEnum.LAC_CELESTE),
+	fragmentDig(Item.FRAGMENT_F, PlaceEnum.CHUTES_DE_NIRVANA),
 	fragmentDig(Item.FRAGMENT_G, PlaceEnum.TOUR_SOMBRE)
 ];

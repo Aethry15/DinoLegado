@@ -62,7 +62,15 @@ describe('Medallón de tres ojos (fmedal) en el servidor', () => {
 		expect(digs.map(d => d.rewards)).toEqual(
 			[133, 134, 135, 136, 137, 138, 139].map(itemId => [{ type: 'item', itemId, quantity: 1 }])
 		);
-		expect(digs[0].place).toBe(PlaceEnum.SOMMET_DU_MONT_SACRE);
+		expect(digs.map(d => d.place)).toEqual([
+			PlaceEnum.PORTE_DE_SYLVENOIRE,
+			PlaceEnum.BAO_BOB,
+			PlaceEnum.CPYRA2,
+			PlaceEnum.MINES_DE_CORAIL,
+			PlaceEnum.CHATEAU_DE_DINOVILLE,
+			PlaceEnum.CHUTES_DE_NIRVANA,
+			PlaceEnum.TOUR_SOMBRE
+		]);
 		for (const dig of digs) expect(digTreasures.filter(t => t.place === dig.place)).toEqual([dig]);
 	});
 });

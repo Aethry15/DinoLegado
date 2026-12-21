@@ -2835,7 +2835,14 @@
 			"box_epic": "Epic box",
 			"box_legendary": "Legendary box",
 			"undefined": "Unknown",
-			"sage_point": "Wisdom Point"
+			"sage_point": "Wisdom Point",
+			"fragment_a": "Medallion Fragment",
+			"fragment_b": "Medallion Fragment",
+			"fragment_c": "Medallion Fragment",
+			"fragment_d": "Medallion Fragment",
+			"fragment_e": "Medallion Fragment",
+			"fragment_f": "Medallion Fragment",
+			"fragment_g": "Medallion Fragment"
 		},
 		"description": {
 			"gold": "{quantity} gold coins.",
@@ -2974,7 +2981,14 @@
 			"box_legendary": "Could this legendary box contain a legend?",
 			"empty": "There is no item at this spot.",
 			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence.",
-			"sage_point": "Earned by helping the inhabitants of the Dorogon city. With 5 points, the guards let you ask for an audience with the Archdorogon."
+			"sage_point": "Earned by helping the inhabitants of the Dorogon city. With 5 points, the guards let you ask for an audience with the Archdorogon.",
+			"fragment_a": "You have found the first fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_b": "You have found the second fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_c": "You have found the third fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_d": "You have found the fourth fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_e": "You have found the fifth fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_f": "You have found the sixth fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”.",
+			"fragment_g": "You have found the seventh fragment of the 3-eyed medallion. According to the Archdorogon, if you manage to reconstruct it, you will be able to access the “sacred resting place (?)”."
 		},
 		"empty": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//",
 		"scaleDischargedNotice": "//This item is currently discharged. It will automatically recharge at midnight.//",
@@ -9685,7 +9699,7 @@
 					"info": "Unfortunately I cannot help you, the exact location of the portal varies depending on the proximity of Nimbao.\n\nback in the day, it was right in the centre of the crater at Big All Hot, I won't even tell you the nightmare I had getting there.\n\nYou'll have to find the new location yourself... and you'll need the key too, obviously!",
 					"courage": "Obvously, to stop the ordinary people living in the area from annoying the spirit residing within.\n\nThe proble is that the key, or the 3-eyed medallion, has been smashed into 7 pieces. Following my return from the temple, I confess.",
 					"arf": "The pieces of the medallion are spread throughout dinoland, you'll have to go digging all over the place and with a lot of luck you'll find the fragments.\n\nonce you've successfully rebuilt the medallion, I suggest you take it to the Forges at Big All Hot. Then all you'll have to do is test the medallion and see if it opens the portal.\n\nOK, now i've said all that needs to be said, you can leave me alone, I have things to do.\n\n...\n\nPumpkin, where did you go, and where are my savings?",
-					"tapluska": "it's time to hunt these fragments down. Mandragore was crystal clear, he doesn't want to be disturbed again, I'll need to roll up my sleeves and search on my own.\n\nNext step: gather the 7 fragments by digging with a shovel. Ask Sage Menthos, Mr Bao Bob, Sofia, the Coral Miner, the King of Dinotown and Gulom where to look. The Archdorogon's tomb is at the Summit of Everwest, and the seventh fragment shines at the bottom of the Celestial Lake."
+					"tapluska": "it's time to hunt these fragments down. Mandragore was crystal clear, he doesn't want to be disturbed again, I'll need to roll up my sleeves and search on my own.\n\nNext step: gather the 7 fragments by digging with a shovel. Ask Sage Menthos, Mr Bao Bob, Sofia, the Coral Miner, the King of Dinotown and Gulom where to look. The Archdorogon's tomb is by the Blacksylva Door, and the seventh fragment shines at the Nirvana Falls."
 				},
 				"choice": {
 					"dur": "I survived!",

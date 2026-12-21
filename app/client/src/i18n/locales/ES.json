@@ -2853,7 +2853,14 @@
 			"box_epic": "Caja épica",
 			"box_legendary": "Caja legendaria",
 			"undefined": "Desconocido",
-			"sage_point": "Punto de sabiduría"
+			"sage_point": "Punto de sabiduría",
+			"fragment_a": "Fragmento de medallón",
+			"fragment_b": "Fragmento de medallón",
+			"fragment_c": "Fragmento de medallón",
+			"fragment_d": "Fragmento de medallón",
+			"fragment_e": "Fragmento de medallón",
+			"fragment_f": "Fragmento de medallón",
+			"fragment_g": "Fragmento de medallón"
 		},
 		"description": {
 			"gold": "{quantity} monedas de oro.",
@@ -2992,7 +2999,14 @@
 			"box_legendary": "¿Contendrá una leyenda esta caja legendaria?",
 			"empty": "No hay ningún objeto en esta casilla.",
 			"undefined": "Este objeto es desconocido. Es muy raro, y a los desarrolladores les interesará mucho saber que existe.",
-			"sage_point": "Se gana ayudando a los habitantes de la ciudad Dorogón. Con 5 puntos, los guardias te dejan pedir audiencia al Archidorogón."
+			"sage_point": "Se gana ayudando a los habitantes de la ciudad Dorogón. Con 5 puntos, los guardias te dejan pedir audiencia al Archidorogón.",
+			"fragment_a": "Has encontrado el primer fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_b": "Has encontrado el segundo fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_c": "Has encontrado el tercer fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_d": "Has encontrado el cuarto fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_e": "Has encontrado el quinto fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_f": "Has encontrado el sexto fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)».",
+			"fragment_g": "Has encontrado el séptimo fragmento del medallón de 3 ojos. Según el Archidorogón, si logras juntar todas las partes, podrás acceder al «templo celeste (?)»."
 		},
 		"empty": "Este espacio está vacío. Elige un objeto del inventario para equiparlo.&&//Tu Dino podrá usar los objetos equipados en combate.//",
 		"scaleDischargedNotice": "//Este objeto está descargado. Se recargará automáticamente a medianoche.//",
@@ -9823,7 +9837,7 @@
 					"info": "Es imposible saber dónde está, el lugar exacto del portal varía según la distancia de Nimbao.\n\nEn esa época, estaba en medio del cráter del Gran Todo Quema, y ni te cuento lo difícil que es llegar hasta allá.\n\nDeberás encontrar el nuevo lugar... Y por supuesto, ¡necesitarás una llave!",
 					"courage": "Ciertamente. Para evitar que curiosos y torpes personajes, como tú... comprenderás, interrumpan el descanso del espíritu que allí habita .\n\nEl problema es que esa llave, el medallón de 3 ojos, ha sido fragmentada en 7 partes. Debido a mi paso por el portal, debo admitirlo.",
 					"arf": "Esas partes del medallón han sido diseminadas por todo Dinoland, tienes que escarbar sin descanso y tal vez las encuentres.\n\nCuando las hayas reunido todas, te aconsejo llevarlas a la herrería del Gran Todo Quema. Entonces solo te quedará probar la llave.\n\nAhora que te he dicho todo, puedes dejarme tranquilo, tengo cosas que hacer.",
-					"tapluska": "Es hora de ir en busca de esos fragmentos, Mandrágora ha sido claro, no quiere ser molestado, no te queda otra que ajustarte los pantalones y empezar a caminar.\n\nSiguiente paso: reúne los 7 fragmentos excavando con una pala. Pregunta dónde buscar al Sabio Menthos, a Don Bao Bob, a Sofía, al Minero Coraliano, al Rey de Dinovilla y a Gulom. La tumba del Archidorogón está en la Cima de la Montaña Sagrada, y el séptimo fragmento brilla en el fondo del Lago celeste."
+					"tapluska": "Es hora de ir en busca de esos fragmentos, Mandrágora ha sido claro, no quiere ser molestado, no te queda otra que ajustarte los pantalones y empezar a caminar.\n\nSiguiente paso: reúne los 7 fragmentos excavando con una pala. Pregunta dónde buscar al Sabio Menthos, a Don Bao Bob, a Sofía, al Minero Coraliano, al Rey de Dinovilla y a Gulom. La tumba del Archidorogón está junto a la Puerta de Sylvanegra, y el séptimo fragmento brilla en las Cataratas del Nirvana."
 				},
 				"choice": {
 					"dur": "¡He sobrevivido a tu licor!",
