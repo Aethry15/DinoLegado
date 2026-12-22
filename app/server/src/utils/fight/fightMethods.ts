@@ -1452,7 +1452,7 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 			case Skill.COMBUSTION:
 				const opponents = getOpponents(fightData, fighter);
 				opponents.forEach(opponent => {
-					loseHpwithResilience(fightData, opponent, opponent.stats.base[ElementType.WOOD], LifeEffect.Fire);
+					loseHpwithResilience(fightData, opponent, opponent.stats.base[ElementType.WOOD], LifeEffect.Fire, fighter);
 				});
 				break;
 			case Skill.BRASERO: {
@@ -1825,7 +1825,7 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 
 				addSkillFx(fightData, fighter.id, event.id, [target.id]);
 
-				loseHp(fightData, target, damage, LifeEffect.Skull);
+				loseHp(fightData, target, damage, LifeEffect.Skull, fighter);
 
 				fightData.cursedWandTargets.push(target.id);
 				break;
@@ -2769,7 +2769,7 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 					damage = Math.round(hit.target.hp / 2);
 				}
 
-				loseHpwithResilience(fightData, hit.target, damage, LifeEffect.Skull);
+				loseHpwithResilience(fightData, hit.target, damage, LifeEffect.Skull, fighter);
 			}
 			break;
 		}
@@ -2800,7 +2800,7 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 					damage = hit.target.hp;
 				}
 
-				loseHpwithResilience(fightData, hit.target, damage, LifeEffect.Skull);
+				loseHpwithResilience(fightData, hit.target, damage, LifeEffect.Skull, fighter);
 			}
 			break;
 		}
@@ -3928,12 +3928,24 @@ const criticalHitTest = (fightData: DetailedFight, fighter: DetailedFighter) => 
 };
 
 // Have the fighter lose the given number of damage based on its resilience
-const loseHpwithResilience = (fightData: DetailedFight, fighter: DetailedFighter, damage: number, fx: LifeEffect) => {
-	return loseHp(fightData, fighter, applyResilienceToDamage(fighter, damage), fx);
+const loseHpwithResilience = (
+	fightData: DetailedFight,
+	fighter: DetailedFighter,
+	damage: number,
+	fx: LifeEffect,
+	by?: DetailedFighter
+) => {
+	return loseHp(fightData, fighter, applyResilienceToDamage(fighter, damage), fx, by);
 };
 
-// Have the figher lose the given number of damage
-const loseHp = (fightData: DetailedFight, fighter: DetailedFighter, damage: number, fx: LifeEffect) => {
+// Have the figher lose the given number of damage. `by` is the fighter that caused it, if any.
+const loseHp = (
+	fightData: DetailedFight,
+	fighter: DetailedFighter,
+	damage: number,
+	fx: LifeEffect,
+	by?: DetailedFighter
+) => {
 	let hp_lost = damage;
 	const initial_hp = fighter.hp;
 
@@ -3968,7 +3980,8 @@ const loseHp = (fightData: DetailedFight, fighter: DetailedFighter, damage: numb
 		action: 'looseHp',
 		fid: fighter.id,
 		hp: hp_lost,
-		fx
+		fx,
+		...(by ? { by: by.id } : {})
 	});
 
 	// Note: This is not in MT's code but it is there to avoid fighters with negative HP which can impact resurection skills.
@@ -4841,7 +4854,7 @@ const checkAfterDefenseEffects = (
 					itemId: Item.LIFE_STEALER
 				});
 				const hpToSteal = Math.min(30, randomOpponent.hp);
-				loseHp(fightData, randomOpponent, hpToSteal, LifeEffect.Normal);
+				loseHp(fightData, randomOpponent, hpToSteal, LifeEffect.Normal, target);
 				heal(fightData, target, hpToSteal);
 				addStatus(fightData, target, FightStatus.STOLE_LIFE);
 			}
@@ -4873,20 +4886,26 @@ const checkAfterDefenseEffects = (
 
 	// Torch: close combat and hit landed
 	if (isCloseCombat && damage > 0 && hasStatus(target, FightStatus.TORCHED)) {
-		const hp_lost = loseHpwithResilience(fightData, attacker, target.stats.special.torchDamage, LifeEffect.Fire);
+		const hp_lost = loseHpwithResilience(
+			fightData,
+			attacker,
+			target.stats.special.torchDamage,
+			LifeEffect.Fire,
+			target
+		);
 		updateStat(fightData, target, 'burn_damage', hp_lost);
 	}
 
 	// Burn: close combat and hit landed
 	if (isCloseCombat && damage > 0 && hasStatus(target, FightStatus.BURNED)) {
-		loseHpwithResilience(fightData, attacker, 1, LifeEffect.Fire);
+		loseHpwithResilience(fightData, attacker, 1, LifeEffect.Fire, target);
 		updateStat(fightData, target, 'burn_damage', 1);
 	}
 
 	// Skills:
 	// Accupuncture (*not* tied to the healing status): close combat and hit landed
 	if (isCloseCombat && damage > 0 && hasSkill(target, Skill.ACUPUNCTURE)) {
-		loseHp(fightData, attacker, 1, LifeEffect.Normal);
+		loseHp(fightData, attacker, 1, LifeEffect.Normal, target);
 	}
 
 	// Sang acide: close combat and hit landed
@@ -4897,7 +4916,7 @@ const checkAfterDefenseEffects = (
 		// 1/2 chance
 		randomBetweenSeeded(fightData.rng, 0, 1) === 0
 	) {
-		loseHpwithResilience(fightData, attacker, target.stats.special.acidBloodDamage, LifeEffect.Acid);
+		loseHpwithResilience(fightData, attacker, target.stats.special.acidBloodDamage, LifeEffect.Acid, target);
 	}
 
 	// Aura puante: close combat and hit landed, the attacker must not be poisoned
@@ -4937,7 +4956,7 @@ const checkAfterDefenseEffects = (
 	}
 	// Electrocution (Anguilloz)
 	if (isCloseCombat && damage > 0 && hasSkill(target, Skill.M_ELECTROCUTION)) {
-		loseHp(fightData, attacker, randomBetweenSeeded(fightData.rng, 1, 3), LifeEffect.Lightning);
+		loseHp(fightData, attacker, randomBetweenSeeded(fightData.rng, 1, 3), LifeEffect.Lightning, target);
 	}
 
 	// M_WORM: heal only the damage absorbed by the current water attack
@@ -4954,7 +4973,7 @@ const checkAfterDefenseEffects = (
 
 	// Spikes (M_POISONED_PICKS - Cactus): attacker takes dammage after an assault and cactus spikes increaase
 	if (isCloseCombat && damage > 0 && target.spikes) {
-		loseHp(fightData, attacker, target.spikes, LifeEffect.Poison);
+		loseHp(fightData, attacker, target.spikes, LifeEffect.Poison, target);
 		target.spikes += 1;
 	}
 
@@ -5029,7 +5048,7 @@ const updateAllStatus = (fightData: DetailedFight, deltaTime: number) => {
 							if (!poisoner) {
 								throw new Error(`Poisoner ${poisonedBy.id} not found for fighter ${fighter.id}`);
 							}
-							const hpLost = loseHp(fightData, fighter, poisonedBy.damage, LifeEffect.Poison);
+							const hpLost = loseHp(fightData, fighter, poisonedBy.damage, LifeEffect.Poison, poisoner);
 							updateStat(fightData, poisoner, 'poison_damage', hpLost);
 							break;
 						}
@@ -5049,7 +5068,7 @@ const updateAllStatus = (fightData: DetailedFight, deltaTime: number) => {
 							}
 
 							// Register the hp lost from burn
-							const hp_lost = loseHp(fightData, fighter, burnedBy.damage, LifeEffect.Fire);
+							const hp_lost = loseHp(fightData, fighter, burnedBy.damage, LifeEffect.Fire, burner);
 
 							// Update stat
 							updateStat(fightData, burner, 'burn_damage', hp_lost);
@@ -5217,7 +5236,7 @@ export const checkDeaths = (fightData: DetailedFight) => {
 						});
 
 						// Kill opponent
-						loseHp(fightData, opponent, opponent.hp, LifeEffect.Skull);
+						loseHp(fightData, opponent, opponent.hp, LifeEffect.Skull, fighter);
 
 						// Consume scale from fighter items and register in itemsUsed
 						const scaleIndex = fighter.items.findIndex(item => item.itemId === Item.SCALE);
@@ -5552,7 +5571,7 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			// Each LIGHTNING_STRUCK fighter loses 5% of its own HP (not the caster, once per struck fighter).
 			getFighters(fightData).forEach(f => {
 				if (hasStatus(f, FightStatus.LIGHTNING_STRUCK) && f.hp > 0) {
-					loseHp(fightData, f, Math.ceil(f.hp * 0.05), LifeEffect.Skull);
+					loseHp(fightData, f, Math.ceil(f.hp * 0.05), LifeEffect.Skull, attacker);
 				}
 			});
 		}
@@ -5648,7 +5667,7 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			const hpLost = Math.max(1, Math.floor(target.hp * 0.3));
 
 			if (hpLost > 0) {
-				loseHp(fightData, target, hpLost, LifeEffect.Skull);
+				loseHp(fightData, target, hpLost, LifeEffect.Skull, attacker);
 			}
 		}
 

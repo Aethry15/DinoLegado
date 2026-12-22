@@ -196,6 +196,8 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 				})
 			];
 		case 'skillAnnounce':
+			// Las habilidades de jefe sin nombre en el original tampoco se anuncian en el historial.
+			if (!t(`skill.name.${skillList[fightStep.skill].name}`)) return [];
 			return [
 				t(`fight.step.skillAnnounce`, {
 					dinoz: getFighterName(fightStep.fid, t),

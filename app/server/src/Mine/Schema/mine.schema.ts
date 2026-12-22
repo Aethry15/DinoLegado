@@ -5,9 +5,3 @@ export const mineStartBodySchema = z.object({
 });
 
 export type MineStartInput = z.infer<typeof mineStartBodySchema>;
-
-export const mineLeaveBodySchema = z.object({
-	leaving: z.boolean()
-});
-
-export type MineLeaveInput = z.infer<typeof mineLeaveBodySchema>;

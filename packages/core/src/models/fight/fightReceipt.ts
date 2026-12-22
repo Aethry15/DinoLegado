@@ -82,7 +82,7 @@ const steps = {
 	}),
 	skillExpire: shape({ dinoz: stepFighter, skill: isId }),
 	notify: shape({ fids: list(isId), notification: isId }),
-	looseHp: shape({ fid: isId, hp: isNumber, fx: isId }),
+	looseHp: shape({ fid: isId, hp: isNumber, fx: isId, by: optional(isId) }),
 	heal: shape({ fighter: stepFighter, hp: isNumber, fx: isId }),
 	addStatus: withStatus,
 	removeStatus: withStatus,

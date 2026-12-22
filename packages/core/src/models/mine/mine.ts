@@ -7,7 +7,8 @@ import { Skill } from '../skills/skillList.js';
 /**
  * La mina de las Minas de Coral: el jugador manda a un Dino a recolectar a una zona del mapa durante
  * jornadas de 24 horas. Cada jornada gasta las acciones del día del Dino y da ingredientes y oro, nunca
- * experiencia. Mientras dura, el Dino no puede hacer nada más, y no se le puede sacar antes de tiempo.
+ * experiencia. Mientras dura, el Dino no puede hacer nada más. Se le puede sacar en cualquier momento, con lo
+ * recolectado hasta entonces, y no vuelve a entrar hasta el cambio de día.
  */
 export const MINE_FEATURE = 'mine';
 export const MINE_PLACE = PlaceEnum.MINES_DE_CORAIL;
@@ -18,6 +19,16 @@ export const MINE_SHIFT_MS = MINE_SHIFT_HOURS * 60 * 60 * 1000;
 export const MINE_ACTIONS_PER_SHIFT = 3;
 /** Botín de oro de cada jornada. Provisional: el valor definitivo está por decidir. */
 export const MINE_GOLD_PER_SHIFT = 1500;
+
+/** Lo que lleva hecho la jornada en curso: el oro según el tiempo y una recolección cada 8 horas cumplidas. */
+export function mineShiftPart(shiftEndsAt: Date, now: Date): { gold: number; actions: number } {
+	const elapsed = Math.min(MINE_SHIFT_MS, Math.max(0, now.getTime() - (shiftEndsAt.getTime() - MINE_SHIFT_MS)));
+	return {
+		gold: Math.floor((MINE_GOLD_PER_SHIFT * elapsed) / MINE_SHIFT_MS),
+		actions: Math.floor((MINE_ACTIONS_PER_SHIFT * elapsed) / MINE_SHIFT_MS)
+	};
+}
+
 /** Tope de jornadas que se cobran de una vez, por si un Dino se queda meses en la mina. */
 export const MINE_MAX_SHIFTS_PER_SETTLEMENT = 60;
 
@@ -137,7 +148,6 @@ export interface MineView {
 		zone: string;
 		startedAt: string | Date;
 		shiftEndsAt: string | Date;
-		leaving: boolean;
 		shifts: number;
 		/** Lo guardado de las jornadas terminadas, que se cobra al salir. */
 		pendingGold: number;
@@ -157,7 +167,7 @@ export interface MineView {
  */
 export interface MineShiftReport {
 	zone: MineZoneKey;
-	/** Jornadas terminadas: en esta lectura si no se cobró; de toda la estancia si se cobró. */
+	/** Jornadas completas: en esta lectura si no se cobró; de toda la estancia si se cobró. */
 	shifts: number;
 	paid: boolean;
 	gold: number;

@@ -171,6 +171,8 @@ export interface LooseHpStep {
 	fid: number;
 	hp: number;
 	fx: LifeEffect;
+	/** Fighter that caused the loss (poison, burn, acid...), when there is one. */
+	by?: number;
 }
 
 export interface HealStep {

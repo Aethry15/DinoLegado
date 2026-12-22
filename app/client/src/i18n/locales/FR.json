@@ -359,7 +359,7 @@
 		},
 		"mineShift": {
 			"saved": "{name} a terminé {shifts} journée(s) à la mine ({zone}). Gardé jusqu’ici : {loot}.",
-			"paid": "{name} est sorti de la mine ({zone}) après {shifts} journée(s) et a reçu : {loot}.",
+			"paid": "{name} est sorti de la mine ({zone}) et a reçu : {loot}.",
 			"lost": "{count} ingrédients ne tenaient pas dans l'inventaire et ont été perdus."
 		}
 	},
@@ -701,7 +701,12 @@
 				"donation": "Dons",
 				"stats": "Stats",
 				"event": "Score d'événement",
-				"piglous": "Piglous"
+				"piglous": "Piglous",
+				"championship": "Championnat"
+			},
+			"championship": {
+				"dealt": "Dégâts infligés pendant le championnat",
+				"lost": "PV perdus pendant le championnat"
 			},
 			"edit": {
 				"disclaimer": "Cette page vous permet de modifier les droits du joueur <a style=\"color: #ffee92; cursor: pointer;\">{name}</a> dans le Clan.",
@@ -1675,7 +1680,7 @@
 		"caushUnionStopped": "Ton Dinoz a quitté la formation.",
 		"caushDoorEntered": "Ton Dinoz a franchi la porte, quel mystère se trouve derrière ?...",
 		"mine": {
-			"dinozMining": "Ton Dinoz travaille à la mine et ne peut rien faire d'autre avant la fin de la journée.",
+			"dinozMining": "Ton Dinoz travaille à la mine et ne peut rien faire d'autre tant que tu ne l'as pas retiré.",
 			"notMining": "Ton Dinoz n'est pas à la mine.",
 			"unknownZone": "Cette zone n'existe pas.",
 			"blocked": {
@@ -1685,7 +1690,7 @@
 				"busy": "Ton Dinoz est occupé.",
 				"group": "Ton Dinoz doit y aller seul, sans groupe.",
 				"actions": "Ton Dinoz a besoin de ses 3 actions du jour, non utilisées.",
-				"cooldown": "Ton Dinoz vient de sortir de la mine : il pourra y retourner demain."
+				"cooldown": "Ton Dinoz est déjà sorti de la mine aujourd'hui : il pourra y retourner à partir de 00:00."
 			},
 			"locked": {
 				"level": "Ton Dinoz n'a pas le niveau nécessaire pour cette zone.",
@@ -1837,6 +1842,7 @@
 			"following": "Ce Dinoz suit son chef de groupe.",
 			"gather": "Ce Dinoz peut récolter en ce lieu.",
 			"rest": "Ce Dinoz se repose.",
+			"working": "Ce Dinoz travaille à la mine.",
 			"resting": "Votre Dinoz se repose actuellement. Il regagnera {hp} :pv: dans {min} minutes.",
 			"remainingActions": "Votre Dinoz peut encore effectuer des actions gratuites.",
 			"follow": "Le chef de groupe est {leader}.",
@@ -2263,7 +2269,12 @@
 			"Tornado": "Tornade",
 			"Untouchable": "Intangibilité",
 			"HealGroup": "Soin de groupe",
-			"Grizou": ""
+			"Grizou": "",
+			"AllForOne": "Tous ensemble",
+			"DemyomAttack": "Attaque Psionique",
+			"DemyomHeal": "",
+			"FrukopterFlight": "Envol",
+			"VegetoxDefender": "Repousse"
 		},
 		"description": {
 			"GriffesEnflammees": "Augmente la puissance de tous les **assauts** de Feu de 7",
@@ -13174,7 +13185,7 @@
 	},
 	"mine": {
 		"title": "Mines de Corail",
-		"intro": "D'ici, tu peux envoyer ton Dinoz récolter dans une autre zone de la carte. Il travaille seul pendant des journées de 24 heures : chaque journée utilise les actions du jour et rapporte de l'or et des ingrédients, mais pas d'expérience. La récolte est gardée à la mine et payée en une seule fois quand tu le retires. Pendant qu'il travaille, il ne peut rien faire d'autre, et on ne peut pas le sortir avant la fin de la journée.",
+		"intro": "D'ici, tu peux envoyer ton Dinoz récolter dans une autre zone de la carte. Il travaille seul pendant des journées de 24 heures : chaque journée utilise les actions du jour et rapporte de l'or et des ingrédients, mais pas d'expérience. La récolte est gardée à la mine et payée en une seule fois quand tu le retires. Pendant qu'il travaille, il ne peut rien faire d'autre. Tu peux le retirer quand tu veux avec ce qu'il a récolté jusque-là, mais il ne pourra pas y retourner avant 00:00.",
 		"rules": "Chaque journée dure {hours} heures, utilise {actions} actions du jour et rapporte {gold} pièces d'or, plus ce qu'il récolte à chaque action.",
 		"skills": {
 			"title": "Compétences de récolte (il en faut au moins une) :",
@@ -13189,13 +13200,12 @@
 			"nimbao": "Les deux quêtes de Nimbao terminées",
 			"caush": "La quête de Caushemesh terminée"
 		},
-		"confirm": "Envoyer ton Dinoz récolter à {zone} ? Il travaillera {hours} heures, utilisera ses {actions} actions du jour et tu ne pourras pas le sortir avant la fin de la journée.",
+		"confirm": "Envoyer ton Dinoz récolter à {zone} ? Il travaillera {hours} heures, utilisera ses {actions} actions du jour et il ne pourra rien faire d'autre tant qu'il y sera.",
 		"shift": {
 			"endsIn": "Ton Dinoz récolte à {zone}. La journée se termine dans {time}.",
 			"continues": "À la fin de chaque journée, la récolte est gardée à la mine et une autre commence, qui utilise les actions de ce jour-là. Tu recevras tout en une seule fois quand tu le retireras.",
 			"leave": "Quitter la mine",
-			"leavingNotice": "Ton Dinoz sortira de la mine à la fin de cette journée et tu recevras tout ce qui est gardé.",
-			"stay": "Rester à la mine"
+			"confirmLeave": "Ton Dinoz va quitter la mine maintenant et tu recevras ce qu'il a récolté jusqu'ici. Il ne pourra pas y retourner avant 00:00."
 		},
 		"back": "Retour à la fiche",
 		"blocked": {
@@ -13205,7 +13215,7 @@
 			"busy": "Ton Dinoz est occupé.",
 			"group": "Ton Dinoz doit y aller seul, sans groupe.",
 			"actions": "Ton Dinoz a besoin de ses 3 actions du jour, non utilisées.",
-			"cooldown": "Ton Dinoz vient de sortir de la mine : il pourra y retourner demain."
+			"cooldown": "Ton Dinoz est déjà sorti de la mine aujourd'hui : il pourra y retourner à partir de 00:00."
 		},
 		"zone": {
 			"dinoland": "Dinoland",
@@ -13225,7 +13235,7 @@
 			"title": "Gardé à la mine : {shifts} journée(s)"
 		},
 		"report": {
-			"title": "Payé à la sortie : {shifts} journée(s)",
+			"title": "Payé à la sortie",
 			"noIngredients": "Il n'a trouvé aucun ingrédient.",
 			"lost": "{count} ingrédients ne tenaient pas dans l'inventaire et ont été perdus."
 		}

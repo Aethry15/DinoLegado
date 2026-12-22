@@ -14,9 +14,11 @@ import {
 	MINE_ACTIONS_PER_SHIFT,
 	MINE_PLACE,
 	MINE_SHIFT_HOURS,
+	MINE_SHIFT_MS,
 	MINE_SKILLS,
 	mineGatherTypes,
 	minePendingIngredients,
+	mineShiftPart,
 	mineSpots,
 	mineZoneLocks,
 	mineZones
@@ -135,6 +137,21 @@ describe('Mina — lo guardado', () => {
 	});
 });
 
+describe('Mina — salir antes de acabar la jornada', () => {
+	const end = new Date('2026-12-22T10:00:00Z');
+	it.each([
+		[0, 0, 0],
+		[7.99, 499, 0],
+		[8, 500, 1],
+		[23.99, 1499, 2],
+		[24, 1500, 3],
+		[30, 1500, 3]
+	])('con %s horas trabajadas da %s de oro y %s recolecciones', (hours, gold, actions) => {
+		const now = new Date(end.getTime() - MINE_SHIFT_MS + hours * 3_600_000);
+		expect(mineShiftPart(end, now)).toEqual({ gold, actions });
+	});
+});
+
 describe('Mina — textos', () => {
 	const localesDir = join(dirname(fileURLToPath(import.meta.url)), '../../../../app/client/src/i18n/locales');
 	const keys = [
@@ -153,7 +170,7 @@ describe('Mina — textos', () => {
 		'toast.mine.unknownZone',
 		'mine.pending.title',
 		'mine.shift.continues',
-		'mine.shift.leavingNotice',
+		'mine.shift.confirmLeave',
 		'notifications.mineShift.saved',
 		'notifications.mineShift.paid',
 		'notifications.mineShift.lost',

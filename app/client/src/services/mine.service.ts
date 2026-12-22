@@ -9,7 +9,7 @@ export const MineService = {
 	startMine(dinozId: number, zone: MineZoneKey): Promise<MineView> {
 		return api.post<MineView>(`/mine/${dinozId}/start`, { zone });
 	},
-	setLeaving(dinozId: number, leaving: boolean): Promise<MineView> {
-		return api.put<MineView>(`/mine/${dinozId}/leave`, { leaving });
+	leaveMine(dinozId: number): Promise<MineView> {
+		return api.post<MineView>(`/mine/${dinozId}/leave`);
 	}
 };

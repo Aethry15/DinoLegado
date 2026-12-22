@@ -66,6 +66,7 @@
 					<th class="name">{{ $t('common.name') }}</th>
 					<th class="donations">{{ $t('clan.members.th.donation') }}</th>
 					<th class="piglous" v-if="hasActiveEvent">{{ $t('clan.members.th.piglous') }}</th>
+					<th class="championship" v-if="hasChampionship">{{ $t('clan.members.th.championship') }}</th>
 					<th class="stats" v-if="selfMember">{{ $t('clan.members.th.stats') }}</th>
 					<th class="actions" v-if="selfMember">{{ $t('common.actions') }}</th>
 				</tr>
@@ -108,6 +109,16 @@
 							>
 						</span>
 						<span v-else>0</span>
+					</td>
+					<td class="championship other" v-if="hasChampionship">
+						<span v-tippy="{ content: $t('clan.members.championship.dealt'), theme: 'small' }">
+							{{ moneyLint(member.championship?.dealt ?? 0) }}
+							<img :src="getImgURL('icons', 'small_attack')" :alt="$t('clan.members.championship.dealt')" />
+						</span>
+						<span v-tippy="{ content: $t('clan.members.championship.lost'), theme: 'small' }">
+							{{ moneyLint(member.championship?.lost ?? 0) }}
+							<img :src="getImgURL('icons', 'small_pv')" :alt="$t('clan.members.championship.lost')" />
+						</span>
 					</td>
 					<td class="stats other" v-if="selfMember">
 						<img
@@ -198,6 +209,10 @@ export default defineComponent({
 	computed: {
 		hasActiveEvent(): boolean {
 			return gameConfigStore().activeEvents.length > 0;
+		},
+		/** The server only sends these totals during a championship the clan takes part in. */
+		hasChampionship(): boolean {
+			return this.clanMembersList.some(member => member.championship);
 		},
 		viewerIsLeader(): boolean {
 			return !!this.selfMember && this.isMemberLeader(this.selfMember);
@@ -403,6 +418,17 @@ export default defineComponent({
 		}
 		td.stats {
 			text-align: center;
+		}
+		td.championship span + span {
+			margin-left: 8px;
+		}
+		@media (max-width: 600px) {
+			td.championship span {
+				display: block;
+				& + span {
+					margin-left: 0;
+				}
+			}
 		}
 		.buttons {
 			justify-content: center;

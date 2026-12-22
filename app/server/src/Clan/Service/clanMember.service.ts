@@ -16,6 +16,7 @@ import {
 	updateClanMemberRequestBodySchema
 } from '../Schema/clan.schema.js';
 import { assertClanMembershipOpen } from './clanChampionship.service.js';
+import { clanChampionshipTotals } from './clanChampionshipTotals.service.js';
 
 export async function getMemberHasRight(req: FastifyRequest, reply: FastifyReply) {
 	try {
@@ -295,7 +296,15 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 	});
 	const onlineUserIds = new Set(onlineSessions.map(session => session.userId));
 
-	return reply.send(membersList.map(member => ({ ...member, online: onlineUserIds.has(member.userId) })));
+	const totals = await clanChampionshipTotals(params.clanId, new Date());
+
+	return reply.send(
+		membersList.map(member => ({
+			...member,
+			online: onlineUserIds.has(member.userId),
+			...(totals ? { championship: totals.get(member.userId) ?? { dealt: 0, lost: 0 } } : {})
+		}))
+	);
 }
 
 export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply) {

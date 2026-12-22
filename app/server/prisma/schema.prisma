@@ -155,9 +155,9 @@ model DinozMine {
   dinozId     Int       @id
   zone        String    @db.VarChar(16)
   startedAt   DateTime  @db.Timestamptz(3)
-  // Fin de la jornada en curso: entonces se guarda lo recolectado y, si nadie lo retiró, empieza la siguiente.
+  // Fin de la jornada en curso: entonces se guarda lo recolectado y, empieza la siguiente.
   shiftEndsAt        DateTime  @db.Timestamptz(3)
-  // El jugador pidió retirarlo: sale al acabar la jornada en curso y cobra todo lo guardado.
+  // Retirado antes de poder salir en cualquier momento: sale al acabar la jornada en curso.
   leaving            Boolean   @default(false)
   shifts             Int       @default(0)
   // Lo recolectado en las jornadas terminadas, que se cobra al salir: oro y { ingredientId: cantidad }.

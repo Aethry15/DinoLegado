@@ -359,7 +359,7 @@
 		},
 		"mineShift": {
 			"saved": "{name} finished {shifts} shift(s) in the mine ({zone}). Stored so far: {loot}.",
-			"paid": "{name} left the mine ({zone}) after {shifts} shift(s) and got: {loot}.",
+			"paid": "{name} left the mine ({zone}) and got: {loot}.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		}
 	},
@@ -701,7 +701,12 @@
 				"donation": "Donations",
 				"stats": "Stats",
 				"event": "Event Score",
-				"piglous": "Piglous"
+				"piglous": "Piglous",
+				"championship": "Championship"
+			},
+			"championship": {
+				"dealt": "Damage dealt in the championship",
+				"lost": "HP lost in the championship"
 			},
 			"edit": {
 				"disclaimer": "This page allows you to edit the rights of clan member <a style=\"color: #ffee92; cursor: pointer;\">{name}</a>.",
@@ -1660,7 +1665,7 @@
 		"caushUnionStopped": "Your Dinoz has left the formation.",
 		"caushDoorEntered": "Your Dinoz has opened the door... what mysteries are to be found behind it?",
 		"mine": {
-			"dinozMining": "Your Dinoz is working in the mine and cannot do anything else until the shift ends.",
+			"dinozMining": "Your Dinoz is working in the mine and cannot do anything else until you take it out.",
 			"notMining": "Your Dinoz is not in the mine.",
 			"unknownZone": "That area does not exist.",
 			"blocked": {
@@ -1670,7 +1675,7 @@
 				"busy": "Your Dinoz is busy.",
 				"group": "Your Dinoz has to go alone, without a group.",
 				"actions": "Your Dinoz needs today's 3 actions unused.",
-				"cooldown": "Your Dinoz has just left the mine: it can go back in tomorrow."
+				"cooldown": "Your Dinoz already left the mine today: it can go back in from 00:00."
 			},
 			"locked": {
 				"level": "Your Dinoz does not have the level needed for that area.",
@@ -1822,6 +1827,7 @@
 			"following": "This Dinoz is following his group leader.",
 			"gather": "This Dinoz can gather at this place.",
 			"rest": "This Dinoz is resting.",
+			"working": "This Dinoz is working in the mine.",
 			"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
 			"remainingActions": "Your Dinoz still has free actions left.",
 			"follow": "The group leader is {leader}.",
@@ -2238,6 +2244,7 @@
 			"PoisonedPicks": "Poisoned Spikes",
 			"Contamination": "Contamination",
 			"WormCall": "Call",
+			"Invisibility": "Invisibility",
 			"MouktizSummon": "Minimouk Summon",
 			"Faster": "Faster",
 			"Boom": "Boom",
@@ -2246,7 +2253,12 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Intangibility",
 			"HealGroup": "Group Heal",
-			"Grizou": ""
+			"Grizou": "",
+			"AllForOne": "All For One",
+			"DemyomAttack": "Psychic Attack",
+			"DemyomHeal": "",
+			"FrukopterFlight": "Flight",
+			"VegetoxDefender": "Defend"
 		},
 		"description": {
 			"GriffesEnflammees": "Increase the strength of all Fire **assaults** by 7",
@@ -13040,7 +13052,7 @@
 	},
 	"mine": {
 		"title": "Coral Mines",
-		"intro": "From here you can send your Dinoz to gather in another area of the map. It works on its own for 24-hour shifts: each shift uses the day’s actions and gives gold and ingredients, but no experience. What it gathers is stored in the mine and paid all at once when you take it out. While it works it cannot do anything else, and it cannot be taken out before the shift ends.",
+		"intro": "From here you can send your Dinoz to gather in another area of the map. It works on its own for 24-hour shifts: each shift uses the day’s actions and gives gold and ingredients, but no experience. What it gathers is stored in the mine and paid all at once when you take it out. While it works it cannot do anything else. You can take it out whenever you want with what it has gathered so far, but it cannot go back in until 00:00.",
 		"rules": "Each shift lasts {hours} hours, uses {actions} of the day’s actions and gives {gold} gold, plus what it gathers with each action.",
 		"skills": {
 			"title": "Gathering skills (it needs at least one):",
@@ -13055,13 +13067,12 @@
 			"nimbao": "Both Nimbao quests finished",
 			"caush": "The Caushemesh quest finished"
 		},
-		"confirm": "Send your Dinoz to gather in {zone}? It will work for {hours} hours, use its {actions} actions of the day, and you will not be able to take it out before the shift ends.",
+		"confirm": "Send your Dinoz to gather in {zone}? It will work for {hours} hours, use its {actions} actions of the day and will not be able to do anything else while inside.",
 		"shift": {
 			"endsIn": "Your Dinoz is gathering in {zone}. The shift ends in {time}.",
 			"continues": "When each shift ends, what it gathered is stored in the mine and another one starts, using that day’s actions. You will get it all at once when you take it out.",
 			"leave": "Leave the mine",
-			"leavingNotice": "Your Dinoz will leave the mine when this shift ends and you will get everything stored.",
-			"stay": "Stay in the mine"
+			"confirmLeave": "Your Dinoz will leave the mine now and you will get what it has gathered so far. It cannot go back in until 00:00."
 		},
 		"back": "Back to the Dinoz",
 		"blocked": {
@@ -13071,7 +13082,7 @@
 			"busy": "Your Dinoz is busy.",
 			"group": "Your Dinoz has to go alone, without a group.",
 			"actions": "Your Dinoz needs today's 3 actions unused.",
-			"cooldown": "Your Dinoz has just left the mine: it can go back in tomorrow."
+			"cooldown": "Your Dinoz already left the mine today: it can go back in from 00:00."
 		},
 		"zone": {
 			"dinoland": "Dinoland",
@@ -13091,7 +13102,7 @@
 			"title": "Stored in the mine: {shifts} shift(s)"
 		},
 		"report": {
-			"title": "Paid on leaving: {shifts} shift(s)",
+			"title": "Paid on leaving",
 			"noIngredients": "It found no ingredients.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		}
