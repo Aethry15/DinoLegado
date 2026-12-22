@@ -46,7 +46,7 @@ afterAll(async () => {
 	await server.close();
 });
 
-async function traveler({ place = presentSwamp, levels = [70], fmedal = 15 } = {}) {
+async function traveler({ place = presentSwamp, levels = [1], fmedal = 15 } = {}) {
 	const user = await createTestUser({ withTutorial: false });
 	await prisma.userScenario.create({ data: { userId: user.id, scenarioKey: 'fmedal', progression: fmedal } });
 	const ids: number[] = [];
@@ -98,8 +98,8 @@ async function assertClosed(player: Traveler) {
 }
 
 describe('el paso entre el Pantano Pegajoso de hoy y el de la Isla de Jazz', () => {
-	it('un grupo entero cruza un día de niebla y vuelve al presente', async () => {
-		const player = await traveler({ levels: [70, 72, 80] });
+	it('un grupo de cualquier nivel cruza y vuelve al presente', async () => {
+		const player = await traveler({ levels: [80, 40, 1] });
 		expect(await player.offers(PlaceEnum.GOJAZZ)).toBe(true);
 		const crossed = await player.move(PlaceEnum.GOJAZZ);
 		expect(crossed.statusCode, crossed.body).toBe(200);
@@ -111,24 +111,22 @@ describe('el paso entre el Pantano Pegajoso de hoy y el de la Isla de Jazz', () 
 		expect(await player.places()).toEqual([presentSwamp, presentSwamp, presentSwamp]);
 	});
 
-	it('no se abre los días sin niebla', async () => {
+	it('se abre con el agua baja y se cierra con inundación', async () => {
 		vi.setSystemTime(clearDay);
+		const player = await traveler();
+		expect(await player.offers(PlaceEnum.GOJAZZ)).toBe(true);
+		const crossed = await player.move(PlaceEnum.GOJAZZ);
+		expect(crossed.statusCode, crossed.body).toBe(200);
+		expect(await player.places()).toEqual([pastSwamp]);
+
+		vi.setSystemTime(floodDay);
 		await assertClosed(await traveler());
 	});
 
-	it('no se abre sin el nivel, sin el Templo Celeste o con la isla sin publicar', async () => {
-		await assertClosed(await traveler({ levels: [69] }));
+	it('no se abre sin el Templo Celeste o con la isla sin publicar', async () => {
 		await assertClosed(await traveler({ fmedal: 14 }));
 		gameConfig.world.activeFeatures = gameConfig.world.activeFeatures.filter(key => key !== 'jazz');
 		await assertClosed(await traveler());
-	});
-
-	it('si un seguidor no llega al nivel, no cruza nadie', async () => {
-		const player = await traveler({ levels: [70, 69] });
-		const response = await player.move(PlaceEnum.GOJAZZ);
-		expect(response.statusCode, response.body).toBe(400);
-		expect(response.json()).toMatchObject({ code: 'missingStatus' });
-		expect(await player.places()).toEqual([presentSwamp, presentSwamp]);
 	});
 
 	it('la vuelta funciona cualquier día y aunque la isla se cierre con Dinos dentro', async () => {

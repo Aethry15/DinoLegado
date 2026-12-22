@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { ConditionsContext } from '../../src/models/conditions/conditionsContext.js';
 import { MapZone } from '../../src/models/enums/MapZone.js';
 import { PlaceEnum } from '../../src/models/enums/PlaceEnum.js';
-import { JAZZ_FEATURE, JAZZ_PORTAL_LEVEL } from '../../src/models/place/jazzPortal.js';
-import { placeListv2, SWAMP_FOG_DAYS } from '../../src/models/place/placeListv2.js';
+import { JAZZ_FEATURE } from '../../src/models/place/jazzPortal.js';
+import { placeListv2, SWAMP_FLOODED_DAYS } from '../../src/models/place/placeListv2.js';
 import { evalCondition } from '../../src/models/utils/conditions/evalConditions.js';
 
 const SWAMP = placeListv2[PlaceEnum.MARAIS_COLLANT];
@@ -16,7 +16,7 @@ const onDay = (day: number) => new Date(2026, 11, 20 + day, 12);
 
 type Traveler = { day?: number; level?: number; fmedal?: number; features?: string[] };
 
-function opensFor({ day = 0, level = JAZZ_PORTAL_LEVEL, fmedal = 15, features = [JAZZ_FEATURE] }: Traveler): boolean {
+function opensFor({ day = 0, level = 1, fmedal = 15, features = [JAZZ_FEATURE] }: Traveler): boolean {
 	const context = {
 		now: onDay(day),
 		dinoz: { level },
@@ -27,13 +27,12 @@ function opensFor({ day = 0, level = JAZZ_PORTAL_LEVEL, fmedal = 15, features = 
 }
 
 describe('el paso entre los dos Pantanos Pegajosos', () => {
-	it('se abre exactamente los días de niebla del pantano', () => {
-		expect([0, 1, 2, 3, 4, 5, 6].filter(day => opensFor({ day }))).toEqual(SWAMP_FOG_DAYS);
+	it('se cierra exactamente los días de inundación del pantano', () => {
+		expect([0, 1, 2, 3, 4, 5, 6].filter(day => !opensFor({ day }))).toEqual(SWAMP_FLOODED_DAYS);
 	});
 
-	it('pide nivel 70, el Templo Celeste terminado y la isla publicada', () => {
+	it('pide el Templo Celeste terminado y la isla publicada, sin nivel mínimo', () => {
 		expect(opensFor({})).toBe(true);
-		expect(opensFor({ level: 69 })).toBe(false);
 		expect(opensFor({ fmedal: 14 })).toBe(false);
 		expect(opensFor({ features: [] })).toBe(false);
 	});
