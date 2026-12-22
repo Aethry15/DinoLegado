@@ -51,6 +51,7 @@
 				color: #acd7b2;
 			}
 			button,
+			select,
 			a {
 				font: inherit;
 				cursor: pointer;
@@ -363,6 +364,51 @@
 					gap: 3px;
 				}
 			}
+			.variant {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				align-items: center;
+				margin-bottom: 14px;
+			}
+			.variant label {
+				font-weight: bold;
+			}
+			.variant select {
+				min-width: 155px;
+				background: #153328;
+			}
+			.variant option {
+				color: #ffe9bb;
+				background: #153328;
+			}
+			.variant button {
+				font-size: 14px;
+			}
+			.variant button:disabled {
+				opacity: 0.55;
+				cursor: default;
+			}
+			.panes {
+				margin-bottom: 20px;
+			}
+			@media (max-width: 535px) {
+				.variant select {
+					min-width: 100px;
+					flex: 1;
+				}
+				.variant label {
+					font-size: 14px;
+				}
+				.variant select,
+				.variant button {
+					font-size: 13px;
+					padding: 8px 5px;
+				}
+				.variant {
+					gap: 7px;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -376,19 +422,10 @@
 					<button>General</button><button>Winks</button><button>Winks especial</button><button>Todos (48)</button>
 				</div>
 			</header>
-			<details>
-				<summary>Combinaciones de ejemplo</summary>
-				<div id="forms" role="group" aria-label="Combinaciones de ejemplo"></div>
-			</details>
-			<div class="palette">
-				<div class="picker">
-					<div class="row"><b>Concha</b><span id="shellName" aria-live="polite"></span></div>
-					<div class="shades" role="group" aria-label="Color de la concha" id="shell"></div>
-				</div>
-				<div class="picker">
-					<div class="row"><b>Cuerpo pastel</b><span id="bodyName" aria-live="polite"></span></div>
-					<div class="shades" role="group" aria-label="Color del cuerpo" id="body"></div>
-				</div>
+			<div class="variant">
+				<label for="variant">Variante</label>
+				<select id="variant"></select>
+				<button id="original">Colores originales</button>
 			</div>
 			<div class="panes">
 				<section>
@@ -422,21 +459,38 @@
 					</div>
 				</section>
 			</div>
+			<details>
+				<summary>Combinaciones de ejemplo</summary>
+				<div id="forms" role="group" aria-label="Combinaciones de ejemplo"></div>
+			</details>
+			<div class="palette">
+				<div class="picker">
+					<div class="row"><b>Concha</b><span id="shellName" aria-live="polite"></span></div>
+					<div class="shades" role="group" aria-label="Color de la concha" id="shell"></div>
+				</div>
+				<div class="picker">
+					<div class="row"><b>Cuerpo pastel</b><span id="bodyName" aria-live="polite"></span></div>
+					<div class="shades" role="group" aria-label="Color del cuerpo" id="body"></div>
+				</div>
+			</div>
 			<div class="actions">
 				<a id="animate" href="../index.html">Animar con estos colores</a>
 				<a id="bodySave" download="Cargou-ficha.svg">Modelo de ficha · SVG</a
-				><a id="spriteSave" download="Cargou-combate.svg">Boceto estático · SVG</a
+				><a id="spriteSave" download="Cargou-combate.svg">Boceto simple · SVG</a
 				><a id="portraitSave" download="Cargou-retrato.png">Retrato · PNG</a
 				><a id="sceneSave" download="Cargou-dojo.png">Combate · PNG</a>
 			</div>
 			<footer>
-				Boceto de color del modelo clásico · La vida actual cambia las heridas de la ficha. Los PV máximos ajustan el
+				El retrato lateral usa el dibujo de la ficha. La vida actual cambia las heridas y los PV máximos ajustan el
 				tamaño en combate.<br />48 tonos de concha y 48 de cuerpo · Los filtros conservan las combinaciones de origen
 				con el cuerpo en tonos pastel. El juego sigue sin cambios.
 			</footer>
 		</main>
 		<script src="../assets/recursos.js"></script>
 		<script src="modelo.js"></script>
+		<script src="../cargou.js"></script>
+		<script src="../movimientos.js"></script>
+		<script src="../escena.js"></script>
 		<script src="taller.js"></script>
 	</body>
 </html>

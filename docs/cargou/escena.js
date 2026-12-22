@@ -17,23 +17,24 @@ window.Batalla = (async () => {
 		c.height = h;
 		return c;
 	};
-	async function makePortrait(i) {
-		const c = layer(108, 108),
+	// El retrato lateral se recorta de la misma ficha con detalle. La figura sobre el terreno
+	// conserva su propio dibujo simplificado y sus puntos de articulación.
+	function cropPortrait(source, size = 108) {
+		const c = layer(size, size),
 			g = c.getContext('2d');
+		g.scale(size / 108, size / 108);
 		g.fillStyle = '#914122';
 		g.fillRect(0, 0, 108, 108);
-		if (!i) {
-			const { shell, foot } = Cargou.variants[i];
-			const classic = await img(
-				'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cargou({ shell, body: foot }))
-			);
-			g.drawImage(classic, -52, -16, 155, 135);
-		} else {
-			g.translate(26, 108);
-			g.scale(1.78, 1.78);
-			Cargou.draw(g, i, { time: 0.38, portrait: true });
-		}
+		g.imageSmoothingQuality = 'high';
+		g.drawImage(source, -52, -16, 155, 135);
 		return c;
+	}
+	async function makePortrait(i) {
+		const { shell, foot } = Cargou.variants[i];
+		const art = await img(
+			'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cargou({ shell, body: foot, variant: i }))
+		);
+		return cropPortrait(art);
 	}
 	const portrait = await Promise.all(Cargou.variants.map((_, i) => makePortrait(i)));
 	const model = layer(150, 128),
@@ -350,5 +351,5 @@ window.Batalla = (async () => {
 			g.drawImage(portrait[(id + 3) % 13], 4.5, 84.5, 34, 34);
 		}
 	}
-	return { scene, layer, sprite, shade, images, portrait, makePortrait, frames, poses };
+	return { scene, layer, sprite, shade, images, portrait, cropPortrait, makePortrait, frames, poses };
 })();

@@ -24,15 +24,19 @@ Los [colores de la ficha y de combate](./ficha/Tonos.json) se calculan a partir 
 - Al llegar a la mitad o menos, aparecen rasguños.
 - Entre 0 y 9 PV se muestra el mismo estado crítico. Se conservan los ojos, la postura y la silueta.
 
-El taller exporta la [ficha](./ficha/Ficha.png), el retrato y la escena en PNG, además de los dibujos en SVG. El [boceto estático](./ficha/Cargou-combate.svg) del taller sirve para comparar colores. El [visor principal](./index.html) utiliza el dibujo de combate animado.
+El taller exporta la [ficha](./ficha/Ficha.png), el retrato y la escena en PNG, además de los dibujos en SVG. El [boceto estático](./ficha/Cargou-combate.svg) del taller sirve para comparar colores. El taller muestra un fotograma del mismo dibujo que utiliza el [visor animado](./index.html).
 
 [Modelo transparente](./ficha/Modelo.png) · [Retrato](./ficha/Retrato.png)
 
 ## Las 13 variantes
 
-La ficha vectorial editable corresponde al Clásico. El visor de combate aplica los tonos pastel a las 13 variantes, incluidos los retratos y los grupos. En la paleta de origen, Glaciar, Bruma, Rubí, Nácar, Trigo y Avellana ya tenían el tono aprobado y conservan sus fotogramas originales.
+La ficha incluye las 13 variantes. Selecciona **Variante** para comparar el modelo grande con su sprite en el mismo escenario. La ficha y el retrato lateral comparten la espiral en relieve, los reflejos y las sombras de las antenas. Sobre el terreno se usa el dibujo sencillo del visor animado, con su propio contorno, sombreado y escala. La forma de la concha, la mirada y la boca corresponden a la variante elegida.
 
-Al elegir **Animar con estos colores**, la pareja seleccionada se mantiene al cambiar de variante. Pulsa **Colores de la variante** para recuperar la combinación propia de cada una. Limón y Ámbar comparten dibujo y se distinguen por sus colores.
+![Las 13 fichas con sus retratos y sprites de combate](./ficha/Variantes.png)
+
+En el taller, cambiar de variante recupera sus colores predeterminados. Para deshacer una combinación manual pulsa **Colores originales**.
+
+Al elegir **Animar con estos colores**, se abre la misma variante y la pareja seleccionada se mantiene al cambiar de variante en el visor. Pulsa **Colores de la variante** para recuperar la combinación propia de cada una. Limón y Ámbar comparten dibujo y se distinguen por sus colores.
 
 ![Los 13 sprites junto a Pigmou y Sirain a 150 PV máximos](./combate/Variantes.png)
 

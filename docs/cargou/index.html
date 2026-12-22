@@ -487,7 +487,7 @@
 						$(key).value = String(index);
 						$(key).style.setProperty('--chip', palette[key][index].color);
 					}
-					$('toSheet').href = './ficha/index.html?concha=' + shell + '&cuerpo=' + body;
+					$('toSheet').href = './ficha/index.html?concha=' + shell + '&cuerpo=' + body + '&variante=' + i;
 					$('restore').disabled = !custom;
 					thumbnail(i);
 					const portrait = custom ? await a.makePortrait(i) : portraits[i];
@@ -594,7 +594,7 @@
 					}
 					requestAnimationFrame(loop);
 				}
-				await change(0);
+				await change(readVariant());
 				play(running);
 				requestAnimationFrame(loop);
 			})();

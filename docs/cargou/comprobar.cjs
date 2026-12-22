@@ -368,7 +368,7 @@ async function main() {
 		await page.selectOption('#body', '27');
 		await page.evaluate(() => window.colorsReady);
 		await page.locator('#toSheet').click();
-		await page.waitForURL('**/ficha/index.html?concha=36&cuerpo=27');
+		await page.waitForURL('**/ficha/index.html?concha=36&cuerpo=27&variante=12');
 		await page.evaluate(async () => {
 			await window.ready;
 		});
@@ -376,7 +376,82 @@ async function main() {
 			await page.setViewportSize({ width, height: 844 });
 			assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desbordamiento en ficha');
 		}
-		assert.deepEqual(await page.evaluate(() => [model.shell, model.body]), [36, 27]);
+		const initial = await page.evaluate(() => [model.variant, model.shell, model.body]);
+		assert.deepEqual(initial, [12, 36, 27]);
+		assert.equal(await page.locator('#variant option').count(), 13);
+		const cards = await page.evaluate(async () => {
+			const distinct = new Set();
+			const comparison = document.createElement('canvas');
+			comparison.width = 1106;
+			comparison.height = 4 * 198 + 90;
+			const g = comparison.getContext('2d');
+			g.imageSmoothingQuality = 'high';
+			g.fillStyle = '#fff2d5';
+			g.fillRect(0, 0, comparison.width, comparison.height);
+			g.fillStyle = '#632b1b';
+			g.font = 'bold 24px "Trebuchet MS", sans-serif';
+			g.fillText('Cargou   /   Ficha y combate', 26, 36);
+			g.font = '15px "Trebuchet MS", sans-serif';
+			g.fillText('Las 13 variantes a 150 PV máximos', 26, 60);
+			const names = [];
+			for (let id = 0; id < 13; id++) {
+				$('variant').value = String(id);
+				$('variant').dispatchEvent(new Event('change'));
+				await window.updated;
+				const v = defaults[id];
+				if (model.variant !== id || model.shell !== v.shell || model.body !== v.foot)
+					throw Error('Colores de ' + v.name);
+				const detail = cargou(model),
+					simple = cargou(model, true);
+				distinct.add(detail);
+				if (simple.length >= detail.length || simple === detail) throw Error('Detalle de ' + v.name);
+				const clean = detail.split('</svg>')[0];
+				for (const stage of [1, 2]) {
+					const damaged = cargou(model, false, stage);
+					if (!damaged.startsWith(clean + '<g id="marcas">')) throw Error('Cambio de pose con heridas en ' + v.name);
+				}
+				if (new URL($('animate').href).searchParams.get('variante') !== String(id)) throw Error('Variante al animar');
+				const x = 22 + (id === 0 ? 0 : (id - 1) % 4) * 268;
+				const y = 78 + (id === 0 ? 0 : 1 + Math.floor((id - 1) / 4)) * 198;
+				g.fillStyle = '#f2d6a6';
+				g.beginPath();
+				g.roundRect(x, y, 260, 188, 10);
+				g.fill();
+				g.fillStyle = '#fff6df';
+				g.beginPath();
+				g.roundRect(x + 1, y + 1, 258, 186, 9);
+				g.fill();
+				g.drawImage(models[0], x - 4, y, 190, 165);
+				g.drawImage(battle.portrait[id], x + 190, y + 18, 49, 49);
+				battle.shade(g, x + 213, y + 144, Cargou.width, 1.25 * Cargou.scaleFor(150));
+				battle.sprite(g, id, x + 213, y + 144, 1.25 * Cargou.scaleFor(150), { time: 0.35 });
+				g.fillStyle = '#712e17';
+				g.font = 'bold 15px "Trebuchet MS", sans-serif';
+				g.fillText(String(id + 1).padStart(2, '0') + '  ' + v.name, x + 18, y + 174);
+				if (id === 0) {
+					for (const [stage, label] of ['Sano · 150 PV', 'Rasguños · 75 PV', 'Crítico · 9 PV'].entries()) {
+						const xx = x + (stage + 1) * 268;
+						g.fillStyle = '#f6e0b9';
+						g.beginPath();
+						g.roundRect(xx, y, 260, 188, 10);
+						g.fill();
+						g.drawImage(models[stage], xx + 35, y, 190, 165);
+						g.fillStyle = '#743b22';
+						g.textAlign = 'center';
+						g.fillText(label, xx + 130, y + 174);
+						g.textAlign = 'left';
+					}
+				}
+				names.push(v.name);
+			}
+			return { count: distinct.size, names, png: comparison.toDataURL().split(',')[1] };
+		});
+		assert.equal(cards.count, 13);
+		assert.deepEqual(cards.names, variants);
+		if (write) fs.writeFileSync(base('ficha', 'Variantes.png'), Buffer.from(cards.png, 'base64'));
+		await page.selectOption('#variant', '0');
+		await page.evaluate(() => window.updated);
+
 		for (const key of ['shell', 'body']) assert.equal(await page.locator('#' + key + ' button').count(), 48);
 		await page.evaluate(async () => {
 			await pick(allMode, 7, 2);
@@ -436,7 +511,7 @@ async function main() {
 		assert.deepEqual(states, [true, true, true, 3, 22]);
 		if (write) fs.writeFileSync(base('ficha', 'Estados.png'), Buffer.from(health, 'base64'));
 		await page.locator('#animate').click();
-		await page.waitForURL('**/index.html?concha=2&cuerpo=34');
+		await page.waitForURL('**/index.html?concha=2&cuerpo=34&variante=0');
 		await page.evaluate(async () => {
 			await window.ready;
 		});
