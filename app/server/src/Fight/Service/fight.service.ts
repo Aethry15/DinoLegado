@@ -35,6 +35,7 @@ import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.j
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
 import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
 import { CAUSH_COLOSSUS_VICTORIES, caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
+import { CAUSH_SCENARIO_KEY } from '@dinorpg/core/models/scenarios/data/caushScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getCombatZoneXpMultiplier, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
@@ -1240,7 +1241,20 @@ export async function generateMonsterList(
 		}
 	}
 	if (monsterArray.length === 0 && total === 0) {
-		for (const monsterEntry of encounterMonsters) {
+		// Caushemesh shares MapZone.ALL with summons. Relax only the level limit for local wild
+		// monsters. Forced mission targets are added separately below.
+		const inCaushemesh =
+			dungeonRoster === null &&
+			place.map === MapZone.ALL &&
+			place.activeKey === CAUSH_SCENARIO_KEY &&
+			place.gotoPlaceId == null;
+		const fallback = inCaushemesh
+			? monsters.filter(
+					({ monster }) =>
+						monster.odds > 0 && monster.places?.includes(placeOfFight) && !monster.events?.length && !monster.special
+				)
+			: encounterMonsters;
+		for (const monsterEntry of fallback) {
 			monsterEntry.p = 100;
 		}
 	}
