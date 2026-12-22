@@ -21,6 +21,7 @@ export enum MapZone {
 	NIMBAO = 'zone_nimbao',
 	ILEMONSTRE = 'zone_monisl',
 	CAUSHEMESH = 'zone_caush',
+	JAZZ = 'zone_jazz',
 	ALL = 'all',
 	DARKWORLD = 'zone_atdark',
 	NOWHERE = 'nowhere'

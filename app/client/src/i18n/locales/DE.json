@@ -3141,7 +3141,17 @@
 			"sinto2": "Sich dem Siphon nähern",
 			"itotem": "Toteminsel",
 			"temple": "Celestial Temple",
-			"godw": "Return to the Surface"
+			"godw": "Return to the Surface",
+			"gojazz": "Den Nebel durchqueren",
+			"gomara": "In die Gegenwart zurückkehren",
+			"jmarai": "Marais Collant",
+			"jmarch": "Markt von Jazz",
+			"jfount": "Singender Brunnen",
+			"jjungl": "Dschungel der Wistitis",
+			"jcaver": "Höhle der Anomalie",
+			"jburde": "Himmelskante",
+			"jsabio": "Hütte des alten Weisen",
+			"jacade": "Akademie"
 		},
 		"description": {
 			"port": "Mönche gründeten den Predigerhafen vor einigen Jahrzehnten. Der Handel mit den Atlantischen Inseln brachte ihm rasch Wohlstand. Wegen der reichen Fischgründe sind die Boote ständig unterwegs. Dein Dinoz braucht einen Schwimmreifen oder muss schwimmen lernen, um die erste Insel zu erreichen.",
@@ -3251,7 +3261,15 @@
 			"cpyra1": "Von hier aus erkennt man, dass Caushemesh trotz seiner Technik eine sterbende Welt ist. Zerstörte Städte, versunkene Fabriken, ein Labor in Trümmern... Welche Überraschungen hält wohl das Innere des Palastes bereit?",
 			"cpyra2": "Um die Pflege dieses Palastes steht es schlecht: Die Gänge sind verlassen, keine Menschenseele ist zu sehen. Die Säle sind prächtig geschmückt, und unter der dicken Staubschicht erahnt man die außergewöhnliche Schönheit des Ortes. Eine Schönheit, die offenbar nur kurz währte. Nur der Thronsaal ist beleuchtet...",
 			"temple": "A temple, carved from Nimbao rock, appears in front of you. Long hidden by a massive cloud, careless travellers can now look upon its intimidating exterior.",
-			"godw": "From here you can return to the portal in West Dinotown, your descent will be slowed by the light from the pentangle."
+			"godw": "From here you can return to the portal in West Dinotown, your descent will be slowed by the light from the pentangle.",
+			"jmarai": "Derselbe Schlamm, derselbe Geruch, dieselben Pfützen... aber ringsum ist kein Meer. Dieser Sumpf liegt in der Mitte einer riesigen Insel voller Leben. Der Nebel ist dir nicht von der Seite gewichen: Hier geht es zurück nach Hause.",
+			"jmarch": "Bunte Markisen, volle Stände und eine Menge, die niemals schweigt. Die ganze Insel kommt hierher, um zu kaufen, zu verkaufen oder Neuigkeiten zu hören.",
+			"jfount": "Das Wasser fällt auf den Stein und klingt wie eine Melodie. Die Bewohner der Insel sagen, dass sie sich nie wiederholt.",
+			"jjungl": "Ein dichter Dschungel, der bis zum See hinabreicht. Aus den Blättern dringt Gekicher: Die Wistitis haben dich längst bemerkt, bevor du sie siehst.",
+			"jcaver": "Vor dem Eingang schweben Steine, und niemand auf der Insel kann erklären, warum. Die Vorsichtigsten machen lieber einen Umweg.",
+			"jburde": "Ein Turm mit einem großen Teleskop am Fuß der höchsten Gipfel der Insel. Man sagt, in klaren Nächten könne man von hier aus den Himmel berühren.",
+			"jsabio": "Ein kleines Haus mit Strohdach und einem Schornstein, der unaufhörlich Blasen ausstößt. Sein Besitzer hat immer etwas auf dem Feuer.",
+			"jacade": "Ein riesiger Fuß aus Stein mit fünf Türmen auf den Zehen, einem für jedes Element. Hier wird die Elite der Insel ausgebildet."
 		},
 		"hint": {
 			"marais": {

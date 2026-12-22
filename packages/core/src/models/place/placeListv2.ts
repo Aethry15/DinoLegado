@@ -17,6 +17,7 @@ import { MapZone } from '../enums/MapZone.js';
 import { PlaceEnum } from '../enums/PlaceEnum.js';
 import { MAGNETITE_SCENARIO_KEY, MagnetiteProgression } from '../scenarios/data/magnetiteScenario.js';
 import { definePlaces } from './definePlaces.js';
+import { JAZZ_PORTAL_CONDITION } from './jazzPortal.js';
 import { PlaceDefinitionInput } from './placeDefinition.js';
 
 /** Sticky Swamp - No movement on Thursday and Saturday. */
@@ -349,7 +350,8 @@ export const placeListv2 = definePlaces({
 			{ target: PlaceEnum.MINES_DE_CORAIL, condition: 'fx(bouee)' },
 			{ target: PlaceEnum.CHUTES_MUTANTES },
 			{ target: PlaceEnum.ATELIER_BROC, condition: 'scenario(nimba2,38-)|scenario(nimba2,50+)' },
-			{ target: PlaceEnum.CHBRO2, condition: 'scenario(nimba2,38+)+scenario(nimba2,49-)' }
+			{ target: PlaceEnum.CHBRO2, condition: 'scenario(nimba2,38+)+scenario(nimba2,49-)' },
+			{ target: PlaceEnum.GOJAZZ, condition: JAZZ_PORTAL_CONDITION }
 		],
 		gathers: [GatherType.CUEILLE1],
 		ground: GroundEnum.WATER,
@@ -1581,6 +1583,103 @@ export const placeListv2 = definePlaces({
 		moves: [{ target: PlaceEnum.CPYRA1 }],
 		background: 'cpyra2'
 	},
+
+	/* -------------------------------------------------
+	 * ISLA DE JAZZ (unos mil años antes)
+	 * ------------------------------------------------- */
+
+	[PlaceEnum.GOJAZZ]: {
+		placeId: PlaceEnum.GOJAZZ,
+		name: 'gojazz',
+		map: MapZone.JAZZ,
+		moves: [],
+		gotoPlaceId: PlaceEnum.JMARAI,
+		background: 'swp_clear'
+	},
+
+	[PlaceEnum.GOMARA]: {
+		placeId: PlaceEnum.GOMARA,
+		name: 'gomara',
+		map: MapZone.ILES,
+		moves: [],
+		gotoPlaceId: PlaceEnum.MARAIS_COLLANT,
+		background: 'swp_clear'
+	},
+
+	[PlaceEnum.JMARAI]: {
+		placeId: PlaceEnum.JMARAI,
+		name: 'jmarai',
+		map: MapZone.JAZZ,
+		moves: [
+			{ target: PlaceEnum.GOMARA },
+			{ target: PlaceEnum.JMARCH },
+			{ target: PlaceEnum.JFOUNT },
+			{ target: PlaceEnum.JJUNGL },
+			{ target: PlaceEnum.JBURDE }
+		],
+		ground: GroundEnum.WATER,
+		top: 160,
+		background: 'swp_clear'
+	},
+
+	[PlaceEnum.JMARCH]: {
+		placeId: PlaceEnum.JMARCH,
+		name: 'jmarch',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JMARAI }],
+		background: 's_plaza'
+	},
+
+	[PlaceEnum.JFOUNT]: {
+		placeId: PlaceEnum.JFOUNT,
+		name: 'jfount',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JSABIO }],
+		top: 170,
+		background: 's_fountj'
+	},
+
+	[PlaceEnum.JJUNGL]: {
+		placeId: PlaceEnum.JJUNGL,
+		name: 'jjungl',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JCAVER }],
+		background: 's_jungle'
+	},
+
+	[PlaceEnum.JCAVER]: {
+		placeId: PlaceEnum.JCAVER,
+		name: 'jcaver',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JJUNGL }],
+		background: 'cavern2'
+	},
+
+	[PlaceEnum.JBURDE]: {
+		placeId: PlaceEnum.JBURDE,
+		name: 'jburde',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JACADE }],
+		background: 's_pentes'
+	},
+
+	[PlaceEnum.JSABIO]: {
+		placeId: PlaceEnum.JSABIO,
+		name: 'jsabio',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JFOUNT }, { target: PlaceEnum.JACADE }],
+		top: 165,
+		background: 's_papy'
+	},
+
+	[PlaceEnum.JACADE]: {
+		placeId: PlaceEnum.JACADE,
+		name: 'jacade',
+		map: MapZone.JAZZ,
+		moves: [{ target: PlaceEnum.JSABIO }, { target: PlaceEnum.JBURDE }],
+		background: 's_univ'
+	},
+
 	[PlaceEnum.NOWHERE]: {
 		placeId: PlaceEnum.NOWHERE,
 		name: 'nowhere',

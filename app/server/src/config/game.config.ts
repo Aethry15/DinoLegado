@@ -82,7 +82,9 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'alzaim',
 				'fmedal',
 				// Cine Paradino: el único camino al Puesto de Guardia y al Castillo de Dinovilla.
-				'cinema'
+				'cinema',
+				// Isla de Jazz: solo en desarrollo hasta que su búsqueda esté lista.
+				'jazz'
 			]
 		},
 		general: {

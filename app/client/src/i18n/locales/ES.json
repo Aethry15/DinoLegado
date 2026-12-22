@@ -3252,7 +3252,17 @@
 			"gogorg": "Volver a las Gargantas Profundas",
 			"sinto2": "Acercarse al Sifón",
 			"temple": "Templo celeste",
-			"godw": "Volver a la superficie"
+			"godw": "Volver a la superficie",
+			"gojazz": "Cruzar la niebla",
+			"gomara": "Volver al presente",
+			"jmarai": "Pantano Pegajoso",
+			"jmarch": "Mercado de Jazz",
+			"jfount": "Fuente Cantante",
+			"jjungl": "Jungla de los Wistitis",
+			"jcaver": "Caverna de la Anomalía",
+			"jburde": "Burdecielo",
+			"jsabio": "Casucha del viejo sabio",
+			"jacade": "Academia"
 		},
 		"description": {
 			"port": "Fundado por unos monjes hace algunas décadas, el Puerto de Santa Moría prosperó rápidamente gracias al comercio con las Islas Atlanteínas. Como allí abunda el pescado, nunca hay un barco disponible para llevar a los Dinos hasta la primera isla. Así que tendrás que enseñar a nadar a tu Dino o, al menos, conseguirle un flotador antes de poder cruzar.",
@@ -3364,7 +3374,15 @@
 			"cpyra1": "Desde aquí se ve que Caushemesh, por muy avanzado que esté en tecnología, es un mundo en agonía. Ciudades destruidas, fábricas hundidas, un laboratorio en ruinas... ¿Qué sorpresas guardará el interior del palacio?",
 			"cpyra2": "El mantenimiento de este palacio deja mucho que desear: los pasillos están desiertos y no hay ni un alma. Las salas están ricamente decoradas y, bajo la gruesa capa de polvo, se adivina la extraordinaria belleza del lugar. Una belleza que, por lo visto, fue muy efímera. Solo la sala del trono está iluminada...",
 			"temple": "Un templo tallado en un peñasco de Nimbao se alza ante ti. Oculto durante mucho tiempo detrás de las nubes, hoy maravilla a los viajeros privilegiados.",
-			"godw": "Desde aquí puedes bajar al portal de Dinovilla Oeste, la caída será amortiguada por la luz de la estrella de 5 puntas."
+			"godw": "Desde aquí puedes bajar al portal de Dinovilla Oeste, la caída será amortiguada por la luz de la estrella de 5 puntas.",
+			"jmarai": "El mismo barro, el mismo olor, los mismos charcos... pero no hay mar alrededor. Este pantano está en el centro de una isla enorme y llena de vida. La niebla no se ha movido de tu lado: por aquí se vuelve a casa.",
+			"jmarch": "Toldos de colores, puestos repletos y un gentío que no se calla nunca. Toda la isla pasa por aquí a comprar, a vender o a enterarse de lo que se cuenta.",
+			"jfount": "El agua cae sobre la piedra y suena como una melodía. Los habitantes de la isla dicen que nunca repite la misma.",
+			"jjungl": "Una jungla espesa que baja hasta el lago. Entre las hojas se oyen risitas: los Wistitis te vieron mucho antes de que tú los vieras.",
+			"jcaver": "Las piedras flotan delante de la entrada y nadie en la isla sabe explicar por qué. Los más prudentes prefieren dar un rodeo.",
+			"jburde": "Una torre con un gran telescopio, al pie de los picos más altos de la isla. Dicen que en las noches claras, desde aquí, se puede tocar el cielo.",
+			"jsabio": "Una casita con el techo de paja y una chimenea que no deja de echar burbujas. Su dueño siempre tiene algo al fuego.",
+			"jacade": "Un pie gigante de piedra con cinco torres en los dedos, una por elemento. Aquí se prepara la élite de la isla."
 		},
 		"hint": {
 			"marais": {
