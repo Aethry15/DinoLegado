@@ -9,7 +9,7 @@ overrides:
 
 patchedDependencies:
   '@eternaltwin/dinorpg_animations@1.0.10':
-    hash: 4c2df7e10ceb3f955abacd0a68360cb38f9f70446bc9184cc28e8a04a78b8453
+    hash: 07214cce84ccc06faf886bba44afeaed4f652d729f404cfb7d2b4c7ab73823b0
     path: patches/@eternaltwin__dinorpg_animations@1.0.10.patch
 
 importers:
@@ -91,7 +91,7 @@ importers:
     dependencies:
       '@eternaltwin/dinorpg_animations':
         specifier: ^1.0.10
-        version: 1.0.10(patch_hash=4c2df7e10ceb3f955abacd0a68360cb38f9f70446bc9184cc28e8a04a78b8453)(@pixi/constants@7.4.3)(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/math@7.4.3)(@pixi/sprite-tiling@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))(@pixi/utils@7.4.3)
+        version: 1.0.10(patch_hash=07214cce84ccc06faf886bba44afeaed4f652d729f404cfb7d2b4c7ab73823b0)(@pixi/constants@7.4.3)(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/math@7.4.3)(@pixi/sprite-tiling@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))(@pixi/utils@7.4.3)
       '@vue/devtools-api':
         specifier: ^8.2.1
         version: 8.2.1
@@ -5461,7 +5461,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@eternaltwin/dinorpg_animations@1.0.10(patch_hash=4c2df7e10ceb3f955abacd0a68360cb38f9f70446bc9184cc28e8a04a78b8453)(@pixi/constants@7.4.3)(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/math@7.4.3)(@pixi/sprite-tiling@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))(@pixi/utils@7.4.3)':
+  '@eternaltwin/dinorpg_animations@1.0.10(patch_hash=07214cce84ccc06faf886bba44afeaed4f652d729f404cfb7d2b4c7ab73823b0)(@pixi/constants@7.4.3)(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/math@7.4.3)(@pixi/sprite-tiling@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))(@pixi/utils@7.4.3)':
     dependencies:
       '@pixi/filter-drop-shadow': 5.2.0(@pixi/core@7.4.3)
       '@pixi/filter-glow': 5.2.1(@pixi/core@7.4.3)

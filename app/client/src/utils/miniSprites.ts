@@ -1,4 +1,4 @@
-import { loadAnimations } from './animations';
+import { loadSmallDinoz, type SmallDinoz } from './animations';
 
 export type MiniSpriteOptions = {
 	display: string;
@@ -10,18 +10,24 @@ export type MiniSpriteOptions = {
 	still: boolean;
 };
 
+type DrawnDinoz = {
+	toRawImage(callback: (frame: string) => void, width: number, height: number): void;
+	toRawAnimation(callback: (frames: string[]) => void, width: number, height: number): void;
+	destroy(options: { children: boolean }): void;
+	onExtractError?: (error: unknown) => void;
+};
+
 const MAX_SPRITES = 400;
 const sprites = new Map<string, Promise<string[]>>();
 
 /**
- * The frames of a small Dinoz, as image sources. Drawing them is slow (each frame is rendered and
+ * The frames of a small Dinoz, as image sources. Drawing them takes time (each frame is rendered and
  * encoded on its own), so they are kept: the same Dinoz shown again, or on another page, is immediate.
  * They are also kept on the device between visits, so reloading a page full of Dinoz (the clan battle
  * board) shows them at once without downloading and starting the animation package again.
  */
-export function miniSprite(options: MiniSpriteOptions): Promise<string[]> {
-	const { display, width, height, flip, scale, still } = options;
-	const key = [display, width, height, flip, scale, still].join('|');
+export function miniSprite(options: MiniSpriteOptions, preview = false): Promise<string[]> {
+	const key = spriteKey(options);
 	const known = sprites.get(key);
 	if (known) {
 		// Last used, last dropped.
@@ -29,7 +35,7 @@ export function miniSprite(options: MiniSpriteOptions): Promise<string[]> {
 		sprites.set(key, known);
 		return known;
 	}
-	const sprite = readStored(key).then(stored => stored ?? draw(options).then(frames => store(key, frames)));
+	const sprite = readStored(key).then(stored => stored ?? enqueue(options, preview).then(frames => store(key, frames)));
 	sprites.set(key, sprite);
 	// A failed drawing is not kept, so the next one tries again.
 	sprite.catch(() => {
@@ -39,20 +45,95 @@ export function miniSprite(options: MiniSpriteOptions): Promise<string[]> {
 	return sprite;
 }
 
-function draw({ display, width, height, flip, scale, still }: MiniSpriteOptions): Promise<string[]> {
-	return loadAnimations().then(
-		animations =>
-			new Promise<string[]>(resolve => {
-				const dinoz = new animations.sdino({
-					data: display,
-					flip: flip ? 0 : 1,
-					pflag: true,
-					...(scale === 1 ? {} : { scale })
-				});
-				if (still) dinoz.toRawImage((frame: string) => resolve([frame]), width, height);
-				else dinoz.toRawAnimation((frames: string[]) => resolve(frames), width, height);
-			})
-	);
+function spriteKey({ display, width, height, flip, scale, still }: MiniSpriteOptions): string {
+	return [display, width, height, flip, scale, still].join('|');
+}
+
+/**
+ * A still picture to show while an animation is being drawn, which takes dozens of drawings.
+ * Undefined when the animation is already at hand.
+ */
+export async function miniSpritePreview(options: MiniSpriteOptions): Promise<string[] | undefined> {
+	if (options.still || (await readStored(spriteKey(options)))) return undefined;
+	return miniSprite({ ...options, still: true }, true);
+}
+
+/*
+ * The drawings waiting. A few at a time: starting the hundred Dinoz of a battle and its menu together
+ * decoded thousands of parts at once and froze the page for seconds before the first one appeared.
+ * The stills go first, the newest ahead (the board, before the list beside it), then the previews of the
+ * animations (the menu, often closed on a phone). A single animation at a time leaves room for later stills.
+ */
+const MAX_DRAWING = 3;
+/** A drawing that takes longer than this gives its place to the next one, and fails. */
+const DRAWING_TIMEOUT_MS = 30_000;
+const stills: (() => void)[] = [];
+const previews: (() => void)[] = [];
+const animated: (() => void)[] = [];
+let drawing = 0;
+let animating = 0;
+
+async function enqueue(options: MiniSpriteOptions, preview: boolean): Promise<string[]> {
+	// Waited for out of the queue: on a slow connection the download alone may outlast the limit above.
+	const { sdino } = await loadSmallDinoz();
+	return new Promise((resolve, reject) => {
+		(preview ? previews : options.still ? stills : animated).push(() => {
+			drawing++;
+			if (!options.still) animating++;
+			const timeout = window.setTimeout(
+				() => finish(() => reject(new Error('Dinoz drawing timed out'))),
+				DRAWING_TIMEOUT_MS
+			);
+			let finished = false;
+			const finish = (settle: () => void) => {
+				if (finished) return;
+				finished = true;
+				window.clearTimeout(timeout);
+				drawing--;
+				if (!options.still) animating--;
+				settle();
+				drawNext();
+			};
+			draw(sdino, options).then(
+				frames => finish(() => resolve(frames)),
+				(error: unknown) => finish(() => reject(error))
+			);
+		});
+		drawNext();
+	});
+}
+
+function drawNext() {
+	while (drawing < MAX_DRAWING) {
+		const start = stills.pop() ?? previews.shift() ?? (animating === 0 ? animated.shift() : undefined);
+		if (!start) return;
+		start();
+	}
+}
+
+function draw(
+	sdino: SmallDinoz['sdino'],
+	{ display, width, height, flip, scale, still }: MiniSpriteOptions
+): Promise<string[]> {
+	return new Promise<string[]>((resolve, reject) => {
+		const dinoz = new sdino({
+			data: display,
+			flip: flip ? 0 : 1,
+			pflag: true,
+			// Otherwise it goes on moving, unseen, on every frame of the page for as long as it is open.
+			autoUpdate: false,
+			...(scale === 1 ? {} : { scale })
+		}) as unknown as DrawnDinoz;
+		const receive = (frames: string[]) => {
+			dinoz.destroy({ children: true });
+			if (frames.length > 0 && frames.every(frame => frame.startsWith('data:image/'))) resolve(frames);
+			else reject(new Error('Empty Dinoz drawing'));
+		};
+		// Called by the package (see patches/) when it could not draw it.
+		dinoz.onExtractError = reject;
+		if (still) dinoz.toRawImage(frame => receive([frame]), width, height);
+		else dinoz.toRawAnimation(receive, width, height);
+	});
 }
 
 /*
@@ -60,7 +141,8 @@ function draw({ display, width, height, flip, scale, still }: MiniSpriteOptions)
  * browser) only means the Dinoz is drawn again, as before.
  * Raise STORE_VERSION when the drawings change (palettes, framing) so the old ones are not shown.
  */
-const STORE_VERSION = 1;
+// 2: version 1 may hold blank drawings, made after the browser took the WebGL context away.
+const STORE_VERSION = 2;
 const DB_NAME = 'dinolegado-sprites';
 const STORE = 'mini';
 /** Drawings kept at most; the ones unused the longest go first. */
