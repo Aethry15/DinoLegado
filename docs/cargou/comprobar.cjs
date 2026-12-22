@@ -9,25 +9,27 @@ const base = (...args) => path.join(__dirname, ...args);
 const write = process.argv.includes('--exportar');
 
 // --animar genera las vistas previas desde el mismo canvas que se muestra al jugar.
-async function animate(page) {
+async function animate(page, mode, name) {
 	const sharp = require(require.resolve('sharp', { paths: [base('../../app/server')] }));
-	const { frames, fps } = await page.evaluate(() => ({ frames: CargouMotion.frames, fps: CargouMotion.fps }));
+	const { frames, fps } = await page.evaluate(
+		key => ({ frames: Math.round(CargouMotion.length(key) * CargouMotion.fps), fps: CargouMotion.fps }),
+		mode
+	);
 	const width = 610,
 		height = 375,
 		stride = width * height * 4;
 	const rgba = Buffer.alloc(frames * stride);
 	for (let i = 0; i < frames; i += 8) {
 		const parts = await page.evaluate(
-			async ({ i, width, height }) => {
+			async ({ i, width, height, mode, frames, fps }) => {
 				const a = await window.Batalla,
 					c = a.layer(width, height);
-				const { frames, fps } = CargouMotion;
 				return Array.from({ length: Math.min(8, frames - i) }, (_, j) => {
-					a.scene(c, { t: (i + j) / fps, mode: 'serie', hp: 150, id: 0 });
+					a.scene(c, { t: (i + j) / fps, mode, hp: 150, id: 0 });
 					return c.toDataURL().split(',')[1];
 				});
 			},
-			{ i, width, height }
+			{ i, width, height, mode, frames, fps }
 		);
 		await Promise.all(
 			parts.map(async (data, j) => {
@@ -43,7 +45,7 @@ async function animate(page) {
 		gif: { effort: 4, dither: 0.15, interPaletteMaxError: 6 },
 		webp: { lossless: true, effort: 3 }
 	})) {
-		const file = base('combate', 'Cargou-acciones.' + format);
+		const file = base('combate', name + '.' + format);
 		await sharp(rgba, { raw })
 			[format]({ loop: 0, delay, ...settings })
 			.toFile(file);
@@ -72,7 +74,8 @@ async function main() {
 		});
 		assert.deepEqual(errors, []);
 		if (process.argv.includes('--animar')) {
-			await animate(page);
+			await animate(page, 'serie', 'Cargou-acciones');
+			await animate(page, 'duelo', 'Cargou-combate');
 			return;
 		}
 		const { variants, shades, indices } = await page.evaluate(() => ({
@@ -174,9 +177,24 @@ async function main() {
 				const s = Cargou.scaleFor(hp);
 				const events = clips.map(c => {
 					const times = [];
+					const attacking = ['embestida', 'golpe', 'multigolpe'].includes(c.key);
+					const directions = new Set();
+					// Muestrear también los pasos intermedios del MP4 a 40 fps.
+					for (let j = 0; j < 2 * c.count; j++) {
+						const m = sample(c.key, j / (2 * fps), s, hp);
+						if (attacking && (m.height !== 0 || m.pose.tilt)) throw Error('Ataque en el aire en ' + c.key);
+						if (!attacking && m.hop !== 0) throw Error('Sirain en el aire al atacar');
+						const speed = attacking ? m.rush : m.enemyRush;
+						if (speed) {
+							if (attacking && !m.pose.run) throw Error('Falta el movimiento de carrera');
+							directions.add(Math.sign(speed));
+						}
+					}
+					if (directions.size !== 2) throw Error('Falta la carrera de ida o de regreso en ' + c.key);
 					for (let i = 0; i < c.count; i++) {
 						const solo = sample(c.key, i / fps, s, hp);
 						const all = sample('serie', (c.first + i) / fps, s, hp);
+						if (attacking && all.height !== 0) throw Error('Salto de ataque en la secuencia completa');
 						if (
 							all.clip !== c ||
 							!Number.isFinite(all.x + all.height + all.enemy + all.hop) ||

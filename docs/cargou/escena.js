@@ -142,6 +142,22 @@ window.Batalla = (async () => {
 		}
 		g.restore();
 	}
+	// Estela breve a ras del suelo detrás del pie de quien corre.
+	function trail(g, x, y, s, speed, t) {
+		if (!speed) return;
+		g.save();
+		g.translate(x, y);
+		g.scale(Math.sign(speed) * s, s);
+		for (let j = 0; j < 4; j++) {
+			const age = (t * 5 + j / 4) % 1;
+			g.globalAlpha = 0.62 * Math.abs(speed) * (1 - age);
+			g.fillStyle = j % 2 ? '#fff2c5' : '#d49953';
+			g.beginPath();
+			g.ellipse(-10 - 28 * age, -1 - (3 + j) * age, 1.6 + 2 * age, 1 + age, 0, 0, Math.PI * 2);
+			g.fill();
+		}
+		g.restore();
+	}
 	function effects(g, m, s) {
 		const { x, enemy, miss, dust } = m;
 		// Las marcas en el suelo se quedan bajo el punto de aterrizaje.
@@ -298,8 +314,9 @@ window.Batalla = (async () => {
 			at = duel ? time : 0;
 		const wind = pulse(at, 0.64, 0.92, 0.98, 1.18),
 			thrust = pulse(at, 1.19, 1.43, 1.52, 1.78);
-		const approach = pulse(at, 0.98, 1.45, 1.54, 2.29);
-		const lunge = pulse(at, 3.65, 4.06, 4.19, 4.9);
+		const { sprint } = CargouMotion;
+		const approach = sprint(at, 0.98, 1.45) - sprint(at, 1.54, 2.29);
+		const lunge = sprint(at, 3.65, 4.06) - sprint(at, 4.19, 4.9);
 		const hurt = pulse(at, 4.025, 4.1, 4.19, 4.59),
 			back = pulse(at, 1.4, 1.48, 1.58, 1.9);
 		const walk = pulse(at, 0.95, 1.09, 1.33, 1.51) + pulse(at, 1.55, 1.73, 2.18, 2.38);
@@ -309,31 +326,27 @@ window.Batalla = (async () => {
 		points[5][0] = action?.x ?? ax;
 		points[3][0] = action?.enemy ?? bx;
 		const pose = action?.pose ?? { time, run: walk, wind, thrust, hit: hurt, shelter };
+		const rush = action?.rush ?? (at < 1.54 ? walk : -walk);
+		const enemyRush = action?.enemyRush ?? -pulse(at, 3.65, 3.72, 3.98, 4.06) + pulse(at, 4.19, 4.3, 4.8, 4.9);
 		const grid = mode === 'grupo';
 		for (let i = 0; i < 6; i++) {
 			const width = i === 5 || (grid && i < 2) ? Cargou.width : poses.models[i].width;
 			const distance = action ? (i === 5 ? action.height : i === 3 ? action.hop : 0) : 0;
 			shade(g, ...points[i], width * (1 - Math.min(0.5, distance / 100)), s);
 		}
+		trail(g, ...points[5], s, rush, time);
+		trail(g, ...points[3], s, enemyRush, time);
 		for (const i of [0, 2, 3, 5, 1, 4]) {
 			const [x, y] = points[i];
-			if (i === 5)
-				sprite(
-					g,
-					id,
-					x,
-					y - (action?.height ?? s * (Math.sin(approach * Math.PI) * 3.5 + Math.sin(hurt * Math.PI) * 2)),
-					s,
-					pose
-				);
+			if (i === 5) sprite(g, id, x, y - (action?.height ?? s * Math.sin(hurt * Math.PI) * 2), s, pose);
 			else if (grid && i < 2) sprite(g, (id + (i ? 3 : 1)) % 13, x, y, s, { time: time + i + 0.58 });
 			else {
 				const m = poses.models[i],
-					a = i === 3 && (action?.stun ?? back) > 0.22 ? m.hit : m.stand;
+					a = i === 3 && enemyRush ? m.run : i === 3 && (action?.stun ?? back) > 0.22 ? m.hit : m.stand;
 				const [n, dx, dy] = a[(Math.floor(time * 40) + i * 7) % a.length],
 					f = frames[n],
 					k = s / poses.N;
-				const hop = i === 3 ? (action?.hop ?? (Math.sin(lunge * Math.PI) * 8 + back * 3) * s) : 0;
+				const hop = i === 3 ? (action?.hop ?? back * 3 * s) : 0;
 				g.drawImage(f, x + dx * k, y + dy * k - hop, f.width * k, f.height * k);
 			}
 		}

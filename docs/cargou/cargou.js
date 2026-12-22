@@ -36,11 +36,12 @@ window.Cargou = (() => {
 		const rim = portrait ? edge : 'rgba(94,43,52,.83)';
 		const phase = (time * TAU) / 1.6,
 			wave = Math.sin(phase),
-			crawl = Math.sin(time * TAU * 3.75) * run;
+			crawl = Math.sin(time * TAU * 4.5) * run;
 		const hide = Math.max(hit, shelter, 0.94 * roll),
 			bend = wind * 5 - 7 * thrust + hit * 4;
-		const px = 2 * crawl - bend,
-			py = 0.67 * wave + wind * 2.4 - hit * 1.4 + thrust;
+		// El pie se estira por delante y se recoge por detrás. La base no se despega.
+		const px = 5 * crawl + 4 * run - bend,
+			py = 0.67 * wave + wind * 2.4 - hit * 1.4 + thrust + 3 * run;
 		const path = (d, fill, stroke = null, size = w) => {
 			const p = new Path2D(d);
 			if (fill) {
@@ -84,7 +85,10 @@ window.Cargou = (() => {
 		// Pie y cabeza comparten una sola silueta, con apoyo fijo incluso cuando se encoge.
 		const nose = 88 + px - 11 * hide - 10 * roll + 5 * fall + 3 * compress,
 			top = -25 + py + 6 * hide + 6 * compress + 10 * fall,
-			tail = 5 + 4 * run - 3 * crawl + 8 * roll - 3 * fall;
+			tail = 5 - 4 * run + 5 * crawl + 8 * roll - 3 * fall;
+		const sole = run
+			? ` 0 Q${66 + 4 * crawl} 2 ${58 + 4 * crawl} 0 Q${47 + 4 * crawl} ${-11 * run} ${33 + 4 * crawl} 0 L19 -3 Q6 -4 `
+			: ' 0 Q71 2 53 0 L19 -3 Q6 -4 ';
 		const body =
 			'M' +
 			tail +
@@ -100,7 +104,7 @@ window.Cargou = (() => {
 			(nose + 8) +
 			' -3 ' +
 			(nose - 5) +
-			' 0 Q71 2 53 0 L19 -3 Q6 -4 ' +
+			sole +
 			tail +
 			' -8Z';
 		inset(
@@ -114,10 +118,18 @@ window.Cargou = (() => {
 			w + 0.24
 		);
 		ctx.save();
-		ctx.translate(32 + 4 * roll - 4 * fall, -10 + 2.8 * compress + 2 * fall);
+		ctx.translate(32 + 4 * roll - 4 * fall - 3 * crawl, -10 + 2.8 * compress + 2 * fall);
 		if (compress || fall) ctx.scale(1 + 0.035 * compress, 1 - 0.105 * compress - 0.09 * fall);
 		ctx.rotate(
-			-0.048 - 0.025 * wave - 0.047 * crawl - 0.12 * wind + 0.14 * thrust - 0.09 * hit + 0.98 * roll + 0.66 * fall
+			-0.048 -
+				0.025 * wave -
+				0.09 * crawl +
+				0.15 * run -
+				0.12 * wind +
+				0.14 * thrust -
+				0.09 * hit +
+				0.98 * roll +
+				0.66 * fall
 		);
 		ctx.translate(-32, 10);
 		const high =
@@ -208,7 +220,9 @@ window.Cargou = (() => {
 				(far ? 5 : -1) * hide +
 				(far ? 10 : 2) * fall +
 				(far ? 5.5 : 8) * whip -
-				6 * roll;
+				6 * roll -
+				run * (far ? 6 : 10) -
+				3 * crawl;
 			const erect =
 				(far ? -40 : -45) + py + 1.25 * Math.sin(phase + (far ? 0.3 : 0)) + hide * 20 + 4 * wind + 4 * thrust;
 			const y = (erect + 10 * compress + 4 * roll) * (1 - fall) + (far ? -13 : -10) * fall;

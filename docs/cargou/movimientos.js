@@ -21,6 +21,14 @@ window.CargouMotion = (() => {
 		return k * k * (3 - 2 * k);
 	}
 	const swell = (t, a, b, c, d) => ease(t, a, b) - ease(t, c, d);
+	// Acelera al arrancar y frena al llegar. En el tramo central la velocidad es constante.
+	function sprint(t, start, end) {
+		const k = clamp((t - start) / (end - start));
+		const ramp = 0.16;
+		const edge = Math.min(k, 1 - k);
+		const distance = (edge < ramp ? (edge * edge) / (2 * ramp) : edge - ramp / 2) / (1 - ramp);
+		return k <= 0.5 ? distance : 1 - distance;
+	}
 	function arc(t, start, end) {
 		const k = clamp((t - start) / (end - start));
 		return 4 * k * (1 - k);
@@ -54,6 +62,8 @@ window.CargouMotion = (() => {
 		let x = 166,
 			height = 0,
 			enemy = 318,
+			rush = 0,
+			enemyRush = 0,
 			hop = 0,
 			stun = 0,
 			dust = -1,
@@ -84,19 +94,17 @@ window.CargouMotion = (() => {
 		if (!incoming) {
 			const last = clip.contacts.at(-1) / fps;
 			const first = clip.contacts[0] / fps;
-			const approach = pulse(first - 0.55, first - 0.02, last + 0.1, last + 0.75);
-			const run =
-				pulse(first - 0.58, first - 0.39, first - 0.16, first) +
-				pulse(last + 0.1, last + 0.28, last + 0.62, last + 0.78);
+			const approach = sprint(t, first - 0.55, first - 0.02) - sprint(t, last + 0.15, last + 0.75);
+			rush =
+				pulse(first - 0.55, first - 0.45, first - 0.12, first - 0.02) -
+				pulse(last + 0.15, last + 0.26, last + 0.64, last + 0.75);
 			const brace = pulse(0.16, first - 0.5, first - 0.38, first - 0.1);
 			const pull = pulse(first - 0.38, first - 0.17, first - 0.14, first);
 			pose.wind = 0.82 * brace + 0.56 * pull;
-			pose.run = run;
+			pose.run = Math.abs(rush);
 			pose.compress = 0.22 * brace;
 			x += approach * (152 - 25 * s) - 5 * s * brace;
-			height = s * (arc(t, first - 0.49, first + 0.01) * (heavy ? 9 : 4) + arc(t, last + 0.11, last + 0.68) * 4);
-			dust = t - (first - 0.41);
-			if (t > last + 0.64) dust = t - (last + 0.64);
+			// Durante todo el ataque se apoya el pie. Solo giran la concha y las antenas.
 			for (const [i, frame] of clip.contacts.entries()) {
 				const u = t - frame / fps;
 				const slam = heavy || (combo && i === 2);
@@ -104,15 +112,13 @@ window.CargouMotion = (() => {
 				const thrust = swell(u, -0.16, 0, 0.045, 0.21);
 				const pre = swell(u, slam ? -0.36 : -0.25, -0.15, -0.13, -0.02);
 				const power = slam ? 1 : 0.56;
-				const roll = slam ? swell(u, heavy ? -0.5 : -0.27, -0.01, 0.055, heavy ? 0.48 : 0.31) : 0;
+				const roll = slam ? swell(u, -0.21, -0.01, 0.055, 0.27) : 0;
 				pose.roll = (pose.roll || 0) + roll;
 				pose.thrust = (pose.thrust || 0) + (slam ? 0.12 : 1) * thrust;
 				pose.compress += 0.36 * pre + 0.18 * recoil;
-				pose.tilt = (pose.tilt || 0) - 0.11 * pre + 0.13 * thrust - 0.08 * recoil;
 				pose.shelter = (pose.shelter || 0) + 0.75 * roll;
 				pose.whip = (pose.whip || 0) + 0.75 * recoil - pre;
 				x += s * ((slam ? 5 : 2) * thrust - (combo ? 7 : 3) * pre - 4 * recoil);
-				height += s * (combo ? (i === 1 ? 5 : 1.8) : 1.1) * arc(u, -0.15, 0.15);
 				enemy += s * power * (12 * recoil + 1.6 * Math.sin(80 * u) * recoil);
 				hop += s * power * arc(u, 0, 0.31) * 8;
 				stun = Math.max(stun, recoil);
@@ -124,9 +130,9 @@ window.CargouMotion = (() => {
 			}
 		} else {
 			const u = t - 0.75;
-			const attack = pulse(0.24, 0.74, 0.84, 1.46);
+			const attack = sprint(t, 0.24, 0.74) - sprint(t, 0.84, 1.46);
 			enemy -= (152 - 23 * s) * attack - 4 * pulse(0.06, 0.2, 0.23, 0.33);
-			hop = Math.sin(Math.PI * attack) * s * 7;
+			enemyRush = -pulse(0.24, 0.32, 0.66, 0.74) + pulse(0.84, 0.94, 1.36, 1.46);
 			if (dodge) {
 				const lift = arc(t, 0.5, 1.14);
 				const land = pulse(1.06, 1.15, 1.18, 1.36);
@@ -172,6 +178,8 @@ window.CargouMotion = (() => {
 			x,
 			height,
 			enemy,
+			rush,
+			enemyRush,
 			hop,
 			stun,
 			hits,
@@ -181,5 +189,5 @@ window.CargouMotion = (() => {
 			received: clamp(received / hp)
 		};
 	}
-	return { clips, fps, frames, length, locate, sample };
+	return { clips, fps, frames, length, locate, sample, sprint };
 })();

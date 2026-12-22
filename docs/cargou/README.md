@@ -44,10 +44,10 @@ Al elegir **Animar con estos colores**, se abre la misma variante y la pareja se
 
 El Cargou elegido aparece en el centro del equipo izquierdo. **Secuencia completa** reproduce las seis acciones durante 14,8 segundos a 20 fps. También puedes seleccionar una sola, ajustar la velocidad y arrastrar el control de tiempo para revisar cada fotograma. Cambiar de variante durante una pausa permite comparar la misma pose. Si el navegador tiene activada la reducción de movimiento, pulsa **Reproducir** para comenzar.
 
-- **Ataque**. El Cargou toma impulso, se estira y embiste al rival.
+- **Ataque**. El Cargou corre hacia el rival, lo embiste y regresa por el suelo. El pie se estira y se recoge al correr.
 - **Esquiva**. Salta hacia atrás, evita el golpe y aterriza sin perder PV.
-- **Golpe de concha**. Repliega las antenas y gira para golpear con la concha.
-- **Multigolpe**. Da dos golpes rápidos y remata con la concha.
+- **Golpe de concha**. Al llegar al rival, repliega las antenas y gira la concha sin levantar el pie.
+- **Multigolpe**. Mantiene el apoyo durante dos golpes rápidos y remata con la concha.
 - **Recibir daño**. Retrocede con el impacto y recupera la postura.
 - **Muerte**. Cae, baja las antenas y queda inmóvil con la barra de vida vacía. Pulsa **Reiniciar** para volver al principio.
 
