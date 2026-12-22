@@ -1,6 +1,6 @@
 # Cargou · Ficha y combate
 
-Abre [el visor de combate](./index.html) en un navegador con la carpeta `docs/cargou` completa. Funciona sin conexión. Desde el visor puedes abrir [la ficha y las paletas](./ficha/index.html), [las 13 variantes ilustradas](./laminas/Cargou-13-variantes.png) y [la hoja de piezas](./laminas/Cargou-modular.png).
+Abre [el visor de combate](./index.html) en un navegador con la carpeta `docs/cargou` completa. Funciona sin conexión. Desde el visor puedes abrir [la ficha y sus paletas](./ficha/index.html) y [las 13 variantes con el cuerpo en tonos pastel](./combate/Variantes.png).
 
 El taller es una propuesta visual. Los datos de vida, experiencia y daño son ejemplos locales. La especie queda fuera del juego activo.
 
@@ -10,7 +10,13 @@ El taller es una propuesta visual. Los datos de vida, experiencia y daño son ej
 
 ![Ficha clásica con 150, 75 y 9 PV de un máximo de 150](./ficha/Estados.png)
 
-El [modelo clásico](./ficha/Cargou.svg) usa una base de 190 × 165, con concha azul acero y cuerpo ámbar. El taller incluye diez combinaciones de ejemplo y permite cambiar el color de la concha y el cuerpo por separado. Los selectores usan la [paleta general y las del Winks](./ficha/Paletas.png). Los valores de color se conservan en [Tonos.json](./ficha/Tonos.json).
+El [modelo clásico](./ficha/Cargou.svg) usa una base de 190 × 165 con concha de color acero y cuerpo melocotón. **Todos (48)** permite combinar cualquiera de los 48 colores de concha con cualquiera de los 48 tonos pastel de cuerpo. Son 2.304 parejas posibles. Los filtros **General**, **Winks** y **Winks especial** conservan sus índices de origen. En **Combinaciones de ejemplo** hay 22 propuestas.
+
+Los [colores de la ficha y de combate](./ficha/Tonos.json) se calculan a partir de una misma tabla. La ficha usa cinco tonos por color y el sprite de combate simplifica la luz, la sombra y el contorno. Las antenas siguen el color del cuerpo. Los ojos, los detalles propios de cada variante y la paleta de la concha mantienen su diseño.
+
+![Comparación de los colores anteriores y pastel](./ficha/Comparacion.png)
+
+[Ver doce combinaciones pastel](./ficha/Paletas.png)
 
 - Por encima de la mitad de los PV, la ficha muestra el aspecto sano.
 - Al llegar a la mitad o menos, aparecen rasguños.
@@ -18,13 +24,13 @@ El [modelo clásico](./ficha/Cargou.svg) usa una base de 190 × 165, con concha 
 
 El taller exporta la [ficha](./ficha/Ficha.png), el retrato y la escena en PNG, además de los dibujos en SVG. El [boceto estático](./ficha/Cargou-combate.svg) del taller sirve para comparar colores. El [visor principal](./index.html) utiliza el dibujo de combate animado.
 
-[Ver la referencia de color](./laminas/Cargou-Ficha-Acero.png) · [Modelo transparente](./ficha/Modelo.png) · [Retrato](./ficha/Retrato.png)
+[Modelo transparente](./ficha/Modelo.png) · [Retrato](./ficha/Retrato.png)
 
 ## Las 13 variantes
 
-![Lámina con las 13 combinaciones de concha, boca y ojos](./laminas/Cargou-13-variantes.png)
+La ficha vectorial editable corresponde al Clásico. El visor de combate aplica los tonos pastel a las 13 variantes, incluidos los retratos y los grupos. En la paleta de origen, Glaciar, Bruma, Rubí, Nácar, Trigo y Avellana ya tenían el tono aprobado y conservan sus fotogramas originales.
 
-La ficha vectorial editable corresponde al Clásico. Las 13 variantes están ilustradas en la lámina y se pueden seleccionar individualmente en combate.
+Al elegir **Animar con estos colores**, la pareja seleccionada se mantiene al cambiar de variante. Pulsa **Colores de la variante** para recuperar la combinación propia de cada una. Limón y Ámbar comparten dibujo y se distinguen por sus colores.
 
 ![Los 13 sprites junto a Pigmou y Sirain a 150 PV máximos](./combate/Variantes.png)
 
@@ -61,7 +67,11 @@ Con las dependencias del repositorio y Chromium de Playwright instalados, ejecut
 node docs/cargou/comprobar.cjs
 ```
 
-Para usar Microsoft Edge, define la variable de entorno `CARGOU_BROWSER` con el valor `msedge`. Añade `--exportar` al comando para regenerar los PNG individuales y las hojas de secuencias.
+Para usar Microsoft Edge, define la variable de entorno `CARGOU_BROWSER` con el valor `msedge`. Añade `--exportar` al comando para regenerar los modelos SVG, los PNG de la ficha, los tonos, los sprites y las hojas de secuencias.
+
+## Bocetos de referencia
+
+La [lámina de las 13 variantes](./laminas/Cargou-13-variantes.png), [las piezas modulares](./laminas/Cargou-modular.png) y la [primera referencia de color](./laminas/Cargou-Ficha-Acero.png) documentan el diseño anterior a la paleta pastel.
 
 ## Créditos
 

@@ -2,33 +2,6 @@
 // Cargou · dibujos de combate por piezas. El origen coincide con el punto de apoyo.
 // Entradas de color de ADino y Winks usadas por la ficha. Las piezas se dibujan ya en perspectiva.
 window.Cargou = (() => {
-	const palette = [
-		'#fff2df',
-		'#ffcc79',
-		'#ffaa1e',
-		'#ecffd9',
-		'#cbff97',
-		'#d5eaff',
-		'#97cbff',
-		'#8ba3d7',
-		'#df7e37',
-		'#b85f1d',
-		'#d31818',
-		'#fff9ae',
-		'#f0dc99',
-		'#d1f49b',
-		'#bbdb71',
-		'#cc5858',
-		'#cc7695',
-		'#952f04',
-		'#a2886f',
-		'#fbcd15',
-		'#4f677d',
-		'#d2d2d2',
-		'#ffef79',
-		'#939393',
-		'#fad96e'
-	];
 	const variants = [
 		// Nombre, concha, cuerpo, tipo de concha, ojo, boca, acento
 		['Clásico', 7, 2, 'alta', 'redondo', 'aspa'],
@@ -45,11 +18,7 @@ window.Cargou = (() => {
 		['Trigo', 2, 12, 'alta', 'felino', 'aspa'],
 		['Avellana', 9, 11, 'lisa', 'redondo', 'raya', 2]
 	].map(([name, shell, foot, form, eye, mouth, trim]) => ({ name, shell, foot, form, eye, mouth, trim }));
-	const ramp = palette.map(hex => {
-		const rgb = hex.match(/\w\w/g).map(s => parseInt(s, 16));
-		const paint = (r, g, b) => 'rgb(' + rgb.map((n, i) => Math.max(0, n - [r, g, b][i])).join(',') + ')';
-		return { mid: paint(5, 7, 7), shadow: paint(41, 69, 69), line: paint(92, 149, 149), light: hex };
-	});
+
 	const scaleFor = hp => Math.pow(hp / 100, 0.65);
 	const width = 30.6,
 		TAU = Math.PI * 2;
@@ -58,9 +27,9 @@ window.Cargou = (() => {
 		const { time = 0, run = 0, wind = 0, thrust = 0, hit = 0, shelter = 0, blink = true, portrait = false } = pose;
 		const data = variants[id],
 			{ eye, mouth, form } = data;
-		const s = ramp[data.shell],
-			b = ramp[data.foot],
-			a = ramp[data.trim ?? data.foot];
+		const s = palette.shell[data.shell].combat,
+			b = palette.body[data.foot].combat,
+			a = data.trim === undefined ? b : palette.shell[data.trim].combat;
 		const edge = portrait ? '#611724' : 'rgba(114,43,33,.85)',
 			w = portrait ? 1.26 : 1.44;
 		const rim = portrait ? edge : 'rgba(94,43,52,.83)';

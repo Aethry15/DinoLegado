@@ -228,7 +228,7 @@
 
 			#forms {
 				display: grid;
-				grid-template-columns: repeat(10, minmax(0, 1fr));
+				grid-template-columns: repeat(11, minmax(0, 1fr));
 				gap: 6px;
 				margin: 8px 0 18px;
 			}
@@ -272,7 +272,7 @@
 			}
 			.shades button {
 				padding: 0;
-				width: calc((100% - 72px) / 13);
+				width: calc((100% - 66px) / 12);
 				aspect-ratio: 1;
 				border-radius: 50%;
 				border: 1px solid #ffffff55;
@@ -306,7 +306,7 @@
 					max-width: 36px;
 				}
 				#forms {
-					grid-template-columns: repeat(5, 1fr);
+					grid-template-columns: repeat(6, minmax(0, 1fr));
 				}
 				#forms button img {
 					max-width: 65px;
@@ -315,6 +315,9 @@
 			@media (max-width: 510px) {
 				.shades button {
 					width: calc((100% - 42px) / 8);
+				}
+				#forms {
+					grid-template-columns: repeat(4, minmax(0, 1fr));
 				}
 				#forms button {
 					font-size: 12px;
@@ -336,6 +339,30 @@
 					margin-bottom: 13px;
 				}
 			}
+			summary {
+				cursor: pointer;
+				font-weight: bold;
+				color: #ffd78c;
+			}
+			details {
+				margin: 0 0 15px;
+			}
+			#forms button {
+				font-size: 13px;
+				overflow-wrap: anywhere;
+			}
+			@media (max-width: 540px) {
+				.palette {
+					gap: 8px;
+				}
+				.shades button {
+					width: calc((100% - 42px) / 8);
+				}
+				.row {
+					flex-wrap: wrap;
+					gap: 3px;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -346,17 +373,20 @@
 					<h1>Cargou</h1>
 				</div>
 				<div class="selects" id="modes" role="group" aria-label="Paleta de colores">
-					<button>General</button><button>Winks</button><button>Winks especial</button>
+					<button>General</button><button>Winks</button><button>Winks especial</button><button>Todos (48)</button>
 				</div>
 			</header>
-			<div id="forms" role="group" aria-label="Combinaciones de ejemplo"></div>
+			<details>
+				<summary>Combinaciones de ejemplo</summary>
+				<div id="forms" role="group" aria-label="Combinaciones de ejemplo"></div>
+			</details>
 			<div class="palette">
 				<div class="picker">
 					<div class="row"><b>Concha</b><span id="shellName" aria-live="polite"></span></div>
 					<div class="shades" role="group" aria-label="Color de la concha" id="shell"></div>
 				</div>
 				<div class="picker">
-					<div class="row"><b>Cuerpo</b><span id="bodyName" aria-live="polite"></span></div>
+					<div class="row"><b>Cuerpo pastel</b><span id="bodyName" aria-live="polite"></span></div>
 					<div class="shades" role="group" aria-label="Color del cuerpo" id="body"></div>
 				</div>
 			</div>
@@ -393,7 +423,7 @@
 				</section>
 			</div>
 			<div class="actions">
-				<a href="../index.html">Ver animaciones</a>
+				<a id="animate" href="../index.html">Animar con estos colores</a>
 				<a id="bodySave" download="Cargou-ficha.svg">Modelo de ficha · SVG</a
 				><a id="spriteSave" download="Cargou-combate.svg">Boceto estático · SVG</a
 				><a id="portraitSave" download="Cargou-retrato.png">Retrato · PNG</a
@@ -401,8 +431,8 @@
 			</div>
 			<footer>
 				Boceto de color del modelo clásico · La vida actual cambia las heridas de la ficha. Los PV máximos ajustan el
-				tamaño en combate.<br />Colores de DinoRPG · Los nombres de las combinaciones son ilustrativos. El juego sigue
-				sin cambios.
+				tamaño en combate.<br />48 tonos de concha y 48 de cuerpo · Los filtros conservan las combinaciones de origen
+				con el cuerpo en tonos pastel. El juego sigue sin cambios.
 			</footer>
 		</main>
 		<script src="../assets/recursos.js"></script>

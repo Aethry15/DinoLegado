@@ -21,7 +21,58 @@ async function main() {
 			await window.ready;
 		});
 		assert.deepEqual(errors, []);
-		const variants = await page.evaluate(() => Cargou.variants.map(v => v.name));
+		const { variants, shades, indices } = await page.evaluate(() => ({
+			variants: Cargou.variants.map(v => v.name),
+			shades: palette,
+			indices: Cargou.variants.map(v => [v.shell, v.foot])
+		}));
+		for (const list of [shades.shell, shades.body]) {
+			assert.equal(list.length, 48);
+			assert.equal(new Set(list.map(v => v.color)).size, 48);
+			for (const tone of list) {
+				const rgb = tone.color
+					.slice(1)
+					.match(/../g)
+					.map(v => parseInt(v, 16));
+				const offset = (...diffs) =>
+					'#' +
+					rgb
+						.map((v, i) =>
+							Math.max(0, v - diffs[i])
+								.toString(16)
+								.padStart(2, '0')
+						)
+						.join('')
+						.toUpperCase();
+				assert.equal(tone.light, tone.color);
+				assert.equal(tone.mid, offset(13, 21, 21));
+				assert.equal(tone.shade, offset(31, 52, 52));
+				assert.equal(tone.deep, offset(51, 86, 86));
+				assert.equal(tone.ink, offset(92, 149, 149));
+				assert.deepEqual(tone.combat, { mid: offset(5, 7, 7), shadow: offset(41, 69, 69), line: tone.ink });
+			}
+		}
+		assert.deepEqual(
+			indices.map(([, b]) => shades.body[b].color),
+			[
+				'#FFC795',
+				'#B1DAFF',
+				'#FAA3A4',
+				'#D1F49B',
+				'#FFF0BF',
+				'#FFF2DF',
+				'#FFF2DF',
+				'#B1DAFF',
+				'#F2B495',
+				'#D5EAFF',
+				'#F2B495',
+				'#F0DC99',
+				'#FFF9AE'
+			]
+		);
+		const tonePath = base('ficha', 'Tonos.json');
+		if (write) fs.writeFileSync(tonePath, JSON.stringify(shades, null, '\t') + '\n');
+		assert.deepEqual(JSON.parse(fs.readFileSync(tonePath, 'utf8')), shades);
 		assert.equal(new Set(variants).size, 13);
 		const filenames = variants.map((v, i) => String(i + 1).padStart(2, '0') + '-' + v + '.png');
 		const { clips, poses, cell, pivot, columns, rows, hp, scale } = timeline;
@@ -68,6 +119,10 @@ async function main() {
 		for (const [index, filename] of filenames.entries()) {
 			await choices.nth(index).click();
 			assert.equal(await page.locator('#name').textContent(), variants[index]);
+			assert.deepEqual(
+				await page.evaluate(() => ['shell', 'body'].map(id => +document.getElementById(id).value)),
+				indices[index]
+			);
 			const sequence = await page.evaluate(
 				async ({ index, cell, pivot, columns, size, hp, scale, poses }) => {
 					const { layer, sprite } = await window.Batalla;
@@ -132,14 +187,41 @@ async function main() {
 			return new Set([first, second, third, src()]).size;
 		});
 		assert.equal(frames, 4);
-		await page.locator('a[href="./ficha/index.html"]').click();
-		await page.waitForURL('**/ficha/index.html');
+		await page.selectOption('#shell', '36');
+		await page.selectOption('#body', '27');
+		await page.evaluate(() => window.colorsReady);
+		await page.locator('#toSheet').click();
+		await page.waitForURL('**/ficha/index.html?concha=36&cuerpo=27');
 		await page.evaluate(async () => {
 			await window.ready;
 		});
 		for (const width of [390, 1120]) {
 			await page.setViewportSize({ width, height: 844 });
 			assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desbordamiento en ficha');
+		}
+		assert.deepEqual(await page.evaluate(() => [model.shell, model.body]), [36, 27]);
+		for (const key of ['shell', 'body']) assert.equal(await page.locator('#' + key + ' button').count(), 48);
+		await page.evaluate(async () => {
+			await pick(allMode, 7, 2);
+		});
+		const graphics = await page.evaluate(() => {
+			const canvas = document.createElement('canvas');
+			canvas.width = 1140;
+			canvas.height = 990;
+			canvas.getContext('2d').drawImage(models[0], 0, 0);
+			return {
+				'Ficha.png': $('sheet').toDataURL(),
+				'Retrato.png': thumb.toDataURL(),
+				'Modelo.png': canvas.toDataURL(),
+				'Cargou.svg': cargou(model),
+				'Cargou-combate.svg': cargou(model, true)
+			};
+		});
+		for (const [name, data] of Object.entries(graphics)) {
+			const svg = name.endsWith('.svg');
+			const file = base('ficha', name);
+			if (write) fs.writeFileSync(file, svg ? data + '\n' : Buffer.from(data.split(',')[1], 'base64'));
+			if (svg) assert.equal(fs.readFileSync(file, 'utf8').trim() === data, true, 'Modelo desactualizado ' + name);
 		}
 		const { states, health } = await page.evaluate(async () => {
 			const $ = id => document.getElementById(id);
@@ -174,16 +256,34 @@ async function main() {
 			}
 			return { states: [...result, images.size], health: strip.toDataURL().split(',')[1] };
 		});
-		assert.deepEqual(states, [true, true, true, 3, 10]);
+		assert.deepEqual(states, [true, true, true, 3, 22]);
 		if (write) fs.writeFileSync(base('ficha', 'Estados.png'), Buffer.from(health, 'base64'));
-		await page.locator('a[href="../index.html"]').click();
-		await page.waitForURL(pathToFileURL(base('index.html')).href);
+		await page.locator('#animate').click();
+		await page.waitForURL('**/index.html?concha=2&cuerpo=34');
 		await page.evaluate(async () => {
 			await window.ready;
 		});
+		const matches = await page.evaluate(async () => {
+			const snapshots = [];
+			const buttons = [...document.querySelectorAll('#choose button')];
+			for (const [i, btn] of buttons.entries()) {
+				btn.click();
+				await window.colorsReady;
+				const v = Cargou.variants[i];
+				snapshots.push([v.shell, v.foot]);
+			}
+			document.querySelector('#restore').click();
+			await window.colorsReady;
+			return snapshots;
+		});
+		assert.deepEqual(
+			matches,
+			variants.map(() => [2, 34])
+		);
+		assert.deepEqual(await page.evaluate(() => Cargou.variants.map(v => [v.shell, v.foot])), indices);
 		assert.deepEqual(errors, []);
 		console.log(
-			'Ficha y combate sin conexión, 3 estados de vida, 10 combinaciones de color, 13 variantes y ' +
+			'Ficha y combate sin conexión, 3 estados de vida, 48 × 48 tonos, 22 ejemplos, 13 variantes y ' +
 				variants.length * poses.length +
 				' fotogramas.'
 		);

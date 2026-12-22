@@ -9,7 +9,7 @@ const loadImage = async url => {
 	return img;
 };
 
-const model = { shell: 7, body: 2, mode: 0 };
+const model = { shell: 7, body: 2, mode: allMode };
 const svgUrl = (config, simple = false, stage = 0, high = false) => {
 	let vector = cargou(config, simple, stage);
 	if (high) vector = vector.replace('width="190" height="165"', 'width="1140" height="990"');
@@ -181,14 +181,16 @@ function repaint() {
 	);
 	for (const [i, part] of ['shell', 'body'].entries()) {
 		select(part, choices[model.mode][i].indexOf(model[part]));
-		$(part + 'Name').textContent = names[model[part]] + ' · ' + colors[model[part]];
+		const { name, color } = palette[part][model[part]];
+		$(part + 'Name').textContent = name + ' · ' + color;
 	}
 	card($('sheet'), n, mx);
 	battle($('arena'), mx);
 	portrait(ctx(thumb, 34), 0, 0, 34);
 	$('bodySave').href = svgUrl(model, false, stage);
 	$('spriteSave').href = svgUrl(model, true);
-	const title = 'Cargou-' + names[model.shell] + '-' + names[model.body];
+	$('animate').href = '../index.html?concha=' + model.shell + '&cuerpo=' + model.body;
+	const title = 'Cargou-' + palette.shell[model.shell].name + '-' + palette.body[model.body].name;
 	$('bodySave').download = title + '-' + n + 'PV.svg';
 	$('spriteSave').download = title + '-combate.svg';
 	for (const [btn, canvas, file] of [
@@ -219,20 +221,13 @@ function pick(mode, shell, body) {
 		node.replaceChildren();
 		for (const k of choices[mode][i]) {
 			const button = document.createElement('button');
-			const info = names[k] + ' · ' + colors[k];
+			const t = palette[part][k];
+			const info = t.name + ' · ' + t.color;
 			button.title = info;
 			button.setAttribute('aria-label', info);
-			const t = ramp(k);
+
 			button.style.background =
-				'linear-gradient(132deg,' +
-				colors[k] +
-				' 53%,' +
-				t.shade +
-				' 54% 76%,' +
-				t.deep +
-				' 77% 90%,' +
-				t.ink +
-				' 91%)';
+				'linear-gradient(132deg,' + t.color + ' 53%,' + t.shade + ' 54% 76%,' + t.deep + ' 77% 90%,' + t.ink + ' 91%)';
 			button.onclick = () => {
 				model[part] = k;
 				update();
@@ -290,5 +285,6 @@ window.ready = (async () => {
 		repaint();
 	};
 	$('life').oninput = repaint;
-	await pick(0, 7, 2);
+	const initial = readColors() ?? model;
+	await pick(allMode, initial.shell, initial.body);
 })();

@@ -1,73 +1,81 @@
 'use strict';
 // Cargou, anatomía del modelo clásico. Geometría nativa de ficha en un lienzo de 190 × 165.
-// ADino.DEFAULT_COLORS y canales del Winks, dinorpg_animations 1.0.10.
-const base = [
-	'#FFF2DF',
-	'#FFCC79',
-	'#FFAA1E',
-	'#ECFFD9',
-	'#CBFF97',
-	'#D5EAFF',
-	'#97CBFF',
-	'#8BA3D7',
-	'#DF7E37',
-	'#B85F1D',
-	'#D31818',
-	'#FFF9AE',
-	'#F0DC99'
+// Concha y acentos de DinoRPG a la izquierda, tono pastel del cuerpo a la derecha.
+// Los índices de las variantes y de los filtros se conservan en ambos canales.
+const tones = [
+	['Marfil', '#FFF2DF', 'Marfil', '#FFF2DF'],
+	['Miel', '#FFCC79', 'Vainilla', '#FFE6AA'],
+	['Ámbar', '#FFAA1E', 'Melocotón', '#FFC795'],
+	['Menta', '#ECFFD9', 'Té blanco', '#ECFFD9'],
+	['Pistacho', '#CBFF97', 'Pastos', '#D7F6AE'],
+	['Hielo', '#D5EAFF', 'Hielo', '#D5EAFF'],
+	['Celeste', '#97CBFF', 'Cielo', '#B1DAFF'],
+	['Acero', '#8BA3D7', 'Bruma', '#B9CAEC'],
+	['Arcilla', '#DF7E37', 'Albaricoque', '#F2B495'],
+	['Avellana', '#B85F1D', 'Caramelo', '#E7BC98'],
+	['Rubí', '#D31818', 'Sandía', '#FAA3A4'],
+	['Limón', '#FFF9AE', 'Limón', '#FFF9AE'],
+	['Trigo', '#F0DC99', 'Trigo', '#F0DC99'],
+	['Brote', '#D1F49B', 'Brote', '#D1F49B'],
+	['Oliva', '#BBDB71', 'Pera', '#D9E6A6'],
+	['Coral', '#CC5858', 'Pomelo', '#F7B5AE'],
+	['Rosa', '#CC7695', 'Magnolia', '#ECB5CE'],
+	['Caoba', '#952F04', 'Canela', '#E1ADA0'],
+	['Arena', '#A2886F', 'Arena', '#E8D3B2'],
+	['Girasol', '#FBCD15', 'Polen', '#FFDF89'],
+	['Pizarra', '#4F677D', 'Lluvia', '#ABC4D8'],
+	['Plata', '#D2D2D2', 'Perla', '#E1DEE8'],
+	['Sol', '#FFEF79', 'Sol', '#FFEF9B'],
+	['Grafito', '#939393', 'Lino', '#D3C6C5'],
+	['Oro', '#FAD96E', 'Mantequilla', '#FFF0BF'],
+	['Jade', '#037259', 'Jade claro', '#A4DFCB'],
+	['Laguna', '#329498', 'Laguna', '#A8DCE5'],
+	['Turquesa', '#07D0A9', 'Menta', '#ABF1DC'],
+	['Aguamarina', '#71ECDF', 'Agua', '#C6F8F2'],
+	['Esmeralda', '#55B440', 'Manzana', '#B3E7AC'],
+	['Helecho', '#6D8929', 'Helecho', '#C2DAA3'],
+	['Lima', '#C9DB24', 'Lima suave', '#E6F6A8'],
+	['Salvia', '#95B895', 'Eucalipto', '#BFDCC7'],
+	['Cobalto', '#5176E2', 'Aciano', '#A9C4FC'],
+	['Índigo', '#6063B8', 'Bígaro', '#B9BCF5'],
+	['Lavanda', '#9993FF', 'Lavanda', '#D6D1FF'],
+	['Ciruela', '#603F83', 'Lila', '#D2B7E7'],
+	['Amatista', '#9273DB', 'Glicina', '#C5ADF1'],
+	['Orquídea', '#CC8AE5', 'Orquídea', '#EDC3F4'],
+	['Malva', '#8E448D', 'Malva', '#E0B3D8'],
+	['Frambuesa', '#992245', 'Rosa té', '#F6AEC1'],
+	['Fresa', '#F589AC', 'Fresa', '#FFC3D9'],
+	['Pétalo', '#FEDEEC', 'Pétalo', '#FEDEEC'],
+	['Salmón', '#FF9F85', 'Salmón', '#FACBC0'],
+	['Fuego', '#E74308', 'Papaya', '#FFB79C'],
+	['Granate', '#832E2E', 'Cerezo', '#E9A7B0'],
+	['Carbón', '#64616B', 'Niebla', '#BEBCCF'],
+	['Nieve', '#FFFFF7', 'Nata', '#FFFBDF']
 ];
-const winks = [
-	[12, 1, 2, 8, 13, 14, 6, 7, 8, 9, 15, 11, 12, 14, 15, 16],
-	[0, 11, 2, 17, 18, 19, 20, 8, 9]
+const order = [
+	47, 0, 42, 43, 1, 12, 18, 21, 11, 22, 24, 19, 2, 8, 9, 17, 41, 16, 15, 44, 10, 40, 45, 46, 3, 13, 4, 14, 31, 29, 30,
+	32, 5, 28, 27, 26, 25, 6, 7, 33, 20, 23, 34, 35, 37, 38, 39, 36
 ];
-const rare = [
-	[21, 22],
-	[23, 24]
+const standard = Array.from({ length: 13 }, (_, i) => i);
+const choices = [
+	[standard, standard],
+	[
+		[12, 1, 2, 8, 13, 14, 6, 7, 9, 15, 11, 16],
+		[0, 11, 2, 17, 18, 19, 20, 8, 9]
+	],
+	[
+		[21, 22],
+		[23, 24]
+	],
+	[order, order]
 ];
-const colors = [
-	...base,
-	'#D1F49B',
-	'#BBDB71',
-	'#CC5858',
-	'#CC7695',
-	'#952F04',
-	'#A2886F',
-	'#FBCD15',
-	'#4F677D',
-	'#D2D2D2',
-	'#FFEF79',
-	'#939393',
-	'#FAD96E'
-];
-const names = [
-	'Marfil',
-	'Miel',
-	'Ámbar',
-	'Menta',
-	'Pistacho',
-	'Hielo',
-	'Celeste',
-	'Acero',
-	'Arcilla',
-	'Avellana',
-	'Rubí',
-	'Limón',
-	'Trigo',
-	'Brote',
-	'Oliva',
-	'Coral',
-	'Rosa',
-	'Caoba',
-	'Arena',
-	'Girasol',
-	'Pizarra',
-	'Plata',
-	'Sol',
-	'Grafito',
-	'Oro'
-];
-const standard = base.map((_, i) => i);
-const choices = [[standard, standard], [...winks.map(a => Array.from(new Set(a)))], rare];
+const allMode = choices.length - 1;
+function readColors() {
+	const query = new URLSearchParams(location.search);
+	const pair = ['concha', 'cuerpo'].map(key => query.get(key));
+	if (!pair.every(value => value !== null && /^\d+$/.test(value) && order.includes(Number(value)))) return null;
+	return { shell: Number(pair[0]), body: Number(pair[1]) };
+}
 const presets = [
 	['Clásico', 0, 7, 2],
 	['Celeste', 0, 6, 2],
@@ -78,11 +86,23 @@ const presets = [
 	['Coral', 1, 16, 0],
 	['Bosque', 1, 14, 20],
 	['Plata', 2, 21, 23],
-	['Oro', 2, 22, 24]
+	['Oro', 2, 22, 24],
+	['Eclipse', allMode, 36, 24],
+	['Atolón', allMode, 27, 36],
+	['Sakura', allMode, 41, 42],
+	['Ascuas', allMode, 46, 44],
+	['Marea', allMode, 33, 28],
+	['Bambú', allMode, 25, 31],
+	['Nebulosa', allMode, 35, 40],
+	['Mariposa', allMode, 43, 26],
+	['Cereza', allMode, 40, 1],
+	['Aurora', allMode, 37, 27],
+	['Loto', allMode, 28, 39],
+	['Ocaso', allMode, 2, 34]
 ];
 // Como en ColorOffsetShader: textura original + color del canal – blanco, recortado a RGB.
 function tone(color, mask) {
-	const rgb = colors[color].slice(1).match(/../g);
+	const rgb = color.slice(1).match(/../g);
 	return (
 		'#' +
 		rgb
@@ -95,15 +115,23 @@ function tone(color, mask) {
 			.toUpperCase()
 	);
 }
-function ramp(i, small = false) {
+function ramp(color, small = false) {
 	const [ink, deep, shade, mid, light] = (
 		small ? ['a36a6a', 'd6baba', 'd6baba', 'faf8f8', 'faf8f8'] : ['a36a6a', 'cca9a9', 'e0cbcb', 'f2eaea', 'ffffff']
-	).map(t => tone(i, t));
+	).map(t => tone(color, t));
 	return { ink, deep, shade, mid, light };
 }
+function channel(name, color) {
+	const { mid, shade, ink } = ramp(color, true);
+	return { name, color, ...ramp(color), combat: { mid, shadow: shade, line: ink } };
+}
+const palette = {
+	shell: tones.map(([name, color]) => channel(name, color)),
+	body: tones.map(([, , name, color]) => channel(name, color))
+};
 function cargou({ shell, body }, small = false, stage = 0) {
-	const s = ramp(shell, small),
-		b = ramp(body, small);
+	const s = ramp(palette.shell[shell].color, small),
+		b = ramp(palette.body[body].color, small);
 	const w = small ? 15 : 5,
 		outer = small ? 17 : 10;
 	const grad = (id, r, x, y, radius) =>

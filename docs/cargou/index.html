@@ -281,6 +281,40 @@
 			.enlaces a:hover {
 				color: white;
 			}
+			.colors {
+				display: flex;
+				align-items: end;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 14px;
+			}
+			.colors label {
+				flex: 1;
+				min-width: 124px;
+				color: #ffe1a1;
+			}
+			.colors select {
+				display: block;
+				width: 100%;
+				margin-top: 4px;
+				padding-left: 10px;
+				border-left: 12px solid var(--chip);
+			}
+			.colors button {
+				font-size: 14px;
+			}
+			.colors button:disabled {
+				cursor: default;
+				opacity: 0.7;
+			}
+			@media (max-width: 500px) {
+				.colors select {
+					padding-right: 4px;
+				}
+				.colors button {
+					width: 100%;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -296,8 +330,9 @@
 				<strong id="name">Clásico</strong>
 			</header>
 			<nav class="enlaces" aria-label="Ficha y láminas">
-				<a href="./ficha/index.html">Ficha y colores</a><a href="./laminas/Cargou-13-variantes.png">13 variantes</a
-				><a href="./laminas/Cargou-modular.png">Piezas</a>
+				<a id="toSheet" href="./ficha/index.html">Ficha y colores</a
+				><a href="./combate/Variantes.png">13 variantes pastel</a
+				><a href="./laminas/Cargou-modular.png">Boceto de piezas</a>
 			</nav>
 			<div class="stage">
 				<section>
@@ -316,6 +351,11 @@
 							><button id="volcan" aria-pressed="false">Volcán</button>
 						</div>
 					</div>
+					<div class="colors">
+						<label>Concha<select id="shell"></select></label>
+						<label>Cuerpo pastel<select id="body"></select></label>
+						<button id="restore">Colores de la variante</button>
+					</div>
 					<div class="pv">
 						<div class="choice">
 							<label for="hp">PV máximos de los seis Dinos</label><output id="value" for="hp">150 PV</output>
@@ -323,7 +363,7 @@
 						<input type="range" min="100" max="250" step="5" value="150" id="hp" />
 						<p>
 							El Cargou elegido está en el centro del equipo izquierdo. Puedes pausar el combate para comparar su tamaño
-							y su trazo con los del Sirain rojo.
+							y su trazo con los del Sirain rojo. Al elegir colores se conservan al cambiar de variante.
 						</p>
 					</div>
 				</section>
@@ -358,23 +398,74 @@
 				let running = !matchMedia('(prefers-reduced-motion: reduce)').matches,
 					last = 0;
 				const paint = () => a.scene(map, state);
-				function change(id) {
-					state.id = id;
-					state.t = 0.36;
-					$('name').textContent = Cargou.variants[id].name;
-					Array.from($('choose').children).forEach((b, i) => b.setAttribute('aria-pressed', i === id));
-					$('stamp').getContext('2d').drawImage(a.portrait[id], 0, 0);
-					paint();
-				}
-				Cargou.variants.forEach(({ name }, i) => {
-					const btn = document.createElement('button'),
-						c = a.layer(64, 46),
-						g = c.getContext('2d');
+				const defaults = Cargou.variants.map(v => ({ ...v }));
+				const portraits = a.portrait.slice();
+				let custom = readColors();
+				let revision = 0;
+				function thumbnail(i) {
+					const canvas = $('choose').children[i].firstElementChild;
+					const g = canvas.getContext('2d');
+					g.clearRect(0, 0, canvas.width, canvas.height);
 					g.imageSmoothingQuality = 'high';
 					a.sprite(g, i, 32, 42, 1.52, { time: 0.36 });
-					btn.append(c, name);
+				}
+				function show() {
+					$('stamp').getContext('2d').drawImage(a.portrait[state.id], 0, 0);
+					paint();
+				}
+				async function applyColors() {
+					const i = state.id,
+						token = ++revision;
+					const v = Cargou.variants[i];
+					const { shell, body } = custom ?? { shell: defaults[i].shell, body: defaults[i].foot };
+					Object.assign(v, { shell, foot: body });
+					for (const [key, index] of Object.entries({ shell, body })) {
+						$(key).value = String(index);
+						$(key).style.setProperty('--chip', palette[key][index].color);
+					}
+					$('toSheet').href = './ficha/index.html?concha=' + shell + '&cuerpo=' + body;
+					$('restore').disabled = !custom;
+					thumbnail(i);
+					const portrait = custom ? await a.makePortrait(i) : portraits[i];
+					if (token !== revision) return;
+					a.portrait[i] = portrait;
+					show();
+				}
+				function change(id) {
+					const prev = state.id;
+					if (prev !== id) {
+						Object.assign(Cargou.variants[prev], defaults[prev]);
+						a.portrait[prev] = portraits[prev];
+						thumbnail(prev);
+					}
+					state.id = id;
+					state.t = 0.36;
+					$('name').textContent = defaults[id].name;
+					Array.from($('choose').children).forEach((b, i) => b.setAttribute('aria-pressed', i === id));
+					return (window.colorsReady = applyColors());
+				}
+				for (const key of ['shell', 'body']) {
+					for (const i of order) {
+						const { name, color } = palette[key][i];
+						const opt = new Option(name, i);
+						opt.title = color;
+						$(key).add(opt);
+					}
+					$(key).onchange = () => {
+						custom = { shell: +$('shell').value, body: +$('body').value };
+						window.colorsReady = applyColors();
+					};
+				}
+				$('restore').onclick = () => {
+					custom = null;
+					window.colorsReady = applyColors();
+				};
+				defaults.forEach(({ name }, i) => {
+					const btn = document.createElement('button');
+					btn.append(a.layer(64, 46), name);
 					btn.onclick = () => change(i);
 					$('choose').append(btn);
+					thumbnail(i);
 				});
 				function play(v) {
 					running = v;
@@ -419,7 +510,7 @@
 					}
 					requestAnimationFrame(loop);
 				}
-				change(0);
+				await change(0);
 				play(running);
 				requestAnimationFrame(loop);
 			})();

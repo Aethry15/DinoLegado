@@ -11,26 +11,31 @@ window.Batalla = (async () => {
 		frames = await Promise.all(poses.frames.map(img));
 	await Promise.all(['LAND', 'VOLCAN', 'COLUMN', 'SHADE'].map(async k => (images[k] = await img(refs[k]))));
 	const heads = await img(poses.hud);
-	const classic = await img('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cargou({ shell: 7, body: 2 })));
 	const layer = (w, h) => {
 		const c = document.createElement('canvas');
 		c.width = w;
 		c.height = h;
 		return c;
 	};
-	const portrait = Cargou.variants.map((entry, i) => {
+	async function makePortrait(i) {
 		const c = layer(108, 108),
 			g = c.getContext('2d');
 		g.fillStyle = '#914122';
 		g.fillRect(0, 0, 108, 108);
-		if (!i) g.drawImage(classic, -52, -16, 155, 135);
-		else {
+		if (!i) {
+			const { shell, foot } = Cargou.variants[i];
+			const classic = await img(
+				'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cargou({ shell, body: foot }))
+			);
+			g.drawImage(classic, -52, -16, 155, 135);
+		} else {
 			g.translate(26, 108);
 			g.scale(1.78, 1.78);
 			Cargou.draw(g, i, { time: 0.38, portrait: true });
 		}
 		return c;
-	});
+	}
+	const portrait = await Promise.all(Cargou.variants.map((_, i) => makePortrait(i)));
 	const model = layer(150, 128),
 		pen = model.getContext('2d');
 	const shade = (g, x, y, w, s) => {
@@ -195,5 +200,5 @@ window.Batalla = (async () => {
 			g.drawImage(portrait[(id + 3) % 13], 4.5, 84.5, 34, 34);
 		}
 	}
-	return { scene, layer, sprite, shade, images, portrait, frames, poses };
+	return { scene, layer, sprite, shade, images, portrait, makePortrait, frames, poses };
 })();
