@@ -1189,6 +1189,7 @@ function scene(t, key, progress) {
 	for (const [i, model] of originalModels.entries())
 		if (!pressed(zoom) || i === 3) drawShade(loc[i][0], loc[i][1], model.width, s);
 	drawShade(m.x, m.shadowY, 27, s * m.shadow);
+	trail(m, t);
 	function fighter(i) {
 		const model = originalModels[i],
 			[x, y] = loc[i],

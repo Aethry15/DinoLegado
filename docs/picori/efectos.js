@@ -32,6 +32,18 @@ function aftermath(p, u) {
 		});
 	}
 }
+// El polvo queda detrás del movimiento, también al regresar al puesto.
+function trail(p, t) {
+	if (!p.rush) return;
+	group(p.x, p.shadowY, 0, p.s, () => {
+		g.scale(Math.sign(p.rush), 1);
+		for (let j = 0; j < 4; j++) {
+			const age = (t * 5 + j / 4) % 1;
+			g.globalAlpha = 0.62 * Math.abs(p.rush) * (1 - age);
+			ellipse(-10 - 28 * age, -1 - (3 + j) * age, 1.6 + 2 * age, 1 + age, j % 2 ? '#fff2c5' : '#d49953');
+		}
+	});
+}
 function effects(p, t) {
 	const u = p.impact,
 		tones = activePlumage.tones;

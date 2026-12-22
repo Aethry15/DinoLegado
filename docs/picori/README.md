@@ -27,10 +27,12 @@ La barra de PV conserva el aviso rojo del juego al llegar al 10 % de la vida má
 
 Elige **Secuencia completa** para ver las 20 acciones en 43,2 segundos, o selecciona una acción para estudiarla en bucle. La muerte termina en una postura fija. Pulsa **Repetir** para volver al principio. La barra de tiempo permite revisar el instante del contacto, el retroceso o el aterrizaje. Cada acción simula un ejemplo independiente de daño y de PV.
 
+En **Ataque**, **Golpe fuerte** y **Picotazo**, el Picori corre a ras del suelo hasta el rival y regresa por la misma línea. Las alas y la cola acompañan el impulso. En el picotazo baja la cabeza al golpear. El salto, el vuelo y las esquivas conservan sus propias trayectorias.
+
 | Grupo         | Acciones                                                               |
 | ------------- | ---------------------------------------------------------------------- |
 | Movimiento    | En espera, avance, carrera, salto, vuelo, descenso, caída y aterrizaje |
-| Ataque físico | Ataque, golpe fuerte y ataque en picado                                |
+| Ataque físico | Ataque, golpe fuerte y picotazo                                        |
 | Reacción      | Recibir daño, defensa, esquiva y esquiva especial                      |
 | Magia         | Concentración y lanzamiento                                            |
 | Estados       | Sueño, enfermedad y muerte                                             |

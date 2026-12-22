@@ -5,7 +5,7 @@ const actions = [
 	['attack', 'Ataque', 2.4],
 	['hit', 'Recibir daño', 1.8],
 	['fly', 'Vuelo', 3],
-	['air', 'Ataque en picado', 2.4],
+	['air', 'Picotazo', 2.4],
 	['guard', 'Defensa', 1.8],
 	['dodge', 'Esquiva', 1.8],
 	['big', 'Golpe fuerte', 2.4],
@@ -72,37 +72,61 @@ function motion(t, mx) {
 	};
 }
 
+// Aceleración y frenado breves, con velocidad constante en el tramo central.
+function sprint(t, start, end) {
+	const k = clamp((t - start) / (end - start));
+	const ramp = 0.16;
+	const edge = Math.min(k, 1 - k);
+	const distance = (edge < ramp ? (edge * edge) / (2 * ramp) : edge - ramp / 2) / (1 - ramp);
+	return { distance: k <= 0.5 ? distance : 1 - distance, speed: clamp(edge / ramp) };
+}
+
+// El Picori se impulsa con las alas. La posición del cuerpo respecto al suelo
+// se mantiene al avanzar, golpear y retroceder, incluso con picos de distinto largo.
+function groundRun(p, t, start, stop, back, end) {
+	const out = sprint(t, start, stop);
+	const home = sprint(t, back, end);
+	const pace = out.speed - home.speed;
+	const moving = Math.abs(pace);
+	const low = pulse(t, 0, 0.11, end, end + 0.2);
+	p.y += (p.shadowY - 17 * p.s - p.y) * low;
+	p.angle = p.angle * (1 - low) + 0.12 * pace;
+	p.wing += (flapAt(t * 4 + 0.4) - p.wing) * moving;
+	p.fold = 0.22 * moving;
+	p.d = 0.88 * out.speed;
+	p.tailDrop = 0.23 * pace;
+	p.rush = pace;
+	return out.distance - home.distance;
+}
+
 // Se ancla el contacto a la punta del pico, incluso con el pico corto o el largo.
 function peck(p, t, key, bill) {
 	const heavy = key === 'big',
-		dive = key === 'air',
+		peckDown = key === 'air',
 		u = t - 1.2;
-	const forward = pulse(t, 0.42, 1.095, 1.48, 2.14);
-	const windup = pulse(t, 0.11, 0.4, 0.4, 0.75);
+	const forward = groundRun(p, t, 0.52, 1.05, 1.48, 2.08);
+	const windup = pulse(t, 0.11, 0.45, 0.52, 0.73);
 	const thrust = pulse(u, -0.125, 0, 0.035, 0.255);
-	const air = dive ? pulse(t, 0.13, 0.69, 0.77, 1.2) : 0;
-	const lift = 10 * sin(pi * forward) + air * 65;
 	const reach = [0, 21.9, 21.9, 18.3, 22.5, 15.3, 20.5][bill];
-	const depth = [0, 9.8, 9.8, 10.6, 14, 7.6, 3.4][bill];
+	const tipY = [0, 5.4, 5.4, 6.2, 9.6, 3.2, -1][bill];
 	const fi = Math.floor(u * 40 + 0.00001) + 5;
 	p.attacking = fi >= 0 && fi < strike.length;
 	p.x += (p.hitX - reach * p.s - p.x) * forward - (heavy ? 22 : 10) * windup;
-	p.y += (p.hitY - depth * p.s - p.y) * forward - lift;
-	p.angle += 0.13 * sin(pi * forward) - 0.2 * windup + (dive ? 0.47 * pulse(t, 0.67, 0.97, 1.06, 1.2) : 0);
-	p.d = forward * (1 - 0.4 * thrust);
-	p.shadow = 1 - lift / 125;
+	p.hitY = p.y + tipY * p.s;
+	p.angle -= 0.2 * windup;
+	p.d = Math.max(p.d, forward * (1 - 0.4 * thrust));
 	p.tilt = -0.25 * windup + 0.07 * thrust;
+	if (peckDown) p.tilt -= 0.48 * pulse(t, 0.89, 1.08, 1.12, 1.2);
 	p.nod = (heavy ? 14 : 7) * thrust;
-	p.fold = 0.46 * windup;
+	p.fold += 0.46 * windup;
 	p.blink = false;
 	if (p.attacking) {
 		p.wing = strike[fi];
 		p.angle = (strikeY[fi] + 9) * 0.024;
-		p.y += (strikeY[fi] + 9) * 0.35 * p.s;
 		p.x += (2.55 - strikeX[fi]) * 0.5 * p.s;
 	}
 	p.impact = u;
-	p.power = heavy ? 32 : dive ? 24 : 18;
+	p.power = heavy ? 32 : peckDown ? 24 : 18;
 	if (u >= 0) {
 		p.dealt = p.power;
 		p.enemyPush = (heavy ? 19 : 10) * pulse(u, 0, 0.1, 0.11, 0.44);
@@ -110,17 +134,20 @@ function peck(p, t, key, bill) {
 }
 
 function travel(p, t, key) {
-	const run = key === 'run',
-		glide = key === 'fly';
-	const duration = glide ? 3 : run ? 1.8 : 2.4;
+	if (key === 'run') {
+		p.x += 84 * groundRun(p, t, 0.2, 0.84, 0.96, 1.6);
+		return;
+	}
+	const glide = key === 'fly';
+	const duration = glide ? 3 : 2.4;
 	const phase = t / duration;
 	const step = sin(pi * phase) ** 2;
 	const velocity = sin(tau * phase);
-	p.x += (glide ? 53 : run ? 84 : 39) * step;
-	p.angle += velocity * (run ? 0.26 : 0.11);
-	p.d = (run ? 0.89 : 0.42) * Math.max(0, velocity);
+	p.x += (glide ? 53 : 39) * step;
+	p.angle += velocity * 0.11;
+	p.d = 0.42 * Math.max(0, velocity);
 	p.tilt = -0.08 * velocity;
-	p.wing = flapAt((t * 5) / 3 + 0.4 + (glide ? 3 : run ? 2 : 1) * phase);
+	p.wing = flapAt((t * 5) / 3 + 0.4 + (glide ? 3 : 1) * phase);
 	p.tailDrop = velocity * 0.25;
 	if (glide) {
 		const high = pulse(t, 0.12, 0.98, 2.02, 2.89);
@@ -129,8 +156,8 @@ function travel(p, t, key) {
 		p.x += 13 * sin(phase * 2 * tau) * high;
 		p.tilt += 0.23 * high;
 	} else {
-		p.y += step * (run ? -6 : 4) + 1.8 * sin((run ? 6 : 4) * tau * phase) * step;
-		p.fold = (run ? 0.33 : 0.14) * step;
+		p.y += step * 4 + 1.8 * sin(4 * tau * phase) * step;
+		p.fold = 0.14 * step;
 	}
 }
 function drop(p, t, key) {
