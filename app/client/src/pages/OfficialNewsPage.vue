@@ -79,7 +79,10 @@
 				<template v-for="(block, index) in structuredContent.get(article.id)" :key="index">
 					<h3 v-if="block.kind === 'heading'" class="official-news__subheading">{{ block.text }}</h3>
 					<ul v-else-if="block.kind === 'list'" class="official-news__content-list">
-						<li v-for="(item, itemIndex) in block.items" :key="itemIndex">{{ item }}</li>
+						<li v-for="(item, itemIndex) in block.items" :key="itemIndex" :class="{ 'official-news__epic': item.epic }">
+							<FirstChampionshipIcon v-if="item.epic" :name="item.epic" aria-hidden="true" />
+							<span>{{ item.text }}</span>
+						</li>
 					</ul>
 					<p v-else class="official-news__body">{{ block.text }}</p>
 				</template>
@@ -136,6 +139,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import founderGem from '../assets/epicRewards/collec_founder_gem.webp';
+import FirstChampionshipIcon from '../components/clan/FirstChampionshipIcon.vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import GameNewsEditor from '../components/news/GameNewsEditor.vue';
 import clanChampionship from '../assets/news/clan_championship.webp';
@@ -184,9 +188,22 @@ let request = 0;
 let pendingPage: Promise<void> | undefined;
 
 const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }));
-const structuredContent = computed(
-	() => new Map(articles.value.map(article => [article.id, parseOfficialNewsContent(article.content)]))
-);
+// Keep the article readable as plain text. Only the four first-edition rewards have artwork.
+const championshipIcons = ['ch1x3a', 'ch1x1a', 'ch1x1b', 'ch1x2b'];
+function newsBlocks(article: OfficialNewsItem) {
+	return parseOfficialNewsContent(article.content).map(block => {
+		if (block.kind !== 'list') return block;
+		const items = block.items.map(text => ({
+			text,
+			epic:
+				article.thumbnail === 'clan-championship'
+					? championshipIcons.find(name => text.endsWith(' · ' + t('rewards.name.' + name)))
+					: undefined
+		}));
+		return { ...block, items };
+	});
+}
+const structuredContent = computed(() => new Map(articles.value.map(article => [article.id, newsBlocks(article)])));
 
 function load(nextPage: number) {
 	pendingPage = fetchPage(nextPage);
@@ -508,6 +525,18 @@ watch(
 .official-news__content-list {
 	margin: 0.1rem 0 0;
 	padding-inline-start: 1.25rem;
+}
+.official-news__epic {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr);
+	align-items: center;
+	gap: 0.6rem;
+	margin-inline-start: -1.25rem;
+	padding: 0.3rem 0.55rem;
+	border: 1px solid var(--news-border);
+	border-radius: 4px;
+	background: var(--news-recess);
+	overflow-wrap: anywhere;
 }
 .official-news__content-list li + li {
 	margin-top: 0.12rem;
