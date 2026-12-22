@@ -2,7 +2,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState } from '../../../prisma/index.js';
 
-/** Un Dino en la mina no puede hacer nada más hasta que acaba su jornada. */
+/** Un Dino en la mina no puede hacer nada más hasta que sale de ella. */
 export function assertNotMining(states: readonly (string | null | undefined)[]) {
 	if (states.some(state => state === DinozState.mining)) {
 		throw new ExpectedError('mine.dinozMining', { statusCode: 409 });

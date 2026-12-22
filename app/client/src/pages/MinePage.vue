@@ -6,6 +6,22 @@
 			<img class="place" :src="getImgURL('place', 'corail')" alt="" />
 			<p class="intro">{{ $t('mine.intro') }}</p>
 
+			<div v-if="loot" class="report">
+				<p class="report-title">{{ $t(loot.title, { shifts: loot.shifts }) }}</p>
+				<p class="gold">
+					{{ $n(loot.gold) }}
+					<img :src="getImgURL('icons', 'small_gold')" alt="" />
+				</p>
+				<ul v-if="loot.ingredients.length > 0">
+					<li v-for="ingredient in loot.ingredients" :key="ingredient.ingredientId">
+						<img :src="getImgURL('ingredients', ingredientName(ingredient.ingredientId))" alt="" />
+						{{ ingredient.quantity }} × {{ $t(`ingredients.name.${ingredientName(ingredient.ingredientId)}`) }}
+					</li>
+				</ul>
+				<p v-else>{{ $t('mine.report.noIngredients') }}</p>
+				<p v-if="loot.lost > 0" class="lost">{{ $t('mine.report.lost', { count: loot.lost }) }}</p>
+			</div>
+
 			<Loading v-if="!view" />
 			<template v-else-if="view.mining && view.mine">
 				<DZDisclaimer
@@ -13,18 +29,10 @@
 					content="mine.shift.endsIn"
 					:params="{ zone: $t(`mine.zone.${view.mine.zone}`), time: countdown }"
 				/>
-				<template v-if="view.mine.leaving">
-					<DZDisclaimer help content="mine.shift.leavingNotice" />
-					<button type="button" class="mine-button" :disabled="busy" @click="setLeaving(false)">
-						{{ $t('mine.shift.stay') }}
-					</button>
-				</template>
-				<template v-else>
-					<p class="line">{{ $t('mine.shift.continues') }}</p>
-					<button type="button" class="mine-button" :disabled="busy" @click="setLeaving(true)">
-						{{ $t('mine.shift.leave') }}
-					</button>
-				</template>
+				<p class="line">{{ $t('mine.shift.continues') }}</p>
+				<button type="button" class="mine-button" :disabled="busy" @click="leave()">
+					{{ $t('mine.shift.leave') }}
+				</button>
 			</template>
 			<template v-else>
 				<p class="line">
@@ -63,22 +71,6 @@
 					</button>
 				</div>
 			</template>
-
-			<div v-if="loot" class="report">
-				<p class="report-title">{{ $t(loot.title, { shifts: loot.shifts }) }}</p>
-				<p class="gold">
-					{{ $n(loot.gold) }}
-					<img :src="getImgURL('icons', 'small_gold')" alt="" />
-				</p>
-				<ul v-if="loot.ingredients.length > 0">
-					<li v-for="ingredient in loot.ingredients" :key="ingredient.ingredientId">
-						<img :src="getImgURL('ingredients', ingredientName(ingredient.ingredientId))" alt="" />
-						{{ ingredient.quantity }} × {{ $t(`ingredients.name.${ingredientName(ingredient.ingredientId)}`) }}
-					</li>
-				</ul>
-				<p v-else>{{ $t('mine.report.noIngredients') }}</p>
-				<p v-if="loot.lost > 0" class="lost">{{ $t('mine.report.lost', { count: loot.lost }) }}</p>
-			</div>
 
 			<button type="button" class="back" @click="$router.push({ name: 'DinozPage', params: { id: dinozId } })">
 				{{ $t('mine.back') }}
@@ -151,7 +143,7 @@ export default defineComponent({
 				};
 			}
 			const report = mine.lastReport as MineShiftReport | null | undefined;
-			return report && report.shifts > 0 ? { ...report, title: 'mine.report.title' } : null;
+			return report ? { ...report, title: 'mine.report.title' } : null;
 		},
 		skillRows(): { key: string; icon: string; name: string; owned: boolean }[] {
 			const owned = new Set(this.view?.gatherTypes ?? []);
@@ -215,8 +207,16 @@ export default defineComponent({
 			if (!accepted) return;
 			await this.run(() => MineService.startMine(this.dinozId, zone));
 		},
-		async setLeaving(leaving: boolean) {
-			await this.run(() => MineService.setLeaving(this.dinozId, leaving));
+		async leave() {
+			const accepted = await this.$confirm({
+				message: this.$t('mine.shift.confirmLeave'),
+				acceptLabel: this.$t('popup.accept'),
+				rejectLabel: this.$t('popup.reject'),
+				icon: 'pi pi-exclamation-triangle'
+			});
+			if (!accepted) return;
+			await this.run(() => MineService.leaveMine(this.dinozId));
+			void this.$refreshGold?.();
 		},
 		async run(call: () => Promise<MineView>) {
 			this.busy = true;

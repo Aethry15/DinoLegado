@@ -5085,12 +5085,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 702,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 701,
       "fx": 4,
       "hp": 3,
@@ -5257,12 +5259,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 702,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 701,
       "fx": 4,
       "hp": 3,
@@ -5388,12 +5392,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 701,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 702,
       "fx": 4,
       "hp": 3,
@@ -5509,12 +5515,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 702,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 701,
       "fx": 4,
       "hp": 3,
@@ -5630,6 +5638,7 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 701,
       "fx": 4,
       "hp": 3,
@@ -5646,6 +5655,7 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -1,
       "fid": 702,
       "fx": 4,
       "hp": 3,
@@ -5874,12 +5884,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 701,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 702,
       "fx": 4,
       "hp": 3,
@@ -6037,12 +6049,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 702,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 701,
       "fx": 4,
       "hp": 3,
@@ -6209,12 +6223,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 702,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 701,
       "fx": 4,
       "hp": 3,
@@ -6340,12 +6356,14 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 701,
       "fx": 4,
       "hp": 3,
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 702,
       "fx": 4,
       "hp": 3,
@@ -6461,6 +6479,7 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 702,
       "fx": 4,
       "hp": 3,
@@ -6477,6 +6496,7 @@ exports[`fight calculation characterization: mantooze-heal-and-last-breath-oppor
     },
     {
       "action": "looseHp",
+      "by": -2,
       "fid": 701,
       "fx": 4,
       "hp": 3,

@@ -359,7 +359,7 @@
 		},
 		"mineShift": {
 			"saved": "{name} terminó {shifts} jornada(s) en la mina ({zone}). Lleva guardado: {loot}.",
-			"paid": "{name} salió de la mina ({zone}) tras {shifts} jornada(s) y cobró: {loot}.",
+			"paid": "{name} salió de la mina ({zone}) y cobró: {loot}.",
 			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
 		}
 	},
@@ -701,7 +701,12 @@
 				"donation": "Donaciones",
 				"stats": "Estadísticas",
 				"event": "Puntos del evento",
-				"piglous": "Piglous"
+				"piglous": "Piglous",
+				"championship": "Campeonato"
+			},
+			"championship": {
+				"dealt": "Daño hecho en el campeonato",
+				"lost": "PV perdidos en el campeonato"
 			},
 			"edit": {
 				"disclaimer": "Esta página le permite modificar los derechos del jugador <a style=\"color: #ffee92; cursor: pointer;\">{name}</a> en el Clan.",
@@ -1676,7 +1681,7 @@
 		"caushUnionStopped": "Tu Dino ha salido de las filas.",
 		"caushDoorEntered": "Tu Dino ha cruzado la puerta. ¿Qué misterios encontrará?...",
 		"mine": {
-			"dinozMining": "Tu Dino está trabajando en la mina y no puede hacer nada más hasta que acabe la jornada.",
+			"dinozMining": "Tu Dino está trabajando en la mina y no puede hacer nada más hasta que lo saques.",
 			"notMining": "Tu Dino no está en la mina.",
 			"unknownZone": "Esa zona no existe.",
 			"blocked": {
@@ -1686,7 +1691,7 @@
 				"busy": "Tu Dino está ocupado.",
 				"group": "Tu Dino tiene que ir solo, sin grupo.",
 				"actions": "Tu Dino necesita las 3 acciones del día sin usar.",
-				"cooldown": "Tu Dino acaba de salir de la mina: podrá volver a entrar mañana."
+				"cooldown": "Tu Dino ya salió de la mina hoy: podrá volver a entrar a partir de las 00:00."
 			},
 			"locked": {
 				"level": "Tu Dino no tiene el nivel necesario para esa zona.",
@@ -1838,6 +1843,7 @@
 			"following": "Este Dino sigue a su líder de grupo.",
 			"gather": "Este Dino puede recolectar en este lugar.",
 			"rest": "Este Dino está descansando.",
+			"working": "Este Dino está trabajando en la mina.",
 			"resting": "Tu Dino está actualmente descansando. Recuperará {hp} :pv: en {min} minutos.",
 			"remainingActions": "Tu Dino aún puede realizar acciones gratuitas.",
 			"follow": "El líder del grupo es {leader}.",
@@ -2264,7 +2270,12 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Intangibilidad",
 			"HealGroup": "Curación de grupo",
-			"Grizou": ""
+			"Grizou": "",
+			"AllForOne": "Todos juntos",
+			"DemyomAttack": "Ataque Psiónico",
+			"DemyomHeal": "",
+			"FrukopterFlight": "Vuelo",
+			"VegetoxDefender": "Brote"
 		},
 		"description": {
 			"GriffesEnflammees": "Aumenta la fuerza de todos los **asaltos** de Fuego en 7",
@@ -13180,7 +13191,7 @@
 	},
 	"mine": {
 		"title": "Minas de Coral",
-		"intro": "Desde aquí puedes mandar a tu Dino a recolectar a otra zona del mapa. Trabaja solo durante jornadas de 24 horas: cada jornada gasta las acciones del día y da oro e ingredientes, pero no experiencia. Lo recolectado se guarda en la mina y se cobra todo junto cuando lo retiras. Mientras trabaja no puede hacer nada más, y no se le puede sacar antes de que acabe la jornada.",
+		"intro": "Desde aquí puedes mandar a tu Dino a recolectar a otra zona del mapa. Trabaja solo durante jornadas de 24 horas: cada jornada gasta las acciones del día y da oro e ingredientes, pero no experiencia. Lo recolectado se guarda en la mina y se cobra todo junto cuando lo retiras. Mientras trabaja no puede hacer nada más. Puedes sacarlo cuando quieras con lo recolectado hasta ese momento, pero no volverá a entrar hasta las 00:00.",
 		"rules": "Cada jornada dura {hours} horas, gasta {actions} acciones del día y da un botín de {gold} monedas, más lo que recolecte en cada acción.",
 		"skills": {
 			"title": "Habilidades de recolección (necesita al menos una):",
@@ -13195,13 +13206,12 @@
 			"nimbao": "Las dos búsquedas de Nimbao terminadas",
 			"caush": "La búsqueda de Caushemesh terminada"
 		},
-		"confirm": "¿Mandar a tu Dino a recolectar a {zone}? Trabajará {hours} horas, gastará sus {actions} acciones del día y no podrás sacarlo antes de que acabe la jornada.",
+		"confirm": "¿Mandar a tu Dino a recolectar a {zone}? Trabajará {hours} horas, gastará sus {actions} acciones del día y no podrá hacer nada más mientras esté dentro.",
 		"shift": {
 			"endsIn": "Tu Dino recolecta en {zone}. La jornada termina en {time}.",
 			"continues": "Al acabar cada jornada, lo recolectado se guarda en la mina y empieza otra, que gasta las acciones de ese día. Lo cobrarás todo junto cuando lo retires.",
 			"leave": "Salir de la mina",
-			"leavingNotice": "Tu Dino saldrá de la mina al acabar esta jornada y cobrarás todo lo guardado.",
-			"stay": "Seguir en la mina"
+			"confirmLeave": "Tu Dino saldrá ahora de la mina y cobrarás lo recolectado hasta este momento. No podrá volver a entrar hasta las 00:00."
 		},
 		"back": "Volver a la ficha",
 		"blocked": {
@@ -13211,7 +13221,7 @@
 			"busy": "Tu Dino está ocupado.",
 			"group": "Tu Dino tiene que ir solo, sin grupo.",
 			"actions": "Tu Dino necesita las 3 acciones del día sin usar.",
-			"cooldown": "Tu Dino acaba de salir de la mina: podrá volver a entrar mañana."
+			"cooldown": "Tu Dino ya salió de la mina hoy: podrá volver a entrar a partir de las 00:00."
 		},
 		"zone": {
 			"dinoland": "Dinoland",
@@ -13231,7 +13241,7 @@
 			"title": "Guardado en la mina: {shifts} jornada(s)"
 		},
 		"report": {
-			"title": "Cobrado al salir: {shifts} jornada(s)",
+			"title": "Cobrado al salir",
 			"noIngredients": "No encontró ingredientes.",
 			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
 		}

@@ -62,7 +62,7 @@ async function createMiner(
 
 type Miner = Awaited<ReturnType<typeof createMiner>>;
 
-function call(miner: Miner, method: 'GET' | 'POST' | 'PUT', path = '', payload?: object) {
+function call(miner: Miner, method: 'GET' | 'POST', path = '', payload?: object) {
 	return server.inject({
 		method,
 		url: `/api/mine/${miner.dinoz.id}${path}`,
@@ -199,14 +199,72 @@ describe('Mina — mientras trabaja', () => {
 		expect(dinoz.state).toBe(DinozState.mining);
 	});
 
-	it('no se puede retirar antes de tiempo: sale al acabar la jornada', async () => {
-		const miner = await createMiner();
+	it('se retira en el momento, con el oro del tiempo trabajado y una recolección cada 8 horas', async () => {
+		const miner = await createMiner({
+			skills: [Skill.APPRENTI_PECHEUR, Skill.PECHEUR_CONFIRME, Skill.MAITRE_PECHEUR]
+		});
 		await call(miner, 'POST', '/start', { zone: 'iles' });
-		const response = await call(miner, 'PUT', '/leave', { leaving: true });
+		const goldBefore = await gold(miner.user.id);
+		// Lleva una jornada completa y 18 de las 24 horas de la siguiente.
+		await endShiftAgo(miner.dinoz.id, MINE_SHIFT_MS * 0.75);
+		const response = await call(miner, 'POST', '/leave');
 		expect(response.statusCode).toBe(200);
 		const view = response.json() as MineView;
-		expect(view.mining).toBe(true);
-		expect(view.mine?.leaving).toBe(true);
+		expect(view.mining).toBe(false);
+		expect(view.blocks).toContain('cooldown');
+		const report = view.mine?.lastReport as MineShiftReport;
+		expect(report).toMatchObject({ paid: true, shifts: 1 });
+		expect(report.gold).toBeGreaterThanOrEqual(MINE_GOLD_PER_SHIFT * 1.75);
+		expect((await gold(miner.user.id)) - goldBefore).toBe(report.gold);
+		expect(await ingredientTotal(miner.user.id)).toBe(
+			report.ingredients.reduce((sum, entry) => sum + entry.quantity, 0)
+		);
+		const dinoz = await prisma.dinoz.findUniqueOrThrow({ where: { id: miner.dinoz.id } });
+		expect(dinoz.state).toBeNull();
+		expect(dinoz.stateTimer).toBeNull();
+	});
+
+	it('al salir recién entrado no cobra nada ni recupera las acciones de hoy, y no se puede salir dos veces', async () => {
+		const miner = await createMiner();
+		await prisma.user.update({ where: { id: miner.user.id }, data: { lastLogin: new Date() } });
+		await call(miner, 'POST', '/start', { zone: 'iles' });
+		const goldBefore = await gold(miner.user.id);
+		const [first, second] = await Promise.all([call(miner, 'POST', '/leave'), call(miner, 'POST', '/leave')]);
+		expect([first.statusCode, second.statusCode].sort()).toEqual([200, 409]);
+		expect(await gold(miner.user.id)).toBe(goldBefore);
+		expect(await ingredientTotal(miner.user.id)).toBe(0);
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: miner.dinoz.id } })).remaining).toBe(0);
+		expect((await call(miner, 'POST', '/leave')).json()).toMatchObject({ code: 'mine.notMining' });
+	});
+
+	it('al salir de una jornada empezada otro día recibe las acciones de hoy, pero no vuelve a la mina', async () => {
+		const miner = await createMiner();
+		await prisma.user.update({ where: { id: miner.user.id }, data: { lastLogin: new Date() } });
+		await call(miner, 'POST', '/start', { zone: 'iles' });
+		await endShiftAgo(miner.dinoz.id, -1000);
+		await call(miner, 'POST', '/leave');
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: miner.dinoz.id } })).remaining).toBe(3);
+		expect((await call(miner, 'POST', '/start', { zone: 'iles' })).json()).toMatchObject({
+			code: 'mine.blocked.cooldown'
+		});
+		// Al cambiar el día, ya puede.
+		await prisma.dinozMine.update({
+			where: { dinozId: miner.dinoz.id },
+			data: { endedAt: new Date(new Date().setHours(0, 0, 0, 0) - 1) }
+		});
+		expect((await call(miner, 'POST', '/start', { zone: 'iles' })).statusCode).toBe(200);
+	});
+
+	it('nadie saca al Dino de otro jugador', async () => {
+		const miner = await createMiner();
+		const other = await createMiner();
+		await call(miner, 'POST', '/start', { zone: 'iles' });
+		const response = await server.inject({
+			method: 'POST',
+			url: `/api/mine/${miner.dinoz.id}/leave`,
+			headers: { cookie: other.cookie }
+		});
+		expect(response.statusCode).toBe(404);
 		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: miner.dinoz.id } })).state).toBe(DinozState.mining);
 	});
 });
@@ -256,7 +314,7 @@ describe('Mina — jornadas y cobro al salir', () => {
 		expect(next).toBeLessThanOrEqual(Date.now() + MINE_SHIFT_MS);
 	});
 
-	it('al retirarlo sale al acabar la jornada y cobra todo lo guardado de la estancia', async () => {
+	it('al retirarlo cobra todo lo guardado de la estancia y lo de la jornada en curso', async () => {
 		const miner = await createMiner({
 			skills: [Skill.APPRENTI_PECHEUR, Skill.PECHEUR_CONFIRME, Skill.MAITRE_PECHEUR]
 		});
@@ -266,9 +324,8 @@ describe('Mina — jornadas y cobro al salir', () => {
 		const saved = ((await call(miner, 'GET')).json() as MineView).mine!;
 		expect(saved.shifts).toBe(3);
 
-		await call(miner, 'PUT', '/leave', { leaving: true });
 		await endShiftAgo(miner.dinoz.id, 60_000);
-		const view = (await call(miner, 'GET')).json() as MineView;
+		const view = (await call(miner, 'POST', '/leave')).json() as MineView;
 		expect(view.mining).toBe(false);
 		const report = view.mine?.lastReport as MineShiftReport;
 		expect(report).toMatchObject({ paid: true, shifts: 4, lost: 0 });
@@ -297,10 +354,10 @@ describe('Mina — jornadas y cobro al salir', () => {
 		);
 	});
 
-	it('al salir queda cansado y no vuelve a entrar hasta el día siguiente', async () => {
+	it('un Dino retirado con las reglas de antes sale al acabar la jornada y no vuelve a entrar ese día', async () => {
 		const miner = await createMiner();
 		await call(miner, 'POST', '/start', { zone: 'iles' });
-		await call(miner, 'PUT', '/leave', { leaving: true });
+		await prisma.dinozMine.update({ where: { dinozId: miner.dinoz.id }, data: { leaving: true } });
 		await endShiftAgo(miner.dinoz.id, 60_000);
 
 		const view = (await call(miner, 'GET')).json() as MineView;
@@ -333,9 +390,8 @@ describe('Mina — jornadas y cobro al salir', () => {
 		await endShiftAgo(miner.dinoz.id, 3 * MINE_SHIFT_MS + 60_000);
 		const saved = ((await call(miner, 'GET')).json() as MineView).mine!;
 		const savedCount = minePendingIngredients(saved.pendingIngredients).reduce((sum, entry) => sum + entry.quantity, 0);
-		await call(miner, 'PUT', '/leave', { leaving: true });
 		await endShiftAgo(miner.dinoz.id, 60_000);
-		const report = ((await call(miner, 'GET')).json() as MineView).mine?.lastReport as MineShiftReport;
+		const report = ((await call(miner, 'POST', '/leave')).json() as MineView).mine?.lastReport as MineShiftReport;
 		expect(report.ingredients).toEqual([]);
 		expect(report.lost).toBeGreaterThanOrEqual(savedCount);
 		const held = await prisma.userIngredients.findMany({ where: { userId: miner.user.id } });
@@ -348,7 +404,7 @@ describe('Mina — jornadas y cobro al salir', () => {
 	it('dos lecturas a la vez cuentan la jornada una sola vez', async () => {
 		const miner = await createMiner();
 		await call(miner, 'POST', '/start', { zone: 'iles' });
-		await call(miner, 'PUT', '/leave', { leaving: true });
+		await prisma.dinozMine.update({ where: { dinozId: miner.dinoz.id }, data: { leaving: true } });
 		const goldBefore = await gold(miner.user.id);
 		await endShiftAgo(miner.dinoz.id, 60_000);
 		const reports = await Promise.all([

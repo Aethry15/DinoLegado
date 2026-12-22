@@ -53,6 +53,7 @@ import {
 	clanBattleParamsSchema,
 	createClanBattleSchema
 } from '../Schema/clanBattle.schema.js';
+import { clanBattleDamage } from './clanBattleDamage.js';
 
 export const CLAN_BATTLE_JOB_KEY = 'clan-battle-count';
 
@@ -687,6 +688,7 @@ export async function moveClanBattle(req: FastifyRequest, reply: FastifyReply) {
 		const attackerWon = fight.outcome === FightOutcome.AttackerWin;
 
 		const dead = new Set<number>();
+		const dealt = clanBattleDamage(fight.steps, fight.fighters);
 		const losses: ClanBattleLoss[] = [];
 		for (const fighter of [...fight.attackers, ...fight.defenders]) {
 			const dinoz = fighters.find(candidate => candidate.id === fighter.dinozId);
@@ -708,7 +710,8 @@ export async function moveClanBattle(req: FastifyRequest, reply: FastifyReply) {
 					x: row.x,
 					y: row.y,
 					lost: Math.min(fighter.hpLost, dinoz.life),
-					dead: dinoz.life - fighter.hpLost <= 0
+					dead: dinoz.life - fighter.hpLost <= 0,
+					dealt: dealt.get(dinoz.id) ?? 0
 				});
 			}
 			if (fighter.hpLost > 0) {

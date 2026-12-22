@@ -163,6 +163,15 @@
 							}"
 							alt="gather"
 						/>
+						<img
+							v-if="dinoz.state === DINOZ_STATE.mining"
+							:src="getImgURL('icons', 'small_mine')"
+							v-tippy="{
+								content: formatContent($t('dinoz.hud.working')),
+								theme: 'small'
+							}"
+							alt="mine"
+						/>
 						<svg
 							v-if="dinoz.actions.some(a => a.name === Action.STOP_REST)"
 							v-tippy="{

@@ -332,6 +332,8 @@ export interface ClanBattleCandidate {
 export interface ClanBattleLoss extends ClanBattleUnit {
 	lost: number;
 	dead: boolean;
+	/** Damage it dealt in the fight. Missing in the fights recorded before it was kept. */
+	dealt?: number;
 }
 
 export interface ClanBattleFightView {

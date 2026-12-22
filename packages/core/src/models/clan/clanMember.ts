@@ -28,6 +28,11 @@ export interface ClanMember {
 	 * the player had the game open in the last few minutes.
 	 */
 	online?: boolean;
+	/**
+	 * Damage dealt and life lost by the player's Dinoz in the current championship. Only sent with the
+	 * members list, to the clan's own members, while a championship it takes part in is running.
+	 */
+	championship?: { dealt: number; lost: number };
 	clan?: any;
 	user?: any;
 }

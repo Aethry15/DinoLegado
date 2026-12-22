@@ -7,6 +7,7 @@ import {
 	MINE_SHIFT_MS,
 	mineGatherTypes,
 	minePendingIngredients,
+	mineShiftPart,
 	MineShiftReport,
 	MineSpot,
 	mineSpots,
@@ -131,12 +132,16 @@ async function grantMineLoot(tx: Tx, player: MinePlayer, gold: number, gained: M
 
 /**
  * Cierra las jornadas de la mina ya terminadas. Cada jornada da su botín de oro y una recolección por cada
- * acción del día, que se guardan en la mina. Si el jugador no lo retiró, la jornada siguiente empieza sola
- * al acabar la anterior; si lo retiró, el Dino sale al acabar la jornada en curso, cobra todo lo guardado y
- * queda cansado: no vuelve a tener acciones hasta el día siguiente. La fila se bloquea para que dos lecturas
- * a la vez no cuenten dos veces la misma jornada.
+ * acción del día, que se guardan en la mina, y la siguiente empieza sola al acabar la anterior. Con `leave`,
+ * el Dino sale ahora: suma lo que lleve de la jornada en curso y cobra todo lo guardado. La fila se bloquea
+ * para que dos lecturas a la vez no cuenten dos veces la misma jornada.
  */
-export async function settleMine(tx: Tx, dinozId: number, now = new Date()): Promise<MineShiftReport | null> {
+export async function settleMine(
+	tx: Tx,
+	dinozId: number,
+	now = new Date(),
+	leave = false
+): Promise<MineShiftReport | null> {
 	const locked = await tx.$queryRaw<{ dinozId: number }[]>`
 		SELECT "dinozId" FROM "dinoz_mine" WHERE "dinozId" = ${dinozId} FOR UPDATE`;
 	if (locked.length === 0) return null;
@@ -153,7 +158,8 @@ export async function settleMine(tx: Tx, dinozId: number, now = new Date()): Pro
 		}
 	});
 	const userId = mine?.dinoz.userId;
-	if (!mine || !userId || mine.dinoz.state !== DinozState.mining || mine.shiftEndsAt > now) return null;
+	if (!mine || !userId || mine.dinoz.state !== DinozState.mining) return null;
+	if (mine.shiftEndsAt > now && !leave) return null;
 	const player = await loadMinePlayer(tx, userId, dinozId);
 	const dinoz = player?.dinoz[0];
 	if (!player || !dinoz) return null;
@@ -167,18 +173,22 @@ export async function settleMine(tx: Tx, dinozId: number, now = new Date()): Pro
 	const gained = new Map<number, number>(
 		minePendingIngredients(mine.pendingIngredients).map(entry => [entry.ingredientId, entry.quantity])
 	);
-	// Si la zona ya no existe, el Dino sale y cobra lo que tenía guardado.
-	let ended = !zone;
-	while (zone && shiftEndsAt <= now && shifts < MINE_MAX_SHIFTS_PER_SETTLEMENT) {
-		shifts += 1;
-		gold += MINE_GOLD_PER_SHIFT;
-		for (let action = 0; action < MINE_ACTIONS_PER_SHIFT; action += 1) {
+	const work = (actions: number) => {
+		for (let action = 0; action < actions; action += 1) {
 			const loot = rollMineAction(player, dinozId, spots);
 			gold += loot.gold;
 			for (const ingredientId of loot.ingredients) {
 				gained.set(ingredientId, (gained.get(ingredientId) ?? 0) + 1);
 			}
 		}
+	};
+	// Si la zona ya no existe, el Dino sale y cobra lo que tenía guardado.
+	let ended = !zone;
+	while (zone && shiftEndsAt <= now && shifts < MINE_MAX_SHIFTS_PER_SETTLEMENT) {
+		shifts += 1;
+		gold += MINE_GOLD_PER_SHIFT;
+		work(MINE_ACTIONS_PER_SHIFT);
+		// Retirados antes de poder salir en cualquier momento: salen al acabar esta jornada.
 		if (mine.leaving) {
 			ended = true;
 			break;
@@ -189,6 +199,12 @@ export async function settleMine(tx: Tx, dinozId: number, now = new Date()): Pro
 	if (!ended && shiftEndsAt <= now) {
 		const skipped = Math.floor((now.getTime() - shiftEndsAt.getTime()) / MINE_SHIFT_MS) + 1;
 		shiftEndsAt = new Date(shiftEndsAt.getTime() + skipped * MINE_SHIFT_MS);
+	}
+	if (leave && !ended) {
+		const part = mineShiftPart(shiftEndsAt, now);
+		gold += part.gold;
+		work(part.actions);
+		ended = true;
 	}
 
 	const zoneKey = (zone?.key ?? mine.zone) as MineZoneKey;
@@ -213,7 +229,7 @@ export async function settleMine(tx: Tx, dinozId: number, now = new Date()): Pro
 				? {}
 				: Object.fromEntries(report.ingredients.map(entry => [String(entry.ingredientId), entry.quantity])),
 			...(ended ? { lastReport: report as unknown as Prisma.InputJsonValue } : {}),
-			endedAt: ended ? shiftEndsAt : null
+			endedAt: ended ? (shiftEndsAt < now ? shiftEndsAt : now) : null
 		}
 	});
 	await tx.dinoz.update({

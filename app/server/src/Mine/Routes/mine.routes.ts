@@ -1,8 +1,8 @@
 import { FastifyInstance } from 'fastify';
 
 import { dinozIdParamsSchema } from '../../Dinoz/Schema/dinoz.schema.js';
-import { mineLeaveBodySchema, mineStartBodySchema } from '../Schema/mine.schema.js';
-import { getMineHandler, setMineLeavingHandler, startMineHandler } from '../Service/mine.service.js';
+import { mineStartBodySchema } from '../Schema/mine.schema.js';
+import { getMineHandler, leaveMineHandler, startMineHandler } from '../Service/mine.service.js';
 
 export async function mineRoutes(app: FastifyInstance) {
 	app.get(
@@ -21,12 +21,12 @@ export async function mineRoutes(app: FastifyInstance) {
 		},
 		startMineHandler
 	);
-	app.put(
+	app.post(
 		'/:id/leave',
 		{
 			preHandler: app.authenticate,
-			schema: { tags: ['Mine'], params: dinozIdParamsSchema, body: mineLeaveBodySchema }
+			schema: { tags: ['Mine'], params: dinozIdParamsSchema }
 		},
-		setMineLeavingHandler
+		leaveMineHandler
 	);
 }

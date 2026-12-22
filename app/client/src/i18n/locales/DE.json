@@ -358,7 +358,7 @@
 		},
 		"mineShift": {
 			"saved": "{name} hat {shifts} Schicht(en) in der Mine beendet ({zone}). Bisher aufbewahrt: {loot}.",
-			"paid": "{name} hat die Mine verlassen ({zone}) nach {shifts} Schicht(en) und bekam: {loot}.",
+			"paid": "{name} hat die Mine verlassen ({zone}) und bekam: {loot}.",
 			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		}
 	},
@@ -696,7 +696,12 @@
 				"donation": "Dons",
 				"stats": "Stats",
 				"event": "Score d'événement",
-				"piglous": "Piglous"
+				"piglous": "Piglous",
+				"championship": "Meisterschaft"
+			},
+			"championship": {
+				"dealt": "In der Meisterschaft verursachter Schaden",
+				"lost": "In der Meisterschaft verlorene LP"
 			},
 			"edit": {
 				"disclaimer": "Cette page vous permet de modifier les droits du joueur <a style=\"color: #ffee92; cursor: pointer;\">{name}</a> dans le Clan.",
@@ -1590,7 +1595,7 @@
 			}
 		},
 		"mine": {
-			"dinozMining": "Dein Dinoz arbeitet in der Mine und kann bis zum Ende der Schicht nichts anderes tun.",
+			"dinozMining": "Dein Dinoz arbeitet in der Mine und kann nichts anderes tun, bis du ihn herausholst.",
 			"notMining": "Dein Dinoz ist nicht in der Mine.",
 			"unknownZone": "Dieses Gebiet gibt es nicht.",
 			"blocked": {
@@ -1600,7 +1605,7 @@
 				"busy": "Dein Dinoz ist beschäftigt.",
 				"group": "Dein Dinoz muss allein gehen, ohne Gruppe.",
 				"actions": "Dein Dinoz braucht seine 3 heutigen Aktionen, unbenutzt.",
-				"cooldown": "Dein Dinoz hat die Mine gerade verlassen: Er kann morgen wieder hinein."
+				"cooldown": "Dein Dinoz hat die Mine heute schon verlassen: Er kann ab 00:00 Uhr wieder hinein."
 			},
 			"locked": {
 				"level": "Dein Dinoz hat nicht die nötige Stufe für dieses Gebiet.",
@@ -1732,6 +1737,7 @@
 			"following": "Dieser Dinoz folgt seinem Gruppenführer.",
 			"gather": "Dieser Dinoz kann hier etwas sammeln.",
 			"rest": "Dieser Dinoz ruht sich aus.",
+			"working": "Dieser Dinoz arbeitet in der Mine.",
 			"resting": "Dein Dinoz ruht sich derzeit aus. Er wird in {min} Minuten {hp} :pv: wiederherstellen.",
 			"remainingActions": "Deine Dinoz haben noch freie Aktionen übrig.",
 			"follow": "Der Gruppenführer ist {leader}.",
@@ -2148,6 +2154,7 @@
 			"PoisonedPicks": "Pics empoisonnées",
 			"Contamination": "Contamination",
 			"WormCall": "Appel",
+			"Invisibility": "Unsichtbarkeit",
 			"MouktizSummon": "Minimouk-Beschwörung",
 			"Faster": "Schneller",
 			"Boom": "Bumm",
@@ -2156,7 +2163,12 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Unantastbarkeit",
 			"HealGroup": "Gruppenheilung",
-			"Grizou": ""
+			"Grizou": "",
+			"AllForOne": "Alle für Einen",
+			"DemyomAttack": "Psychischer Angriff",
+			"DemyomHeal": "",
+			"FrukopterFlight": "Flug",
+			"VegetoxDefender": "Verteidigung"
 		},
 		"description": {
 			"GriffesEnflammees": "Augmente la puissance de tous les **assauts** de Feu de 7",
@@ -12897,7 +12909,7 @@
 	},
 	"mine": {
 		"title": "Mines de Corail",
-		"intro": "Von hier aus kannst du deinen Dinoz zum Sammeln in ein anderes Gebiet der Karte schicken. Er arbeitet allein in Schichten von 24 Stunden: Jede Schicht verbraucht die Aktionen des Tages und bringt Gold und Zutaten, aber keine Erfahrung. Das Gesammelte wird in der Mine aufbewahrt und auf einmal ausgezahlt, wenn du ihn herausholst. Während er arbeitet, kann er nichts anderes tun, und er kann nicht vor dem Ende der Schicht herausgeholt werden.",
+		"intro": "Von hier aus kannst du deinen Dinoz zum Sammeln in ein anderes Gebiet der Karte schicken. Er arbeitet allein in Schichten von 24 Stunden: Jede Schicht verbraucht die Aktionen des Tages und bringt Gold und Zutaten, aber keine Erfahrung. Das Gesammelte wird in der Mine aufbewahrt und auf einmal ausgezahlt, wenn du ihn herausholst. Während er arbeitet, kann er nichts anderes tun. Du kannst ihn jederzeit mit dem bis dahin Gesammelten herausholen, aber er kann erst ab 00:00 Uhr wieder hinein.",
 		"rules": "Jede Schicht dauert {hours} Stunden, verbraucht {actions} Aktionen des Tages und bringt {gold} Gold, dazu was er bei jeder Aktion sammelt.",
 		"skills": {
 			"title": "Sammelfähigkeiten (er braucht mindestens eine):",
@@ -12912,13 +12924,12 @@
 			"nimbao": "Beide Nimbao-Quests abgeschlossen",
 			"caush": "Die Caushemesh-Quest abgeschlossen"
 		},
-		"confirm": "Deinen Dinoz zum Sammeln nach {zone} schicken? Er arbeitet {hours} Stunden, verbraucht seine {actions} Aktionen des Tages, und du kannst ihn nicht vor dem Ende der Schicht herausholen.",
+		"confirm": "Deinen Dinoz zum Sammeln nach {zone} schicken? Er arbeitet {hours} Stunden, verbraucht seine {actions} Aktionen des Tages und kann nichts anderes tun, solange er drin ist.",
 		"shift": {
 			"endsIn": "Dein Dinoz sammelt in {zone}. Die Schicht endet in {time}.",
 			"continues": "Am Ende jeder Schicht wird das Gesammelte in der Mine aufbewahrt und eine neue beginnt, die die Aktionen dieses Tages verbraucht. Du bekommst alles auf einmal, wenn du ihn herausholst.",
 			"leave": "Die Mine verlassen",
-			"leavingNotice": "Dein Dinoz verlässt die Mine am Ende dieser Schicht und du bekommst alles Aufbewahrte.",
-			"stay": "In der Mine bleiben"
+			"confirmLeave": "Dein Dinoz verlässt die Mine jetzt und du bekommst, was er bisher gesammelt hat. Er kann erst ab 00:00 Uhr wieder hinein."
 		},
 		"back": "Zurück zum Dinoz",
 		"blocked": {
@@ -12928,7 +12939,7 @@
 			"busy": "Dein Dinoz ist beschäftigt.",
 			"group": "Dein Dinoz muss allein gehen, ohne Gruppe.",
 			"actions": "Dein Dinoz braucht seine 3 heutigen Aktionen, unbenutzt.",
-			"cooldown": "Dein Dinoz hat die Mine gerade verlassen: Er kann morgen wieder hinein."
+			"cooldown": "Dein Dinoz hat die Mine heute schon verlassen: Er kann ab 00:00 Uhr wieder hinein."
 		},
 		"zone": {
 			"dinoland": "Dinoland",
@@ -12948,7 +12959,7 @@
 			"title": "In der Mine aufbewahrt: {shifts} Schicht(en)"
 		},
 		"report": {
-			"title": "Beim Verlassen ausgezahlt: {shifts} Schicht(en)",
+			"title": "Beim Verlassen ausgezahlt",
 			"noIngredients": "Er hat keine Zutaten gefunden.",
 			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		}

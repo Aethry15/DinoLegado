@@ -29,7 +29,7 @@ import { buildConditionContext } from '../../utils/conditions/buildConditionCont
 import { checkCondition } from '../../utils/conditions/checkCondition.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { isSameDay } from '../../utils/dateHelpers.js';
-import type { MineLeaveInput, MineStartInput } from '../Schema/mine.schema.js';
+import type { MineStartInput } from '../Schema/mine.schema.js';
 import { loadMinePlayer, MinePlayer, settleMine } from './mineSettlement.js';
 
 type Tx = Prisma.TransactionClient;
@@ -90,7 +90,6 @@ export async function readMine(tx: Tx, userId: string, dinozId: number, now = ne
 			zone: true,
 			startedAt: true,
 			shiftEndsAt: true,
-			leaving: true,
 			shifts: true,
 			pendingGold: true,
 			pendingIngredients: true,
@@ -164,14 +163,21 @@ export async function startMine(tx: Tx, userId: string, dinozId: number, zoneKey
 	return readMine(tx, userId, dinozId, now);
 }
 
-/** Retirar no saca al Dino antes de tiempo: sale al acabar la jornada en curso. Se puede deshacer. */
-export async function setMineLeaving(tx: Tx, userId: string, dinozId: number, leaving: boolean, now = new Date()) {
-	await settleMine(tx, dinozId, now);
-	const updated = await tx.dinozMine.updateMany({
-		where: { dinozId, dinoz: { userId, state: DinozState.mining } },
-		data: { leaving }
-	});
-	if (updated.count !== 1) throw new ExpectedError('mine.notMining', { statusCode: 409 });
+/** Saca al Dino en el momento, con lo recolectado hasta ahora. No vuelve a entrar hasta el cambio de día. */
+export async function leaveMine(tx: Tx, userId: string, dinozId: number, now = new Date()) {
+	const { dinoz } = await readMineDinoz(tx, userId, dinozId);
+	const report = dinoz.state === DinozState.mining ? await settleMine(tx, dinozId, now, true) : null;
+	if (!report) throw new ExpectedError('mine.notMining', { statusCode: 409 });
+	const [mine, user] = await Promise.all([
+		tx.dinozMine.findUniqueOrThrow({ where: { dinozId }, select: { shiftEndsAt: true } }),
+		tx.user.findUniqueOrThrow({ where: { id: userId }, select: { lastLogin: true, matelasseur: true } })
+	]);
+	// La jornada gasta las acciones del día en que empieza. Si empezó otro día, el reinicio de hoy se las
+	// saltó por estar en la mina: al salir las recibe.
+	const shiftStart = new Date(mine.shiftEndsAt.getTime() - MINE_SHIFT_MS);
+	if (!isSameDay(shiftStart, now) && isSameDay(user.lastLogin, now)) {
+		await tx.dinoz.update({ where: { id: dinozId }, data: { remaining: user.matelasseur ? 4 : 3 } });
+	}
 	return readMine(tx, userId, dinozId, now);
 }
 
@@ -188,10 +194,7 @@ export async function startMineHandler(
 	return withUserGameplayTransaction(userId, tx => startMine(tx, userId, Number(req.params.id), req.body.zone));
 }
 
-export async function setMineLeavingHandler(
-	req: FastifyRequest<{ Params: Params; Body: MineLeaveInput }>,
-	_reply: FastifyReply
-) {
+export async function leaveMineHandler(req: FastifyRequest<{ Params: Params }>, _reply: FastifyReply) {
 	const userId = req.user.id;
-	return withUserGameplayTransaction(userId, tx => setMineLeaving(tx, userId, Number(req.params.id), req.body.leaving));
+	return withUserGameplayTransaction(userId, tx => leaveMine(tx, userId, Number(req.params.id)));
 }
