@@ -25,6 +25,7 @@ window.Cargou = (() => {
 	// El pie se alarga para avanzar, la concha lo sigue y las antenas se retraen al recibir el golpe.
 	function draw(ctx, id = 0, pose = {}) {
 		const { time = 0, run = 0, wind = 0, thrust = 0, hit = 0, shelter = 0, blink = true, portrait = false } = pose;
+		const { tilt = 0, compress = 0, roll = 0, fall = 0, whip = 0 } = pose;
 		const data = variants[id],
 			{ eye, mouth, form } = data;
 		const s = palette.shell[data.shell].combat,
@@ -36,7 +37,7 @@ window.Cargou = (() => {
 		const phase = (time * TAU) / 1.6,
 			wave = Math.sin(phase),
 			crawl = Math.sin(time * TAU * 3.75) * run;
-		const hide = Math.max(hit, shelter),
+		const hide = Math.max(hit, shelter, 0.94 * roll),
 			bend = wind * 5 - 7 * thrust + hit * 4;
 		const px = 2 * crawl - bend,
 			py = 0.67 * wave + wind * 2.4 - hit * 1.4 + thrust;
@@ -73,11 +74,17 @@ window.Cargou = (() => {
 		}
 		ctx.save();
 		ctx.lineJoin = ctx.lineCap = 'round';
+		// El pie se comprime al aterrizar. La concha gira sobre su propia base.
+		if (tilt) {
+			ctx.translate(0, -13 + 12 * Math.min(0, tilt));
+			ctx.rotate(tilt);
+			ctx.translate(0, 13);
+		}
 		ctx.translate(-50, 0);
 		// Pie y cabeza comparten una sola silueta, con apoyo fijo incluso cuando se encoge.
-		const nose = 88 + px - 11 * hide,
-			top = -25 + py + 6 * hide,
-			tail = 5 + 4 * run - 3 * crawl;
+		const nose = 88 + px - 11 * hide - 10 * roll + 5 * fall + 3 * compress,
+			top = -25 + py + 6 * hide + 6 * compress + 10 * fall,
+			tail = 5 + 4 * run - 3 * crawl + 8 * roll - 3 * fall;
 		const body =
 			'M' +
 			tail +
@@ -107,8 +114,11 @@ window.Cargou = (() => {
 			w + 0.24
 		);
 		ctx.save();
-		ctx.translate(32, -10);
-		ctx.rotate(-0.048 - 0.025 * wave - 0.047 * crawl - 0.12 * wind + 0.14 * thrust - 0.09 * hit);
+		ctx.translate(32 + 4 * roll - 4 * fall, -10 + 2.8 * compress + 2 * fall);
+		if (compress || fall) ctx.scale(1 + 0.035 * compress, 1 - 0.105 * compress - 0.09 * fall);
+		ctx.rotate(
+			-0.048 - 0.025 * wave - 0.047 * crawl - 0.12 * wind + 0.14 * thrust - 0.09 * hit + 0.98 * roll + 0.66 * fall
+		);
 		ctx.translate(-32, 10);
 		const high =
 			'M8 -11C-2 -26 11 -56 26 -71Q34 -80 41 -73Q54 -63 58 -38Q59 -29 67 -24C50 -26 47 -11 34 -6Q18 1 8 -11Z';
@@ -188,21 +198,26 @@ window.Cargou = (() => {
 		const shut = blink ? Math.max(0, 1 - Math.abs((time % 3.9) - 2.1) / 0.078) : 0;
 		function stalk(far) {
 			const size = far ? 0.82 : 1,
-				root = (far ? 77 : 64) + px - 11 * hide;
+				root = (far ? 77 : 64) + px - 11 * hide + 4 * fall - 9 * roll;
 			const x =
 				root +
 				(far ? 12 : -3) +
 				1.05 * Math.sin(phase - (far ? 0.7 : 0.15)) +
 				3.4 * thrust -
 				3 * wind -
-				(far ? 5 : -1) * hide;
-			const y = (far ? -40 : -45) + py + 1.25 * Math.sin(phase + (far ? 0.3 : 0)) + hide * 20 + 4 * wind + 4 * thrust;
+				(far ? 5 : -1) * hide +
+				(far ? 10 : 2) * fall +
+				(far ? 5.5 : 8) * whip -
+				6 * roll;
+			const erect =
+				(far ? -40 : -45) + py + 1.25 * Math.sin(phase + (far ? 0.3 : 0)) + hide * 20 + 4 * wind + 4 * thrust;
+			const y = (erect + 10 * compress + 4 * roll) * (1 - fall) + (far ? -13 : -10) * fall;
 			const start = top + (far ? 3 : 4);
 			const center =
 				'M' + root + ' ' + start + ' Q' + (root + (far ? 1 : -5)) + ' ' + (y * 0.48 + start * 0.52) + ' ' + x + ' ' + y;
 			if (eye === 'cuerno') {
 				const tip = x + (far ? 10 : 8),
-					topy = y - 11;
+					topy = y - 11 + 13 * fall + 3 * roll;
 				const h =
 					'M' +
 					(root - 2) +
@@ -234,7 +249,12 @@ window.Cargou = (() => {
 			ctx.translate(x, y);
 			ctx.scale(size, size);
 			oval(0, 0, 11.6, 11.15, b.mid, edge, w + 0.15);
-			const squint = Math.max(shut, hit * 0.85, shelter * 0.23);
+			if (fall > 0.55) {
+				path('M-6 -1 Q0 4 6 -1', null, '#512b2d', 1.9);
+				ctx.restore();
+				return;
+			}
+			const squint = Math.max(shut, hit * 0.85, shelter * 0.23, roll * 0.88, Math.min(1, 2 * fall));
 			ctx.scale(1, 1 - 0.88 * squint);
 			oval(1.35, -0.55, 9.6, 9.15, portrait ? '#fff7db' : '#f7eacf', b.line, w * 0.58);
 			ctx.save();
@@ -254,8 +274,8 @@ window.Cargou = (() => {
 		stalk(true);
 		stalk(false);
 		ctx.save();
-		ctx.translate(nose - 9, -11 + py * 0.5 + hide * 2.5);
-		ctx.scale(1 - hide * 0.3, 1 - hide * 0.35);
+		ctx.translate(nose - 9, -11 + py * 0.5 + hide * 2.5 + 2.2 * compress + 5 * fall);
+		ctx.scale(1 - hide * 0.3, 1 - hide * 0.35 - 0.25 * fall);
 		if (mouth === 'dientes') {
 			inset(
 				'M-14 -5Q-6 -2 8 -4Q11 6 -1 5Q-11 5 -14 -5Z',

@@ -8,6 +8,56 @@ const timeline = require('./combate/Secuencias/tiempos.json');
 const base = (...args) => path.join(__dirname, ...args);
 const write = process.argv.includes('--exportar');
 
+// --animar genera las vistas previas desde el mismo canvas que se muestra al jugar.
+async function animate(page) {
+	const sharp = require(require.resolve('sharp', { paths: [base('../../app/server')] }));
+	const { frames, fps } = await page.evaluate(() => ({ frames: CargouMotion.frames, fps: CargouMotion.fps }));
+	const width = 610,
+		height = 375,
+		stride = width * height * 4;
+	const rgba = Buffer.alloc(frames * stride);
+	for (let i = 0; i < frames; i += 8) {
+		const parts = await page.evaluate(
+			async ({ i, width, height }) => {
+				const a = await window.Batalla,
+					c = a.layer(width, height);
+				const { frames, fps } = CargouMotion;
+				return Array.from({ length: Math.min(8, frames - i) }, (_, j) => {
+					a.scene(c, { t: (i + j) / fps, mode: 'serie', hp: 150, id: 0 });
+					return c.toDataURL().split(',')[1];
+				});
+			},
+			{ i, width, height }
+		);
+		await Promise.all(
+			parts.map(async (data, j) => {
+				const frame = await sharp(Buffer.from(data, 'base64')).ensureAlpha().raw().toBuffer();
+				assert.equal(frame.length, stride);
+				frame.copy(rgba, (i + j) * stride);
+			})
+		);
+	}
+	const raw = { width, height: height * frames, pageHeight: height, channels: 4 };
+	const delay = Array(frames).fill(1000 / fps);
+	for (const [format, settings] of Object.entries({
+		gif: { effort: 4, dither: 0.15, interPaletteMaxError: 6 },
+		webp: { lossless: true, effort: 3 }
+	})) {
+		const file = base('combate', 'Cargou-acciones.' + format);
+		await sharp(rgba, { raw })
+			[format]({ loop: 0, delay, ...settings })
+			.toFile(file);
+		const meta = await sharp(file, { animated: true }).metadata();
+		assert.equal(meta.width, width);
+		assert.equal(meta.pageHeight, height);
+		assert.equal(
+			meta.delay.reduce((a, b) => a + b, 0),
+			(1000 * frames) / fps
+		);
+		console.log(format, meta.pages, 'fotogramas codificados en', frames / fps, 's');
+	}
+}
+
 async function main() {
 	const browser = await chromium.launch({ channel: process.env.CARGOU_BROWSER || undefined });
 	try {
@@ -21,6 +71,10 @@ async function main() {
 			await window.ready;
 		});
 		assert.deepEqual(errors, []);
+		if (process.argv.includes('--animar')) {
+			await animate(page);
+			return;
+		}
 		const { variants, shades, indices } = await page.evaluate(() => ({
 			variants: Cargou.variants.map(v => v.name),
 			shades: palette,
@@ -75,6 +129,95 @@ async function main() {
 		assert.deepEqual(JSON.parse(fs.readFileSync(tonePath, 'utf8')), shades);
 		assert.equal(new Set(variants).size, 13);
 		const filenames = variants.map((v, i) => String(i + 1).padStart(2, '0') + '-' + v + '.png');
+		// Mantener los índices del duelo original. Los nuevos clips se muestrean con el mismo reloj del visor.
+		const generated = await page.evaluate(
+			({ hp, start }) => {
+				const { fps, clips, sample } = CargouMotion;
+				const frames = [];
+				const actions = clips.map(c => {
+					const from = start + frames.length;
+					for (let i = 0; i < c.count; i++) {
+						const m = sample(c.key, i / fps, Cargou.scaleFor(hp), hp);
+						const rounded = n => Math.round(n * 100000) / 100000;
+						frames.push(
+							Object.fromEntries(
+								Object.entries({ ...m.pose, dx: m.x - 166, dy: -m.height }).map(([k, v]) => [k, rounded(v)])
+							)
+						);
+					}
+					return { name: c.key, start: c.first / fps, count: c.count, fps, loop: false, from, contacts: c.contacts };
+				});
+				return JSON.parse(JSON.stringify({ frames, actions }));
+			},
+			{ hp: timeline.hp, start: 72 }
+		);
+		if (write) {
+			timeline.poses.splice(72, timeline.poses.length - 72, ...generated.frames);
+			timeline.clips.splice(3, timeline.clips.length - 3, ...generated.actions);
+			timeline.rows = timeline.poses.length / timeline.columns;
+			const file = base('combate', 'Secuencias', 'tiempos.json');
+			const prettier = require('prettier');
+			fs.writeFileSync(
+				file,
+				await prettier.format(JSON.stringify(timeline), { ...(await prettier.resolveConfig(file)), filepath: file })
+			);
+		}
+		assert.deepEqual(timeline.clips.slice(3), generated.actions);
+		assert.equal(
+			JSON.stringify(timeline.poses.slice(72)) === JSON.stringify(generated.frames),
+			true,
+			'Poses de combate desactualizadas'
+		);
+		const observed = await page.evaluate(() => {
+			const { sample, clips, fps, length } = CargouMotion;
+			return [100, 150, 250].map(hp => {
+				const s = Cargou.scaleFor(hp);
+				const events = clips.map(c => {
+					const times = [];
+					for (let i = 0; i < c.count; i++) {
+						const solo = sample(c.key, i / fps, s, hp);
+						const all = sample('serie', (c.first + i) / fps, s, hp);
+						if (
+							all.clip !== c ||
+							!Number.isFinite(all.x + all.height + all.enemy + all.hop) ||
+							all.height < 0 ||
+							all.hop < -0.00001
+						)
+							throw Error('Posición de combate inválida en ' + c.key);
+						if (solo.hits.length !== all.hits.length) throw Error('Desfase de impacto en ' + c.key);
+						if (solo.hits.some(hit => hit.age < 0.000001)) {
+							times.push(i);
+							if (Math.abs(solo.x - solo.enemy) > 25 * s + 0.001) throw Error('Impacto fuera de alcance en ' + c.key);
+						}
+						if (c.key === 'esquiva' && (solo.loss !== 0 || solo.received !== 0)) throw Error('Daño durante la esquiva');
+					}
+					return [c.key, times];
+				});
+				const end = sample('serie', length('serie'), s, hp);
+				return {
+					events,
+					airborne: sample('esquiva', 0.75, s, hp).height > 30,
+					landed: sample('esquiva', 1.9, s, hp).height === 0,
+					still: JSON.stringify(end.pose) === JSON.stringify(sample('muerte', 2, s, hp).pose),
+					dead: end.received === 1 && end.pose.fall === 1
+				};
+			});
+		});
+		for (const result of observed)
+			assert.deepEqual(result, {
+				events: [
+					['embestida', [20]],
+					['esquiva', []],
+					['golpe', [24]],
+					['multigolpe', [17, 25, 35]],
+					['dano', [15]],
+					['muerte', [15]]
+				],
+				airborne: true,
+				landed: true,
+				still: true,
+				dead: true
+			});
 		const { clips, poses, cell, pivot, columns, rows, hp, scale } = timeline;
 		assert.equal(poses.length, columns * rows);
 		assert.equal(
@@ -86,7 +229,13 @@ async function main() {
 			[
 				[0, 16],
 				[16, 32],
-				[48, 24]
+				[48, 24],
+				[72, 48],
+				[120, 40],
+				[160, 48],
+				[208, 64],
+				[272, 40],
+				[312, 56]
 			]
 		);
 		const size = [cell[0] * columns, cell[1] * rows];
@@ -123,15 +272,23 @@ async function main() {
 				await page.evaluate(() => ['shell', 'body'].map(id => +document.getElementById(id).value)),
 				indices[index]
 			);
-			const sequence = await page.evaluate(
-				async ({ index, cell, pivot, columns, size, hp, scale, poses }) => {
-					const { layer, sprite } = await window.Batalla;
-					const s = scale * Cargou.scaleFor(hp);
-					function render(w, h, seq) {
-						const c = layer(w, h),
-							g = c.getContext('2d');
+		}
+		// Completar primero los cuadros del duelo original en todas las variantes. Un mismo
+		// número de lecturas antes de cada lote evita diferencias de suavizado en Chromium.
+		const sequences = await page.evaluate(
+			async ({ cell, pivot, columns, size, hp, scale, poses, actionsFrom }) => {
+				const { layer, sprite } = await window.Batalla;
+				const s = scale * Cargou.scaleFor(hp);
+				const sheets = Cargou.variants.map(() => layer(...size));
+				for (const [from, to] of [
+					[0, actionsFrom],
+					[actionsFrom, poses.length]
+				]) {
+					for (const [index, c] of sheets.entries()) {
+						const g = c.getContext('2d');
 						g.imageSmoothingQuality = 'high';
-						seq.forEach((m, n) => {
+						for (let n = from; n < to; n++) {
+							const m = poses[n];
 							const x = (n % columns) * cell[0],
 								y = Math.floor(n / columns) * cell[1];
 							sprite(g, index, x + pivot[0], y + pivot[1], s, m);
@@ -146,13 +303,15 @@ async function main() {
 								if (pixels[i] === 255) opaque++;
 							}
 							if (opaque < 300) throw Error('Pose vacía en ' + index + ' / ' + n);
-						});
-						return c.toDataURL().split(',')[1];
+						}
 					}
-					return render(...size, poses);
-				},
-				{ index, cell, pivot, columns, size, hp, scale, poses }
-			);
+				}
+				return sheets.map(c => c.toDataURL().split(',')[1]);
+			},
+			{ cell, pivot, columns, size, hp, scale, poses, actionsFrom: clips[3].from }
+		);
+		for (const [index, filename] of filenames.entries()) {
+			const sequence = sequences[index];
 			for (const [dir, data] of Object.entries({ Sprites: stills[index], Secuencias: sequence })) {
 				const file = base('combate', dir, filename),
 					png = Buffer.from(data, 'base64');
@@ -172,6 +331,24 @@ async function main() {
 					.sort(),
 				filenames
 			);
+		const modes = await page.evaluate(() => {
+			const frames = new Set();
+			const mode = document.getElementById('mode'),
+				seek = document.getElementById('seek');
+			for (const c of CargouMotion.clips) {
+				mode.value = c.key;
+				mode.dispatchEvent(new Event('change'));
+				if (mode.value !== c.key || +seek.max !== c.count / CargouMotion.fps)
+					throw Error('Selector incorrecto ' + c.key);
+				seek.value = String(c.key === 'muerte' ? 2 : (c.contacts[0] ?? 15) / CargouMotion.fps);
+				seek.dispatchEvent(new Event('input'));
+				frames.add(document.getElementById('map').toDataURL());
+			}
+			mode.value = 'serie';
+			mode.dispatchEvent(new Event('change'));
+			return frames.size;
+		});
+		assert.equal(modes, 6);
 		const frames = await page.evaluate(() => {
 			const src = () => document.querySelector('#map').toDataURL();
 			const first = src();

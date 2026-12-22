@@ -141,6 +141,139 @@ window.Batalla = (async () => {
 		}
 		g.restore();
 	}
+	function effects(g, m, s) {
+		const { x, enemy, miss, dust } = m;
+		// Las marcas en el suelo se quedan bajo el punto de aterrizaje.
+		if (dust >= 0 && dust < 0.28) {
+			const t = dust / 0.28;
+			g.save();
+			g.globalAlpha = 0.6 * (1 - t);
+			for (let i = 0; i < 6; i++) {
+				const side = i % 2 ? 1 : -1;
+				g.fillStyle = i % 3 ? '#fff2c5' : '#d49858';
+				g.beginPath();
+				g.ellipse(
+					x + side * (9 + 14 * t + i * 0.8) * s,
+					211 - (i + 2) * t * s,
+					(3 - t) * s,
+					(2 - t) * s,
+					0,
+					0,
+					Math.PI * 2
+				);
+				g.fill();
+			}
+			g.restore();
+		}
+		function text(str, x, y, color, stroke, t) {
+			g.save();
+			g.textAlign = 'center';
+			g.lineJoin = 'round';
+			g.globalAlpha = 1 - ease(t, 0.41, 0.64);
+			g.font = 'bold 14px Trebuchet MS, Arial, sans-serif';
+			g.strokeStyle = stroke;
+			g.lineWidth = 2.6;
+			g.fillStyle = color;
+			g.strokeText(str, x, y);
+			g.fillText(str, x, y);
+			g.restore();
+		}
+		if (miss >= 0 && miss < 0.64) {
+			g.save();
+			g.globalAlpha = 1 - ease(miss, 0, 0.22);
+			g.fillStyle = '#fffbe4';
+			for (let i = 0; i < 3; i++) {
+				const dx = 165 + 8 * i - miss * 60,
+					dy = 211 - s * 10 + 5 * i;
+				g.beginPath();
+				g.moveTo(dx - 12, dy + 2);
+				g.lineTo(dx + 16, dy - 3);
+				g.lineTo(dx + 4, dy + 1);
+				g.fill();
+			}
+			g.restore();
+			text('¡Esquiva!', 166, 119 - 8 * ease(miss, 0, 0.36), '#fffde4', '#335a56', miss);
+		}
+		for (const { age, points, slam, dir, number } of m.hits) {
+			if (age > 0.64) continue;
+			const target = dir > 0 ? enemy : x;
+			const cx = dir > 0 ? 318 - 11 * s : 166 + 9 * s,
+				cy = 211 - 9 * s;
+			if (age < 0.19) {
+				g.save();
+				g.translate(cx, cy);
+				g.scale(dir * s, s);
+				g.rotate(number === 1 ? -0.55 : 0.28);
+				const k = age / 0.19;
+				g.globalAlpha = 1 - k * k;
+				if (slam) {
+					g.lineWidth = 1.3;
+					g.strokeStyle = '#fff8c5';
+					g.beginPath();
+					g.arc(0, 0, 5 + 14 * k, 0, 2 * Math.PI);
+					g.stroke();
+				}
+				g.fillStyle = '#fff8d3';
+				g.strokeStyle = '#dc631f';
+				g.lineWidth = 0.85;
+				g.beginPath();
+				for (let i = 0; i < 16; i++) {
+					const a = (i * Math.PI) / 8,
+						r = (i % 2 ? 3 : 9 + 3 * (i % 3)) * (slam ? 1.34 : 1) * (1.1 - 0.57 * k);
+					g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+				}
+				g.closePath();
+				g.stroke();
+				g.fill();
+				g.restore();
+			}
+			spark(g, cx, cy, age, s * (slam ? 1.15 : 0.84));
+			text(
+				String(points),
+				target + (number === 1 ? 9 : 0),
+				202 - 25 * s - 20 * ease(age, 0, 0.42) - Math.sin(Math.PI * clampAge(age)) * 4,
+				'#fff9eb',
+				'#971f19',
+				age
+			);
+		}
+	}
+	function clampAge(t) {
+		return Math.min(1, t / 0.28);
+	}
+	function heading(g, clip) {
+		const { clips } = CargouMotion;
+		g.save();
+		g.translate(244, 29);
+		g.fillStyle = '#522519e8';
+		g.strokeStyle = '#f0bb61';
+		g.lineWidth = 1;
+		g.beginPath();
+		g.roundRect(-78, -13, 156, 26, 5);
+		g.fill();
+		g.stroke();
+		g.font = 'bold 13px Trebuchet MS, Arial, sans-serif';
+		g.textAlign = 'center';
+		g.fillStyle = '#fff1be';
+		g.fillText(clip.label, 0, 4);
+		for (const x of [-68, 68]) {
+			g.save();
+			g.translate(x, 0);
+			g.rotate(Math.PI / 4);
+			g.fillStyle = '#ffcf67';
+			g.fillRect(-2.4, -2.4, 4.8, 4.8);
+			g.restore();
+		}
+		clips.forEach((c, i) => {
+			g.fillStyle = c === clip ? '#ffe458' : '#6e391f';
+			g.strokeStyle = '#f5c973';
+			g.beginPath();
+			g.arc((i - 2.5) * 10, 19, 2.6, 0, 2 * Math.PI);
+			g.fill();
+			g.stroke();
+		});
+		g.restore();
+	}
 	function scene(canvas, { id = 0, t = 0, hp = 150, land = 0, mode = 'duelo' } = {}) {
 		const g = canvas.getContext('2d'),
 			s = Cargou.scaleFor(hp),
@@ -159,6 +292,7 @@ window.Batalla = (async () => {
 			[371, 267],
 			[166, 211]
 		];
+		const action = CargouMotion.sample(mode, t, s, hp);
 		const duel = mode === 'duelo',
 			at = duel ? time : 0;
 		const wind = pulse(at, 0.64, 0.92, 0.98, 1.18),
@@ -171,26 +305,42 @@ window.Batalla = (async () => {
 		const shelter = pulse(at, 3.68, 4.01, 4.24, 4.6);
 		const ax = 166 + (152 - 22.4 * s) * approach - wind * 3 * s - hurt * 6 * s;
 		const bx = 318 - (152 - 22.9 * s) * lunge + back * 6 * s + 3 * pulse(at, 3.31, 3.6, 3.66, 3.85);
-		points[5][0] = ax;
-		points[3][0] = bx;
-		const pose = { time, run: walk, wind, thrust, hit: hurt, shelter };
+		points[5][0] = action?.x ?? ax;
+		points[3][0] = action?.enemy ?? bx;
+		const pose = action?.pose ?? { time, run: walk, wind, thrust, hit: hurt, shelter };
 		const grid = mode === 'grupo';
-		for (let i = 0; i < 6; i++)
-			shade(g, ...points[i], i === 5 || (grid && (i === 0 || i === 1)) ? Cargou.width : poses.models[i].width, s);
+		for (let i = 0; i < 6; i++) {
+			const width = i === 5 || (grid && i < 2) ? Cargou.width : poses.models[i].width;
+			const distance = action ? (i === 5 ? action.height : i === 3 ? action.hop : 0) : 0;
+			shade(g, ...points[i], width * (1 - Math.min(0.5, distance / 100)), s);
+		}
 		for (const i of [0, 2, 3, 5, 1, 4]) {
 			const [x, y] = points[i];
 			if (i === 5)
-				sprite(g, id, x, y - s * (Math.sin(approach * Math.PI) * 3.5 + Math.sin(hurt * Math.PI) * 2), s, pose);
+				sprite(
+					g,
+					id,
+					x,
+					y - (action?.height ?? s * (Math.sin(approach * Math.PI) * 3.5 + Math.sin(hurt * Math.PI) * 2)),
+					s,
+					pose
+				);
 			else if (grid && i < 2) sprite(g, (id + (i ? 3 : 1)) % 13, x, y, s, { time: time + i + 0.58 });
 			else {
 				const m = poses.models[i],
-					a = i === 3 && back > 0.22 ? m.hit : m.stand;
+					a = i === 3 && (action?.stun ?? back) > 0.22 ? m.hit : m.stand;
 				const [n, dx, dy] = a[(Math.floor(time * 40) + i * 7) % a.length],
 					f = frames[n],
 					k = s / poses.N;
-				const hop = i === 3 ? (Math.sin(lunge * Math.PI) * 8 + back * 3) * s : 0;
+				const hop = i === 3 ? (action?.hop ?? (Math.sin(lunge * Math.PI) * 8 + back * 3) * s) : 0;
 				g.drawImage(f, x + dx * k, y + dy * k - hop, f.width * k, f.height * k);
 			}
+		}
+		if (action) {
+			effects(g, action, s);
+			hud(g, id, action.loss, action.received);
+			heading(g, action.clip);
+			return;
 		}
 		spark(g, bx - 9 * s, 211 - 11 * s, at - 1.41, s);
 		spark(g, ax + 10 * s, 211 - 9 * s, at - 4.03, s);

@@ -4,7 +4,9 @@ Abre [el visor de combate](./index.html) en un navegador con la carpeta `docs/ca
 
 El taller es una propuesta visual. Los datos de vida, experiencia y daño son ejemplos locales. La especie queda fuera del juego activo.
 
-![Cargou clásico contra Sirain en el dojo](./combate/Cargou-combate.gif)
+![Las seis acciones del Cargou clásico contra Sirain en el dojo](./combate/Cargou-acciones.gif)
+
+[Secuencia completa en WebP sin pérdida](./combate/Cargou-acciones.webp) · [Descargar GIF](./combate/Cargou-acciones.gif)
 
 ## Ficha
 
@@ -36,28 +38,46 @@ Al elegir **Animar con estos colores**, la pareja seleccionada se mantiene al ca
 
 ## Combate
 
-En el centro del equipo izquierdo está el Cargou elegido. Prueba **Ataque y defensa**, **En guardia** o **Tres Cargou**. Cambia entre [dojo](./combate/Dojo.png) y [volcán](./combate/Volcan.png), ajusta los PV máximos, pausa la secuencia o guarda la escena en PNG.
+El Cargou elegido aparece en el centro del equipo izquierdo. **Secuencia completa** reproduce las seis acciones durante 14,8 segundos a 20 fps. También puedes seleccionar una sola, ajustar la velocidad y arrastrar el control de tiempo para revisar cada fotograma. Cambiar de variante durante una pausa permite comparar la misma pose. Si el navegador tiene activada la reducción de movimiento, pulsa **Reproducir** para comenzar.
+
+- **Ataque**. El Cargou toma impulso, se estira y embiste al rival.
+- **Esquiva**. Salta hacia atrás, evita el golpe y aterriza sin perder PV.
+- **Golpe de concha**. Repliega las antenas y gira para golpear con la concha.
+- **Multigolpe**. Da dos golpes rápidos y remata con la concha.
+- **Recibir daño**. Retrocede con el impacto y recupera la postura.
+- **Muerte**. Cae, baja las antenas y queda inmóvil con la barra de vida vacía. Pulsa **Reiniciar** para volver al principio.
+
+La demostración conserva la pérdida de PV entre acciones. Al ver una acción por separado, ambos Dinos empiezan con la vida completa.
+
+También puedes probar los modos originales **Ataque y defensa**, **En guardia** y **Tres Cargou**. Cambia entre [dojo](./combate/Dojo.png) y [volcán](./combate/Volcan.png), ajusta los PV máximos, pausa la secuencia o guarda la escena en PNG.
 
 La vista aplica a los seis Dinos el factor `(PV máximos / 100) ** 0.65`. La sombra va separada con una opacidad del 45 %. El cuerpo se mantiene opaco. El tamaño de referencia del Cargou se ajustó visualmente junto a los demás Dinos.
 
-[Animación WebP sin pérdida](./combate/Cargou-combate.webp) · [GIF](./combate/Cargou-combate.gif) · [Ataque](./combate/Golpe.png) · [Impacto](./combate/Reaccion.png) · [Grupo](./combate/Grupo.png)
+[Duelo original en WebP](./combate/Cargou-combate.webp) · [GIF](./combate/Cargou-combate.gif) · [Ataque](./combate/Golpe.png) · [Impacto](./combate/Reaccion.png) · [Grupo](./combate/Grupo.png)
 
 ## Recursos para animación
 
-Los [PNG individuales](./combate/Sprites/) y las [hojas por variante](./combate/Secuencias/) se exportaron con fondo transparente a 150 PV máximos. Cada hoja contiene 72 fotogramas en 8 columnas y 9 filas. El orden es de izquierda a derecha y de arriba abajo, empezando por el fotograma 0. Cada celda mide 92 × 72 px y el punto de apoyo está en (46, 62). La sombra, el desplazamiento por el terreno y los destellos se calculan en la escena.
+Los [PNG individuales](./combate/Sprites/) y las [hojas por variante](./combate/Secuencias/) se exportaron con fondo transparente a 150 PV máximos. Cada hoja contiene 368 fotogramas en 8 columnas y 46 filas. El orden es de izquierda a derecha y de arriba abajo, empezando por el fotograma 0. Cada celda mide 92 × 72 px y el punto de apoyo está en (46, 62). La sombra, el desplazamiento por el terreno y los destellos se calculan en la escena.
 
 | Secuencia                  | Fotogramas | Ritmo  | Repetición |
 | -------------------------- | ---------- | ------ | ---------- |
 | Reposo                     | 0–15       | 10 fps | Sí         |
 | Ataque                     | 16–47      | 20 fps | No         |
 | Defensa y reacción al daño | 48–71      | 20 fps | No         |
+| Embestida                  | 72–119     | 20 fps | No         |
+| Esquiva                    | 120–159    | 20 fps | No         |
+| Golpe de concha            | 160–207    | 20 fps | No         |
+| Multigolpe                 | 208–271    | 20 fps | No         |
+| Recibir daño               | 272–311    | 20 fps | No         |
+| Muerte                     | 312–367    | 20 fps | No         |
 
-[tiempos.json](./combate/Secuencias/tiempos.json) guarda las poses, las velocidades y el punto de apoyo. El ejemplo animado dura 6,4 segundos y contiene 128 fotogramas a 20 fps.
+[tiempos.json](./combate/Secuencias/tiempos.json) guarda las poses, las velocidades y el punto de apoyo. Los primeros 72 fotogramas conservan sus índices originales. En las seis acciones nuevas, `start` se mide en segundos desde el principio de la secuencia completa y `contacts` indica los fotogramas de impacto desde el comienzo de la acción, contando desde cero. Los desplazamientos `dx` y `dy` se suman al punto de apoyo en las coordenadas lógicas del escenario de 488 × 300 a 150 PV. Para un lienzo de 610 × 375 se multiplican por 1,25. El visor recalcula las trayectorias al cambiar los PV.
 
 ## Edición y comprobación
 
 - [ficha/modelo.js](./ficha/modelo.js) y [ficha/taller.js](./ficha/taller.js) dibujan la ficha y su selector de color.
 - [cargou.js](./cargou.js) define las variantes y anima la concha, el pie, los ojos y las antenas.
+- [movimientos.js](./movimientos.js) define las seis acciones, sus trayectorias y los momentos de impacto.
 - [escena.js](./escena.js) coordina el combate, los retratos, las sombras y las posiciones.
 - [comprobar.cjs](./comprobar.cjs) comprueba ambos visores, los estados de la ficha y los cuadros de cada secuencia.
 
@@ -67,7 +87,7 @@ Con las dependencias del repositorio y Chromium de Playwright instalados, ejecut
 node docs/cargou/comprobar.cjs
 ```
 
-Para usar Microsoft Edge, define la variable de entorno `CARGOU_BROWSER` con el valor `msedge`. Añade `--exportar` al comando para regenerar los modelos SVG, los PNG de la ficha, los tonos, los sprites y las hojas de secuencias.
+Para usar Microsoft Edge, define la variable de entorno `CARGOU_BROWSER` con el valor `msedge`. Añade `--exportar` al comando para regenerar los modelos SVG, los PNG de la ficha, los tonos, los sprites y las hojas de secuencias. Usa `--animar` por separado para generar el GIF y el WebP con la dependencia `sharp` de `app/server`.
 
 ## Bocetos de referencia
 
