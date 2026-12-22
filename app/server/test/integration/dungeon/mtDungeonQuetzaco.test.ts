@@ -13,10 +13,11 @@ import {
 	mtDungeonRunData,
 	prismaMtDungeonRunRepository
 } from '../../../src/Dungeon/Repository/prismaMtDungeonRun.repository.js';
+import { loadMtDungeonProgress } from '../../../src/Dungeon/Service/mtDungeonProgress.service.js';
 import { getMtDungeonArchive } from '../../../src/Dungeon/Service/mtDungeonRuntime.service.js';
 import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
-import { createAuthCookie } from '../../helpers/auth.js';
+import { createFixturePlayerSession } from '../../helpers/player-session.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../../helpers/factories/user.factory.js';
@@ -85,11 +86,11 @@ async function fixture(powerful: boolean) {
 
 type Fixture = Awaited<ReturnType<typeof fixture>>;
 
-function request(f: Fixture, path: string, payload?: InjectOptions['payload'], user = f.user) {
+async function request(f: Fixture, path: string, payload?: InjectOptions['payload'], user = f.user) {
 	return server.inject({
 		method: payload === undefined ? 'GET' : 'POST',
 		url: '/api/dungeon/mt/' + f.leader.id + path,
-		headers: { cookie: createAuthCookie(server, user) },
+		headers: { cookie: await createFixturePlayerSession(user.id) },
 		payload
 	});
 }
@@ -193,6 +194,22 @@ describe('Q-A Quetzaco special encounters', () => {
 		}
 
 		expect(seeds.size).toBe(encounters.length);
+		const replacement = await createTestDinoz({
+			userId: f.user.id,
+			placeId: PlaceEnum.FORET_KAZE_KAMI,
+			canRename: false
+		});
+		const shared = await loadMtDungeonProgress({ userId: f.user.id, leaderDinozId: replacement.id }, config.mapId, id =>
+			getMtDungeonArchive().configuration(id)
+		);
+		const wonFlags = encounters
+			.map(({ index }) => {
+				const { x, y, l } = scenarioPoint(index);
+				return getMtFlagIndex(config.map, l, x, y);
+			})
+			.sort((a, b) => a - b);
+		expect(shared).toMatchObject({ [config.mapId]: { flags: wonFlags, keys: [] } });
+		expect(isMtDungeonBlockUnlocked(config.blockRules, 12, wonFlags)).toBe(false);
 		expect(await prisma.mtDungeonFightReceipt.count({ where: { userId: f.user.id } })).toBe(encounters.length);
 		expect(
 			await prisma.dinozStatus.count({ where: { dinozId: f.leader.id, statusId: DinozStatusId.CUSCOUZ_MALEDICTION } })

@@ -12,6 +12,7 @@ import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 
 import { Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
+import { projectIslandVictories } from './monislSharedVictories.service.js';
 import { katakCollected } from './mtDungeonGold.service.js';
 import type { MtSessionIdentity } from './mtDungeonSession.service.js';
 
@@ -81,7 +82,7 @@ export async function loadMtDungeonProgress(
 		},
 		select: { stageStates: true }
 	});
-	const saved = row?.stageStates ?? null;
+	const saved = await projectIslandVictories(prisma, identity, dungeonId, row?.stageStates ?? null, getConfiguration);
 	if (dungeonId === 'katak') {
 		const collected = await katakCollected(prisma, identity.userId, mapId);
 		if (!collected.size) return saved;
