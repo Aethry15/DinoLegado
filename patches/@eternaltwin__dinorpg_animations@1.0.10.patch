@@ -49,3 +49,379 @@ diff --git a/src/gfx/backgrounds.js b/src/gfx/backgrounds.js
 +		webp: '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'
 +	},
  	broc: {
+diff --git a/package.json b/package.json
+index 69b4f78..2def3df 100644
+--- a/package.json
++++ b/package.json
+@@ -8,6 +8,10 @@
+ 			"import": "./src/index.js",
+ 			"types": "./src/sdino.d.ts"
+ 		},
++		"./sdino": {
++			"import": "./src/sdino.js",
++			"types": "./src/sdino.d.ts"
++		},
+ 		"./package.json": "./package.json",
+ 		"./public/*": "./public/*",
+ 		"./assets/*": "./assets/*"
+diff --git a/src/display/ImageExtractor.js b/src/display/ImageExtractor.js
+index 7d7ba10..5b6761a 100644
+--- a/src/display/ImageExtractor.js
++++ b/src/display/ImageExtractor.js
+@@ -3,16 +3,19 @@
+ import { Filter, Rectangle, Renderer } from 'pixi.js';
+ import { Animator } from './Animator.js';
+ import { exportCorrectionShader } from './shaders/ExportCorrectionShader.js';
+-import { ConstantShaderManager } from './ConstantShaderManager.js';
+ 
+ /**
+  * Allow the transformation from an Animator into an image which can then be displayed in an <img> tag.
+  */
+ export class ImageExtractor {
+ 	/**
+-	 * Number of rendering contexts to instantiate.
++	 * DinoLegado: longest time spent drawing before the page gets its turn, in milliseconds.
+ 	 */
+-	static RENDERING_CNTX_COUNT = 3;
++	static SLICE_MS = 10;
++	/**
++	 * DinoLegado: times an element is drawn again, each on a new renderer, before giving up on it.
++	 */
++	static MAX_RETRIES = 2;
+ 	/**
+ 	 * Shader to fix an issue with the image export in PixiJS https://github.com/pixijs/pixijs/issues/10035.
+ 	 * If the dino have a brightness filter applied, artefacts will be created at render.
+@@ -26,10 +29,58 @@ export class ImageExtractor {
+ 	 */
+ 	static _queue = [];
+ 	/**
+-	 * Rendering contexts.
+-	 * @type {{instance: Renderer, busy: boolean, need_refresh: boolean}[]}
++	 * DinoLegado: a single renderer. Images are now encoded at once, so several contexts no longer help; they
++	 * only made the phone decode and hold every texture several times.
++	 * @type {{instance: Renderer, filters: WeakSet<object>} | undefined}
++	 */
++	static _renderer;
++	/**
++	 * True while the queue is being emptied.
++	 */
++	static _running = false;
++	/**
++	 * Start of the current slice of work.
++	 */
++	static _sliceStart = 0;
++
++	/**
++	 * DinoLegado: returns the renderer, replacing it if the browser took its context away (phones do it when
++	 * short of memory): everything drawn on a lost context comes out blank.
++	 */
++	static _getRenderer() {
++		if (ImageExtractor._renderer?.instance.gl.isContextLost()) ImageExtractor._dropRenderer();
++		ImageExtractor._renderer ??= {
++			instance: new Renderer({ backgroundAlpha: 0, width: 100, height: 100 }),
++			filters: new WeakSet()
++		};
++		return ImageExtractor._renderer;
++	}
++
++	static _dropRenderer() {
++		const old = ImageExtractor._renderer;
++		ImageExtractor._renderer = undefined;
++		try {
++			old?.instance.destroy(true);
++		} catch {
++			// Already gone with its context.
++		}
++	}
++
++	/**
++	 * DinoLegado: lets the page work if this slice has lasted long enough. Not a timer: browsers slow those down.
+ 	 */
+-	static _renderers = [];
++	static async _breathe() {
++		if (performance.now() - ImageExtractor._sliceStart < ImageExtractor.SLICE_MS) return;
++		await new Promise((resolve) => {
++			const channel = new MessageChannel();
++			channel.port1.onmessage = () => {
++				channel.port1.close();
++				resolve(undefined);
++			};
++			channel.port2.postMessage(0);
++		});
++		ImageExtractor._sliceStart = performance.now();
++	}
+ 
+ 	/**
+ 	 * Start the conversion by emptying the conversion queue.
+@@ -40,154 +91,142 @@ export class ImageExtractor {
+ 	 * Should not be called outside of ImageExtractor.
+ 	 */
+ 	static async _convert() {
+-		if (ImageExtractor._queue.length == 0) return;
+-		while (ImageExtractor._renderers.length < ImageExtractor.RENDERING_CNTX_COUNT) {
+-			const render = {
+-				instance: new Renderer({
+-					backgroundAlpha: 0,
+-					width: 100,
+-					height: 100
+-				}),
+-				busy: false,
+-				need_refresh: true
+-			};
+-			ConstantShaderManager.onNewGlowFilter = () => {
+-				render.need_refresh = true;
+-			};
+-			ImageExtractor._renderers.push(render);
++		if (ImageExtractor._running) return;
++		ImageExtractor._running = true;
++		// The elements queued in the same turn are all in the queue before the first one is picked.
++		await Promise.resolve();
++		ImageExtractor._sliceStart = performance.now();
++		while (ImageExtractor._queue.length > 0) {
++			await ImageExtractor._convertStills();
++			const element = ImageExtractor._queue.shift();
++			if (element) await ImageExtractor.dispatch(element);
++			await ImageExtractor._breathe();
+ 		}
+-		for (const r of ImageExtractor._renderers) {
+-			if (ImageExtractor._queue.length > 0 && !r.busy) {
+-				ImageExtractor.dispatch(r, ImageExtractor._queue.shift());
+-			}
++		ImageExtractor._running = false;
++	}
++
++	/**
++	 * DinoLegado: draws the still images waiting. They go before the animations, and between two frames of the
++	 * one being drawn: a still is one drawing and an animation dozens, so a page full of stills no longer
++	 * waits for the animations of the menu.
++	 */
++	static async _convertStills() {
++		for (;;) {
++			const next = ImageExtractor._queue.findIndex((element) => !element.animation);
++			if (next < 0) return;
++			await ImageExtractor.dispatch(ImageExtractor._queue.splice(next, 1)[0]);
++			await ImageExtractor._breathe();
+ 		}
+ 	}
+ 
+ 	/**
+-	 * Dispatch an element to render to a free renderer. Call _convert once done.
+-	 * @param {{instance: Renderer, busy: boolean, need_refresh: boolean}} renderer The renderer to use for the process.
++	 * Draws an element and gives the result to its callback. A failed drawing is tried again on a new
++	 * renderer, and never stops the ones behind it.
+ 	 * @param {{entity: Animator, callback: any, animation?: boolean, frame?: Rectangle, format: string, html:boolean}} element The element to render.
+ 	 */
+-	static async dispatch(renderer, element) {
+-		if (element && element.entity && element.callback) {
+-			element.entity.playing = false;
+-			renderer.busy = true;
+-			if (renderer.need_refresh) {
+-				renderer.need_refresh = false;
+-				// If a new glow filter has been added, we do a dummy rendering and put back the element on the queue.
+-				if (element.animation) {
+-					await ImageExtractor._renderAnimationAsRawImages(
+-						renderer.instance,
+-						element.entity,
+-						element.frame,
+-						element.format
+-					);
++	static async dispatch(element) {
++		if (!element.entity || !element.callback) return;
++		const { entity, frame, format, html, animation } = element;
++		entity.playing = false;
++		entity.filters ??= [];
++		entity.filters.push(ImageExtractor.EXPORT_CLAMP_SHADER);
++		// If a frame is defined, set the filterArea to the given frame (will prevent congel status from being cut off)
++		if (frame) entity.filterArea = frame;
++		let result;
++		for (let attempt = 0; result === undefined; ++attempt) {
++			try {
++				if (animation) {
++					result = html
++						? await ImageExtractor._renderToAnimation(entity, frame, format)
++						: await ImageExtractor._renderAnimationAsRawImages(entity, frame, format);
+ 				} else {
+-					await ImageExtractor._renderAsRawImage(
+-						renderer.instance,
+-						element.entity,
+-						element.frame,
+-						element.format
+-					);
+-				}
+-				this._queue.unshift(element);
+-			} else {
+-				// Normal rendering
+-				element.entity.filters ??= [];
+-				element.entity.filters.push(ImageExtractor.EXPORT_CLAMP_SHADER);
+-				// If a frame is defined, set the filterArea to the given frame (will prevent congel status from being cut off)
+-				if (element.frame) {
+-					element.entity.filterArea = element.frame;
+-				}
+-				if (element.animation) {
+-					if (element.html) {
+-						element.callback(
+-							await ImageExtractor._renderToAnimation(
+-								renderer.instance,
+-								element.entity,
+-								element.frame,
+-								element.format
+-							)
+-						);
+-					} else {
+-						element.callback(
+-							await ImageExtractor._renderAnimationAsRawImages(
+-								renderer.instance,
+-								element.entity,
+-								element.frame,
+-								element.format
+-							)
+-						);
+-					}
+-				} else {
+-					if (element.html) {
+-						element.callback(
+-							await ImageExtractor._renderToImage(
+-								renderer.instance,
+-								element.entity,
+-								element.frame,
+-								element.format
+-							)
+-						);
+-					} else {
+-						element.callback(
+-							await ImageExtractor._renderAsRawImage(
+-								renderer.instance,
+-								element.entity,
+-								element.frame,
+-								element.format
+-							)
+-						);
+-					}
++					result = html
++						? ImageExtractor._renderToImage(entity, frame, format)
++						: ImageExtractor._renderAsRawImage(entity, frame, format);
+ 				}
++			} catch (error) {
++				ImageExtractor._dropRenderer();
++				if (attempt < ImageExtractor.MAX_RETRIES) continue;
++				console.error('[ImageExtractor] Drawing failed', error);
++				entity.onExtractError?.(error);
++				return;
+ 			}
+-			renderer.busy = false;
+ 		}
+-		ImageExtractor._convert();
++		try {
++			element.callback(result);
++		} catch (error) {
++			console.error('[ImageExtractor] Callback failed', error);
++		}
++	}
++
++	/**
++	 * DinoLegado: a glow filter comes out wrong the first time a renderer uses it, so an entity wearing a new
++	 * one is first drawn once for nothing.
++	 * @param {{instance: Renderer, filters: WeakSet<object>}} renderer The renderer to use.
++	 * @param {Animator} entity The Animator about to be rendered.
++	 * @param {Rectangle | undefined} frame The size of the output if any.
++	 */
++	static _warmFilters(renderer, entity, frame) {
++		let fresh = false;
++		const visit = (node) => {
++			if (!node.visible) return;
++			for (const filter of node.filters ?? []) {
++				if (renderer.filters.has(filter)) continue;
++				renderer.filters.add(filter);
++				fresh = true;
++			}
++			for (const child of node.children ?? []) visit(child);
++		};
++		visit(entity);
++		if (fresh) renderer.instance.extract.pixels(entity, frame);
+ 	}
+ 
+ 	/**
+ 	 * Render the Animator to an img tag.
+-	 * @param {Renderer} renderer The renderer to use.
++	 * DinoLegado: encoded at once with toDataURL. PixiJS uses toBlob, which the browser puts off until the page
++	 * is idle: up to a second for each image on a busy page.
+ 	 * @param {Animator} entity The Animator to render.
+ 	 * @param {Rectangle | undefined} frame The size of the output if any.
+ 	 * @param {string} format Format of the output.
+-	 * @returns {Promise<HTMLImageElement>} The new div containing the animation.
++	 * @returns {HTMLImageElement} The new img tag.
+ 	 */
+-	static async _renderToImage(renderer, entity, frame, format) {
+-		return renderer.extract.image(entity, format, undefined, frame);
++	static _renderToImage(entity, frame, format) {
++		const image = new Image();
++		image.src = ImageExtractor._renderAsRawImage(entity, frame, format);
++		return image;
+ 	}
+ 
+ 	/**
+ 	 * Render the Animator as a raw image.
+-	 * @param {Renderer} renderer The renderer to use.
+ 	 * @param {Animator} entity The Animator to render.
+ 	 * @param {Rectangle | undefined} frame The size of the output if any.
+ 	 * @param {string} format Format of the output.
+-	 * @returns {Promise<string>} The new div containing the animation.
++	 * @returns {string} The image data.
+ 	 */
+-	static async _renderAsRawImage(renderer, entity, frame, format) {
+-		const img = await ImageExtractor._renderToImage(renderer, entity, frame, format);
+-		return img.getAttribute('src') ?? '';
++	static _renderAsRawImage(entity, frame, format) {
++		const renderer = ImageExtractor._getRenderer();
++		ImageExtractor._warmFilters(renderer, entity, frame);
++		const canvas = /** @type {HTMLCanvasElement} */ (renderer.instance.extract.canvas(entity, frame));
++		if (renderer.instance.gl.isContextLost()) throw new Error('WebGL context lost');
++		return canvas.toDataURL(format);
+ 	}
+ 
+ 	/**
+ 	 * Render the Animator as an animation.
+ 	 * The animation is a div tag with a 'DinoRPG-Animation' class comprised of multiple img tags.
+-	 * @param {Renderer} renderer The renderer to use.
+ 	 * @param {Animator} entity The Animator to render.
+ 	 * @param {Rectangle | undefined} frame The size of the output if any.
+ 	 * @param {string} format Format of the output.
+ 	 * @returns {Promise<HTMLDivElement>} The new div containing the animation.
+ 	 */
+-	static async _renderToAnimation(renderer, entity, frame, format) {
++	static async _renderToAnimation(entity, frame, format) {
+ 		let ret = document.createElement('div');
+ 		ret.className = 'DinoRPG-Animation';
+ 		ret.setAttribute('data-length', entity.getCurrentAnimationLength().toString());
+ 		ret.setAttribute('data-idx', '0');
+-		for (let i = 0; i < entity.getCurrentAnimationLength(); ++i) {
+-			entity.setFrame(i);
+-			const img = await ImageExtractor._renderToImage(renderer, entity, frame, format);
++		for (const [i, src] of (await ImageExtractor._renderAnimationAsRawImages(entity, frame, format)).entries()) {
++			const img = new Image();
++			img.src = src;
+ 			img.hidden = i != 0;
+ 			ret.appendChild(img);
+ 		}
+@@ -197,17 +236,18 @@ export class ImageExtractor {
+ 	/**
+ 	 * Render the Animator as an animation.
+ 	 * The animation is an array containing all the raw image of the animation in order.
+-	 * @param {Renderer} renderer The renderer to use.
+ 	 * @param {Animator} entity The Animator to render.
+ 	 * @param {Rectangle | undefined} frame The size of the output if any.
+ 	 * @param {string} format Format of the output.
+ 	 * @returns {Promise<string[]>} The array containing the animation.
+ 	 */
+-	static async _renderAnimationAsRawImages(renderer, entity, frame, format) {
++	static async _renderAnimationAsRawImages(entity, frame, format) {
+ 		const ret = [];
+ 		for (let i = 0; i < entity.getCurrentAnimationLength(); ++i) {
+ 			entity.setFrame(i);
+-			ret.push(await ImageExtractor._renderAsRawImage(renderer, entity, frame, format));
++			ret.push(ImageExtractor._renderAsRawImage(entity, frame, format));
++			await ImageExtractor._breathe();
++			await ImageExtractor._convertStills();
+ 		}
+ 		return ret;
+ 	}

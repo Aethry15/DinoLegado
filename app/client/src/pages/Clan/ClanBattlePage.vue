@@ -54,7 +54,7 @@
 						:class="{ selected: selected?.id === unit.id }"
 						@click="selectOwn(unit)"
 					>
-						<DinozMini :display="unit.display" :width="40" :height="40" still />
+						<DinozMini class="portrait" :display="unit.display" :width="50" :height="85" still />
 						<strong>{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /></strong>
 						<span>{{ $t('clanBattle.life', { life: unit.life, max: unit.maxLife }) }}</span>
 						<b>{{ $t('clanBattle.moves', { moves: unit.moves ?? 0 }) }}</b>
@@ -90,7 +90,7 @@
 							theme: 'small'
 						}"
 					>
-						<DinozMini :display="dinoz.display" :width="40" :height="40" still />
+						<DinozMini class="portrait" :display="dinoz.display" :width="50" :height="85" still />
 						<strong>{{ dinoz.name }} <ClanEggRankBadge :rank="dinoz.clanEggRank" /></strong>
 						<span>{{ $t('clanBattle.life', { life: dinoz.life, max: dinoz.maxLife }) }}</span>
 						<em v-if="dinoz.blocked">{{ $t(`clanBattle.blockedShort.${dinoz.blocked}`) }}</em>
@@ -1064,6 +1064,12 @@ $right: #f08a24;
 		border-radius: 4px;
 		background: #fff1d6;
 		box-sizing: border-box;
+		// The frame holds the tallest Dinoz whole (a 40 high one cut its head); the empty part under the
+		// feet, 32 of its 85, is taken back.
+		.portrait {
+			margin-bottom: -32px;
+			pointer-events: none;
+		}
 		&.blocked {
 			opacity: 0.65;
 		}

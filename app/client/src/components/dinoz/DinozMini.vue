@@ -26,7 +26,10 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { miniSprite } from '../../utils/miniSprites';
+import { miniSprite, miniSpritePreview, type MiniSpriteOptions } from '../../utils/miniSprites';
+
+/** Waits before drawing again a Dinoz that failed (a download cut short, on a phone above all). */
+const RETRY_MS = [2_000, 5_000, 15_000];
 
 export default defineComponent({
 	name: 'DinozMini',
@@ -45,7 +48,8 @@ export default defineComponent({
 	data() {
 		return {
 			frames: [] as string[],
-			request: 0
+			request: 0,
+			retryTimer: 0
 		};
 	},
 	computed: {
@@ -72,22 +76,37 @@ export default defineComponent({
 	},
 	beforeUnmount() {
 		this.request++;
+		window.clearTimeout(this.retryTimer);
 	},
 	methods: {
 		// The previous drawing stays until the new one is ready.
-		async draw() {
+		async draw(attempt = 0) {
 			const request = ++this.request;
+			window.clearTimeout(this.retryTimer);
 			const { display, flip, still } = this;
 			const density = this.sharp ? Math.min(3, Math.max(1, window.devicePixelRatio || 1)) : 1;
-			const frames = await miniSprite({
+			const options: MiniSpriteOptions = {
 				display,
 				flip,
 				still,
 				width: Math.round(this.width * density),
 				height: Math.round(this.height * density),
 				scale: this.scale * density
-			}).catch(() => undefined);
-			if (frames && request === this.request) this.frames = frames;
+			};
+			// An animated Dinoz stands still until its animation is ready, instead of leaving a gap.
+			if (!still && this.frames.length === 0) {
+				void miniSpritePreview(options).then(
+					preview => {
+						if (preview && request === this.request && this.frames.length === 0) this.frames = preview;
+					},
+					() => undefined
+				);
+			}
+			const frames = await miniSprite(options).catch(() => undefined);
+			if (request !== this.request) return;
+			if (frames) this.frames = frames;
+			else if (attempt < RETRY_MS.length)
+				this.retryTimer = window.setTimeout(() => void this.draw(attempt + 1), RETRY_MS[attempt]);
 		}
 	}
 });
