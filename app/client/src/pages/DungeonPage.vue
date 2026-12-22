@@ -147,7 +147,7 @@
 					</template>
 				</div>
 				<div v-if="view" class="mt-test__original-level">
-					{{ $t('dungeon.level', { level: session.position.l + 1 }) }}
+					{{ $t('dungeon.level', { level: mtDungeonDisplayLevel(session.mapId, session.position.l) }) }}
 				</div>
 			</div>
 		</template>
@@ -173,6 +173,7 @@ import { MT_DUNGEON_STEP_MS } from '../components/dungeon/mtDungeonWalkable.js';
 import MtDungeonMessageBox from '../components/dungeon/MtDungeonMessageBox.vue';
 import { mtDungeonKeyPickupMessage, mtDungeonLockedDoorMessage } from '../components/dungeon/mtDungeonKeyNames.js';
 import { mtDungeonBoundaryAction } from '../components/dungeon/mtDungeonBoundaryAction.js';
+import { mtDungeonDisplayLevel } from '../components/dungeon/mtDungeonDisplayLevel.js';
 import { advanceMtTrail, mtFollowerPositions, type MtTrailPoint } from '../components/dungeon/dungeonPartyTrail.js';
 import { DinozService } from '../services/dinoz.service.js';
 import {
