@@ -169,9 +169,9 @@ export async function excludeClanMember(req: FastifyRequest, reply: FastifyReply
 	if (member.officer && member.clan.leaderId !== req.user.id) {
 		throw new ExpectedError('Permission denied');
 	}
-	await assertClanMembershipOpen([Number(clanId)]);
 
 	await prisma.$transaction(async tx => {
+		await assertClanMembershipOpen(clanId, tx);
 		await tx.clanMember.delete({
 			where: { id: memberId }
 		});
@@ -211,9 +211,9 @@ export async function leaveClanSelf(req: FastifyRequest, reply: FastifyReply) {
 	if (member.clan.leaderId === userId) {
 		throw new ExpectedError('Leader cannot leave');
 	}
-	await assertClanMembershipOpen([member.clanId]);
 
 	await prisma.$transaction(async tx => {
+		await assertClanMembershipOpen(member.clanId, tx);
 		await tx.clanMember.delete({
 			where: { id: member.id }
 		});

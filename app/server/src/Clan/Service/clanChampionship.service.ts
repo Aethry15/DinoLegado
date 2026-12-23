@@ -66,7 +66,7 @@ const finish = (tx: Tx, id: number, now: Date, championClanId: number | null) =>
  * Pays every player once, in the transaction that ends the championship, by how far the clan went that
  * is theirs for the prize: the last registered clan they belonged to from the start of the championship
  * on (see `clanChampionshipPrizeClans`). Leaving a clan keeps its prize; joining another registered
- * clan during the groups moves the prize to it. Returns the placements, for the closing news.
+ * clan before the first knockout battle moves the prize to it. Returns the placements, for the closing news.
  */
 async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 	const [entries, matches] = await Promise.all([
@@ -176,22 +176,17 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 	return placements;
 }
 
-/** Leaving, expelling members and disbanding are locked as soon as the bracket is drawn. */
-export async function assertClanMembershipOpen(
-	clanIds: (number | null | undefined)[],
-	db: Pick<Tx, 'clanChampionshipEntry'> = prisma
-) {
-	const ids = clanIds.filter((clanId): clanId is number => Number.isInteger(clanId));
-	if (ids.length === 0) return;
-	const locked = await db.clanChampionshipEntry.findFirst({
-		where: { clanId: { in: ids }, championship: { phase: 'finals', finishedAt: null } },
+/** Disbanding would invalidate the bracket, so this lock starts at the draw. */
+export async function assertClanDisbandingOpen(clanId: number) {
+	const locked = await prisma.clanChampionshipEntry.findFirst({
+		where: { clanId, championship: { phase: 'finals', finishedAt: null } },
 		select: { id: true }
 	});
 	if (locked) throw new ExpectedError('clanBattle.membershipLocked', { statusCode: 409 });
 }
 
-/** Recruitment closes for all entries at the first knockout battle, not at the draw or a bye. */
-export async function assertClanAdmissionOpen(clanId: number, db: Pick<Tx, 'clanChampionshipEntry'>, at = new Date()) {
+/** Joining, leaving and expulsions close for every registered clan at the first actual knockout battle. */
+export async function assertClanMembershipOpen(clanId: number, db: Pick<Tx, 'clanChampionshipEntry'>, at = new Date()) {
 	const locked = await db.clanChampionshipEntry.findFirst({
 		where: {
 			clanId,

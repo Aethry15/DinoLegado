@@ -21,7 +21,7 @@
 		"occupied": "Der Dino befindet sich gerade im Kampf.",
 		"pageTitle": "DinoLegado [ Clan-Meisterschaft ]",
 		"title": "Clan-Meisterschaft",
-		"help": "Die Clan-Meisterschaft findet alle zwei Monate statt. Die acht besten Clans der Gruppenphase erreichen die K.-o.-Runden. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Angemeldete Clans können bis zum Beginn des ersten K.-o.-Kampfes Bewerbungen annehmen und Mitglieder aufnehmen. Sobald die Paarungen feststehen, kannst du den Clan nicht mehr verlassen. Wenn du vorher austrittst, behältst du den Preis deines Clans, außer du trittst einem anderen angemeldeten Clan bei.",
+		"help": "Die Clan-Meisterschaft findet alle zwei Monate statt. Die acht besten Clans der Gruppenphase erreichen die K.-o.-Runden. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Angemeldete Clans können bis zum Beginn des ersten K.-o.-Kampfes Bewerbungen entgegennehmen und Mitglieder aufnehmen oder ausschließen. Bis dahin kannst du auch selbst austreten. Du behältst dann den Preis deines Clans, außer du trittst einem anderen angemeldeten Clan bei.",
 		"noBattles": "Dieser Clan hat noch keine Schlacht ausgetragen.",
 		"status": {
 			"scheduled": "Geplant",
@@ -1378,7 +1378,7 @@
 			"fallen": "Dieser Dinoz ist in der Schlacht gefallen und kann nicht mehr hinein.",
 			"level": "In der Meisterschaft dürfen nur Dinoz bis Stufe {level} kämpfen.",
 			"noLevelUp": "Dieser Dinoz kann nicht aufsteigen, solange er auf dem Meisterschaftsbrett steht.",
-			"membershipLocked": "Mit Beginn des ersten K.-o.-Kampfes sind Bewerbungen und Beitritte bei angemeldeten Clans gesperrt. Sobald die Paarungen feststehen, sind Austritte, Ausschlüsse und die Auflösung des Clans gesperrt. Diese Regeln gelten bis zum Ende der Meisterschaft.",
+			"membershipLocked": "Mit Beginn des ersten K.-o.-Kampfes sind Bewerbungen, Beitritte, Austritte und Ausschlüsse bei angemeldeten Clans gesperrt. Sobald die Paarungen feststehen, kann der Clan nicht mehr aufgelöst werden. Beide Einschränkungen gelten bis zum Ende der Meisterschaft.",
 			"playerLimit": "Du hast bereits die Höchstzahl an Dinoz auf dem Spielfeld.",
 			"clanLimit": "Dein Clan hat bereits die Höchstzahl an Dinoz auf dem Spielfeld.",
 			"rankLimit": "Dein Clan hat in dieser Schlacht bereits seine {max} Rang-Dinoz eingesetzt.",

@@ -21,7 +21,7 @@
 		"occupied": "Le Dino est actuellement en combat.",
 		"pageTitle": "DinoLegado [ Championnat des Clans ]",
 		"title": "Championnat des Clans",
-		"help": "Le Championnat des Clans a lieu tous les deux mois. Les huit meilleurs clans de la phase de groupes passent en phase finale. Cliquez sur un score pour voir le plateau. Seuls les Dinoz de niveau 25 ou moins peuvent combattre. Les clans inscrits peuvent recevoir des candidatures et accepter des membres jusqu’au début du premier combat de la phase finale. Vous ne pouvez plus quitter votre clan dès que le tableau est établi. Si vous partez avant, vous gardez sa récompense, sauf si vous rejoignez un autre clan inscrit.",
+		"help": "Le Championnat des Clans a lieu tous les deux mois. Les huit meilleurs clans de la phase de groupes passent en phase finale. Cliquez sur un score pour voir le plateau. Seuls les Dinoz de niveau 25 ou moins peuvent combattre. Les clans inscrits peuvent recevoir des candidatures, accepter des membres et en exclure jusqu’au début du premier combat de la phase finale. Vous pouvez aussi quitter votre clan jusque-là. Si vous partez, vous gardez sa récompense, sauf si vous rejoignez un autre clan inscrit.",
 		"noBattles": "Ce clan n’a encore disputé aucune bataille.",
 		"status": {
 			"scheduled": "Programmée",
@@ -1430,7 +1430,7 @@
 			"fallen": "Ce Dinoz est tombé dans la bataille et ne peut plus y entrer.",
 			"level": "Seuls les Dinoz de niveau {level} ou moins peuvent combattre dans le championnat.",
 			"noLevelUp": "Ce Dinoz ne peut pas monter de niveau tant qu’il est sur le plateau du championnat.",
-			"membershipLocked": "Les candidatures et les admissions dans les clans inscrits prennent fin au début du premier combat de la phase finale. Dès que le tableau est établi, il est impossible de quitter un clan, d’exclure un membre ou de dissoudre le clan. Ces restrictions prennent fin à la clôture du championnat.",
+			"membershipLocked": "Dès le début du premier combat de la phase finale, les candidatures, les admissions, les départs et les exclusions sont bloqués dans les clans inscrits. Ces clans ne peuvent plus être dissous dès que le tableau est établi. Les deux restrictions prennent fin à la clôture du championnat.",
 			"playerLimit": "Vous avez déjà le nombre maximum de Dinoz sur le plateau.",
 			"clanLimit": "Votre clan a déjà le nombre maximum de Dinoz sur le plateau.",
 			"rankLimit": "Votre clan a déjà utilisé ses {max} Dinoz de rang dans cette bataille.",

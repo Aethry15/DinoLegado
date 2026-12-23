@@ -11,7 +11,7 @@ import { prisma } from '../../prisma.js';
 import { removeMoney } from '../../User/Controller/money.controller.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import { clanIdParamSchema, joinRequestIdParamSchema } from '../Schema/clan.schema.js';
-import { assertClanAdmissionOpen } from './clanChampionship.service.js';
+import { assertClanMembershipOpen } from './clanChampionship.service.js';
 
 export async function getJoinRequestslist(req: FastifyRequest, reply: FastifyReply) {
 	const params = clanIdParamSchema.parse(req.params);
@@ -70,7 +70,7 @@ export async function acceptJoinClanRequest(req: FastifyRequest, reply: FastifyR
 			throw new ExpectedError('clan.join.clanIsFull');
 		}
 		const dateJoin = new Date();
-		await assertClanAdmissionOpen(clanId, tx, dateJoin);
+		await assertClanMembershipOpen(clanId, tx, dateJoin);
 		const member = await tx.clanMember.create({
 			data: {
 				clanId,
@@ -213,7 +213,7 @@ export async function joinClan(req: FastifyRequest, reply: FastifyReply) {
 	}
 
 	const request = await prisma.$transaction(async tx => {
-		await assertClanAdmissionOpen(params.clanId, tx);
+		await assertClanMembershipOpen(params.clanId, tx);
 		await removeMoney(userId, CLAN_JOIN_MONEY, tx);
 		return tx.clanJoinRequest.create({
 			data: {

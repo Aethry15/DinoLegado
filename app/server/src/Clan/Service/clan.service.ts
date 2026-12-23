@@ -21,7 +21,7 @@ import {
 	searchClansSchema,
 	updateClanLangsSchema
 } from '../Schema/clan.schema.js';
-import { assertClanMembershipOpen } from './clanChampionship.service.js';
+import { assertClanDisbandingOpen } from './clanChampionship.service.js';
 
 export async function createClan(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
@@ -236,7 +236,7 @@ export async function deleteClan(req: FastifyRequest, reply: FastifyReply) {
 	if (clan.leaderId !== userId) {
 		throw new ExpectedError('Permission denied');
 	}
-	await assertClanMembershipOpen([clanId]);
+	await assertClanDisbandingOpen(clanId);
 
 	await prisma.$transaction([
 		prisma.clanJoinRequest.deleteMany({ where: { clanId } }),

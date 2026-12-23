@@ -1,10 +1,13 @@
 import { CLAN_CHAMPIONSHIP_GROUP_ROUNDS } from '@dinorpg/core/models/clan/clanChampionship.js';
 import { CLAN_JOIN_MONEY, CLAN_MAX_MEMBERS_AMOUNT } from '@dinorpg/core/models/clan/constants.js';
+import { ClanHistoryType } from '@dinorpg/core/models/enums/ClanHistoryType.js';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
+import { deleteClan } from '../../src/Clan/Service/clan.service.js';
 import { getClanBattle, joinClanBattle, openClanBattle } from '../../src/Clan/Service/clanBattle.service.js';
-import { assertClanAdmissionOpen, assertClanMembershipOpen } from '../../src/Clan/Service/clanChampionship.service.js';
+import { assertClanDisbandingOpen, assertClanMembershipOpen } from '../../src/Clan/Service/clanChampionship.service.js';
 import { acceptJoinClanRequest, joinClan } from '../../src/Clan/Service/clanJoinRequest.service.js';
+import { excludeClanMember, leaveClanSelf } from '../../src/Clan/Service/clanMember.service.js';
 import { getActiveGameEvents, isEventEndingInDays } from '../../src/GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
@@ -41,21 +44,96 @@ async function drawnBracket() {
 			{ championshipId, round, slot: 1, battleId: battle.id }
 		]
 	});
-	const req = (id: string, params: Record<string, number>) =>
-		({ user: { id }, params }) as unknown as Parameters<typeof joinClan>[0];
+	const req = (id: string, params: Record<string, number>, name?: string) =>
+		({ user: { id, name }, params }) as unknown as Parameters<typeof joinClan>[0];
 	const reply = { send: vi.fn(), header: vi.fn() } as unknown as Parameters<typeof joinClan>[1];
 	const apply = (id: string) => joinClan(req(id, { clanId }), reply);
 	const accept = (requestId: number) => acceptJoinClanRequest(req(leader.id, { requestId }), reply);
 	vi.useFakeTimers({ toFake: ['Date'] });
 	vi.setSystemTime(+start - 1);
-	return { start, battle, clanId, other, championshipId, round, apply, accept, reply };
+	return { start, battle, clanId, other, championshipId, round, apply, accept, reply, req, leader };
 }
+
+async function addMember(clanId: number) {
+	const user = await createTestUser();
+	await prisma.user.update({ where: { id: user.id }, data: { clanId } });
+	const member = await prisma.clanMember.create({ data: { clanId, userId: user.id } });
+	return { user, memberId: member.id };
+}
+
+it('allows leaving and expulsion after the draw until one millisecond before kickoff, but not disbanding', async () => {
+	const { clanId, leader, req, reply } = await drawnBracket();
+	const leaving = await addMember(clanId);
+	const expelled = await addMember(clanId);
+	await expect(deleteClan(req(leader.id, { clanId }), reply)).rejects.toThrow('clanBattle.membershipLocked');
+	await leaveClanSelf(req(leaving.user.id, {}, leaving.user.name), reply);
+	await excludeClanMember(req(leader.id, { clanId, memberId: expelled.memberId }), reply);
+	for (const { user } of [leaving, expelled]) {
+		expect(await prisma.clanMember.findUnique({ where: { userId: user.id } })).toBeNull();
+		expect((await prisma.user.findUniqueOrThrow({ where: { id: user.id } })).clanId).toBeNull();
+	}
+	const history = await prisma.clanHistory.findMany({ where: { clanId }, orderBy: { id: 'asc' } });
+	expect(history).toMatchObject([
+		{ type: ClanHistoryType.PLAYER_LEAVE, authorId: leaving.user.id, authorMessage: leaving.user.name },
+		{ type: ClanHistoryType.PLAYER_EXCLUSION, authorId: leader.id, authorMessage: expelled.user.name }
+	]);
+});
+
+it('locks both departures at the first knockout for all entries until the championship ends', async () => {
+	const { start, battle, championshipId, round, req, reply, other } = await drawnBracket();
+	const leader = await createTestUser();
+	const { id: clanId } = await prisma.clan.create({ data: { name: 'Charlie', leaderId: leader.id, langs: [] } });
+	await prisma.clanChampionshipEntry.create({ data: { championshipId, clanId } });
+	await prisma.clanMember.create({ data: { clanId, userId: leader.id } });
+	const { user, memberId } = await addMember(clanId);
+	const leave = () => leaveClanSelf(req(user.id, {}, user.name), reply);
+	const exclude = () => excludeClanMember(req(leader.id, { clanId, memberId }), reply);
+	vi.setSystemTime(start);
+	await expect(leave()).rejects.toThrow('clanBattle.membershipLocked');
+	await expect(exclude()).rejects.toThrow('clanBattle.membershipLocked');
+	const outsider = await addMember(other.id);
+	await leaveClanSelf(req(outsider.user.id, {}, outsider.user.name), reply);
+	await prisma.clanBattle.update({ where: { id: battle.id }, data: { finishedAt: battle.endAt } });
+	await prisma.clanChampionship.update({ where: { id: championshipId }, data: { round: round + 1 } });
+	vi.setSystemTime(+battle.endAt + 1);
+	await expect(leave()).rejects.toThrow('clanBattle.membershipLocked');
+	await expect(exclude()).rejects.toThrow('clanBattle.membershipLocked');
+	expect(await prisma.clanHistory.count({ where: { clanId } })).toBe(0);
+	expect((await prisma.user.findUniqueOrThrow({ where: { id: user.id } })).clanId).toBe(clanId);
+	await prisma.clanChampionship.update({
+		where: { id: championshipId },
+		data: { phase: 'finished', finishedAt: new Date() }
+	});
+	await exclude();
+	const returning = await addMember(clanId);
+	await leaveClanSelf(req(returning.user.id, {}, returning.user.name), reply);
+	expect(await prisma.clanMember.count({ where: { clanId } })).toBe(1);
+});
+
+it('preserves leader and officer protections before kickoff', async () => {
+	const { clanId, leader, req, reply } = await drawnBracket();
+	const { id: leaderId } = await prisma.clanMember.findUniqueOrThrow({ where: { userId: leader.id } });
+	const officer = await addMember(clanId);
+	const second = await addMember(clanId);
+	await prisma.clanMember.updateMany({
+		where: { id: { in: [officer.memberId, second.memberId] } },
+		data: { officer: true }
+	});
+	await expect(leaveClanSelf(req(leader.id, {}, leader.name), reply)).rejects.toThrow('Leader cannot leave');
+	await expect(excludeClanMember(req(officer.user.id, { clanId, memberId: leaderId }), reply)).rejects.toThrow(
+		'Cannot exclude the leader'
+	);
+	await expect(excludeClanMember(req(officer.user.id, { clanId, memberId: second.memberId }), reply)).rejects.toThrow(
+		'Permission denied'
+	);
+	await excludeClanMember(req(leader.id, { clanId, memberId: officer.memberId }), reply);
+});
 
 it('admits a player up to one millisecond before the first knockout and lets them fight', async () => {
 	const { clanId, start, battle, apply, accept, reply } = await drawnBracket();
 	const user = await createTestUser();
 	const userId = user.id;
-	await expect(assertClanMembershipOpen([clanId])).rejects.toThrow('clanBattle.membershipLocked');
+	await expect(assertClanDisbandingOpen(clanId)).rejects.toThrow('clanBattle.membershipLocked');
 	await apply(userId);
 	const request = await prisma.clanJoinRequest.findUniqueOrThrow({ where: { userId } });
 	await accept(request.id);
@@ -83,7 +161,7 @@ it('blocks pending approvals and new applications at kickoff without charging or
 	expect(await prisma.clanJoinRequest.findUnique({ where: { userId } })).toBeNull();
 	const wallet = await prisma.userWallet.findUniqueOrThrow({ where: { userId_type: { userId, type: 'GOLD' } } });
 	expect(wallet.amount).toBe(outsider.wallets.find(w => w.type === 'GOLD')!.amount);
-	await assertClanAdmissionOpen(other.id, prisma);
+	await assertClanMembershipOpen(other.id, prisma);
 	await prisma.clanBattle.update({ where: { id: battle.id }, data: { finishedAt: battle.endAt } });
 	await prisma.clanChampionship.update({ where: { id: championshipId }, data: { round: round + 1 } });
 	vi.setSystemTime(+battle.endAt + 1);
@@ -172,9 +250,11 @@ it.each(['late', 'before', 'outside', 'exact'])('checks membership at battle sta
 		expect(await prisma.clanBattleDinoz.count({ where: { battleId: battle.id } })).toBe(1);
 	}
 	await prisma.clanChampionshipEntry.create({ data: { championshipId, clanId } });
-	await assertClanMembershipOpen([clanId]);
+	await assertClanDisbandingOpen(clanId);
+	await assertClanMembershipOpen(clanId, prisma);
 	await prisma.clanChampionship.update({ where: { id: championshipId }, data: { phase: 'finals' } });
-	await expect(assertClanMembershipOpen([clanId])).rejects.toThrow('clanBattle.membershipLocked');
+	await expect(assertClanDisbandingOpen(clanId)).rejects.toThrow('clanBattle.membershipLocked');
+	await assertClanMembershipOpen(clanId, prisma);
 });
 it('keeps the board secret until the battle starts, showing only the clans', async () => {
 	const a = await createTestUser(),
