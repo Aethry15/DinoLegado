@@ -961,7 +961,16 @@ async function memberView(
 				orderBy: { position: 'asc' },
 				include: {
 					dinoz: {
-						select: { id: true, name: true, display: true, level: true, userId: true, user: { select: { name: true } } }
+						select: {
+							id: true,
+							name: true,
+							display: true,
+							level: true,
+							life: true,
+							maxLife: true,
+							userId: true,
+							user: { select: { name: true } }
+						}
 					}
 				}
 			})
@@ -997,6 +1006,8 @@ async function memberView(
 			name: dinoz.name,
 			display: dinoz.display,
 			level: dinoz.level,
+			life: dinoz.life,
+			maxLife: dinoz.maxLife,
 			userName: dinoz.user.name,
 			mine: dinoz.userId === viewerId
 		})),

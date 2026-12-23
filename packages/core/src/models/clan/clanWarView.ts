@@ -104,7 +104,7 @@ export interface ClanWarMemberView {
 	/** Ingredients the clan holds, by id. */
 	treasure: Record<number, number>;
 	/** In the order they come out to defend. */
-	guards: (ClanWarDinozView & { mine: boolean })[];
+	guards: (ClanWarDinozView & { life: number; maxLife: number; mine: boolean })[];
 	/** The viewer's Dinoz that are not guards yet. */
 	candidates: (Omit<ClanWarDinozView, 'userName'> & { blocked?: ClanWarGuardBlock })[];
 	/** The viewer's Dinoz that already fight in a running war. */

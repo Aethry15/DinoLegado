@@ -155,8 +155,10 @@ describe('guards', () => {
 		await expect(assertNotGuardingCastle([dinoz[3].id])).resolves.toBeUndefined();
 
 		await call(orderCastleGuards, clan.leader, { dinozIds: [dinoz[2].id, dinoz[0].id] });
-		const order = (await view(clan.leader, clan.id)).member?.guards.map(guard => guard.dinozId);
-		expect(order).toEqual([dinoz[2].id, dinoz[0].id, dinoz[1].id]);
+		await prisma.dinoz.update({ where: { id: dinoz[2].id }, data: { life: 40, maxLife: 90 } });
+		const guards = (await view(clan.leader, clan.id)).member?.guards;
+		expect(guards?.map(guard => guard.dinozId)).toEqual([dinoz[2].id, dinoz[0].id, dinoz[1].id]);
+		expect(guards?.[0]).toMatchObject({ life: 40, maxLife: 90 });
 
 		await call(removeCastleGuard, clan.leader, { dinozId: dinoz[0].id });
 		await expect(assertNotGuardingCastle([dinoz[0].id])).resolves.toBeUndefined();

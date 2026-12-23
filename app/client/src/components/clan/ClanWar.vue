@@ -77,28 +77,41 @@
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
 				<ol v-if="member.guards.length" class="guards">
 					<li v-for="(guard, index) in member.guards" :key="guard.dinozId">
-						<b class="order">{{ index + 1 }}</b>
-						<DinozMini class="portrait" :display="guard.display" :width="55" :height="60" still />
-						<div>
-							<strong>{{ guard.name }}</strong>
-							<span>{{ $t('clanWar.level', { level: guard.level }) }} · {{ guard.userName }}</span>
+						<div class="top">
+							<b class="order">{{ index + 1 }}</b>
+							<DinozMini class="portrait" :display="guard.display" :width="50" :height="85" still />
+							<div class="tools">
+								<button
+									v-if="member.canManage && index > 0"
+									class="up"
+									type="button"
+									:disabled="busy"
+									:aria-label="$t('clanWar.moveUp', { name: guard.name })"
+									v-tippy="{ content: $t('clanWar.moveUp', { name: guard.name }), theme: 'small' }"
+									@click="moveUp(index)"
+								>
+									▲
+								</button>
+								<button
+									v-if="guard.mine"
+									class="up"
+									type="button"
+									:disabled="busy"
+									:aria-label="$t('clanWar.withdraw')"
+									v-tippy="{ content: $t('clanWar.withdraw'), theme: 'small' }"
+									@click="withdraw(guard.dinozId)"
+								>
+									✕
+								</button>
+							</div>
 						</div>
-						<div class="tools">
-							<button
-								v-if="member.canManage && index > 0"
-								class="up"
-								type="button"
-								:disabled="busy"
-								:aria-label="$t('clanWar.moveUp', { name: guard.name })"
-								v-tippy="{ content: $t('clanWar.moveUp', { name: guard.name }), theme: 'small' }"
-								@click="moveUp(index)"
-							>
-								▲
-							</button>
-							<button v-if="guard.mine" class="small" type="button" :disabled="busy" @click="withdraw(guard.dinozId)">
-								{{ $t('clanWar.withdraw') }}
-							</button>
+						<strong>{{ guard.name }}</strong>
+						<span>{{ $t('clanWar.level', { level: guard.level }) }}</span>
+						<div class="life" role="img" :aria-label="lifeText(guard.life, guard.maxLife)">
+							<i :style="{ width: `${(100 * guard.life) / guard.maxLife}%` }" />
+							<span>{{ lifeText(guard.life, guard.maxLife) }}</span>
 						</div>
+						<span :title="guard.userName">{{ guard.userName }}</span>
 					</li>
 				</ol>
 				<ul v-if="here.length" class="candidates">
@@ -450,13 +463,14 @@ export default defineComponent({
 h3,
 h4 {
 	color: #a5512d;
-	font-family: Arial, sans-serif;
+	font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
 	font-variant: small-caps;
 	font-weight: bold;
+	text-shadow: none;
 }
 h3 {
 	margin: 14px 0 6px;
-	font-size: 16px;
+	font-size: 18px;
 	border-bottom: 1px solid #e0b27a;
 }
 h4 {
@@ -605,6 +619,47 @@ h4 {
 .candidates li {
 	border-style: dashed;
 	background: transparent;
+}
+.guards {
+	grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+	li {
+		display: block;
+		padding: 3px 5px 4px;
+		text-align: center;
+		line-height: 1.2;
+	}
+	.top {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: start;
+	}
+	.order {
+		text-align: left;
+	}
+	// As in the championship: the tall Dinoz need the high frame, whose lower part is empty.
+	.portrait {
+		margin-bottom: -32px;
+		pointer-events: none;
+	}
+	.tools {
+		flex-direction: column;
+		align-items: flex-end;
+	}
+	.up {
+		width: 22px;
+		height: 20px;
+		padding: 0;
+		font-size: 10px;
+		line-height: 1;
+	}
+	.life {
+		height: 14px;
+		margin: 2px 0;
+		span {
+			font-size: 10px;
+			line-height: 13px;
+		}
+	}
 }
 .order {
 	width: 18px;
