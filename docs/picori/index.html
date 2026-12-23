@@ -269,9 +269,43 @@
 				border: 1px solid var(--line);
 				border-radius: 12px;
 				background: linear-gradient(115deg, #3b2021, #211b22);
+				font-size: 13px;
+				line-height: 1.5;
+				color: var(--soft);
 			}
-			#inti span {
+			#inti > span {
 				flex: 1 1 265px;
+			}
+			#intiTraining {
+				flex-basis: 100%;
+				padding-bottom: 10px;
+				border-bottom: 1px solid #734337;
+			}
+			#intiTraining label {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				color: #fff3d3;
+				cursor: pointer;
+				padding: 5px 0;
+			}
+			#intiTraining input {
+				width: 16px;
+				height: 16px;
+				margin: 0;
+			}
+			#intiTraining b {
+				color: #ffda92;
+			}
+			#intiTraining output {
+				color: #afe7ac;
+			}
+			#intiTraining output[data-locked] {
+				color: #ffb093;
+			}
+			#invoke:disabled {
+				cursor: default;
+				opacity: 0.58;
 			}
 			#inti strong,
 			#inti a {
@@ -613,14 +647,21 @@
 					>
 				</section>
 			</div>
-			<p id="inti">
+			<div id="inti">
+				<div id="intiTraining">
+					<div class="row">
+						<strong>Requisitos de Inti</strong>
+						<output id="intiState" aria-live="polite"></output>
+					</div>
+					<div id="intiSkills" class="row" role="group" aria-label="Competencias del Picori de prueba"></div>
+				</div>
 				<button id="invoke"><img src="./assets/Inti.png" width="48" height="36" alt="" />Invocar a Inti</button>
 				<span
 					><strong>+10 % de multigolpe</strong> para todo el equipo hasta el final del combate. El bono de Inti no se
 					acumula.</span
 				>
 				<a href="./Inti.mp4">Ver el vídeo de cuatro golpes</a>
-			</p>
+			</div>
 			<p>
 				Cambia de paleta para comparar el mismo Picori. Los PV máximos ajustan la escala. El daño de cada escena es
 				ilustrativo. La secuencia se detiene al morir.

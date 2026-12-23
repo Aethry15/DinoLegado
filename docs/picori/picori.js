@@ -1512,6 +1512,37 @@ const allButton = $('all'),
 	animation = $('animation');
 // Un único Picori de prueba con una subida de Aire pendiente. Los seis modelos son apariencias del mismo Dino.
 let trainee = { race: 'picori', tree: 'VANILLA', pending: 'AIR', air: 0, skills: [PlumajeLigero.skill.name] };
+// Las casillas simulan lo que ya aprendió este Picori. Cambiarlas conserva Vuelo y Plumaje Ligero.
+function initIntiTraining() {
+	const choices = PicoriInti.requirements.map(({ id, name, source }) => {
+		const label = document.createElement('label');
+		const input = document.createElement('input');
+		input.type = 'checkbox';
+		input.value = id;
+		input.checked = true;
+		const title = document.createElement('b');
+		title.textContent = name;
+		label.append(input, title, '· ' + source);
+		$('intiSkills').append(label);
+		return { input, id, name };
+	});
+	function update() {
+		const { skill, learn, knows } = PicoriInti;
+		const skills = trainee.skills.filter(id => id !== skill.id && !skill.unlockedFrom.includes(id));
+		for (const { input, id } of choices) if (input.checked) skills.push(id);
+		trainee = learn({ ...trainee, skills });
+		const ready = knows(trainee);
+		const missing = choices.filter(c => !c.input.checked).map(c => c.name);
+		$('invoke').disabled = !ready;
+		$('intiState').toggleAttribute('data-locked', !ready);
+		$('intiState').textContent = ready ? 'Inti aprendida' : 'Pendiente · ' + missing.join(', ');
+	}
+	$('intiSkills').onchange = () => {
+		update();
+		refresh();
+	};
+	update();
+}
 let flightResult = null;
 $('learnFlight').onclick = () => {
 	if (!PicoriVuelo.available(trainee)) return;
@@ -1598,6 +1629,7 @@ function showSwatches(list) {
 	}
 }
 function init() {
+	initIntiTraining();
 	for (const a of actions) animation.add(new Option(a.label, a.key));
 	$('paleta').onchange = () => {
 		selectPlumage(lastColors[$('paleta').value]);
@@ -1673,7 +1705,8 @@ function refresh() {
 	seek.value = start;
 	const compare = !pressed(allButton) && animation.value === 'ligero';
 	const flight = !pressed(allButton) && animation.value === 'envol';
-	const waiting = flight && !flightResult;
+	const locked = !pressed(allButton) && animation.value === 'inti' && !PicoriInti.knows(trainee);
+	const waiting = (flight && !flightResult) || locked;
 	if (waiting) {
 		playing = false;
 		start = 0;
@@ -1683,7 +1716,10 @@ function refresh() {
 	play.disabled = seek.disabled = $('repeat').disabled = waiting;
 	$('recovery').hidden = !compare;
 	if (pressed(allButton)) groupArena(start / 1000);
-	else if (flight) {
+	else if (locked) {
+		$('current').textContent = 'Faltan requisitos';
+		scene(0, 'stand', 0);
+	} else if (flight) {
 		const t = start / 1000;
 		const airborne = flightResult?.flying && t >= PicoriVuelo.takeoff;
 		const status = waiting ? 'Subida de Aire disponible' : 'Aire +1 · Energía ' + flightResult.energy + ' / 100';

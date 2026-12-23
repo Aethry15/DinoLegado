@@ -142,6 +142,65 @@ async function checkRecovery(page) {
 	console.log('Plumaje Ligero OK · 15 % personal, tope, turnos consecutivos, redondeo y rebobinado.');
 }
 
+async function checkIntiTraining(page) {
+	await page.evaluate(() => {
+		const { learn, knows, newFight, skill } = PicoriInti;
+		const base = { race: 'picori', tree: 'VANILLA', hp: 150, attacker: true, multihit: 1.2 };
+		const required = [11311, 41309, 61121];
+		const check = (ok, why) => {
+			if (!ok) throw Error('Inti · ' + why);
+		};
+		check(!skill.isBaseSkill && skill.element.join() === 'FIRE,LIGHTNING', 'ramas de la invocación');
+		for (let mask = 0; mask < 8; mask++) {
+			const skills = required.filter((_, i) => mask & (1 << i));
+			const dino = { ...base, skills };
+			const attempt = learn(dino);
+			check(knows(attempt) === (mask === 7), 'requisitos ' + mask);
+			check(learn(attempt) === attempt, 'sin duplicados');
+			const fight = newFight();
+			check(!fight.cast(dino), 'debe aprender Inti antes de invocarla');
+			check(fight.cast(attempt) === (mask === 7), 'invocación ' + mask);
+			if (mask !== 7) {
+				check(attempt === dino && fight.multihit(dino) === 1.2, 'sin bono parcial');
+				check(!fight.cast({ ...dino, skills: [...skills, skill.id] }), 'no basta el nombre de la habilidad');
+			}
+		}
+		for (const id of required) {
+			const partial = required.filter(n => n !== id);
+			check(knows(learn({ ...base, skills: [...partial, id] })), 'última competencia ' + id);
+		}
+		check(!knows(learn({ ...base, skills: required, race: 'cargou' })), 'raza distinta');
+		check(!knows(learn({ ...base, skills: required, tree: 'ETHER' })), 'aprendizaje en árbol de éter');
+		const fight = newFight();
+		check(
+			!fight.cast({ ...base, skills: required.slice(0, 2) }) && !fight.cast({ ...base, skills: [61121] }),
+			'sin compartir competencias'
+		);
+		const ready = learn({ ...base, skills: required });
+		check(!fight.cast({ ...ready, escaped: true }) && fight.cast(ready), 'huida sin consumir el bono');
+	});
+	const invoke = page.locator('#invoke');
+	const choices = page.locator('#intiSkills input');
+	assert.equal(await choices.count(), 3);
+	await page.selectOption('#animation', 'inti');
+	for (const [i, label] of ['Combustión', 'Zancadilla', 'Invocador'].entries()) {
+		await choices.nth(i).uncheck();
+		assert(await invoke.isDisabled());
+		assert((await page.locator('#intiState').innerText()).includes(label));
+		assert(await page.locator('#play').isDisabled());
+		assert.equal(await page.locator('#seek').inputValue(), '0');
+		await page.selectOption('#animation', 'attack');
+		assert(await page.locator('#play').isEnabled());
+		await page.selectOption('#animation', 'inti');
+		assert(await page.locator('#repeat').isDisabled());
+		await choices.nth(i).check();
+		assert(await invoke.isEnabled());
+		assert(await page.locator('#play').isEnabled());
+	}
+	assert(await page.evaluate(() => PicoriVuelo.knows(trainee) && trainee.skills.includes(PlumajeLigero.skill.name)));
+	console.log('Requisitos de Inti OK · 8 combinaciones, mismo Picori, sin duplicados ni activación por el selector.');
+}
+
 async function check() {
 	const browser = await chromium.launch({ channel: process.env.PICORI_BROWSER || undefined });
 	try {
@@ -155,13 +214,14 @@ async function check() {
 		});
 		await checkFlight(page);
 		await checkRecovery(page);
+		await checkIntiTraining(page);
 		await page.locator('#invoke').click();
 		assert(await page.locator('#recovery').isHidden());
 		const stats = await page.evaluate(() => {
 			playing = false;
 			const { newFight, combo, pose } = window.PicoriInti;
 			const fight = newFight();
-			const a = Object.freeze({ race: 'picori', hp: 150, attacker: true, multihit: 1.2 });
+			const a = Object.freeze({ ...trainee, hp: 150, attacker: true, multihit: 1.2 });
 			const b = { ...a, race: 'aliado', multihit: 1.1 };
 			const rival = { ...a, attacker: false };
 			const near = (a, b) => Math.abs(a - b) < 1e-9;

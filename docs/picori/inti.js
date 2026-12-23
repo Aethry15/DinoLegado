@@ -5,12 +5,35 @@ window.PicoriInti = (() => {
 	const duration = 11;
 	const blessingTime = 5.575;
 
+	// Identificadores del árbol normal de DinoLegado. Invocador lo enseña el PNJ de la raza.
+	const requirements = [
+		{ id: 11311, name: 'Combustión', source: 'Fuego' },
+		{ id: 41309, name: 'Zancadilla', source: 'Rayo' },
+		{ id: 61121, name: 'Invocador', source: 'PNJ' }
+	];
+	const skill = {
+		id: 'inti',
+		race: 'picori',
+		type: 'I',
+		tree: 'VANILLA',
+		element: ['FIRE', 'LIGHTNING'],
+		isBaseSkill: false,
+		unlockedFrom: requirements.map(r => r.id)
+	};
+	const qualified = dino => dino.race === skill.race && skill.unlockedFrom.every(id => dino.skills?.includes(id));
+	const knows = dino => qualified(dino) && dino.skills.includes(skill.id);
+	function learn(dino) {
+		if (dino.tree !== skill.tree || !qualified(dino) || dino.skills.includes(skill.id)) return dino;
+		return { ...dino, skills: [...dino.skills, skill.id] };
+	}
+
 	// Una marca por bando y combate. El multiplicador se consulta sin modificar la base.
 	function newFight() {
 		const teams = new Set();
 		function cast(caster) {
 			if (
-				caster.race !== 'picori' ||
+				!knows(caster) ||
+				caster.escaped ||
 				!(caster.hp > 0) ||
 				typeof caster.attacker !== 'boolean' ||
 				teams.has(caster.attacker)
@@ -39,7 +62,14 @@ window.PicoriInti = (() => {
 		return hits;
 	}
 	// Tiradas fijas para que cada reproducción muestre el mismo ejemplo.
-	const caster = { race: 'picori', hp: 150, attacker: true, multihit: 1.2 };
+	const caster = learn({
+		race: 'picori',
+		tree: 'VANILLA',
+		skills: skill.unlockedFrom,
+		hp: 150,
+		attacker: true,
+		multihit: 1.2
+	});
 	const fight = newFight();
 	fight.cast(caster);
 	const hitCount = combo(fight, caster, [0.12, 0.27, 0.18, 0.7]);
@@ -155,5 +185,5 @@ window.PicoriInti = (() => {
 		}
 		ctx.restore();
 	}
-	return { art, duration, newFight, combo, pose, draw, bless };
+	return { art, duration, requirements, skill, learn, knows, newFight, combo, pose, draw, bless };
 })();

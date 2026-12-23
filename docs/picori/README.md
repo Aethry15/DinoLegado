@@ -43,6 +43,10 @@ La [simulación](./ligero.js) multiplica la tasa de recuperación por 1,15 antes
 
 [Ver la invocación y los cuatro golpes en MP4](./Inti.mp4) · [Descargar el dibujo con fondo transparente](./assets/Inti.png)
 
+El Picori necesita **Combustión** (Fuego) y **Zancadilla** (Rayo) para aprender Inti en el árbol normal. También debe haber aprendido **Invocador** del PNJ de su raza. Las tres competencias deben pertenecer al mismo Picori. El orden en que las aprenda es indiferente.
+
+En **Requisitos de Inti**, las casillas simulan las competencias que ya tiene el Picori de prueba. Al inicio están marcadas las tres para mostrar una invocación aprendida. Desmarca una y verás qué le falta. Puedes volver a marcarla para recuperar la demostración. El taller no asigna un PNJ nuevo ni modifica las partidas.
+
 Pulsa **Invocar a Inti** o elige **Invocación de Inti** en el selector. Puedes cambiar de modelo, usar la cámara lenta y mover la barra de tiempo. El disco solar aparece detrás de la cresta y el medallón con rostro descansa sobre el pecho.
 
 Al terminar la invocación, un sol identifica a cada aliado. Todo el equipo, incluido el Picori, recibe **+10 % a la estadística de multigolpe** durante el resto del combate. Si otro Picori aliado invoca a Inti, el bono sigue siendo del 10 %. Cada bando tiene su propio bono y cada combate comienza sin él.
@@ -106,7 +110,7 @@ La lámina de las 12 propuestas muestra los matices del contorno más oscuro al 
 - [picori.js](./picori.js) contiene los trazos y la animación. `detailedPicori` dibuja la ficha y el retrato. `picori` dibuja el modelo de combate. Ambos usan la misma selección de rasgos.
 - [animaciones.js](./animaciones.js) define los tiempos y las posturas de cada acción. `actionPose` calcula el movimiento según el tiempo, los PV máximos y la forma del pico.
 - [efectos.js](./efectos.js) dibuja los proyectiles, las plumas, el polvo y los indicadores de estado.
-- [inti.js](./inti.js) calcula el bono por equipo y anima la invocación, la carrera y el multigolpe.
+- [inti.js](./inti.js) comprueba las competencias del Picori, calcula el bono por equipo y anima la invocación, la carrera y el multigolpe.
 - [plumajes.js](./plumajes.js) define los ocho tonos de referencia de cada paleta y calcula los matices intermedios de las plumas.
 - [index.html](./index.html) contiene la interfaz y sus estilos.
 - `assets/recursos.js` reúne los fondos, las barras y los fotogramas de los Dinos de referencia para poder abrir el taller localmente y exportar la ficha desde Canvas. Proceden de los recursos del cliente de DinoLegado y de `@eternaltwin/dinorpg_animations` 1.0.10. Consulta los [créditos del proyecto](../../NOTICE.md).
