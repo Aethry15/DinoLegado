@@ -4,6 +4,61 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('@playwright/test');
 
+async function checkRecovery(page) {
+	const values = await page.evaluate(() => {
+		const { recover } = PlumajeLigero;
+		const base = Object.freeze({
+			id: 1,
+			race: 'picori',
+			type: 'DINOZ',
+			hp: 150,
+			energy: 20,
+			maxEnergy: 100,
+			energyRecovery: 1
+		});
+		return [
+			recover(base, 40),
+			recover({ ...base, race: 'aliado' }, 40),
+			recover({ ...base, type: 'CLONE' }, 40),
+			recover({ ...base, hp: 0 }, 40),
+			recover({ ...base, escaped: true }, 40),
+			recover(base, 40, { currentId: 1, lastId: 1 }),
+			recover(base, 40, { currentId: 2, lastId: 2 }),
+			recover({ ...base, energyRecovery: 1.2 }, 40),
+			recover({ ...base, energy: 95 }, 40),
+			recover({ ...base, energy: 95, maxEnergy: 130 }, 40),
+			recover(base, 0),
+			recover(base, 40)
+		];
+	});
+	assert.deepEqual(values, [43, 40, 40, 20, 20, 20, 43, 48, 100, 118, 20, 43]);
+	await page.selectOption('#animation', 'ligero');
+	assert(await page.locator('#recovery').isVisible());
+	for (const width of [1280, 390, 360]) {
+		await page.setViewportSize({ width, height: 850 });
+		const readings = await page.evaluate(() => {
+			playing = false;
+			if (document.documentElement.scrollWidth > innerWidth) throw Error('Desbordamiento de Plumaje Ligero');
+			return [0, 1399, 1400, 2800, 4200, 6999, 1400].map(ms => {
+				start = ms;
+				refresh();
+				return [$('normal').value, $('boosted').value];
+			});
+		});
+		assert.deepEqual(readings, [
+			[8, 8],
+			[8, 8],
+			[28, 31],
+			[48, 54],
+			[68, 77],
+			[88, 100],
+			[28, 31]
+		]);
+	}
+	await page.setViewportSize({ width: 1280, height: 900 });
+	console.log('Plumaje Ligero OK · 15 % personal, tope, turnos consecutivos, redondeo y rebobinado.');
+}
+
 async function check() {
 	const browser = await chromium.launch({ channel: process.env.PICORI_BROWSER || undefined });
 	try {
@@ -15,7 +70,9 @@ async function check() {
 			await window.ready;
 			playing = false;
 		});
+		await checkRecovery(page);
 		await page.locator('#invoke').click();
+		assert(await page.locator('#recovery').isHidden());
 		const stats = await page.evaluate(() => {
 			playing = false;
 			const { newFight, combo, pose } = window.PicoriInti;

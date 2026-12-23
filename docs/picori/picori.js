@@ -1106,7 +1106,7 @@ function card() {
 	detailedPicori(0, true);
 	g.restore();
 }
-function panel(right, index, ratio, num) {
+function panel(right, index, ratio, num, energy = 0.62) {
 	const x = right ? 433 : 3;
 	group(x, 3 + index * 40, 0, 1, () => {
 		g.fillStyle = '#5f3114';
@@ -1126,7 +1126,7 @@ function panel(right, index, ratio, num) {
 		else g.drawImage(hud, num * 108, 0, 108, 108, 1.5, 1.5, 34, 34);
 		for (const [x, h, col, bg] of [
 			[36, ratio, '#ffd526', '#a5641a'],
-			[44, 0.62, '#00bdfc', '#05567a']
+			[44, energy, '#00bdfc', '#05567a']
 		]) {
 			g.fillStyle = '#eeb226';
 			g.fillRect(x, 1, 8, 35);
@@ -1212,7 +1212,7 @@ function drawAttackAnnouncement(ctx, key, t) {
 	ctx.restore();
 }
 
-function scene(t, key, progress) {
+function scene(t, key, progress, energy) {
 	const pv = Number(maximum.value),
 		m = key === 'inti' ? PicoriInti.pose(t, pv, traits[2]) : actionPose(key, t, pv, traits[2]),
 		s = m.s;
@@ -1299,7 +1299,9 @@ function scene(t, key, progress) {
 	g.fillRect(55, 5, 292 * (1 - progress), 7);
 	g.fillStyle = '#fffab8';
 	g.fillRect(55, 6, 292 * (1 - progress), 3);
-	[0, -1, 1].forEach((num, i) => panel(false, i, num === -1 ? 1 - m.taken / pv : 1, num));
+	[0, -1, 1].forEach((num, i) =>
+		panel(false, i, num === -1 ? 1 - m.taken / pv : 1, num, num === -1 ? energy : undefined)
+	);
 	[2, 3, 4].forEach((num, i) => panel(true, i, num === 3 ? 1 - m.dealt / pv : 1, num));
 }
 
@@ -1632,6 +1634,7 @@ function init() {
 function cycleTime() {
 	if (pressed(allButton)) return 3;
 	if (animation.value === 'inti') return PicoriInti.duration;
+	if (animation.value === 'ligero') return PlumajeLigero.duration;
 	return (actions.find(a => a.key === animation.value)?.ms ?? sequenceLength) / 1000;
 }
 function refresh() {
@@ -1639,8 +1642,20 @@ function refresh() {
 	seek.max = length - 1;
 	start = Math.min(start, length - 1);
 	seek.value = start;
+	const compare = !pressed(allButton) && animation.value === 'ligero';
+	$('recovery').hidden = !compare;
 	if (pressed(allButton)) groupArena(start / 1000);
-	else {
+	else if (compare) {
+		const frame = PlumajeLigero.sample(start / 1000);
+		for (const key of ['normal', 'boosted']) {
+			if ($(key).value === frame[key]) continue;
+			$(key).max = frame.max;
+			$(key).value = frame[key];
+			$(key + 'Value').textContent = frame[key] + ' / ' + frame.max;
+		}
+		$('current').textContent = frame.step ? 'Recarga ' + frame.step + ' de 4' : 'Después del asalto';
+		scene(start / 1000, 'stand', start / length, frame.boosted / frame.max);
+	} else {
 		const { action, time } =
 			animation.value === 'inti'
 				? { action: { key: 'inti', label: 'Inti' }, time: start / 1000 }
@@ -1655,7 +1670,7 @@ function frame(ms) {
 	if (playing && ms - last >= 24) {
 		const length = Math.round(cycleTime() * 1000);
 		start += Math.min(ms - last, 80) * speed;
-		if (start >= length - 1 && !pressed(allButton) && ['demo', 'dead', 'inti'].includes(animation.value)) {
+		if (start >= length - 1 && !pressed(allButton) && ['demo', 'dead', 'inti', 'ligero'].includes(animation.value)) {
 			start = length - 1;
 			playing = false;
 		} else start %= length;

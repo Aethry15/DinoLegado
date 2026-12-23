@@ -208,6 +208,39 @@
 				color: var(--soft);
 				margin: 7px 0;
 			}
+			#recovery {
+				padding: 11px 14px;
+				background: #11242f;
+				border-bottom: 1px solid var(--line);
+			}
+			#recovery strong {
+				color: var(--accent);
+			}
+			#recovery p {
+				margin: 3px 0 8px;
+			}
+			#recovery label {
+				display: grid;
+				grid-template-columns: 8em 1fr 5em;
+				gap: 8px;
+				font-size: 13px;
+				align-items: center;
+				margin-top: 5px;
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+			}
+			#recovery label span {
+				text-align: left;
+			}
+			#recovery progress {
+				width: 100%;
+				min-width: 0;
+				height: 14px;
+				accent-color: #96aab4;
+			}
+			#recovery label:last-child progress {
+				accent-color: #00bdfc;
+			}
 			#inti {
 				display: flex;
 				align-items: center;
@@ -519,10 +552,21 @@
 						</nav>
 					</div>
 					<canvas width="1220" height="750" id="stage" aria-label="Picori en combate junto a los demás Dinos"></canvas>
+					<div id="recovery" hidden>
+						<div class="row"><strong>Plumaje Ligero</strong><small>Vacío · Pasiva</small></div>
+						<p>
+							El Picori recupera un 15 % más de energía entre turnos. Su iniciativa y su energía máxima se mantienen.
+						</p>
+						<label><span>Sin la pasiva</span><progress id="normal" max="100"></progress><b id="normalValue"></b></label>
+						<label
+							><span>Con la pasiva</span><progress id="boosted" max="100"></progress><b id="boostedValue"></b
+						></label>
+					</div>
 					<div id="actions">
 						<select id="animation" aria-label="Animación">
 							<option value="demo">Secuencia completa</option>
 							<option value="inti">Invocación de Inti</option>
+							<option value="ligero">Plumaje Ligero</option>
 						</select>
 						<button id="repeat">Reiniciar</button><output id="current"></output>
 					</div>
@@ -557,6 +601,7 @@
 		<script src="./animaciones.js"></script>
 		<script src="./efectos.js"></script>
 		<script src="./inti.js"></script>
+		<script src="./ligero.js"></script>
 		<script src="./picori.js"></script>
 	</body>
 </html>

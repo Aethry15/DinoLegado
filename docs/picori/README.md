@@ -15,6 +15,18 @@ Conserva la carpeta `docs/picori` completa y abre [index.html](./index.html) en 
 5. Ajusta **PV actuales** debajo de la ficha. Puedes mover el control hasta 0 PV o saltar a vida completa, media vida o estado crítico (9 PV). Este control solo cambia la ficha.
 6. Pulsa **Guardar PNG** para exportar la ficha. El nombre del archivo incluye los cuatro números de la selección, los PV actuales y, si cambiaste el dorado original, el color elegido.
 
+## Plumaje Ligero
+
+**Vacío · Pasiva innata del Picori · Sin coste de energía**
+
+El Picori recupera un **15 % más de energía entre turnos**. El bono es personal y conserva tanto la iniciativa como la capacidad de la barra.
+
+Selecciona **Plumaje Ligero** en el visor para comparar la recuperación durante cuatro intervalos iguales. El Picori empieza con 8 de energía sobre 100. En cada intervalo recupera 23 puntos con la pasiva y 20 sin ella. Al final alcanza 100 puntos con la pasiva y 88 sin ella.
+
+![Barra de energía del Picori con y sin Plumaje Ligero después de cuatro recargas](./plumaje-ligero.png)
+
+La [simulación](./ligero.js) multiplica la tasa de recuperación por 1,15 antes del redondeo de cada intervalo y respeta la energía máxima. Si el mismo Dino actúa dos veces seguidas, se mantiene la excepción del [motor de combate](../../app/server/src/utils/fight/fightMethods.ts). La prueba `node docs/picori/comprobar-inti.cjs` comprueba ambas habilidades del taller.
+
 ## Inti, el fénix solar
 
 [Ver la invocación y los cuatro golpes en MP4](./Inti.mp4) · [Descargar el dibujo con fondo transparente](./assets/Inti.png)
