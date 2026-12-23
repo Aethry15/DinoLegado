@@ -76,6 +76,14 @@ describe('el paso entre los dos Pantanos Pegajosos', () => {
 		}
 	});
 
+	it('al pantano solo llega un camino, el del Mercado: los demás lo rodean', () => {
+		const paths = Object.values(placeListv2)
+			.filter(place => place.map === MapZone.JAZZ && place.gotoPlaceId === undefined)
+			.filter(place => place.moves.some(move => move.target === PlaceEnum.JMARAI))
+			.map(place => place.placeId);
+		expect(paths).toEqual([PlaceEnum.JMARCH]);
+	});
+
 	it('todos los caminos de la isla son de ida y vuelta', () => {
 		for (const place of Object.values(placeListv2).filter(place => place.map === MapZone.JAZZ)) {
 			for (const { target } of place.moves) {

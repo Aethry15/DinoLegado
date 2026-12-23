@@ -1458,7 +1458,7 @@ export const placeList: Array<PlaceDisplayed> = [
 			[147, 'jfount', 114, 306, PlaceIcon.FOUNT],
 			[148, 'jjungl', 293, 365, PlaceIcon.FOREST],
 			[149, 'jcaver', 530, 410, PlaceIcon.CAVERN],
-			[150, 'jburde', 416, 165, PlaceIcon.MOUNTAIN],
+			[150, 'jburde', 387, 158, PlaceIcon.MOUNTAIN],
 			[151, 'jsabio', 138, 194, PlaceIcon.HOUSE],
 			[152, 'jacade', 276, 186, PlaceIcon.CASTLE]
 		] as const

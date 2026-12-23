@@ -145,15 +145,18 @@ describe('el paso entre el Pantano Pegajoso de hoy y el de la Isla de Jazz', () 
 		const player = await traveler({ place: pastSwamp });
 		for (const place of [
 			PlaceEnum.JMARCH,
-			PlaceEnum.JMARAI,
+			PlaceEnum.JBURDE,
+			PlaceEnum.JACADE,
+			PlaceEnum.JSABIO,
+			PlaceEnum.JFOUNT,
 			PlaceEnum.JJUNGL,
 			PlaceEnum.JCAVER,
 			PlaceEnum.JJUNGL,
-			PlaceEnum.JMARAI,
 			PlaceEnum.JFOUNT,
 			PlaceEnum.JSABIO,
 			PlaceEnum.JACADE,
 			PlaceEnum.JBURDE,
+			PlaceEnum.JMARCH,
 			PlaceEnum.JMARAI
 		]) {
 			expect(await player.offers(place)).toBe(true);

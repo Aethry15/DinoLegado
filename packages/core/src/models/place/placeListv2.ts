@@ -1610,13 +1610,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.JMARAI,
 		name: 'jmarai',
 		map: MapZone.JAZZ,
-		moves: [
-			{ target: PlaceEnum.GOMARA },
-			{ target: PlaceEnum.JMARCH },
-			{ target: PlaceEnum.JFOUNT },
-			{ target: PlaceEnum.JJUNGL },
-			{ target: PlaceEnum.JBURDE }
-		],
+		moves: [{ target: PlaceEnum.GOMARA }, { target: PlaceEnum.JMARCH }],
 		ground: GroundEnum.WATER,
 		top: 160,
 		background: 'swp_clear'
@@ -1626,7 +1620,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.JMARCH,
 		name: 'jmarch',
 		map: MapZone.JAZZ,
-		moves: [{ target: PlaceEnum.JMARAI }],
+		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JBURDE }],
 		background: 's_plaza'
 	},
 
@@ -1634,7 +1628,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.JFOUNT,
 		name: 'jfount',
 		map: MapZone.JAZZ,
-		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JSABIO }],
+		moves: [{ target: PlaceEnum.JJUNGL }, { target: PlaceEnum.JSABIO }],
 		top: 170,
 		background: 's_fountj'
 	},
@@ -1643,7 +1637,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.JJUNGL,
 		name: 'jjungl',
 		map: MapZone.JAZZ,
-		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JCAVER }],
+		moves: [{ target: PlaceEnum.JFOUNT }, { target: PlaceEnum.JCAVER }],
 		background: 's_jungle'
 	},
 
@@ -1659,7 +1653,7 @@ export const placeListv2 = definePlaces({
 		placeId: PlaceEnum.JBURDE,
 		name: 'jburde',
 		map: MapZone.JAZZ,
-		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JACADE }],
+		moves: [{ target: PlaceEnum.JMARCH }, { target: PlaceEnum.JACADE }],
 		background: 's_pentes'
 	},
 
