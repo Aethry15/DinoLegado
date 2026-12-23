@@ -13,6 +13,7 @@ import { skillList } from '../../src/models/skills/skillList.js';
 const wistiti = monsterList[Monster.WISTITI];
 const cocodrino = monsterList[Monster.COCODRINO];
 const mosquito = monsterList[Monster.MOSQUITO];
+const pacifica = monsterList[Monster.PACIFICA];
 
 /** Places where a monster lives. */
 const homesOf = (monster: MonsterFiche) =>
@@ -32,7 +33,7 @@ describe('el Wistiti de la Isla de Jazz', () => {
 	it('no aparece ningún monstruo del presente en la isla', () => {
 		const island = Object.values(placeListv2).filter(place => place.map === MapZone.JAZZ);
 		const visitors = Object.values(monsterList).filter(monster => island.some(place => monsterLivesAt(monster, place)));
-		expect(visitors.map(monster => monster.name)).toEqual(['wistiti', 'cocodrino', 'mosquito']);
+		expect(visitors.map(monster => monster.name)).toEqual(['wistiti', 'cocodrino', 'mosquito', 'pacifica']);
 	});
 
 	it('devuelve cerca de un golpe de cada tres', () => {
@@ -67,6 +68,26 @@ describe('el mosquito de la Isla de Jazz', () => {
 
 	it('pega más flojo que los otros dos', () => {
 		expect(mosquito.bonus_attack).toBeLessThan(Math.min(wistiti.bonus_attack, cocodrino.bonus_attack));
+	});
+});
+
+describe('la planta carnívora de la Isla de Jazz', () => {
+	it('vive en la Fuente Cantante y en la jungla del pasado', () => {
+		expect(homesOf(pacifica)).toEqual([PlaceEnum.JFOUNT, PlaceEnum.JJUNGL].sort());
+		expect(monsterByKey.pacifica).toBe(pacifica);
+	});
+
+	it('ni esquiva, ni repite golpes, ni contraataca', () => {
+		for (const stat of [Stat.EVASION, Stat.MULTIHIT, Stat.COUNTER] as const) {
+			expect(chanceOf(pacifica, stat)).toBe(0);
+		}
+	});
+
+	it('a cambio, aguanta y pega más que los demás', () => {
+		for (const other of [wistiti, cocodrino, mosquito]) {
+			expect(pacifica.hp).toBeGreaterThan(other.hp);
+			expect(pacifica.bonus_attack).toBeGreaterThan(other.bonus_attack);
+		}
 	});
 });
 

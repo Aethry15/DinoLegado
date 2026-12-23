@@ -12,27 +12,43 @@ async function encounters(placeId: PlaceEnum, levels: number[]) {
 	const seen = new Set<string>();
 	for (let i = 0; i < 60; i++) {
 		const names = (await generateMonsterList(team, placeId)).map(({ name }) => name);
-		seen.add(['wistiti', 'cocodrino', 'mosquito'].map(name => names.filter(other => other === name).length).join('-'));
+		seen.add(
+			['wistiti', 'cocodrino', 'mosquito', 'pacifica']
+				.map(name => names.filter(other => other === name).length)
+				.join('-')
+		);
 	}
 	return [...seen].sort();
 }
 
-const WISTITIS = ['3-0-0', '4-0-0'];
-const CROCODILE = ['0-1-1', '0-1-2'];
+const WISTITIS = ['3-0-0-0', '4-0-0-0'];
+const CROCODILE = ['0-1-1-0', '0-1-2-0'];
+const PLANT = '0-0-0-1';
 
 describe('Encuentros de la Isla de Jazz', () => {
-	it.each([[[12]], [[67]], [[70]], [[80]], [[70, 70]]])(
-		'en la jungla sale una manada de Wistitis o el Cocodrino con sus mosquitos: nivel %j',
+	it.each([[[12]], [[67]], [[70]], [[80]]])(
+		'en la jungla sale la planta, una manada de Wistitis o el Cocodrino con sus mosquitos: nivel %j',
 		async levels => {
-			expect(await encounters(PlaceEnum.JJUNGL, levels)).toEqual([...CROCODILE, ...WISTITIS]);
+			expect(await encounters(PlaceEnum.JJUNGL, levels)).toEqual([PLANT, ...CROCODILE, ...WISTITIS]);
 		}
 	);
+
+	it('ante un equipo, la planta viene con otra o con uno de los grupos enteros', async () => {
+		const seen = await encounters(PlaceEnum.JJUNGL, [70, 70]);
+		expect(seen).toContain(CROCODILE[0]);
+		expect(seen).toContain('0-0-0-2');
+	});
+
+	it('en la Fuente Cantante solo sale la planta', async () => {
+		expect(await encounters(PlaceEnum.JFOUNT, [70])).toEqual([PLANT]);
+		expect(await encounters(PlaceEnum.JFOUNT, [70, 70])).toEqual(['0-0-0-2']);
+	});
 
 	it('en la caverna solo hay manadas de Wistitis', async () => {
 		expect(await encounters(PlaceEnum.JCAVER, [70])).toEqual(WISTITIS);
 	});
 
 	it('en el pantano sale el mosquito o una manada de Wistitis', async () => {
-		expect(await encounters(PlaceEnum.JMARAI, [70])).toEqual(['0-0-1', ...WISTITIS]);
+		expect(await encounters(PlaceEnum.JMARAI, [70])).toEqual(['0-0-1-0', ...WISTITIS]);
 	});
 });

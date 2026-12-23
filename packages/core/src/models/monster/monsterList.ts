@@ -138,6 +138,7 @@ export enum Monster {
 	WISTITI = 'WISTITI',
 	COCODRINO = 'COCODRINO',
 	MOSQUITO = 'MOSQUITO',
+	PACIFICA = 'PACIFICA',
 	ANY = 'ANY'
 }
 
@@ -2931,6 +2932,24 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		skills: [Skill.REMANENCE_HERTZIENNE, Skill.M_JAZZ_STING],
 		zones: [MapZone.JAZZ],
 		places: [PlaceEnum.JMARAI],
+		canBeCaptured: false
+	},
+	// The carnivorous flower that drags itself by its roots. It never dodges, returns a blow or repeats it: it is tough
+	// and its bites and lashes hurt.
+	[Monster.PACIFICA]: {
+		id: Monster.PACIFICA,
+		name: 'pacifica',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 110,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 180,
+		xp: 55,
+		gold: 1,
+		odds: 100,
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JFOUNT, PlaceEnum.JJUNGL],
 		canBeCaptured: false
 	},
 	[Monster.ANY]: {
