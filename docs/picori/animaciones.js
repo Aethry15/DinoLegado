@@ -4,7 +4,7 @@ const actions = [
 	['stand', 'En espera', 1.8],
 	['attack', 'Ataque', 2.4],
 	['hit', 'Recibir daño', 1.8],
-	['fly', 'Vuelo', 3],
+	['fly', 'Vuelo libre', 3],
 	['air', 'Picotazo', 2.4],
 	['guard', 'Defensa', 1.8],
 	['dodge', 'Esquiva', 1.8],
@@ -33,6 +33,8 @@ function attackAnnouncement(key, t) {
 		const combo = t >= 266 / 40;
 		start = (combo ? 266 : 37) / 40;
 		label = combo ? 'Multigolpe' : 'Inti';
+	} else if (key === 'envol') {
+		label = PicoriVuelo.skill.name;
 	} else if (['attack', 'air', 'big', 'release'].includes(key)) {
 		label = actions.find(a => a.key === key).label;
 	} else return null;

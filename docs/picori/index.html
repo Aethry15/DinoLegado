@@ -208,13 +208,31 @@
 				color: var(--soft);
 				margin: 7px 0;
 			}
-			#recovery {
+			#recovery,
+			#flight {
 				padding: 11px 14px;
 				background: #11242f;
 				border-bottom: 1px solid var(--line);
 			}
-			#recovery strong {
+			#recovery strong,
+			#flight strong {
 				color: var(--accent);
+			}
+			#flight .row:last-child {
+				gap: 5px 12px;
+				color: #b9eaff;
+				font-size: 14px;
+			}
+			#learnFlight {
+				background: #ffda92;
+				border-color: #ffda92;
+				color: #492506;
+			}
+			#learnFlight:disabled {
+				color: #c2e99f;
+				background: #1c372c;
+				border-color: #47704f;
+				cursor: default;
 			}
 			#recovery p {
 				margin: 3px 0 8px;
@@ -562,11 +580,23 @@
 							><span>Con la pasiva</span><progress id="boosted" max="100"></progress><b id="boostedValue"></b
 						></label>
 					</div>
+					<div id="flight" hidden>
+						<div class="row"><strong>Vuelo</strong><small>Aire · Nivel 1 · Activa</small></div>
+						<p>
+							El Picori realiza un asalto y, si sobrevive, levanta el vuelo. La activación tiene un 30 % de probabilidad
+							base y cuesta 20 de energía.
+						</p>
+						<div class="row">
+							<span id="flightState" role="status"></span>
+							<button id="learnFlight">Aprender Vuelo</button>
+						</div>
+					</div>
 					<div id="actions">
 						<select id="animation" aria-label="Animación">
 							<option value="demo">Secuencia completa</option>
 							<option value="inti">Invocación de Inti</option>
 							<option value="ligero">Plumaje Ligero</option>
+							<option value="envol">Vuelo · Aire</option>
 						</select>
 						<button id="repeat">Reiniciar</button><output id="current"></output>
 					</div>
@@ -597,11 +627,13 @@
 			</p>
 		</main>
 		<script src="./assets/recursos.js"></script>
+		<script src="./assets/rotulo-vuelo.js"></script>
 		<script src="./plumajes.js"></script>
 		<script src="./animaciones.js"></script>
 		<script src="./efectos.js"></script>
 		<script src="./inti.js"></script>
 		<script src="./ligero.js"></script>
+		<script src="./vuelo.js"></script>
 		<script src="./picori.js"></script>
 	</body>
 </html>

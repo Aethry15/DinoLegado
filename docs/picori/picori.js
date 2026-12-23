@@ -9,10 +9,12 @@ const sheets = [resources.PAPER, resources.TREES, resources.FRAME, resources.HP,
 const land = new Image(),
 	announceBar = new Image(),
 	announceTitles = new Image(),
+	flightTitle = new Image(),
 	column = new Image();
 land.src = resources.LAND;
 announceBar.src = resources.ANNOUNCE;
 announceTitles.src = resources.ANNOUNCE_TITLES;
+flightTitle.src = window.picoriFlightLabel.src;
 column.src = resources.COLUMN;
 const cv = document.getElementById('stage'),
 	sheetCanvas = document.getElementById('sheet');
@@ -1185,7 +1187,7 @@ function drawAttackAnnouncement(ctx, key, t) {
 	ctx.rect(left, 0, 400, 300);
 	ctx.clip();
 	// Rótulos de AnnounceText a triple resolución, incluido el halo negro.
-	const [row, pixels] = resources.ANNOUNCE_FRAMES[label];
+	const [row, pixels] = key === 'envol' ? window.picoriFlightLabel.frame : resources.ANNOUNCE_FRAMES[label];
 	const width = pixels / 3;
 	const end = left + 60 + width + 16;
 	ctx.drawImage(announceBar, end - announceBar.width - 160 * slide(0.5), 300 - announceBar.height);
@@ -1208,13 +1210,28 @@ function drawAttackAnnouncement(ctx, key, t) {
 		ctx.restore();
 	}
 	const x = left + 60 - (width + 68) * slide(0.4, 10);
-	ctx.drawImage(announceTitles, 0, row * 96, pixels + 18, 96, x - 3, 268, width + 6, 32);
+	ctx.drawImage(
+		key === 'envol' ? flightTitle : announceTitles,
+		0,
+		row * 96,
+		pixels + 18,
+		96,
+		x - 3,
+		268,
+		width + 6,
+		32
+	);
 	ctx.restore();
 }
 
-function scene(t, key, progress, energy) {
+function scene(t, key, progress, energy, flight) {
 	const pv = Number(maximum.value),
-		m = key === 'inti' ? PicoriInti.pose(t, pv, traits[2]) : actionPose(key, t, pv, traits[2]),
+		m =
+			key === 'inti'
+				? PicoriInti.pose(t, pv, traits[2])
+				: key === 'envol'
+					? PicoriVuelo.pose(t, pv, traits[2], flight)
+					: actionPose(key, t, pv, traits[2]),
 		s = m.s;
 	const loc = home.map(([x, y]) => [x, y]);
 	loc[3][0] += m.enemyPush - 13 * m.enemyStep;
@@ -1493,6 +1510,16 @@ const presets = [],
 	options = [];
 const allButton = $('all'),
 	animation = $('animation');
+// Un único Picori de prueba con una subida de Aire pendiente. Los seis modelos son apariencias del mismo Dino.
+let trainee = { race: 'picori', tree: 'VANILLA', pending: 'AIR', air: 0, skills: [PlumajeLigero.skill.name] };
+let flightResult = null;
+$('learnFlight').onclick = () => {
+	if (!PicoriVuelo.available(trainee)) return;
+	trainee = PicoriVuelo.learn(trainee);
+	// Tirada favorable y rival sin contraataque para poder reproducir la misma escena.
+	flightResult = PicoriVuelo.activate({ ...trainee, hp: +maximum.value, energy: 100 }, 15, fighter => fighter);
+	playAction('envol');
+};
 function mode(team) {
 	allButton.setAttribute('aria-pressed', team);
 	allButton.textContent = team ? 'Volver al combate' : 'Ver los seis';
@@ -1629,12 +1656,14 @@ function init() {
 	start = 350;
 	traits = uniform(1);
 	config();
+	if (location.hash === '#vuelo') animation.value = 'envol';
 	showTraits();
 }
 function cycleTime() {
 	if (pressed(allButton)) return 3;
 	if (animation.value === 'inti') return PicoriInti.duration;
 	if (animation.value === 'ligero') return PlumajeLigero.duration;
+	if (animation.value === 'envol') return PicoriVuelo.duration;
 	return (actions.find(a => a.key === animation.value)?.ms ?? sequenceLength) / 1000;
 }
 function refresh() {
@@ -1643,9 +1672,30 @@ function refresh() {
 	start = Math.min(start, length - 1);
 	seek.value = start;
 	const compare = !pressed(allButton) && animation.value === 'ligero';
+	const flight = !pressed(allButton) && animation.value === 'envol';
+	const waiting = flight && !flightResult;
+	if (waiting) {
+		playing = false;
+		start = 0;
+		seek.value = 0;
+	}
+	$('flight').hidden = !flight;
+	play.disabled = seek.disabled = $('repeat').disabled = waiting;
 	$('recovery').hidden = !compare;
 	if (pressed(allButton)) groupArena(start / 1000);
-	else if (compare) {
+	else if (flight) {
+		const t = start / 1000;
+		const airborne = flightResult?.flying && t >= PicoriVuelo.takeoff;
+		const status = waiting ? 'Subida de Aire disponible' : 'Aire +1 · Energía ' + flightResult.energy + ' / 100';
+		const learn = $('learnFlight');
+		if ($('flightState').textContent !== status) {
+			$('flightState').textContent = status;
+			learn.disabled = !PicoriVuelo.available(trainee);
+			learn.textContent = learn.disabled ? 'Vuelo aprendido' : 'Aprender Vuelo';
+		}
+		$('current').textContent = waiting ? 'Por aprender' : airborne ? 'En vuelo' : 'Asalto';
+		scene(t, waiting ? 'stand' : 'envol', start / length, waiting ? 1 : flightResult.energy / 100, flightResult);
+	} else if (compare) {
 		const frame = PlumajeLigero.sample(start / 1000);
 		for (const key of ['normal', 'boosted']) {
 			if ($(key).value === frame[key]) continue;
@@ -1670,7 +1720,11 @@ function frame(ms) {
 	if (playing && ms - last >= 24) {
 		const length = Math.round(cycleTime() * 1000);
 		start += Math.min(ms - last, 80) * speed;
-		if (start >= length - 1 && !pressed(allButton) && ['demo', 'dead', 'inti', 'ligero'].includes(animation.value)) {
+		if (
+			start >= length - 1 &&
+			!pressed(allButton) &&
+			['demo', 'dead', 'inti', 'ligero', 'envol'].includes(animation.value)
+		) {
 			start = length - 1;
 			playing = false;
 		} else start %= length;
@@ -1728,6 +1782,7 @@ window.ready = Promise.all(
 		land,
 		announceBar,
 		announceTitles,
+		flightTitle,
 		column,
 		hud,
 		otherBG,

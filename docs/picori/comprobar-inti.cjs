@@ -4,6 +4,89 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('@playwright/test');
 
+async function checkFlight(page) {
+	await page.selectOption('#animation', 'envol');
+	const button = page.locator('#learnFlight');
+	assert(await button.isEnabled());
+	assert(await page.locator('#play').isDisabled());
+	await page.evaluate(() => {
+		const { skill, available, learn, activate } = PicoriVuelo;
+		function verify(condition, why) {
+			if (!condition) throw Error('Vuelo · ' + why);
+		}
+		verify(skill.id === 51105 && skill.activatable && !skill.isBaseSkill && skill.type === 'A', 'competencia de Aire');
+		const novice = { ...trainee, hp: 120, energy: 20 };
+		verify(available(novice), 'subida de Aire');
+		for (const change of [{ pending: null }, { pending: 'FIRE' }, { tree: 'ETHER' }, { race: 'cargou' }]) {
+			const other = { ...novice, ...change };
+			verify(!available(other) && learn(other) === other, 'subida no válida');
+		}
+		const trained = learn(novice);
+		verify(trained.air === 1 && trained.pending === null && trained.skills.includes(skill.id), 'consume la subida');
+		verify(trained.skills.includes(PlumajeLigero.skill.name) && !novice.skills.includes(skill.id), 'pasiva conservada');
+		const later = { ...trained, pending: 'AIR' };
+		verify(!available(later) && learn(later) === later, 'evita duplicados');
+		let hits = 0;
+		const assault = fighter => {
+			hits++;
+			return fighter;
+		};
+		for (const f of [
+			novice,
+			{ ...trained, energy: 19 },
+			{ ...trained, hp: 0 },
+			{ ...trained, disabled: true },
+			{ ...trained, escaped: true }
+		])
+			verify(!activate(f, 0, assault), 'activación inválida');
+		verify(!activate(trained, 30, assault) && hits === 0, 'probabilidad base');
+		const result = activate(trained, 29, assault);
+		verify(hits === 1 && result.flying && result.energy === 0, 'coste y despegue');
+		verify(!activate(trained, 0, f => ({ ...f, hp: 0 })).flying, 'derrota durante el asalto');
+		for (let bill = 1; bill <= 6; bill++)
+			for (const hp of [75, 150, 250]) {
+				const sample = t => PicoriVuelo.pose(t, hp, bill, result);
+				for (const t of [0.52, 1.05, 1.2, 1.48, 2.08]) {
+					const p = sample(t);
+					verify(Math.abs(p.y - (211 - 17 * p.s)) < 1e-8, 'asalto a ras del suelo');
+				}
+				const high = sample(3.5);
+				verify(sample(1.19).dealt === 0 && sample(1.2).dealt === 18 && high.dealt === 18, 'un solo golpe');
+				verify(high.x === 166 && high.y < sample(2.4).y - 50 && high.shadow < 0.6, 'vuelo al regresar');
+			}
+	});
+	await button.click();
+	assert(await button.isDisabled());
+	assert(await page.locator('#play').isEnabled());
+	for (const width of [1280, 390, 360]) {
+		await page.setViewportSize({ width, height: 850 });
+		await page.evaluate(() => {
+			playing = false;
+			if (document.documentElement.scrollWidth > innerWidth) throw Error('Desbordamiento de Vuelo');
+			for (const t of [800, 1200, 3500, 4799, 0]) {
+				start = t;
+				refresh();
+				if ($('current').textContent !== (t >= 2400 ? 'En vuelo' : 'Asalto')) throw Error('Fase de Vuelo');
+			}
+		});
+	}
+	await page.locator('#repeat').click();
+	await page.selectOption('#animation', 'fly');
+	assert(await page.locator('#flight').isHidden());
+	await page.selectOption('#animation', 'envol');
+	assert.deepEqual(
+		await page.evaluate(() => [
+			trainee.air,
+			trainee.pending,
+			flightResult.energy,
+			attackAnnouncement('envol', 0.8)?.label
+		]),
+		[1, null, 80, 'Vuelo']
+	);
+	await page.setViewportSize({ width: 1280, height: 900 });
+	console.log('Vuelo OK · aprendizaje único, probabilidad, energía, asalto y despegue con los seis modelos.');
+}
+
 async function checkRecovery(page) {
 	const values = await page.evaluate(() => {
 		const { recover } = PlumajeLigero;
@@ -70,6 +153,7 @@ async function check() {
 			await window.ready;
 			playing = false;
 		});
+		await checkFlight(page);
 		await checkRecovery(page);
 		await page.locator('#invoke').click();
 		assert(await page.locator('#recovery').isHidden());
@@ -114,7 +198,7 @@ async function check() {
 			preview.height = 300;
 			const pen = preview.getContext('2d', { willReadFrequently: true });
 			const visible = (x, y, w, h) => pen.getImageData(x, y, w, h).data.some((v, i) => i % 4 === 3 && v);
-			for (const [key, time] of [...attacks.map(k => [k, 0.8]), ['inti', 1.5], ['inti', 7.55]]) {
+			for (const [key, time] of [...attacks.map(k => [k, 0.8]), ['envol', 0.8], ['inti', 1.5], ['inti', 7.55]]) {
 				pen.clearRect(0, 0, 488, 300);
 				drawAttackAnnouncement(pen, key, time);
 				const strip = pen.getImageData(44, 290, 400, 1).data;

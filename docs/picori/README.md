@@ -15,6 +15,18 @@ Conserva la carpeta `docs/picori` completa y abre [index.html](./index.html) en 
 5. Ajusta **PV actuales** debajo de la ficha. Puedes mover el control hasta 0 PV o saltar a vida completa, media vida o estado crítico (9 PV). Este control solo cambia la ficha.
 6. Pulsa **Guardar PNG** para exportar la ficha. El nombre del archivo incluye los cuatro números de la selección, los PV actuales y, si cambiaste el dorado original, el color elegido.
 
+## Vuelo
+
+**Aire · Nivel 1 · Activa · 20 de energía · 30 % de probabilidad base**
+
+Abre el [taller de Vuelo](./index.html#vuelo) o selecciona **Vuelo · Aire**. El Picori del ejemplo tiene una subida de Aire pendiente. Pulsa **Aprender Vuelo** para usarla. El Picori gana un punto de Aire y aprende la competencia una sola vez. Conserva Plumaje Ligero.
+
+La [regla de aprendizaje](./vuelo.js) sigue el modelo de Vuelo del Teroz (`Skill.ENVOL`, 51105). Está disponible en el árbol normal de Aire sin competencias previas. El Picori nace sin Vuelo. La opción desaparece como elección al aprenderla y cambiar el aspecto del Picori conserva el aprendizaje durante la sesión.
+
+La demostración usa una tirada favorable para mostrar el efecto. El Picori hace un asalto a ras del suelo y, si sobrevive, levanta el vuelo al regresar. Repetir la escena conserva el mismo gasto de energía, de 100 a 80, y no consume otra subida. **Vuelo libre** reproduce el aleteo por separado.
+
+![Picori durante el asalto de Vuelo en el dojo](./vuelo.png)
+
 ## Plumaje Ligero
 
 **Vacío · Pasiva innata del Picori · Sin coste de energía**
@@ -51,7 +63,7 @@ La barra de PV conserva el aviso rojo del juego al llegar al 10 % de la vida má
 
 Al atacar, la cenefa original del juego entra desde la izquierda y se extiende hasta el final del nombre del movimiento. El Picori aparece de cuerpo entero con los rasgos y el plumaje elegidos. Inti y el multigolpe tienen anuncios separados. Los cuatro impactos del multigolpe comparten un único anuncio.
 
-El vídeo usa la acción `Announce` del motor. El visor reproduce sus capas y tiempos en Canvas para que puedas adelantar o retroceder la animación. Los seis rótulos se generaron con `AnnounceText` a triple resolución y se guardan en `assets/recursos.js` con su ancho original.
+El vídeo usa la acción `Announce` del motor. El visor reproduce sus capas y tiempos en Canvas para que puedas adelantar o retroceder la animación. Los rótulos se generaron con `AnnounceText` a triple resolución y se guardan en `assets/recursos.js` y `assets/rotulo-vuelo.js` con su ancho original.
 
 ![Picori anunciando Golpe fuerte en el dojo](./anuncio.png)
 
