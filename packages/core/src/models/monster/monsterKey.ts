@@ -172,7 +172,8 @@ export const monsterKeys = [
 	// Templo Celeste
 	'rhubar',
 	// Isla de Jazz
-	'wistiti'
+	'wistiti',
+	'cocodrino'
 ] as const;
 
 export type MonsterKey = (typeof monsterKeys)[number];

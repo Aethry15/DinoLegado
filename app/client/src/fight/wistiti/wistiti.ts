@@ -98,7 +98,7 @@ export function describeWistiti(
 	};
 }
 
-/** Adds the Wistiti to the monsters of the animation package. Called by the build (`wistitiMonster.ts`). */
+/** Adds the Wistiti to the monsters of the animation package. Called by the build (`jazzMonsters.ts`). */
 export function installWistiti(
 	smonster: { prototype: object },
 	monsters: Record<string, MonsterInfos>,

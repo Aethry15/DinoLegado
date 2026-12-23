@@ -136,6 +136,7 @@ export enum Monster {
 	CRANITE = 'CRANITE',
 	CROKOCROC = 'CROKOCROC',
 	WISTITI = 'WISTITI',
+	COCODRINO = 'COCODRINO',
 	ANY = 'ANY'
 }
 
@@ -2877,6 +2878,23 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		skills: [Skill.WAIKIKIDO, Skill.VENDETTA],
 		zones: [MapZone.JAZZ],
 		places: [PlaceEnum.JMARAI, PlaceEnum.JJUNGL, PlaceEnum.JCAVER],
+		canBeCaptured: false
+	},
+	// The crocodile of the lake of the jungle. It never returns a blow, but one in five of its bites is followed by another.
+	[Monster.COCODRINO]: {
+		id: Monster.COCODRINO,
+		name: 'cocodrino',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 90,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 200,
+		xp: 45,
+		odds: 100,
+		skills: [Skill.COUP_DOUBLE],
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JJUNGL],
 		canBeCaptured: false
 	},
 	[Monster.ANY]: {

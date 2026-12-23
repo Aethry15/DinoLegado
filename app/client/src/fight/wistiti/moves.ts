@@ -1,3 +1,6 @@
+import type { PoseKey } from '../motion.ts';
+import { poseCurve } from '../motion.ts';
+
 /**
  * Moves of the Wistiti, the spinning monkey of the Isla de Jazz. The other monsters replay flat frames; this one
  * keeps a pose for every instant and `body.ts` bends its limbs, tail and bandages from it.
@@ -79,59 +82,7 @@ export const POSE_KEYS = Object.keys(REST) as (keyof Pose)[];
 
 const wave = (frame: number, period: number, delay = 0) => sin(2 * PI * (frame / period - delay));
 
-type Key = [frame: number, pose: Partial<Pose>];
-
-/** Smooth curve through the keys that never goes past them (Fritsch–Carlson). */
-function through(keys: Key[], period?: number): (frame: number) => Pose {
-	const curves = POSE_KEYS.flatMap(key => {
-		let points = keys.flatMap(([frame, pose]) => (pose[key] === undefined ? [] : [[frame, pose[key]] as const]));
-		if (!points.length) return [];
-		if (period !== undefined) {
-			const shifted = (by: number) => points.map(([frame, value]) => [frame + by, value] as const);
-			points = [...shifted(-period), ...points, ...shifted(period)];
-		}
-		const steps: number[] = [];
-		const slopes: number[] = [];
-		for (let i = 0; i < points.length - 1; i++) {
-			steps[i] = points[i + 1]![0] - points[i]![0];
-			slopes[i] = (points[i + 1]![1] - points[i]![1]) / steps[i]!;
-		}
-		const tangents = points.map((_, i) => {
-			if (i === 0 || i === points.length - 1) return 0;
-			const [before, after] = [slopes[i - 1]!, slopes[i]!];
-			if (before * after <= 0) return 0;
-			const [h0, h1] = [steps[i - 1]!, steps[i]!];
-			return (3 * (h0 + h1)) / ((2 * h1 + h0) / before + (h1 + 2 * h0) / after);
-		});
-		return [{ key, points, steps, tangents }];
-	});
-	return frame => {
-		const pose = { ...REST };
-		for (const { key, points, steps, tangents } of curves) {
-			const last = points.length - 1;
-			if (frame <= points[0]![0]) {
-				pose[key] = points[0]![1];
-				continue;
-			}
-			if (frame >= points[last]![0]) {
-				pose[key] = points[last]![1];
-				continue;
-			}
-			let i = 0;
-			while (frame > points[i + 1]![0]) i++;
-			const step = steps[i]!;
-			const t = (frame - points[i]![0]) / step;
-			const t2 = t * t;
-			const t3 = t2 * t;
-			pose[key] =
-				(2 * t3 - 3 * t2 + 1) * points[i]![1] +
-				(t3 - 2 * t2 + t) * step * tangents[i]! +
-				(3 * t2 - 2 * t3) * points[i + 1]![1] +
-				(t3 - t2) * step * tangents[i + 1]!;
-		}
-		return pose;
-	};
-}
+const through = (keys: PoseKey<Pose>[], period?: number) => poseCurve(REST, keys, period);
 
 /** In the gallop, the far arm and leg follow the near ones a moment later. */
 function lateFarSide(pose: (frame: number) => Pose, period: number, delay: number) {

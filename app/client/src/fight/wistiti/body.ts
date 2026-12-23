@@ -1,3 +1,4 @@
+import { clamp, mix, radians, Spring } from '../motion.ts';
 import type { Face, Move, MoveName, Pose, TailShape } from './moves.ts';
 import { MOVES, POSE_KEYS, REST } from './moves.ts';
 
@@ -19,9 +20,6 @@ const LEG_PARTS = 7;
 const BANDAGE_PARTS = 5;
 const FACES: readonly Face[] = ['normal', 'parpadeo', 'rugido', 'golpe', 'vencido', 'dormido'];
 
-const radians = (degrees: number) => (degrees * PI) / 180;
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const clamp = (value: number, limit: number) => max(-limit, min(limit, value));
 const rotate = (x: number, y: number, angle: number): Point => [
 	x * cos(angle) - y * sin(angle),
 	x * sin(angle) + y * cos(angle)
@@ -293,21 +291,6 @@ function isLit(path: readonly Point[], i: number, limb: Limb) {
 }
 
 /* ---------------------------------- Life ---------------------------------- */
-
-class Spring {
-	value: number | undefined;
-	speed = 0;
-	constructor(
-		private readonly stiffness: number,
-		private readonly damping: number
-	) {}
-	step(goal: number, dt: number): number {
-		const value = this.value ?? goal;
-		const { stiffness: w, damping: z } = this;
-		this.speed += (w * w * (goal - value) - 2 * z * w * this.speed) * dt;
-		return (this.value = value + this.speed * dt);
-	}
-}
 
 /** Seconds it takes to leave the previous pose. */
 const BLEND: Partial<Record<MoveName, number>> = {

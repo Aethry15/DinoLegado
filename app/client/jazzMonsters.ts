@@ -1,0 +1,52 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+
+import type { Plugin } from 'vite';
+
+type Drawing = { svg: string; x: number; y: number; w?: number; h?: number };
+
+/**
+ * Adds the monsters of the Isla de Jazz that the animation package does not have: the Wistiti and the Cocodrino.
+ * Their drawings are compressed here the way the package keeps its own, and everything stays in the chunk that
+ * loads on demand.
+ */
+export function jazzMonsters(): Plugin {
+	let folder: string;
+	return {
+		name: 'dinolegado:jazz-monsters',
+		configResolved(config) {
+			folder = resolve(config.root, 'src/fight').replaceAll('\\', '/');
+		},
+		transform(code, id) {
+			const path = id.split('?')[0].replaceAll('\\', '/');
+			if (!path.endsWith('/dinorpg_animations/src/smonster.js')) return;
+			if (!code.includes("import { monsters, error } from './smonster/monsters.js'")) {
+				this.error('Revisar cómo carga el paquete sus monstruos antes de añadir los de la Isla de Jazz');
+			}
+			const { compressToBase64 } = createRequire(path)('lz-string');
+			const read = (monster: string) => {
+				const file = `${folder}/${monster}/pieces.json`;
+				this.addWatchFile(file);
+				const drawings = Object.entries<Drawing>(JSON.parse(readFileSync(file, 'utf8')));
+				const pieces = Object.fromEntries(
+					drawings.map(([name, { svg, x, y }]) => [name, { svg: compressToBase64(svg), offset: { x, y } }])
+				);
+				return { drawings, pieces: JSON.stringify(pieces) };
+			};
+			const cocodrino = read('cocodrino');
+			// Size of the drawings, for the ones that bend.
+			const strips = Object.fromEntries(cocodrino.drawings.map(([name, { x, y, w, h }]) => [name, { x, y, w, h }]));
+			return {
+				code: `${code}
+import { SimpleRope as JazzRope } from 'pixi.js';
+import { installWistiti } from ${JSON.stringify(`${folder}/wistiti/wistiti.ts`)};
+import { installCocodrino } from ${JSON.stringify(`${folder}/cocodrino/cocodrino.ts`)};
+installWistiti(smonster, monsters, ${read('wistiti').pieces});
+installCocodrino(smonster, monsters, ${cocodrino.pieces}, ${JSON.stringify(strips)}, JazzRope);
+`,
+				map: null
+			};
+		}
+	};
+}
