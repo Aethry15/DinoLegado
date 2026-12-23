@@ -368,6 +368,7 @@ export enum Skill {
 	M_GRIZOU = 99949, // noted as "grizou" in MT's code, used by various monsters and bosses
 	M_TOWER_GUARDIAN = 99950,
 	M_MOUKTIZ_SUMMON = 99951, // noted as "mosqui" in MT's code, second event of Mouktiz: summons a Minimouk (minim2)
+	M_JAZZ_STING = 99952, // Mosquito of the Isla de Jazz: one in five of its stings poisons
 	// SPECIAL SKILLS
 	CATCH = 999999
 }
@@ -5152,6 +5153,17 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isSphereSkill: false,
 		priority: 8,
 		probability: 15
+	},
+	[Skill.M_JAZZ_STING]: {
+		id: Skill.M_JAZZ_STING,
+		name: 'JazzSting',
+		type: SkillType.S,
+		energy: Energy.NONE,
+		element: [ElementType.VOID],
+		activatable: false,
+		unlockedFrom: [],
+		isBaseSkill: false,
+		isSphereSkill: false
 	},
 	[Skill.M_CONTAMINATION]: {
 		id: Skill.M_CONTAMINATION,

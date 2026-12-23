@@ -173,7 +173,8 @@ export const monsterKeys = [
 	'rhubar',
 	// Isla de Jazz
 	'wistiti',
-	'cocodrino'
+	'cocodrino',
+	'mosquito'
 ] as const;
 
 export type MonsterKey = (typeof monsterKeys)[number];

@@ -7,7 +7,8 @@ import type { Plugin } from 'vite';
 type Drawing = { svg: string; x: number; y: number; w?: number; h?: number };
 
 /**
- * Adds the monsters of the Isla de Jazz that the animation package does not have: the Wistiti and the Cocodrino.
+ * Adds the monsters of the Isla de Jazz that the animation package does not have: the Wistiti, the Cocodrino and
+ * the mosquito of the swamp.
  * Their drawings are compressed here the way the package keeps its own, and everything stays in the chunk that
  * loads on demand.
  */
@@ -34,16 +35,21 @@ export function jazzMonsters(): Plugin {
 				);
 				return { drawings, pieces: JSON.stringify(pieces) };
 			};
-			const cocodrino = read('cocodrino');
-			// Size of the drawings, for the ones that bend.
-			const strips = Object.fromEntries(cocodrino.drawings.map(([name, { x, y, w, h }]) => [name, { x, y, w, h }]));
+			/** Drawings that bend: their size is needed too. */
+			const readBent = (monster: string) => {
+				const { drawings, pieces } = read(monster);
+				const strips = Object.fromEntries(drawings.map(([name, { x, y, w, h }]) => [name, { x, y, w, h }]));
+				return `${pieces}, ${JSON.stringify(strips)}`;
+			};
 			return {
 				code: `${code}
 import { SimpleRope as JazzRope } from 'pixi.js';
 import { installWistiti } from ${JSON.stringify(`${folder}/wistiti/wistiti.ts`)};
 import { installCocodrino } from ${JSON.stringify(`${folder}/cocodrino/cocodrino.ts`)};
+import { installMosquito } from ${JSON.stringify(`${folder}/mosquito/mosquito.ts`)};
 installWistiti(smonster, monsters, ${read('wistiti').pieces});
-installCocodrino(smonster, monsters, ${cocodrino.pieces}, ${JSON.stringify(strips)}, JazzRope);
+installCocodrino(smonster, monsters, ${readBent('cocodrino')}, JazzRope);
+installMosquito(smonster, monsters, ${readBent('mosquito')}, JazzRope);
 `,
 				map: null
 			};

@@ -137,6 +137,7 @@ export enum Monster {
 	CROKOCROC = 'CROKOCROC',
 	WISTITI = 'WISTITI',
 	COCODRINO = 'COCODRINO',
+	MOSQUITO = 'MOSQUITO',
 	ANY = 'ANY'
 }
 
@@ -2895,6 +2896,24 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		skills: [Skill.COUP_DOUBLE],
 		zones: [MapZone.JAZZ],
 		places: [PlaceEnum.JJUNGL],
+		canBeCaptured: false
+	},
+	// The armoured mosquito of the swamp. It hits softly, but it is hard to catch and one in five of its stings poisons.
+	[Monster.MOSQUITO]: {
+		id: Monster.MOSQUITO,
+		name: 'mosquito',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 40,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 130,
+		xp: 45,
+		odds: 100,
+		// REMANENCE_HERTZIENNE: dodges one blow in five
+		skills: [Skill.REMANENCE_HERTZIENNE, Skill.M_JAZZ_STING],
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JMARAI],
 		canBeCaptured: false
 	},
 	[Monster.ANY]: {

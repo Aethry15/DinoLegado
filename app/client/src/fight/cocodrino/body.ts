@@ -67,11 +67,11 @@ const TAIL_TOP_SPEED = 2600;
 
 /* ---------------------------------- Bones ---------------------------------- */
 
-const rotate = (x: number, y: number, angle: number): Point => [
+export const rotate = (x: number, y: number, angle: number): Point => [
 	x * cos(angle) - y * sin(angle),
 	x * sin(angle) + y * cos(angle)
 ];
-const distance = (a: readonly number[], b: readonly number[]) => hypot(b[0]! - a[0]!, b[1]! - a[1]!);
+export const distance = (a: readonly number[], b: readonly number[]) => hypot(b[0]! - a[0]!, b[1]! - a[1]!);
 
 /** Shoulder, elbow and hand (or hip, knee and foot) for a hand at `to`; `side` is where the elbow points. */
 function limb(from: Point, to: Point, upper: number, lower: number, side: 1 | -1): Joints {
@@ -132,7 +132,7 @@ type Skeleton = ReturnType<typeof skeleton>;
 /* ---------------------------------- Curves ---------------------------------- */
 
 /** Same line with `count` stretches of the same length. */
-function spread<T extends readonly number[]>(path: readonly T[], count: number): T[] {
+export function spread<T extends readonly number[]>(path: readonly T[], count: number): T[] {
 	const reach = [0];
 	for (let i = 1; i < path.length; i++) reach[i] = reach[i - 1]! + distance(path[i - 1]!, path[i]!);
 	const total = reach[reach.length - 1]!;

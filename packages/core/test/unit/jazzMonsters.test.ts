@@ -12,6 +12,7 @@ import { skillList } from '../../src/models/skills/skillList.js';
 
 const wistiti = monsterList[Monster.WISTITI];
 const cocodrino = monsterList[Monster.COCODRINO];
+const mosquito = monsterList[Monster.MOSQUITO];
 
 /** Places where a monster lives. */
 const homesOf = (monster: MonsterFiche) =>
@@ -20,7 +21,7 @@ const homesOf = (monster: MonsterFiche) =>
 		.map(place => place.placeId)
 		.sort();
 /** Chance that its skills give it, from 0 to 1. */
-const chanceOf = (monster: MonsterFiche, stat: Stat.COUNTER | Stat.MULTIHIT) =>
+const chanceOf = (monster: MonsterFiche, stat: Stat.COUNTER | Stat.MULTIHIT | Stat.EVASION) =>
 	(monster.skills ?? []).reduce((total, skill) => total * (skillList[skill].effects?.[stat]?.value ?? 1), 1) - 1;
 
 describe('el Wistiti de la Isla de Jazz', () => {
@@ -31,7 +32,7 @@ describe('el Wistiti de la Isla de Jazz', () => {
 	it('no aparece ningún monstruo del presente en la isla', () => {
 		const island = Object.values(placeListv2).filter(place => place.map === MapZone.JAZZ);
 		const visitors = Object.values(monsterList).filter(monster => island.some(place => monsterLivesAt(monster, place)));
-		expect(visitors.map(monster => monster.name)).toEqual(['wistiti', 'cocodrino']);
+		expect(visitors.map(monster => monster.name)).toEqual(['wistiti', 'cocodrino', 'mosquito']);
 	});
 
 	it('devuelve cerca de un golpe de cada tres', () => {
@@ -49,5 +50,22 @@ describe('el Cocodrino de la Isla de Jazz', () => {
 	it('repite uno de cada cinco golpes y nunca contraataca', () => {
 		expect(chanceOf(cocodrino, Stat.MULTIHIT)).toBeCloseTo(0.2);
 		expect(chanceOf(cocodrino, Stat.COUNTER)).toBe(0);
+	});
+});
+
+describe('el mosquito de la Isla de Jazz', () => {
+	it('vive solo en el pantano del pasado', () => {
+		expect(homesOf(mosquito)).toEqual([PlaceEnum.JMARAI]);
+		expect(monsterByKey.mosquito).toBe(mosquito);
+	});
+
+	it('esquiva uno de cada cinco golpes, y ni repite ni contraataca', () => {
+		expect(chanceOf(mosquito, Stat.EVASION)).toBeCloseTo(0.2);
+		expect(chanceOf(mosquito, Stat.MULTIHIT)).toBe(0);
+		expect(chanceOf(mosquito, Stat.COUNTER)).toBe(0);
+	});
+
+	it('pega más flojo que los otros dos', () => {
+		expect(mosquito.bonus_attack).toBeLessThan(Math.min(wistiti.bonus_attack, cocodrino.bonus_attack) / 2);
 	});
 });
