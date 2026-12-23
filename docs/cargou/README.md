@@ -8,6 +8,18 @@ En combate, las 13 variantes usan una espiral más corta o placas más sencillas
 
 ![Cargou antes y ahora junto a Pigmou y Sirain a 150 PV](./combate/Comparativa.png)
 
+## Caparazón Señuelo
+
+**Vacío · Pasiva racial del Cargou · Sin coste de energía**
+
+El primer Dino rival que inicia un asalto dirige todos sus asaltos al Cargou mientras este siga en combate. Los demás rivales eligen su objetivo con normalidad.
+
+![Sirain ataca al Cargou, Wanwan ataca a Rokky y Sirain vuelve a atacar al Cargou](./combate/Caparazon-Senuelo.gif)
+
+Abre el [visor](./index.html?modo=senuelo) y elige **Caparazón Señuelo**. Cambia **Primer rival** entre Sirain y Wanwan para invertir el orden. La flecha indica quién actúa y el aro señala su objetivo. [Ver la secuencia en WebP](./combate/Caparazon-Senuelo.webp).
+
+En el [simulador](./senuelo.js) cuenta el primer asalto efectivo en el orden de los turnos, aunque ya tuviera al Cargou como objetivo. Los clones, monstruos, invocaciones, asistencias, contraataques y ataques de área quedan fuera de la selección. La pasiva respeta los objetivos alcanzables. Si hay varios Cargou en un equipo, el primero disponible atrae al rival. Si cualquiera de los dos cae o huye, el efecto termina sin transferirse.
+
 ## Invocación de Babaal
 
 [![Babaal aparece en el dojo entre burbujas blancas](./combate/Babaal.png)](./combate/Babaal.mp4)
@@ -114,6 +126,8 @@ node docs/cargou/comprobar.cjs
 ```
 
 Para usar Microsoft Edge, define la variable de entorno `CARGOU_BROWSER` con el valor `msedge`. Añade `--exportar` al comando para regenerar los modelos SVG, los PNG de la ficha, los tonos, los sprites y las hojas de secuencias. Usa `--animar` por separado para generar el GIF y el WebP con la dependencia `sharp` de `app/server`.
+
+Con `--senuelo` se comprueba la pasiva y se exportan sus dos animaciones de ejemplo. La prueba general también comprueba la habilidad sin volver a generar los archivos.
 
 ## Bocetos de referencia
 

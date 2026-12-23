@@ -342,13 +342,33 @@
 				font-size: 14px;
 				padding: 6px 9px;
 			}
-			#summon {
+			#summon,
+			#decoy {
 				margin-top: 12px;
 				padding: 9px 12px;
 				background: #281615;
 				border-left: 3px solid #cfefff;
 				color: #ffe1a1;
 				line-height: 1.4;
+			}
+			#decoy {
+				border-color: #f2b85f;
+			}
+			#decoy .choice {
+				flex-wrap: wrap;
+				margin-bottom: 6px;
+			}
+			#decoy strong {
+				color: #ffcd68;
+			}
+			#decoy select {
+				padding: 5px 8px;
+				margin-left: 6px;
+			}
+			#turn {
+				margin-top: 6px;
+				color: #fff4d8;
+				font-weight: bold;
 			}
 			@media (max-width: 560px) {
 				.bar select {
@@ -388,6 +408,7 @@
 						<div class="seg"><button class="gold" id="play">Pausar</button><button id="reset">Reiniciar</button></div>
 						<select id="mode" aria-label="Acción">
 							<option value="serie">Secuencia completa</option>
+							<option value="senuelo">Caparazón Señuelo</option>
 							<option value="babaal">Invocación · Babaal</option>
 							<option value="duelo">Ataque y defensa</option>
 							<option value="reposo">En guardia</option>
@@ -417,6 +438,22 @@
 						</select>
 					</div>
 					<p id="summon" role="status" hidden></p>
+					<section id="decoy" hidden aria-label="Caparazón Señuelo">
+						<div class="choice">
+							<strong>Vacío · Pasiva de raza · 0 energía</strong>
+							<label
+								>Primer rival<select id="first">
+									<option value="3">Sirain</option>
+									<option value="4">Wanwan</option>
+								</select></label
+							>
+						</div>
+						<p>
+							El primer Dino rival que inicia un asalto dirige todos sus asaltos al Cargou mientras este siga en
+							combate. Los demás eligen su objetivo con normalidad.
+						</p>
+						<p id="turn" role="status"></p>
+					</section>
 					<div class="colors">
 						<label>Concha<select id="shell"></select></label>
 						<label>Cuerpo pastel<select id="body"></select></label>
@@ -457,20 +494,33 @@
 		<script src="./movimientos.js"></script>
 		<script src="./assets/babaal.js"></script>
 		<script src="./babaal.js"></script>
+		<script src="./senuelo.js"></script>
 		<script src="./escena.js"></script>
 		<script>
 			window.ready = (async () => {
 				const a = await Batalla,
 					$ = i => document.getElementById(i),
 					map = $('map'),
-					state = { id: 0, t: 0, hp: 150, land: 0, mode: 'serie' };
+					state = { id: 0, t: 0, hp: 150, land: 0, mode: 'serie', first: +$('first').value };
+				if (new URLSearchParams(location.search).get('modo') === 'senuelo') {
+					$('mode').value = state.mode = 'senuelo';
+				}
 				let running = !matchMedia('(prefers-reduced-motion: reduce)').matches,
 					last = 0;
 				for (const clip of CargouMotion.clips)
 					$('mode').add(new Option(clip.label, clip.key), $('mode').querySelector('[value=duelo]'));
 				const duration = () => CargouMotion.length(state.mode);
 				const paint = () => {
-					const invocation = a.scene(map, state);
+					const result = a.scene(map, state);
+					const invocation = state.mode === 'babaal' && result;
+					const turn = state.mode === 'senuelo' && result;
+					$('decoy').hidden = !turn;
+					if (turn) {
+						const rival = a.poses.models[turn.actor].name;
+						const target = turn.focused ? 'Cargou' : 'Rokky';
+						const message = 'Asalto ' + (turn.index + 1) + ' de 3 · ' + rival + ' ataca a ' + target + '.';
+						if ($('turn').textContent !== message) $('turn').textContent = message;
+					}
 					const summon = $('summon');
 					summon.hidden = !invocation;
 					if (invocation) {
@@ -583,10 +633,12 @@
 				};
 				$('mode').onchange = () => {
 					state.mode = $('mode').value;
+					state.first = +$('first').value;
 					state.t = 0;
 					if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true);
 					paint();
 				};
+				$('first').onchange = $('mode').onchange;
 				['dojo', 'volcan'].forEach(
 					(k, i) =>
 						($(k).onclick = () => {
@@ -606,7 +658,7 @@
 					if (running && ts - last >= 24) {
 						if (last) state.t += Math.min(0.1, (ts - last) / 1000) * Number($('speed').value);
 						if (state.t >= duration()) {
-							if (state.mode === 'serie' || state.mode === 'muerte' || state.mode === 'babaal') {
+							if (['serie', 'muerte', 'babaal', 'senuelo'].includes(state.mode)) {
 								state.t = duration();
 								play(false);
 							} else state.t %= duration();

@@ -210,6 +210,114 @@ async function checkBabaal(page) {
 	console.log('Babaal OK · 10 de iniciativa, solo rivales activos · 13 variantes en dos escenarios');
 }
 
+async function checkDecoy(page) {
+	await page.evaluate(() => {
+		const { createSelector, skill } = CaparazonSenuelo;
+		if (skill.type !== 'P' || skill.element !== 'VOID' || skill.energy || !skill.isBaseSkill || skill.activatable)
+			throw Error('Se esperaba una pasiva racial de Vacío');
+		const actor = { id: 0, attacker: false, type: 'DINOZ', hp: 120 };
+		const rival = { ...actor, id: 1 };
+		const ally = { ...actor, id: 2, attacker: true };
+		const shell = { ...ally, id: 3, race: 'cargou' };
+		const second = { ...shell, id: 4 };
+		const targets = [ally, shell, second];
+		function expectTarget(actual, expected, reason) {
+			if (actual !== expected) throw Error('Caparazón Señuelo · ' + reason);
+		}
+		const select = createSelector();
+		for (const kind of ['invocation', 'area', 'counter', 'assist'])
+			expectTarget(select(rival, targets, ally, kind), ally, kind);
+		for (const other of [
+			{ type: 'MONSTER' },
+			{ type: 'CLONE' },
+			{ type: 'REINFORCEMENT' },
+			{ hp: 0 },
+			{ escaped: true },
+			{ clanShieldOf: 0 }
+		])
+			expectTarget(select({ ...rival, ...other }, targets, ally, 'assault'), ally, 'atacante no válido');
+		expectTarget(select(ally, [actor, rival], rival, 'assault'), rival, 'inicia el equipo aliado');
+		expectTarget(select(actor, targets, ally, 'assault'), shell, 'primer asalto');
+		expectTarget(select(rival, targets, ally, 'assault'), ally, 'segundo rival');
+		expectTarget(select(actor, targets, ally, 'area'), ally, 'ataque de área tras la activación');
+		expectTarget(
+			select({ ...actor }, [second, ally, shell], ally, 'assault'),
+			shell,
+			'misma identidad, orden distinto'
+		);
+		expectTarget(select(actor, [ally], ally, 'assault'), ally, 'Cargou fuera de alcance');
+		expectTarget(select(actor, targets, ally, 'assault'), shell, 'vuelve a estar al alcance');
+		for (const removed of [{ hp: 0 }, { escaped: true }]) {
+			const remaining = [ally, { ...shell, ...removed }, second];
+			expectTarget(select(actor, remaining, ally, 'assault'), ally, 'caída o huida del Cargou');
+			expectTarget(select(rival, remaining, ally, 'assault'), ally, 'sin traspaso de señuelo');
+		}
+		const next = createSelector();
+		expectTarget(next(rival, targets, shell, 'assault'), shell, 'el Cargou ya era el objetivo');
+		expectTarget(next(actor, targets, ally, 'assault'), ally, 'nuevo combate con otro primer rival');
+		expectTarget(next(rival, targets, ally, 'assault'), shell, 'persiste en el siguiente turno');
+		const mirrored = { ...actor, race: 'cargou' };
+		expectTarget(next(ally, [rival, mirrored], rival, 'assault'), mirrored, 'pasivas en ambos equipos');
+		expectTarget(next(rival, targets, ally, 'assault'), shell, 'independencia entre bandos');
+	});
+	await page.selectOption('#mode', 'senuelo');
+	assert.equal(await page.locator('#seek').getAttribute('max'), '7.8');
+	assert(await page.locator('#decoy').isVisible());
+	assert(await page.locator('#summon').isHidden());
+	await page.setViewportSize({ width: 360, height: 790 });
+	assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Señuelo en móvil');
+	for (const first of ['4', '3']) {
+		await page.selectOption('#first', first);
+		const name = first === '3' ? 'Sirain' : 'Wanwan';
+		const other = first === '3' ? 'Wanwan' : 'Sirain';
+		for (const [time, expected] of [
+			[0, name + ' ataca a Cargou'],
+			[3.9, other + ' ataca a Rokky'],
+			[7.8, name + ' ataca a Cargou'],
+			[1.25, name + ' ataca a Cargou']
+		]) {
+			await page.locator('#seek').evaluate((input, time) => {
+				input.value = time;
+				input.dispatchEvent(new Event('input'));
+			}, time);
+			assert((await page.locator('#turn').innerText()).includes(expected));
+		}
+	}
+	await page.setViewportSize({ width: 1120, height: 844 });
+	await page.evaluate(async () => {
+		const { scene, layer } = await Batalla;
+		const map = layer(610, 375);
+		for (let id = 0; id < 13; id++)
+			for (const land of [0, 1])
+				for (const first of [3, 4]) {
+					const hp = land ? 250 : 100;
+					const render = t => scene(map, { id, land, first, hp, mode: 'senuelo', t });
+					const damage = Math.round(hp * 0.13);
+					for (const [t, actor, target, hits, other] of [
+						[0, first, 5, 0, 0],
+						[1.25, first, 5, 1, 0],
+						[3.55, 7 - first, 1, 1, 0],
+						[3.9, 7 - first, 1, 1, 1],
+						[6.45, first, 5, 2, 1],
+						[7.8, first, 5, 2, 1],
+						[1.2, first, 5, 0, 0]
+					]) {
+						const turn = render(t);
+						if (
+							turn.actor !== actor ||
+							turn.target !== target ||
+							(turn.losses[5] ?? 0) !== damage * hits ||
+							(turn.losses[1] ?? 0) !== damage * other
+						)
+							throw Error('Objetivo o daño incorrecto, variante ' + id + ' en ' + t);
+					}
+				}
+	});
+	await page.selectOption('#mode', 'serie');
+	assert(await page.locator('#decoy').isHidden());
+	console.log('Caparazón Señuelo OK · un rival por bando, 13 variantes, 2 escenarios y ambos órdenes de asalto');
+}
+
 async function main() {
 	const browser = await chromium.launch({ channel: process.env.CARGOU_BROWSER || undefined });
 	try {
@@ -223,6 +331,12 @@ async function main() {
 			await window.ready;
 		});
 		assert.deepEqual(errors, []);
+		if (process.argv.includes('--senuelo')) {
+			await checkDecoy(page);
+			assert.deepEqual(errors, []);
+			await animate(page, 'senuelo', 'Caparazon-Senuelo');
+			return;
+		}
 		if (process.argv.includes('--animar')) {
 			await animate(page, 'serie', 'Cargou-acciones');
 			await animate(page, 'duelo', 'Cargou-combate');
@@ -519,6 +633,7 @@ async function main() {
 		assert.equal(modes, 6);
 		await checkAnnouncements(page);
 		await checkBabaal(page);
+		await checkDecoy(page);
 		const frames = await page.evaluate(() => {
 			const src = () => document.querySelector('#map').toDataURL();
 			const first = src();

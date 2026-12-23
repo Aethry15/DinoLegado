@@ -75,7 +75,7 @@ window.Batalla = (async () => {
 		return t * t * (3 - 2 * t);
 	};
 	const pulse = (t, a, b, c, d) => ease((t - a) / (b - a)) - ease((t - c) / (d - c));
-	function hud(g, id, damage, returnHit) {
+	function hud(g, id, damage, returnHit, allyHit = 0) {
 		for (const right of [false, true]) {
 			g.save();
 			if (right) {
@@ -98,7 +98,7 @@ window.Batalla = (async () => {
 				if (n === 5) g.drawImage(portrait[id], 1.5, 1.5, 34, 34);
 				else g.drawImage(heads, n * 108, 0, 108, 108, 1.5, 1.5, 34, 34);
 				for (const [x, h, c, b] of [
-					[36, n === 3 ? 1 - damage : n === 5 ? 1 - returnHit : 1, '#ffd526', '#a5641a'],
+					[36, 1 - (n === 3 ? damage : n === 5 ? returnHit : n === 1 ? allyHit : 0), '#ffd526', '#a5641a'],
 					[44, 0.62, '#00bdfc', '#05567a']
 				]) {
 					g.fillStyle = '#eeb226';
@@ -323,7 +323,74 @@ window.Batalla = (async () => {
 		});
 		g.restore();
 	}
-	function scene(canvas, { id = 0, t = 0, hp = 150, land = 0, mode = 'duelo' } = {}) {
+	// El objetivo lo resuelve la pasiva. Tanto la carrera como los PV siguen ese mismo resultado.
+	function decoyMotion(turn, points, s, hp) {
+		const { actor, target, age, focused } = turn;
+		const { sprint } = CargouMotion;
+		const run = sprint(age, -0.62, -0.01) - sprint(age, 0.09, 0.77);
+		const [x, y] = points[actor],
+			[tx, ty] = points[target];
+		const distance = (focused ? 23 : 26) * s;
+		points[actor] = [x + (tx + distance - x) * run, y + (ty - y) * run];
+		const rush = -pulse(age, -0.62, -0.54, -0.08, -0.01) + pulse(age, 0.09, 0.18, 0.66, 0.77);
+		const response = focused ? CargouMotion.sample('dano', Math.max(0, age + 0.75), s, hp) : null;
+		const recoil = pulse(age, 0, 0.09, 0.16, 0.48);
+		points[target][0] = response?.x ?? tx - 8 * s * recoil;
+		return { rush, response, recoil };
+	}
+	function decoyLabel(g, turn, points, s) {
+		const { actor, target, focused, age, index, damage } = turn;
+		const [ax, ay] = points[actor],
+			[x, y] = points[target];
+		const title = poses.models[actor].name + ' → ' + (focused ? 'Cargou' : 'Rokky');
+		g.save();
+		g.textAlign = 'center';
+		g.lineJoin = 'round';
+		g.fillStyle = '#482015ed';
+		g.strokeStyle = '#efb863';
+		g.beginPath();
+		g.roundRect(142, 21, 204, 47, 6);
+		g.fill();
+		g.stroke();
+		g.font = 'bold 12px Trebuchet MS, sans-serif';
+		g.fillStyle = '#ffd27e';
+		g.fillText(focused ? CaparazonSenuelo.skill.name : 'Objetivo libre', 244, 38);
+		g.font = 'bold 15px Trebuchet MS, sans-serif';
+		g.fillStyle = '#fff5d5';
+		g.fillText(title, 244, 56);
+		for (let i = 0; i < 3; i++) {
+			g.fillStyle = i === index ? '#ffdd59' : '#773c25';
+			g.beginPath();
+			g.arc(232 + i * 12, 75, 3, 0, 2 * Math.PI);
+			g.fill();
+			g.stroke();
+		}
+		// La flecha identifica a quien inicia el asalto incluso durante la carrera.
+		g.fillStyle = focused ? '#ffde63' : '#fff1d3';
+		g.strokeStyle = '#702f17';
+		g.lineWidth = 1.5;
+		const top = ay - 32 * s - 7 + 2 * Math.sin(7 * age);
+		g.beginPath();
+		g.moveTo(ax - 6, top - 7);
+		g.lineTo(ax + 6, top - 7);
+		g.lineTo(ax, top);
+		g.closePath();
+		g.fill();
+		g.stroke();
+		spark(g, x + 10 * s, y - 10 * s, age, s);
+		if (age >= 0 && age < 0.64) {
+			g.globalAlpha = 1 - ease((age - 0.42) / 0.22);
+			g.font = 'bold 14px Trebuchet MS, sans-serif';
+			g.strokeStyle = '#971f19';
+			g.fillStyle = '#fff9eb';
+			g.lineWidth = 2.6;
+			const yText = y - 30 * s - 18 * ease(age / 0.42);
+			g.strokeText(String(damage), x, yText);
+			g.fillText(String(damage), x, yText);
+		}
+		g.restore();
+	}
+	function scene(canvas, { id = 0, t = 0, hp = 150, land = 0, mode = 'duelo', first = 3 } = {}) {
 		const g = canvas.getContext('2d'),
 			s = Cargou.scaleFor(hp),
 			time = t % 6.4;
@@ -371,7 +438,11 @@ window.Batalla = (async () => {
 		const bx = 318 - (152 - 22.9 * s) * lunge + back * 6 * s + 3 * pulse(at, 3.31, 3.6, 3.66, 3.85);
 		points[5][0] = action?.x ?? ax;
 		points[3][0] = action?.enemy ?? bx;
-		const pose = invocation?.pose ?? action?.pose ?? { time, run: walk, wind, thrust, hit: hurt, shelter };
+		const turn = mode === 'senuelo' ? CaparazonSenuelo.sample(t, first, hp) : null;
+		const motion = turn && decoyMotion(turn, points, s, hp);
+		const pose = invocation?.pose ??
+			action?.pose ??
+			motion?.response?.pose ?? { time, run: walk, wind, thrust, hit: hurt, shelter };
 		const rush = action?.rush ?? (at < 1.54 ? walk : -walk);
 		const enemyRush = action?.enemyRush ?? -pulse(at, 3.65, 3.72, 3.98, 4.06) + pulse(at, 4.19, 4.3, 4.8, 4.9);
 		const grid = mode === 'grupo';
@@ -382,20 +453,41 @@ window.Batalla = (async () => {
 		}
 		trail(g, ...points[5], s, rush, time);
 		trail(g, ...points[3], s, enemyRush, time);
+		if (turn) {
+			trail(g, ...points[turn.actor], s, motion.rush, time);
+			g.save();
+			g.strokeStyle = turn.focused ? '#ffe45e' : '#fff4d4';
+			g.lineWidth = 1.8;
+			g.globalAlpha = 0.78 + 0.2 * Math.cos(8 * t);
+			g.beginPath();
+			g.ellipse(...points[turn.target], 19 * s, 6 * s, 0, 0, 2 * Math.PI);
+			g.stroke();
+			g.restore();
+		}
 		if (invocation) Babaal.aura(g, invocation.frame, points[5], s);
-		for (const i of [0, 2, 3, 5, 1, 4]) {
+		const order = [0, 2, 3, 5, 1, 4];
+		if (turn) order.sort((a, b) => points[a][1] - points[b][1]);
+		for (const i of order) {
 			const [x, y] = points[i];
-			if (i === 5) sprite(g, id, x, y - (action?.height ?? s * Math.sin(hurt * Math.PI) * 2), s, pose);
+			if (i === 5)
+				sprite(g, id, x, y - (action?.height ?? motion?.response?.height ?? s * Math.sin(hurt * Math.PI) * 2), s, pose);
 			else if (grid && i < 2) sprite(g, (id + (i ? 3 : 1)) % 13, x, y, s, { time: time + i + 0.58 });
 			else {
 				const m = poses.models[i],
-					a = i === 3 && enemyRush ? m.run : i === 3 && (action?.stun ?? back) > 0.22 ? m.hit : m.stand;
+					running = turn ? turn.actor === i && motion.rush : i === 3 && enemyRush,
+					stunned = turn ? turn.target === i && motion.recoil > 0.22 : i === 3 && (action?.stun ?? back) > 0.22,
+					a = running ? m.run : stunned ? m.hit : m.stand;
 				const [n, dx, dy] = a[(Math.floor(time * 40) + i * 7) % a.length],
 					f = frames[n],
 					k = s / poses.N;
 				const hop = i === 3 ? (action?.hop ?? back * 3 * s) : 0;
 				g.drawImage(f, x + dx * k, y + dy * k - hop, f.width * k, f.height * k);
 			}
+		}
+		if (turn) {
+			decoyLabel(g, turn, points, s);
+			hud(g, id, 0, (turn.losses[5] ?? 0) / hp, (turn.losses[1] ?? 0) / hp);
+			return turn;
 		}
 		if (invocation) {
 			Babaal.draw(g, invocation, points, s);
