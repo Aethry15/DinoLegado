@@ -58,6 +58,10 @@ export enum Action {
 	TOWER_ATTACK = 'tower_attack',
 	TOWER_DEFEND = 'tower_defend',
 	STOP_DEFEND_TOWER = 'stop_defend_tower',
+	/** Clan war (MT actions.xml: castle_attack, castle_defend, castle_sdefend). */
+	CASTLE_ATTACK = 'castle_attack',
+	CASTLE_DEFEND = 'castle_defend',
+	STOP_DEFEND_CASTLE = 'castle_sdefend',
 	DEFENDING_DEVOURER = 'defending_devourer',
 	BUILD_DOJO = 'build_dojo',
 	DUNGEON_ENTER = 'dungeon_enter',
@@ -351,6 +355,20 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	[Action.DEFENDING_DEVOURER]: {
 		name: Action.DEFENDING_DEVOURER,
 		imgName: 'act_castle_defend'
+	},
+	[Action.CASTLE_ATTACK]: {
+		name: Action.CASTLE_ATTACK,
+		imgName: 'act_castle',
+		confirm: true,
+		confirmMessageKey: 'action.confirm.castle_attack'
+	},
+	[Action.CASTLE_DEFEND]: {
+		name: Action.CASTLE_DEFEND,
+		imgName: 'act_castle_defend'
+	},
+	[Action.STOP_DEFEND_CASTLE]: {
+		name: Action.STOP_DEFEND_CASTLE,
+		imgName: 'act_castle_sdefend'
 	},
 	[Action.BUILD_DOJO]: {
 		name: Action.BUILD_DOJO,

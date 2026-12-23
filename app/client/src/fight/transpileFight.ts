@@ -563,6 +563,24 @@ export function transpileFight(
 					time: step.time
 				});
 				break;
+			case 'castle':
+				history.push({
+					action: DinoAction.ADDCASTLE,
+					castle: {
+						life: step.life,
+						maxLife: step.maxLife,
+						enclos: false,
+						ground: 0,
+						armor: 0,
+						repair: 0,
+						color: 0,
+						invisible: false
+					}
+				});
+				break;
+			case 'attackCastle':
+				history.push({ action: DinoAction.ATTACKCASTLE, fid: step.fid, damages: step.damage });
+				break;
 			case 'timeOut':
 				if (timeLimit) {
 					timeLimit -= step.delta;

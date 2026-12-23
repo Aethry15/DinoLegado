@@ -8,7 +8,8 @@ export const gameConfigStore = defineStore('gameConfig', {
 		theme: GameTheme.DEFAULT,
 		activeEvents: [] as ActiveGameEvent[],
 		isEventLockActive: false,
-		clanChampionshipEnabled: false
+		clanChampionshipEnabled: false,
+		clanWarEnabled: false
 	}),
 	actions: {
 		async load(): Promise<void> {
@@ -18,11 +19,13 @@ export const gameConfigStore = defineStore('gameConfig', {
 				this.activeEvents = config.activeEvents;
 				this.isEventLockActive = config.isEventLockActive;
 				this.clanChampionshipEnabled = config.clanChampionshipEnabled === true;
+				this.clanWarEnabled = config.clanWarEnabled === true;
 			} catch {
 				this.theme = GameTheme.DEFAULT;
 				this.activeEvents = [];
 				this.isEventLockActive = false;
 				this.clanChampionshipEnabled = false;
+				this.clanWarEnabled = false;
 			}
 		}
 	}

@@ -9,6 +9,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState, GameLogType, type Prisma } from '../../../../prisma/index.js';
 import { assertNotInClanBattle } from '../../Clan/Service/clanBattle.service.js';
+import { assertNotGuardingCastle } from '../../Clan/Service/clanWar.service.js';
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import gameConfig from '../../config/game.config.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
@@ -63,6 +64,9 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 	// A Dinoz fighting in the Clan Championship stays on its battlefield until the battle is over.
 	if (gameConfig.world.clanChampionshipEnabled) {
 		await assertNotInClanBattle([dinozId, ...team.map(member => member.id)], towerTx);
+	}
+	if (gameConfig.world.clanWarEnabled) {
+		await assertNotGuardingCastle([dinozId, ...team.map(member => member.id)], towerTx);
 	}
 
 	// Ordre de priorité pour les kills de mission :

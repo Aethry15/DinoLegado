@@ -86,6 +86,13 @@ export const CLAN_BATTLE_RULES: FightRules = {
 	clanChampionship: true
 };
 
+/** Castle assaults cost nothing: no potion or other consumable is used. */
+export const CLAN_WAR_RULES: FightRules = {
+	...STANDARD_PVP_RULES,
+	castleFight: true,
+	canUsePermanentEquipmentOnly: true
+};
+
 export type ScriptedEncounter =
 	| 'kabuki_yakuzi_forges'
 	| 'kabuki_yakuzi_gorges'

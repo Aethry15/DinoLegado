@@ -19,5 +19,7 @@ export enum ClanMemberRight {
 	DISCUSSION_DELETE_MESSAGE = 'DISCUSSION_DELETE_MESSAGE',
 	CLAN_EDIT_BANNER = 'CLAN_EDIT_BANNER',
 	CLAN_EDIT_LANG = 'CLAN_EDIT_LANG',
-	CLAN_EDIT_NAME = 'CLAN_EDIT_NAME'
+	CLAN_EDIT_NAME = 'CLAN_EDIT_NAME',
+	/** Building the castle, spending the treasure on the war and declaring it. */
+	CLAN_WAR = 'CLAN_WAR'
 }

@@ -1,0 +1,788 @@
+<!-- War tab of a clan: its castle and guards, its wars and the season's ranking. -->
+<template>
+	<div class="war">
+		<DZDisclaimer round help :content="$t('clanWar.help')" />
+		<p v-if="loaded && !war" class="phase">{{ $t('clanWar.none') }}</p>
+
+		<template v-if="war">
+			<p class="phase">
+				<ClanBattleCountdown v-if="phaseEnd" :until="phaseEnd" :clockOffset="clockOffset" :format="phaseText" />
+				<span v-else>{{ $t('clanWar.phase.finished') }}</span>
+			</p>
+
+			<section v-if="war.castle" class="castle" :class="{ ruins: war.castle.rebuildAt }">
+				<div class="keep">
+					<div class="life" role="img" :aria-label="lifeText(war.castle.life, war.castle.maxLife)">
+						<i :style="{ width: `${(100 * war.castle.life) / war.castle.maxLife}%` }" />
+						<span>{{ lifeText(war.castle.life, war.castle.maxLife) }}</span>
+					</div>
+					<p v-if="war.castle.placeId" class="place">{{ placeName(war.castle.placeId) }}</p>
+					<p v-if="war.castle.rebuildAt" class="alert">
+						<ClanBattleCountdown :until="war.castle.rebuildAt" :clockOffset="clockOffset" :format="rebuildText" />
+					</p>
+					<p v-else-if="war.castle.protectedUntil">
+						<ClanBattleCountdown
+							:until="war.castle.protectedUntil"
+							:clockOffset="clockOffset"
+							:format="protectedText"
+						/>
+					</p>
+					<dl class="mana">
+						<div>
+							<dt>{{ $t('clanWar.castleMana') }}</dt>
+							<dd>{{ $n(war.castle.castleMana) }}</dd>
+						</div>
+						<div>
+							<dt>{{ $t('clanWar.savedMana') }}</dt>
+							<dd>{{ $n(war.castle.savedMana) }}</dd>
+						</div>
+					</dl>
+					<div v-if="member && playing" class="recipe">
+						<h4>{{ $t('clanWar.recipe') }}</h4>
+						<p v-if="member.recipe.done">{{ $t('clanWar.recipeDone') }}</p>
+						<template v-else>
+							<ClanWarPrice :cost="member.recipe.cost" :treasure="member.treasure" />
+							<button
+								v-if="member.canManage"
+								class="button button--normal"
+								type="button"
+								:disabled="busy || !!war.castle.rebuildAt || !canPay(member.recipe.cost)"
+								@click="run(() => service.convertRecipe())"
+							>
+								{{ $t('clanWar.convert', { mana: member.recipe.mana }) }}
+							</button>
+						</template>
+					</div>
+				</div>
+				<img class="wall" :src="getImgURL('clanWar', wallImage(war.castle.life, war.castle.maxLife))" alt="" />
+			</section>
+			<section v-else-if="playing" class="build">
+				<p>{{ $t('clanWar.noCastle') }}</p>
+				<template v-if="member">
+					<ClanWarPrice :cost="member.castleCost" :treasure="member.treasure" />
+					<button
+						v-if="member.canManage"
+						class="button button--normal"
+						type="button"
+						:disabled="busy || !canPay(member.castleCost)"
+						@click="run(() => service.build())"
+					>
+						{{ $t('clanWar.build') }}
+					</button>
+				</template>
+			</section>
+
+			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
+				<h3>{{ $t('clanWar.guards', { count: member.guards.length, max: maxGuards }) }}</h3>
+				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
+				<ol v-if="member.guards.length" class="guards">
+					<li v-for="(guard, index) in member.guards" :key="guard.dinozId">
+						<b class="order">{{ index + 1 }}</b>
+						<DinozMini class="portrait" :display="guard.display" :width="55" :height="60" still />
+						<div>
+							<strong>{{ guard.name }}</strong>
+							<span>{{ $t('clanWar.level', { level: guard.level }) }} · {{ guard.userName }}</span>
+						</div>
+						<div class="tools">
+							<button
+								v-if="member.canManage && index > 0"
+								class="up"
+								type="button"
+								:disabled="busy"
+								:aria-label="$t('clanWar.moveUp', { name: guard.name })"
+								v-tippy="{ content: $t('clanWar.moveUp', { name: guard.name }), theme: 'small' }"
+								@click="moveUp(index)"
+							>
+								▲
+							</button>
+							<button v-if="guard.mine" class="small" type="button" :disabled="busy" @click="withdraw(guard.dinozId)">
+								{{ $t('clanWar.withdraw') }}
+							</button>
+						</div>
+					</li>
+				</ol>
+				<ul v-if="here.length" class="candidates">
+					<li v-for="dinoz in here" :key="dinoz.dinozId">
+						<DinozMini class="portrait" :display="dinoz.display" :width="55" :height="60" still />
+						<div>
+							<strong>{{ dinoz.name }}</strong>
+							<span>{{ $t('clanWar.level', { level: dinoz.level }) }}</span>
+						</div>
+						<em v-if="dinoz.blocked">{{ $t(`clanWar.guardBlocked.${dinoz.blocked}`, { max: perPlayer }) }}</em>
+						<button
+							v-else
+							class="small"
+							type="button"
+							:disabled="busy"
+							@click="run(() => service.addGuard(dinoz.dinozId))"
+						>
+							{{ $t('clanWar.defend') }}
+						</button>
+					</li>
+				</ul>
+				<p v-else-if="member.takesPart && war.castle.placeId && member.candidates.length" class="note">
+					{{ $t('clanWar.bringGuard', { place: placeName(war.castle.placeId) }) }}
+				</p>
+			</section>
+
+			<section v-if="war.wars.length">
+				<h3>{{ $t('clanWar.wars') }}</h3>
+				<article v-for="row in war.wars" :key="row.id" class="battle" :class="row.outcome">
+					<header>
+						<img :src="getImgURL('act', row.declared ? 'act_castle_war' : 'act_castle_defend')" alt="" />
+						<RouterLink :to="{ name: 'ClanWar', params: { id: row.rivalId } }">{{ row.rivalName }}</RouterLink>
+						<ClanBattleCountdown
+							v-if="row.outcome === 'running'"
+							class="end"
+							:until="row.endAt"
+							:clockOffset="clockOffset"
+							:format="clock"
+						/>
+						<span v-else class="end">{{ $t(`clanWar.outcome.${row.outcome}`) }}</span>
+					</header>
+					<template v-if="row.siege">
+						<div class="life rival">
+							<i :style="{ width: `${(100 * row.siege.castleLife) / row.siege.castleMaxLife}%` }" />
+							<span>{{ lifeText(row.siege.castleLife, row.siege.castleMaxLife) }}</span>
+						</div>
+						<p>
+							<template v-if="row.siege.placeId">{{ placeName(row.siege.placeId) }}</template>
+							<template v-else>{{ $t('clanWar.hidden') }}</template>
+							· {{ $t('clanWar.levelLimit', { limit: row.siege.levelLimit }) }}
+						</p>
+					</template>
+					<table class="tally">
+						<thead>
+							<tr>
+								<th />
+								<th>{{ $t('clanWar.damage') }}</th>
+								<th>{{ $t('clanWar.mana') }}</th>
+								<th>{{ $t('clanWar.dinoz') }}</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr v-for="side in sides(row)" :key="side.name">
+								<th>{{ side.name }}</th>
+								<td>{{ side.damage }}</td>
+								<td>{{ side.mana }}</td>
+								<td>{{ side.dinoz }} / {{ row.quota }}</td>
+							</tr>
+						</tbody>
+					</table>
+					<ul v-if="fightersOf(row.id).length" class="fighters">
+						<li v-for="fighter in fightersOf(row.id)" :key="fighter.dinozId" :class="{ fallen: fighter.fallen }">
+							<strong>{{ fighter.name }}</strong>
+							<span v-if="fighter.fallen">{{ $t('clanWar.fallen') }}</span>
+							<template v-else>
+								<span>{{ $t('clanWar.assaults', { count: fighter.assaults, max: maxAssaults }) }}</span>
+								<ClanBattleCountdown
+									v-if="fighter.nextAt"
+									:until="fighter.nextAt"
+									:clockOffset="clockOffset"
+									:format="nextAssault"
+								/>
+							</template>
+						</li>
+					</ul>
+					<ul v-if="row.siege?.assaults.length" class="log">
+						<li v-for="assault in row.siege.assaults" :key="assault.id" :class="assault.own ? 'own' : 'theirs'">
+							<time>{{ date(assault.at) }}</time>
+							<span>
+								{{
+									$t(assault.won ? 'clanWar.assaultWon' : 'clanWar.assaultLost', {
+										name: assault.leader,
+										damage: assault.damage,
+										mana: assault.mana
+									})
+								}}
+							</span>
+							<button class="link" type="button" @click="watching = assault.archiveId">
+								{{ $t('clanWar.watch') }}
+							</button>
+						</li>
+					</ul>
+				</article>
+			</section>
+
+			<section v-if="war.ranking.length">
+				<h3>{{ $t('clanWar.ranking') }}</h3>
+				<div class="scroll">
+					<table class="ranking">
+						<tbody>
+							<tr v-for="row in war.ranking" :key="row.clanId" :class="{ mine: row.clanId === clanId }">
+								<td class="rank">{{ row.rank }}</td>
+								<td class="name">
+									<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
+									<small v-if="!row.standing">{{ $t('clanWar.inRuins') }}</small>
+								</td>
+								<td class="points">{{ $n(row.mana) }}</td>
+								<td v-if="member?.canManage && fighting" class="declare">
+									<template v-if="row.declaration && member">
+										<em v-if="row.declaration.blocked">{{ $t(`clanWar.blocked.${row.declaration.blocked}`) }}</em>
+										<template v-else>
+											<ClanWarPrice :cost="row.declaration.cost" :treasure="member.treasure" />
+											<button
+												class="small"
+												type="button"
+												:disabled="busy || !canPay(row.declaration.cost)"
+												@click="declare(row.clanId, row.name)"
+											>
+												{{ $t('clanWar.declare') }}
+											</button>
+										</template>
+									</template>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</template>
+		<ClanBattleFight
+			v-if="watching"
+			:key="watching"
+			:archiveId="watching"
+			:closeLabel="$t('clanWar.close')"
+			@close="closeFight"
+		/>
+	</div>
+</template>
+
+<script lang="ts">
+import { defineComponent } from 'vue';
+import {
+	CLAN_CASTLE_MAX_GUARDS,
+	CLAN_WAR_DINOZ_PER_PLAYER,
+	CLAN_WAR_MAX_ASSAULTS,
+	type ClanWarCost
+} from '@dinorpg/core/models/clan/clanWar.js';
+import type { ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
+import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
+import { ClanWarService } from '../../services/clanWar.service';
+import { clanStore } from '../../store/clanStore';
+import { errorHandler } from '../../utils/errorHandler';
+import DinozMini from '../dinoz/DinozMini.vue';
+import DZDisclaimer from '../utils/DZDisclaimer.vue';
+import ClanBattleCountdown from './ClanBattleCountdown.vue';
+import ClanBattleFight from './ClanBattleFight.vue';
+import ClanWarPrice from './ClanWarPrice.vue';
+
+const REFRESH_MS = 60_000;
+
+export default defineComponent({
+	name: 'ClanWar',
+	components: { ClanBattleCountdown, ClanBattleFight, ClanWarPrice, DinozMini, DZDisclaimer },
+	data() {
+		return {
+			clanStore: clanStore(),
+			service: ClanWarService,
+			war: null as ClanWarView | null,
+			loaded: false,
+			busy: false,
+			clockOffset: 0,
+			watching: null as string | null,
+			timer: 0,
+			maxGuards: CLAN_CASTLE_MAX_GUARDS,
+			perPlayer: CLAN_WAR_DINOZ_PER_PLAYER,
+			maxAssaults: CLAN_WAR_MAX_ASSAULTS
+		};
+	},
+	computed: {
+		clanId(): number {
+			return Number(this.$route.params.id);
+		},
+		member() {
+			return this.war?.member ?? null;
+		},
+		/** Castles are up and running: from the truce to the end. */
+		playing(): boolean {
+			return !!this.war && ['truce', 'war', 'final'].includes(this.war.season.phase);
+		},
+		fighting(): boolean {
+			return !!this.war && ['war', 'final'].includes(this.war.season.phase);
+		},
+		phaseEnd(): string | null {
+			if (!this.war) return null;
+			const { phase, startAt, truceEndAt, finalAt, endAt } = this.war.season;
+			return { scheduled: startAt, truce: truceEndAt, war: finalAt, final: endAt, finished: null }[phase];
+		},
+		/** The viewer's Dinoz at the castle: the ones elsewhere cannot defend it. */
+		here() {
+			return this.member?.candidates.filter(dinoz => dinoz.blocked !== 'elsewhere') ?? [];
+		}
+	},
+	methods: {
+		show(war: ClanWarView | null) {
+			this.war = war;
+			this.loaded = true;
+			if (war) this.clockOffset = new Date(war.serverTime).getTime() - Date.now();
+		},
+		async load() {
+			const { clanId } = this;
+			try {
+				const { war } = await ClanWarService.getWar(clanId);
+				if (clanId === this.clanId) this.show(war);
+			} catch (err) {
+				errorHandler.handle(err, this.$toast);
+			}
+		},
+		/** One change at a time; the answer is the new state, or else it is asked for again. */
+		async run(change: () => Promise<ClanWarView | void>) {
+			if (this.busy) return;
+			this.busy = true;
+			try {
+				const war = await change();
+				if (war) this.show(war);
+				else await this.load();
+			} catch (err) {
+				errorHandler.handle(err, this.$toast);
+				await this.load();
+			} finally {
+				this.busy = false;
+			}
+		},
+		withdraw(dinozId: number) {
+			return this.run(() => ClanWarService.removeGuard(dinozId));
+		},
+		moveUp(index: number) {
+			const order = this.member!.guards.map(guard => guard.dinozId);
+			[order[index - 1], order[index]] = [order[index], order[index - 1]];
+			return this.run(() => ClanWarService.orderGuards(order));
+		},
+		async declare(clanId: number, name: string) {
+			const accepted = await this.$confirm({
+				message: this.$t('clanWar.declareConfirm', { clan: name }),
+				header: this.$t('popup.attention'),
+				acceptLabel: this.$t('popup.accept'),
+				rejectLabel: this.$t('popup.reject'),
+				icon: 'pi pi-exclamation-triangle'
+			}).catch(() => false);
+			if (accepted) await this.run(() => ClanWarService.declare(clanId));
+		},
+		canPay(cost: ClanWarCost): boolean {
+			return cost.every(({ ingredientId, quantity }) => (this.member?.treasure[ingredientId] ?? 0) >= quantity);
+		},
+		sides(row: ClanWarSummary) {
+			return [
+				{ name: this.clanStore.getClan?.name ?? '', ...row.own },
+				{ name: row.rivalName, ...row.rival }
+			];
+		},
+		fightersOf(warId: number) {
+			return this.member?.fighters.filter(fighter => fighter.warId === warId) ?? [];
+		},
+		/** The same stages as the castle of the fights. */
+		wallImage(life: number, maxLife: number): string {
+			return ['castle_0', 'castle_1', 'castle_2', 'castle_ruin'][Math.floor((1 - life / maxLife) * 3)];
+		},
+		placeName(placeId: number): string {
+			const place = Object.values(placeListv2).find(entry => entry.placeId === placeId);
+			return place ? this.$t(`place.name.${place.name}`) : '';
+		},
+		lifeText(life: number, max: number): string {
+			return this.$t('clanWar.life', { life, max });
+		},
+		date(iso: string): string {
+			return new Date(iso).toLocaleString(this.$i18n.locale, {
+				timeZone: 'UTC',
+				day: '2-digit',
+				month: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit'
+			});
+		},
+		clock(ms: number): string {
+			const minutes = Math.ceil(ms / 60_000);
+			const [days, hours] = [Math.floor(minutes / 1440), Math.floor((minutes % 1440) / 60)];
+			if (days > 0) return this.$t('clanWar.time.days', { days, hours });
+			if (hours > 0) return this.$t('clanWar.time.hours', { hours, minutes: minutes % 60 });
+			return this.$t('clanWar.time.minutes', { minutes });
+		},
+		phaseText(ms: number): string {
+			return this.$t(`clanWar.phase.${this.war?.season.phase}`, { time: this.clock(ms) });
+		},
+		rebuildText(ms: number): string {
+			return this.$t('clanWar.rebuild', { time: this.clock(ms) });
+		},
+		protectedText(ms: number): string {
+			return this.$t('clanWar.protected', { time: this.clock(ms) });
+		},
+		nextAssault(ms: number): string {
+			return this.$t('clanWar.nextAssault', { time: this.clock(ms) });
+		},
+		/** An attack from the Dinoz page lands here with its fight in the address. */
+		closeFight() {
+			this.watching = null;
+			if (this.$route.query.fight) void this.$router.replace({ query: {} });
+		}
+	},
+	watch: {
+		clanId() {
+			this.war = null;
+			this.loaded = false;
+			void this.load();
+		}
+	},
+	async created() {
+		const { fight } = this.$route.query;
+		if (typeof fight === 'string') this.watching = fight;
+		await this.load();
+	},
+	mounted() {
+		this.timer = window.setInterval(() => {
+			if (!document.hidden && !this.busy) void this.load();
+		}, REFRESH_MS);
+	},
+	beforeUnmount() {
+		window.clearInterval(this.timer);
+	}
+});
+</script>
+
+<style lang="scss" scoped>
+.war {
+	padding: 6px 8px 10px;
+	color: #7b3a1c;
+	p {
+		margin: 4px 0;
+	}
+}
+h3,
+h4 {
+	color: #a5512d;
+	font-family: Arial, sans-serif;
+	font-variant: small-caps;
+	font-weight: bold;
+}
+h3 {
+	margin: 14px 0 6px;
+	font-size: 16px;
+	border-bottom: 1px solid #e0b27a;
+}
+h4 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+.phase {
+	padding: 8px 10px;
+	border: 1px solid #c97d49;
+	border-radius: 6px;
+	background: #f9ddb0;
+	font-weight: bold;
+	text-align: center;
+}
+.alert {
+	color: #c22a12;
+	font-weight: bold;
+}
+.note {
+	font-style: italic;
+	text-align: center;
+}
+.castle {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 8px;
+	overflow: hidden;
+	border: 1px solid #c97d49;
+	border-radius: 6px;
+	background: linear-gradient(105deg, #fbe5c0 40%, #dcc48a);
+}
+.keep {
+	flex: 1;
+	min-width: 0;
+	padding: 12px;
+}
+.wall {
+	flex: none;
+	align-self: flex-end;
+	width: 125px;
+	height: 240px;
+}
+.place {
+	font-size: 15px;
+	font-weight: bold;
+}
+.life {
+	position: relative;
+	height: 18px;
+	max-width: 320px;
+	overflow: hidden;
+	border: 1px solid #6b2a10;
+	border-radius: 9px;
+	background: #5b3320;
+	i {
+		position: absolute;
+		inset: 0 auto 0 0;
+		background: linear-gradient(#b9e45f, #79b52a 60%, #5e9a1c);
+	}
+	span {
+		position: relative;
+		display: block;
+		color: #fff;
+		font-size: 11px;
+		font-weight: bold;
+		line-height: 17px;
+		text-align: center;
+		text-shadow: 0 1px 1px #2b1508;
+	}
+	&.rival i {
+		background: linear-gradient(#f3a05a, #d4622a 60%, #a8421a);
+	}
+}
+.mana {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 24px;
+	margin: 10px 0;
+	dt {
+		font-size: 12px;
+	}
+	dd {
+		margin: 0;
+		font-size: 24px;
+		font-weight: bold;
+	}
+}
+.recipe .button,
+.build .button {
+	display: block;
+	margin-top: 8px;
+}
+.build {
+	margin-top: 8px;
+	padding: 12px;
+	border: 1px solid #c97d49;
+	border-radius: 6px;
+	background: #fbe5c0;
+	text-align: center;
+	.button {
+		margin-inline: auto;
+	}
+}
+.guards,
+.candidates {
+	display: grid;
+	gap: 4px;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+	li {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		padding: 2px 6px 2px 4px;
+		border: 1px solid #e0b27a;
+		border-radius: 4px;
+		background: #f9ddb0;
+		> div {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+	strong,
+	span {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	span {
+		font-size: 12px;
+	}
+	em {
+		font-size: 12px;
+	}
+	.tools {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 4px;
+	}
+}
+.candidates li {
+	border-style: dashed;
+	background: transparent;
+}
+.order {
+	width: 18px;
+	text-align: center;
+}
+.portrait {
+	flex: none;
+}
+.small,
+.up {
+	padding: 3px 8px;
+	border: 1px solid #6b2a10;
+	border-radius: 4px;
+	background: linear-gradient(#c97d49, #a5512d);
+	color: #fff;
+	font-size: 12px;
+	font-weight: bold;
+	cursor: pointer;
+	&:disabled {
+		filter: grayscale(1);
+		opacity: 0.6;
+		cursor: default;
+	}
+}
+.up {
+	padding: 3px 6px;
+}
+.link {
+	border: 0;
+	background: none;
+	color: #a5512d;
+	font-weight: bold;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.battle {
+	margin-bottom: 8px;
+	padding: 8px 10px;
+	border: 1px solid #e0b27a;
+	border-radius: 6px;
+	background: #fbe5c0;
+	&.running {
+		border-color: #a5512d;
+	}
+	header {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 6px;
+		img {
+			width: 28px;
+			height: 28px;
+		}
+		a {
+			color: #7b3a1c;
+			font-size: 15px;
+			font-weight: bold;
+		}
+		.end {
+			margin-left: auto;
+			font-weight: bold;
+		}
+	}
+	&.won .end {
+		color: #2f7d1a;
+	}
+	&.lost .end {
+		color: #c22a12;
+	}
+}
+.tally {
+	width: 100%;
+	margin-top: 6px;
+	border-collapse: collapse;
+	font-size: 12px;
+	th,
+	td {
+		padding: 2px 6px;
+		text-align: right;
+	}
+	th:first-child {
+		text-align: left;
+	}
+	tbody tr {
+		border-top: 1px solid #e9bf87;
+	}
+}
+.fighters,
+.log {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 8px;
+		padding: 3px 6px;
+	}
+}
+.fighters .fallen {
+	opacity: 0.6;
+}
+.log {
+	max-height: 220px;
+	overflow-y: auto;
+	border-top: 1px solid #e0b27a;
+	li {
+		border-left: 3px solid #71b703;
+		& + li {
+			border-top: 1px solid #f0cf9b;
+		}
+	}
+	.theirs {
+		border-left-color: #c22a12;
+	}
+	span {
+		flex: 1;
+		min-width: 160px;
+	}
+}
+.scroll {
+	overflow-x: auto;
+}
+.ranking {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0 1px;
+	font-size: 13px;
+	td {
+		padding: 4px 8px;
+		border-top: 1px solid #e9bf87;
+		border-bottom: 1px solid #c98d52;
+		background: #f6d6a4;
+	}
+	.rank {
+		width: 28px;
+		font-weight: bold;
+		text-align: center;
+	}
+	.points {
+		width: 80px;
+		font-weight: bold;
+		text-align: right;
+		white-space: nowrap;
+	}
+	.name a {
+		color: #7b3a1c;
+		font-weight: bold;
+	}
+	small {
+		margin-left: 6px;
+		color: #c22a12;
+	}
+	.declare {
+		text-align: right;
+		.small {
+			margin-left: 8px;
+			white-space: nowrap;
+		}
+		em {
+			font-size: 12px;
+		}
+	}
+	.mine td {
+		border-color: #6b2a10;
+		background: #8e3e1b;
+		color: #fff;
+		a,
+		small {
+			color: #fff;
+		}
+	}
+}
+@media (max-width: 480px) {
+	.wall {
+		width: 96px;
+		height: auto;
+	}
+}
+</style>

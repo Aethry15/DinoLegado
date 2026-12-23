@@ -10,7 +10,7 @@
 				<Loading v-else-if="!failed" />
 			</div>
 			<button class="button button--normal" type="button" @click="$emit('close')">
-				{{ $t('clanBattle.backToBoard') }}
+				{{ closeLabel || $t('clanBattle.backToBoard') }}
 			</button>
 		</div>
 	</div>
@@ -34,7 +34,8 @@ export default defineComponent({
 		FullFightAnimation: defineAsyncComponent(() => import('../fight/FightAnimation.vue'))
 	},
 	props: {
-		archiveId: { type: String, required: true }
+		archiveId: { type: String, required: true },
+		closeLabel: { type: String, default: '' }
 	},
 	emits: ['close'],
 	data() {

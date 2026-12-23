@@ -449,6 +449,14 @@ const routes: RouteRecord[] = [
 						meta: { auth: true }
 					},
 					{
+						path: 'war',
+						name: 'ClanWar',
+						beforeEnter: to =>
+							gameConfigStore().clanWarEnabled || { name: 'ClanMembers', params: { id: to.params.id } },
+						component: () => import('../components/clan/ClanWar.vue'),
+						meta: { auth: true }
+					},
+					{
 						path: 'member/:memberId',
 						name: 'ClanMemberEdit',
 						component: () => import('../components/clan/ClanMemberEdit.vue'),

@@ -22,6 +22,7 @@ export interface WorldConfig {
 	disableSwampFightRules: boolean;
 	allowNewInterdojoEditions: boolean;
 	clanChampionshipEnabled?: boolean;
+	clanWarEnabled?: boolean;
 
 	activeFeatures: string[];
 }

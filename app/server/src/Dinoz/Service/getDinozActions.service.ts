@@ -22,6 +22,7 @@ import { actualPlace, getFollowableDinoz } from '@dinorpg/core/utils/dinozUtils.
 
 import { Dinoz, DinozConcentrationState, DinozSkills, DinozState, DinozStatus } from '../../../../prisma/index.js';
 import { isInChampionshipBattle } from '../../Clan/Service/clanBattle.service.js';
+import { clanWarDinozActions } from '../../Clan/Service/clanWar.service.js';
 import gameConfig from '../../config/game.config.js';
 import { listAvailableDialogs } from '../../Dialog/Service/dialog.service.js';
 import {
@@ -581,6 +582,16 @@ export async function getAvailableActions(
 			} else {
 				pushUniqueAction(availableActions, actionList[Action.TOWER_DEFEND]);
 			}
+		}
+	}
+
+	// Clan war: the castles standing here
+	if (gameConfig.world.clanWarEnabled) {
+		const castles = await clanWarDinozActions(user.id, dinoz);
+		if (castles.guarding) pushUniqueAction(availableActions, actionList[Action.STOP_DEFEND_CASTLE]);
+		if (castles.canGuard) pushUniqueAction(availableActions, actionList[Action.CASTLE_DEFEND]);
+		for (const { clanId, name } of castles.targets) {
+			availableActions.push({ ...actionList[Action.CASTLE_ATTACK], prop: clanId, label: name });
 		}
 	}
 
