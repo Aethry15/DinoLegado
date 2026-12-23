@@ -79,7 +79,13 @@
 				alt=""
 				:style="{ left: '392px', top: '306px' }"
 			/>
-			<img class="map-img" ref="carte" :src="getImgURL('map/map', getMapImage())" :alt="getPlaceMap()" />
+			<img
+				class="map-img"
+				ref="carte"
+				:src="getImgURL('map/map', getMapImage())"
+				:srcset="getImgSrcset('map/map', getMapImage())"
+				:alt="getPlaceMap()"
+			/>
 		</div>
 	</div>
 </template>
@@ -100,6 +106,7 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { fightReceiptHash } from '../../utils/fightReceiptRecovery.js';
 import { errorHandler } from '../../utils/errorHandler.js';
+import { getImgSrcset } from '../../utils/getImgURL.js';
 import { DinozService } from '../../services/dinoz.service.js';
 import { UserService } from '../../services/user.service.js';
 import { userStore } from '../../store/userStore.js';
@@ -137,6 +144,7 @@ export default defineComponent({
 		};
 	},
 	methods: {
+		getImgSrcset,
 		updatePendingTower() {
 			try {
 				this.pendingTower = Boolean(DinozService.pendingTowerFight(this.dinozData.id));

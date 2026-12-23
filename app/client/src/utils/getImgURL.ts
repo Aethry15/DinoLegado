@@ -27,3 +27,9 @@ export function getImgURL(path: string, imgName: string, pixel?: boolean, animat
 
 	return image;
 }
+
+/** `srcset` con la copia al doble de tamaño (`<nombre>_2x.webp`) para pantallas de alta resolución, si existe. */
+export function getImgSrcset(path: string, imgName: string): string | undefined {
+	const double = images[`../assets/${path}/${imgName}_2x.webp`];
+	return double && `${double} 2x`;
+}

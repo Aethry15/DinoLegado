@@ -1,0 +1,4 @@
+Maps zone_ileatl, zone_monisl and zone_magnet - Motion Twin (DinoRPG), CC BY-NC-SA 4.0
+Source: the original game maps already in this repository.
+Changes: cleaner edges, stronger local contrast and soft shadows computed from the original painting. Nothing was redrawn, added or moved; the size in pixels is the same, so place coordinates do not change.
+The *_2x.webp files are the same images at double size, for high-resolution screens (see getImgSrcset).
