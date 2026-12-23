@@ -34,7 +34,7 @@ import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
 import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
-import { CAUSH_COLOSSUS_VICTORIES, caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
+import { caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
 import { CAUSH_SCENARIO_KEY } from '@dinorpg/core/models/scenarios/data/caushScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getCombatZoneXpMultiplier, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
@@ -361,8 +361,7 @@ export async function fightMonstersAtPlace(
 		monislOutpostGuardCount
 	});
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
-	// Las dos primeras veces el Coloso huye herido (sin experiencia); la tercera cae de verdad.
-	const colossusFlees = colossus !== null && winner && colossus.victories + 1 < CAUSH_COLOSSUS_VICTORIES;
+	// En la caza de Sofía, cada victoria da XP aunque el Coloso huya hasta la tercera.
 	const result = await settleFightRewards(
 		tx ?? null,
 		team,
@@ -370,7 +369,7 @@ export async function fightMonstersAtPlace(
 		fightResult,
 		placeId,
 		user,
-		fightResult.monislOutpostExpelled || colossusFlees ? { ...options, xpMultiplier: 0 } : options
+		fightResult.monislOutpostExpelled ? { ...options, xpMultiplier: 0 } : options
 	);
 	let endText: FightResult['endText'];
 	if (colossus && winner) {

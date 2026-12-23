@@ -11,11 +11,12 @@ import { Item } from '@dinorpg/core/models/items/itemList.js';
 import { MARKET_EXPIRATION_JOB_KEY, MARKET_MIN_VALUE } from '@dinorpg/core/models/market/constants.js';
 import { Monster } from '@dinorpg/core/models/monster/monsterList.js';
 import { DARK_WORLD_INVASION_MONSTER_HUNT } from '@dinorpg/core/models/monsterHunt/monsterHuntEditions.js';
-import { getLevelXp } from '@dinorpg/core/utils/dinozUtils.js';
+import { calculatePvExp, getLevelXp } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GameLogType, type Prisma } from '../../../prisma/index.js';
+import gameConfig from '../../src/config/game.config.js';
 import { getDinozFightDataRequest } from '../../src/Dinoz/Controller/getDinozFight.controller.js';
 import { fightMonstersAtPlace } from '../../src/Fight/Service/fight.service.js';
 import { waitForPendingGameLogs } from '../../src/Gamelog/Controller/gamelog.controller.js';
@@ -126,7 +127,7 @@ beforeEach(async () => {
 	});
 });
 
-async function fixture(allRewards = true) {
+async function fixture(allRewards = true, remaining = 0) {
 	if (allRewards) vi.setSystemTime(new Date('2026-08-15T12:00:00Z'));
 	const user = await createTestUser({ withTutorial: false });
 	const leader = await createTestDinoz({
@@ -135,6 +136,8 @@ async function fixture(allRewards = true) {
 		placeId: PlaceEnum.COLLINES_ESCARPEES,
 		level: 5,
 		life: 100,
+		// A living Dinoz immediately refills its action if it has any in reserve.
+		remaining,
 		canRename: false
 	});
 	await prisma.dinozItems.create({ data: { dinozId: leader.id, itemId: Item.GOBLIN_MERGUEZ } });
@@ -179,6 +182,7 @@ async function snapshot({ user, leader }: Fixture) {
 			life: true,
 			experience: true,
 			fight: true,
+			remaining: true,
 			status: { orderBy: { statusId: 'asc' }, select: { statusId: true } },
 			items: { select: { itemId: true } },
 			catches: { orderBy: { id: 'asc' }, select: { id: true, monsterId: true, hp: true } },
@@ -261,6 +265,7 @@ function assertCommitted(value: Awaited<ReturnType<typeof snapshot>>, f: Fixture
 	expect(value.dinoz).toMatchObject({
 		life: 95,
 		fight: false,
+		remaining: 0,
 		status: [{ statusId: DinozStatusId.WATER_CHARM }],
 		items: []
 	});
@@ -275,6 +280,50 @@ function assertCommitted(value: Awaited<ReturnType<typeof snapshot>>, f: Fixture
 }
 
 describe('direct ordinary fight settlement', () => {
+	describe.each([
+		{ key: 'serpe', placeId: PlaceEnum.CCRANE, progression: 28, size: 4 },
+		{ key: 'behemu', placeId: PlaceEnum.PYLONES_DE_MAGNETITES, progression: 29, size: 1 },
+		{ key: 'arcadu', placeId: PlaceEnum.FORGES_DU_GTC, progression: 30, size: 2 }
+	])('Colossus hunt: $key', ({ key, placeId, progression, size }) => {
+		it.each([1, 2, 3])('awards normal XP exactly once for victory %i', async victory => {
+			const f = await fixture(false);
+			const userId = f.user.id;
+			const scenarioKey = 'caush';
+			await prisma.userScenario.create({ data: { userId, scenarioKey, progression } });
+			for (let i = 1; i < victory; i++) {
+				await prisma.userTag.create({ data: { userId, tag: `caush_${key}_${i}` } });
+			}
+			const level = 45;
+			await prisma.dinoz.update({ where: { id: f.leader.id }, data: { placeId, level } });
+			for (let i = 1; i < size; i++) {
+				const follower = await createTestDinoz({ userId, placeId, level, canRename: false });
+				await prisma.dinoz.update({ where: { id: follower.id }, data: { leaderId: f.leader.id } });
+			}
+
+			const operationId = randomUUID();
+			const response = await direct(f, operationId);
+			expect(response.statusCode, response.body).toBe(200);
+			const eradicated = victory === 3;
+			const xp = calculatePvExp(500 / size, level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel);
+			expect(response.json()).toMatchObject({
+				result: true,
+				xpEarned: xp * size,
+				endText: { text: `scenarios.caush.colossus.${key}.${eradicated ? 'eradicated' : 'fled'}` }
+			});
+			expect(response.json().goldEarned).toBeGreaterThan(0);
+			expect((await direct(f, operationId)).json()).toEqual(response.json());
+
+			const members = await prisma.dinoz.findMany({ where: { userId }, select: { experience: true } });
+			expect(members).toEqual(Array(size).fill({ experience: xp }));
+			expect(await prisma.gameLog.count({ where: { userId, type: GameLogType.XPEarned } })).toBe(size);
+			expect(await prisma.userTag.count({ where: { userId, tag: { startsWith: `caush_${key}_` } } })).toBe(victory);
+			const scenario = await prisma.userScenario.findUniqueOrThrow({
+				where: { scenarioKey_userId: { scenarioKey, userId } }
+			});
+			expect(scenario.progression).toBe(progression + (eradicated ? 1 : 0));
+		});
+	});
+
 	it.each([
 		[FightOutcome.AttackerWin, 'victory'],
 		[FightOutcome.DefenderWin, 'defeat'],
@@ -516,6 +565,21 @@ describe('direct ordinary fight settlement', () => {
 		expect(await prisma.directFightReceipt.count()).toBe(1);
 	});
 
+	it('refills the action from storage only once when a fight is replayed', async () => {
+		const f = await fixture(false, 3);
+		const operationId = randomUUID();
+		const first = await direct(f, operationId);
+		expect(first.statusCode, first.body).toBe(200);
+		const settled = await snapshot(f);
+		expect(settled.dinoz).toMatchObject({ life: 95, fight: true, remaining: 2 });
+
+		const replay = await direct(f, operationId);
+		expect(replay.statusCode, replay.body).toBe(200);
+		expect(replay.json()).toEqual(first.json());
+		expect(await snapshot(f)).toEqual(settled);
+		expect(engine.calculateFightVsMonsters).toHaveBeenCalledTimes(1);
+	});
+
 	it('settles one of two requests observed waiting on a single available action', async () => {
 		const f = await fixture(false);
 		const key = { kind: 'gameplay', userId: f.user.id } as const;
@@ -593,7 +657,10 @@ describe('direct ordinary fight settlement', () => {
 		const bytes = await encoded();
 		const before = await snapshot(f);
 		const thirdParty = await createTestUser({ withTutorial: false });
-		const outsider = await direct({ ...f, user: thirdParty, cookie: await createFixturePlayerSession(thirdParty.id) }, operationId);
+		const outsider = await direct(
+			{ ...f, user: thirdParty, cookie: await createFixturePlayerSession(thirdParty.id) },
+			operationId
+		);
 		expect(outsider.statusCode).toBe(409);
 		expect(outsider.json()).toMatchObject({ code: 'fightOperationConflict' });
 		for (const response of await Promise.all([direct(f, operationId), direct(f, operationId)])) {
