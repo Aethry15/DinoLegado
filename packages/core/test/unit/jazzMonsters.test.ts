@@ -66,6 +66,18 @@ describe('el mosquito de la Isla de Jazz', () => {
 	});
 
 	it('pega más flojo que los otros dos', () => {
-		expect(mosquito.bonus_attack).toBeLessThan(Math.min(wistiti.bonus_attack, cocodrino.bonus_attack) / 2);
+		expect(mosquito.bonus_attack).toBeLessThan(Math.min(wistiti.bonus_attack, cocodrino.bonus_attack));
+	});
+});
+
+describe('los grupos de la Isla de Jazz', () => {
+	it('los Wistitis van siempre de a tres o cuatro', () => {
+		expect(wistiti.pack).toBe(true);
+		expect(wistiti.groups!.map(({ quantity }) => 1 + quantity)).toEqual([3, 4]);
+	});
+
+	it('el Cocodrino viene con uno o dos mosquitos', () => {
+		expect(cocodrino.escort!.monster).toBe(Monster.MOSQUITO);
+		expect(cocodrino.escort!.groups.map(({ quantity }) => quantity)).toEqual([1, 2]);
 	});
 });

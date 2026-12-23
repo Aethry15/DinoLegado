@@ -91,6 +91,7 @@ import { calculateFightVsMonsters as calculateMonsterCombat } from '../../utils/
 import { DinozToGetFighter, FightConfiguration, FightRules } from '../../utils/fight/fight.mapper.js';
 import generateFight from '../../utils/fight/generateFight.js';
 import getFighters from '../../utils/fight/getFighters.js';
+import { comesWhole, drawMonsterGroup } from '../../utils/fight/monsterGroup.js';
 import randomBetween from '../../utils/fight/randomBetween.js';
 import weightedRandom from '../../utils/fight/weightedRandom.js';
 import { createXorShift32, hashStringToInt } from '../../utils/prng.js';
@@ -1277,8 +1278,13 @@ export async function generateMonsterList(
 				odds: Math.max(monster.odds, 1)
 			}))
 		).monster;
-		monsterArray.push(forcedMonster);
-		monsterLevel += forcedMonster.level;
+		const forcedGroup = comesWhole(forcedMonster)
+			? drawMonsterGroup(forcedMonster, teamPowerLevel - monsterLevel)
+			: [forcedMonster];
+		for (const monster of forcedGroup) {
+			monsterArray.push(monster);
+			monsterLevel += monster.level;
+		}
 	}
 	if (ml.length === 0) {
 		return monsterArray;
@@ -1288,18 +1294,10 @@ export async function generateMonsterList(
 	while (monsterLevel < teamPowerLevel) {
 		if (dungeonRoster !== null && monsterArray.length >= 24) break;
 		const selectedMonster = weightedRandom(ml).monster;
-		let count = 1;
-		if (selectedMonster.groups) {
-			const weightedGroup = weightedRandom(selectedMonster.groups).quantity;
-			count += weightedGroup;
-		}
-		for (let i = 0; i < count; i++) {
+		for (const monster of drawMonsterGroup(selectedMonster, teamPowerLevel - monsterLevel)) {
 			if (dungeonRoster !== null && monsterArray.length >= 24) break;
-			monsterLevel += selectedMonster.level;
-			monsterArray.push(selectedMonster);
-			if (selectedMonster.groups && count > 1 && monsterLevel >= teamPowerLevel) {
-				break;
-			}
+			monsterLevel += monster.level;
+			monsterArray.push(monster);
 		}
 		if (selectedMonster.special) {
 			break;

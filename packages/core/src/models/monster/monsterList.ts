@@ -2870,13 +2870,20 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		name: 'wistiti',
 		level: 70,
 		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
-		bonus_attack: 90,
+		bonus_attack: 80,
 		bonus_defense: 70,
 		resilience: 40,
-		hp: 160,
-		xp: 45,
+		hp: 65,
+		xp: 15,
+		gold: 0.3,
 		odds: 100,
 		skills: [Skill.WAIKIKIDO, Skill.VENDETTA],
+		// Never alone: always three or four
+		groups: [
+			{ quantity: 2, odds: 1 },
+			{ quantity: 3, odds: 1 }
+		],
+		pack: true,
 		zones: [MapZone.JAZZ],
 		places: [PlaceEnum.JMARAI, PlaceEnum.JJUNGL, PlaceEnum.JCAVER],
 		canBeCaptured: false
@@ -2887,13 +2894,22 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		name: 'cocodrino',
 		level: 70,
 		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
-		bonus_attack: 90,
+		bonus_attack: 65,
 		bonus_defense: 70,
 		resilience: 40,
-		hp: 200,
-		xp: 45,
+		hp: 140,
+		xp: 35,
+		gold: 0.5,
 		odds: 100,
 		skills: [Skill.COUP_DOUBLE],
+		// One or two mosquitoes of the swamp follow it to the lake
+		escort: {
+			monster: Monster.MOSQUITO,
+			groups: [
+				{ quantity: 1, odds: 1 },
+				{ quantity: 2, odds: 1 }
+			]
+		},
 		zones: [MapZone.JAZZ],
 		places: [PlaceEnum.JJUNGL],
 		canBeCaptured: false
@@ -2907,8 +2923,9 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		bonus_attack: 40,
 		bonus_defense: 70,
 		resilience: 40,
-		hp: 130,
-		xp: 45,
+		hp: 60,
+		xp: 25,
+		gold: 0.5,
 		odds: 100,
 		// REMANENCE_HERTZIENNE: dodges one blow in five
 		skills: [Skill.REMANENCE_HERTZIENNE, Skill.M_JAZZ_STING],
