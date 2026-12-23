@@ -5,6 +5,31 @@ window.Babaal = (() => {
 	const fps = 40,
 		impact = 223,
 		duration = 8;
+
+	// Competencias aprendidas por el mismo Cargou. Sus efectos no forman parte de la invocación.
+	const requirements = [
+		{ id: 31308, name: 'Pantano', source: 'Agua' },
+		{ id: 21307, name: 'Primavera precoz', source: 'Madera' },
+		{ id: 61121, name: 'Invocador', source: 'PNJ' }
+	];
+	const skill = {
+		id: 'babaal',
+		race: 'cargou',
+		type: 'I',
+		tree: 'VANILLA',
+		element: ['WATER', 'WOOD'],
+		isBaseSkill: false,
+		unlockedFrom: requirements.map(r => r.id)
+	};
+	const qualified = dino => dino.race === skill.race && skill.unlockedFrom.every(id => dino.skills?.includes(id));
+	const knows = dino => qualified(dino) && dino.skills.includes(skill.id);
+	function learn(dino) {
+		if (dino.tree !== skill.tree || !qualified(dino) || dino.skills.includes(skill.id)) return dino;
+		return { ...dino, skills: [...dino.skills, skill.id] };
+	}
+	const example = learn({ race: skill.race, tree: skill.tree, skills: skill.unlockedFrom });
+	const canCast = caster => caster && caster.hp > 0 && !caster.escaped && knows(caster);
+
 	// Equivalentes locales de TIME_FACTOR, Item.TEMPORAL_REDUCTION y las reglas
 	// getOpponents/modifyInitiative de fightMethods.ts. Más espera = menos iniciativa.
 	const timeFactor = 10,
@@ -13,7 +38,7 @@ window.Babaal = (() => {
 	function resolve(fighters, casterId) {
 		const caster = fighters.find(f => f.id === casterId);
 		const fids = [];
-		if (!caster || caster.hp <= 0 || caster.escaped) return { fighters, steps: [] };
+		if (!canCast(caster)) return { fighters, steps: [] };
 		const next = fighters.map(f => {
 			if (f.hp <= 0 || f.escaped || f.attacker === caster.attacker || f.clanShieldOf !== undefined) return f;
 			const factor = f.items.some(item => item.itemId === temporalReduction) ? 0.5 : 1;
@@ -64,6 +89,8 @@ window.Babaal = (() => {
 
 	// Reconstruir desde la formación inicial permite retroceder o repetir sin acumular turnos.
 	function sample(t, fighters, casterId) {
+		if (!canCast(fighters.find(f => f.id === casterId)))
+			return { blocked: true, frame: 0, fighters, steps: [], pose: { time: 0 } };
 		const frame = t * fps;
 		const charge = ease(frame, 80, 101) - ease(frame, 106, 114);
 		const release = ease(frame, 104, 114) - ease(frame, 117, 135);
@@ -146,5 +173,5 @@ window.Babaal = (() => {
 		}
 		g.restore();
 	}
-	return { ready, duration, penalty, resolve, sample, aura, draw };
+	return { ready, duration, penalty, requirements, skill, learn, knows, example, resolve, sample, aura, draw };
 })();

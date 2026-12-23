@@ -126,10 +126,51 @@ async function checkAnnouncements(page) {
 }
 
 async function checkBabaal(page) {
+	const trained = await page.evaluate(async () => {
+		const { skill, learn, knows, sample, resolve } = Babaal;
+		const required = [31308, 21307, 61121];
+		const base = { race: 'cargou', tree: 'VANILLA', attacker: true, hp: 150, time: 0, items: [], id: 1 };
+		const rival = { ...base, id: 2, attacker: false };
+		const check = (valid, why) => {
+			if (!valid) throw Error('Babaal · ' + why);
+		};
+		check(!skill.isBaseSkill && skill.element.join() === 'WATER,WOOD', 'ramas de la invocación');
+		for (let mask = 0; mask < 8; mask++) {
+			const dino = { ...base, skills: required.filter((_, i) => mask & (1 << i)) };
+			const attempt = learn(dino);
+			check(knows(attempt) === (mask === 7), 'requisitos ' + mask);
+			check(learn(attempt) === attempt, 'aprendizaje único');
+			check(!resolve([dino, rival], 1).steps.length, 'requiere haber aprendido Babaal');
+			const result = sample(6.1, [attempt, rival], 1);
+			check(result.steps.length === (mask === 7 ? 1 : 0), 'activación ' + mask);
+			if (mask !== 7) {
+				check(result.blocked && result.frame === 0 && result.fighters[1].time === 0, 'sin animación ni penalización');
+				check(
+					!resolve([{ ...dino, skills: [...dino.skills, skill.id] }, rival], 1).steps.length,
+					'requisitos incompletos'
+				);
+			}
+		}
+		for (const id of required) {
+			const previous = required.filter(n => n !== id);
+			check(knows(learn({ ...base, skills: [...previous, id] })), 'última competencia ' + id);
+		}
+		check(!knows(learn({ ...base, skills: required, race: 'picori' })), 'otra raza');
+		check(!knows(learn({ ...base, skills: required, tree: 'ETHER' })), 'árbol de éter');
+		const separated = [{ ...base, skills: [31308, 61121] }, { ...base, id: 3, skills: [21307] }, rival];
+		check(!resolve(separated, 1).steps.length, 'no se comparten los requisitos');
+		const caster = learn({ ...base, skills: required });
+		for (const status of [{ escaped: true }, { hp: 0 }])
+			check(!resolve([{ ...caster, ...status }, rival], 1).steps.length, 'invocador fuera de combate');
+		const { scene, layer } = await Batalla;
+		const blocked = scene(layer(488, 300), { mode: 'babaal', t: 4.95, training: separated[0] });
+		check(blocked.blocked && !blocked.steps.length && !blocked.frame, 'sin animación al adelantar');
+		return { race: caster.race, skills: caster.skills };
+	});
 	const fighters = [
-		{ id: 11, attacker: true },
+		{ id: 11, attacker: true, ...trained },
 		{ id: 12, attacker: true },
-		{ id: 21, attacker: false },
+		{ id: 21, attacker: false, ...trained },
 		{ id: 22, attacker: false, items: [{ itemId: 48 }] },
 		{ id: 23, attacker: false, hp: 0 },
 		{ id: 24, attacker: false, escaped: true },
@@ -162,6 +203,21 @@ async function checkBabaal(page) {
 
 	await page.selectOption('#mode', 'babaal');
 	assert.equal(await page.locator('#seek').getAttribute('max'), '8');
+	const requirements = page.locator('#babaalSkills input');
+	assert.equal(await requirements.count(), 3);
+	for (const [i, name] of ['Pantano', 'Primavera precoz', 'Invocador'].entries()) {
+		await requirements.nth(i).uncheck();
+		assert((await page.locator('#babaalState').innerText()).includes(name));
+		assert(await page.locator('#play').isDisabled());
+		assert(await page.locator('#seek').isDisabled());
+		await page.selectOption('#mode', 'madera');
+		assert(await page.locator('#play').isEnabled());
+		await page.selectOption('#mode', 'babaal');
+		assert(await page.locator('#reset').isDisabled());
+		await requirements.nth(i).check();
+		assert(await page.locator('#play').isEnabled());
+		assert.equal(await page.locator('#babaalState').innerText(), 'Babaal aprendida');
+	}
 	const seek = t =>
 		page.locator('#seek').evaluate((slider, time) => {
 			slider.value = time;
@@ -207,7 +263,9 @@ async function checkBabaal(page) {
 	});
 	await page.selectOption('#mode', 'serie');
 	assert(await page.locator('#summon').isHidden());
-	console.log('Babaal OK · 10 de iniciativa, solo rivales activos · 13 variantes en dos escenarios');
+	console.log(
+		'Babaal OK · 8 combinaciones de requisitos, 10 de iniciativa, solo rivales activos · 13 variantes en dos escenarios'
+	);
 }
 
 async function checkDecoy(page) {

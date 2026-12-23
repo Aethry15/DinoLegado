@@ -405,7 +405,10 @@ window.Batalla = (async () => {
 		}
 		g.restore();
 	}
-	function scene(canvas, { id = 0, t = 0, hp = 150, land = 0, mode = 'duelo', first = 3, level = 3, wood = 20 } = {}) {
+	function scene(
+		canvas,
+		{ id = 0, t = 0, hp = 150, land = 0, mode = 'duelo', first = 3, level = 3, wood = 20, training } = {}
+	) {
 		const g = canvas.getContext('2d'),
 			s = Cargou.scaleFor(hp),
 			time = t % 6.4;
@@ -424,20 +427,23 @@ window.Batalla = (async () => {
 			[166, 211]
 		];
 		const action = CargouMotion.sample(mode, t, s, hp);
-		const invocation =
-			mode === 'babaal'
-				? Babaal.sample(
-						t,
-						points.map((_, id) => ({
-							id,
-							attacker: id === 5 || id < 2,
-							hp,
-							items: [],
-							time: 0
-						})),
-						5
-					)
-				: null;
+		// La ficha también dibuja la escena, pero no carga el módulo de invocación.
+		const caster = mode === 'babaal' ? (training ?? Babaal.example) : null;
+		const invocation = caster
+			? Babaal.sample(
+					t,
+					points.map((_, id) => ({
+						id,
+						race: id === 5 ? caster.race : undefined,
+						skills: id === 5 ? caster.skills : [],
+						attacker: id === 5 || id < 2,
+						hp,
+						items: [],
+						time: 0
+					})),
+					5
+				)
+			: null;
 		const duel = mode === 'duelo',
 			at = duel ? time : 0;
 		const wind = pulse(at, 0.64, 0.92, 0.98, 1.18),

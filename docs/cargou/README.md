@@ -26,11 +26,11 @@ En el [simulador](./senuelo.js) cuenta el primer asalto efectivo en el orden de 
 
 En el [visor de Madera](./index.html?modo=madera), selecciona el último nivel aprendido y ajusta los puntos de Madera. Las dos nuevas competencias son exclusivas del Cargou en su árbol normal. Cada una requiere una caída de Madera. Caparazón Señuelo sigue siendo la pasiva inicial de Vacío.
 
-| Nivel | Competencia | Requisito | Efecto |
-| --- | --- | --- | --- |
-| 1 | Caparazón | Rama normal de Madera | Competencia común que abre la rama. |
-| 2 | Coraza de Musgo | Caparazón | Suma 15 a la defensa de Madera. Mantiene intactas la armadura, las demás defensas y la Madera del Dino. |
-| 3 | Espinas | Coraza de Musgo | Cada golpe cuerpo a cuerpo que le quite PV al Cargou devuelve al atacante la mitad de la Madera del Cargou, redondeada hacia arriba. |
+| Nivel | Competencia     | Requisito             | Efecto                                                                                                                               |
+| ----- | --------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 1     | Caparazón       | Rama normal de Madera | Competencia común que abre la rama.                                                                                                  |
+| 2     | Coraza de Musgo | Caparazón             | Suma 15 a la defensa de Madera. Mantiene intactas la armadura, las demás defensas y la Madera del Dino.                              |
+| 3     | Espinas         | Coraza de Musgo       | Cada golpe cuerpo a cuerpo que le quite PV al Cargou devuelve al atacante la mitad de la Madera del Cargou, redondeada hacia arriba. |
 
 Con 21 de Madera, Espinas devuelve 11 puntos de daño base antes de aplicar la resiliencia del atacante. La activación es automática, incluso tras Estado Primario. El Cargou recibe el daño normal del golpe sin gastar PV ni energía adicionales. Los golpes a distancia, los de daño cero y el daño devuelto por otras espinas no activan la respuesta.
 
@@ -40,7 +40,14 @@ La [simulación local](./madera.js) compara dos golpes iguales sobre el Cargou, 
 
 [![Babaal aparece en el dojo entre burbujas blancas](./combate/Babaal.png)](./combate/Babaal.mp4)
 
-Selecciona **Invocación · Babaal** en el [visor](./index.html) para probarla con cualquiera de las 13 variantes en el dojo o el volcán. La invocación dura ocho segundos y tiene su propia pista. [Ver el vídeo con sonido (MP4)](./combate/Babaal.mp4).
+El mismo Cargou debe conocer **Pantano** (Agua), **Primavera precoz** (Madera) e **Invocador** (PNJ de su raza) para aprender Babaal en el árbol normal. El orden es indiferente.
+
+| Rama   | Nivel 1    | Nivel 2              | Nivel 3          |
+| ------ | ---------- | -------------------- | ---------------- |
+| Agua   | Percepción | Aprendiz de pescador | Pantano          |
+| Madera | Caparazón  | Enredadera           | Primavera precoz |
+
+Abre el [visor de Babaal](./index.html?modo=babaal) o selecciona **Invocación · Babaal**. Las tres casillas simulan las competencias que ya aprendió el Cargou de prueba. Desmarca una para ver qué le falta y vuelve a marcarla para reproducir la invocación. El taller permite probar las 13 variantes en el dojo o el volcán y no asigna un PNJ nuevo. [Ver el vídeo de ocho segundos con sonido (MP4)](./combate/Babaal.mp4).
 
 Cargou llama a Babaal entre burbujas blancas. Al retirarse, Babaal **quita 10 puntos de iniciativa a cada enemigo activo** una sola vez. Si un rival lleva equipado el **Amortiguador temporal**, pierde 5 puntos. Los iconos azules indican la pérdida de iniciativa. La invocación no causa daño, no aplica ralentización y deja intactos a los aliados.
 

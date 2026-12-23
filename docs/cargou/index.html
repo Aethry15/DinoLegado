@@ -342,7 +342,7 @@
 				font-size: 14px;
 				padding: 6px 9px;
 			}
-			#summon,
+			#babaalTraining,
 			#decoy {
 				margin-top: 12px;
 				padding: 9px 12px;
@@ -350,6 +350,48 @@
 				border-left: 3px solid #cfefff;
 				color: #ffe1a1;
 				line-height: 1.4;
+			}
+			#babaalTraining .choice {
+				flex-wrap: wrap;
+				gap: 5px 12px;
+			}
+			#babaalSkills {
+				margin: 7px 0;
+			}
+			#babaalSkills label {
+				display: flex;
+				align-items: center;
+				gap: 5px;
+				font-size: 14px;
+				padding: 4px 0;
+				cursor: pointer;
+				color: #fff3d5;
+			}
+			#babaalSkills input {
+				width: 16px;
+				height: 16px;
+				margin: 0;
+			}
+			#babaalSkills b {
+				color: #ffcd68;
+			}
+			#babaalState {
+				color: #bce3a7;
+				font-size: 14px;
+			}
+			#babaalState[data-locked] {
+				color: #ffb695;
+			}
+			#summon {
+				border-top: 1px solid #70402e;
+				padding-top: 7px;
+				color: #cfefff;
+				font-size: 14px;
+			}
+			.bar button:disabled,
+			.timeline input:disabled {
+				opacity: 0.55;
+				cursor: default;
 			}
 			#decoy {
 				border-color: #f2b85f;
@@ -491,7 +533,14 @@
 							<option value="1.5">1,5 ×</option>
 						</select>
 					</div>
-					<p id="summon" role="status" hidden></p>
+					<section id="babaalTraining" hidden aria-labelledby="babaalTitle">
+						<div class="choice">
+							<strong id="babaalTitle">Requisitos de Babaal</strong
+							><output id="babaalState" aria-live="polite"></output>
+						</div>
+						<div class="choice" id="babaalSkills" role="group" aria-label="Competencias del Cargou de prueba"></div>
+						<p id="summon" role="status"></p>
+					</section>
 					<section id="decoy" hidden aria-label="Caparazón Señuelo">
 						<div class="choice">
 							<strong>Vacío · Pasiva de raza · 0 energía</strong>
@@ -585,10 +634,11 @@
 						mode: 'serie',
 						first: +$('first').value,
 						level: 3,
-						wood: +$('wood').value
+						wood: +$('wood').value,
+						training: Babaal.example
 					};
 				const initialMode = new URLSearchParams(location.search).get('modo');
-				if (['senuelo', 'madera'].includes(initialMode)) {
+				if (['senuelo', 'madera', 'babaal'].includes(initialMode)) {
 					$('mode').value = state.mode = initialMode;
 				}
 				let running = !matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -596,7 +646,40 @@
 				for (const clip of CargouMotion.clips)
 					$('mode').add(new Option(clip.label, clip.key), $('mode').querySelector('[value=duelo]'));
 				const duration = () => CargouMotion.length(state.mode);
+				// Las casillas solo cambian el entrenamiento del ejemplo de Babaal.
+				const choices = Babaal.requirements.map(({ id, name, source }) => {
+					const label = document.createElement('label');
+					const input = document.createElement('input');
+					input.type = 'checkbox';
+					input.value = id;
+					input.checked = state.training.skills.includes(id);
+					const title = document.createElement('b');
+					title.textContent = name;
+					label.append(input, title, '· ' + source);
+					$('babaalSkills').append(label);
+					return { input, id, name };
+				});
+				function updateTraining() {
+					const skills = choices.filter(c => c.input.checked).map(c => c.id);
+					state.training = Babaal.learn({ race: 'cargou', tree: 'VANILLA', skills });
+					const missing = choices.filter(c => !c.input.checked).map(c => c.name);
+					$('babaalState').toggleAttribute('data-locked', missing.length > 0);
+					$('babaalState').textContent = missing.length ? 'Pendiente · ' + missing.join(', ') : 'Babaal aprendida';
+				}
+				updateTraining();
+				$('babaalSkills').onchange = () => {
+					updateTraining();
+					state.t = 0;
+					play(false);
+					paint();
+				};
 				const paint = () => {
+					const locked = state.mode === 'babaal' && !Babaal.knows(state.training);
+					if (locked) {
+						state.t = 0;
+						play(false);
+					}
+					$('play').disabled = $('reset').disabled = $('seek').disabled = locked;
 					const result = a.scene(map, state);
 					const invocation = state.mode === 'babaal' && result;
 					const turn = state.mode === 'senuelo' && result;
@@ -622,12 +705,14 @@
 						if ($('turn').textContent !== message) $('turn').textContent = message;
 					}
 					const summon = $('summon');
-					summon.hidden = !invocation;
+					$('babaalTraining').hidden = !invocation;
 					if (invocation) {
 						const count = invocation.steps[0]?.fids.length;
-						const message = count
-							? 'Babaal · −' + Babaal.penalty + ' de iniciativa a cada uno de los ' + count + ' rivales.'
-							: 'Babaal reducirá en ' + Babaal.penalty + ' puntos la iniciativa de cada enemigo.';
+						const message = invocation.blocked
+							? 'El mismo Cargou debe conocer las tres competencias para invocar a Babaal.'
+							: count
+								? 'Babaal · −' + Babaal.penalty + ' de iniciativa a cada uno de los ' + count + ' rivales.'
+								: 'Babaal reducirá en ' + Babaal.penalty + ' puntos la iniciativa de cada enemigo.';
 						if (summon.textContent !== message) summon.textContent = message;
 					}
 					$('seek').max = duration();
