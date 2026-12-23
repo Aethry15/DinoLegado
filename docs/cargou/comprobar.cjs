@@ -60,6 +60,71 @@ async function animate(page, mode, name) {
 	}
 }
 
+async function checkAnnouncements(page) {
+	const count = await page.evaluate(async () => {
+		const { layer, scene, images, portrait } = await Batalla;
+		const stage = layer(488, 300),
+			ctx = stage.getContext('2d');
+		const calls = [];
+		const draw = ctx.drawImage;
+		ctx.drawImage = function (image, ...args) {
+			if (image === images.ANNOUNCE || image === images.ANNOUNCE_TITLES || portrait.some(p => p.full === image))
+				calls.push({ image, args });
+			draw.call(this, image, ...args);
+		};
+		function check(id, mode, t, label, land = 0) {
+			calls.length = 0;
+			scene(stage, { id, mode, t, land, hp: land ? 250 : 100 });
+			const context = Cargou.variants[id].name + ' · ' + mode + ' · ' + t;
+			if (!label) {
+				if (calls.length) throw Error('Anuncio inesperado en ' + context);
+				return;
+			}
+			const [bar, full, text] = calls;
+			if (
+				calls.length !== 3 ||
+				bar.image !== images.ANNOUNCE ||
+				full.image !== portrait[id].full ||
+				text.image !== images.ANNOUNCE_TITLES
+			)
+				throw Error('Capas del anuncio en ' + context);
+			const [row, pixels] = cargouResources.ANNOUNCE_FRAMES[label];
+			if (text.args[1] !== row * 96 || Math.abs(bar.args[0] + bar.image.width - (120 + pixels / 3)) > 1)
+				throw Error('Rótulo o cenefa en ' + context);
+			if (
+				full.args.length !== 4 ||
+				Math.abs(full.args[0] - 44) > 1 ||
+				Math.abs(full.args[2] / full.args[3] - 190 / 165) > 0.001
+			)
+				throw Error('Retrato recortado o deformado en ' + context);
+		}
+		for (const id of Cargou.variants.keys()) {
+			for (const land of [0, 1]) {
+				check(id, 'embestida', 1, 'Ataque', land);
+				check(id, 'golpe', 1.2, 'Golpe de concha', land);
+				check(id, 'multigolpe', 0.85, 'Multigolpe', land);
+				check(id, 'duelo', 1.47, 'Ataque', land);
+				check(id, 'babaal', 1.7, 'Babaal', land);
+			}
+		}
+		for (const clip of CargouMotion.clips) {
+			const label = ['embestida', 'golpe', 'multigolpe'].includes(clip.key) ? clip.label : null;
+			check(0, 'serie', clip.first / CargouMotion.fps + 0.9, label);
+		}
+		for (const [mode, t] of [
+			['multigolpe', 1.75],
+			['duelo', 4.1],
+			['babaal', 4.95],
+			['reposo', 1],
+			['grupo', 1]
+		])
+			check(0, mode, t);
+		return portrait.length;
+	});
+	assert.equal(count, 13);
+	console.log('Anuncios OK · 13 retratos completos, 2 escenarios, 4 rótulos y un aviso por cadena.');
+}
+
 async function checkBabaal(page) {
 	const fighters = [
 		{ id: 11, attacker: true },
@@ -452,6 +517,7 @@ async function main() {
 			return frames.size;
 		});
 		assert.equal(modes, 6);
+		await checkAnnouncements(page);
 		await checkBabaal(page);
 		const frames = await page.evaluate(() => {
 			const src = () => document.querySelector('#map').toDataURL();
@@ -471,6 +537,14 @@ async function main() {
 		await page.selectOption('#shell', '36');
 		await page.selectOption('#body', '27');
 		await page.evaluate(() => window.colorsReady);
+		assert(
+			await page.evaluate(async () => {
+				const { portrait } = await Batalla;
+				const expected = cargou({ shell: 36, body: 27, variant: 12 });
+				return portrait[12].full.src === 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(expected);
+			}),
+			'El retrato de ataque debe seguir los colores seleccionados'
+		);
 		await page.locator('#toSheet').click();
 		await page.waitForURL('**/ficha/index.html?concha=36&cuerpo=27&variante=12');
 		await page.evaluate(async () => {

@@ -175,6 +175,7 @@ window.CargouMotion = (() => {
 		}
 		return {
 			clip,
+			outgoing: !incoming,
 			pose,
 			x,
 			height,

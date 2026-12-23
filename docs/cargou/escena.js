@@ -9,7 +9,11 @@ window.Batalla = (async () => {
 	}
 	const images = {},
 		frames = await Promise.all(poses.frames.map(img));
-	await Promise.all(['LAND', 'VOLCAN', 'COLUMN', 'SHADE'].map(async k => (images[k] = await img(refs[k]))));
+	await Promise.all(
+		['LAND', 'VOLCAN', 'COLUMN', 'SHADE', 'ANNOUNCE', 'ANNOUNCE_TITLES'].map(
+			async k => (images[k] = await img(refs[k]))
+		)
+	);
 	const heads = await img(poses.hud);
 	const layer = (w, h) => {
 		const c = document.createElement('canvas');
@@ -27,6 +31,7 @@ window.Batalla = (async () => {
 		g.fillRect(0, 0, 108, 108);
 		g.imageSmoothingQuality = 'high';
 		g.drawImage(source, -52, -16, 155, 135);
+		c.full = source;
 		return c;
 	}
 	async function makePortrait(i) {
@@ -34,9 +39,7 @@ window.Batalla = (async () => {
 		const art = await img(
 			'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cargou({ shell, body: foot, variant: i }))
 		);
-		const head = cropPortrait(art);
-		head.full = art;
-		return head;
+		return cropPortrait(art);
 	}
 	const portrait = await Promise.all(Cargou.variants.map((_, i) => makePortrait(i)));
 	const model = layer(150, 128),
@@ -260,6 +263,33 @@ window.Batalla = (async () => {
 	function clampAge(t) {
 		return Math.min(1, t / 0.28);
 	}
+	// Announce del motor a 40 fps. Se calcula desde el tiempo local para que
+	// la imagen, la cenefa y el título coincidan también al retroceder.
+	function announce(g, id, label, elapsed) {
+		const duration = 46 / 40 + 0.2;
+		if (elapsed < 0 || elapsed >= duration) return;
+		const exit = Math.max(0, 1 - (duration - elapsed) / 0.2);
+		const slide = (speed, delay = 0) => Math.pow(1 - speed * 0.8, Math.max(0, elapsed * 40 - delay)) + exit;
+		const left = (488 - 400) / 2;
+		const [row, pixels] = refs.ANNOUNCE_FRAMES[label];
+		const width = pixels / 3;
+		const end = left + 60 + width + 16;
+		const bar = images.ANNOUNCE;
+		g.save();
+		g.beginPath();
+		g.rect(left, 0, 400, 300);
+		g.clip();
+		g.drawImage(bar, end - bar.width - 160 * slide(0.5), 300 - bar.height);
+		// La textura de ficha de Babaal mide 570 × 495 a resolución 3,36.
+		const scale = 0.7 / 3.36;
+		const w = 570 * scale,
+			h = 495 * scale;
+		// El Cargou tiene la boca a ras del suelo. Dejarla por encima de las letras.
+		g.drawImage(portrait[id].full, left - w * slide(0.3), 300 - h - 6, w, h);
+		const x = left + 60 - (width + 68) * slide(0.4, 10);
+		g.drawImage(images.ANNOUNCE_TITLES, 0, row * 96, pixels + 18, 96, x - 3, 268, width + 6, 32);
+		g.restore();
+	}
 	function heading(g, clip) {
 		const { clips } = CargouMotion;
 		g.save();
@@ -368,23 +398,29 @@ window.Batalla = (async () => {
 			}
 		}
 		if (invocation) {
-			Babaal.draw(g, invocation, points, portrait[id].full, s);
+			Babaal.draw(g, invocation, points, s);
+			announce(g, id, 'Babaal', (invocation.frame - 37) / 40);
 			hud(g, id, 0, 0);
 			return invocation;
 		}
 		if (action) {
 			effects(g, action, s);
+			if (action.outgoing) {
+				// Un solo anuncio al inicio de la cadena, incluso con tres contactos.
+				const first = action.clip.contacts[0] / CargouMotion.fps;
+				announce(g, id, action.clip.label, action.pose.time - Math.max(0, first - 1));
+			} else heading(g, action.clip);
 			hud(g, id, action.loss, action.received);
-			heading(g, action.clip);
 			return;
 		}
 		spark(g, bx - 9 * s, 211 - 11 * s, at - 1.41, s);
 		spark(g, ax + 10 * s, 211 - 9 * s, at - 4.03, s);
+		if (duel) announce(g, id, 'Ataque', at - 0.41);
 		hud(g, id, 0.13 * pulse(at, 1.42, 1.51, 5.91, 6.32), 0.08 * pulse(at, 4.04, 4.15, 5.91, 6.32));
 		if (grid) {
 			g.drawImage(portrait[(id + 1) % 13], 4.5, 4.5, 34, 34);
 			g.drawImage(portrait[(id + 3) % 13], 4.5, 84.5, 34, 34);
 		}
 	}
-	return { scene, layer, sprite, shade, images, portrait, cropPortrait, makePortrait, frames, poses };
+	return { scene, layer, sprite, shade, images, portrait, cropPortrait, makePortrait, frames, poses, announce };
 })();

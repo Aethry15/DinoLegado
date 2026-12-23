@@ -98,21 +98,6 @@ window.Babaal = (() => {
 		g.restore();
 	}
 
-	function announce(g, f, portrait) {
-		const k = ease(f, 37, 47) - ease(f, 82, 92);
-		g.save();
-		g.translate(-155 * (1 - k), 0);
-		g.drawImage(portrait, 44, 199, 115, 100);
-		g.font = 'bold 18px Impact, sans-serif';
-		g.lineJoin = 'round';
-		g.lineWidth = 2.4;
-		g.strokeStyle = '#221814';
-		g.fillStyle = 'white';
-		g.strokeText('BABAAL', 102, 294);
-		g.fillText('BABAAL', 102, 294);
-		g.restore();
-	}
-
 	function summon(g, f) {
 		const drop = clamp((f - 108) / 63);
 		const rise = f - 171;
@@ -148,9 +133,8 @@ window.Babaal = (() => {
 		g.restore();
 	}
 
-	function draw(g, state, points, portrait, scale) {
+	function draw(g, state, points, scale) {
 		const { frame: f, steps } = state;
-		if (f >= 37 && f < 92) announce(g, f, portrait);
 		if (f >= 108 && f < impact) summon(g, f);
 		const age = f - impact;
 		if (!steps.length || age >= 50) return;

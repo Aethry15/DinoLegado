@@ -22,6 +22,10 @@ El MP4 muestra al Cargou clásico en el motor de animación del juego. Para que 
 
 ## Acciones de combate
 
+En **Ataque**, **Golpe de concha**, **Multigolpe** e **Invocación de Babaal** aparece el Cargou de cuerpo entero con la concha y el cuerpo elegidos en el visor. El retrato entra desde la izquierda y la barra ornamental se ajusta al nombre del movimiento. Los tres impactos de Multigolpe comparten un único anuncio.
+
+![Los cuatro anuncios con el Cargou clásico y ejemplos de las otras doce variantes](./combate/Anuncios.png)
+
 ![Las seis acciones del Cargou clásico contra Sirain en el dojo](./combate/Cargou-acciones.gif)
 
 [Secuencia completa en WebP sin pérdida](./combate/Cargou-acciones.webp) · [Descargar GIF](./combate/Cargou-acciones.gif)
@@ -100,7 +104,7 @@ Los [PNG individuales](./combate/Sprites/) y las [hojas por variante](./combate/
 - [ficha/modelo.js](./ficha/modelo.js) y [ficha/taller.js](./ficha/taller.js) dibujan la ficha y su selector de color.
 - [cargou.js](./cargou.js) define las variantes y anima la concha, el pie, los ojos y las antenas.
 - [movimientos.js](./movimientos.js) define las seis acciones, sus trayectorias y los momentos de impacto.
-- [escena.js](./escena.js) coordina el combate, los retratos, las sombras y las posiciones.
+- [escena.js](./escena.js) coordina el combate, los retratos, las sombras y las posiciones. El visor reproduce las capas y los tiempos de `Announce` del motor. Los cuatro rótulos se generaron con `AnnounceText` a triple resolución y se incluyen en `assets/recursos.js`.
 - [comprobar.cjs](./comprobar.cjs) comprueba ambos visores, los estados de la ficha y los cuadros de cada secuencia.
 
 Con las dependencias del repositorio y Chromium de Playwright instalados, ejecuta desde la raíz del repositorio
