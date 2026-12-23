@@ -130,12 +130,6 @@ window.PicoriInti = (() => {
 		const dim = pulse(t, 0.95, 1.5, 5.25, 5.75);
 		ctx.fillStyle = 'rgba(40,10,18,' + dim * 0.57 + ')';
 		ctx.fillRect(34, 0, 420, 300);
-		if (t > 0.93 && t < 2.55) {
-			ctx.save();
-			ctx.globalAlpha = pulse(t, 0.93, 1.15, 2.21, 2.55);
-			title(ctx, 'INTI', 92);
-			ctx.restore();
-		}
 		if (t >= 2.7 && t < 5.58) {
 			ctx.save();
 			ctx.globalAlpha = 1 - E(t, 5.12, 5.58);

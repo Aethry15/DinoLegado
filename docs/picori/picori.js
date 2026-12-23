@@ -7,8 +7,10 @@ const sheets = [resources.PAPER, resources.TREES, resources.FRAME, resources.HP,
 	return img;
 });
 const land = new Image(),
+	announceBar = new Image(),
 	column = new Image();
 land.src = resources.LAND;
+announceBar.src = resources.ANNOUNCE;
 column.src = resources.COLUMN;
 const cv = document.getElementById('stage'),
 	sheetCanvas = document.getElementById('sheet');
@@ -1165,6 +1167,48 @@ function drawShade(x, y, w, s) {
 	g.drawImage(shade, x - 23.55 * sc, y - 5.9 * sc, 47.1 * sc, 11.8 * sc);
 	g.restore();
 }
+// Igual que el anuncio del motor, entra por el lado del atacante. El encuadre
+// de la ficha completa es independiente del recorte del icono de los PV.
+function drawAttackAnnouncement(ctx, key, t) {
+	const notice = attackAnnouncement(key, t);
+	if (!notice) return;
+	const { label, elapsed, duration } = notice;
+	// Mismo orden de capas que Announce. La cenefa cubre el terreno entre
+	// las dos columnas, incluso cuando el nombre del movimiento es corto.
+	const exit = Math.max(0, 1 - (duration - elapsed) / 0.2);
+	const slide = (speed, delay = 0) => Math.pow(1 - speed * 0.8, Math.max(0, elapsed - delay) * 40) + exit;
+	ctx.save();
+	ctx.beginPath();
+	ctx.rect(34, 0, 420, 300);
+	ctx.clip();
+	ctx.drawImage(announceBar, 34 - announceBar.width * slide(0.5), 300 - announceBar.height);
+	ctx.lineJoin = ctx.lineCap = 'round';
+	ctx.save();
+	const previous = g;
+	try {
+		g = ctx;
+		ctx.translate(100 - 119 * slide(0.3), 246);
+		ctx.scale(0.33, 0.33);
+		ctx.translate(-166, -142);
+		detailedPicori(0);
+	} finally {
+		g = previous;
+		ctx.restore();
+	}
+	const text = label.toUpperCase();
+	ctx.font = '20px "drpg-impact", Impact, "Arial Black", sans-serif';
+	ctx.textBaseline = 'alphabetic';
+	ctx.textAlign = 'left';
+	const width = ctx.measureText(text).width;
+	ctx.translate(104 - (width + 75) * slide(0.4, 0.25), 295);
+	ctx.strokeStyle = '#130d0d';
+	ctx.lineWidth = 2.6;
+	ctx.strokeText(text, 0, 0);
+	ctx.fillStyle = '#fff';
+	ctx.fillText(text, 0, 0);
+	ctx.restore();
+}
+
 function scene(t, key, progress) {
 	const pv = Number(maximum.value),
 		m = key === 'inti' ? PicoriInti.pose(t, pv, traits[2]) : actionPose(key, t, pv, traits[2]),
@@ -1238,6 +1282,7 @@ function scene(t, key, progress) {
 	}
 	g.restore();
 	if (key === 'inti') PicoriInti.draw(g, t, m, loc, pressed(zoom));
+	drawAttackAnnouncement(g, key, t);
 	for (const side of [false, true])
 		group(side ? 488 : 0, 0, 0, 1, () => {
 			if (side) g.scale(-1, 1);
@@ -1661,7 +1706,9 @@ maximum.oninput = () => {
 	refresh();
 };
 window.ready = Promise.all(
-	[land, column, hud, otherBG, shade, lifeBar, PicoriInti.art, ...originalFrames, ...sheets].map(i => i.decode())
+	[land, announceBar, column, hud, otherBG, shade, lifeBar, PicoriInti.art, ...originalFrames, ...sheets].map(i =>
+		i.decode()
+	)
 ).then(() => {
 	init();
 	requestAnimationFrame(frame);

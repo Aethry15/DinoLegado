@@ -37,6 +37,10 @@ La barra de PV conserva el aviso rojo del juego al llegar al 10 % de la vida má
 
 ## Animaciones de combate
 
+Al atacar, la cenefa original del juego recorre el borde inferior entre las dos columnas. Por delante aparecen el Picori de cuerpo entero con los rasgos y el plumaje elegidos y el nombre del movimiento. Inti y el multigolpe tienen anuncios separados. Los cuatro impactos del multigolpe comparten un único anuncio.
+
+![Picori anunciando Golpe fuerte en el dojo](./anuncio.png)
+
 Elige **Secuencia completa** para ver las 20 acciones en 43,2 segundos, o selecciona una acción para estudiarla en bucle. La muerte termina en una postura fija. Pulsa **Repetir** para volver al principio. La barra de tiempo permite revisar el instante del contacto, el retroceso o el aterrizaje. Cada acción simula un ejemplo independiente de daño y de PV.
 
 En **Ataque**, **Golpe fuerte** y **Picotazo**, el Picori corre a ras del suelo hasta el rival y regresa por la misma línea. Las alas y la cola acompañan el impulso. En el picotazo baja la cabeza al golpear. El salto, el vuelo y las esquivas conservan sus propias trayectorias.

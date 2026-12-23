@@ -23,6 +23,17 @@ const actions = [
 	['dead', 'Muerte', 3]
 ].map(([key, label, duration]) => ({ key, label, ms: Math.round(duration * 1000) }));
 const sequenceLength = actions.reduce((sum, action) => sum + action.ms, 0);
+// El anuncio pertenece al movimiento, no a cada impacto de la cadena.
+function attackAnnouncement(key, t) {
+	if (key === 'inti') {
+		if (t >= 0.93 && t < 2.55) return { label: 'Inti', elapsed: t - 0.93, duration: 1.62 };
+		if (t >= 6.7 && t < 8.2) return { label: 'Multigolpe', elapsed: t - 6.7, duration: 1.5 };
+	} else if (['attack', 'air', 'big', 'release'].includes(key) && t >= 0 && t < 1.55) {
+		return { label: actions.find(a => a.key === key).label, elapsed: t, duration: 1.55 };
+	}
+	return null;
+}
+
 function clipAt(selection, elapsed) {
 	for (const action of actions) {
 		if (selection === action.key || (selection === 'demo' && elapsed < action.ms))

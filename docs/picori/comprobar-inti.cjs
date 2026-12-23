@@ -41,12 +41,43 @@ async function check() {
 			verify(near(newFight().chance(a), 0.2), 'Reinicio de combate');
 			verify(combo(fight, a, [0.99]) === 1 && combo(fight, a, [0.12, 0.27, 0.18, 0.7]) === 4, 'Cadena por tiradas');
 			verify(actions.length === 20 && sequenceLength === 43200, 'Secuencia original');
+			const attacks = ['attack', 'air', 'big', 'release'];
 			for (const action of actions) {
+				const notice = attackAnnouncement(action.key, 0.7);
+				verify(attacks.includes(action.key) ? notice?.label === action.label : !notice, 'Anuncio de ' + action.label);
+				verify(!attackAnnouncement(action.key, action.ms / 1000), 'Cierre de ' + action.label);
 				scene(0.7, action.key, 0.3);
 			}
+			verify(attackAnnouncement('inti', 1.4)?.label === 'Inti', 'Nombre de la invocación');
+			verify(!attackAnnouncement('inti', 4), 'Despejar la invocación');
+			verify(attackAnnouncement('inti', 7.55)?.label === 'Multigolpe', 'Nombre de la cadena');
+			verify(![8.55, 9.05, 10.95].some(t => attackAnnouncement('inti', t)), 'Una sola entrada por cadena');
+			const preview = document.createElement('canvas');
+			preview.width = 488;
+			preview.height = 300;
+			const pen = preview.getContext('2d', { willReadFrequently: true });
+			const visible = (x, y, w, h) => pen.getImageData(x, y, w, h).data.some((v, i) => i % 4 === 3 && v);
+			for (const [key, time] of [...attacks.map(k => [k, 0.8]), ['inti', 1.5], ['inti', 7.55]]) {
+				pen.clearRect(0, 0, 488, 300);
+				drawAttackAnnouncement(pen, key, time);
+				const strip = pen.getImageData(34, 290, 420, 1).data;
+				verify(
+					strip.every((v, i) => i % 4 !== 3 || v > 0),
+					'Cenefa de lado a lado ' + key
+				);
+				verify(!visible(0, 0, 34, 300) && !visible(454, 0, 34, 300), 'Columnas libres ' + key);
+			}
+			pen.clearRect(0, 0, 488, 300);
+			drawAttackAnnouncement(pen, 'attack', 0.025);
+			verify(visible(34, 283, 20, 17) && !visible(430, 283, 24, 17), 'Entrada de la cenefa');
 			let frames = 0;
 			for (let bill = 1; bill <= 6; bill++) {
 				traits = uniform(bill);
+				pen.clearRect(0, 0, 488, 300);
+				drawAttackAnnouncement(pen, 'big', 0.8);
+				verify(visible(55, 193, 80, 68) && visible(158, 266, 70, 17), 'Retrato y texto ' + bill);
+				verify(!visible(44, 0, 1, 283), 'Margen del retrato ' + bill);
+				verify(g === cv.getContext('2d'), 'Restaurar el lienzo del combate');
 				for (const pv of [75, 150, 250]) {
 					maximum.value = String(pv);
 					config();
