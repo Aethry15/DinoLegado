@@ -75,7 +75,7 @@ window.Batalla = (async () => {
 		return t * t * (3 - 2 * t);
 	};
 	const pulse = (t, a, b, c, d) => ease((t - a) / (b - a)) - ease((t - c) / (d - c));
-	function hud(g, id, damage, returnHit, allyHit = 0) {
+	function hud(g, id, damage, returnHit, allyHit = 0, wanwanHit = 0) {
 		for (const right of [false, true]) {
 			g.save();
 			if (right) {
@@ -98,7 +98,12 @@ window.Batalla = (async () => {
 				if (n === 5) g.drawImage(portrait[id], 1.5, 1.5, 34, 34);
 				else g.drawImage(heads, n * 108, 0, 108, 108, 1.5, 1.5, 34, 34);
 				for (const [x, h, c, b] of [
-					[36, 1 - (n === 3 ? damage : n === 5 ? returnHit : n === 1 ? allyHit : 0), '#ffd526', '#a5641a'],
+					[
+						36,
+						1 - (n === 3 ? damage : n === 5 ? returnHit : n === 1 ? allyHit : n === 4 ? wanwanHit : 0),
+						'#ffd526',
+						'#a5641a'
+					],
 					[44, 0.62, '#00bdfc', '#05567a']
 				]) {
 					g.fillStyle = '#eeb226';
@@ -354,7 +359,8 @@ window.Batalla = (async () => {
 		g.stroke();
 		g.font = 'bold 12px Trebuchet MS, sans-serif';
 		g.fillStyle = '#ffd27e';
-		g.fillText(focused ? CaparazonSenuelo.skill.name : 'Objetivo libre', 244, 38);
+		const label = turn.cleansed ? 'Tras Estado Primario' : focused ? CaparazonSenuelo.skill.name : 'Objetivo libre';
+		g.fillText(label, 244, 38);
 		g.font = 'bold 15px Trebuchet MS, sans-serif';
 		g.fillStyle = '#fff5d5';
 		g.fillText(title, 244, 56);
@@ -387,10 +393,19 @@ window.Batalla = (async () => {
 			const yText = y - 30 * s - 18 * ease(age / 0.42);
 			g.strokeText(String(damage), x, yText);
 			g.fillText(String(damage), x, yText);
+			if (turn.returned) {
+				g.strokeStyle = '#2a471a';
+				g.fillStyle = '#d9ff9e';
+				const text = 'Espinas −' + turn.returned;
+				const rx = Math.min(393, ax + 34),
+					ry = ay - 22 * s - 14 * ease(age / 0.42);
+				g.strokeText(text, rx, ry);
+				g.fillText(text, rx, ry);
+			}
 		}
 		g.restore();
 	}
-	function scene(canvas, { id = 0, t = 0, hp = 150, land = 0, mode = 'duelo', first = 3 } = {}) {
+	function scene(canvas, { id = 0, t = 0, hp = 150, land = 0, mode = 'duelo', first = 3, level = 3, wood = 20 } = {}) {
 		const g = canvas.getContext('2d'),
 			s = Cargou.scaleFor(hp),
 			time = t % 6.4;
@@ -438,7 +453,8 @@ window.Batalla = (async () => {
 		const bx = 318 - (152 - 22.9 * s) * lunge + back * 6 * s + 3 * pulse(at, 3.31, 3.6, 3.66, 3.85);
 		points[5][0] = action?.x ?? ax;
 		points[3][0] = action?.enemy ?? bx;
-		const turn = mode === 'senuelo' ? CaparazonSenuelo.sample(t, first, hp) : null;
+		const woodHit = mode === 'madera' ? CargouMadera.example(level, wood, hp) : null;
+		const turn = mode === 'senuelo' || woodHit ? CaparazonSenuelo.sample(t, first, hp, woodHit) : null;
 		const motion = turn && decoyMotion(turn, points, s, hp);
 		const pose = invocation?.pose ??
 			action?.pose ??
@@ -486,7 +502,8 @@ window.Batalla = (async () => {
 		}
 		if (turn) {
 			decoyLabel(g, turn, points, s);
-			hud(g, id, 0, (turn.losses[5] ?? 0) / hp, (turn.losses[1] ?? 0) / hp);
+			const lost = i => (turn.losses[i] ?? 0) / hp;
+			hud(g, id, lost(3), lost(5), lost(1), lost(4));
 			return turn;
 		}
 		if (invocation) {

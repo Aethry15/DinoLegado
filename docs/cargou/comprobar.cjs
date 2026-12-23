@@ -318,6 +318,99 @@ async function checkDecoy(page) {
 	console.log('Caparazón Señuelo OK · un rival por bando, 13 variantes, 2 escenarios y ambos órdenes de asalto');
 }
 
+async function checkWood(page) {
+	await page.evaluate(async () => {
+		const { carapace, moss, thorns, available, learn, defense, retaliation } = CargouMadera;
+		const check = (condition, why) => {
+			if (!condition) throw Error('Madera · ' + why);
+		};
+		const base = { race: 'cargou', skills: [carapace], wood: 21, attacker: true, hp: 150 };
+		const enemy = { attacker: false, hp: 100, resilience: 0 };
+		const hit = { damage: 1, melee: true };
+		const next = d => available(d, 'WOOD', 'VANILLA');
+		const choose = (d, id) => learn(d, id, 'WOOD', 'VANILLA');
+		check(!next({ ...base, skills: [] }) && next(base) === moss, 'se exige Caparazón');
+		check(choose(base, thorns.id) === base, 'no permite saltarse Coraza');
+		const armored = choose(base, moss.id);
+		const complete = choose(armored, thorns.id);
+		check(
+			next(armored) === thorns && !next(complete) && choose(complete, thorns.id) === complete,
+			'una vez por competencia'
+		);
+		for (const d of [base, armored]) {
+			check(
+				!next({ ...d, race: 'quetzu' }) && !available(d, 'WATER', 'VANILLA') && !available(d, 'WOOD', 'ETHER'),
+				'rama exclusiva'
+			);
+			check(retaliation(d, enemy, hit) === 0, 'sin Espinas aprendida');
+		}
+		check(
+			defense(base, 'WOOD', 30) === 30 && defense(armored, 'WOOD', 30) === 45 && defense(complete, 'WOOD', 30) === 45,
+			'bono fijo'
+		);
+		for (const element of ['FIRE', 'WATER', 'LIGHTNING', 'AIR', 'ARMOR'])
+			check(defense(complete, element, 30) === 30, 'defensa de ' + element);
+		check(!thorns.activatable && !thorns.isBaseSkill && thorns.energy === 0, 'respuesta automática');
+		const before = JSON.stringify(complete);
+		for (const [wood, amount] of [
+			[2, 1],
+			[5, 3],
+			[20, 10],
+			[21, 11],
+			[40, 20]
+		]) {
+			check(retaliation({ ...complete, wood }, enemy, hit) === amount, 'redondeo ' + wood);
+		}
+		for (const attack of [{ damage: 0 }, { melee: false }, { reflected: true }])
+			check(retaliation(complete, enemy, { ...hit, ...attack }) === 0, 'sin devolución ' + JSON.stringify(attack));
+		for (const attacker of [{ attacker: true }, { escaped: true }, { hp: 0 }])
+			check(retaliation(complete, { ...enemy, ...attacker }, hit) === 0, 'atacante inválido');
+		check(retaliation(complete, { ...enemy, hp: 4 }, hit) === 4, 'PV restantes del atacante');
+		check(retaliation(complete, { ...enemy, resilience: 40 }, hit) === 4, 'resiliencia del atacante');
+		check([1, 2, 3, 4].reduce(total => total + retaliation(complete, enemy, hit), 0) === 44, 'cuatro impactos');
+		check(JSON.stringify(complete) === before, 'sin coste para Cargou');
+		const { scene, layer } = await Batalla;
+		const map = layer(610, 375);
+		for (let id = 0; id < 13; id++)
+			for (const land of [0, 1])
+				for (const first of [3, 4]) {
+					const render = (t, level = 3) => scene(map, { mode: 'madera', hp: 150, id, land, first, level, wood: 21, t });
+					check(!Object.keys(render(1.2).losses).length, 'antes del impacto');
+					const basic = render(6.6, 1),
+						mossOnly = render(6.6, 2);
+					check(basic.losses[5] === 58 && mossOnly.losses[5] === 28 && !mossOnly.losses[first], 'Coraza sin Espinas');
+					const opening = render(1.35),
+						middle = render(3.95),
+						last = render(6.6);
+					check(opening.losses[5] === 14 && opening.losses[first] === 11, 'primer impacto');
+					check(middle.losses[1] === 20 && !middle.losses[7 - first] && !middle.returned, 'ataque a Rokky');
+					check(last.cleansed && last.losses[5] === 28 && last.losses[first] === 22, 'tras Estado Primario');
+				}
+	});
+	await page.selectOption('#mode', 'madera');
+	await page.setViewportSize({ width: 360, height: 790 });
+	assert(await page.locator('#woodTree').isVisible());
+	assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Madera en móvil');
+	for (const [level, expected] of [
+		[1, 'pierde 29 PV'],
+		[2, 'pierde 14 PV'],
+		[3, 'devuelve 11 de daño']
+	]) {
+		await page
+			.locator('#branches button')
+			.nth(level - 1)
+			.click();
+		assert((await page.locator('#woodSummary').innerText()).includes(expected));
+	}
+	await page.locator('#wood').press('ArrowLeft');
+	assert((await page.locator('#woodSummary').innerText()).includes('devuelve 10 de daño'));
+	await page.locator('#wood').press('ArrowRight');
+	await page.selectOption('#mode', 'serie');
+	assert(await page.locator('#woodTree').isHidden());
+	await page.setViewportSize({ width: 1120, height: 844 });
+	console.log('Madera OK · árbol exclusivo, defensa, multigolpe, Estado Primario y 13 variantes');
+}
+
 async function main() {
 	const browser = await chromium.launch({ channel: process.env.CARGOU_BROWSER || undefined });
 	try {
@@ -634,6 +727,7 @@ async function main() {
 		await checkAnnouncements(page);
 		await checkBabaal(page);
 		await checkDecoy(page);
+		await checkWood(page);
 		const frames = await page.evaluate(() => {
 			const src = () => document.querySelector('#map').toDataURL();
 			const first = src();

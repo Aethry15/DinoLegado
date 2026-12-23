@@ -370,6 +370,59 @@
 				color: #fff4d8;
 				font-weight: bold;
 			}
+			#woodTree {
+				margin-top: 12px;
+				padding: 12px;
+				background: #fff0cb;
+				border: 2px solid #cf9348;
+				border-radius: 8px;
+				color: #54290e;
+				font-size: 14px;
+				line-height: 1.4;
+			}
+			#woodTree .choice {
+				flex-wrap: wrap;
+			}
+			#woodTree h2 {
+				color: #486023;
+			}
+			#branches {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 6px;
+				margin: 10px 0;
+			}
+			#branches button {
+				padding: 8px 3px;
+				background: #ecd09a;
+				color: #603312;
+				font-size: 14px;
+			}
+			#branches button[aria-pressed='true'] {
+				background: #466326;
+				border-color: #334816;
+				box-shadow: inset 0 0 0 1px #86a857;
+				color: #fff8d2;
+			}
+			#branches small {
+				color: inherit;
+				font-size: 10px;
+				letter-spacing: 0.04em;
+			}
+			#woodTree input {
+				margin: 4px 0 8px;
+				accent-color: #4f7523;
+			}
+			#woodTree output {
+				color: #445e1b;
+				font-size: 15px;
+			}
+			#woodSummary {
+				border-top: 1px solid #c69b59;
+				margin-top: 9px;
+				padding-top: 8px;
+				font-weight: bold;
+			}
 			@media (max-width: 560px) {
 				.bar select {
 					width: 100%;
@@ -409,6 +462,7 @@
 						<select id="mode" aria-label="Acción">
 							<option value="serie">Secuencia completa</option>
 							<option value="senuelo">Caparazón Señuelo</option>
+							<option value="madera">Rama de Madera</option>
 							<option value="babaal">Invocación · Babaal</option>
 							<option value="duelo">Ataque y defensa</option>
 							<option value="reposo">En guardia</option>
@@ -454,6 +508,27 @@
 						</p>
 						<p id="turn" role="status"></p>
 					</section>
+					<section id="woodTree" hidden aria-labelledby="woodTitle">
+						<div class="choice">
+							<h2 id="woodTitle">Rama de Madera</h2>
+							<strong>Cargou · Árbol normal</strong>
+						</div>
+						<div id="branches" role="group" aria-label="Comparar hasta qué nivel de la rama se ha aprendido">
+							<button data-level="1" aria-pressed="false"><small>Nivel 1</small>Caparazón</button>
+							<button data-level="2" aria-pressed="false"><small>Nivel 2 · P</small>Coraza de Musgo</button>
+							<button data-level="3" aria-pressed="true"><small>Nivel 3 · S</small>Espinas</button>
+						</div>
+						<div class="choice">
+							<label for="wood">Puntos de Madera</label><output for="wood" id="woodValue">21</output>
+						</div>
+						<input id="wood" type="range" min="5" max="40" value="21" />
+						<p><strong>Coraza de Musgo</strong> suma 15 puntos a la defensa de Madera.</p>
+						<p>
+							<strong>Espinas</strong> devuelve al atacante la mitad de la Madera del Cargou, redondeada hacia arriba,
+							por cada golpe cuerpo a cuerpo que cause daño. No consume PV y resiste Estado Primario.
+						</p>
+						<p id="woodSummary" role="status"></p>
+					</section>
 					<div class="colors">
 						<label>Concha<select id="shell"></select></label>
 						<label>Cuerpo pastel<select id="body"></select></label>
@@ -495,15 +570,26 @@
 		<script src="./assets/babaal.js"></script>
 		<script src="./babaal.js"></script>
 		<script src="./senuelo.js"></script>
+		<script src="./madera.js"></script>
 		<script src="./escena.js"></script>
 		<script>
 			window.ready = (async () => {
 				const a = await Batalla,
 					$ = i => document.getElementById(i),
 					map = $('map'),
-					state = { id: 0, t: 0, hp: 150, land: 0, mode: 'serie', first: +$('first').value };
-				if (new URLSearchParams(location.search).get('modo') === 'senuelo') {
-					$('mode').value = state.mode = 'senuelo';
+					state = {
+						id: 0,
+						t: 0,
+						hp: 150,
+						land: 0,
+						mode: 'serie',
+						first: +$('first').value,
+						level: 3,
+						wood: +$('wood').value
+					};
+				const initialMode = new URLSearchParams(location.search).get('modo');
+				if (['senuelo', 'madera'].includes(initialMode)) {
+					$('mode').value = state.mode = initialMode;
 				}
 				let running = !matchMedia('(prefers-reduced-motion: reduce)').matches,
 					last = 0;
@@ -514,6 +600,20 @@
 					const result = a.scene(map, state);
 					const invocation = state.mode === 'babaal' && result;
 					const turn = state.mode === 'senuelo' && result;
+					$('woodTree').hidden = state.mode !== 'madera';
+					if (state.mode === 'madera') {
+						const prefix = result.cleansed ? 'Tras Estado Primario · ' : '';
+						const message = result.focused
+							? prefix +
+								'Defensa de Madera ' +
+								result.defense +
+								' · Cargou pierde ' +
+								result.damage +
+								' PV' +
+								(result.returned ? ' · Espinas devuelve ' + result.returned + ' de daño.' : '.')
+							: 'El ataque va dirigido a Rokky. Las espinas del Cargou no se activan.';
+						if ($('woodSummary').textContent !== message) $('woodSummary').textContent = message;
+					}
 					$('decoy').hidden = !turn;
 					if (turn) {
 						const rival = a.poses.models[turn.actor].name;
@@ -639,6 +739,18 @@
 					paint();
 				};
 				$('first').onchange = $('mode').onchange;
+				const branches = document.querySelectorAll('#branches button');
+				for (const button of branches)
+					button.onclick = () => {
+						state.level = +button.dataset.level;
+						for (const choice of branches) choice.setAttribute('aria-pressed', choice === button);
+						paint();
+					};
+				$('wood').oninput = () => {
+					state.wood = +$('wood').value;
+					$('woodValue').value = state.wood;
+					paint();
+				};
 				['dojo', 'volcan'].forEach(
 					(k, i) =>
 						($(k).onclick = () => {
@@ -658,7 +770,7 @@
 					if (running && ts - last >= 24) {
 						if (last) state.t += Math.min(0.1, (ts - last) / 1000) * Number($('speed').value);
 						if (state.t >= duration()) {
-							if (['serie', 'muerte', 'babaal', 'senuelo'].includes(state.mode)) {
+							if (['serie', 'muerte', 'babaal', 'senuelo', 'madera'].includes(state.mode)) {
 								state.t = duration();
 								play(false);
 							} else state.t %= duration();

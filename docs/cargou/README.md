@@ -20,6 +20,22 @@ Abre el [visor](./index.html?modo=senuelo) y elige **Caparazón Señuelo**. Camb
 
 En el [simulador](./senuelo.js) cuenta el primer asalto efectivo en el orden de los turnos, aunque ya tuviera al Cargou como objetivo. Los clones, monstruos, invocaciones, asistencias, contraataques y ataques de área quedan fuera de la selección. La pasiva respeta los objetivos alcanzables. Si hay varios Cargou en un equipo, el primero disponible atrae al rival. Si cualquiera de los dos cae o huye, el efecto termina sin transferirse.
 
+## Rama de Madera del Cargou
+
+![Coraza de Musgo y Espinas tras Estado Primario, con 21 de Madera](./combate/Coraza-y-Espinas.png)
+
+En el [visor de Madera](./index.html?modo=madera), selecciona el último nivel aprendido y ajusta los puntos de Madera. Las dos nuevas competencias son exclusivas del Cargou en su árbol normal. Cada una requiere una caída de Madera. Caparazón Señuelo sigue siendo la pasiva inicial de Vacío.
+
+| Nivel | Competencia | Requisito | Efecto |
+| --- | --- | --- | --- |
+| 1 | Caparazón | Rama normal de Madera | Competencia común que abre la rama. |
+| 2 | Coraza de Musgo | Caparazón | Suma 15 a la defensa de Madera. Mantiene intactas la armadura, las demás defensas y la Madera del Dino. |
+| 3 | Espinas | Coraza de Musgo | Cada golpe cuerpo a cuerpo que le quite PV al Cargou devuelve al atacante la mitad de la Madera del Cargou, redondeada hacia arriba. |
+
+Con 21 de Madera, Espinas devuelve 11 puntos de daño base antes de aplicar la resiliencia del atacante. La activación es automática, incluso tras Estado Primario. El Cargou recibe el daño normal del golpe sin gastar PV ni energía adicionales. Los golpes a distancia, los de daño cero y el daño devuelto por otras espinas no activan la respuesta.
+
+La [simulación local](./madera.js) compara dos golpes iguales sobre el Cargou, el segundo tras Estado Primario. Entre ellos, otro rival ataca a Rokky. Para aislar los efectos usa ataques de Madera de potencia 60, defensa inicial de Madera igual a los puntos del elemento más 10 y resiliencia cero. Estos valores son ejemplos del taller.
+
 ## Invocación de Babaal
 
 [![Babaal aparece en el dojo entre burbujas blancas](./combate/Babaal.png)](./combate/Babaal.mp4)

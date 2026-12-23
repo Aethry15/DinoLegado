@@ -53,19 +53,31 @@ window.CaparazonSenuelo = (() => {
 	}
 	const sequences = { [sirain]: example(sirain), [wanwan]: example(wanwan) };
 	const duration = Number((roundTime * sequences[sirain].length).toFixed(2));
-	function sample(t, first, hp) {
+	function sample(t, first, hp, woodHit) {
 		const sequence = sequences[first] ?? sequences[sirain];
 		const index = Math.min(sequence.length - 1, Math.floor(Math.max(0, t) / roundTime));
 		const elapsed = t - roundTime * index;
 		const { actor, target } = sequence[index];
-		const damage = Math.round(0.13 * hp);
+		const baseDamage = Math.round(0.13 * hp);
+		const hits = woodHit && sequence.map(({ target }, i) => woodHit(i, baseDamage, target === cargou));
 		const losses = {};
 		for (let i = 0; i <= index; i++) {
 			if (t + 1e-7 < roundTime * i + contact) break;
-			const id = sequence[i].target;
-			losses[id] = (losses[id] ?? 0) + damage;
+			const { target: id, actor: attacker } = sequence[i];
+			losses[id] = (losses[id] ?? 0) + (hits?.[i].damage ?? baseDamage);
+			if (hits?.[i].returned) losses[attacker] = (losses[attacker] ?? 0) + hits[i].returned;
 		}
-		return { actor, target, index, elapsed, age: elapsed - contact, damage, losses, focused: target === cargou };
+		return {
+			actor,
+			target,
+			index,
+			elapsed,
+			age: elapsed - contact,
+			damage: baseDamage,
+			losses,
+			focused: target === cargou,
+			...hits?.[index]
+		};
 	}
 	return { skill, createSelector, duration, sample };
 })();
