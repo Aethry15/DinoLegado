@@ -4,6 +4,10 @@ Abre [el visor de combate](./index.html) en un navegador con la carpeta `docs/ca
 
 El taller es una propuesta visual. Los datos de vida, experiencia y daño son ejemplos locales. La especie queda fuera del juego activo.
 
+En combate, las 13 variantes usan una espiral más corta o placas más sencillas, una sola zona de sombra en la concha y menos trazos en ojos y dientes. La ficha grande y el retrato lateral conservan su detalle.
+
+![Cargou antes y ahora junto a Pigmou y Sirain a 150 PV](./combate/Comparativa.png)
+
 ## Invocación de Babaal
 
 [![Babaal aparece en el dojo entre burbujas blancas](./combate/Babaal.png)](./combate/Babaal.mp4)

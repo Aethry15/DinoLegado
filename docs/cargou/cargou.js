@@ -139,41 +139,33 @@ window.Cargou = (() => {
 			const tall = form === 'alta',
 				d = tall ? high : round;
 			if (form === 'pinchos') {
-				for (const horn of ['M10 -36Q4 -44 3 -52Q15 -50 22 -45Z', 'M5 -27L-1 -37L12 -35Z']) {
-					inset(horn, a.mid, edge, () => path('M-1 -54L23 -31H-8Z', a.shadow));
-				}
+				if (portrait) {
+					for (const horn of ['M10 -36Q4 -44 3 -52Q15 -50 22 -45Z', 'M5 -27L-1 -37L12 -35Z']) {
+						inset(horn, a.mid, edge, () => path('M-1 -54L23 -31H-8Z', a.shadow));
+					}
+				} else path('M10 -36L3 -52L22 -45Z', a.mid, edge);
 			}
 			inset(
 				d,
 				s.mid,
 				rim,
 				() => {
+					// En la arena se lee una espiral abierta y una sola masa de sombra.
+					if (!portrait) {
+						path('M0 -54Q8 -5 40 -22Q55 -31 70 -25L32 4H0Z', s.shadow);
+						path('M7 -22C16 -13 36 -26 31 -36Q27 -43 19 -33', null, s.line, 2);
+						return;
+					}
 					path(
 						'M24 -74Q6 -36 16 -26Q24 -20 36 -36Q30 -20 15 -18Q29 -9 42 -21Q54 -33 65 -29Q68 -26 71 -18L42 1H0L-3 -66Z',
 						s.shadow
 					);
-					path(
-						'M5 -25C7 -13 29 -19 35 -32C42 -49 25 -53 17 -39C11 -28 23 -26 25 -35',
-						null,
-						s.line,
-						portrait ? 1.1 : 1.35
-					);
+					path('M5 -25C7 -13 29 -19 35 -32C42 -49 25 -53 17 -39C11 -28 23 -26 25 -35', null, s.line, 1.1);
 					path('M15 -8Q29 -3 42 -17Q51 -26 62 -25Q42 -16 37 -6L21 -1Z', s.shadow);
-					if (portrait) {
-						path('M4 -20Q7 -11 21 -9L16 -7L25 -3L7 -6Z M11 -33Q12 -27 21 -28L18 -25Q10 -26 11 -33Z', s.line);
-						path('M10 -26l3 -5M11 -23l3 -4M17 -12l2 -3M20 -11l2 -3', null, s.line, 0.7);
-					}
-					oval(
-						tall ? 42 : 48,
-						tall ? -63 : -44,
-						portrait ? 2.6 : 1.65,
-						portrait ? 6 : 3.7,
-						'rgba(255,255,255,.82)',
-						null,
-						1,
-						-0.59
-					);
-					if (portrait) oval(tall ? 47 : 53, tall ? -55 : -38, 1, 1.35, '#ffffff');
+					path('M4 -20Q7 -11 21 -9L16 -7L25 -3L7 -6Z M11 -33Q12 -27 21 -28L18 -25Q10 -26 11 -33Z', s.line);
+					path('M10 -26l3 -5M11 -23l3 -4M17 -12l2 -3M20 -11l2 -3', null, s.line, 0.7);
+					oval(tall ? 42 : 48, tall ? -63 : -44, 2.6, 6, 'rgba(255,255,255,.82)', null, 1, -0.59);
+					oval(tall ? 47 : 53, tall ? -55 : -38, 1, 1.35, '#ffffff');
 				},
 				w + 0.15
 			);
@@ -181,14 +173,22 @@ window.Cargou = (() => {
 				for (const horn of [
 					'M27 -54Q29 -60 34 -64Q38 -58 39 -52Q34 -50 27 -54Z',
 					'M21 -39L5 -44L15 -31Q21 -30 21 -39Z'
-				])
-					inset(horn, a.mid, edge, () => path('M11 -40L23 -35L13 -27ZM35 -63L41 -48L34 -49Z', a.shadow), w * 0.9);
+				]) {
+					if (portrait)
+						inset(horn, a.mid, edge, () => path('M11 -40L23 -35L13 -27ZM35 -63L41 -48L34 -49Z', a.shadow), w * 0.9);
+					else path(horn, a.mid, edge);
+				}
 			}
 		} else {
 			const low = 'M8 -16C7 -34 21 -48 41 -44Q58 -42 62 -24Q48 -23 36 -11Q17 -2 8 -16Z';
 			const plates = form === 'placas';
 			const d = plates ? 'M7 -17L9 -28L16 -34L19 -41L30 -45L35 -50L49 -47L54 -41L60 -40L65 -25L41 -13L24 -5Z' : low;
 			inset(d, s.mid, rim, () => {
+				if (!portrait) {
+					path('M4 -44Q20 -19 68 -34V-5H4Z', s.shadow);
+					if (plates || form === 'mosaico') path('M16 -35L30 -31L37 -51M30 -31L38 -19', null, s.line, 1.75);
+					return;
+				}
 				path('M2 -54L25 -40Q19 -24 38 -26L65 -36V-7H1Z', s.shadow);
 				if (plates || form === 'mosaico') {
 					path(
@@ -201,9 +201,9 @@ window.Cargou = (() => {
 				}
 				oval(43, -39, 4.8, 1.9, '#ffffffa1', null, 1, 0.31);
 			});
-			inset('M6 -20Q18 -8 32 -21Q54 -40 67 -24Q50 -27 37 -11C20 4 4 -8 4 -15Q2 -21 6 -20Z', a.mid, edge, () =>
-				path('M1 -24Q13 -3 31 -15Q51 -29 61 -24L36 -4L1 1Z', a.shadow)
-			);
+			const band = 'M6 -20Q18 -8 32 -21Q54 -40 67 -24Q50 -27 37 -11C20 4 4 -8 4 -15Q2 -21 6 -20Z';
+			if (portrait) inset(band, a.mid, edge, () => path('M1 -24Q13 -3 31 -15Q51 -29 61 -24L36 -4L1 1Z', a.shadow));
+			else path(band, a.mid, edge);
 		}
 		ctx.restore();
 		// Dos tallos a distinta profundidad, el cercano es más ancho y tiene más recorrido.
@@ -262,7 +262,7 @@ window.Cargou = (() => {
 			ctx.save();
 			ctx.translate(x, y);
 			ctx.scale(size, size);
-			oval(0, 0, 11.6, 11.15, b.mid, edge, w + 0.15);
+			if (portrait || fall > 0.55) oval(0, 0, 11.6, 11.15, b.mid, edge, w + 0.15);
 			if (fall > 0.55) {
 				path('M-6 -1 Q0 4 6 -1', null, '#512b2d', 1.9);
 				ctx.restore();
@@ -270,17 +270,18 @@ window.Cargou = (() => {
 			}
 			const squint = Math.max(shut, hit * 0.85, shelter * 0.23, roll * 0.88, Math.min(1, 2 * fall));
 			ctx.scale(1, 1 - 0.88 * squint);
-			oval(1.35, -0.55, 9.6, 9.15, portrait ? '#fff7db' : '#f7eacf', b.line, w * 0.58);
+			if (portrait) oval(1.35, -0.55, 9.6, 9.15, '#fff7db', b.line, w * 0.58);
+			else oval(0, 0, 10.6, 10, '#fff3d8', edge, w + 0.25);
 			ctx.save();
 			ctx.clip();
-			path('M-10 1Q-1 7 12 2V11H-10Z', '#e0c8ab');
+			if (portrait) path('M-10 1Q-1 7 12 2V11H-10Z', '#e0c8ab');
 			const slit = eye === 'felino',
 				ruby = eye === 'rubí',
 				cx = slit ? 3 : 4.7,
 				cy = slit ? -0.6 : 1.45;
 			oval(cx, cy, slit ? 1.65 : ruby ? 3.8 : 5.4, slit ? 8.5 : ruby ? 4 : 5.5, ruby ? '#bd1526' : '#49262a');
-			if (ruby) oval(cx + 0.6, cy, 0.98, 1.55, '#3b1018');
-			if (!slit) oval(cx + 1.2, cy - 2.55, 1.55, 1.55, 'white');
+			if (portrait && ruby) oval(cx + 0.6, cy, 0.98, 1.55, '#3b1018');
+			if (portrait && !slit) oval(cx + 1.2, cy - 2.55, 1.55, 1.55, 'white');
 			if (eye === 'sueño') path('M-13 3L13 .4V-15H-13Z', b.mid, edge, w);
 			ctx.restore();
 			ctx.restore();
@@ -296,17 +297,18 @@ window.Cargou = (() => {
 				'#fffbec',
 				edge,
 				() => {
-					path('M-12 -5L-7 4L-4 -3L0 5L3 -3L6 4L9 -4', null, '#864028', 1.15);
+					path(portrait ? 'M-12 -5L-7 4L-4 -3L0 5L3 -3L6 4L9 -4' : 'M-7 -4L-2 2L2 -4', null, '#864028', 1.15);
 				},
 				1.55
 			);
 		} else if (mouth === 'rueda') {
 			oval(-2, 0, 8.4, 7.4, '#a12225', edge, 1.7);
-			for (let i = 0; i < 6; i++) {
+			const teeth = portrait ? 6 : 2;
+			for (let i = 0; i < teeth; i++) {
 				ctx.save();
 				ctx.translate(-2, 0);
-				ctx.rotate((i * TAU) / 6);
-				path('M-1.9 -6L.2 -3L1.8 -6Z', '#fff2cd');
+				ctx.rotate((i * TAU) / teeth);
+				path(portrait ? 'M-1.9 -6L.2 -3L1.8 -6Z' : 'M-3 -6L0 -2L3 -6Z', '#fff2cd');
 				ctx.restore();
 			}
 		} else if (mouth === 'labios') path('M-8 0Q-4 -5 0 -3Q3 -6 8 -1Q2 6 -8 0Z M-6 0L6 -1', '#df2a28', edge, 1.5);

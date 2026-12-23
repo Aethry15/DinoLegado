@@ -180,6 +180,20 @@ function cargou({ shell, body, variant = 0 }, small = false, stage = 0) {
 		under = [],
 		over = [];
 	function part(id, d, paint, content) {
+		// El SVG descargable de combate conserva los planos grandes del sprite.
+		if (small) {
+			if (id === 'espina-lateral') return;
+			if (id === 'cuerpo') content = p('M235 545H668Q589 628 598 725Q769 762 828 671V830H228Z', b.shade);
+			else if (id !== 'caparazon') content = '';
+			else if (low) {
+				content = p('M290 451Q411 603 695 513V702H287Z', s.shade);
+				if (form !== 'lisa') content += p('M365 494L460 533L500 395M460 533L519 619', 'none', s.ink, 12);
+			} else {
+				content =
+					p('M271 381Q328 718 537 585Q620 540 735 571V770H275Z', s.shade) +
+					p('M301 555C342 624 501 524 461 471Q432 426 376 492', 'none', s.ink, 14);
+			}
+		}
 		under.push(p(d, '#660000', '#660000', outer));
 		clips.push('<clipPath id="recorte-' + id + '"><path d="' + d + '"/></clipPath>');
 		over.push(
@@ -417,6 +431,28 @@ function cargou({ shell, body, variant = 0 }, small = false, stage = 0) {
 			const white = 'M-42 15 C-43 -20 -12 -60 27 -59 C57 -58 81 -37 80 -5 C79 33 48 61 6 56 Q-40 51 -42 15Z';
 			const wrap = content => '<g transform="' + transform + '">' + content + '</g>';
 			under.push(wrap(p(border, '#660000', '#660000', outer)));
+			if (small) {
+				const slit = iris === 'felino',
+					ruby = iris === 'rubí';
+				const lid = iris === 'sueño' ? p('M-74 13C-76 -36 -37 -78 11 -77C53 -77 86 -47 82 -3Z', b.light, b.ink, 9) : '';
+				over.push(
+					group(
+						name,
+						wrap(
+							p(border, '#fff3d8', b.ink) +
+								el(
+									slit ? 21 : 31,
+									slit ? -4 : 10,
+									slit ? 11 : ruby ? 25 : 36,
+									slit ? 57 : ruby ? 27 : 37,
+									ruby ? '#bd1526' : '#49262a'
+								) +
+								lid
+						)
+					)
+				);
+				return;
+			}
 			function pupil() {
 				if (iris === 'felino')
 					return p('M26 -52Q51 3 24 54Q0 4 26 -52Z', '#241521') + detail(p('M23 -35L19 -1L27 -18Z', '#5d3534'));
@@ -443,7 +479,7 @@ function cargou({ shell, body, variant = 0 }, small = false, stage = 0) {
 							el(31, 8, 23, 24, '#180f19') +
 							el(55, 7, 3, 3, '#fff5ea')
 					) +
-					el(43, -4, small ? 12 : 8, small ? 12 : 8, '#fff')
+					el(43, -4, 8, 8, '#fff')
 				);
 			}
 			over.push(
@@ -457,7 +493,7 @@ function cargou({ shell, body, variant = 0 }, small = false, stage = 0) {
 							p(border, 'none', b.ink) +
 							p(white, '#fff9e4') +
 							p('M-41 12 Q-32 34 -8 28 L-13 34 Q16 20 59 24 L35 56 C-15 65 -41 48 -41 12Z', '#d9bea1') +
-							p(white, 'none', b.ink, small ? 7 : 3.8) +
+							p(white, 'none', b.ink, 3.8) +
 							pupil() +
 							detail(p('M-63 17 L-55 5 L-59 17 Z M-59 29 L-47 13 L-56 30 Z M-51 34 L-43 27 L-47 34Z', b.ink))
 					)
@@ -468,6 +504,16 @@ function cargou({ shell, body, variant = 0 }, small = false, stage = 0) {
 		eye('ojo-cercano', 'translate(687 460) rotate(-8)');
 	}
 	function drawMouth() {
+		if (small && mouth === 'dientes')
+			return (
+				p('M612 666Q668 698 753 666C754 748 631 759 612 666Z', '#fff7de', '#671c13', 9) +
+				p('M656 681L688 714L711 681', 'none', '#79291d', 7)
+			);
+		if (small && mouth === 'rueda')
+			return (
+				el(702, 695, 48, 42, '#a12225', '#671c13', 9) +
+				p('M684 663L702 684L719 663Z M684 727L702 706L719 727Z', '#fff2cd')
+			);
 		if (mouth === 'raya') return p('M668 698 Q698 693 736 697', 'none', '#4f1916', 8);
 		if (mouth === 'dientes')
 			return (
