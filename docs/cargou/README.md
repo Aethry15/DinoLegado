@@ -4,6 +4,20 @@ Abre [el visor de combate](./index.html) en un navegador con la carpeta `docs/ca
 
 El taller es una propuesta visual. Los datos de vida, experiencia y daño son ejemplos locales. La especie queda fuera del juego activo.
 
+## Invocación de Babaal
+
+[![Babaal aparece en el dojo entre burbujas blancas](./combate/Babaal.png)](./combate/Babaal.mp4)
+
+Selecciona **Invocación · Babaal** en el [visor](./index.html) para probarla con cualquiera de las 13 variantes en el dojo o el volcán. La invocación dura ocho segundos y tiene su propia pista. [Ver el vídeo con sonido (MP4)](./combate/Babaal.mp4).
+
+Cargou llama a Babaal entre burbujas blancas. Al retirarse, Babaal **quita 10 puntos de iniciativa a cada enemigo activo** una sola vez. Si un rival lleva equipado el **Amortiguador temporal**, pierde 5 puntos. Los iconos azules indican la pérdida de iniciativa. La invocación no causa daño, no aplica ralentización y deja intactos a los aliados.
+
+La simulación de [babaal.js](./babaal.js) usa la convención del [motor de combate](../../app/server/src/utils/fight/fightMethods.ts). Añade 100 unidades de espera al siguiente turno del objetivo (50 con el objeto) y emite un único aviso `InitDown`. Excluye a los caídos, los que han huido y los escudos de clan. Al mover el control de tiempo se vuelve a calcular el resultado desde la formación inicial.
+
+El MP4 muestra al Cargou clásico en el motor de animación del juego. Para que los seis Dinos conserven la misma nitidez, el vídeo se renderiza a 1464 × 900 y 40 fotogramas por segundo, con las texturas y los filtros de color a triple resolución. Esta configuración solo se usa al exportar el vídeo.
+
+## Acciones de combate
+
 ![Las seis acciones del Cargou clásico contra Sirain en el dojo](./combate/Cargou-acciones.gif)
 
 [Secuencia completa en WebP sin pérdida](./combate/Cargou-acciones.webp) · [Descargar GIF](./combate/Cargou-acciones.gif)
@@ -98,5 +112,7 @@ Para usar Microsoft Edge, define la variable de entorno `CARGOU_BROWSER` con el 
 La [lámina de las 13 variantes](./laminas/Cargou-13-variantes.png), [las piezas modulares](./laminas/Cargou-modular.png) y la [primera referencia de color](./laminas/Cargou-Ficha-Acero.png) documentan el diseño anterior a la paleta pastel.
 
 ## Créditos
+
+El [paquete de Babaal](./assets/babaal.js) incorpora la ilustración de la invocación y los gráficos de burbuja e iniciativa de `@eternaltwin/dinorpg_animations` 1.0.10. El visor aplica la paleta blanca solo a las burbujas de Babaal.
 
 Diseño basado en las referencias aportadas de Cargou. Los fondos, las barras, los retratos y los fotogramas de comparación de [assets/recursos.js](./assets/recursos.js) proceden de los recursos locales de DinoLegado y de `@eternaltwin/dinorpg_animations` 1.0.10 de Eternal Twin. Se adaptaron las paletas y la escala para esta demostración. Consulta los [créditos del proyecto](../../NOTICE.md) y la [licencia de los recursos de referencia](./assets/Licencia-dinorpg-animations.txt).

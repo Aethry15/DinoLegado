@@ -34,6 +34,7 @@ window.CargouMotion = (() => {
 		return 4 * k * (1 - k);
 	}
 	function length(key) {
+		if (key === 'babaal') return Babaal.duration;
 		if (key === 'serie') return frames / fps;
 		return (clips.find(c => c.key === key)?.count ?? 128) / fps;
 	}

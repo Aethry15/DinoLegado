@@ -34,7 +34,9 @@ window.Batalla = (async () => {
 		const art = await img(
 			'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cargou({ shell, body: foot, variant: i }))
 		);
-		return cropPortrait(art);
+		const head = cropPortrait(art);
+		head.full = art;
+		return head;
 	}
 	const portrait = await Promise.all(Cargou.variants.map((_, i) => makePortrait(i)));
 	const model = layer(150, 128),
@@ -310,6 +312,20 @@ window.Batalla = (async () => {
 			[166, 211]
 		];
 		const action = CargouMotion.sample(mode, t, s, hp);
+		const invocation =
+			mode === 'babaal'
+				? Babaal.sample(
+						t,
+						points.map((_, id) => ({
+							id,
+							attacker: id === 5 || id < 2,
+							hp,
+							items: [],
+							time: 0
+						})),
+						5
+					)
+				: null;
 		const duel = mode === 'duelo',
 			at = duel ? time : 0;
 		const wind = pulse(at, 0.64, 0.92, 0.98, 1.18),
@@ -325,7 +341,7 @@ window.Batalla = (async () => {
 		const bx = 318 - (152 - 22.9 * s) * lunge + back * 6 * s + 3 * pulse(at, 3.31, 3.6, 3.66, 3.85);
 		points[5][0] = action?.x ?? ax;
 		points[3][0] = action?.enemy ?? bx;
-		const pose = action?.pose ?? { time, run: walk, wind, thrust, hit: hurt, shelter };
+		const pose = invocation?.pose ?? action?.pose ?? { time, run: walk, wind, thrust, hit: hurt, shelter };
 		const rush = action?.rush ?? (at < 1.54 ? walk : -walk);
 		const enemyRush = action?.enemyRush ?? -pulse(at, 3.65, 3.72, 3.98, 4.06) + pulse(at, 4.19, 4.3, 4.8, 4.9);
 		const grid = mode === 'grupo';
@@ -336,6 +352,7 @@ window.Batalla = (async () => {
 		}
 		trail(g, ...points[5], s, rush, time);
 		trail(g, ...points[3], s, enemyRush, time);
+		if (invocation) Babaal.aura(g, invocation.frame, points[5], s);
 		for (const i of [0, 2, 3, 5, 1, 4]) {
 			const [x, y] = points[i];
 			if (i === 5) sprite(g, id, x, y - (action?.height ?? s * Math.sin(hurt * Math.PI) * 2), s, pose);
@@ -349,6 +366,11 @@ window.Batalla = (async () => {
 				const hop = i === 3 ? (action?.hop ?? back * 3 * s) : 0;
 				g.drawImage(f, x + dx * k, y + dy * k - hop, f.width * k, f.height * k);
 			}
+		}
+		if (invocation) {
+			Babaal.draw(g, invocation, points, portrait[id].full, s);
+			hud(g, id, 0, 0);
+			return invocation;
 		}
 		if (action) {
 			effects(g, action, s);

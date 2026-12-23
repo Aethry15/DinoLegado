@@ -342,6 +342,14 @@
 				font-size: 14px;
 				padding: 6px 9px;
 			}
+			#summon {
+				margin-top: 12px;
+				padding: 9px 12px;
+				background: #281615;
+				border-left: 3px solid #cfefff;
+				color: #ffe1a1;
+				line-height: 1.4;
+			}
 			@media (max-width: 560px) {
 				.bar select {
 					width: 100%;
@@ -368,7 +376,8 @@
 			<nav class="enlaces" aria-label="Ficha y láminas">
 				<a id="toSheet" href="./ficha/index.html">Ficha y colores</a
 				><a href="./combate/Variantes.png">13 variantes pastel</a
-				><a href="./laminas/Cargou-modular.png">Boceto de piezas</a>
+				><a href="./laminas/Cargou-modular.png">Boceto de piezas</a
+				><a href="./combate/Babaal.mp4">Ver a Babaal en MP4</a>
 			</nav>
 			<div class="stage">
 				<section>
@@ -379,6 +388,7 @@
 						<div class="seg"><button class="gold" id="play">Pausar</button><button id="reset">Reiniciar</button></div>
 						<select id="mode" aria-label="Acción">
 							<option value="serie">Secuencia completa</option>
+							<option value="babaal">Invocación · Babaal</option>
 							<option value="duelo">Ataque y defensa</option>
 							<option value="reposo">En guardia</option>
 							<option value="grupo">Tres Cargou</option>
@@ -406,6 +416,7 @@
 							<option value="1.5">1,5 ×</option>
 						</select>
 					</div>
+					<p id="summon" role="status" hidden></p>
 					<div class="colors">
 						<label>Concha<select id="shell"></select></label>
 						<label>Cuerpo pastel<select id="body"></select></label>
@@ -444,6 +455,8 @@
 		<script src="./ficha/modelo.js"></script>
 		<script src="./cargou.js"></script>
 		<script src="./movimientos.js"></script>
+		<script src="./assets/babaal.js"></script>
+		<script src="./babaal.js"></script>
 		<script src="./escena.js"></script>
 		<script>
 			window.ready = (async () => {
@@ -457,7 +470,16 @@
 					$('mode').add(new Option(clip.label, clip.key), $('mode').querySelector('[value=duelo]'));
 				const duration = () => CargouMotion.length(state.mode);
 				const paint = () => {
-					a.scene(map, state);
+					const invocation = a.scene(map, state);
+					const summon = $('summon');
+					summon.hidden = !invocation;
+					if (invocation) {
+						const count = invocation.steps[0]?.fids.length;
+						const message = count
+							? 'Babaal · −' + Babaal.penalty + ' de iniciativa a cada uno de los ' + count + ' rivales.'
+							: 'Babaal reducirá en ' + Babaal.penalty + ' puntos la iniciativa de cada enemigo.';
+						if (summon.textContent !== message) summon.textContent = message;
+					}
 					$('seek').max = duration();
 					$('seek').value = state.t;
 					$('clock').value = state.t.toFixed(2) + ' / ' + duration().toFixed(2) + ' s';
@@ -584,7 +606,7 @@
 					if (running && ts - last >= 24) {
 						if (last) state.t += Math.min(0.1, (ts - last) / 1000) * Number($('speed').value);
 						if (state.t >= duration()) {
-							if (state.mode === 'serie' || state.mode === 'muerte') {
+							if (state.mode === 'serie' || state.mode === 'muerte' || state.mode === 'babaal') {
 								state.t = duration();
 								play(false);
 							} else state.t %= duration();
@@ -594,6 +616,7 @@
 					}
 					requestAnimationFrame(loop);
 				}
+				await Babaal.ready;
 				await change(readVariant());
 				play(running);
 				requestAnimationFrame(loop);

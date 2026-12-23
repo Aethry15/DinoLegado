@@ -60,6 +60,91 @@ async function animate(page, mode, name) {
 	}
 }
 
+async function checkBabaal(page) {
+	const fighters = [
+		{ id: 11, attacker: true },
+		{ id: 12, attacker: true },
+		{ id: 21, attacker: false },
+		{ id: 22, attacker: false, items: [{ itemId: 48 }] },
+		{ id: 23, attacker: false, hp: 0 },
+		{ id: 24, attacker: false, escaped: true },
+		{ id: 25, attacker: false, clanShieldOf: 21 }
+	].map(f => ({ hp: 120, energy: 70, items: [], status: ['poison'], time: 15, ...f }));
+	const [before, hit, replay, reversed, none, original] = await page.evaluate(team => {
+		const at = t => Babaal.sample(t, team, 11);
+		return [at(222 / 40), at(223 / 40), at(8), Babaal.resolve(team, 21), Babaal.resolve(team.slice(0, 2), 11), team];
+	}, fighters);
+	assert.deepEqual(original, fighters);
+	assert.deepEqual(before.fighters, fighters);
+	assert.deepEqual(before.steps, []);
+	const notify = fids => [{ action: 'notify', notification: 'InitDown', fids }];
+	for (const result of [hit, replay]) {
+		assert.deepEqual(result.steps, notify([21, 22]));
+		assert.deepEqual(
+			result.fighters,
+			fighters.map(f => ({
+				...f,
+				time: f.time + (f.id === 21 ? 100 : f.id === 22 ? 50 : 0)
+			}))
+		);
+	}
+	assert.deepEqual(reversed.steps, notify([11, 12]));
+	assert.deepEqual(
+		reversed.fighters,
+		fighters.map(f => ({ ...f, time: f.time + (f.attacker ? 100 : 0) }))
+	);
+	assert.deepEqual(none, { fighters: fighters.slice(0, 2), steps: [] });
+
+	await page.selectOption('#mode', 'babaal');
+	assert.equal(await page.locator('#seek').getAttribute('max'), '8');
+	const seek = t =>
+		page.locator('#seek').evaluate((slider, time) => {
+			slider.value = time;
+			slider.dispatchEvent(new Event('input'));
+		}, t);
+	await seek(6.1);
+	assert.match(await page.locator('#summon').innerText(), /−10 .*3 rivales/);
+	await seek(4.95);
+	assert.match(await page.locator('#summon').innerText(), /reducirá en 10/);
+	await page.setViewportSize({ width: 390, height: 844 });
+	assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Babaal en móvil');
+	await page.setViewportSize({ width: 1120, height: 844 });
+	await page.evaluate(async () => {
+		const { scene, layer } = await Batalla;
+		const canvas = layer(488, 300);
+		// Comprobar la textura dibujada durante la aparición, sin alterar el agua del juego.
+		const ctx = canvas.getContext('2d');
+		const images = new Set();
+		const draw = ctx.drawImage;
+		ctx.drawImage = function (image, ...args) {
+			images.add(image.src);
+			draw.call(this, image, ...args);
+		};
+		Babaal.draw(ctx, { frame: 190, steps: [] });
+		delete ctx.drawImage;
+		const bubble = decodeURIComponent([...images].find(src => src.startsWith('data:image/svg+xml')) ?? '');
+		if (!images.has(babaalAssets.body) || !bubble.includes('#f4f8fc') || bubble.includes('#5bcdff'))
+			throw Error('Faltan Babaal o sus burbujas blancas');
+		if (!babaalAssets.bubble.includes('#5bcdff')) throw Error('Se modificó la burbuja de agua original');
+		for (const land of [0, 1]) {
+			for (const id of Cargou.variants.keys()) {
+				const render = t => scene(canvas, { id, land, mode: 'babaal', t, hp: id % 2 ? 100 : 250 });
+				const frames = new Set();
+				for (const t of [1.8, 2.55, 4.95, 5.5, 6.1, 8]) {
+					const result = render(t);
+					const ids = result.steps[0]?.fids.join(',') ?? '';
+					if (ids !== (t >= 6.1 ? '2,3,4' : '')) throw Error('Objetivos incorrectos en Babaal');
+					frames.add(canvas.toDataURL());
+				}
+				if (frames.size !== 6) throw Error('Fase ausente en la invocación de la variante ' + id);
+			}
+		}
+	});
+	await page.selectOption('#mode', 'serie');
+	assert(await page.locator('#summon').isHidden());
+	console.log('Babaal OK · 10 de iniciativa, solo rivales activos · 13 variantes en dos escenarios');
+}
+
 async function main() {
 	const browser = await chromium.launch({ channel: process.env.CARGOU_BROWSER || undefined });
 	try {
@@ -367,6 +452,7 @@ async function main() {
 			return frames.size;
 		});
 		assert.equal(modes, 6);
+		await checkBabaal(page);
 		const frames = await page.evaluate(() => {
 			const src = () => document.querySelector('#map').toDataURL();
 			const first = src();
