@@ -1,4 +1,5 @@
 import { DinozRace } from '@dinorpg/core/models/dinoz/dinozRace.js';
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 
 import { Prisma } from '../../../../prisma/index.js';
@@ -15,6 +16,7 @@ export const initializeDinoz = (
 	return {
 		name: '?',
 		raceId: race.raceId,
+		...(race.isDemon ? { status: { create: { statusId: DinozStatusId.DEMON } } } : {}),
 		level: 1,
 		placeId: PlaceEnum.DINOVILLE,
 		display: display,

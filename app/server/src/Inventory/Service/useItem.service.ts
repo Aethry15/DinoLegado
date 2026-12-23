@@ -33,7 +33,6 @@ import {
 } from '../../../../prisma/index.js';
 import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import gameConfig from '../../config/game.config.js';
-import { addMultipleSkillToDinoz } from '../../Dinoz/Controller/addMultipleSkill.controller.js';
 import { addSkillToDinoz } from '../../Dinoz/Controller/addSkillToDinoz.controller.js';
 import { createDinoz } from '../../Dinoz/Controller/createDinoz.controller.js';
 import { removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
@@ -370,18 +369,17 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 	const born = initializeDinoz(raceList[race], authed.id, clanEggLook(rank, randomDisplay));
 	// A rank egg's Dinoz is born with its extra life already in its maximum life.
 	const lifeBonus = clanEggLifeBonus(rank);
-	const dinozCreated = await createDinoz({
-		...born,
-		...(rank ? { clanEggRank: rank, life: born.life + lifeBonus, maxLife: born.maxLife + lifeBonus } : {})
-	});
 	const skillsToAdd: SkillDetails[] = Object.values(skillList).filter(
 		skill => skill.raceId?.some(raceId => raceId === raceList[race].raceId) && skill.isBaseSkill
 	);
 	// A demon of rank S, SS or SSS also keeps the innate skills of its ordinary race.
 	const baseRaceSkills = clanEggBaseRaceSkills(rank, race);
-	await addMultipleSkillToDinoz(dinozCreated.id, [
-		...new Set([...skillsToAdd.map(skill => skill.id), ...baseRaceSkills])
-	]);
+	const skillIds = new Set([...skillsToAdd.map(skill => skill.id), ...baseRaceSkills]);
+	const dinozCreated = await createDinoz({
+		...born,
+		...(rank ? { clanEggRank: rank, life: born.life + lifeBonus, maxLife: born.maxLife + lifeBonus } : {}),
+		skills: { create: Array.from(skillIds, skillId => ({ skillId })) }
+	});
 	await updateDinozCount(authed.id, 1);
 	await updatePoints(authed.id, 1);
 	const newDinoz: UserForDinozFiche = {
@@ -393,8 +391,6 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 		dinoz: [
 			{
 				...dinozCreated,
-				status: [],
-				skills: [],
 				missions: [],
 				items: [],
 				followers: []

@@ -1,4 +1,4 @@
-import { CLAN_EGG_DEMON_RANKS, clanEggBaseRaceSkills, clanEggLifeBonus } from '@dinorpg/core/models/clan/clanEgg.js';
+import { clanEggLifeBonus, demonBaseRaceSkills } from '@dinorpg/core/models/clan/clanEgg.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
@@ -128,14 +128,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	const egg = await tx.dinoz.findUnique({ where: { id: dinoz.id }, select: { clanEggRank: true } });
 	await updateDinoz(
 		dinoz.id,
-		reincarnateDinoz(
-			race,
-			dinoz.display,
-			keepSeed,
-			dinoz.seed,
-			clanEggLifeBonus(egg?.clanEggRank),
-			CLAN_EGG_DEMON_RANKS.some(rank => rank === egg?.clanEggRank) && race.isDemon
-		),
+		reincarnateDinoz(race, dinoz.display, keepSeed, dinoz.seed, clanEggLifeBonus(egg?.clanEggRank)),
 		tx
 	);
 	/*
@@ -144,11 +137,11 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	 * les compétences natives de race.
 	 */
 	await removeAllSkillFromDinoz(dinoz.id, tx);
-	// A demon of rank S, SS or SSS gets back the innate skills of its ordinary race as well.
-	for (const skill of [...(race.skillId ?? []), ...clanEggBaseRaceSkills(egg?.clanEggRank, race.raceId)]) {
+	for (const skill of [...(race.skillId ?? []), ...demonBaseRaceSkills(race.raceId)]) {
 		await addSkillToDinoz(dinoz.id, skill, true, tx);
 	}
 	await removeAllStatusFromDinoz(dinoz.id, tx);
+	if (race.isDemon) await addStatusToDinoz(dinozId, DinozStatusId.DEMON, tx);
 	await removeAllMissionsFromDinoz(dinoz.id, tx);
 	await removeAllUnlockableSkillsFromDinoz(dinoz.id, tx);
 	await updatePoints(authed.id, -dinoz.level, tx);

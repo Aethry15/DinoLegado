@@ -10,7 +10,11 @@ export async function createDinoz(dinoz: Prisma.DinozCreateInput) {
 	const userId = dinoz.user?.connect?.id;
 	if (!userId) throw new ExpectedError('Missing user id');
 	const newDinoz = await prisma.dinoz.create({
-		data: dinoz
+		data: dinoz,
+		include: {
+			status: { select: { statusId: true } },
+			skills: { select: { skillId: true, state: true } }
+		}
 	});
 	// Stat player
 	await incrementUserStat(StatTracking.GET_DINOZ, userId, 1);

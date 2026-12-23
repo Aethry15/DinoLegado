@@ -90,6 +90,11 @@ const DEMON_BASE_RACE: Partial<Record<RaceEnum, RaceEnum>> = {
  */
 export function clanEggBaseRaceSkills(rank: unknown, raceId: RaceEnum): Skill[] {
 	if (!isClanEggRank(rank) || !CLAN_EGG_DEMON_RANKS.includes(rank)) return [];
+	return demonBaseRaceSkills(raceId);
+}
+
+/** Reincarnation also restores the ordinary innate skills of demons obtained outside ranked eggs. */
+export function demonBaseRaceSkills(raceId: RaceEnum): Skill[] {
 	const base = DEMON_BASE_RACE[raceId];
 	if (base === undefined) return [];
 	const own = raceList[raceId].skillId ?? [];

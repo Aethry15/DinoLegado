@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+
+import { clanEggRaces } from '@dinorpg/core/models/clan/clanEgg.js';
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -5,12 +8,13 @@ import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import type { FastifyInstance } from 'fastify';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ACCESS_TOKEN_COOKIE } from '../../src/config/cookie.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { createAccountSessionTx } from '../../src/User/Service/accountSession.service.js';
+import { initializeDinoz } from '../../src/utils/dinoz/initializeDinoz.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
@@ -95,6 +99,174 @@ async function getInventoryQuantity(userId: string): Promise<number> {
 }
 
 describe('Dinoz reincarnation', () => {
+	it.each([
+		[RaceEnum.WINKS_DEMON, false, [Skill.DUR_A_CUIRE, Skill.COQUE]],
+		[RaceEnum.PIGMOU_DEMON, true, [Skill.CHARGE_PIGMOU, Skill.CHARGE_CORNUE]],
+		[RaceEnum.KABUKI_DEMON, false, [Skill.INSAISISSABLE, Skill.ORIGINE_CAUSHEMESHENNE]],
+		[RaceEnum.MOUEFFE_DEMON, false, [Skill.FORCE_DE_LUMIERE]],
+		[RaceEnum.PLANAILLE_DEMON, false, [Skill.FORCE_DES_TENEBRES]],
+		[RaceEnum.GORILLOZ_DEMON, false, [Skill.GROS_COSTAUD]],
+		[RaceEnum.WANWAN_DEMON, false, [Skill.FRENESIE_COLLECTIVE]]
+	] as const)('restores unranked demon race %i, keepSeed=%s', async (raceId, keepSeed, innate) => {
+		const user = await createTestUser({ withTutorial: false });
+		await prepareRanking(user.id, 40);
+		const race = raceList[raceId];
+		const display = race.swfLetter + '12345678901000';
+		const { id, status } = await prisma.dinoz.create({
+			data: {
+				...initializeDinoz(race, user.id, display),
+				level: 40,
+				skills: { create: [...innate, Skill.REINCARNATION, Skill.FOCUS].map(skillId => ({ skillId })) }
+			},
+			include: { status: { select: { statusId: true } } }
+		});
+		expect(status).toEqual([{ statusId: DinozStatusId.DEMON }]);
+		const response = await server.inject({
+			method: 'PUT',
+			url: `/api/dinoz/reincarnate/${id}`,
+			headers: { cookie: await createPlayerSessionCookie(user.id) },
+			payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
+		});
+		expect(response.statusCode).toBe(200);
+		const dino = await prisma.dinoz.findUniqueOrThrow({ where: { id }, include: { skills: true, status: true } });
+		expect(dino.skills.map(s => s.skillId).sort()).toEqual([...innate].sort());
+		expect(dino.skills.every(s => s.state)).toBe(true);
+		const marker = keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION;
+		expect(dino.status.map(s => s.statusId).sort()).toEqual([DinozStatusId.DEMON, marker].sort());
+		expect(dino).toMatchObject({ raceId, display, level: 1, clanEggRank: null, maxLife: 100 });
+		expect(dino.nbrUpFire + dino.nbrUpWood + dino.nbrUpWater + dino.nbrUpLightning + dino.nbrUpAir).toBe(
+			race.nbrFire + race.nbrWood + race.nbrWater + race.nbrLightning + race.nbrAir + 5
+		);
+	});
+
+	it.each([
+		['S', Item.CLAN_EGG_S, RaceEnum.WINKS_DEMON],
+		['SS', Item.CLAN_EGG_SS, RaceEnum.WINKS_DEMON],
+		['SSS', Item.CLAN_EGG_SSS, RaceEnum.WINKS_DEMON],
+		['S', Item.CLAN_EGG_S, RaceEnum.PIGMOU_DEMON],
+		['SS', Item.CLAN_EGG_SS, RaceEnum.PIGMOU_DEMON],
+		['SSS', Item.CLAN_EGG_SSS, RaceEnum.PIGMOU_DEMON]
+	] as const)(
+		'keeps both Void skills and the demon status from %s egg %i through reincarnation (race %i)',
+		async (rank, itemId, raceId) => {
+			const user = await createTestUser({ withTutorial: false });
+			const owner = await createTestDinoz({ userId: user.id });
+			await prisma.userItems.create({ data: { userId: user.id, itemId, quantity: 1 } });
+			const cookie = await createPlayerSessionCookie(user.id);
+			const races = clanEggRaces(rank);
+			const roll = vi.spyOn(Math, 'random').mockReturnValue((races.indexOf(raceId) + 0.5) / races.length);
+			const response = await server.inject({
+				method: 'GET',
+				url: `/api/inventory/${owner.id}/${itemId}`,
+				headers: { cookie }
+			});
+			roll.mockRestore();
+			expect(response.statusCode).toBe(200);
+			const { createdDinoz } = response.json();
+			const id = createdDinoz.id;
+			const readDino = () => prisma.dinoz.findUniqueOrThrow({ where: { id }, include: { status: true, skills: true } });
+			const born = await readDino();
+			const innate =
+				raceId === RaceEnum.WINKS_DEMON ? [Skill.COQUE, Skill.DUR_A_CUIRE] : [Skill.CHARGE_CORNUE, Skill.CHARGE_PIGMOU];
+			expect(born).toMatchObject({ raceId, clanEggRank: rank, maxLife: 150 });
+			expect(born.status.map(s => s.statusId)).toEqual([DinozStatusId.DEMON]);
+			expect(createdDinoz.status).toEqual([{ statusId: DinozStatusId.DEMON }]);
+			expect(born.skills.map(s => s.skillId).sort()).toEqual(innate);
+			expect(createdDinoz.skills.map((s: { skillId: number }) => s.skillId).sort()).toEqual(innate);
+			await prisma.dinoz.update({ where: { id }, data: { level: 40 } });
+			await prepareRanking(user.id, 40);
+			await addReincarnationSkill(id);
+			const keepSeed = rank === 'SS';
+			const result = await server.inject({
+				method: 'PUT',
+				url: `/api/dinoz/reincarnate/${id}`,
+				headers: { cookie },
+				payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
+			});
+			expect(result.statusCode).toBe(200);
+			const reborn = await readDino();
+			expect(reborn).toMatchObject({ raceId, clanEggRank: rank, level: 1, maxLife: 150, display: born.display });
+			expect(reborn.skills.map(s => s.skillId).sort()).toEqual(innate);
+			const marker = keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION;
+			expect(reborn.status.map(s => s.statusId).sort()).toEqual([DinozStatusId.DEMON, marker].sort());
+		}
+	);
+
+	it('repairs old demons once without changing progression, ordinary races or disabled skills', async () => {
+		const user = await createTestUser({ withTutorial: false });
+		const userId = user.id;
+		const winks = await createTestDinoz({
+			userId,
+			raceId: RaceEnum.WINKS_DEMON,
+			display: '2912345678901000',
+			level: 29,
+			experience: 43
+		});
+		const pigmou = await createTestDinoz({ userId, raceId: RaceEnum.PIGMOU_DEMON, display: '1012345678901000' });
+		const egg = await createTestDinoz({ userId, raceId: RaceEnum.WINKS_DEMON, display: '2A12345678901G00' });
+		const normal = await createTestDinoz({ userId, raceId: RaceEnum.WINKS });
+		await prisma.dinoz.update({ where: { id: egg.id }, data: { clanEggRank: 'SSS' } });
+		await prisma.dinozStatus.createMany({
+			data: [
+				{ dinozId: winks.id, statusId: DinozStatusId.REINCARNATION },
+				{ dinozId: pigmou.id, statusId: DinozStatusId.SPECIAL_REINCARNATION },
+				{ dinozId: egg.id, statusId: DinozStatusId.DEMON },
+				{ dinozId: normal.id, statusId: DinozStatusId.REINCARNATION }
+			]
+		});
+		await prisma.dinozSkills.createMany({
+			data: [
+				{ dinozId: winks.id, skillId: Skill.DUR_A_CUIRE },
+				{ dinozId: winks.id, skillId: Skill.FOCUS },
+				{ dinozId: pigmou.id, skillId: Skill.CHARGE_PIGMOU, state: false },
+				{ dinozId: egg.id, skillId: Skill.COQUE }
+			]
+		});
+		const migration = readFileSync(
+			new URL('../../prisma/migrations/20261223160000_demon_reincarnation/migration.sql', import.meta.url),
+			'utf8'
+		);
+		const read = (id: number) =>
+			prisma.dinoz.findUniqueOrThrow({
+				where: { id },
+				include: { status: { orderBy: { id: 'asc' } }, skills: { orderBy: { id: 'asc' } } }
+			});
+		const before = await read(normal.id);
+		const snapshot = () => Promise.all([winks.id, pigmou.id, egg.id, normal.id].map(read));
+		await prisma.$executeRawUnsafe(migration);
+		const first = await snapshot();
+		expect(first[0]).toMatchObject({ ...winks, display: '2A12345678901000' });
+		expect(first[0].skills.map(s => s.skillId).sort()).toEqual([Skill.DUR_A_CUIRE, Skill.COQUE, Skill.FOCUS].sort());
+		expect(first[1]).toMatchObject({ ...pigmou, display: '1A12345678901000' });
+		expect(first[1].skills).toMatchObject([
+			{ skillId: Skill.CHARGE_PIGMOU, state: false },
+			{ skillId: Skill.CHARGE_CORNUE, state: true }
+		]);
+		expect(first[2].display).toBe(egg.display);
+		expect(first[2].skills.map(s => s.skillId).sort()).toEqual([Skill.COQUE, Skill.DUR_A_CUIRE]);
+		for (const dino of first.slice(0, 3))
+			expect(dino.status.filter(s => s.statusId === DinozStatusId.DEMON)).toHaveLength(1);
+		expect(first[3]).toEqual(before);
+		await prisma.$executeRawUnsafe(migration);
+		expect(await snapshot()).toEqual(first);
+	});
+
+	it('does not turn an ordinary hatchling into a demon', async () => {
+		const user = await createTestUser({ withTutorial: false });
+		const owner = await createTestDinoz({ userId: user.id });
+		await prisma.userItems.create({ data: { userId: user.id, itemId: Item.CLAN_EGG_F, quantity: 1 } });
+		const cookie = await createPlayerSessionCookie(user.id);
+		const roll = vi.spyOn(Math, 'random').mockReturnValue(0);
+		const response = await server.inject({
+			method: 'GET',
+			url: `/api/inventory/${owner.id}/${Item.CLAN_EGG_F}`,
+			headers: { cookie }
+		});
+		roll.mockRestore();
+		expect(response.statusCode).toBe(200);
+		expect(response.json().createdDinoz).toMatchObject({ clanEggRank: 'F', status: [], skills: [] });
+	});
+
 	it('fully resets an eligible Dinoz and cleans progression state', async () => {
 		const user = await createTestUser({
 			name: 'ReincarnationOwner',
