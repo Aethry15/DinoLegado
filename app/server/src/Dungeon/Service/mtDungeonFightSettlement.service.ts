@@ -21,6 +21,7 @@ import {
 	isMonislDungeon
 } from '../mtDungeonSuspension.js';
 import { mtDungeonRunData, readMtDungeonRunSession } from '../Repository/prismaMtDungeonRun.repository.js';
+import { recordIslandVictory } from './monislSharedVictories.service.js';
 import { detachDeadMtDungeonFollowers, mtDungeonLeaderIsDead } from './mtDungeonCasualties.service.js';
 import { isWipedMtDungeonParty } from './mtDungeonDefeat.service.js';
 import { findArchivedMtDungeonFight } from './mtDungeonFightRecovery.service.js';
@@ -194,6 +195,9 @@ async function settleAttempt(
 		privateFightSeed: true
 	});
 	const settled = settleMtDungeonInteraction(config, session, reward.result);
+	if (reward.result && !isDemyomEncounter && session.pending?.flag != null) {
+		await recordIslandVictory(tx, identity.userId, session.mapId, session.pending.flag);
+	}
 	const result: FightResult = {
 		...reward,
 		dungeonReturn: { leaderDinozId: identity.leaderDinozId, mapId: session.mapId }

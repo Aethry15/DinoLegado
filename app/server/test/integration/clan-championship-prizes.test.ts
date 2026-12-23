@@ -52,13 +52,21 @@ it('pays each member the full placement bonus once at closing, including when tw
 			{ championshipId, round: 7, slot: 1, leftClanId: clans[0], rightClanId: clans[1], battleId: battle.id }
 		]
 	});
-	const balances = async () => {
-		const wallets = await prisma.userWallet.findMany({ where: { type: 'GOLD', userId: { in: players } } });
+	const balances = async (type: 'GOLD' | 'TREASURE_TICKET' = 'GOLD') => {
+		const wallets = await prisma.userWallet.findMany({ where: { type, userId: { in: players } } });
 		return players.map(id => wallets.find(w => w.userId === id)?.amount ?? 0);
 	};
+	const inventory = async () => {
+		const items = await prisma.userItems.findMany({ where: { itemId, userId: { in: players } } });
+		return players.map(id => items.find(item => item.userId === id)?.quantity ?? 0);
+	};
 	const before = await balances();
+	const ticketsBefore = await balances('TREASURE_TICKET');
+	const itemsBefore = await inventory();
 	await advanceClanChampionships();
 	expect(await balances()).toEqual(before);
+	expect(await balances('TREASURE_TICKET')).toEqual(ticketsBefore);
+	expect(await inventory()).toEqual(itemsBefore);
 	await prisma.clanBattle.update({
 		where: { id: battle.id },
 		data: { leftScore: 10, rightScore: 5, finishedAt: new Date() }
@@ -66,31 +74,40 @@ it('pays each member the full placement bonus once at closing, including when tw
 	await Promise.all([advanceClanChampionships(), advanceClanChampionships()]);
 	await advanceClanChampionships();
 
-	const gold = [400_000, 350_000, 300_000, 300_000, 200_000, 200_000, 200_000, 200_000, 0, 400_000];
+	const gold = [600_000, 500_000, 400_000, 400_000, 300_000, 300_000, 300_000, 300_000, 200_000, 600_000];
+	const tickets = [300, 250, 200, 200, 150, 150, 150, 150, 100, 300];
+	// The last champion already has the maximum number of Golden Napodinos.
+	const napodinos = [2, 2, 1, 1, 1, 1, 1, 1, 0, 0];
+	expect((await balances('TREASURE_TICKET')).map((amount, i) => amount - ticketsBefore[i])).toEqual(tickets);
+	expect((await inventory()).map((amount, i) => amount - itemsBefore[i])).toEqual(napodinos);
 	expect((await balances()).map((amount, i) => amount - before[i])).toEqual(gold);
 	const notices = await prisma.notification.findMany({ where: { type: NotificationType.CLAN_CHAMPIONSHIP_REWARD } });
 	expect(notices).toHaveLength(players.length);
 	for (const [i, userId] of players.entries()) {
 		const notice = notices.find(n => n.userId === userId);
-		const rewards = JSON.parse(String(notice?.content)) as { rewardType: string; value: number }[];
-		expect(rewards.filter(r => r.rewardType === 'gold').map(r => r.value)).toEqual(gold[i] ? [gold[i]] : []);
+		const rewards = JSON.parse(String(notice?.content)) as { rewardType: string; value: number; quantity: number }[];
+		expect(rewards.filter(r => r.rewardType === 'gold').map(r => r.value)).toEqual([gold[i]]);
+		expect(rewards.filter(r => r.rewardType === 'item')).toEqual(
+			napodinos[i] ? [{ rewardType: 'item', value: itemId, quantity: napodinos[i] }] : []
+		);
 		expect(rewards).toContainEqual(expect.objectContaining({ rewardType: 'epic', value: Reward.CH1X3A }));
 		expect(rewards).toContainEqual(
 			expect.objectContaining({
 				rewardType: 'treasureTicket',
-				value: [200, 200, 200, 200, 100, 100, 100, 100, 50, 200][i]
+				value: tickets[i],
+				quantity: tickets[i]
 			})
 		);
 	}
 	const logs = await prisma.gameLog.findMany({ where: { type: 'GoldWon', userId: { in: players } } });
-	expect(logs).toHaveLength(9);
+	expect(logs).toHaveLength(players.length);
 	expect(logs.find(log => log.userId === secondMember)?.metadata).toMatchObject({
 		source: 'clanChampionship',
 		championshipId,
 		clanId: clans[0],
 		placement: 'champion',
-		amount: 400_000,
+		amount: 600_000,
 		previousAmount: before[9],
-		newAmount: before[9] + 400_000
+		newAmount: before[9] + 600_000
 	});
 });

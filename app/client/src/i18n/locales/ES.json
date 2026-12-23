@@ -21,7 +21,7 @@
 		"occupied": "En este momento el Dino se encuentra en combate.",
 		"pageTitle": "DinoLegado [ Campeonato de Clanes ]",
 		"title": "Campeonato de Clanes",
-		"help": "El Campeonato de Clanes se juega cada dos meses: fase de grupos y fases finales entre los ocho mejores. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Desde las fases finales nadie puede entrar ni salir de los clanes inscritos; quien deja un clan antes cobra igual el premio de ese clan, salvo que entre a otro clan inscrito.",
+		"help": "El Campeonato de Clanes se juega cada dos meses. Los ocho mejores de la fase de grupos pasan a las eliminatorias. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Los clanes inscritos pueden recibir solicitudes y aceptar miembros hasta que empiece el primer combate de las eliminatorias. Una vez definidos los cruces, ya no puedes salir del clan. Si sales antes, conservas el premio de ese clan, salvo que entres en otro clan inscrito.",
 		"noBattles": "Este clan todavía no ha disputado ninguna batalla.",
 		"status": {
 			"scheduled": "Programada",
@@ -443,7 +443,7 @@
 			"map": "Mapa"
 		},
 		"chooseDinoz": {
-			"information": "Antes de poder controlar este Dino, tienes que darle un nombre.",
+			"information": "Elige un nombre de hasta 12 caracteres para tu Dino. Los espacios también cuentan.",
 			"nomDuDinoz": "Nombre del Dino:",
 			"pageName": "Elegir nombre"
 		},
@@ -1426,7 +1426,7 @@
 			"fallen": "Este Dino cayó en la batalla y no puede volver a entrar.",
 			"level": "En el campeonato solo pueden luchar Dinos de nivel {level} o menos.",
 			"noLevelUp": "Este Dino no puede subir de nivel mientras esté en el tablero del campeonato.",
-			"membershipLocked": "Durante las fases finales del Campeonato de Clanes nadie puede entrar, salir ni ser expulsado de un clan inscrito, ni se puede borrar.",
+			"membershipLocked": "Las solicitudes y las altas se cierran al empezar el primer combate de las eliminatorias. Desde que se definen los cruces hasta que termina el campeonato, no se puede salir de un clan inscrito, expulsar miembros ni disolverlo.",
 			"playerLimit": "Ya tienes el máximo de Dinos en el tablero.",
 			"clanLimit": "Tu clan ya tiene el máximo de Dinos en el tablero.",
 			"rankLimit": "Tu clan ya usó sus {max} Dinos de rango en esta batalla.",
@@ -1599,7 +1599,7 @@
 		"dinozCannotLvlUp": "El Dino no puede subir de nivel.",
 		"dead": "Tu Dino está muerto.",
 		"backpackFull": "Ya no tienes espacios de equipamiento libres en este Dino.",
-		"OnlyLettersAndNumbers": "¡Nombre incorrecto! Debes usar entre 3 y 32 caracteres, que pueden ser números o letras.",
+		"OnlyLettersAndNumbers": "Usa de 1 a 12 caracteres para el nombre del Dino. Se admiten letras, números, guiones, apóstrofos y espacios simples entre palabras.",
 		"tooManyActiveDinoz": "Ya tienes demasiados Dinos activos.",
 		"notEnoughIngredients": "No tienes suficientes ingredientes.",
 		"itemNotFound": "No se encuentra este objeto.",

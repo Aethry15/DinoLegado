@@ -5,7 +5,7 @@
 				<h3>Profil</h3>
 				<div class="field">
 					<label for="name">Nom :</label>
-					<DZInput id="name" v-model="form.name" type="text" />
+					<DZInput id="name" v-model="form.name" type="text" :maxlength="DINOZ_NAME_MAX_LENGTH" />
 				</div>
 				<div class="field">
 					<label for="display">Display :</label>
@@ -23,6 +23,7 @@ import { reactive, watch } from 'vue';
 
 import type { AdminDinozDetails } from '@dinorpg/core/models/admin/adminDinoz.js';
 import type { UpdateAdminDinozProfilePayload } from '@dinorpg/core/models/admin/adminDinozPayloads.js';
+import { DINOZ_NAME_MAX_LENGTH } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 
 import DZButton from '../../utils/DZButton.vue';
 import DZCheckbox from '../../utils/DZCheckbox.vue';

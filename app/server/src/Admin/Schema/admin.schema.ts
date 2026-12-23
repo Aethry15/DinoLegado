@@ -1,3 +1,4 @@
+import { DINOZ_NAME_MAX_LENGTH } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { ScenarioKey, scenarioList } from '@dinorpg/core/models/scenarios/scenarioList.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import { z } from 'zod';
@@ -119,7 +120,7 @@ export const adminDinozQuerySchema = z.object({
 });
 
 export const updateAdminDinozBodySchema = z.object({
-	name: z.string().trim().min(1).max(32).optional(),
+	name: z.string().trim().min(1).max(DINOZ_NAME_MAX_LENGTH).optional(),
 	canRename: z.boolean().optional(),
 	raceId: z.number().int().positive().optional(),
 	display: z.string().trim().min(1).optional(),

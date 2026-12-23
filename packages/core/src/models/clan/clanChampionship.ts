@@ -307,11 +307,11 @@ export type ClanChampionshipPlacement = 'champion' | 'runnerUp' | 'semi' | 'fina
 export const CLAN_CHAMPIONSHIP_PRIZES: Readonly<
 	Record<ClanChampionshipPlacement, { gold: number; goldenNapodinos: number; treasureTickets: number }>
 > = {
-	champion: { gold: 400_000, goldenNapodinos: 4, treasureTickets: 200 },
-	runnerUp: { gold: 350_000, goldenNapodinos: 3, treasureTickets: 200 },
-	semi: { gold: 300_000, goldenNapodinos: 2, treasureTickets: 200 },
-	finals: { gold: 200_000, goldenNapodinos: 2, treasureTickets: 100 },
-	groups: { gold: 0, goldenNapodinos: 1, treasureTickets: 50 }
+	champion: { gold: 600_000, goldenNapodinos: 2, treasureTickets: 300 },
+	runnerUp: { gold: 500_000, goldenNapodinos: 2, treasureTickets: 250 },
+	semi: { gold: 400_000, goldenNapodinos: 1, treasureTickets: 200 },
+	finals: { gold: 300_000, goldenNapodinos: 1, treasureTickets: 150 },
+	groups: { gold: 200_000, goldenNapodinos: 0, treasureTickets: 100 }
 };
 
 /** First edition only: every eligible player earns the box plus at most one placement award. */
@@ -394,8 +394,8 @@ export interface ClanMembershipEvent {
 /**
  * The clan whose prize each player gets: the last registered clan they belonged to from the start of
  * the championship on. A player who leaves keeps the prize of the clan they left, unless they then join
- * another registered clan, whose prize they get instead. Nobody changes clan during the final phases,
- * so the answer does not move after they begin. `currentMembers` covers the members the history misses.
+ * another registered clan, whose prize they get instead. Recruitment closes at the first knockout
+ * battle. `currentMembers` covers the members the history misses.
  */
 export function clanChampionshipPrizeClans(
 	registered: readonly number[],

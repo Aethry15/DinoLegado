@@ -257,9 +257,12 @@ describe('clanChampionshipPlacements', () => {
 		expect(placements.get(9)).toBe('groups');
 		expect(placements.get(10)).toBe('groups');
 		const podiumOrder = [3, 1, 5, 7, 2, 4, 6, 8, 9, 10];
-		expect(podiumOrder.map(id => CLAN_CHAMPIONSHIP_PRIZES[placements.get(id)!].gold)).toEqual([
-			400_000, 350_000, 300_000, 300_000, 200_000, 200_000, 200_000, 200_000, 0, 0
+		const prizes = podiumOrder.map(id => CLAN_CHAMPIONSHIP_PRIZES[placements.get(id)!]);
+		expect(prizes.map(prize => prize.gold)).toEqual([
+			600_000, 500_000, 400_000, 400_000, 300_000, 300_000, 300_000, 300_000, 200_000, 200_000
 		]);
+		expect(prizes.map(prize => prize.goldenNapodinos)).toEqual([2, 2, 1, 1, 1, 1, 1, 1, 0, 0]);
+		expect(prizes.map(prize => prize.treasureTickets)).toEqual([300, 250, 200, 200, 150, 150, 150, 150, 100, 100]);
 	});
 
 	it('counts a free pass of the final phases as reaching them', () => {

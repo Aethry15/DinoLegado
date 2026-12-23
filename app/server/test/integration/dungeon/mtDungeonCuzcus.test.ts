@@ -36,7 +36,7 @@ import { MONSTER_FIGHT_RULES } from '../../../src/utils/fight/fight.mapper.js';
 import generateFight from '../../../src/utils/fight/generateFight.js';
 import getFighters from '../../../src/utils/fight/getFighters.js';
 import { createXorShift32, hashStringToInt } from '../../../src/utils/prng.js';
-import { createAuthCookie } from '../../helpers/auth.js';
+import { createFixturePlayerSession } from '../../helpers/player-session.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz, type CreateTestDinozOptions } from '../../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../../helpers/factories/user.factory.js';
@@ -131,11 +131,11 @@ async function fixture(powerful = true, overrides?: ActorOverrides) {
 
 type Fixture = Awaited<ReturnType<typeof fixture>>;
 
-function post(f: Fixture, suffix: string, payload: InjectOptions['payload'], user = f.user) {
+async function post(f: Fixture, suffix: string, payload: InjectOptions['payload'], user = f.user) {
 	return server.inject({
 		method: 'POST',
 		url: '/api/dungeon/mt/' + f.leader.id + suffix,
-		headers: { cookie: createAuthCookie(server, user) },
+		headers: { cookie: await createFixturePlayerSession(user.id) },
 		payload
 	});
 }
@@ -269,11 +269,11 @@ function creditQuetzaco(f: Actor, finalMapId = 'mquetz_0') {
 	});
 }
 
-function start(f: Actor, user = f.user) {
+async function start(f: Actor, user = f.user) {
 	return server.inject({
 		method: 'POST',
 		url: '/api/dungeon/mt/start',
-		headers: { cookie: createAuthCookie(server, user) },
+		headers: { cookie: await createFixturePlayerSession(user.id) },
 		payload: { leaderDinozId: f.leader.id }
 	});
 }
@@ -298,12 +298,12 @@ async function atBoundary(f: Fixture, action: 'forward' | 'backward') {
 	return response.session.revision as number;
 }
 
-function hindy(f: Actor, links?: { phaseId: string; id: string; sequenceProof?: string }, user = f.user) {
+async function hindy(f: Actor, links?: { phaseId: string; id: string; sequenceProof?: string }, user = f.user) {
 	const route = links ? '/links/' + links.id : '/start';
 	return server.inject({
 		method: 'POST',
 		url: `/api/dialog/${MONISL_HINDY_AFTER_CUSCOUZ_DIALOG_ID}${route}?dinozId=${f.leader.id}`,
-		headers: { cookie: createAuthCookie(server, user) },
+		headers: { cookie: await createFixturePlayerSession(user.id) },
 		...(links ? { payload: { phaseId: links.phaseId, sequenceProof: links.sequenceProof } } : {})
 	});
 }
@@ -419,7 +419,7 @@ describe('Z-A Cuzcus Demyom', () => {
 			? await prisma.dinozStatus.create({ data: { dinozId: id, statusId: curse } })
 			: null;
 		const prepared = await prepare(f);
-		const seed = createHash('sha256').update('j14c-demonstration-input:63').digest('hex');
+		const seed = createHash('sha256').update('j14c-demonstration-input:75').digest('hex');
 		const control = await prisma.mtDungeonFightAttempt.updateMany({
 			where: { token: prepared.token, runId: f.run.id, status: 'PREPARED', atomicPreparationVersion: 2 },
 			data: { fightSeed: seed }
@@ -473,7 +473,7 @@ describe('Z-A Cuzcus Demyom', () => {
 		const resurrection = await server.inject({
 			method: 'PUT',
 			url: '/api/dinoz/resurrect/' + id,
-			headers: { cookie: createAuthCookie(server, f.user) }
+			headers: { cookie: await createFixturePlayerSession(f.user.id) }
 		});
 		expect(resurrection.statusCode, resurrection.body).toBe(200);
 		const revived = await current();
@@ -516,7 +516,7 @@ describe('Z-A Cuzcus Demyom', () => {
 		const resurrected = await server.inject({
 			method: 'PUT',
 			url: '/api/dinoz/resurrect/' + f.leader.id,
-			headers: { cookie: createAuthCookie(server, f.user) }
+			headers: { cookie: await createFixturePlayerSession(f.user.id) }
 		});
 		expect(resurrected.statusCode, resurrected.body).toBe(200);
 		expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: f.leader.id } })).toMatchObject({ life: 1 });
@@ -593,7 +593,7 @@ describe('Z-A Cuzcus Demyom', () => {
 			const resurrection = await server.inject({
 				method: 'PUT',
 				url: '/api/dinoz/resurrect/' + defeated.id,
-				headers: { cookie: createAuthCookie(server, f.user) }
+				headers: { cookie: await createFixturePlayerSession(f.user.id) }
 			});
 			expect(resurrection.statusCode, resurrection.body).toBe(200);
 			expect(await countCurse(defeated.id)).toBe(1);
@@ -743,7 +743,7 @@ describe('Z-B Cuzcus final passage', () => {
 		const response = await server.inject({
 			method: 'PUT',
 			url: '/api/market/',
-			headers: { cookie: createAuthCookie(server, f.user) },
+			headers: { cookie: await createFixturePlayerSession(f.user.id) },
 			payload: { dinozId: f.leader.id, total: MARKET_MIN_VALUE, items: [], ingredients: [] }
 		});
 		expect(json(response, 409)).toMatchObject({ code: 'demyomRestriction.sell' });

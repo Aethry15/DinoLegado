@@ -11,7 +11,7 @@ import { prisma } from '../../prisma.js';
 import { removeMoney } from '../../User/Controller/money.controller.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import { clanIdParamSchema, joinRequestIdParamSchema } from '../Schema/clan.schema.js';
-import { assertClanMembershipOpen } from './clanChampionship.service.js';
+import { assertClanAdmissionOpen } from './clanChampionship.service.js';
 
 export async function getJoinRequestslist(req: FastifyRequest, reply: FastifyReply) {
 	const params = clanIdParamSchema.parse(req.params);
@@ -52,17 +52,6 @@ export async function acceptJoinClanRequest(req: FastifyRequest, reply: FastifyR
 				select: {
 					name: true
 				}
-			},
-			clan: {
-				select: {
-					_count: {
-						select: {
-							members: true
-						}
-					},
-					name: true,
-					id: true
-				}
 			}
 		}
 	});
@@ -72,15 +61,20 @@ export async function acceptJoinClanRequest(req: FastifyRequest, reply: FastifyR
 	if (!(await memberHasRight(req.user.id, clanRequest.clanId, ClanMemberRight.MEMBER_ACCEPT_AND_DENY_REQUESTS))) {
 		throw new ExpectedError('Permission denied');
 	}
-	if (clanRequest.clan._count.members >= CLAN_MAX_MEMBERS_AMOUNT) {
-		throw new ExpectedError('clan.join.clanIsFull');
-	}
-	await assertClanMembershipOpen([clanRequest.clanId]);
 
 	const newMember = await prisma.$transaction(async tx => {
+		// A simultaneous approval can take the last place while we wait for the clan lock.
+		const { clanId } = clanRequest;
+		await tx.$queryRaw`SELECT "id" FROM "Clan" WHERE "id" = ${clanId} FOR UPDATE`;
+		if ((await tx.clanMember.count({ where: { clanId } })) >= CLAN_MAX_MEMBERS_AMOUNT) {
+			throw new ExpectedError('clan.join.clanIsFull');
+		}
+		const dateJoin = new Date();
+		await assertClanAdmissionOpen(clanId, tx, dateJoin);
 		const member = await tx.clanMember.create({
 			data: {
-				clanId: clanRequest.clanId,
+				clanId,
+				dateJoin,
 				userId: clanRequest.userId,
 				rights: []
 			},
@@ -198,7 +192,6 @@ export async function joinClan(req: FastifyRequest, reply: FastifyReply) {
 	if (existingMember) {
 		throw new ExpectedError('clan.join.alreadyInClan');
 	}
-	await assertClanMembershipOpen([params.clanId]);
 
 	const existingRequest = await prisma.clanJoinRequest.findUnique({
 		where: { userId }
@@ -219,37 +212,39 @@ export async function joinClan(req: FastifyRequest, reply: FastifyReply) {
 		throw new ExpectedError('notEnoughGold');
 	}
 
-	await removeMoney(userId, CLAN_JOIN_MONEY);
-
-	const request = await prisma.clanJoinRequest.create({
-		data: {
-			clanId: params.clanId,
-			userId: userId
-		},
-		select: {
-			id: true,
-			date: true,
-			clan: {
-				select: {
-					id: true,
-					name: true,
-					leaderId: true,
-					members: {
-						select: {
-							userId: true,
-							rights: true,
-							officer: true
+	const request = await prisma.$transaction(async tx => {
+		await assertClanAdmissionOpen(params.clanId, tx);
+		await removeMoney(userId, CLAN_JOIN_MONEY, tx);
+		return tx.clanJoinRequest.create({
+			data: {
+				clanId: params.clanId,
+				userId
+			},
+			select: {
+				id: true,
+				date: true,
+				clan: {
+					select: {
+						id: true,
+						name: true,
+						leaderId: true,
+						members: {
+							select: {
+								userId: true,
+								rights: true,
+								officer: true
+							}
 						}
 					}
-				}
-			},
-			user: {
-				select: {
-					id: true,
-					name: true
+				},
+				user: {
+					select: {
+						id: true,
+						name: true
+					}
 				}
 			}
-		}
+		});
 	});
 	const recipientUserIds = getClanJoinRequestNotificationRecipients(request.clan);
 	for (const recipientId of recipientUserIds) {
