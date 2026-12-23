@@ -880,7 +880,7 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 			[SkillFightConditionEnum.ENVIRONMENT]: true
 		}
 	},
-	// Strong Tea: allows you to cancel the effects of beer on the opposing team.
+	// Strong Tea removes the beer status from the user's team.
 	[Item.STRONG_TEA]: {
 		itemId: 31,
 		name: 'strong_tea',
@@ -895,9 +895,7 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		probability: 60,
 		display: 'cofee',
 		fightCondition: {
-			[Operator.NOT]: {
-				[SkillFightConditionEnum.TEAM_STATUS]: FightStatus.BEER
-			}
+			[SkillFightConditionEnum.TEAM_STATUS]: FightStatus.BEER
 		}
 	},
 	// Temporal Stabiliser: ??
