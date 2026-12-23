@@ -8,9 +8,11 @@ const sheets = [resources.PAPER, resources.TREES, resources.FRAME, resources.HP,
 });
 const land = new Image(),
 	announceBar = new Image(),
+	announceTitles = new Image(),
 	column = new Image();
 land.src = resources.LAND;
 announceBar.src = resources.ANNOUNCE;
+announceTitles.src = resources.ANNOUNCE_TITLES;
 column.src = resources.COLUMN;
 const cv = document.getElementById('stage'),
 	sheetCanvas = document.getElementById('sheet');
@@ -1173,39 +1175,40 @@ function drawAttackAnnouncement(ctx, key, t) {
 	const notice = attackAnnouncement(key, t);
 	if (!notice) return;
 	const { label, elapsed, duration } = notice;
-	// Mismo orden de capas que Announce. La cenefa cubre el terreno entre
-	// las dos columnas, incluso cuando el nombre del movimiento es corto.
+	// Announce y AnnounceText del motor. El retrato reserva 60 px y el fondo
+	// deja 8 px de margen a cada lado del ancho del rótulo.
 	const exit = Math.max(0, 1 - (duration - elapsed) / 0.2);
-	const slide = (speed, delay = 0) => Math.pow(1 - speed * 0.8, Math.max(0, elapsed - delay) * 40) + exit;
+	const slide = (speed, delay = 0) => Math.pow(1 - speed * 0.8, Math.max(0, elapsed * 40 - delay)) + exit;
 	ctx.save();
 	ctx.beginPath();
-	ctx.rect(34, 0, 420, 300);
+	const left = (488 - 400) / 2;
+	ctx.rect(left, 0, 400, 300);
 	ctx.clip();
-	ctx.drawImage(announceBar, 34 - announceBar.width * slide(0.5), 300 - announceBar.height);
+	// Rótulos de AnnounceText a triple resolución, incluido el halo negro.
+	const [row, pixels] = resources.ANNOUNCE_FRAMES[label];
+	const width = pixels / 3;
+	const end = left + 60 + width + 16;
+	ctx.drawImage(announceBar, end - announceBar.width - 160 * slide(0.5), 300 - announceBar.height);
 	ctx.lineJoin = ctx.lineCap = 'round';
 	ctx.save();
 	const previous = g;
 	try {
 		g = ctx;
-		ctx.translate(100 - 119 * slide(0.3), 246);
-		ctx.scale(0.33, 0.33);
+		// La cola de abanico sobresale más por abajo que el látigo del modelo base.
+		const portraitScale = 0.7 / 3.36;
+		const scale = portraitScale * 1.75;
+		const portraitWidth = 570 * portraitScale;
+		const centerY = 300 - (495 - 248) * portraitScale;
+		ctx.translate(left + portraitWidth * (0.5 - slide(0.3)), traits[3] === 5 ? 243 : centerY);
+		ctx.scale(scale, scale);
 		ctx.translate(-166, -142);
 		detailedPicori(0);
 	} finally {
 		g = previous;
 		ctx.restore();
 	}
-	const text = label.toUpperCase();
-	ctx.font = '20px "drpg-impact", Impact, "Arial Black", sans-serif';
-	ctx.textBaseline = 'alphabetic';
-	ctx.textAlign = 'left';
-	const width = ctx.measureText(text).width;
-	ctx.translate(104 - (width + 75) * slide(0.4, 0.25), 295);
-	ctx.strokeStyle = '#130d0d';
-	ctx.lineWidth = 2.6;
-	ctx.strokeText(text, 0, 0);
-	ctx.fillStyle = '#fff';
-	ctx.fillText(text, 0, 0);
+	const x = left + 60 - (width + 68) * slide(0.4, 10);
+	ctx.drawImage(announceTitles, 0, row * 96, pixels + 18, 96, x - 3, 268, width + 6, 32);
 	ctx.restore();
 }
 
@@ -1706,9 +1709,19 @@ maximum.oninput = () => {
 	refresh();
 };
 window.ready = Promise.all(
-	[land, announceBar, column, hud, otherBG, shade, lifeBar, PicoriInti.art, ...originalFrames, ...sheets].map(i =>
-		i.decode()
-	)
+	[
+		land,
+		announceBar,
+		announceTitles,
+		column,
+		hud,
+		otherBG,
+		shade,
+		lifeBar,
+		PicoriInti.art,
+		...originalFrames,
+		...sheets
+	].map(i => i.decode())
 ).then(() => {
 	init();
 	requestAnimationFrame(frame);

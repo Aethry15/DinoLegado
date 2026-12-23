@@ -25,13 +25,19 @@ const actions = [
 const sequenceLength = actions.reduce((sum, action) => sum + action.ms, 0);
 // El anuncio pertenece al movimiento, no a cada impacto de la cadena.
 function attackAnnouncement(key, t) {
+	// Announce en el motor a 40 fps. 46 fotogramas y una salida de 0,2 s.
+	const duration = 46 / 40 + 0.2;
+	let label,
+		start = 0;
 	if (key === 'inti') {
-		if (t >= 0.93 && t < 2.55) return { label: 'Inti', elapsed: t - 0.93, duration: 1.62 };
-		if (t >= 6.7 && t < 8.2) return { label: 'Multigolpe', elapsed: t - 6.7, duration: 1.5 };
-	} else if (['attack', 'air', 'big', 'release'].includes(key) && t >= 0 && t < 1.55) {
-		return { label: actions.find(a => a.key === key).label, elapsed: t, duration: 1.55 };
-	}
-	return null;
+		const combo = t >= 266 / 40;
+		start = (combo ? 266 : 37) / 40;
+		label = combo ? 'Multigolpe' : 'Inti';
+	} else if (['attack', 'air', 'big', 'release'].includes(key)) {
+		label = actions.find(a => a.key === key).label;
+	} else return null;
+	const elapsed = t - start;
+	return elapsed >= 0 && elapsed < duration ? { label, elapsed, duration } : null;
 }
 
 function clipAt(selection, elapsed) {

@@ -60,16 +60,19 @@ async function check() {
 			for (const [key, time] of [...attacks.map(k => [k, 0.8]), ['inti', 1.5], ['inti', 7.55]]) {
 				pen.clearRect(0, 0, 488, 300);
 				drawAttackAnnouncement(pen, key, time);
-				const strip = pen.getImageData(34, 290, 420, 1).data;
+				const strip = pen.getImageData(44, 290, 400, 1).data;
+				const edge = strip.findIndex((v, i) => i % 4 === 3 && v === 0);
+				const end = 44 + Math.floor(edge / 4);
+				// Medidas de Announce con el mismo mensaje en el motor de combate.
 				verify(
-					strip.every((v, i) => i % 4 !== 3 || v > 0),
-					'Cenefa de lado a lado ' + key
+					key === 'inti' ? Math.abs(end - (time === 1.5 ? 152 : 216)) <= 1 : end > 152 && end < 300,
+					'Ancho de la cenefa ' + key + ' ' + end
 				);
-				verify(!visible(0, 0, 34, 300) && !visible(454, 0, 34, 300), 'Columnas libres ' + key);
+				verify(!visible(0, 0, 44, 300) && !visible(444, 0, 44, 300), 'Columnas libres ' + key);
 			}
 			pen.clearRect(0, 0, 488, 300);
 			drawAttackAnnouncement(pen, 'attack', 0.025);
-			verify(visible(34, 283, 20, 17) && !visible(430, 283, 24, 17), 'Entrada de la cenefa');
+			verify(visible(44, 283, 20, 17) && !visible(154, 283, 24, 17), 'Entrada de la cenefa');
 			let frames = 0;
 			for (let bill = 1; bill <= 6; bill++) {
 				traits = uniform(bill);

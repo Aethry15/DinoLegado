@@ -37,7 +37,9 @@ La barra de PV conserva el aviso rojo del juego al llegar al 10 % de la vida má
 
 ## Animaciones de combate
 
-Al atacar, la cenefa original del juego recorre el borde inferior entre las dos columnas. Por delante aparecen el Picori de cuerpo entero con los rasgos y el plumaje elegidos y el nombre del movimiento. Inti y el multigolpe tienen anuncios separados. Los cuatro impactos del multigolpe comparten un único anuncio.
+Al atacar, la cenefa original del juego entra desde la izquierda y se extiende hasta el final del nombre del movimiento. El Picori aparece de cuerpo entero con los rasgos y el plumaje elegidos. Inti y el multigolpe tienen anuncios separados. Los cuatro impactos del multigolpe comparten un único anuncio.
+
+El vídeo usa la acción `Announce` del motor. El visor reproduce sus capas y tiempos en Canvas para que puedas adelantar o retroceder la animación. Los seis rótulos se generaron con `AnnounceText` a triple resolución y se guardan en `assets/recursos.js` con su ancho original.
 
 ![Picori anunciando Golpe fuerte en el dojo](./anuncio.png)
 
