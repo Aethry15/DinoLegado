@@ -179,10 +179,14 @@
 				</div>
 				<div
 					class="notification"
-					:class="{ announcement: notification.type === 'newsPublished' || notification.type === 'sofiaEther' }"
+					:class="{
+						announcement:
+							notification.type === 'newsPublished' || notification.type === 'sofiaEther' || rewardNotice(notification)
+					}"
 					v-for="notification in nStore.notifications"
 					:key="notification.id"
 				>
+					<div v-if="rewardNotice(notification)" class="reward-notice">{{ rewardNotice(notification) }}</div>
 					<div class="element">
 						<span v-if="notification.type === 'newsPublished' || notification.type === 'sofiaEther'">{{
 							formatNotificationText(notification)
@@ -383,6 +387,13 @@ export default defineComponent({
 				return reward.name;
 			}
 			return translated;
+		},
+		rewardNotice(notification: NotificationItem): string {
+			if (notification.type !== NotificationType.NEW_REWARD) return '';
+			// Keep the reward array readable by older clients. Render this optional note as plain text.
+			const rewards = this.parseContent(notification.content);
+			const notice = Array.isArray(rewards) ? rewards[0]?.notice : undefined;
+			return typeof notice === 'string' ? notice.trim() : '';
 		},
 		formatNotificationText(notification: NotificationItem): string {
 			if (notification.type === 'newsPublished') return this.$t('notifications.newsPublished');
@@ -792,6 +803,10 @@ export default defineComponent({
 		}
 	}
 	.notification {
+		.reward-notice {
+			flex-basis: 100%;
+			overflow-wrap: anywhere;
+		}
 		&.announcement {
 			flex-wrap: wrap;
 			.element {
