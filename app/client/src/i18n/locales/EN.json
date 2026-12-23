@@ -443,7 +443,7 @@
 			"map": "Map"
 		},
 		"chooseDinoz": {
-			"information": "Before taking control of your Dinoz, you must first give it a name.",
+			"information": "Choose a name of up to 12 characters for your Dinoz. Spaces count too.",
 			"nomDuDinoz": "Dinoz name:",
 			"pageName": "Choose name"
 		},
@@ -1588,7 +1588,7 @@
 		"dinozCannotLvlUp": "The Dinoz cannot level up because it is registered to the Inter Dojo Tournament.",
 		"dead": "Your Dinoz is dead.",
 		"backpackFull": "There aren't any free space in the backpack of this dinoz.",
-		"OnlyLettersAndNumbers": "Incorrect name ! You can only use between 3 and 16 letters or numbers.",
+		"OnlyLettersAndNumbers": "Use 1 to 12 characters for your Dinoz’s name. Letters, numbers, hyphens, apostrophes and single spaces between words are allowed.",
 		"tooManyActiveDinoz": "You have too many active Dinoz.",
 		"notEnoughIngredients": "You don't have enough ingredients.",
 		"itemNotFound": "This item could not be found.",

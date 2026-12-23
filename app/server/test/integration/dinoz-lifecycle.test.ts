@@ -4,6 +4,7 @@ import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import { updateAdminDinozProfile } from '../../src/Admin/Controller/adminDinoz.controller.js';
 import { getUserMaxDinoz } from '../../src/Dinoz/Controller/getActiveDinoz.js';
 import { applyUnfreezeIfNeeded } from '../../src/Dinoz/Controller/getUnfreezeDinoz.controller.js';
 import { prisma } from '../../src/prisma.js';
@@ -13,6 +14,7 @@ import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
 
 let server: FastifyInstance;
 
@@ -51,7 +53,7 @@ describe('Dinoz lifecycle', () => {
 				name: 'UnnamedDinoz',
 				canRename: true
 			});
-			const cookie = createAuthCookie(server, user);
+			const cookie = await createFixturePlayerSession(user.id);
 			const response = await server.inject({
 				method: 'PUT',
 				url: `/api/dinoz/setname/${dinoz.id}`,
@@ -151,7 +153,7 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: `/api/dinoz/setname/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, attacker)
+					cookie: await createFixturePlayerSession(attacker.id)
 				},
 				payload: {
 					name: 'Stolen'
@@ -183,7 +185,7 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: `/api/dinoz/setname/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				},
 				payload: {
 					name: 'Dinoz@Invalid!'
@@ -219,7 +221,7 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: '/api/dinoz/setname/999999',
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				},
 				payload: {
 					name: 'Nobody'
@@ -244,10 +246,10 @@ describe('Dinoz lifecycle', () => {
 				method: 'PUT',
 				url: `/api/dinoz/setname/${dinoz.id}`,
 				headers: {
-					cookie: createAuthCookie(server, user)
+					cookie: await createFixturePlayerSession(user.id)
 				},
 				payload: {
-					name: "Étoile-42 d'Azur"
+					name: "  Éto-2 d'Azur  "
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -256,8 +258,30 @@ describe('Dinoz lifecycle', () => {
 					id: dinoz.id
 				}
 			});
-			expect(updatedDinoz.name).toBe("Étoile-42 d'Azur");
+			expect(updatedDinoz.name).toBe("Éto-2 d'Azur");
 			expect(updatedDinoz.canRename).toBe(false);
+		});
+
+		it('rejects a thirteenth character without changing a legacy name or using the rename', async () => {
+			const user = await createTestUser();
+			const dino = await createTestDinoz({ userId: user.id, name: 'Fosforo Verdoso', canRename: true });
+			const response = await server.inject({
+				method: 'PUT',
+				url: `/api/dinoz/setname/${dino.id}`,
+				headers: { cookie: await createFixturePlayerSession(user.id) },
+				payload: { name: '1234567890123' }
+			});
+			expect(response.statusCode).toBe(400);
+			const { name, display, canRename, raceId } = dino;
+			const profile = { name, display, canRename, raceId };
+			await updateAdminDinozProfile(user.id, dino.id, profile);
+			await expect(updateAdminDinozProfile(user.id, dino.id, { ...profile, name: '1234567890123' })).rejects.toThrow(
+				'OnlyLettersAndNumbers'
+			);
+			expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: dino.id } })).toMatchObject({
+				name: 'Fosforo Verdoso',
+				canRename: true
+			});
 		});
 	});
 

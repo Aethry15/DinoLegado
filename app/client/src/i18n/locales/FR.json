@@ -443,7 +443,7 @@
 			"map": "Carte"
 		},
 		"chooseDinoz": {
-			"information": "Avant de pouvoir contrôler ce Dinoz, il vous faut d'abord lui donner un nom.",
+			"information": "Choisissez un nom de 12 caractères maximum pour votre Dinoz, espaces compris.",
 			"nomDuDinoz": "Nom du Dinoz :",
 			"pageName": "Choix du Nom"
 		},
@@ -1603,7 +1603,7 @@
 		"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau.",
 		"dead": "Votre Dinoz est mort.",
 		"backpackFull": "Vous n'avez plus d'emplacement d'équipement libre sur ce Dinoz.",
-		"OnlyLettersAndNumbers": "Nom incorrect ! Seulement entre 3 et 32 lettres et chiffres peuvent être utilisés.",
+		"OnlyLettersAndNumbers": "Le nom du Dinoz doit contenir de 1 à 12 caractères. Les lettres, les chiffres, les traits d’union, les apostrophes et les espaces simples entre les mots sont autorisés.",
 		"tooManyActiveDinoz": "Vous avez déjà trop de Dinoz actifs.",
 		"notEnoughIngredients": "Vous n'avez pas assez d'ingrédients.",
 		"itemNotFound": "Cet objet est introuvable.",

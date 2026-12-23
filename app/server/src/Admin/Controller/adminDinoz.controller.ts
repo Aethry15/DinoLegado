@@ -1,5 +1,6 @@
 import type { AdminDinozDetails, AdminDinozMissionEntry } from '@dinorpg/core/models/admin/adminDinoz.js';
 import { UpdateAdminDinozMissionPayload } from '@dinorpg/core/models/admin/adminDinozPayloads.js';
+import { DINOZ_NAME_MAX_LENGTH } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { missionList } from '@dinorpg/core/models/missions/data/index.js';
 import { MissionDefinition } from '@dinorpg/core/models/missions/mission.js';
@@ -196,10 +197,15 @@ export async function updateAdminDinozProfile(
 		display: string;
 	}
 ) {
-	await getOwnedDinozOrThrow(userId, dinozId);
+	const current = await getOwnedDinozOrThrow(userId, dinozId);
+	// A profile edit must not force the owner to shorten an existing name.
+	const name = data.name === current.name ? current.name : typeof data.name === 'string' ? data.name.trim() : '';
+	if (!name || (name !== current.name && name.length > DINOZ_NAME_MAX_LENGTH)) {
+		throw new ExpectedError('OnlyLettersAndNumbers');
+	}
 	await prisma.dinoz.update({
-		where: { id: dinozId },
-		data
+		where: { id: dinozId, userId },
+		data: { ...data, name }
 	});
 }
 

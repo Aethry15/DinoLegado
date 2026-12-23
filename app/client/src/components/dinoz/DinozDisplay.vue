@@ -19,7 +19,9 @@
 				<img :src="getImgURL('background', 'left')" />
 			</router-link>
 			<div class="title">
-				<span class="dinozName">{{ dinozData.name }}</span>
+				<span v-fit-name="[dinozData.name, dinozData.clanEggRank]" class="dinozName" :title="dinozData.name">{{
+					dinozData.name
+				}}</span>
 				<ClanEggRankBadge :rank="dinozData.clanEggRank" />
 			</div>
 			<router-link v-if="nextId" :to="{ name: 'DinozPage', params: { id: nextId } }" class="see-button">
@@ -53,7 +55,7 @@
 </template>
 
 <script lang="ts">
-import { defineAsyncComponent, defineComponent, type PropType } from 'vue';
+import { defineAsyncComponent, defineComponent, type DirectiveBinding, type PropType } from 'vue';
 import type { StyleValue } from 'vue';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { dinozPlacement } from '../../constants/dinozPlacement.js';
@@ -71,8 +73,28 @@ import { orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 import { DEFAULT_GAME_THEME } from '../../config/gameTheme.config.ts';
 import { localStore } from '../../store/localStore.js';
 
+// The rank badge shares the nameplate. Measure the space left after the badge is laid out.
+function fitName(el: HTMLElement, { value, oldValue }: DirectiveBinding) {
+	if (oldValue && value[0] === oldValue[0] && value[1] === oldValue[1]) return;
+	el.style.removeProperty('font-size');
+	el.classList.remove('two-lines');
+	if (!el.clientWidth || el.scrollWidth <= el.clientWidth) return;
+	const size = Math.floor((parseFloat(getComputedStyle(el).fontSize) * (el.clientWidth - 1)) / el.scrollWidth);
+	if (size >= 12) {
+		el.style.fontSize = `${size}px`;
+		return;
+	}
+	// Long names from before the limit can use both lines without obscuring the arrows.
+	el.classList.add('two-lines');
+	for (let px = 13; px >= 8; px--) {
+		el.style.fontSize = `${px}px`;
+		if (el.scrollHeight <= el.clientHeight) break;
+	}
+}
+
 export default defineComponent({
 	name: 'DinozDisplay',
+	directives: { fitName },
 	components: {
 		ClanEggRankBadge,
 		DinozElements,
@@ -214,6 +236,8 @@ export default defineComponent({
 	gap: 5px;
 	.title {
 		background: url('../../assets/background/name_box.webp') no-repeat;
+		box-sizing: border-box;
+		padding: 0 17px;
 		width: 222px;
 		height: 33px;
 		display: flex;
@@ -223,18 +247,26 @@ export default defineComponent({
 		font-size: 15pt;
 		font-weight: bold;
 		text-transform: uppercase;
-		letter-spacing: 1pt;
+		letter-spacing: 0.06em;
 		color: #fce3bc;
 		text-shadow:
 			-1px -1px 0px #68361b,
 			1px 1px 0px #ddad8c;
 		.dinozName {
 			display: inline-block;
-			max-width: 17ch;
+			min-width: 0;
 			overflow: hidden;
-			text-overflow: ellipsis;
 			white-space: nowrap;
-			vertical-align: bottom;
+			&.two-lines {
+				padding-block: 1px;
+				white-space: normal;
+				overflow-wrap: anywhere;
+				text-wrap: balance;
+				text-align: center;
+				letter-spacing: normal;
+				line-height: 1;
+				max-height: 26px;
+			}
 		}
 	}
 }

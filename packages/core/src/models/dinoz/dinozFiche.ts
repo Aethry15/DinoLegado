@@ -21,6 +21,9 @@ import { DinozSkillsDTO } from './dinozSkills.js';
 import { DinozState } from './dinozState.js';
 import { DinozStatusDTO } from './dinozStatus.js';
 
+/** Applies to new names only. Existing Dinoz keep their full names. */
+export const DINOZ_NAME_MAX_LENGTH = 12;
+
 // This is the model to use to communicate with the front
 export interface DinozFiche {
 	id: number;

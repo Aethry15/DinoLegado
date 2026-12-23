@@ -28,9 +28,18 @@
 			</Suspense>
 		</div>
 		<div class="naming">
-			<p class="name">{{ $t('dinozPage.chooseDinoz.nomDuDinoz') }}</p>
-			<DZInput id="namingDinoz" type="text" v-model="dinozName" />
-			<DZButton @click="nameDinoz()">{{ $t('button.name') }}</DZButton>
+			<label for="namingDinoz" class="name">{{ $t('dinozPage.chooseDinoz.nomDuDinoz') }}</label>
+			<div class="name-field">
+				<DZInput
+					id="namingDinoz"
+					v-model="dinozName"
+					type="text"
+					:maxlength="DINOZ_NAME_MAX_LENGTH"
+					aria-describedby="dinoz-name-count"
+				/>
+				<span id="dinoz-name-count">{{ dinozName.length }}/{{ DINOZ_NAME_MAX_LENGTH }}</span>
+			</div>
+			<DZButton :disabled="!dinozName.trim()" @click="nameDinoz()">{{ $t('button.name') }}</DZButton>
 		</div>
 	</div>
 </template>
@@ -40,7 +49,7 @@ import { defineAsyncComponent, defineComponent, type PropType } from 'vue';
 import { errorHandler } from '../../utils/errorHandler';
 import { DinozService } from '../../services/dinoz.service';
 import { dinozStore } from '../../store/dinozStore';
-import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
+import { DINOZ_NAME_MAX_LENGTH, type DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import TitleHeader from '../../components/utils/TitleHeader.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import DZButton from '../utils/DZButton.vue';
@@ -60,8 +69,8 @@ export default defineComponent({
 		return {
 			dinozStore: dinozStore(),
 			tutorialStore: useTutorialStore(),
-			dinozName: undefined as string | undefined,
-			regexName: /^(?=.{1,32}$)[A-Za-zÀ-ÿ0-9]+( [A-Za-zÀ-ÿ0-9]+)*$/
+			dinozName: '',
+			DINOZ_NAME_MAX_LENGTH
 		};
 	},
 	props: {
@@ -70,10 +79,10 @@ export default defineComponent({
 	emits: ['setNameChoosen'],
 	methods: {
 		async nameDinoz(): Promise<void> {
-			// Check if dinoz name matches regex
-			if (this.dinozName) {
+			const name = this.dinozName.trim();
+			if (name && name.length <= DINOZ_NAME_MAX_LENGTH) {
 				try {
-					await DinozService.setDinozName(this.dinozData.id, this.dinozName);
+					await DinozService.setDinozName(this.dinozData.id, name);
 				} catch (err) {
 					errorHandler.handle(err, this.$toast);
 					return;
@@ -88,10 +97,10 @@ export default defineComponent({
 					});
 					return;
 				}
-				dinozToUpdate.name = this.dinozName;
+				dinozToUpdate.name = name;
 				this.dinozStore.setDinozList(dinozList);
 				// Set parent's data to display dinoz page
-				this.$emit('setNameChoosen', this.dinozName);
+				this.$emit('setNameChoosen', name);
 				try {
 					await this.tutorialStore.load();
 				} catch (err) {
@@ -136,8 +145,25 @@ export default defineComponent({
 	grid-column: 1;
 	grid-row: 1;
 }
-input {
+.name-field {
+	position: relative;
 	width: 200px;
+	max-width: 100%;
+	input {
+		width: 100%;
+		padding-right: 46px;
+	}
+	#dinoz-name-count {
+		position: absolute;
+		right: 8px;
+		top: 50%;
+		transform: translateY(-50%);
+		font-size: 11px;
+		font-weight: bold;
+		font-variant-numeric: tabular-nums;
+		color: #fff3b3;
+		pointer-events: none;
+	}
 }
 .button {
 	grid-row: 2;

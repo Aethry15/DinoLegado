@@ -14,15 +14,12 @@
 <template>
 	<Transition>
 		<div v-if="textKey" class="modal-background" @click="$emit('close')">
-			<div class="box" @click.stop>
-				<p class="name">{{ $t(nameKey) }} :</p>
-
-				<div class="content">
-					<span class="dialog" v-html="formatContent($t(textKey).toString())" />
-					<DZButton class="continue" @click="$emit('close')">
-						{{ $t('button.continue') }}
-					</DZButton>
-				</div>
+			<div class="box" role="dialog" aria-modal="true" :aria-label="$t(nameKey)" @click.stop>
+				<p class="name">{{ $t(nameKey) }}</p>
+				<div class="dialog" tabindex="0" v-html="formatContent($t(textKey).toString())" />
+				<DZButton class="continue" @click="$emit('close')">
+					{{ $t('button.continue') }}
+				</DZButton>
 			</div>
 		</div>
 	</Transition>
@@ -67,11 +64,15 @@ export default defineComponent({
 	justify-content: center;
 	align-items: center;
 	.box {
-		cursor: pointer;
-		background-repeat: repeat-y;
-		max-width: 500px;
-		width: 90%;
-		min-height: 75px;
+		box-sizing: border-box;
+		width: min(510px, calc(100% - 24px));
+		max-height: calc(100vh - 32px);
+		max-height: calc(100dvh - 32px);
+		padding: 20px 20px 16px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		overflow-wrap: anywhere;
 		background:
 			url('../../assets/background/dialog_top_left.webp'), url('../../assets/background/dialog_top_right.webp'),
 			url('../../assets/background/dialog_top_center.webp'), url('../../assets/background/dialog_footer_left.webp'),
@@ -81,38 +82,30 @@ export default defineComponent({
 		background-position-x: left, right, center, left, right, center, left, right, center;
 		background-position-y: top, top, top, bottom, bottom, bottom, 40px, 40px, 40px;
 		background-repeat: no-repeat, no-repeat, repeat-x, no-repeat, no-repeat, repeat-x, repeat-y, repeat-y, repeat;
-		padding-right: 5px;
-		padding-left: 5px;
 		.name {
-			margin-left: 15px;
-			padding-top: 15px;
+			margin: 0;
 			font-variant: small-caps;
 			font-weight: bold;
-			font-size: 10pt;
+			font-size: 16px;
+			line-height: 1.2;
 			color: #693118;
 		}
-		.content {
-			padding: 1px;
-			background-repeat: no-repeat;
-			background-position: bottom left;
-			overflow: hidden;
-			display: flex;
-			justify-content: space-between;
-			gap: 15px;
-			.dialog {
-				position: relative;
-				margin-bottom: 10px;
-				margin-left: 10px;
-				color: #fff3b3;
-				font-size: 10pt;
-				font-style: italic;
-			}
-			.continue {
-				align-self: flex-end;
-				margin-right: 10px;
-				margin-bottom: 10px;
-				flex-shrink: 0;
-			}
+		.dialog {
+			min-height: 0;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			color: #fff3b3;
+			font-size: 14px;
+			font-style: italic;
+			line-height: 1.45;
+			text-align: justify;
+			text-align-last: start;
+			hyphens: auto;
+			hyphenate-limit-chars: 7 3 3;
+		}
+		.continue {
+			align-self: center;
+			flex-shrink: 0;
 		}
 	}
 }

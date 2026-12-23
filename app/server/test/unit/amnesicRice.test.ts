@@ -44,6 +44,9 @@ describe('Amnesic rice', () => {
 		expect(db.removeItem).toHaveBeenCalledExactlyOnceWith(user.id, Item.AMNESIC_RICE, 1);
 		expect(dino).toEqual({ ...initial, name: '?', canRename: true });
 		const rename = { user, params: { id: '12' }, body: { name: 'After' } } as never;
+		const tooLong = { user, params: { id: '12' }, body: { name: '1234567890123' } } as never;
+		await expect(setDinozName(tooLong, reply)).rejects.toThrow('OnlyLettersAndNumbers');
+		expect(dino).toEqual({ ...initial, name: '?', canRename: true });
 		await setDinozName(rename, reply);
 		expect(dino).toEqual({ ...initial, name: 'After' });
 		await expect(setDinozName(rename, reply)).rejects.toThrow("Can't update dinoz name");

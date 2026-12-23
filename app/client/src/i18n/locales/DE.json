@@ -442,7 +442,7 @@
 			"map": "Karte"
 		},
 		"chooseDinoz": {
-			"information": "Bevor der Dinoz dir zur Verfügung steht, musst du ihm zunächst einen Namen geben.",
+			"information": "Gib deinem Dinoz einen Namen mit höchstens 12 Zeichen. Leerzeichen zählen mit.",
 			"nomDuDinoz": "Name des Dinoz:",
 			"pageName": "Namensauswahl"
 		},
@@ -1512,7 +1512,7 @@
 		"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau.",
 		"dead": "Votre Dinoz est mort.",
 		"backpackFull": "Dieser Dinoz {dinozId} hat nicht genügend freie Ausrüstungsplätze.",
-		"OnlyLettersAndNumbers": "Nom incorrect ! Seulement entre 3 et 32 lettres et chiffres peuvent être utilisés.",
+		"OnlyLettersAndNumbers": "Der Name deines Dinoz darf 1 bis 12 Zeichen lang sein. Erlaubt sind Buchstaben, Zahlen, Bindestriche, Apostrophe und einzelne Leerzeichen zwischen Wörtern.",
 		"tooManyActiveDinoz": "Vous avez déjà trop de Dinoz actifs.",
 		"notEnoughIngredients": "Vous n'avez pas assez d'ingrédients.",
 		"itemNotFound": "Cet objet est introuvable.",

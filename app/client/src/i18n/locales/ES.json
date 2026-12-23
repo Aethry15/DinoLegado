@@ -443,7 +443,7 @@
 			"map": "Mapa"
 		},
 		"chooseDinoz": {
-			"information": "Antes de poder controlar este Dino, tienes que darle un nombre.",
+			"information": "Elige un nombre de hasta 12 caracteres para tu Dino. Los espacios también cuentan.",
 			"nomDuDinoz": "Nombre del Dino:",
 			"pageName": "Elegir nombre"
 		},
@@ -1599,7 +1599,7 @@
 		"dinozCannotLvlUp": "El Dino no puede subir de nivel.",
 		"dead": "Tu Dino está muerto.",
 		"backpackFull": "Ya no tienes espacios de equipamiento libres en este Dino.",
-		"OnlyLettersAndNumbers": "¡Nombre incorrecto! Debes usar entre 3 y 32 caracteres, que pueden ser números o letras.",
+		"OnlyLettersAndNumbers": "Usa de 1 a 12 caracteres para el nombre del Dino. Se admiten letras, números, guiones, apóstrofos y espacios simples entre palabras.",
 		"tooManyActiveDinoz": "Ya tienes demasiados Dinos activos.",
 		"notEnoughIngredients": "No tienes suficientes ingredientes.",
 		"itemNotFound": "No se encuentra este objeto.",

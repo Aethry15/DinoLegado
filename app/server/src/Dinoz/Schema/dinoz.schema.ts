@@ -1,3 +1,4 @@
+import { DINOZ_NAME_MAX_LENGTH } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { z } from 'zod';
 
 export const moveDinozSchema = z.object({
@@ -33,7 +34,7 @@ export const setDinozNameBodySchema = z.object({
 		.string()
 		.trim()
 		.min(1)
-		.max(32)
+		.max(DINOZ_NAME_MAX_LENGTH)
 		.regex(/^[A-Za-zÀ-ÿ0-9'-]+(?: [A-Za-zÀ-ÿ0-9'-]+)*$/)
 });
 
