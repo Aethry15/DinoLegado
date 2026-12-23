@@ -1612,8 +1612,8 @@ export const placeListv2 = definePlaces({
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.GOMARA }, { target: PlaceEnum.JMARCH }],
 		ground: GroundEnum.WATER,
-		top: 160,
-		background: 'swp_clear'
+		top: 140,
+		background: 'jmarai'
 	},
 
 	[PlaceEnum.JMARCH]: {
@@ -1621,7 +1621,7 @@ export const placeListv2 = definePlaces({
 		name: 'jmarch',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JMARAI }, { target: PlaceEnum.JBURDE }],
-		background: 's_plaza'
+		background: 'jmarch'
 	},
 
 	[PlaceEnum.JFOUNT]: {
@@ -1629,8 +1629,8 @@ export const placeListv2 = definePlaces({
 		name: 'jfount',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JJUNGL }, { target: PlaceEnum.JSABIO }],
-		top: 170,
-		background: 's_fountj'
+		top: 130,
+		background: 'jfount'
 	},
 
 	[PlaceEnum.JJUNGL]: {
@@ -1638,7 +1638,8 @@ export const placeListv2 = definePlaces({
 		name: 'jjungl',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JFOUNT }, { target: PlaceEnum.JCAVER }],
-		background: 's_jungle'
+		ground: GroundEnum.DIRT,
+		background: 'jjungl'
 	},
 
 	[PlaceEnum.JCAVER]: {
@@ -1646,7 +1647,8 @@ export const placeListv2 = definePlaces({
 		name: 'jcaver',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JJUNGL }],
-		background: 'cavern2'
+		ground: GroundEnum.ROCK,
+		background: 'jcaver'
 	},
 
 	[PlaceEnum.JBURDE]: {
@@ -1654,7 +1656,8 @@ export const placeListv2 = definePlaces({
 		name: 'jburde',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JMARCH }, { target: PlaceEnum.JACADE }],
-		background: 's_pentes'
+		ground: GroundEnum.ROCK,
+		background: 'jburde'
 	},
 
 	[PlaceEnum.JSABIO]: {
@@ -1662,8 +1665,9 @@ export const placeListv2 = definePlaces({
 		name: 'jsabio',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JFOUNT }, { target: PlaceEnum.JACADE }],
-		top: 165,
-		background: 's_papy'
+		ground: GroundEnum.DIRT,
+		top: 130,
+		background: 'jsabio'
 	},
 
 	[PlaceEnum.JACADE]: {
@@ -1671,7 +1675,7 @@ export const placeListv2 = definePlaces({
 		name: 'jacade',
 		map: MapZone.JAZZ,
 		moves: [{ target: PlaceEnum.JSABIO }, { target: PlaceEnum.JBURDE }],
-		background: 's_univ'
+		background: 'jacade'
 	},
 
 	[PlaceEnum.NOWHERE]: {

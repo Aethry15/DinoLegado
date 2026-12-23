@@ -135,6 +135,7 @@ export enum Monster {
 	ROKING = 'ROKING',
 	CRANITE = 'CRANITE',
 	CROKOCROC = 'CROKOCROC',
+	WISTITI = 'WISTITI',
 	ANY = 'ANY'
 }
 
@@ -2859,6 +2860,23 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		odds: 100,
 		zones: [MapZone.ALL],
 		places: [PlaceEnum.CPORTE, PlaceEnum.CACROP, PlaceEnum.CPUITS, PlaceEnum.CTECNO, PlaceEnum.CCRANE],
+		canBeCaptured: false
+	},
+	// Isla de Jazz. It returns about one close blow in three: Waikikido and Vendetta add up to 32 %.
+	[Monster.WISTITI]: {
+		id: Monster.WISTITI,
+		name: 'wistiti',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 90,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 160,
+		xp: 45,
+		odds: 100,
+		skills: [Skill.WAIKIKIDO, Skill.VENDETTA],
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JMARAI, PlaceEnum.JJUNGL, PlaceEnum.JCAVER],
 		canBeCaptured: false
 	},
 	[Monster.ANY]: {
