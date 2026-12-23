@@ -1279,7 +1279,7 @@ export const placeListv2 = definePlaces({
 		moves: [
 			{ target: PlaceEnum.CITE_ARBORIS },
 			{ target: PlaceEnum.CHUTES_DE_NIRVANA, condition: 'scenario(nimbao,32+)' },
-			{ target: PlaceEnum.AILE_OUEST_DU_DRAGON, condition: 'curmission(sos)|curmission(sos2)|scenario(nimba2,24+)' }
+			{ target: PlaceEnum.AILE_OUEST_DU_DRAGON, condition: 'curmission(sos)|curmission(sos2)|scenario(nimba2,22+)' }
 		],
 		gathers: [GatherType.HUNT],
 		background: 'i_lacroc'
