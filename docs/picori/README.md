@@ -41,6 +41,10 @@ Elige **Secuencia completa** para ver las 20 acciones en 43,2 segundos, o selecc
 
 En **Ataque**, **Golpe fuerte** y **Picotazo**, el Picori corre a ras del suelo hasta el rival y regresa por la misma línea. Las alas y la cola acompañan el impulso. En el picotazo baja la cabeza al golpear. El salto, el vuelo y las esquivas conservan sus propias trayectorias.
 
+El contorno de combate se ajusta con la escala de los PV. Los ojos, el retrato lateral y la ficha conservan sus trazos originales. En el vídeo y el taller, la sombra usa un ancho base de 27, próximo al de Pigmou (26,46), y una opacidad del 45 %. Al volar se reduce con la altura.
+
+![Comparación del contorno y la sombra del Picori con Pigmou y Rokky a 150 PV](./contorno.png)
+
 | Grupo         | Acciones                                                               |
 | ------------- | ---------------------------------------------------------------------- |
 | Movimiento    | En espera, avance, carrera, salto, vuelo, descenso, caída y aterrizaje |

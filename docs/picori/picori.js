@@ -78,6 +78,8 @@ const eyeTones = [
 	['#13224c', '#296cd3', '#64caff']
 ];
 
+// El trazo de combate se aplica antes de la escala por PV. La ficha y los ojos conservan su grosor.
+const combatStrokeScale = 1.45;
 function layer(d, color, cut, shade, detail, extras, edge = plume('#782415'), w = 2.82) {
 	const p = new Path2D(d);
 	fill(p, color);
@@ -87,7 +89,7 @@ function layer(d, color, cut, shade, detail, extras, edge = plume('#782415'), w 
 	if (detail && extras) extras();
 	g.restore();
 	g.strokeStyle = edge;
-	g.lineWidth = detail ? w : 3.05;
+	g.lineWidth = detail ? w : 3.05 * combatStrokeScale;
 	g.stroke(p);
 }
 function gleam(d, color = plume('#ffef9c')) {
@@ -807,7 +809,7 @@ function plumage(d, baseColor, cut, shade, outline = plume('#782f1e'), width = l
 		path(cut, shade);
 		g.restore();
 	}
-	g.lineWidth = width;
+	g.lineWidth = width * combatStrokeScale;
 	g.strokeStyle = outline;
 	g.stroke(shape);
 }
@@ -850,7 +852,7 @@ function tail(t, d) {
 	});
 	function ribbon(from, to, c, border) {
 		const line = f => pts.map(([x, y], i) => [x + normals[i][0] * f, y + normals[i][1] * f]);
-		path('M' + line(from).concat(line(to).reverse()).join('L') + 'Z', c, border, lineWeight);
+		path('M' + line(from).concat(line(to).reverse()).join('L') + 'Z', c, border, lineWeight * combatStrokeScale);
 	}
 	ribbon(-1, 1, plume('#ed7928'), plume('#792c19'));
 	ribbon(0.31, 0.83, plume('#ca511c'));
@@ -1155,6 +1157,7 @@ function paintPicori(m, t) {
 	const f = m.s / actorSet.N;
 	g.drawImage(buffer, m.x - 240 * f, m.y - 191 * f, buffer.width * f, buffer.height * f);
 }
+const picoriWidth = 27;
 function drawShade(x, y, w, s) {
 	const sc = w * 0.025 * s;
 	g.save();
@@ -1188,7 +1191,7 @@ function scene(t, key, progress) {
 	g.drawImage(pressed(volcan) ? otherBG : land, 34, -10, 420, 320);
 	for (const [i, model] of originalModels.entries())
 		if (!pressed(zoom) || i === 3) drawShade(loc[i][0], loc[i][1], model.width, s);
-	drawShade(m.x, m.shadowY, 27, s * m.shadow);
+	drawShade(m.x, m.shadowY, picoriWidth, s * m.shadow);
 	trail(m, t);
 	function fighter(i) {
 		const model = originalModels[i],
@@ -1342,7 +1345,7 @@ function groupArena(t) {
 			f = Math.floor(q);
 		a.wing = fly[f] + (fly[(f + 1) % 26] - fly[f]) * (q - f);
 		a.blink = (t + 0.3 * i) % 3 > 2.91;
-		drawShade(x, y, 27, s);
+		drawShade(x, y, picoriWidth, s);
 		group(x, 0, 0, 1, () => {
 			if (side) g.scale(-1, 1);
 			paintPicori(a, t);
@@ -1419,7 +1422,7 @@ function gallery() {
 			a.x = 0;
 			a.y = -18 * a.s - 3 + 2.7 * a.s * sin((0.35 * tau * 5) / 3);
 			group(W / 2, 433, 0, 1.66, () => {
-				drawShade(0, 0, 27, a.s);
+				drawShade(0, 0, picoriWidth, a.s);
 				paintPicori(a, 0.35);
 			});
 			g.beginPath();
