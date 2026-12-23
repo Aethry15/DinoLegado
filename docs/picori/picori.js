@@ -1164,7 +1164,7 @@ function drawShade(x, y, w, s) {
 }
 function scene(t, key, progress) {
 	const pv = Number(maximum.value),
-		m = actionPose(key, t, pv, traits[2]),
+		m = key === 'inti' ? PicoriInti.pose(t, pv, traits[2]) : actionPose(key, t, pv, traits[2]),
 		s = m.s;
 	const loc = home.map(([x, y]) => [x, y]);
 	loc[3][0] += m.enemyPush - 13 * m.enemyStep;
@@ -1234,6 +1234,7 @@ function scene(t, key, progress) {
 		label('Picori', Math.min(m.x, loc[3][0] - 47), m.shadowY + 8 * s + 6, true);
 	}
 	g.restore();
+	if (key === 'inti') PicoriInti.draw(g, t, m, loc, pressed(zoom));
 	for (const side of [false, true])
 		group(side ? 488 : 0, 0, 0, 1, () => {
 			if (side) g.scale(-1, 1);
@@ -1579,6 +1580,7 @@ function init() {
 }
 function cycleTime() {
 	if (pressed(allButton)) return 3;
+	if (animation.value === 'inti') return PicoriInti.duration;
 	return (actions.find(a => a.key === animation.value)?.ms ?? sequenceLength) / 1000;
 }
 function refresh() {
@@ -1588,7 +1590,10 @@ function refresh() {
 	seek.value = start;
 	if (pressed(allButton)) groupArena(start / 1000);
 	else {
-		const { action, time } = clipAt(animation.value, start);
+		const { action, time } =
+			animation.value === 'inti'
+				? { action: { key: 'inti', label: 'Inti' }, time: start / 1000 }
+				: clipAt(animation.value, start);
 		$('current').textContent = action.label;
 		scene(time, action.key, start / length);
 	}
@@ -1599,7 +1604,7 @@ function frame(ms) {
 	if (playing && ms - last >= 24) {
 		const length = Math.round(cycleTime() * 1000);
 		start += Math.min(ms - last, 80) * speed;
-		if (start >= length - 1 && !pressed(allButton) && ['demo', 'dead'].includes(animation.value)) {
+		if (start >= length - 1 && !pressed(allButton) && ['demo', 'dead', 'inti'].includes(animation.value)) {
 			start = length - 1;
 			playing = false;
 		} else start %= length;
@@ -1638,6 +1643,7 @@ dojo.onclick = volcan.onclick = e => {
 	refresh();
 };
 attack.onclick = () => playAction('attack');
+$('invoke').onclick = () => playAction('inti');
 slow.onclick = () => {
 	flip(slow);
 	speed = pressed(slow) ? 0.35 : 1;
@@ -1652,7 +1658,7 @@ maximum.oninput = () => {
 	refresh();
 };
 window.ready = Promise.all(
-	[land, column, hud, otherBG, shade, lifeBar, ...originalFrames, ...sheets].map(i => i.decode())
+	[land, column, hud, otherBG, shade, lifeBar, PicoriInti.art, ...originalFrames, ...sheets].map(i => i.decode())
 ).then(() => {
 	init();
 	requestAnimationFrame(frame);

@@ -15,6 +15,18 @@ Conserva la carpeta `docs/picori` completa y abre [index.html](./index.html) en 
 5. Ajusta **PV actuales** debajo de la ficha. Puedes mover el control hasta 0 PV o saltar a vida completa, media vida o estado crítico (9 PV). Este control solo cambia la ficha.
 6. Pulsa **Guardar PNG** para exportar la ficha. El nombre del archivo incluye los cuatro números de la selección, los PV actuales y, si cambiaste el dorado original, el color elegido.
 
+## Inti, el fénix solar
+
+[Ver la invocación y los cuatro golpes en MP4](./Inti.mp4) · [Descargar el dibujo con fondo transparente](./assets/Inti.png)
+
+Pulsa **Invocar a Inti** o elige **Invocación de Inti** en el selector. Puedes cambiar de modelo, usar la cámara lenta y mover la barra de tiempo. El disco solar aparece detrás de la cresta y el medallón con rostro descansa sobre el pecho.
+
+Al terminar la invocación, un sol identifica a cada aliado. Todo el equipo, incluido el Picori, recibe **+10 % a la estadística de multigolpe** durante el resto del combate. Si otro Picori aliado invoca a Inti, el bono sigue siendo del 10 %. Cada bando tiene su propio bono y cada combate comienza sin él.
+
+El taller multiplica la estadística por 1,10 y aplica el cálculo de probabilidad del juego. Por ejemplo, una estadística de 1,20 pasa a 1,32 y la probabilidad de encadenar otro golpe pasa del 20 % al 32 %, con un máximo del 90 %. El vídeo ilustra una cadena de cuatro golpes con tiradas fijas. La cantidad de golpes depende de las tiradas. Inti por sí mismo no inflige daño.
+
+La prueba [comprobar-inti.cjs](./comprobar-inti.cjs) usa Playwright con Chromium. Desde la raíz del repositorio, con las dependencias de desarrollo instaladas, ejecuta `node docs/picori/comprobar-inti.cjs`. Para usar Edge, asigna `msedge` a la variable de entorno `PICORI_BROWSER`.
+
 ## Heridas en la ficha
 
 ![La misma postura del Picori con 230, 115 y 9 PV de un máximo de 230](./estados-ficha.png)
@@ -60,6 +72,7 @@ La lámina de las 12 propuestas muestra los matices del contorno más oscuro al 
 - [picori.js](./picori.js) contiene los trazos y la animación. `detailedPicori` dibuja la ficha y el retrato. `picori` dibuja el modelo de combate. Ambos usan la misma selección de rasgos.
 - [animaciones.js](./animaciones.js) define los tiempos y las posturas de cada acción. `actionPose` calcula el movimiento según el tiempo, los PV máximos y la forma del pico.
 - [efectos.js](./efectos.js) dibuja los proyectiles, las plumas, el polvo y los indicadores de estado.
+- [inti.js](./inti.js) calcula el bono por equipo y anima la invocación, la carrera y el multigolpe.
 - [plumajes.js](./plumajes.js) define los ocho tonos de referencia de cada paleta y calcula los matices intermedios de las plumas.
 - [index.html](./index.html) contiene la interfaz y sus estilos.
 - `assets/recursos.js` reúne los fondos, las barras y los fotogramas de los Dinos de referencia para poder abrir el taller localmente y exportar la ficha desde Canvas. Proceden de los recursos del cliente de DinoLegado y de `@eternaltwin/dinorpg_animations` 1.0.10. Consulta los [créditos del proyecto](../../NOTICE.md).
