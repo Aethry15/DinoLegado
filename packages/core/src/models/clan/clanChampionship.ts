@@ -394,8 +394,8 @@ export interface ClanMembershipEvent {
 /**
  * The clan whose prize each player gets: the last registered clan they belonged to from the start of
  * the championship on. A player who leaves keeps the prize of the clan they left, unless they then join
- * another registered clan, whose prize they get instead. Nobody changes clan during the final phases,
- * so the answer does not move after they begin. `currentMembers` covers the members the history misses.
+ * another registered clan, whose prize they get instead. Recruitment closes at the first knockout
+ * battle. `currentMembers` covers the members the history misses.
  */
 export function clanChampionshipPrizeClans(
 	registered: readonly number[],

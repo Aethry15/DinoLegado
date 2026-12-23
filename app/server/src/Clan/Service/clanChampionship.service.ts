@@ -176,10 +176,7 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 	return placements;
 }
 
-/**
- * Members cannot join, leave, be excluded from or delete a clan registered in a championship from the
- * start of its final phases to its end: the prizes follow the clans as they stood then.
- */
+/** Leaving, expelling members and disbanding are locked as soon as the bracket is drawn. */
 export async function assertClanMembershipOpen(
 	clanIds: (number | null | undefined)[],
 	db: Pick<Tx, 'clanChampionshipEntry'> = prisma
@@ -188,6 +185,24 @@ export async function assertClanMembershipOpen(
 	if (ids.length === 0) return;
 	const locked = await db.clanChampionshipEntry.findFirst({
 		where: { clanId: { in: ids }, championship: { phase: 'finals', finishedAt: null } },
+		select: { id: true }
+	});
+	if (locked) throw new ExpectedError('clanBattle.membershipLocked', { statusCode: 409 });
+}
+
+/** Recruitment closes for all entries at the first knockout battle, not at the draw or a bye. */
+export async function assertClanAdmissionOpen(clanId: number, db: Pick<Tx, 'clanChampionshipEntry'>, at = new Date()) {
+	const locked = await db.clanChampionshipEntry.findFirst({
+		where: {
+			clanId,
+			championship: {
+				phase: 'finals',
+				finishedAt: null,
+				matches: {
+					some: { round: { gt: CLAN_CHAMPIONSHIP_GROUP_ROUNDS }, battle: { startAt: { lte: at } } }
+				}
+			}
+		},
 		select: { id: true }
 	});
 	if (locked) throw new ExpectedError('clanBattle.membershipLocked', { statusCode: 409 });

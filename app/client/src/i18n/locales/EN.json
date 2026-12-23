@@ -21,7 +21,7 @@
 		"occupied": "The Dino is currently in combat.",
 		"pageTitle": "DinoLegado [ Clan Championship ]",
 		"title": "Clan Championship",
-		"help": "The Clan Championship is played every two months: a group phase, then final phases between the best eight. Click a score to see its board. Only Dinoz of level 25 or lower may fight. From the final phases on nobody can join or leave the registered clans; a player who leaves a clan earlier still gets that clan's prize, unless they join another registered clan.",
+		"help": "The Clan Championship takes place every two months. The top eight clans in the group stage advance to the knockout rounds. Click a score to see its board. Only Dinoz of level 25 or lower may fight. Registered clans can receive applications and accept members until the first knockout battle starts. You can no longer leave once the bracket is drawn. If you leave earlier, you keep that clan's prize unless you join another registered clan.",
 		"noBattles": "This clan has not fought any battle yet.",
 		"status": {
 			"scheduled": "Scheduled",
@@ -1415,7 +1415,7 @@
 			"fallen": "This Dinoz fell in the battle and cannot enter again.",
 			"level": "Only Dinoz of level {level} or lower may fight in the championship.",
 			"noLevelUp": "This Dinoz cannot level up while it is on the championship board.",
-			"membershipLocked": "During the final phases of the Clan Championship nobody can join, leave or be excluded from a registered clan, and it cannot be deleted.",
+			"membershipLocked": "Applications and admissions to registered clans close when the first knockout battle starts. Once the bracket is drawn, members cannot leave or be expelled and clans cannot disband. These restrictions end when the championship is over.",
 			"playerLimit": "You already have the maximum number of Dinoz on the board.",
 			"clanLimit": "Your clan already has the maximum number of Dinoz on the board.",
 			"rankLimit": "Your clan has already used its {max} rank Dinoz in this battle.",
