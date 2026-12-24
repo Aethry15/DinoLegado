@@ -25,10 +25,15 @@ export const DialogService = {
 			params: { dinozId }
 		});
 	},
-	resumeDialog(dinozId: number, dialogId: string, phaseId: string): Promise<DialogPhaseResponse> {
+	resumeDialog(
+		dinozId: number,
+		dialogId: string,
+		phaseId: string,
+		sequenceProof?: string
+	): Promise<DialogPhaseResponse> {
 		return api.post<DialogPhaseResponse>(
 			`/dialog/${dialogId}/resume`,
-			{ phaseId },
+			{ phaseId, ...(sequenceProof && { sequenceProof }) },
 			{
 				params: { dinozId }
 			}

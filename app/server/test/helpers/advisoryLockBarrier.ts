@@ -12,6 +12,7 @@
  */
 import pg from 'pg';
 
+import { countWaitingTurns } from '../../src/utils/database/connectionSlots.js';
 import { EXPECTED_TEST_DATABASE } from './assert-test-database.js';
 
 export type AdvisoryKey =
@@ -151,7 +152,10 @@ export async function countAdvisoryWaiters(control: pg.Client, key: AdvisoryKey)
 	return rows[0]?.waiting ?? 0;
 }
 
-/** Waits (bounded) until at least `count` sessions are blocked on the lock. Throws on timeout. */
+/**
+ * Waits (bounded) until at least `count` operations are blocked on the lock. Throws on timeout.
+ * Only the first action of an account waits in PostgreSQL; the next ones queue in order inside the server.
+ */
 export async function waitForAdvisoryWaiters(
 	control: pg.Client,
 	key: AdvisoryKey,
@@ -160,7 +164,8 @@ export async function waitForAdvisoryWaiters(
 ): Promise<void> {
 	const deadline = Date.now() + timeoutMs;
 	for (;;) {
-		const waiting = await countAdvisoryWaiters(control, key);
+		const queued = key.kind === 'gameplay' ? countWaitingTurns(key.userId) : 0;
+		const waiting = queued + (await countAdvisoryWaiters(control, key));
 		if (waiting >= count) return;
 		if (Date.now() >= deadline) {
 			throw new Error(`[advisory-barrier] ${describeKey(key)}: ${waiting}/${count} waiters after ${timeoutMs} ms.`);

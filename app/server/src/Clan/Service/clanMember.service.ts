@@ -172,9 +172,11 @@ export async function excludeClanMember(req: FastifyRequest, reply: FastifyReply
 
 	await prisma.$transaction(async tx => {
 		await assertClanMembershipOpen(clanId, tx);
-		await tx.clanMember.delete({
-			where: { id: memberId }
+		const removed = await tx.clanMember.deleteMany({
+			where: { id: memberId, clanId }
 		});
+		// Un doble clic manda dos expulsiones a la vez: la segunda ya no tiene nada que hacer.
+		if (removed.count === 0) return;
 		await tx.user.update({
 			where: { id: member.userId },
 			data: { clanId: null }

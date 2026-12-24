@@ -203,7 +203,8 @@ export default defineComponent({
 			hasExcludeRight: false as boolean,
 			hasAcceptAndDenyRequestsRight: false as boolean,
 			selfMember: undefined as ClanMember | undefined,
-			maxMembers: CLAN_MAX_MEMBERS_AMOUNT
+			maxMembers: CLAN_MAX_MEMBERS_AMOUNT,
+			excludingMember: null as number | null
 		};
 	},
 	computed: {
@@ -345,7 +346,8 @@ export default defineComponent({
 				rejectLabel: this.$t('popup.reject'),
 				icon: 'pi pi-trash'
 			});
-			if (res) {
+			if (res && this.excludingMember !== id) {
+				this.excludingMember = id;
 				try {
 					await ClanService.excludeClanMember(Number(this.$route.params.id), id);
 					this.removeMemberFromClan(id);
@@ -353,7 +355,8 @@ export default defineComponent({
 					await this.getJoinRequestsList();
 				} catch (err) {
 					errorHandler.handle(err, this.$toast);
-					return;
+				} finally {
+					this.excludingMember = null;
 				}
 			}
 		},

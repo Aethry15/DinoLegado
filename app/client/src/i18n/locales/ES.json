@@ -1000,6 +1000,10 @@
 			"notEnoughDinoz": "Este jugador necesita al menos 2 Dinos disponibles para combatir en el dojo.",
 			"busy": "El dojo está ocupado. Espera unos segundos y recarga la página.",
 			"next": "Siguiente simulación"
+		},
+		"tournamentFormats": {
+			"ffa": "Todos contra todos",
+			"custom": "Personalizado"
 		}
 	},
 	"manageDinoz": {
@@ -1540,6 +1544,10 @@
 				"dinozTooHighLevel": "Todos los Dinos de tu equipo deben ser de nivel {maxLevel} o inferior.",
 				"notEnoughDiversity": "Tu equipo debe tener al menos {required} razas diferentes (ahora tiene {count}).",
 				"noTeamToDelete": "No tienes ningún equipo inscrito que eliminar."
+			},
+			"challenge": {
+				"noActiveSeries": "No hay ninguna serie en curso.",
+				"noSeriesLeft": "Ya no te quedan series disponibles."
 			}
 		},
 		"clan": {
@@ -13093,7 +13101,8 @@
 		"sessionOutdated": "La sesión cambió durante el movimiento. Actualiza la página.",
 		"actionUnavailable": "Todavía hay una acción no disponible. Comprueba los Dinos del grupo.",
 		"irmaUsedOne": "Has usado {count} Poción de la Bruja Lola para tu grupo de Dinos.",
-		"irmaUsedMany": "Has usado {count} pociones de la Bruja Lola para tu grupo de Dinos."
+		"irmaUsedMany": "Has usado {count} pociones de la Bruja Lola para tu grupo de Dinos.",
+		"guardianBlocks": "Un guardián te cierra el paso."
 	},
 	"errors": {},
 	"sneak": {

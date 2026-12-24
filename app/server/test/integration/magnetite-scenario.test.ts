@@ -7,6 +7,7 @@ import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { listAvailableDialogs, selectDialogLink, startDialog } from '../../src/Dialog/Service/dialog.service.js';
+import { createDialogProof } from '../../src/Dialog/Service/dialogProof.js';
 import { getDinozFightDataRequest } from '../../src/Dinoz/Controller/getDinozFight.controller.js';
 import { prisma } from '../../src/prisma.js';
 import {
@@ -176,6 +177,16 @@ async function completeDialog(params: { userId: string; dinozId: number; dialogI
 function hasDialog(dialogs: Awaited<ReturnType<typeof listAvailableDialogs>>, dialogId: string) {
 	return dialogs.some(dialog => dialog.id === dialogId);
 }
+
+/** What the server hands out when the conversation reaches the assault. */
+const assaultProof = (userId: string, dinozId: number) =>
+	createDialogProof({
+		kind: 'fight',
+		userId,
+		dinozId,
+		dialogId: 'magnetite_citadel_guard_assault',
+		phaseId: 'fight'
+	});
 
 describe('Magnetite scenario', () => {
 	describe('atomic progression', () => {
@@ -443,6 +454,31 @@ describe('Magnetite scenario', () => {
 			expect(await hasStatus(dinoz.id, DinozStatusId.ANTI_SEDH_POTION)).toBe(false);
 			expect(await getMagnetProgression(user.id)).toBe(MagnetiteProgression.FINAL_ASSAULT);
 		});
+
+		it.each([
+			['el Dino que la llevaba ya no la tiene', false],
+			['la lleva otro Dino de la cuenta', true]
+		])('decide la emboscada cuando el grupo va sin poción: %s', async (_name, otherCarries) => {
+			const user = await createTestUser({ withTutorial: false });
+			const dinoz = await createStrongDinoz(user.id, PlaceEnum.PORTE_DE_SYLVENOIRE);
+			await setMagnetProgression(user.id, MagnetiteProgression.POTION_READY);
+			if (otherCarries) {
+				const other = await createStrongDinoz(user.id, PlaceEnum.DINOVILLE);
+				await addStatus(other.id, DinozStatusId.ANTI_SEDH_POTION);
+			}
+			const input = await buildFightInput(
+				user.id,
+				dinoz.id,
+				dinoz.placeId,
+				PlaceEnum.GO_TO_STEPPES,
+				PlaceEnum.FRONTIERE_CREPITANTE
+			);
+			const result = await processMagnetiteScenarioMoveFight(input);
+			expect(result === false).toBe(otherCarries);
+			expect(await getMagnetProgression(user.id)).toBe(
+				otherCarries ? MagnetiteProgression.POTION_READY : MagnetiteProgression.FINAL_ASSAULT
+			);
+		});
 	});
 
 	describe('final assault', () => {
@@ -462,7 +498,8 @@ describe('Magnetite scenario', () => {
 					dinozId: dinoz.id,
 					dialogId: 'magnetite_citadel_guard_assault',
 					phaseId: 'fight',
-					autoReequip: false
+					autoReequip: false,
+					fightProof: assaultProof(user.id, dinoz.id)
 				}
 			});
 			expect(response.statusCode).toBe(200);
@@ -500,7 +537,8 @@ describe('Magnetite scenario', () => {
 					payload: {
 						dinozId: dinoz.id,
 						dialogId: 'magnetite_citadel_guard_assault',
-						phaseId: 'fight'
+						phaseId: 'fight',
+						fightProof: assaultProof(user.id, dinoz.id)
 					}
 				});
 			const responses = await Promise.all([fight(), fight()]);

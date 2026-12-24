@@ -13,7 +13,7 @@ import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { MAGNETITE_SCENARIO_KEY, MagnetiteProgression } from '@dinorpg/core/models/scenarios/data/magnetiteScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
-import { Prisma } from '../../../../prisma/index.js';
+import { DinozState, Prisma } from '../../../../prisma/index.js';
 import { calculateFightVsMonsters, rewardFightVsMonsters } from '../../Fight/Service/fight.service.js';
 import { prisma } from '../../prisma.js';
 import { getUserScenarioProgression, setUserScenarioProgression } from '../Controller/scenarioProgress.controller.js';
@@ -257,7 +257,17 @@ async function shouldStartDarkGoupignonAmbush(input: ScenarioMoveFightInput): Pr
 	if (scenario.progression !== MagnetiteProgression.POTION_READY) {
 		return false;
 	}
-	return input.team.some(dinoz => dinoz.status.some(status => status.statusId === DinozStatusId.ANTI_SEDH_POTION));
+	if (input.team.some(dinoz => dinoz.status.some(status => status.statusId === DinozStatusId.ANTI_SEDH_POTION))) {
+		return true;
+	}
+	// Si la cuenta ya no tiene a ningún Dino con la poción (reencarnado, vendido o sacrificado), la búsqueda sigue igual.
+	const carriers = await prisma.dinozStatus.count({
+		where: {
+			statusId: DinozStatusId.ANTI_SEDH_POTION,
+			dinoz: { userId: input.user.id, OR: [{ state: null }, { state: { not: DinozState.sacrificed } }] }
+		}
+	});
+	return carriers === 0;
 }
 
 /**

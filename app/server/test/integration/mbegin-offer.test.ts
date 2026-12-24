@@ -107,6 +107,15 @@ function choose(actor: Actor, phaseId: string, linkId: string, sequenceProof?: s
 	});
 }
 
+/** Opens a conversation and answers it as the page does: each answer carries the proof received with it. */
+async function follow(actor: Actor, dialogId: string, first: string, ...steps: [linkId: string, phaseId: string][]) {
+	let current = phase(await open(actor, dialogId), first);
+	for (const [linkId, phaseId] of steps) {
+		const proof = current.links.find(link => link.id === linkId)?.sequenceProof;
+		current = phase(await choose(actor, current.phaseId, linkId, proof, dialogId), phaseId);
+	}
+}
+
 function phase(response: { statusCode: number; body: string; json: <T>() => T }, id: string) {
 	expect(response.statusCode, response.body).toBe(200);
 	const result = response.json<DialogPhaseResponse>();
@@ -389,10 +398,9 @@ describe('Hombre raro account mission offer', () => {
 		const preparer = await dino(buyer.user, PlaceEnum.PORT_DE_PRECHE, false);
 		await addStatusToDinoz(preparer.dinozId, DinozStatusId.RASCAPHANDRE_DECOY);
 		await prisma.userItems.create({ data: { userId: buyer.user.id, itemId: Item.HOT_BREAD, quantity: 1 } });
-		phase(await choose(preparer, 'begin', 'askBread', undefined, JOVEBOZE_ISLAND_DIALOG_ID), 'askBread');
-		phase(await choose(preparer, 'askBread', 'giveBread', undefined, JOVEBOZE_ISLAND_DIALOG_ID), 'access');
+		await follow(preparer, JOVEBOZE_ISLAND_DIALOG_ID, 'begin', ['askBread', 'askBread'], ['giveBread', 'access']);
 		expect((await open(transferred)).statusCode).toBe(400);
-		phase(await choose(transferred, 'begin', 'why', undefined, MONISL_FRUTOX_GUARD), 'why');
+		await follow(transferred, MONISL_FRUTOX_GUARD, 'begin', ['why', 'why']);
 		const begin = phase(await open(transferred, MONISL_VEGETOX_GUARD), 'begin');
 		const where = phase(
 			await choose(transferred, 'begin', 'where', begin.links[0].sequenceProof, MONISL_VEGETOX_GUARD),

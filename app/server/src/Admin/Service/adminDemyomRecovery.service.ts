@@ -172,6 +172,7 @@ export async function cancelFundedCursedOffer(
 				offer.dinozId !== provisional.dinozId ||
 				!offer.dinozId ||
 				!offer.sellerId ||
+				offer.sellerPaidAt !== null ||
 				offer.sellerId !== provisional.sellerId ||
 				offer.sellerId === bid.userId ||
 				offer.dinoz?.userId !== offer.sellerId ||

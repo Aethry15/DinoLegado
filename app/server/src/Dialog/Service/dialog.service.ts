@@ -212,8 +212,9 @@ export async function assertDialogAvailability(
 		dialog,
 		now
 	});
+	if (opening && context.dinoz.placeId !== dialog.place) throw new ExpectedError('dialogNotAvailable');
 	if (isMorgAftermath(context)) {
-		if (!opening || context.dinoz.placeId !== dialog.place) throw new ExpectedError('dialogNotAvailable');
+		if (!opening) throw new ExpectedError('dialogNotAvailable');
 		return getDialogPhase(dialog, 'fight_win');
 	}
 	if (
@@ -559,6 +560,18 @@ function getFightReturnCompletionState(
 		}
 	}
 	return hasCompletionProof ? true : null;
+}
+
+/** Whether `phaseId` follows a fight that leaves its victory in the account (a step, a status or a collection). */
+export function isRecordedFightReturn(dialogId: string, phaseId: string): boolean {
+	const dialog = getDialogById(dialogId);
+	const returnPhase = getDialogPhase(dialog, phaseId);
+	const fightPhase = findDialogFightPhaseByReturnPhase(dialog, returnPhase.id);
+	return (
+		!!fightPhase &&
+		(!!getDialogFightLockStatusKey(fightPhase, returnPhase) ||
+			returnPhase.effects.some(effect => effect.type === 'scenario' || effect.type === 'collection'))
+	);
 }
 
 function findAvailablePostFightResumePhase(

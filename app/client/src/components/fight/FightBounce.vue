@@ -254,6 +254,7 @@ export default defineComponent({
 						},
 						query: {
 							phaseId: this.fight.dialogReturn.phaseId,
+							...(this.fight.dialogReturn.proof ? { proof: this.fight.dialogReturn.proof } : {}),
 							...(this.$route.query.returnTo ? { returnTo: String(this.$route.query.returnTo) } : {})
 						}
 					});

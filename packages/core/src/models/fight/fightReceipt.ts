@@ -134,7 +134,7 @@ const fightResult = shape({
 	startText: optional(fightText),
 	endText: optional(fightText),
 	dungeonReturn: optional(dungeonContext),
-	dialogReturn: optional(shape({ dialogId: isString, phaseId: isString })),
+	dialogReturn: optional(shape({ dialogId: isString, phaseId: isString, proof: optional(isString) })),
 	background: optional(isString),
 	itemWon: optional(isId),
 	itemWonQuantity: optional(isNumber),

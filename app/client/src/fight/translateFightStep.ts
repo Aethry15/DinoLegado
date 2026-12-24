@@ -280,7 +280,7 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 			return [
 				t(`fight.step.${fightStep.action}`, {
 					fighter: getFighterName(fightStep.fighter, t),
-					item: t(`item.name.${itemNameList[fightStep.itemId]}`)
+					item: t(`items.name.${itemNameList[fightStep.itemId]}`)
 				})
 			];
 		case 'hypnotize':

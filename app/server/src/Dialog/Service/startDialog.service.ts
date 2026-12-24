@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { startDialog } from './dialog.service.js';
+import { signDialogPhase } from './dialogProof.js';
 
 type StartDialogRequest = FastifyRequest<{
 	Params: {
@@ -18,5 +19,5 @@ export async function startDialogHandler(req: StartDialogRequest, reply: Fastify
 		dinozId: req.query.dinozId,
 		dialogId: req.params.dialogId
 	});
-	return reply.status(200).send(phase);
+	return reply.status(200).send(signDialogPhase(phase, { userId, dinozId: req.query.dinozId }));
 }

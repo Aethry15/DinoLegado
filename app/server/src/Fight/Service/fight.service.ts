@@ -11,6 +11,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { setTimeout as wait } from 'node:timers/promises';
+
 import { DinozItems } from '@dinorpg/core/models/dinoz/dinozItems.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
@@ -296,7 +298,9 @@ async function settleOrdinaryDirectFight(userId: string, { operationId, dinozId,
 			);
 		} catch (error) {
 			if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2034') throw error;
-			if (attempt >= 2) throw new ExpectedError('fightOperationRetry', { statusCode: 503 });
+			if (attempt >= 5) throw new ExpectedError('fightOperationRetry', { statusCode: 503 });
+			// Several players fighting at the same moment clash: let the others finish before trying again.
+			await wait(Math.random() * 100 * (attempt + 1));
 		}
 	}
 }

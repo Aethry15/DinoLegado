@@ -1,4 +1,3 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fightResult.js';
@@ -8,6 +7,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import type { Prisma } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { canReadDevourerReplay } from '../../Devourer/devourerReplayAccess.js';
 import { rewardDevourerVictory } from '../../Devourer/devourerRewards.js';
 import { DEVOURER_PLACES, lockDevourerTerritoryTx } from '../../Devourer/devourerSettlement.js';
@@ -17,10 +17,10 @@ import { dischargeDinozScale } from '../../Inventory/Controller/dischargeDinozSc
 import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
 import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
-import { useStoredAction } from '../Controller/updateDinoz.controller.js';
 import { lockUserGameplayTransaction, withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { isAlive } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { STANDARD_PVP_RULES } from '../../utils/fight/fight.mapper.js';
+import { useStoredAction } from '../Controller/updateDinoz.controller.js';
 
 type DevourerParams = {
 	id: string;
@@ -149,7 +149,6 @@ async function performDevourerAttack(
 			where: { placeId },
 			data: { userId, dinozs: { set: team.map(d => ({ id: d.id })) } }
 		});
-		await tx.user.update({ where: { id: user.id }, data: { devourerAttacksLeft: { decrement: 1 } } });
 		return { success: true, fight: null, victory: true };
 	}
 	const fightResult = calculateFightBetweenPlayers(

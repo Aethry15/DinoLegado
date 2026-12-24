@@ -881,6 +881,8 @@
 		"build": "Build my Dojo",
 		"group": "Group {group}",
 		"seeFinal": "See the final",
+		"remainingSeries": "Series left: {qty}",
+		"dailyResetTooltip": "You have {qty} series left.&&During the qualifiers, 5 challenge series are added every day at midnight and are kept if you do not use them.&&For each series you finish, you win a :ticket:.",
 		"dailyReset": "You are at the challenge wave {qty}.&&For each wave finished, you win a :ticket:.&&//You can finish up to {max} waves per day maximum.//",
 		"soon": "Soon",
 		"seeFight": "Watch the fight between {playerA} and {playerB}",
@@ -889,9 +891,11 @@
 		"on": "Enabled",
 		"off": "Disabled",
 		"timer": {
+			"starting": "The tournament is starting soon! Qualifiers will begin in {day} day(s), {hours} hour(s) and {minutes} minute(s).",
 			"qualification": ":chrono: Qualifications will finish in {day} days, {hours} hours and {minutes} minutes.",
 			"pools": ":chrono:: Next group stage fight will happen in {day} days, {hours} hours and {minutes} minutes.",
 			"finals": ":chrono:: Next final stage fight will happen in {day} days, {hours} hours and {minutes} minutes.",
+			"over": "The tournament is over! Thank you for taking part, and see you at the next one!",
 			"nextQualif": ":chrono:: Next qualifications will start in {day} days, {hours} hours and {minutes} minutes.",
 			"cashPrice": ":gold: The cash prize for this tournament is {cashPrice} :gold:!!",
 			"noTeam": "You have not registered a team for this tournament."
@@ -955,6 +959,12 @@
 			"validate": "Validate selection",
 			"edit": "Modify my selection",
 			"launch": "Start the fight",
+			"abandon": "Abandon the series",
+			"confirmAbandon": "Are you sure you want to abandon the current series? It will count as used and your team will be reset so you can form a new one.",
+			"abandonSuccess": "You have abandoned the series. You can now form a new team.",
+			"noSeriesLeftDisclaimer": "**No series available**&&You have used all your available fight series. Come back tomorrow to get 5 new ones!",
+			"noActiveSeries": "There is no series in progress.",
+			"noSeriesLeft": "You have no series left.",
 			"challenge": {
 				"kill": "Achieve victory by destroying your opponent before time runs out, don't give them a chance!",
 				"takeAttack": "Achieve victory by taking a maximum of {goal} attacks from your opponent.",
@@ -990,6 +1000,10 @@
 			"notEnoughDinoz": "This player needs at least 2 available Dinoz to fight in the dojo.",
 			"busy": "The dojo is busy. Wait a few seconds and reload the page.",
 			"next": "Next simulation"
+		},
+		"tournamentFormats": {
+			"ffa": "Free for All",
+			"custom": "Custom"
 		}
 	},
 	"manageDinoz": {
@@ -1001,7 +1015,13 @@
 		"tournament": {
 			"start": {
 				"title": "New Inter Dojo Tournament",
+				"excerpt": "A new Inter-Dojo Tournament begins! Prepare your teams and fight for glory!",
 				"content": "## Tournaments\n\nThe qualifying rounds will take place until {endDate}. The team creation rules are:\n\n* Teams consist of {teamSize} members with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards will be as follows:\n\n* For 1st place, a rare Toufufu egg, a legendary box, and 15% of the cash prize.\n* For 2nd place, a Toufufu egg, a legendary box, and 10% of the cash prize.\n* For 3rd and 4th place, a Toufufu egg, an epic box, and 7.5% of the cash prize each.\n* For 5th to 8th place, a rare box and 4% of the cash prize each.\n* For 9th to 16th place, a rare box and 2% of the cash prize each.\n* For 17th to 32nd place, 1% of the cash prize each.\n* For 33rd to 48th place, 0.75% of the cash prize each.\n* For 49th to 64th place, 0.625% of the cash prize each.\n\n### Qualification Rewards\n\nDon't forget that there are rewards for players who reach the 500, 750, 1000, 1200, 1300, and 1400 point milestones at the end of the qualifying rounds!\n\nGood luck to everyone in the tournament!"
+			},
+			"end": {
+				"title": "End of the Inter-Dojo Tournament!",
+				"excerpt": "The Inter-Dojo Tournament is over! Congratulations to our great champions!",
+				"content": "## End of the Inter-Dojo Tournament\n\n**T**he Inter-Dojo Tournament is now over!\n\n**C**ongratulations to {winner}, who takes home the Zen medal and some wonderful rewards! Congratulations as well to the brave runner-up {runnerUp}, who put up a splendid fight!\n\n**Y**ou can watch the final and the whole tournament again and again from your dojo to study the techniques of the other players. One day you too may take your team to the top of the ranking and perhaps win the prestigious Zen medal!\n\n**T**hank you all for taking part! The rewards have been handed out. See you at the next tournament!"
 			},
 			"poison": {
 				"enabled": "Poison is enabled.",
@@ -1529,6 +1549,10 @@
 				"dinozTooHighLevel": "All Dinoz on your team must be level {maxLevel} or lower.",
 				"notEnoughDiversity": "Your team must include at least {required} different races (currently {count}).",
 				"noTeamToDelete": "You have no registered team to remove."
+			},
+			"challenge": {
+				"noActiveSeries": "There is no series in progress.",
+				"noSeriesLeft": "You have no series left."
 			}
 		},
 		"clan": {
@@ -2245,6 +2269,7 @@
 			"Contamination": "Contamination",
 			"WormCall": "Call",
 			"Invisibility": "Invisibility",
+			"Yakuzi": "Yakuzi!!!",
 			"MouktizSummon": "Minimouk Summon",
 			"Faster": "Faster",
 			"Boom": "Boom",
@@ -3216,6 +3241,7 @@
 			"fake2": "????",
 			"gotow": "Enter the Dark Tower",
 			"rechut": "Go back to the surface",
+			"itlost": "Set off in pursuit of Igor",
 			"sporte": "Gates of Caushemesh",
 			"gotost": "Return to the Magnetic Steppes",
 			"gotoca": "Enter Caushemesh",
@@ -3334,6 +3360,8 @@
 			"fake": "A deserted island, commonly known as the Isle of Damnation, where anguished souls come to die. It's particularly dark here...",
 			"fake2": "A desert island, commonly known as the Isle o' Will-o-the-wisp, these spirits spread hopelessness and death. It's particularly dark over here...",
 			"rechut": "Thanks to the piece of the piece of the Dark Orb you have in your possession, you can return to the surface. The overwhelming brightness blinds you for a few minutes, spending too much time in the Dark World doesn't seem to be a great idea.",
+			"itlost": "Thanks to the Yakuzi Aura, you can go back to the Coral Mines. Quick! This time you must reach Totem Island!",
+			"itotem": "Totem Island is home to a surviving group of Kabukis who were miraculously saved by a strange man during the Great Cataclysm. Their benefactor then raised an immense Totem in the centre of the island, which keeps out anyone without the Kabuki Aura...",
 			"cporte": "At last, the face of Caushemesh, that most mysterious nation. It is hard to believe this was once the mightiest state in Dinoland. Caushemesh now looks like a blasted crater, bathed in ether, the endless source of energy that led to the disaster and gave this world its present face.",
 			"cacrop": "A city looms over a gigantic pit filled with ether. The Acropolis is deserted and every house is boarded up, yet suspicious noises escape from behind the sealed walls, a sign that someone still lives here.",
 			"cgrav": "Research was once carried out in a factory on this island. A small accident blasted the surface of the islet and, with the gravity condenser out of control, a core formed and created a new artificial gravity. Round like a little planet, the island drifts on the currents of ether; it takes an hour to pass by every possible destination.",
@@ -4168,6 +4196,14 @@
 			"garou2": "Werezore",
 			"amanp3": "Amenpenne",
 			"mimic3": "Mimic",
+			"yakuzi": "Yakuzi",
+			"???": "???",
+			"Ninjutsu": "Ninjutsu",
+			"Kage": "Kage",
+			"igor": "Prof. Igor",
+			"Barbara": "Barbara",
+			"Choupette": "Choupette",
+			"Poupoule": "Poupoule",
 			"ksudbs": "Southern Korgon",
 			"doro": "Dorogon",
 			"groms": "Gromster",
@@ -4451,6 +4487,10 @@
 	"npc": {
 		"clinic": {
 			"name": "Anna Tomie",
+			"nurseName": "Nurse",
+			"sellerName": "Wine merchant",
+			"eugeneName": "Professor Eugene",
+			"michelName": "Michel the Guide",
 			"dialog": {
 				"services": {
 					"liste": "Still have time? I have a few assignments to help keep the clinic running.",
@@ -4463,6 +4503,59 @@
 					"ope": "Cosmetic surgery permanently changes your Dinoz’s face. It takes one hour and is allowed once every 30 days per Dinoz. Rare visual features may be lost. Do you want to continue?",
 					"oui": "Your Dinoz is now with the surgeon. Come back in one hour to discover its new face!",
 					"non": "Your Dinoz looks relieved. You decide to keep its familiar appearance."
+				},
+				"intro": {
+					"begin": "As you walk through the streets of Dinoville, you notice someone waving you over...",
+					"salut": "Hello, Dinoz Master. My name is Anna Tomie, I have just arrived in town and I could use your help.",
+					"aide": "Well, you see, I'm settling in Dinoville to practise my profession. I would like to build a clinic... I have the King's permission, but I can't find anywhere to build it.",
+					"info": "I come from a land further north. Anna Tomie isn't my real name, I wanted something with more local colour... But were you even listening to me?",
+					"blabla": "If you would be so kind as to go around Dinoville and ask the locals where to find a secluded spot for this building, you would be a darling.",
+					"end": "Anna Tomie has already gone off to talk to someone else. If you want to impress her, you'd better hurry!",
+					"quit": "I see you're not the person I'm looking for... Never mind."
+				},
+				"eugene": {
+					"avis": "Oh? So that nurse has wrapped you around her finger too? I refuse to have such a noisy neighbour: we need peace and quiet for our research.",
+					"non": "Don't insist, there are already too many buildings in Dinoville. Look somewhere else.",
+					"end": "You walk away, a little disappointed. Who could tell you more?"
+				},
+				"michel": {
+					"avis": "A clinic? Good idea! You need a fairly secluded spot for a building that size. Perhaps you'll find what you're looking for on the west side of town? Go and have a look there.",
+					"super": "You walk away, satisfied, towards Dinoplaza."
+				},
+				"sommelier": {
+					"begin": "Good day, lover of fine things! Let me guide you through our finest vintages. The Château Moulinsart 128 is delicious, and the Pet-Sec l'Oignon 142 is becoming rare...",
+					"ou": "A clinic? What do I care? I don't think patients drink wine.",
+					"oue": "Oh really? And who says this nurse knows enough about wine to sell it?",
+					"truc": "Well, I could sacrifice part of Dinoville's vineyards... It wouldn't be a great loss. Ahem, I didn't say anything!",
+					"end": "The wine merchant agrees to give up part of his vineyards so the clinic can be built.",
+					"quit": "I was wrong about you. We don't share the same values! Be gone!"
+				},
+				"return": {
+					"begin": "Ah, news from my champion at last!",
+					"suite": "I'm so happy! Quick, tell me where this wonderful place is.",
+					"vin": "The wine merchant? How sweet of him! Let's go and see the land. I will thank him properly.",
+					"end": "Anna Tomie has already left without waiting for you."
+				},
+				"site": {
+					"begin": "This is a suitable place for the clinic, but now we need to find some workers...",
+					"cool": "I'm only a frail nurse. Were you going to let me build it all with my own little hands?",
+					"snif": "Ask your friends to help you. As strong as you are, you must belong to a clan!",
+					"dinoz": "The more of you there are, the faster it will go. Ideally, you should gather as many Dinoz Masters as possible.",
+					"voir": "Thank you! I knew I could count on someone so generous!",
+					"merci": "You need to gather as many Dinoz as possible with your clan to build the clinic."
+				},
+				"finished": {
+					"begin": "What? You've already finished? Let me see!",
+					"ok": "You show Anna the result of all those hours of work. Your team spirit has overcome every difficulty!"
+				},
+				"opening": {
+					"begin": "Bravo! You and your friends have built a magnificent clinic! Well, I've seen better, but it will have to do...",
+					"ok": "Come now, no one shall say I am ungrateful. Come back and see me from time to time, and I will offer you my services for free!",
+					"merci": "Actually it's Mrs., sorry big guy..."
+				},
+				"lost": {
+					"begin": "Dinoz Master, weren't you going to help us build the clinic? Your new clan has no access to its services: build it again with them.",
+					"end": "Come on, come on, to work!"
 				}
 			},
 			"choice": {
@@ -4474,6 +4567,54 @@
 					"ope": "I would like cosmetic surgery for my Dinoz.",
 					"oui": "Yes, I confirm this irreversible operation!",
 					"non": "No, I prefer its current appearance."
+				},
+				"intro": {
+					"salut": "Hello, miss... (Wow)!",
+					"aide": "Of course, what can I do for you?",
+					"beat": "Keep gazing at her blissfully...",
+					"blabla": "That is a problem indeed, but it's for a good cause.",
+					"info": "You're not from around here, are you?",
+					"bref": "Sorry for interrupting you, what were you saying?",
+					"end": "I'm running, I'm flying, I'm racing... but where to, by the way?"
+				},
+				"eugene": {
+					"avis": "I'm looking for a place to build a clinic!",
+					"non": "That's a shame, there is plenty of room here.",
+					"end": "Fine, I'll ask someone else."
+				},
+				"michel": {
+					"avis": "Where could a clinic be built?",
+					"super": "Thank you, once again you've been a precious help!"
+				},
+				"sommelier": {
+					"ou": "Actually, I'm looking for a place to build a clinic.",
+					"et": "I've been told your Dinoville Vintage tastes awful!",
+					"oue": "Once they are cured, the patients will come and buy wine! The nurse can help you in the shop.",
+					"truc": "With all these Dinoz Masters, there's no need to be a wine expert...",
+					"end": "I didn't hear a thing!"
+				},
+				"return": {
+					"suite": "I've found you the ideal place to build your clinic!",
+					"vin": "The wine merchant agrees to sacrifice part of his vineyards.",
+					"end": "But I did all the work!",
+					"end2": "Yes, thanks to him we will build a superb clinic."
+				},
+				"site": {
+					"cool": "Oh?",
+					"snif": "How are we going to do it? With just the two of us, it is impossible!",
+					"dinoz": "How many Dinoz exactly?",
+					"voir": "I'll see what I can do...",
+					"merci": "I'll be back with more Dinoz!"
+				},
+				"finished": {
+					"ok": "All right, one... two... three... TA-DA!"
+				},
+				"opening": {
+					"ok": "Huff, huff... But I gave it my all!",
+					"merci": "Thank you very much, miss!"
+				},
+				"lost": {
+					"end": "But..."
 				}
 			}
 		},
@@ -6045,7 +6186,8 @@
 					"gloups": "Adventure always arrives when you least expect it!\n ...\n _(CLassssH KABOUMmmmm, WWwwoooooshhhhhhHHHH, Braacckkkk...)_",
 					"explo": "Oh, that?\n It's just the breach at Mutant falls opening...\n Ah, dammit, yeah - I'm supposed to be keeping an eye on that too!\n No time for a drink now (more's the pity) - I won't let my master down... him or his poisoned chalice...",
 					"fightWin": "You know what yanks my chain? These dark monsters are not supposed to be as strong as this...\n I hope that one of the ancient ones hasn't decided to start poking their nose into this world, that would mean there's trouble ahead for sure...",
-					"fin": "Let's go then, I'll take you to the Atlanteid Islands and you'll see how we kick monster butt round here!"
+					"fin": "Let's go then, I'll take you to the Atlanteid Islands and you'll see how we kick monster butt round here!",
+					"fight": ""
 				},
 				"choice": {
 					"poivrot": "I want to become the most powerful Dinoz Master ever!",
@@ -6075,7 +6217,8 @@
 					"pop": "To the west, via the sticky swamp!\n Watch out, here's another monster from the dark world!",
 					"fightWin": "Well played, you remind me of my younger self...\n Although let's be honest, I'm not as old as Papy Joe...Do you know him?",
 					"papy": "He is an ex-champion of Anguilloz surfing and notorious womanizer, the only keepsake he holds on to from his glory days are his glasses.\n 40 years ago, he promised to never shave again, after (according to legend), he bet he could pull a hair out his nose without crying... and lost.\n He is still something of a local celebrity, and a guy that you should definitely get to know and visit regularly. He is kind of a big deal around here.",
-					"papy2": "Let's keep moving, we're nearly there!"
+					"papy2": "Let's keep moving, we're nearly there!",
+					"fight": ""
 				},
 				"choice": {
 					"pop": "Where do we need to go?",
@@ -6091,7 +6234,8 @@
 					"battle": "OK, now you know how it works, try to defeat the dark dinoz behind you...",
 					"fightWin": "Haha, don't worry, I'm here to make sure nothing too bad happens to you!\n When you get back to Dinotown, I suggest you go and see Master Zen.",
 					"zenith": "He's a character with a dress sense which is marginally more bizarre than his habit of drinking concoctions brewed from infused leaves...\n He learned an admittedly painful but definitely *unique* martial art from his mother, called *capilotraction*!\n He is trying to promote this art and combat training to Dinoz masters, and he'll help you to set up your own Dojo.",
-					"zenith2": "Let's get back on the road."
+					"zenith2": "Let's get back on the road.",
+					"fight": ""
 				},
 				"choice": {
 					"baston": "Does my dinoz always attack with the same power?",
@@ -6121,7 +6265,8 @@
 					"vade": "Leave it to me, this one's more than a handful!",
 					"fightWin": "Cough... Grumph...\n Don't think the great Taurus is gone for good, the infernal moueffe, I'll be back... and then..\n Your world will be plunged into a permanent nightmare.\n I'll make myself scarce for the moment though...",
 					"ouf": "Good Riddance!...\n You still have a long way to go, but rest assured, one day you'll be even stronger than me, and then it will be you who saves Dinoland, but in the mean time - get to training, you must focus on becoming harder, better, faster and yes, stronger!",
-					"move": "You collapse, exhausted by all these combats. Bao Bobtakes you back to Dinotown. All is once more as it was before, as if nothing had ever happened..."
+					"move": "You collapse, exhausted by all these combats. Bao Bobtakes you back to Dinotown. All is once more as it was before, as if nothing had ever happened...",
+					"fight": ""
 				},
 				"choice": {
 					"taurus": "I can't move, its power is crushing me!",
@@ -11387,6 +11532,7 @@
 					"win": "You survived! According to the books of the Elemental Master, you now have a better understanding of lightning..."
 				},
 				"elmaTalk": "This is the second part of the training. Go to the Swamp and kill 3 Eeloz in order to study how their skin generates electricity!",
+				"killeeloz": "Eeloz",
 				"eeloz": {
 					"name": "Study Eeloz Skin",
 					"text": "The Master was right! After having inspected the Eeloz skin, you can see hundreds of « Minilec »: these little bugs naturally generate Lightning energy! You now have a far better knowledge of lightning..."
@@ -12955,7 +13101,8 @@
 		"sessionOutdated": "The session changed during movement. Please refresh.",
 		"actionUnavailable": "An action is still unavailable. Check your party’s Dinoz.",
 		"irmaUsedOne": "You used {count} Irma Potion for your Dinoz party.",
-		"irmaUsedMany": "You used {count} Irma Potions for your Dinoz party."
+		"irmaUsedMany": "You used {count} Irma Potions for your Dinoz party.",
+		"guardianBlocks": "A guardian is blocking your way."
 	},
 	"sneak": {
 		"title": "Infiltration",

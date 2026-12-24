@@ -777,12 +777,14 @@ export function transpileFight(
 			case 'disabledItems':
 				break;
 			case 'endHypnosis':
-				history.push({
-					action: DinoAction.GOTO,
-					fid: step.fighter.id,
-					tid: step.ally.id,
-					saveStartPosition: false
-				});
+				if (step.ally.id !== step.fighter.id) {
+					history.push({
+						action: DinoAction.GOTO,
+						fid: step.fighter.id,
+						tid: step.ally.id,
+						saveStartPosition: false
+					});
+				}
 				history.push({
 					action: DinoAction.FLIP,
 					fid: step.fighter.id

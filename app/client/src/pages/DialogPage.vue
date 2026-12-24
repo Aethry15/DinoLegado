@@ -254,7 +254,12 @@ async function loadDialog() {
 			throw new Error('Dialogue invalide');
 		}
 		dialogState.value = phaseId.value
-			? await DialogService.resumeDialog(dinozId.value, dialogId.value, phaseId.value)
+			? await DialogService.resumeDialog(
+					dinozId.value,
+					dialogId.value,
+					phaseId.value,
+					typeof route.query.proof === 'string' ? route.query.proof : undefined
+				)
 			: await DialogService.startDialog(dinozId.value, dialogId.value);
 		loaded.value = true;
 		/*
