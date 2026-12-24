@@ -153,8 +153,8 @@ export interface DetailedFighter {
 	clanPerks?: ClanEggFightPerks;
 	// Clan Championship: turns left that this fighter loses, immobilized by a rank A Dinoz
 	clanImmobilized?: number;
-	// Clan Championship: the Dinoz this korgon shields (rank SS)
-	clanShieldOf?: number;
+	// Clan Championship: the rank SS Dinoz that called this gorilloz spirit
+	clanSpiritOf?: number;
 }
 
 export interface FighterResultFiche {

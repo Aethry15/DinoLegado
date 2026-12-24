@@ -109,10 +109,7 @@ export const getAllies = (fightData: DetailedFight, fighter: DetailedFighter, li
 
 	// Remove dead and escaped fighters and other team
 	// TODO: try to use list of dead fighters instead
-	// The korgons of a rank SS Dinoz (Clan Championship) only take hits for it: nothing else counts them
-	allies = fightData.fighters.filter(
-		f => f.hp > 0 && !f.escaped && f.attacker === fighter.attacker && f.clanShieldOf === undefined
-	);
+	allies = fightData.fighters.filter(f => f.hp > 0 && !f.escaped && f.attacker === fighter.attacker);
 
 	if (limitTypes?.length) {
 		allies = allies.filter(f => limitTypes.includes(f.type));
@@ -129,9 +126,7 @@ export const getOpponents = (fightData: DetailedFight, fighter: DetailedFighter,
 
 	// Remove dead and escaped fighters and same team
 	// TODO: try to use list of dead fighters instead
-	opponents = fightData.fighters.filter(
-		f => f.hp > 0 && !f.escaped && f.attacker !== fighter.attacker && f.clanShieldOf === undefined
-	);
+	opponents = fightData.fighters.filter(f => f.hp > 0 && !f.escaped && f.attacker !== fighter.attacker);
 
 	if (limitTypes?.length) {
 		opponents = opponents.filter(f => limitTypes.includes(f.type));
@@ -1112,12 +1107,8 @@ const createMonster = (fightData: DetailedFight, fighter: DetailedFighter, monst
 	return monster;
 };
 
-/** Clan Championship: the gorilloz spirits still shielding this Dinoz (rank SS). */
-const clanShieldKorgons = (fightData: DetailedFight, fighter: DetailedFighter) =>
-	fightData.fighters.filter(f => f.clanShieldOf === fighter.id && f.hp > 0 && !f.escaped);
-
 /** Clan Championship: once per war, a rank SS Dinoz that falls to half its life calls its gorilloz spirits. */
-const checkClanShield = (fightData: DetailedFight, fighter: DetailedFighter) => {
+const checkClanSpirits = (fightData: DetailedFight, fighter: DetailedFighter) => {
 	const perks = fighter.clanPerks;
 	if (!perks?.canShield || perks.shielded) return;
 	if (fighter.hp <= 0 || fighter.hp > fighter.maxHp * CLAN_EGG_SHIELD_THRESHOLD) return;
@@ -1126,10 +1117,8 @@ const checkClanShield = (fightData: DetailedFight, fighter: DetailedFighter) => 
 	perks.shielded = true;
 	fightData.steps.push({ action: 'aura', fid: fighter.id, type: AuraFxType.Line, color: '0x9B6BFF' });
 	for (let i = 0; i < CLAN_EGG_SHIELD_SPIRITS; i++) {
-		const spirit = createMonster(fightData, fighter, monsterList.GORILLOZ_SPIRIT);
-		spirit.clanShieldOf = fighter.id;
-		// The spirits never act: they only take hits for their Dinoz
-		spirit.time = Number.MAX_SAFE_INTEGER;
+		// They fight and can be hit like any reinforcement: unlike those of the skill, they are not intangible.
+		createMonster(fightData, fighter, monsterList.GORILLOZ_SPIRIT).clanSpiritOf = fighter.id;
 	}
 };
 
@@ -1146,8 +1135,7 @@ const clanLifeSteal = (fightData: DetailedFight, attacker: DetailedFighter, dama
 /**
  * Clan Championship: the rank D shockwave. Like Crush, one blast hits every opponent but the target of the
  * assault, reinforcements included, with the same damage as the assault's first blow. It cannot be dodged
- * or countered and does not chain. A rank F target still takes 1 less, and a rank SS spirit still takes it
- * for its Dinoz.
+ * or countered and does not chain. A rank F target still takes 1 less.
  */
 const clanShockwave = (
 	fightData: DetailedFight,
@@ -1164,24 +1152,18 @@ const clanShockwave = (
 	fightData.steps = [];
 	for (const target of targets) {
 		const dealt = target.clanPerks?.armor ? Math.max(1, damage - target.clanPerks.armor) : damage;
-		const spirit = clanShieldKorgons(fightData, target)[0];
-		if (spirit) {
-			spirit.hp = 0;
-		} else {
-			target.hp = Math.max(0, target.hp - dealt);
-			updateStat(fightData, target, 'hpLost', dealt);
-		}
+		target.hp = Math.max(0, target.hp - dealt);
+		updateStat(fightData, target, 'hpLost', dealt);
 		fightData.steps.push({
 			action: 'hit',
 			fighter: stepFighter(attacker),
-			target: stepFighter(spirit ?? target),
+			target: stepFighter(target),
 			damage: dealt,
 			critical: false,
 			elements: [ElementType.VOID],
 			skill: Skill.ECRASEMENT
 		});
-		if (spirit) clanSpiritFallen(fightData, target);
-		else checkClanShield(fightData, target);
+		checkClanSpirits(fightData, target);
 		hitSteps.push(fightData.steps);
 		fightData.steps = [];
 	}
@@ -1418,7 +1400,7 @@ const castPrintempsPrecoce = (fightData: DetailedFight, fighter: DetailedFighter
  * Etat primal for the second and Printemps précoce for the third.
  */
 const clanSpiritFallen = (fightData: DetailedFight, owner: DetailedFighter) => {
-	const fallen = CLAN_EGG_SHIELD_SPIRITS - clanShieldKorgons(fightData, owner).length;
+	const fallen = fightData.fighters.filter(f => f.clanSpiritOf === owner.id && fightData.deads.includes(f.id)).length;
 	const skill = CLAN_EGG_SHIELD_SPIRIT_SKILLS[fallen - 1];
 	if (skill === undefined || owner.hp <= 0) return;
 
@@ -3992,7 +3974,7 @@ const loseHp = (
 		fighter.hp = 0;
 	}
 
-	checkClanShield(fightData, fighter);
+	checkClanSpirits(fightData, fighter);
 
 	updateStat(fightData, fighter, 'hpLost', hp_lost);
 
@@ -4431,11 +4413,6 @@ const attackTarget = (
 				: 0;
 		if (febrezHeal > 0) damage = 0;
 
-		// Clan Championship: a gorilloz spirit of a rank SS Dinoz takes the hit in its place
-		const shieldKorgon = damage > 0 ? clanShieldKorgons(fightData, target)[0] : undefined;
-		const shieldedDamage = shieldKorgon ? damage : 0;
-		if (shieldKorgon) damage = 0;
-
 		if (!Number.isFinite(damage) || !Number.isFinite(target.hp)) {
 			throw new Error(
 				`Invalid attack damage: ${JSON.stringify({
@@ -4465,15 +4442,15 @@ const attackTarget = (
 		}
 
 		totalDamage += damage;
-		if (firstBlowDamage === null) firstBlowDamage = evasion ? 0 : shieldKorgon ? shieldedDamage : damage;
+		if (firstBlowDamage === null) firstBlowDamage = evasion ? 0 : damage;
 
 		// Add hit step
 		fightData.steps.push({
 			action: 'hit',
 			fighter: stepFighter(attacker),
-			target: stepFighter(shieldKorgon ?? target),
+			target: stepFighter(target),
 			// If the attack was evaded, mark the damage as null so it plays the dodge
-			damage: evasion ? null : shieldKorgon ? shieldedDamage : damage,
+			damage: evasion ? null : damage,
 			critical: isCritical,
 			elements: elements,
 			skill
@@ -4481,11 +4458,7 @@ const attackTarget = (
 
 		if (febrezHeal > 0) heal(fightData, target, febrezHeal);
 
-		if (shieldKorgon) {
-			shieldKorgon.hp = 0;
-			clanSpiritFallen(fightData, target);
-		}
-		checkClanShield(fightData, target);
+		checkClanSpirits(fightData, target);
 
 		// Break intangible if conditions met
 		if (break_intangible) {
@@ -5262,12 +5235,6 @@ export const checkDeaths = (fightData: DetailedFight) => {
 					continue;
 				}
 
-				// Clan Championship: the korgons shielding a fallen Dinoz go away with it
-				clanShieldKorgons(fightData, fighter).forEach(korgon => {
-					fightData.steps.push({ action: 'leave', fighter: stepFighter(korgon) });
-					korgon.escaped = true;
-				});
-
 				// Remove catches from combat
 				getAllies(fightData, fighter)
 					.filter(ally => ally.catcher === fighter.id)
@@ -5292,6 +5259,12 @@ export const checkDeaths = (fightData: DetailedFight) => {
 					fighter: stepFighter(fighter)
 				});
 				fightData.deads.push(fighter.id);
+
+				// Clan Championship: a rank SS Dinoz answers the fall of each of its gorilloz spirits
+				if (fighter.clanSpiritOf !== undefined) {
+					const owner = fightData.fighters.find(f => f.id === fighter.clanSpiritOf);
+					if (owner && !owner.escaped) clanSpiritFallen(fightData, owner);
+				}
 
 				// Reset stolen gold
 				fighter.goldStolen = undefined;

@@ -110,7 +110,7 @@
 		"eggPerkB": "In seinen ersten 4 Zügen kann er keine Züge verlieren, nicht vergiftet, verlangsamt oder um Energie gebracht werden.",
 		"eggPerkA": "Einmal pro Kampf kehrt er bei 0 LP mit 50 % seines Lebens zurück (höchstens 150 LP).",
 		"eggPerkS": "15 % Chance, bei jedem Treffer (auch bei Konterangriffen) einen zufälligen Gegner für 1 Zug zu lähmen.",
-		"eggPerkSS": "Einmal pro Kampf kommen 3 Gorillo-Geister, wenn er auf die Hälfte seines Lebens fällt: Jeder fängt einen Treffer für ihn ab. Fällt der erste, wirkt er Ranken, beim zweiten Primärzustand und beim dritten Vorzeitiger Frühling.",
+		"eggPerkSS": "Einmal pro Kampf kommen 3 Gorillo-Geister, wenn er auf die Hälfte seines Lebens fällt, und kämpfen an seiner Seite. Fällt der erste, wirkt er Ranken, beim zweiten Primärzustand und beim dritten Vorzeitiger Frühling.",
 		"blockedShort": {
 			"dead": "Kein Leben",
 			"lateJoin": "Nächste Schlacht",

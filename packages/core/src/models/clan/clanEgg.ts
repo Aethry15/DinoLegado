@@ -180,9 +180,9 @@ export function drawClanEggRace(rank: ClanEggRank, random: () => number = Math.r
  *   A   once per war (once per fight elsewhere), on reaching 0 HP it comes back with half its life, at most 150 HP
  *   S   15 % chance, on each hit that lands (counters included), to immobilize a random opposing
  *       Dinoz for 1 turn (none while the guard of rank B still holds)
- *   SS  once per war (once per fight elsewhere), on falling to half its life 3 gorilloz spirits arrive:
- *       each one takes a hit aimed at it; when the first falls the Dinoz casts Vignes, the second Etat
- *       primal, the third Printemps précoce
+ *   SS  once per war (once per fight elsewhere), on falling to half its life 3 gorilloz spirits arrive
+ *       and fight by its side, with their own life; when the first falls the Dinoz casts Vignes, the
+ *       second Etat primal, the third Printemps précoce
  *   SSS the gains of SS, A and B together
  */
 export const CLAN_EGG_ARMOR = 1;
