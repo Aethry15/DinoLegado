@@ -9,11 +9,10 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { GameLogType } from '../../../prisma/index.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { createFixturePlayerSession } from '../helpers/player-session.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 let server: FastifyInstance;
 
@@ -233,128 +232,131 @@ describe('shop purchases', () => {
 	it.each([
 		[false, 2000],
 		[true, 3000]
-	] as const)('allows reaching the inventory limit without overcharging (Tendero %s)', async (shopKeeper, maxQuantity) => {
-		const user = await createTestUser({
-			name: 'InventoryLimitBuyer',
-			shopKeeper
-		});
-		const { shopId, itemId, price } = getFlyingShopTestItem();
-		const initialGold = price * 2 + 500;
-		await prisma.userWallet.update({
-			where: {
-				userId_type: {
-					userId: user.id,
-					type: 'GOLD'
+	] as const)(
+		'allows reaching the inventory limit without overcharging (Tendero %s)',
+		async (shopKeeper, maxQuantity) => {
+			const user = await createTestUser({
+				name: 'InventoryLimitBuyer',
+				shopKeeper
+			});
+			const { shopId, itemId, price } = getFlyingShopTestItem();
+			const initialGold = price * 2 + 500;
+			await prisma.userWallet.update({
+				where: {
+					userId_type: {
+						userId: user.id,
+						type: 'GOLD'
+					}
+				},
+				data: {
+					amount: initialGold
 				}
-			},
-			data: {
-				amount: initialGold
-			}
-		});
-		await prisma.userItems.create({
-			data: {
-				userId: user.id,
-				itemId,
-				quantity: maxQuantity - 1
-			}
-		});
-		const cookie = await createFixturePlayerSession(user.id);
-		/*
-		 * First purchase:
-		 * maxQuantity - 1 → maxQuantity
-		 */
-		const allowedResponse = await server.inject({
-			method: 'PUT',
-			url: `/api/shop/buyitem/${shopId}`,
-			headers: {
-				cookie
-			},
-			payload: {
-				itemId,
-				quantity: 1
-			}
-		});
-		expect(allowedResponse.statusCode, allowedResponse.body).toBe(200);
-		const inventoryAtMaximum = await prisma.userItems.findUniqueOrThrow({
-			where: {
-				itemId_userId: {
+			});
+			await prisma.userItems.create({
+				data: {
 					userId: user.id,
-					itemId
+					itemId,
+					quantity: maxQuantity - 1
 				}
-			}
-		});
-		expect(inventoryAtMaximum.quantity).toBe(maxQuantity);
-		const walletAfterAllowedPurchase = await prisma.userWallet.findUniqueOrThrow({
-			where: {
-				userId_type: {
-					userId: user.id,
-					type: 'GOLD'
+			});
+			const cookie = await createFixturePlayerSession(user.id);
+			/*
+			 * First purchase:
+			 * maxQuantity - 1 → maxQuantity
+			 */
+			const allowedResponse = await server.inject({
+				method: 'PUT',
+				url: `/api/shop/buyitem/${shopId}`,
+				headers: {
+					cookie
+				},
+				payload: {
+					itemId,
+					quantity: 1
 				}
-			}
-		});
-		expect(walletAfterAllowedPurchase.amount).toBe(initialGold - price);
-		await waitForPurchaseLogs(user.id);
+			});
+			expect(allowedResponse.statusCode, allowedResponse.body).toBe(200);
+			const inventoryAtMaximum = await prisma.userItems.findUniqueOrThrow({
+				where: {
+					itemId_userId: {
+						userId: user.id,
+						itemId
+					}
+				}
+			});
+			expect(inventoryAtMaximum.quantity).toBe(maxQuantity);
+			const walletAfterAllowedPurchase = await prisma.userWallet.findUniqueOrThrow({
+				where: {
+					userId_type: {
+						userId: user.id,
+						type: 'GOLD'
+					}
+				}
+			});
+			expect(walletAfterAllowedPurchase.amount).toBe(initialGold - price);
+			await waitForPurchaseLogs(user.id);
 
-		/*
-		 * Second purchase:
-		 * maxQuantity → maxQuantity + 1
-		 *
-		 * Must be rejected.
-		 */
-		const rejectedResponse = await server.inject({
-			method: 'PUT',
-			url: `/api/shop/buyitem/${shopId}`,
-			headers: {
-				cookie
-			},
-			payload: {
-				itemId,
-				quantity: 1
-			}
-		});
-		expect(rejectedResponse.statusCode).toBe(400);
-		expect(rejectedResponse.json()).toEqual({
-			error: 'maxQuantityInventory'
-		});
-		/*
-		 * Inventory must remain exactly at the maximum.
-		 */
-		const inventoryAfterRejectedPurchase = await prisma.userItems.findUniqueOrThrow({
-			where: {
-				itemId_userId: {
+			/*
+			 * Second purchase:
+			 * maxQuantity → maxQuantity + 1
+			 *
+			 * Must be rejected.
+			 */
+			const rejectedResponse = await server.inject({
+				method: 'PUT',
+				url: `/api/shop/buyitem/${shopId}`,
+				headers: {
+					cookie
+				},
+				payload: {
+					itemId,
+					quantity: 1
+				}
+			});
+			expect(rejectedResponse.statusCode).toBe(400);
+			expect(rejectedResponse.json()).toEqual({
+				error: 'maxQuantityInventory'
+			});
+			/*
+			 * Inventory must remain exactly at the maximum.
+			 */
+			const inventoryAfterRejectedPurchase = await prisma.userItems.findUniqueOrThrow({
+				where: {
+					itemId_userId: {
+						userId: user.id,
+						itemId
+					}
+				}
+			});
+			expect(inventoryAfterRejectedPurchase.quantity).toBe(maxQuantity);
+			/*
+			 * Most important assertion:
+			 * failed purchase must not cost anything.
+			 */
+			const walletAfterRejectedPurchase = await prisma.userWallet.findUniqueOrThrow({
+				where: {
+					userId_type: {
+						userId: user.id,
+						type: 'GOLD'
+					}
+				}
+			});
+			expect(walletAfterRejectedPurchase.amount).toBe(walletAfterAllowedPurchase.amount);
+			/*
+			 * Only the successful purchase should have generated
+			 * GoldLost + ItemBought.
+			 */
+			const purchaseLogCount = await prisma.gameLog.count({
+				where: {
 					userId: user.id,
-					itemId
+					type: {
+						in: [GameLogType.GoldLost, GameLogType.ItemBought]
+					}
 				}
-			}
-		});
-		expect(inventoryAfterRejectedPurchase.quantity).toBe(maxQuantity);
-		/*
-		 * Most important assertion:
-		 * failed purchase must not cost anything.
-		 */
-		const walletAfterRejectedPurchase = await prisma.userWallet.findUniqueOrThrow({
-			where: {
-				userId_type: {
-					userId: user.id,
-					type: 'GOLD'
-				}
-			}
-		});
-		expect(walletAfterRejectedPurchase.amount).toBe(walletAfterAllowedPurchase.amount);
-		/*
-		 * Only the successful purchase should have generated
-		 * GoldLost + ItemBought.
-		 */
-		const purchaseLogCount = await prisma.gameLog.count({
-			where: {
-				userId: user.id,
-				type: {
-					in: [GameLogType.GoldLost, GameLogType.ItemBought]
-				}
-			}
-		});
-		expect(purchaseLogCount).toBe(2);
-	});
+			});
+			expect(purchaseLogCount).toBe(2);
+		}
+	);
 
 	it('prevents concurrent purchases from spending the same gold twice', async () => {
 		const user = await createTestUser({

@@ -16,10 +16,9 @@ import { expireMarketOffer } from '../../src/Market/Service/expireMarketOffers.s
 import { prisma } from '../../src/prisma.js';
 import * as scenarioState from '../../src/Scenario/Service/monislScenarioState.service.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 const testFlags = vi.hoisted(() => ({ island: true }));
 

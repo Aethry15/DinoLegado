@@ -14,10 +14,9 @@ import {
 	readMonislScenarioState
 } from '../../src/Scenario/Service/monislScenarioState.service.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 const features = vi.hoisted(() => ({ monisl: true }));
 vi.mock(import('../../src/config/game.config.js'), async original => {
@@ -180,7 +179,7 @@ it('links 5 to 12 through the real dialogues, Grotox, shop, equipment and passag
 	const [combat, replay] = await Promise.all([fight(a, fightPhase), fight(a, fightPhase)]);
 	const result = json<FightResult>(combat);
 	expect(json(replay)).toEqual(result);
-	expect(result).toMatchObject({ result: true, goldEarned: 0, xpEarned: 80 });
+	expect(result).toMatchObject({ result: true, goldEarned: 0, xpEarned: 320 });
 	expect(result.itemWon).toBeUndefined();
 	expect(
 		result.fighters

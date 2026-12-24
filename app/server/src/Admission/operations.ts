@@ -332,6 +332,8 @@ export function createAdmissionOperations(access: StaffAccess, campaignId = BETA
 				admitted
 			};
 			if (change.kind === 'configure') {
+				// Historical participants already occupy seats in the closed beta.
+				if (campaignId === BETA_CAMPAIGN && change.capacity < admitted) return null;
 				if (
 					change.documentSetId === null
 						? change.open || campaign.documentSetId !== null

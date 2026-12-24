@@ -61,7 +61,7 @@ describe('authentication', () => {
 		expect(other.progression).toBe(0);
 	});
 
-	it('registers a new player', async () => {
+	it('rejects direct registration without creating a partial account', async () => {
 		const response = await server.inject({
 			method: 'POST',
 			url: '/api/users/register',
@@ -71,47 +71,9 @@ describe('authentication', () => {
 				gameRulesVersion: GAME_RULES_VERSION
 			}
 		});
-		expect(response.statusCode).toBe(201);
-		const registeredUser = response.json<{
-			id: string;
-			name: string;
-		}>();
-		expect(registeredUser).toMatchObject({
-			name: 'RegisterPlayer'
-		});
-		expect(registeredUser.id).toBeTypeOf('string');
-		const user = await prisma.user.findUnique({
-			where: {
-				id: registeredUser.id
-			},
-			include: {
-				profile: true,
-				ranking: true,
-				wallets: true,
-				scenarios: true
-			}
-		});
-		expect(user).not.toBeNull();
-		expect(user?.profile).not.toBeNull();
-		expect(user?.ranking).not.toBeNull();
-		expect(user?.wallets).toEqual(
-			expect.arrayContaining([
-				expect.objectContaining({
-					type: 'GOLD'
-				}),
-				expect.objectContaining({
-					type: 'TREASURE_TICKET'
-				})
-			])
-		);
-		expect(user?.scenarios).toEqual(
-			expect.arrayContaining([
-				expect.objectContaining({
-					scenarioKey: 'tutorial',
-					progression: 0
-				})
-			])
-		);
+		expect(response.statusCode).toBe(403);
+		expect(response.json()).toEqual({ code: 'registrationClosed' });
+		expect(await prisma.user.count({ where: { name: 'RegisterPlayer' } })).toBe(0);
 	});
 
 	it('logs in an existing player and accesses /me', async () => {
@@ -200,10 +162,9 @@ describe('authentication', () => {
 				gameRulesVersion: GAME_RULES_VERSION
 			}
 		});
-		expect(response.statusCode).toBe(401);
-		expect(response.json()).toEqual({
-			message: 'User already exists with this name'
-		});
+		expect(response.statusCode).toBe(403);
+		expect(response.json()).toEqual({ code: 'registrationClosed' });
+		expect(await prisma.user.findUnique({ where: { name: user.name } })).toMatchObject({ id: user.id });
 	});
 
 	it('logs out and prevents access to /me', async () => {

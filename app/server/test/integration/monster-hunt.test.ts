@@ -28,10 +28,14 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+	// Avoid seasonal events while exercising the real overlap rules.
+	vi.useFakeTimers({ toFake: ['Date'] });
+	vi.setSystemTime(new Date('2026-09-10T12:00:00Z'));
 	await cleanDatabase();
 });
 
 afterAll(async () => {
+	vi.useRealTimers();
 	await server.close();
 });
 

@@ -25,10 +25,9 @@ import { prisma } from '../../../src/prisma.js';
 import { initialMonislScenarioState } from '../../../src/Scenario/Service/monislScenarioState.service.js';
 import buildServer from '../../../src/server.js';
 import { generateSyntheticProfiles } from '../../../tools/sim/syntheticProfiles.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 vi.mock(import('../../../src/config/game.config.js'), async original => {
 	const { default: config } = await original();
