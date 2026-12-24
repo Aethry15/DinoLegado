@@ -29,6 +29,8 @@ export type FightSource = 'normal' | 'dialog' | 'mission' | 'training_center' | 
 export type FightDialogReturn = {
 	dialogId: string;
 	phaseId: string;
+	/** Shows the server that this fight was won when the conversation goes on. */
+	proof?: string;
 };
 
 export type FightScenarioReturn = {

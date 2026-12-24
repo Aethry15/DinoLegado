@@ -89,4 +89,17 @@ describe('user gameplay transaction lock', () => {
 		expect(callback).toHaveBeenCalledWith();
 		expect(prismaMock.$transaction).toHaveBeenCalledWith(expect.any(Function), { maxWait: 5_000, timeout: 30_000 });
 	});
+
+	it('reports a clash found while committing with the code the callers retry on', async () => {
+		const clash = Object.assign(new Error('TransactionWriteConflict'), {
+			name: 'DriverAdapterError',
+			cause: { kind: 'TransactionWriteConflict' }
+		});
+		prismaMock.$transaction.mockRejectedValueOnce(clash);
+		await expect(withUserGameplayTransaction('account-9', vi.fn())).rejects.toMatchObject({ code: 'P2034' });
+
+		const other = new Error('other');
+		prismaMock.$transaction.mockRejectedValueOnce(other);
+		await expect(withUserGameplayTransaction('account-9', vi.fn())).rejects.toBe(other);
+	});
 });

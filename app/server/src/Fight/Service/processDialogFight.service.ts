@@ -17,6 +17,7 @@ import {
 	getDialogReturnStatusKeys,
 	resolveDialogReturnPhase
 } from '../../Dialog/Controller/dialogReturnPhase.controller.js';
+import { assertDialogProof, createDialogProof } from '../../Dialog/Service/dialogProof.js';
 import { addStatusToDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
 import { updateDinoz } from '../../Dinoz/Controller/updateDinoz.controller.js';
@@ -396,7 +397,14 @@ export async function processDialogFightUnlocked(
 			continues && returnPhaseId
 				? {
 						dialogId,
-						phaseId: returnPhaseId
+						phaseId: returnPhaseId,
+						proof: createDialogProof({
+							kind: 'afterFight',
+							userId: authed.id,
+							dinozId,
+							dialogId,
+							phaseId: returnPhaseId
+						})
 					}
 				: undefined
 	});
@@ -409,5 +417,7 @@ export async function processDialogFight(
 	reply: FastifyReply
 ) {
 	if (isMonislWarDialog(req.body.dialogId)) return reply.send(await processMonislWarFight(req.user.id, req.body));
+	const { dinozId, dialogId, phaseId, fightProof } = req.body;
+	assertDialogProof({ kind: 'fight', userId: req.user.id, dinozId, dialogId, phaseId }, fightProof);
 	return withUserGameplayLock(req.user.id, () => processDialogFightUnlocked(req, reply));
 }

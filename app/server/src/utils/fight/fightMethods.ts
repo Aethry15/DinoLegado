@@ -184,8 +184,8 @@ const chooseRandomOpponentForAssault = (
 	}
 
 	// Apply target filtering skills:
-	// Reduce the list of targets to only those with rock
-	const opponents_have_rock = opponents.some(opponent => opponent.hasRock);
+	// Reduce the list of targets to only those with rock (a rock fighter out of reach cannot draw the attack)
+	const opponents_have_rock = filtered_opponents.some(opponent => opponent.hasRock);
 	if (opponents_have_rock) {
 		// Filter based on the fighters with the ROCK skill: if the opposing team has the rock skill,
 		// then one chance out of 2 to target only the rock fighters
@@ -1538,10 +1538,10 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 				break;
 			}
 			case Skill.CLONE_AQUEUX: {
-				const initialDinoz = fightData.initialDinozList.find(d => d.id === fighter.id);
-
-				if (!initialDinoz) {
-					throw new Error('No initial dinoz found');
+				// Only a Dinoz can split into a clone: nothing happens for the bosses that own this skill
+				if (!fightData.initialDinozList.some(d => d.id === fighter.id)) {
+					fightData.steps.pop();
+					return false;
 				}
 
 				// Count monsters
@@ -3392,11 +3392,12 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 		// Ether skill
 		case Skill.CRI_DE_GUERRE: {
-			// Find strongest Skill
-			const strongestSkill = fighter.skills.reduce((acc, skill) => {
-				if (skill.type !== SkillType.A) return acc;
+			// Find strongest Skill among the active ones that can be used
+			const strongestSkill = fighter.skills.reduce<SkillDetails | undefined>((acc, skill) => {
+				if (skill.type !== SkillType.A || skill.id === Skill.CATCH) return acc;
+				if (!checkSkillCondition(skill.fightCondition, fightData, fighter)) return acc;
 
-				if (SkillLevel[skill.id] > SkillLevel[acc.id]) {
+				if (!acc || SkillLevel[skill.id] > SkillLevel[acc.id]) {
 					return skill;
 				}
 
@@ -3406,7 +3407,7 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 				}
 
 				return acc;
-			}, fighter.skills[0]);
+			}, undefined);
 
 			// Set next skill to strongest skill
 			fighter.nextSkill = strongestSkill;
@@ -5585,6 +5586,16 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	// 5th - Update last fighter ID
 	fightData.lastFighterId = attacker.id;
 
+	// The last opponent may have fallen, left or changed sides since the end of the previous turn
+	if (!getOpponents(fightData, attacker).length) {
+		checkDeaths(fightData);
+		if (fightData.outcome !== null) return;
+		if (!getOpponents(fightData, attacker).length) {
+			endTurnChecks(fightData, attacker);
+			return;
+		}
+	}
+
 	// Clan Championship: a fighter immobilized by a rank S Dinoz loses its turn
 	if (attacker.clanImmobilized) {
 		attacker.clanImmobilized--;
@@ -5632,6 +5643,10 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	// Unless specified, pick a random skill by default.
 	// CATCH is always rolled at its starting probability, even if a skill queued it.
 	if (attacker.nextSkill?.id === Skill.CATCH) attacker.nextSkill = undefined;
+	// The queued skill may no longer be usable by the time its turn comes.
+	if (attacker.nextSkill && !checkSkillCondition(attacker.nextSkill.fightCondition, fightData, attacker)) {
+		attacker.nextSkill = undefined;
+	}
 	const possibleSkill = attacker.nextSkill ?? randomlyGetSkill(fightData, attacker);
 	if (possibleSkill) {
 		// End turn if skill activated

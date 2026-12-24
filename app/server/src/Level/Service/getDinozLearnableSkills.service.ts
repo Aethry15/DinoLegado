@@ -68,7 +68,8 @@ export function getDinozLearnableSkills(
 		dinoz.skills.some(skill => skill.skillId === skillList[Skill.PLAN_DE_CARRIERE].id) ||
 		(dinoz.items.some(item => item.itemId === itemList[Item.DINOZ_CUBE].itemId) && dinoz.level <= 10);
 
-	if (tryNumber < 1 || tryNumber > 2 || (tryNumber === 2 && !hasCubeOrPdc)) {
+	// Only 1 and 2 exist: anything in between would give the alternative element without the cube or the skill.
+	if (tryNumber !== 1 && (tryNumber !== 2 || !hasCubeOrPdc)) {
 		throw new ExpectedError(`tryNumber ${tryNumber} is invalid`);
 	}
 

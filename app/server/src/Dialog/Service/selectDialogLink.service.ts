@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { selectDialogLink } from './dialog.service.js';
+import { assertDialogProof, signDialogPhase } from './dialogProof.js';
 
 type SelectDialogLinkRequest = FastifyRequest<{
 	Params: {
@@ -18,13 +19,14 @@ type SelectDialogLinkRequest = FastifyRequest<{
 
 export async function selectDialogLinkHandler(req: SelectDialogLinkRequest, reply: FastifyReply) {
 	const userId = req.user.id;
-	const phase = await selectDialogLink({
+	const step = {
 		userId,
 		dinozId: req.query.dinozId,
 		dialogId: req.params.dialogId,
 		phaseId: req.body.phaseId,
-		sequenceProof: req.body.sequenceProof,
 		linkId: req.params.linkId
-	});
-	return reply.status(200).send(phase);
+	};
+	assertDialogProof({ kind: 'link', ...step }, req.body.sequenceProof);
+	const phase = await selectDialogLink({ ...step, sequenceProof: req.body.sequenceProof });
+	return reply.status(200).send(signDialogPhase(phase, step));
 }
