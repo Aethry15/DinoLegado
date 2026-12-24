@@ -960,21 +960,25 @@ describe('M1.B.2-Cierre — 35 market integration scenarios (prepared for M1.C, 
 			expect(await ledger()).toEqual(before);
 		});
 
-		it('31f: delivery to a suspended winner respects capacity atomically (no gold without delivery)', async () => {
-			const { seller, buyer, offer } = await endedDinozSaleAtMarketMinimum('S31fSeller', 'S31fBuyer');
+		it('31f: a full suspended winner does not block the seller, who is paid once while the Dinoz stays in custody', async () => {
+			const { seller, buyer, dinoz, offer } = await endedDinozSaleAtMarketMinimum('S31fSeller', 'S31fBuyer');
 			const max = getUserMaxDinoz(await prisma.user.findUniqueOrThrow({ where: { id: buyer.user.id } }));
 			while ((await prisma.dinoz.count({ where: { userId: buyer.user.id } })) < max) await marketDinoz(buyer.user);
 			await suspend(buyer.user);
-			const before = await ledger();
 			const sellerGold = await wallet(seller.user.id, MoneyType.GOLD);
 
+			expect((await claim(seller.user, offer.id)).statusCode).toBe(200);
 			expect((await claim(seller.user, offer.id)).statusCode).toBe(400);
 
 			expect(await prisma.offer.findUniqueOrThrow({ where: { id: offer.id } })).toMatchObject({
-				status: OfferStatus.ENDED
+				status: OfferStatus.ENDED,
+				sellerPaidAt: expect.any(Date)
 			});
-			expect(await wallet(seller.user.id, MoneyType.GOLD)).toBe(sellerGold);
-			expect(await ledger()).toEqual(before);
+			expect(await wallet(seller.user.id, MoneyType.GOLD)).toBe(sellerGold + minimumMarketBid * 1000);
+			expect(await prisma.dinoz.findUniqueOrThrow({ where: { id: dinoz.id } })).toMatchObject({
+				userId: seller.user.id,
+				state: DinozState.selling
+			});
 		});
 
 		it('32: an outbid suspended participant is refunded exactly once', async () => {

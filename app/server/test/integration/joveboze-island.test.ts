@@ -15,6 +15,7 @@ import {
 	selectDialogLink,
 	startDialog
 } from '../../src/Dialog/Service/dialog.service.js';
+import { createDialogProof } from '../../src/Dialog/Service/dialogProof.js';
 import * as dinozStatuses from '../../src/Dinoz/Controller/dinozStatus.controller.js';
 import { getDinozFightDataRequest } from '../../src/Dinoz/Controller/getDinozFight.controller.js';
 import { expireMarketOffer } from '../../src/Market/Service/expireMarketOffers.service.js';
@@ -138,18 +139,20 @@ describe('Jovébozé island access', () => {
 		const baseUrl = `/api/dialog/${p.dialogId}`;
 		const headers = { cookie: createAuthCookie(server, owner) };
 		const query = `?dinozId=${p.dinozId}`;
+		const proof = (phaseId: string, linkId: string) =>
+			createDialogProof({ kind: 'link', userId: owner.id, dinozId: p.dinozId, dialogId: p.dialogId, phaseId, linkId });
 		const open = await server.inject({ method: 'POST', url: `${baseUrl}/start${query}`, headers });
 		const ask = await server.inject({
 			method: 'POST',
 			url: `${baseUrl}/links/askBread${query}`,
 			headers,
-			payload: { phaseId: 'begin' }
+			payload: { phaseId: 'begin', sequenceProof: proof('begin', 'askBread') }
 		});
 		const delivery = await server.inject({
 			method: 'POST',
 			url: `${baseUrl}/links/giveBread${query}`,
 			headers,
-			payload: { phaseId: 'askBread' }
+			payload: { phaseId: 'askBread', sequenceProof: proof('askBread', 'giveBread') }
 		});
 		for (const response of [open, ask, delivery]) {
 			expect(response.statusCode).toBe(409);

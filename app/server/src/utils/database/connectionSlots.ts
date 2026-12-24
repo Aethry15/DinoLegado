@@ -23,6 +23,12 @@ const holdsSlot = new AsyncLocalStorage<true>();
 const gameplaySlots = createSlots(GAMEPLAY_LOCK_SLOTS);
 const transactionSlots = createSlots(OTHER_TRANSACTION_SLOTS);
 const accountQueues = new Map<string, Promise<void>>();
+const waitingTurns = new Map<string, number>();
+
+/** Actions of an account still waiting here for their turn, before they reach the database lock. */
+export function countWaitingTurns(userId: string): number {
+	return waitingTurns.get(userId) ?? 0;
+}
 
 /** Wait for a turn to open a transaction. One opened from inside another action already has its turn. */
 export function withTransactionSlot<T>(job: () => Promise<T>): Promise<T> {
@@ -38,9 +44,15 @@ export async function withGameplaySlot<T>(userId: string, job: () => Promise<T>)
 	let finish!: () => void;
 	const turn = new Promise<void>(resolve => (finish = resolve));
 	accountQueues.set(userId, turn);
+	waitingTurns.set(userId, countWaitingTurns(userId) + 1);
 	await previous;
 	try {
-		return await gameplaySlots(() => holdsSlot.run(true, job));
+		return await gameplaySlots(() => {
+			const waiting = countWaitingTurns(userId) - 1;
+			if (waiting > 0) waitingTurns.set(userId, waiting);
+			else waitingTurns.delete(userId);
+			return holdsSlot.run(true, job);
+		});
 	} finally {
 		if (accountQueues.get(userId) === turn) accountQueues.delete(userId);
 		finish();

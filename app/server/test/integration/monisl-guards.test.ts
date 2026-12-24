@@ -173,7 +173,9 @@ async function whereProof(user: User, dinozId: number) {
 
 async function finish(user: User, dinozId: number, guard: Guard) {
 	if (guard === FRUTOX) {
-		expectPhase(await choose(user, dinozId, guard, 'begin', 'why'), 'why');
+		const { links } = expectPhase(await open(user, dinozId, guard), 'begin');
+		const proof = links.find(link => link.id === 'why')?.sequenceProof;
+		expectPhase(await choose(user, dinozId, guard, 'begin', 'why', proof), 'why');
 	} else {
 		expectPhase(await choose(user, dinozId, guard, 'where', 'ok', await whereProof(user, dinozId)), 'ok');
 	}
