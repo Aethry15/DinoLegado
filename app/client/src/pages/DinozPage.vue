@@ -101,19 +101,28 @@ export default defineComponent({
 			if (!options.keepReady) {
 				this.isReady = false;
 			}
+			const askedAt = this.dinozStore.startFicheRequest();
+			const askFollower = (id: number) => DinozService.getDinozFiche(id, { silent: true });
+			// The followers already known are asked for together with the leader.
+			const followerRequests = new Map(
+				(this.dinozStore.getDinoz(dinozId)?.followers ?? []).map(({ id }) => [id, askFollower(id)])
+			);
+			// One that left the group is not used, so its failure does not matter.
+			for (const request of followerRequests.values()) request.catch(() => undefined);
 			const dinozData = await DinozService.getDinozFiche(dinozId, {
 				silent: options.silent ?? false
 			});
 			// Outside-world movement is disabled for an active dungeon run.
 			if (dinozData.actions.some(action => action.name === Action.DUNGEON)) dinozData.borderPlace = [];
-			this.dinozData = dinozData;
-			this.dinozStore.setDinoz(dinozData);
+			const showsAnother = () =>
+				this.$route.name === 'DinozPage' && parseInt(this.$route.params.id as string) !== dinozId;
+			const stored = this.dinozStore.receiveFiche(dinozData, askedAt);
+			// Outdated answer: a newer one is already on screen or on its way.
+			if (!stored && (showsAnother() || this.dinozData.id === dinozId)) return;
+			if (!showsAnother()) this.dinozData = dinozData;
 			await Promise.all(
 				dinozData.followers.map(async follower => {
-					const followerToUpdate = await DinozService.getDinozFiche(follower.id, {
-						silent: true
-					});
-					this.dinozStore.setDinoz(followerToUpdate);
+					this.dinozStore.receiveFiche(await (followerRequests.get(follower.id) ?? askFollower(follower.id)), askedAt);
 				})
 			);
 			const currentList = this.dinozStore.getDinozList as DinozFiche[];
@@ -125,6 +134,7 @@ export default defineComponent({
 					});
 				}
 			}
+			if (showsAnother()) return;
 			this.dinozStore.setCurrentDinozId(dinozId);
 			this.nameChoosen = dinozData.name !== '?';
 			this.isReady = true;

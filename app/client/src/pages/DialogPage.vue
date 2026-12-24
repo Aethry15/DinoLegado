@@ -54,6 +54,7 @@ import { DialogService } from '../services/dialog.service.js';
 import { FightService, UserService } from '../services';
 import { MissionService } from '../services/mission.service.js';
 import { notificationStore } from '../store/notificationStore.js';
+import { dinozStore } from '../store/dinozStore';
 import { sessionStore } from '../store/sessionStore';
 import { userStore } from '../store/userStore';
 import { useTutorialStore } from '../store/tutorialStore';
@@ -193,7 +194,8 @@ async function completeMissionIfNeeded() {
 	if (!isMissionDialog.value || !isTerminalPhase.value || missionCompleted.value) {
 		return;
 	}
-	await MissionService.completeAction(dinozId.value);
+	const { completed } = await MissionService.completeAction(dinozId.value);
+	dinozStore().settleMissionStep(dinozId.value, completed);
 	missionCompleted.value = true;
 }
 
