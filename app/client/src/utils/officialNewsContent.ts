@@ -1,3 +1,7 @@
+export function forumTopicPath(text: string): string | undefined {
+	return /^https:\/\/(?:www\.)?dinolegado\.com(\/forum\/topic\/[1-9]\d*)$/u.exec(text)?.[1];
+}
+
 type ContentBlock = { kind: 'paragraph' | 'heading'; text: string } | { kind: 'list'; items: string[] };
 
 export function parseOfficialNewsContent(content: string): ContentBlock[] {
