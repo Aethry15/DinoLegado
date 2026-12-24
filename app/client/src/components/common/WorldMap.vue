@@ -407,6 +407,11 @@ export default defineComponent({
 							return dinoz;
 						})
 					);
+					for (const dinoz of this.dinozStore.getDinozList) {
+						if (dinoz.id === dinozId || dinoz.leaderId === dinozId) {
+							this.dinozStore.settleMissionOnArrival(dinoz.id, [placeId, place.alias || placeId]);
+						}
+					}
 				}
 				this.$router.push({
 					name: 'FightPage',

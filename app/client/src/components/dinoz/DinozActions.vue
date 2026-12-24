@@ -116,7 +116,7 @@
 			</button>
 			<template
 				v-for="(action, index) in dinoz.actions?.filter(
-					a => a.name !== Action.FOLLOW && a.name !== Action.DEFENDING_DEVOURER
+					a => a.name !== Action.FOLLOW && a.name !== Action.DEFENDING_DEVOURER && !isFinishedMissionStep(a)
 				)"
 				:key="(action.imgName || action.name) + '_' + index"
 			>
@@ -612,6 +612,12 @@ export default defineComponent({
 					return this.$t('npc.description').toString();
 			}
 		},
+		// Between the server's confirmation and the new fiche, the button of the finished step must not stay.
+		isFinishedMissionStep(action: ActionFiche): boolean {
+			if (action.name !== Action.MISSION) return false;
+			const mission = this.dinozStore.getDinoz(Number(action.forDinoz ?? this.dinozId))?.currentMission;
+			return mission === null || mission?.currentGoal === null;
+		},
 		closeMissionRewardModal() {
 			this.missionReward = null;
 		},
@@ -627,6 +633,7 @@ export default defineComponent({
 				case 'modal': {
 					if (result.goalType === 'VALIDATE') {
 						const completion = await MissionService.completeAction(targetDinozId, 'manual', result.pepperStep);
+						this.dinozStore.settleMissionStep(targetDinozId, completion.completed);
 						if (completion.rewardModal) {
 							this.missionReward = completion.rewardModal;
 						}
@@ -641,14 +648,15 @@ export default defineComponent({
 						result.goalType === 'USE_INGREDIENT'
 					) {
 						const completion = await MissionService.completeAction(targetDinozId, 'manual', result.pepperStep);
+						this.dinozStore.settleMissionStep(targetDinozId, completion.completed);
+						if (completion.rewardModal) {
+							this.missionReward = completion.rewardModal;
+						}
 						await this.refreshDinoz();
 						await this.$refreshGold();
 						await this.$refreshTreasureTicket();
 						eventBus.emit('refreshInventory', true);
-						if (completion.rewardModal) {
-							this.missionReward = completion.rewardModal;
-							return;
-						}
+						if (completion.rewardModal) return;
 						if (!completion.completed && !result.pepperStep) {
 							let nextResult: MissionInteractionStartResponse;
 							try {
@@ -694,6 +702,7 @@ export default defineComponent({
 					return;
 				case 'fight':
 					this.sessionStore.setFightResult(result.fight);
+					if (result.fight.result) this.dinozStore.settleMissionStep(targetDinozId, false);
 					this.$router.push({
 						name: 'FightPage',
 						params: { dinozId: targetDinozId.toString() },
@@ -1435,13 +1444,7 @@ export default defineComponent({
 			return `width: ${width}px`;
 		},
 		async endMission(dinozId: number) {
-			const dinozToUpdate = this.dinozStore.getDinoz(dinozId) as DinozFiche | undefined;
-			if (dinozToUpdate) {
-				this.dinozStore.setDinoz({
-					...dinozToUpdate,
-					currentMission: null
-				});
-			}
+			this.dinozStore.settleMissionStep(dinozId, true);
 			try {
 				await this.refreshDinoz();
 			} catch (e) {
@@ -1452,6 +1455,7 @@ export default defineComponent({
 			try {
 				const dinozIdToComplete = this.missionTalkDinozId ?? this.dinozId;
 				const result = await MissionService.completeAction(dinozIdToComplete, 'manual', this.pepperStep);
+				this.dinozStore.settleMissionStep(dinozIdToComplete, result.completed);
 				this.missionTalkTextKey = null;
 				this.missionTalkNameKey = null;
 				this.missionTalkDinozId = null;
