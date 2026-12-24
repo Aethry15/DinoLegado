@@ -31,10 +31,9 @@ import * as fightService from '../../../src/Fight/Service/fight.service.js';
 import { expireMarketOffer } from '../../../src/Market/Service/expireMarketOffers.service.js';
 import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 type Failure = 'reward' | 'action' | 'separation' | 'progress' | 'receipt' | 'deletion';
 vi.mock(import('../../../src/config/game.config.js'), async original => {

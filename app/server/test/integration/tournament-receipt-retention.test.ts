@@ -1,8 +1,11 @@
+import { Item } from '@dinorpg/core/models/items/itemList.js';
+import { INITIAL_DAILY_TICKETS } from '@dinorpg/core/models/game/gameConfig.js';
 import { randomUUID } from 'node:crypto';
 
 import { afterAll, beforeAll, expect, it } from 'vitest';
 
 import { MoneyType } from '../../../prisma/index.js';
+import gameConfig from '../../src/config/game.config.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { grantTournamentPrize } from '../../src/utils/tournamentRewards.js';
@@ -35,6 +38,23 @@ it.each(['reset', 'delete'] as const)('retains the paid receipt when the account
 	});
 	expect(await grantTournamentPrize(input)).toBe(true);
 	const paid = await receipt(input.tournamentId, input.userId);
+	const expectedItems =
+		action === 'reset'
+			? [
+					{ itemId: Item.POTION_IRMA, quantity: 50 },
+					{ itemId: Item.POTION_ANGEL, quantity: 10 },
+					{ itemId: Item.CLOUD_BURGER, quantity: 10 },
+					{ itemId: Item.HOT_BREAD, quantity: 10 },
+					{ itemId: Item.MEAT_PIE, quantity: 10 },
+					{ itemId: Item.DAILY_TICKET, quantity: INITIAL_DAILY_TICKETS }
+				].sort((a, b) => a.itemId - b.itemId)
+			: [];
+	const inventory = () =>
+		prisma.userItems.findMany({
+			where: { userId: input.userId },
+			select: { itemId: true, quantity: true },
+			orderBy: { itemId: 'asc' }
+		});
 	const response = await app.inject({
 		method: action === 'reset' ? 'POST' : 'DELETE',
 		url: '/api/users/me/' + action,
@@ -43,14 +63,14 @@ it.each(['reset', 'delete'] as const)('retains the paid receipt when the account
 	});
 	expect(response.statusCode, response.body).toBe(200);
 	expect(await prisma.bankSaving.findUnique({ where: { id: saving.id } })).toBeNull();
-	expect(await prisma.userItems.count({ where: { userId: input.userId } })).toBe(0);
+	expect(await inventory()).toEqual(expectedItems);
 	const wallet = await prisma.userWallet.findUnique({
 		where: { userId_type: { userId: input.userId, type: MoneyType.GOLD } }
 	});
-	expect(wallet?.amount ?? null).toBe(action === 'reset' ? 100_000 : null);
+	expect(wallet?.amount ?? null).toBe(action === 'reset' ? gameConfig.general.initialMoney : null);
 	expect(await grantTournamentPrize(input)).toBe(false);
 	expect(await receipt(input.tournamentId, input.userId)).toEqual(paid);
-	expect(await prisma.userItems.count({ where: { userId: input.userId } })).toBe(0);
+	expect(await inventory()).toEqual(expectedItems);
 	expect(
 		await prisma.userWallet.findUnique({ where: { userId_type: { userId: input.userId, type: MoneyType.GOLD } } })
 	).toEqual(wallet);

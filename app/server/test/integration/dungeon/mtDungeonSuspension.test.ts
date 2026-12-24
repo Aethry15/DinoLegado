@@ -19,10 +19,9 @@ import { getMtDungeonArchive } from '../../../src/Dungeon/Service/mtDungeonRunti
 import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
 import { startQueued, withAdvisoryBarrier } from '../../helpers/advisoryLockBarrier.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 const flags = vi.hoisted(() => ({ enabled: false, failExit: false, reachedDelete: false }));
 vi.mock(import('../../../src/utils/database/userGameplayLock.js'), async original => {
@@ -433,7 +432,19 @@ describe('suspended exit', () => {
 		const f = await fixture('mbegin', 'guardian');
 		const attempt = await prepareForExit(f);
 		await prisma.mtDungeonFightAttempt.update({ where: { id: attempt.id }, data: { status: 'COMPLETED' } });
-		const stored = { result: true, goldEarned: 0, xpEarned: 33 };
+		const stored = {
+			result: true,
+			goldEarned: 0,
+			xpEarned: 33,
+			fighters: [],
+			history: [],
+			hpLost: [],
+			itemsUsed: [],
+			totalHpLost: 0,
+			levelUp: false,
+			place: f.leader.placeId as PlaceEnum,
+			dungeonReturn: { leaderDinozId: f.identity.leaderDinozId, mapId: f.run.mapId }
+		};
 		await prisma.mtDungeonFightReceipt.create({
 			data: {
 				...f.identity,

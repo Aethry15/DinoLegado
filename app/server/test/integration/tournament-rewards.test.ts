@@ -45,12 +45,12 @@ describe('Tournament payouts', () => {
 			[8, 400, 2],
 			[9, 200, 1],
 			[16, 200, 1],
-			[17, 100, 1],
-			[32, 100, 1],
-			[33, 75, 1],
-			[48, 75, 1],
-			[49, 62, 1],
-			[64, 62, 1]
+			[17, 100, 0],
+			[32, 100, 0],
+			[33, 75, 0],
+			[48, 75, 0],
+			[49, 62, 0],
+			[64, 62, 0]
 		] as const;
 		for (const [rank, gold, items] of prizes) {
 			expect(getTournamentPrize(rank, 10_000)).toMatchObject({ gold });

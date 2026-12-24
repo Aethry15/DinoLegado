@@ -32,10 +32,9 @@ import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { purchaseItemWithGold } from '../../src/Shop/Controller/purchaseItemWithGold.controller.js';
 import { type AdvisoryKey, startQueued, withAdvisoryBarrier } from '../helpers/advisoryLockBarrier.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser, TEST_USER_PASSWORD } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser, TEST_USER_PASSWORD } from '../helpers/auth.js';
 import { startPlayerSession } from '../helpers/player-session.js';
 
 // Failure injection for rollback scenarios (7, 27, 322B-c): the real implementations run unless a test

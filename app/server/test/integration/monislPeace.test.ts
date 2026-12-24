@@ -42,10 +42,9 @@ import * as trainingMilestone from '../../src/Scenario/Service/monislTrainingMil
 import buildServer from '../../src/server.js';
 import { checkDialogCondition } from '../../src/utils/conditions/checkDialogCondition.js';
 import { withUserGameplayTransaction } from '../../src/utils/database/userGameplayLock.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 const feature = vi.hoisted(() => ({ monisl: true }));
 vi.mock(import('../../src/config/game.config.js'), async original => {

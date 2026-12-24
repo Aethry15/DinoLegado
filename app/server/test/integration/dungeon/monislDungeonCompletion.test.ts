@@ -32,10 +32,9 @@ import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
 import { buildConditionContext } from '../../../src/utils/conditions/buildConditionContext.js';
 import { startQueued, withAdvisoryBarrier } from '../../helpers/advisoryLockBarrier.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 const feature = vi.hoisted(() => ({ enabled: true }));
 vi.mock(import('../../../src/config/game.config.js'), async original => {
@@ -530,7 +529,32 @@ describe('J7.3-E permanent Island completion', () => {
 		expect(ok(await exit(f, revision)).kind).toBe('complete');
 	});
 
-	it('shows the shortcuts to another eligible Dinoz, leaves the Végétox route open and does not grant the MONISL state', async () => {
+	it('opens the Végétox route at MONISL stage 10 without granting the dungeon shortcut', async () => {
+		const owner = await createTestUser({ withTutorial: false });
+		const other = await createTestDinoz({
+			userId: owner.id,
+			placeId: PlaceEnum.PORT_MONSTRUEUX,
+			canRename: false,
+			remaining: 0
+		});
+		await prisma.dinozStatus.create({ data: { dinozId: other.id, statusId: DinozStatusId.MONISL } });
+		await prisma.secret.create({ data: { key: 'itinerant', value: String(PlaceEnum.DINOVILLE) } });
+		const { initialMonislScenarioState } = await import('../../../src/Scenario/Service/monislScenarioState.service.js');
+		await prisma.userScenario.create({
+			data: { userId: owner.id, scenarioKey: 'monisl', progression: 10, state: initialMonislScenarioState }
+		});
+		const routes = ok(await call(owner, 'GET', '/api/dinoz/fiche/' + other.id)).borderPlace;
+		expect(routes).toContain(PlaceEnum.AVANT_POSTE_VEGETOX);
+		expect(routes).not.toContain(PlaceEnum.AVANT_POSTE_FRUTOX);
+		const move = (placeId: number) =>
+			call(owner, 'PUT', '/api/dinoz/move', { dinozId: other.id, placeId, autoReequip: false });
+		ok(await move(PlaceEnum.AVANT_POSTE_VEGETOX));
+		await prisma.userItems.create({ data: { userId: owner.id, itemId: Item.POTION_IRMA, quantity: 1 } });
+		expect((await call(owner, 'POST', '/api/dinoz/' + other.id + '/irma')).statusCode).toBe(200);
+		ok(await move(PlaceEnum.AVANT_POSTE_FRUTOX));
+	});
+
+	it('shows the shortcuts to another eligible Dinoz without granting the MONISL state or advancing the story', async () => {
 		const owner = await createTestUser({ withTutorial: false });
 		const first = await setup('mbegin', { owner });
 		const other = await createTestDinoz({
@@ -546,14 +570,9 @@ describe('J7.3-E permanent Island completion', () => {
 			call(owner, 'PUT', '/api/dinoz/move', { dinozId: id, placeId, autoReequip: false });
 		await prisma.secret.create({ data: { key: 'itinerant', value: String(PlaceEnum.DINOVILLE) } });
 		const before = ok(await fiche(other.id));
-		expect(before.borderPlace).toContain(PlaceEnum.AVANT_POSTE_VEGETOX);
+		expect(before.borderPlace).not.toContain(PlaceEnum.AVANT_POSTE_VEGETOX);
 		expect(before.borderPlace).not.toContain(PlaceEnum.AVANT_POSTE_FRUTOX);
 		expect((await move(other.id, PlaceEnum.AVANT_POSTE_FRUTOX)).json().code).toBe('missingStatus');
-		ok(await move(other.id, PlaceEnum.AVANT_POSTE_VEGETOX));
-		await prisma.userItems.create({ data: { userId: owner.id, itemId: Item.POTION_IRMA, quantity: 1 } });
-		expect((await call(owner, 'POST', '/api/dinoz/' + other.id + '/irma')).statusCode).toBe(200);
-		ok(await move(other.id, PlaceEnum.AVANT_POSTE_FRUTOX));
-		await prisma.dinoz.update({ where: { id: other.id }, data: { placeId: PlaceEnum.PORT_MONSTRUEUX, fight: true } });
 		ok(await exit(first, await boundary(first)));
 		expect(ok(await fiche(other.id)).borderPlace).toContain(PlaceEnum.AVANT_POSTE_FRUTOX);
 		const menu = ok(await call(owner, 'GET', '/api/dinoz/menu')) as { id: number; borderPlace: number[] }[];
