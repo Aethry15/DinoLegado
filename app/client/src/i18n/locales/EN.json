@@ -1625,6 +1625,7 @@
 		"renacerPriceChanged": "Reload the page to confirm the current rebirth price.",
 		"maxQuantityInventory": "You already too many of this item in your inventory.",
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
+		"fightTooSoon": "Wait a moment before fighting again.",
 		"noFight": "Today, the swamp is surrounded by a thick fog. You won't find any monsters to fight.",
 		"noMovement": "Today, the swamp is flooded ! You can't move there. You'll have to wait tomorrow to get out of this quagmire.",
 		"cannotFollowSelf": "A Dinoz can't follow himself.",

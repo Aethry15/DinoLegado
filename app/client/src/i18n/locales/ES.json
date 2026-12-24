@@ -1620,6 +1620,7 @@
 		"renacerPriceChanged": "Recarga la página para confirmar el precio actual de Renacer.",
 		"maxQuantityInventory": "Ya tienes lo máximo permitido de este objeto en tu inventario",
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
+		"fightTooSoon": "Espera un momento antes de volver a combatir.",
 		"noFight": "Hoy la marea está perdida en la bruma... Seguramente no encontrarás ningún monstruo a combatir.",
 		"noMovement": "¡Hoy el pantano está totalmente inundado! No puedes desplazarte hoy. Tendrás que esperar a mañana para poder salir de este fangoso lugar.",
 		"cannotFollowSelf": "Un Dino no puede seguirse a sí mismo.",

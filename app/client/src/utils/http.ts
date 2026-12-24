@@ -16,6 +16,8 @@ declare module 'axios' {
 	export interface AxiosRequestConfig {
 		silent?: boolean;
 		skipAuthRedirect?: boolean;
+		/** Times this request already waited for its turn to fight. */
+		fightWaits?: number;
 	}
 }
 
@@ -23,11 +25,14 @@ interface ApiErrorResponse {
 	code?: string;
 	currentVersion?: string;
 	message?: string;
+	params?: { ms?: number };
 }
 
 const API_SERVER = String(import.meta.env.VITE_API_URL ?? '');
 
 export const API_BASE = `${API_SERVER.replace(/\/$/, '')}/api`;
+
+const MAX_FIGHT_WAITS = 3;
 
 const apiClient: AxiosInstance = axios.create({
 	baseURL: API_BASE,
@@ -73,10 +78,20 @@ apiClient.interceptors.response.use(
 		stopLoader(response.config);
 		return response;
 	},
-	(error: AxiosError<ApiErrorResponse>): Promise<never> => {
-		stopLoader(error.config as InternalAxiosRequestConfig | undefined);
+	async (error: AxiosError<ApiErrorResponse>): Promise<AxiosResponse> => {
 		const status = error.response?.status;
 		const errorCode = error.response?.data?.code;
+		const { config } = error;
+		// Fights are spaced out during the Christmas hunt: wait for the turn instead of showing an error.
+		if (status === 429 && errorCode === 'fightTooSoon' && config && (config.fightWaits ?? 0) < MAX_FIGHT_WAITS) {
+			try {
+				await new Promise(resolve => setTimeout(resolve, error.response?.data?.params?.ms ?? 0));
+				return await apiClient.request({ ...config, fightWaits: (config.fightWaits ?? 0) + 1 });
+			} finally {
+				stopLoader(config);
+			}
+		}
+		stopLoader(config);
 		const isLoginRequest = error.config?.url?.includes('/login');
 		// Ne déclencher une expiration de session que si le client
 		// connaît un utilisateur connecté et qu'il ne s'agit pas

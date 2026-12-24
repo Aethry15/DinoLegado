@@ -55,6 +55,7 @@ import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.c
 import { updateDinoz, useStoredAction } from '../../Dinoz/Controller/updateDinoz.controller.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { boostChristmasEncounter } from '../../Events/Service/christmasEncounter.service.js';
+import { atChristmasPace } from '../../Events/Service/christmasFightPace.service.js';
 import { getUserEventTracking, incrementUserEventProgression } from '../../Events/Service/eventTracking.service.js';
 import { drawValentineRewards } from '../../Events/Service/valentineRewards.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
@@ -120,10 +121,12 @@ export async function processFight(
 	const { dinozId, autoReequip, operationId, mode } = req.body;
 	if (req.params.id !== dinozId) throw new ExpectedError('request.invalid');
 	const userId = req.user.id;
-	const settlement =
+	const readPlace = async () =>
+		(await prisma.dinoz.findFirst({ where: { id: dinozId, userId }, select: { placeId: true } }))?.placeId;
+	const settlement = await atChristmasPace(userId, readPlace, operationId, async () =>
 		mode === 'ordinary'
-			? await settleOrdinaryDirectFight(userId, req.body)
-			: await withUserGameplayLock(userId, async () => {
+			? settleOrdinaryDirectFight(userId, req.body)
+			: withUserGameplayLock(userId, async () => {
 					// Explicit opt-in keeps an uncertain special request from becoming an ordinary fight on retry.
 					const existing = await prisma.directFightReceipt.findUnique({
 						where: { operationId },
@@ -139,7 +142,8 @@ export async function processFight(
 					if (!fight) throw new ExpectedError('noFight');
 					finishClinicFightBackground(fight, clinicClanActionKeys);
 					return { result: fight, completed: await finishDirectFight(fight, context) };
-				});
+				})
+	);
 	if (!settlement.completed) return reply.send(settlement.result);
 	const { fight, placeId, teamSize, monsterKillCount } = settlement.completed;
 
