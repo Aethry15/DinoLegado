@@ -201,26 +201,41 @@ describe('Clan Championship egg ranks in fights', () => {
 		expect(revived).toBeGreaterThan(0);
 	});
 
-	it('SS calls 3 gorilloz spirits that take hits for it and cast Vignes, Etat primal and Printemps précoce as they fall', () => {
+	it('SS calls 3 gorilloz spirits that fight, and casts Vignes, Etat primal and Printemps précoce as they fall', () => {
 		let shielded = 0;
 		let allFell = 0;
+		let attacked = 0;
+		let survivedHit = 0;
 		for (const seed of seeds) {
-			const result = fight(CLAN_BATTLE_RULES, [dinoz(1, 'SS')], [dinoz(2), dinoz(3)], seed);
+			// Sturdy enough to see its spirits fall
+			const caller = { ...dinoz(1, 'SS', 300), maxLife: 500 };
+			const result = fight(CLAN_BATTLE_RULES, [caller], [dinoz(2), dinoz(3), dinoz(4), dinoz(5)], seed);
 			const spirits = result.fighters.filter(f => f.name === 'egrllz').map(f => f.id);
 			expect(result.fighters.some(f => f.name === 'rkrgns')).toBe(false);
 			if (result.attackers[0].clanPerksUsed?.shield) {
 				shielded++;
 				expect(spirits).toHaveLength(3);
-				// The spirits never attack
-				expect(result.steps.some(s => s.action === 'hit' && spirits.includes(s.fighter.id))).toBe(false);
-				// One skill per fallen spirit, in this order, cast by the Dinoz
-				const fallen = result.steps.filter(s => s.action === 'hit' && spirits.includes(s.target.id)).length;
+				// Reinforcements like any other: they attack, and anybody can hit them
+				expect(
+					result.steps.some(
+						s => s.action === 'addStatus' && spirits.includes(s.fighter.id) && s.status === FightStatus.INTANGIBLE
+					)
+				).toBe(false);
+				if (result.steps.some(s => s.action === 'hit' && spirits.includes(s.fighter.id))) attacked++;
+				const fallen = result.steps.filter(s => s.action === 'death' && spirits.includes(s.fighter.id)).length;
+				const hitsTaken = result.steps.filter(
+					s => s.action === 'hit' && spirits.includes(s.target.id) && s.damage
+				).length;
+				if (hitsTaken > fallen) survivedHit++;
+				// One skill per fallen spirit, in this order, cast by the Dinoz while it stands
 				const cast = result.steps
 					.filter(s => s.action === 'skillAnnounce' && s.fid === 1)
 					.map(s => (s.action === 'skillAnnounce' ? s.skill : null));
-				const expected = [Skill.VIGNES, Skill.ETAT_PRIMAL, Skill.PRINTEMPS_PRECOCE].slice(0, fallen);
-				expect(cast.filter(skill => expected.includes(skill as Skill))).toEqual(expected);
-				if (fallen === 3) allFell++;
+				const all = [Skill.VIGNES, Skill.ETAT_PRIMAL, Skill.PRINTEMPS_PRECOCE];
+				const spiritCasts = cast.filter(skill => all.includes(skill as Skill));
+				expect(spiritCasts).toEqual(all.slice(0, spiritCasts.length));
+				expect(spiritCasts.length).toBeLessThanOrEqual(fallen);
+				if (spiritCasts.length === 3) allFell++;
 			} else {
 				expect(spirits).toHaveLength(0);
 			}
@@ -233,6 +248,8 @@ describe('Clan Championship egg ranks in fights', () => {
 			expect(spent.fighters.some(f => f.name === 'egrllz')).toBe(false);
 		}
 		expect(shielded).toBeGreaterThan(0);
+		expect(attacked).toBeGreaterThan(0);
+		expect(survivedHit).toBeGreaterThan(0);
 		expect(allFell).toBeGreaterThan(0);
 	});
 });

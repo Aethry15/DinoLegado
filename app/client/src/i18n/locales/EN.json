@@ -110,7 +110,7 @@
 		"eggPerkB": "During its first 4 turns it cannot lose turns, be poisoned, slowed or drained of energy.",
 		"eggPerkA": "Once per fight, on reaching 0 HP it comes back with 50 % of its life (150 HP at most).",
 		"eggPerkS": "15 % chance, on each hit that lands (counters included), to immobilize a random opponent for 1 turn.",
-		"eggPerkSS": "Once per fight, on falling to half its life 3 Gorilloz Spirits arrive: each one takes a hit for it. When the first falls it casts Vines, the second Primal State and the third Precocious Spring.",
+		"eggPerkSS": "Once per fight, on falling to half its life 3 Gorilloz Spirits arrive and fight by its side. When the first falls it casts Vines, the second Primal State and the third Precocious Spring.",
 		"blockedShort": {
 			"dead": "No life",
 			"lateJoin": "Next battle",
