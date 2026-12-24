@@ -19,6 +19,7 @@ import {
 	TOURNAMENT_FINALS_R3_JOB_KEY,
 	TOURNAMENT_FINALS_R4_JOB_KEY,
 	TOURNAMENT_INIT_JOB_KEY,
+	TOURNAMENT_POOLS_R0_JOB_KEY,
 	TOURNAMENT_POOLS_R1_JOB_KEY,
 	TOURNAMENT_POOLS_R2_JOB_KEY,
 	TOURNAMENT_POOLS_START_JOB_KEY
@@ -245,11 +246,12 @@ export async function ensureJobsExist(clanChampionshipEnabled = false) {
 		{ key: TOURNAMENT_INIT_JOB_KEY, name: 'Tournament — init qualifications', dayOfWeek: 1, hour: 0, minute: 0 },
 		{
 			key: TOURNAMENT_POOLS_START_JOB_KEY,
-			name: 'Tournament — pools start + round 0',
+			name: 'Tournament — draw',
 			dayOfWeek: 1,
 			hour: 0,
 			minute: 0
 		},
+		{ key: TOURNAMENT_POOLS_R0_JOB_KEY, name: 'Tournament — pool round 0', dayOfWeek: 1, hour: 6, minute: 0 },
 		{ key: TOURNAMENT_POOLS_R1_JOB_KEY, name: 'Tournament — pool round 1', dayOfWeek: 1, hour: 12, minute: 0 },
 		{
 			key: TOURNAMENT_POOLS_R2_JOB_KEY,

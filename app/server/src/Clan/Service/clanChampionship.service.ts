@@ -1,3 +1,4 @@
+import { CDC_STAKE } from '@dinorpg/core/models/bank/championshipPrediction.js';
 import {
 	CLAN_BATTLE_DOOMSDAY_THEME,
 	CLAN_BATTLE_FINAL_THEME,
@@ -116,13 +117,32 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 	// The cups are those of the 1st championship: only the first one to end gives them.
 	const firstToEnd = (await tx.clanChampionship.count({ where: { id: { not: id }, finishedAt: { not: null } } })) === 0;
 
+	const { predictionPool } = await tx.clanChampionship.findUniqueOrThrow({
+		where: { id },
+		select: { predictionPool: true }
+	});
+	const shares = new Map<string, number>();
+	if (predictionPool > 0) {
+		const ids = [...prizeClans].filter(([, clan]) => placements.get(clan) === 'champion').map(([user]) => user);
+		const winners = await tx.user.findMany({
+			where: { id: { in: ids } },
+			orderBy: { id: 'asc' },
+			select: { id: true }
+		});
+		// Deterministic remainder keeps the total exact on every settlement retry.
+		winners.forEach((member, i) =>
+			shares.set(member.id, Math.floor(predictionPool / winners.length) + (i < predictionPool % winners.length ? 1 : 0))
+		);
+	}
 	const napodino = itemList[Item.GOLDEN_NAPODINO];
 	for (const [userId, clanId] of prizeClans) {
 		const placement = placements.get(clanId);
 		if (!placement) continue;
 		const user = await tx.user.findUnique({ where: { id: userId }, select: { name: true } });
 		if (!user) continue;
-		const prize = CLAN_CHAMPIONSHIP_PRIZES[placement];
+		const base = CLAN_CHAMPIONSHIP_PRIZES[placement];
+		const predictionBonus = shares.get(userId) ?? 0;
+		const prize = { ...base, gold: base.gold + predictionBonus };
 		const rewards: { rewardType: RewardEnum; value: number; quantity: number }[] = [];
 		if (prize.gold > 0) {
 			const wallet = await tx.userWallet.upsert({
@@ -142,6 +162,7 @@ async function awardClanChampionshipPrizes(tx: Tx, id: number, startAt: Date) {
 						clanId,
 						placement,
 						amount: prize.gold,
+						predictionBonus,
 						wallet: MoneyType.GOLD,
 						previousAmount: wallet.amount - prize.gold,
 						newAmount: wallet.amount
@@ -427,7 +448,11 @@ export async function advanceClanChampionships(): Promise<void> {
 	const now = new Date();
 	const window = openClanChampionshipWindow(now);
 	if (window) {
-		await prisma.clanChampionship.upsert({ where: { startAt: window.startAt }, update: {}, create: window });
+		await prisma.clanChampionship.upsert({
+			where: { startAt: window.startAt },
+			update: {},
+			create: { ...window, predictionCost: CDC_STAKE }
+		});
 	}
 	const running = await prisma.clanChampionship.findMany({ where: { finishedAt: null }, select: { id: true } });
 	for (const { id } of running) {

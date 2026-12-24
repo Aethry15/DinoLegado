@@ -9,7 +9,14 @@
 			</h3>
 			<img class="art" src="../assets/shop/bank_lucrecia.webp" :alt="$t('bank.banker')" />
 			<p class="shopText">{{ $t('bankR6.description', { name: $t('bank.banker') }) }}</p>
-			<i18n-t keypath="cdcPick.invitation" tag="p" scope="global" class="invitation">
+			<i18n-t
+				v-if="hasEvent"
+				:keypath="active.cdc && active.dojo ? 'cdcPick.invitation' : 'cdcPick.singleInvitation'"
+				tag="p"
+				scope="global"
+				class="invitation"
+			>
+				<template #competition>{{ active.cdc ? 'CDC' : 'Inter-Dojo' }}</template>
 				<template #tab>
 					<button type="button" class="pickLink" @click="tabSelected = 3">{{ $t('cdcPick.tab') }}</button>
 				</template>
@@ -28,25 +35,42 @@
 					{{ $t('bank.tabs.savings') }}
 				</button>
 			</li>
-			<li :class="{ active: tabSelected === 3 }">
+			<li v-if="hasEvent" :class="{ active: tabSelected === 3 }">
 				<button type="button" :aria-pressed="tabSelected === 3" @click="tabSelected = 3">
 					{{ $t('cdcPick.tab') }}
 				</button>
 			</li>
 		</ul>
+		<template v-if="tabSelected === 1">
+			<BankPredictions v-for="key in rewards" :key="key" :dojo="key === 'dojo'" rewards-only @board="updateBoard" />
+		</template>
 		<BankTreasureTicketExchange v-if="tabSelected === 1" />
 		<BankSavings v-if="tabSelected === 2" />
-		<BankPredictions v-if="tabSelected === 3" />
+		<template v-if="hasEvent && tabSelected === 3">
+			<div class="events" role="group" :aria-label="$t('cdcPick.tab')">
+				<button v-if="active.cdc" type="button" :aria-pressed="eventKey === 'cdc'" @click="eventKey = 'cdc'">
+					CDC
+				</button>
+				<button v-if="active.dojo" type="button" :aria-pressed="eventKey === 'dojo'" @click="eventKey = 'dojo'">
+					Inter-Dojo
+				</button>
+			</div>
+			<BankPredictions @board="updateBoard" :key="eventKey" :dojo="eventKey === 'dojo'" />
+		</template>
 	</div>
 </template>
 
 <script lang="ts" scoped>
+import type { PredictionBoard } from '@dinorpg/core/models/bank/championshipPrediction.js';
+import { BankService } from '../services/bank.service';
 import { defineComponent } from 'vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import BankTreasureTicketExchange from '../components/bank/BankTreasureTicketExchange.vue';
 import BankSavings from '../components/bank/BankSavings.vue';
 import BankPredictions from '../components/bank/BankPredictions.vue';
 
+const events = ['cdc', 'dojo'] as const;
+type Competition = (typeof events)[number];
 export default defineComponent({
 	name: 'BankOfDinoland',
 	components: {
@@ -56,7 +80,57 @@ export default defineComponent({
 		BankSavings
 	},
 	data() {
-		return { tabSelected: 1 };
+		return {
+			tabSelected: 1,
+			eventKey: 'cdc' as Competition,
+			timer: 0,
+			checking: false,
+			active: { cdc: false, dojo: false },
+			won: { cdc: false, dojo: false },
+			revision: { cdc: 0, dojo: 0 }
+		};
+	},
+	computed: {
+		hasEvent(): boolean {
+			return this.active.cdc || this.active.dojo;
+		},
+		rewards() {
+			return events.filter(key => !this.active[key] && this.won[key]);
+		}
+	},
+	methods: {
+		updateBoard(key: Competition, board: PredictionBoard) {
+			this.revision[key]++;
+			this.active[key] = !!board.round;
+			this.won[key] = board.history.some(row => row.status === 'won');
+			if (!this.hasEvent && this.tabSelected === 3) this.tabSelected = 1;
+			if (this.hasEvent && !this.active[this.eventKey]) this.eventKey = this.active.cdc ? 'cdc' : 'dojo';
+		},
+		async checkEvents() {
+			if (this.checking || document.hidden) return;
+			this.checking = true;
+			try {
+				await Promise.allSettled(
+					events.map(async key => {
+						const revision = this.revision[key];
+						const board = await (key === 'cdc' ? BankService.predictions() : BankService.dojoBets());
+						// A claim or a manual refresh may have completed during the check.
+						if (this.revision[key] === revision) this.updateBoard(key, board);
+					})
+				);
+			} finally {
+				this.checking = false;
+			}
+		}
+	},
+	mounted() {
+		void this.checkEvents();
+		this.timer = window.setInterval(this.checkEvents, 60000);
+		document.addEventListener('visibilitychange', this.checkEvents);
+	},
+	beforeUnmount() {
+		window.clearInterval(this.timer);
+		document.removeEventListener('visibilitychange', this.checkEvents);
 	}
 });
 </script>
@@ -124,6 +198,41 @@ export default defineComponent({
 			justify-self: stretch;
 			align-self: center;
 			justify-content: space-evenly;
+		}
+	}
+}
+.events {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: 4px;
+	max-width: 660px;
+	margin: 8px auto;
+	button {
+		font:
+			bold 15px 'Trebuchet MS',
+			sans-serif;
+		min-height: 44px;
+		border-radius: 4px;
+		color: #763411;
+		cursor: pointer;
+		background: linear-gradient(#fff0ba, #ebb267);
+		border: 1px solid #ac602c;
+		box-shadow: inset 0 0 0 1px #ffe1a0;
+		padding: 3px;
+	}
+	button:enabled:hover {
+		filter: brightness(1.08);
+	}
+	button[aria-pressed='true'] {
+		background: linear-gradient(#bf5a27, #8b3318);
+		color: #ffef9a;
+		text-shadow: 0 1px #6a230b;
+		box-shadow: inset 0 0 0 2px #ffbd55;
+	}
+	@media (max-width: 540px) {
+		button {
+			font-size: 14px;
 		}
 	}
 }

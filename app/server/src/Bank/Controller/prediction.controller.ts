@@ -1,3 +1,5 @@
+import { randomInt } from 'node:crypto';
+
 import {
 	type ChampionshipPick,
 	PREDICTION_EGG_PERCENT,
@@ -7,7 +9,6 @@ import {
 import { CLAN_EGG_ITEM_IDS, drawClanEggRank, isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
-import { randomInt } from 'node:crypto';
 
 import type { Prisma } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
@@ -24,7 +25,7 @@ const battleSelect = {
 } as const;
 const activePhases = ['groups', 'finals'];
 
-async function nowUtc(db: Tx) {
+export async function nowUtc(db: Tx) {
 	const [row] = await db.$queryRaw<
 		{ ms: bigint }[]
 	>`SELECT floor(extract(epoch FROM clock_timestamp()) * 1000)::bigint AS ms`;
@@ -50,7 +51,7 @@ export async function predictionBoard(userId: string): Promise<PredictionBoard> 
 			? prisma.clanChampionship.findFirst({
 					where: { finishedAt: null, phase: { in: activePhases } },
 					orderBy: { startAt: 'desc' },
-					select: { id: true, round: true }
+					select: { id: true, round: true, predictionCost: true, predictionPool: true }
 				})
 			: null,
 		prisma.clanChampionshipPrediction.findMany({
@@ -113,6 +114,19 @@ export async function predictionBoard(userId: string): Promise<PredictionBoard> 
 		};
 	});
 	return {
+		cost: championship?.predictionCost ?? 0,
+		...(championship?.predictionCost
+			? {
+					pot: championship.predictionPool,
+					gold:
+						(
+							await prisma.userWallet.findUnique({
+								where: { userId_type: { userId, type: 'GOLD' } },
+								select: { amount: true }
+							})
+						)?.amount ?? 0
+				}
+			: {}),
 		serverTime: now.toISOString(),
 		round: championship?.round ?? null,
 		matches,
@@ -132,12 +146,12 @@ export async function submitPrediction(userId: string, pick: ChampionshipPick) {
 		await tx.$queryRaw`SELECT m."id" FROM "ClanChampionshipMatch" m
 			JOIN "ClanChampionship" c ON c."id"=m."championshipId"
 			JOIN "ClanBattle" b ON b."id"=m."battleId"
-			WHERE m."id"=${pick.matchId} FOR SHARE OF c,m,b`;
+			WHERE m."id"=${pick.matchId} FOR NO KEY UPDATE OF c FOR SHARE OF m,b`;
 		const match = await tx.clanChampionshipMatch.findUnique({
 			where: { id: pick.matchId },
 			include: {
 				battle: { select: battleSelect },
-				championship: { select: { phase: true, round: true, finishedAt: true } }
+				championship: { select: { phase: true, round: true, finishedAt: true, predictionCost: true } }
 			}
 		});
 		if (!match) closed();
@@ -164,6 +178,20 @@ export async function submitPrediction(userId: string, pick: ChampionshipPick) {
 		const clans = await ownClans(tx, userId);
 		if (clans.has(leftClanId) || clans.has(rightClanId))
 			throw new ExpectedError('predictionOwnClan', { statusCode: 403 });
+		// Old clients that offered a free pick must never cause a debit.
+		const amount = championship.predictionCost;
+		if ((pick.acceptedCost ?? 0) !== amount) closed();
+		if (amount > 0) {
+			const paid = await tx.userWallet.updateMany({
+				where: { userId, type: 'GOLD', amount: { gte: amount } },
+				data: { amount: { decrement: amount } }
+			});
+			if (!paid.count) throw new ExpectedError('notEnoughGold');
+			await tx.clanChampionship.update({
+				where: { id: championshipId },
+				data: { predictionPool: { increment: amount } }
+			});
+		}
 		const now = await nowUtc(tx);
 		if (battle.startAt <= now) closed();
 		// Draw once, privately. A full inventory or a lost response can never change this pick's prize.
@@ -173,6 +201,7 @@ export async function submitPrediction(userId: string, pick: ChampionshipPick) {
 				championshipId,
 				round,
 				slot,
+				amount,
 				pickedClanId: pick.clanId,
 				leftName: battle.leftClan.name,
 				rightName: battle.rightClan.name,
@@ -198,17 +227,20 @@ export async function claimPrediction(userId: string, matchId: number) {
 			data: { claimedAt: new Date() }
 		});
 		if (!marked.count) return;
-		const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { shopKeeper: true } });
-		const items: number[] = [Item.BOX_RARE];
-		if (isClanEggRank(eggRank)) items.push(CLAN_EGG_ITEM_IDS[eggRank]);
-		for (const itemId of items) {
-			const limit = getItemMaxQuantity({ ...user, rewards: [] }, itemList[itemId as Item]);
-			// Conditional increment is atomic even against other inventory grants. Roll back the whole claim on failure.
-			const added = await tx.$executeRaw`INSERT INTO "user_items" ("userId","itemId","quantity")
+		await awardPrediction(tx, userId, eggRank);
+	});
+}
+export async function awardPrediction(tx: Tx, userId: string, eggRank: string | null) {
+	const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { shopKeeper: true } });
+	const items: number[] = [Item.BOX_RARE];
+	if (isClanEggRank(eggRank)) items.push(CLAN_EGG_ITEM_IDS[eggRank]);
+	for (const itemId of items) {
+		const limit = getItemMaxQuantity({ ...user, rewards: [] }, itemList[itemId as Item]);
+		// Conditional increment is atomic even against other inventory grants. Roll back the whole claim on failure.
+		const added = await tx.$executeRaw`INSERT INTO "user_items" ("userId","itemId","quantity")
 				VALUES (${userId}::uuid,${itemId},1)
 				ON CONFLICT ("itemId","userId") DO UPDATE SET "quantity"="user_items"."quantity"+1
 				WHERE "user_items"."quantity" < ${limit}`;
-			if (!added) throw new ExpectedError('predictionFull', { statusCode: 409 });
-		}
-	});
+		if (!added) throw new ExpectedError('predictionFull', { statusCode: 409 });
+	}
 }

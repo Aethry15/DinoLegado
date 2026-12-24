@@ -4089,6 +4089,8 @@ model ClanBattleEvent {
 
 // One edition of the Clan Championship: registration, a group phase, then knock-out finals.
 model ClanChampionship {
+  predictionCost Int @default(0)
+  predictionPool Int @default(0)
   id                Int       @id @default(autoincrement())
   registrationAt    DateTime  @db.Timestamptz(3)
   registrationEndAt DateTime  @db.Timestamptz(3)
@@ -4146,6 +4148,7 @@ model ClanChampionshipMatch {
 
 /// One free, immutable pick per account and round. Prize rolls stay private until the official result.
 model ClanChampionshipPrediction {
+  amount Int @default(0)
   userId         String   @db.Uuid
   championshipId Int
   round          Int
@@ -4181,4 +4184,38 @@ model UserNpcMissionReward {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, group])
+}
+
+model DojoFixture {
+  id Int @id @default(autoincrement())
+  tournamentId String @db.Uuid
+  step Int
+  pool Int
+  slot Int
+  startAt DateTime @db.Timestamptz(6)
+  leftId String? @db.Uuid
+  rightId String? @db.Uuid
+  closed Boolean @default(false)
+  resolved Boolean @default(false)
+  leftWon Boolean?
+  bets DojoBet[]
+  @@unique([tournamentId,step,pool,slot])
+}
+
+model DojoBet {
+  userId String @db.Uuid
+  tournamentId String @db.Uuid
+  step Int
+  matchId Int
+  match DojoFixture @relation(fields:[matchId], references:[id], onDelete: NoAction, onUpdate: NoAction)
+  pickLeft Boolean
+  leftName String
+  rightName String
+  eggRank String?
+  amount Int
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  claimedAt DateTime? @db.Timestamptz(6)
+  refunded Boolean @default(false)
+  @@id([userId,tournamentId,step])
+  @@index([matchId])
 }

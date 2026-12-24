@@ -180,3 +180,20 @@ it.each(['draw', 'missed', 'won'])('settles a %s with no extra egg', async statu
 	expect((await f.claim()).statusCode).toBe(status === 'won' ? 200 : 409);
 	expect(await f.inventory()).toEqual(status === 'won' ? [{ itemId: Item.BOX_RARE, quantity: 1 }] : []);
 });
+
+it('requires informed consent, checks gold, and funds only the CDC pool once', async () => {
+	const f = await fixture();
+	await prisma.clanChampionship.update({ where: { id: f.championshipId }, data: { predictionCost: 5000 } });
+	const where = { userId: f.userId, type: 'GOLD' as const };
+	await prisma.userWallet.updateMany({ where, data: { amount: 4999 } });
+	const paid = { ...f.pick, acceptedCost: 5000 };
+	expect((await f.submit()).statusCode).toBe(409);
+	expect((await f.submit(paid)).statusCode).toBeGreaterThanOrEqual(400);
+	expect((await f.board()).json()).toMatchObject({ cost: 5000, pot: 0, gold: 4999 });
+	await prisma.userWallet.updateMany({ where, data: { amount: 10000 } });
+	expect((await f.submit()).statusCode).toBe(409);
+	const results = await Promise.all([f.submit(paid), f.submit(paid)]);
+	expect(results.map(r => r.statusCode)).toEqual([200, 200]);
+	expect((await f.board()).json()).toMatchObject({ cost: 5000, pot: 5000, gold: 5000 });
+	expect(await prisma.dojoBet.count()).toBe(0);
+});

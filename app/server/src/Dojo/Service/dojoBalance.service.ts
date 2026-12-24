@@ -1,5 +1,6 @@
 import type { Prisma } from '../../../../prisma/index.js';
 import { getTournamentPrize } from '../../utils/tournamentRewards.js';
+import { resolveFixtures } from './dojoFixtures.js';
 
 type Transaction = Prisma.TransactionClient;
 
@@ -73,6 +74,7 @@ export async function freezeDojoSettlement(
 		if (record.cancelled !== cancelled) throw new Error('Dojo settlement state changed');
 		return record;
 	}
+	await resolveFixtures(tx, tournamentId);
 	const tournament = await tx.tournament.findUniqueOrThrow({
 		where: { id: tournamentId },
 		select: { cashPrice: true }
@@ -80,7 +82,8 @@ export async function freezeDojoSettlement(
 	const [funds] = await tx.$queryRaw<{ base: number }[]>`
 		SELECT (
 			COALESCE((SELECT SUM("amount") FROM "DojoContribution" WHERE "tournamentId" = ${tournamentId}::uuid),0)
-			+ COALESCE((SELECT SUM("reserve") FROM "DojoSettlement" WHERE "transferredTo" = ${tournamentId}::uuid),0)
+			+ COALESCE((SELECT SUM("amount") FROM "DojoBet" WHERE "tournamentId" = ${tournamentId}::uuid AND NOT refunded),0)
+ + COALESCE((SELECT SUM("reserve") FROM "DojoSettlement" WHERE "transferredTo" = ${tournamentId}::uuid),0)
 		)::int AS "base"`;
 	if (funds.base !== tournament.cashPrice) throw new Error('Dojo balance has unverified funds');
 	const { awards, systemFunding, systemUsed, reserve } = calculateDojoSettlement(funds.base, users.length);

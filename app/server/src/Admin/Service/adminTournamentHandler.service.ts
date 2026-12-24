@@ -15,6 +15,7 @@ import {
 	TOURNAMENT_FINALS_R3_JOB_KEY,
 	TOURNAMENT_FINALS_R4_JOB_KEY,
 	TOURNAMENT_INIT_JOB_KEY,
+	TOURNAMENT_POOLS_R0_JOB_KEY,
 	TOURNAMENT_POOLS_R1_JOB_KEY,
 	TOURNAMENT_POOLS_R2_JOB_KEY,
 	TOURNAMENT_POOLS_START_JOB_KEY,
@@ -24,6 +25,7 @@ import {
 const TOURNAMENT_ALL_KEYS = [
 	TOURNAMENT_INIT_JOB_KEY,
 	TOURNAMENT_POOLS_START_JOB_KEY,
+	TOURNAMENT_POOLS_R0_JOB_KEY,
 	TOURNAMENT_POOLS_R1_JOB_KEY,
 	TOURNAMENT_POOLS_R2_JOB_KEY,
 	TOURNAMENT_FINALS_R0_JOB_KEY,
@@ -53,7 +55,10 @@ export async function getPendingStep(): Promise<string | null> {
 	}
 
 	if (tournament.phase === TournamentPhase.POOLS) {
-		if (step === null || step === undefined) return TOURNAMENT_POOLS_START_JOB_KEY;
+		if (step === null || step === undefined)
+			return (await prisma.dojoFixture.count({ where: { tournamentId: tournament.id, step: 0 } }))
+				? TOURNAMENT_POOLS_R0_JOB_KEY
+				: TOURNAMENT_POOLS_START_JOB_KEY;
 		if (step < 1) return TOURNAMENT_POOLS_R1_JOB_KEY;
 		if (step < 2) return TOURNAMENT_POOLS_R2_JOB_KEY;
 		return TOURNAMENT_FINALS_R0_JOB_KEY;
@@ -82,7 +87,11 @@ async function executeTournamentStep(key: string, options?: AdminCreateTournamen
 			break;
 		case TOURNAMENT_POOLS_START_JOB_KEY:
 			await TournamentManager.poolsStartJob(prisma, true);
-			message = 'Qualifications terminées, poules générées et Round 0 joué !';
+			message = 'Qualifications terminées, poules générées !';
+			break;
+		case TOURNAMENT_POOLS_R0_JOB_KEY:
+			await TournamentManager.poolsRound0Job(prisma, true);
+			message = 'Première ronde jouée !';
 			break;
 		case TOURNAMENT_POOLS_R1_JOB_KEY:
 			await TournamentManager.poolsRound1Job(prisma, true);

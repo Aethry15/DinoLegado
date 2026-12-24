@@ -11,7 +11,6 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-
 import { Language } from '@dinorpg/core/models/config/language.js';
 import {
 	DOJO_MAX_SERIES,
@@ -48,6 +47,7 @@ import {
 	MIN_DOJO_TEAMS,
 	transferDojoReserve
 } from '../Dojo/Service/dojoBalance.service.js';
+import { closeFixtures, kickoff, resolveFixtures } from '../Dojo/Service/dojoFixtures.js';
 import { getDinozForDojoFight } from '../Dojo/Service/dojoTest.service.js';
 import { deliverDojoItem } from '../Dojo/Service/pendingDojoPrize.service.js';
 import { calculateFightBetweenPlayers } from '../Fight/Service/fight.service.js';
@@ -98,7 +98,7 @@ export function generateTournamentFormat(teamSize = Math.floor(Math.random() * 5
 
 //
 //   Mon 00:00  TOURNAMENT_INIT_JOB_KEY      — create tournament, open qualifications
-//   Mon 00:00  TOURNAMENT_POOLS_START_JOB_KEY — (1 week later) close qualifications, assign pools, play round 0
+//   Mon 00:00  TOURNAMENT_POOLS_START_JOB_KEY — (2 weeks later) close qualifications, assign pools. Round 0 starts at 06:00 UTC
 //   Mon 12:00  TOURNAMENT_POOLS_R1_JOB_KEY  — round 1 pool
 //   Tue 12:00  TOURNAMENT_POOLS_R2_JOB_KEY  — round 2 pool
 //   Wed 12:00  TOURNAMENT_FINALS_R0_JOB_KEY — 1/16 (32→16)
@@ -109,7 +109,8 @@ export function generateTournamentFormat(teamSize = Math.floor(Math.random() * 5
 //
 
 export const TOURNAMENT_INIT_JOB_KEY = 'tournament-init'; // mon 00:00
-export const TOURNAMENT_POOLS_START_JOB_KEY = 'tournament-pools-start'; // mon 00:00 (next week)
+export const TOURNAMENT_POOLS_R0_JOB_KEY = 'tournament-pools-r0';
+export const TOURNAMENT_POOLS_START_JOB_KEY = 'tournament-pools-start'; // mon 00:00 (week 3)
 export const TOURNAMENT_POOLS_R1_JOB_KEY = 'tournament-pools-round-1'; // mon 12:00
 export const TOURNAMENT_POOLS_R2_JOB_KEY = 'tournament-pools-round-2'; // tue 12:00
 export const TOURNAMENT_FINALS_R0_JOB_KEY = 'tournament-finals-r0'; // wed 12:00
@@ -197,7 +198,7 @@ export class TournamentManager {
 	): Date {
 		const qualificationStart = new Date(tournamentDate);
 		const qualificationEnd = new Date(tournamentDate);
-		qualificationEnd.setDate(qualificationEnd.getDate() + 14); // Durée des qualifications : 2 semaines
+		qualificationEnd.setUTCDate(qualificationEnd.getUTCDate() + 14); // Durée des qualifications : 2 semaines
 		const poolsStart = new Date(qualificationEnd);
 
 		const poolsR1Date = new Date(poolsStart.getTime() + 12 * 3600 * 1000); // Mon 12:00
@@ -226,6 +227,7 @@ export class TournamentManager {
 
 		const milestones = [
 			qualificationEnd,
+			kickoff(poolsStart, 0),
 			poolsR1Date,
 			poolsR2Date,
 			finalsR0Date,
@@ -334,7 +336,8 @@ export class TournamentManager {
 		const finalsR4Date = new Date(poolsStart.getTime() + 156 * 3600 * 1000);
 
 		const stepJobs = [
-			{ key: TOURNAMENT_POOLS_START_JOB_KEY, name: 'Tournament — pools start + round 0', nextRunAt: poolsStart },
+			{ key: TOURNAMENT_POOLS_START_JOB_KEY, name: 'Tournament — draw', nextRunAt: poolsStart },
+			{ key: TOURNAMENT_POOLS_R0_JOB_KEY, name: 'Tournament — pool round 0', nextRunAt: kickoff(poolsStart, 0) },
 			{ key: TOURNAMENT_POOLS_R1_JOB_KEY, name: 'Tournament — pool round 1', nextRunAt: poolsR1Date },
 			{ key: TOURNAMENT_POOLS_R2_JOB_KEY, name: 'Tournament — pool round 2 + bracket', nextRunAt: poolsR2Date },
 			{ key: TOURNAMENT_FINALS_R0_JOB_KEY, name: 'Tournament — finals 1/16', nextRunAt: finalsR0Date },
@@ -499,8 +502,8 @@ export class TournamentManager {
 	}
 
 	/**
-	 * Sunday 00:00 UTC — week 2.
-	 * Closes qualifications, assigns pools and plays immediately the round 0
+	 * Monday 00:00 UTC — week 3.
+	 * Closes qualifications, assigns pools and opens betting until 06:00 UTC
 	 * (M1 and M2 of each pool).
 	 */
 	static async poolsStartJob(prismaClient = prisma, force = false): Promise<void> {
@@ -520,6 +523,7 @@ export class TournamentManager {
 						key: {
 							in: [
 								TOURNAMENT_POOLS_START_JOB_KEY,
+								TOURNAMENT_POOLS_R0_JOB_KEY,
 								TOURNAMENT_POOLS_R1_JOB_KEY,
 								TOURNAMENT_POOLS_R2_JOB_KEY,
 								TOURNAMENT_FINALS_R0_JOB_KEY,
@@ -537,7 +541,7 @@ export class TournamentManager {
 		}
 		await TournamentManager.generatePoolBrackets(tournament.id, tournament.schedule.poolsStart, prismaClient);
 
-		const poolsR1Date = new Date(tournament.schedule.poolsStart.getTime() + 12 * 3600 * 1000);
+		const poolsR1Date = kickoff(tournament.schedule.poolsStart, 0);
 		await prismaClient.tournament.update({
 			where: { id: tournament.id },
 			data: { nextRound: poolsR1Date }
@@ -574,7 +578,7 @@ export class TournamentManager {
 	}
 
 	/**
-	 * Monday 22:00 UTC — round 2 of the pools (M5 decider).
+	 * Tuesday 12:00 UTC — round 2 of the pools (M5 decider).
 	 */
 	static async poolsRound2Job(prismaClient = prisma, force = false): Promise<void> {
 		const tournament = await TournamentManager.getCurrentTournament(prismaClient);
@@ -586,6 +590,9 @@ export class TournamentManager {
 		// After round 2, all pools are completed → final bracket
 		if (tournament) {
 			await TournamentManager.generateFinalBracket(tournament.id, prismaClient);
+			await prismaClient.$transaction(tx =>
+				TournamentManager.openFixtures(tx, tournament.id, 10, tournament.schedule.poolsStart)
+			);
 
 			const finalsR0Date = new Date(tournament.schedule.poolsStart.getTime() + 60 * 3600 * 1000);
 			await prismaClient.tournament.update({
@@ -622,6 +629,17 @@ export class TournamentManager {
 		if (!tournament || tournament.id !== tournamentId || (!force && tournament.phase !== TournamentPhase.FINALS))
 			return;
 		const tournamentStep = FINALS_STEP_OFFSET + finalsRound;
+		await prismaClient.$transaction(async tx => {
+			await lockDojoEdition(tx, tournamentId);
+			await closeFixtures(tx, tournamentId, tournamentStep);
+		});
+		const settleRound = () =>
+			prismaClient.$transaction(async tx => {
+				await lockDojoEdition(tx, tournamentId);
+				await resolveFixtures(tx, tournamentId, tournamentStep);
+				if (finalsRound < 4)
+					await TournamentManager.openFixtures(tx, tournamentId, tournamentStep + 1, tournament.schedule.poolsStart);
+			});
 
 		// A failed reward payout must not replay a final already archived on a previous job run.
 		const archivedMatches = await prismaClient.fightArchive.findMany({
@@ -687,6 +705,7 @@ export class TournamentManager {
 				);
 			}
 
+			await settleRound();
 			const finalsR1Date = new Date(tournament.schedule.poolsStart.getTime() + 84 * 3600 * 1000);
 			await prismaClient.tournament.update({
 				where: { id: tournament.id },
@@ -747,6 +766,7 @@ export class TournamentManager {
 			);
 		}
 
+		await settleRound();
 		if (finalsRound === 4) {
 			await TournamentManager.rewardTournament(tournament.id, prismaClient);
 			const tournamentEndDate = new Date(tournament.schedule.poolsStart.getTime() + 168 * 3600 * 1000);
@@ -792,6 +812,10 @@ export class TournamentManager {
 		},
 		[TOURNAMENT_POOLS_START_JOB_KEY]: async () => {
 			await TournamentManager.poolsStartJob();
+			return { disable: true, nextRunAt: null };
+		},
+		[TOURNAMENT_POOLS_R0_JOB_KEY]: async () => {
+			await TournamentManager.poolsRound0Job();
 			return { disable: true, nextRunAt: null };
 		},
 		[TOURNAMENT_POOLS_R1_JOB_KEY]: async () => {
@@ -913,11 +937,6 @@ export class TournamentManager {
 
 		const selectedTeams = sortedTeams.slice(0, maxTeamsCount);
 
-		const tournament = await prismaClient.tournament.findUniqueOrThrow({
-			where: { id: tournamentId },
-			select: { poison: true, itemsAllowed: true }
-		});
-
 		const shuffledTeamIds: string[] = selectedTeams.map(t => t.id).sort(() => Math.random() - 0.5);
 
 		const poolOrder = Array.from({ length: POOL_COUNT }, (_, i) => i).sort(() => Math.random() - 0.5);
@@ -932,7 +951,7 @@ export class TournamentManager {
 			pools[poolIndex][slotIndex] = teamId;
 		});
 
-		const scheduledFor = new Date(poolsStart);
+		const scheduledFor = kickoff(poolsStart, 0);
 
 		for (let poolNumber = 0; poolNumber < POOL_COUNT; poolNumber++) {
 			const [seedA, seedB, seedC, seedD] = pools[poolNumber] as [
@@ -953,21 +972,101 @@ export class TournamentManager {
 
 				if (!leftId && !rightId) continue;
 
-				await TournamentManager.generateAndSaveFight(
-					tournament,
-					leftId,
-					rightId,
-					TournamentPhase.POOLS,
-					plan.round,
-					scheduledFor,
-					poolNumber,
-					plan.matchNumber,
-					tournamentId,
-					prismaClient
-				);
-				await TournamentManager.applyPoolResult(leftId, rightId, plan, prismaClient);
+				await prismaClient.dojoFixture.create({
+					data: {
+						tournamentId,
+						step: 0,
+						pool: poolNumber,
+						slot: plan.matchNumber,
+						leftId,
+						rightId,
+						startAt: scheduledFor
+					}
+				});
 			}
 		}
+	}
+
+	static async poolsRound0Job(db = prisma, force = false) {
+		const t = await TournamentManager.getCurrentTournament(db);
+		if (!t || (!force && (t.phase !== TournamentPhase.POOLS || new Date() < kickoff(t.schedule.poolsStart, 0)))) return;
+		const tournamentId = t.id;
+		await db.$transaction(
+			async tx => {
+				await lockDojoEdition(tx, tournamentId);
+				const draw = await tx.dojoFixture.findMany({
+					where: { tournamentId, step: 0, resolved: false },
+					orderBy: [{ pool: 'asc' }, { slot: 'asc' }]
+				});
+				if (!draw.length) {
+					if (await tx.fightArchive.count({ where: { tournamentId, tournamentStep: 0 } })) return;
+					throw new Error('Missing Inter-Dojo draw');
+				}
+				await closeFixtures(tx, tournamentId, 0);
+				const settings = await tx.tournament.findUniqueOrThrow({ where: { id: tournamentId } });
+				for (const m of draw) {
+					const plan = POOL_MATCH_PLAN.find(p => p.round === 0 && p.matchNumber === m.slot)!;
+					await TournamentManager.generateAndSaveFight(
+						settings,
+						m.leftId,
+						m.rightId,
+						TournamentPhase.POOLS,
+						0,
+						m.startAt,
+						m.pool,
+						m.slot,
+						tournamentId,
+						tx
+					);
+					await TournamentManager.applyPoolResult(m.leftId, m.rightId, plan, tx);
+				}
+				await resolveFixtures(tx, tournamentId, 0);
+				await TournamentManager.openFixtures(tx, tournamentId, 1, t.schedule.poolsStart);
+				await tx.tournament.update({
+					where: { id: tournamentId },
+					data: { nextRound: kickoff(t.schedule.poolsStart, 1) }
+				});
+			},
+			{ timeout: 120000 }
+		);
+	}
+
+	static async openFixtures(tx: Prisma.TransactionClient, tournamentId: string, step: number, start: Date) {
+		const startAt = kickoff(start, step);
+		const rows: Prisma.DojoFixtureCreateManyInput[] = [];
+		if (step < 10) {
+			const winners = await TournamentManager.getWinnersFromRound(step - 1, tournamentId, tx);
+			const losers = await TournamentManager.getLosersFromRound(step - 1, tournamentId, tx);
+			for (let pool = 0; pool < POOL_COUNT; pool++)
+				for (const p of POOL_MATCH_PLAN.filter(p => p.round === step)) {
+					const side = (dep: typeof p.leftFrom) => TournamentManager.resolveDependent(dep!, winners, losers, pool);
+					rows.push({
+						tournamentId,
+						step,
+						startAt,
+						pool,
+						slot: p.matchNumber,
+						leftId: side(p.leftFrom),
+						rightId: side(p.rightFrom)
+					});
+				}
+		} else {
+			const seeds =
+				step === 10
+					? await tx.tournamentTeam.findMany({
+							where: { tournamentId, finalSeed: { not: null } },
+							select: { id: true, finalSeed: true }
+						})
+					: [];
+			const winners = step === 10 ? [] : await TournamentManager.getWinnersFromRound(step - 1, tournamentId, tx);
+			const winner = (slot: number) => winners.find(w => w.matchNumber === slot)?.team;
+			for (let slot = 0; slot < 16 / 2 ** (step - 10); slot++) {
+				const leftId = step === 10 ? seeds.find(s => s.finalSeed === slot + 1)?.id : winner(2 * slot);
+				const rightId = step === 10 ? seeds.find(s => s.finalSeed === 32 - slot)?.id : winner(2 * slot + 1);
+				rows.push({ tournamentId, step, startAt, pool: -1, slot, leftId, rightId });
+			}
+		}
+		await tx.dojoFixture.createMany({ data: rows.filter(r => r.leftId && r.rightId), skipDuplicates: true });
 	}
 
 	/**
@@ -982,7 +1081,12 @@ export class TournamentManager {
 				await lockDojoEdition(tx, tournament.id);
 				const archived = await tx.fightArchive.count({ where: { tournamentId: tournament.id, tournamentStep: round } });
 				if (archived) return;
+				if (!(await tx.fightArchive.count({ where: { tournamentId: tournament.id, tournamentStep: round - 1 } })))
+					throw new Error('Previous group round not played');
+				await closeFixtures(tx, tournament.id, round);
 				await TournamentManager.schedulePoolRoundTx(round, tournament.id, tx);
+				await resolveFixtures(tx, tournament.id, round);
+				if (round === 1) await TournamentManager.openFixtures(tx, tournament.id, 2, tournament.schedule.poolsStart);
 			},
 			{ timeout: 120_000 }
 		);

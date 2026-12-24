@@ -2,7 +2,8 @@ import type { ClanEggRank } from '../clan/clanEgg.js';
 
 export const PREDICTION_EGG_PERCENT = 20;
 
-export type ChampionshipPick = { matchId: number; clanId: number };
+export const CDC_STAKE = 5000;
+export type ChampionshipPick = { acceptedCost?: number; matchId: number; clanId: number };
 
 export type PredictionMatch = {
 	matchId: number;
@@ -24,9 +25,16 @@ export type PredictionRecord = {
 };
 
 export type PredictionBoard = {
+	cost?: number;
+	gold?: number;
+	pot?: number;
 	serverTime: string;
 	round: number | null;
 	matches: PredictionMatch[];
 	currentPickId: number | null;
 	history: PredictionRecord[];
 };
+
+export const DOJO_STAKE = 5000;
+export type DojoBoard = PredictionBoard & { gold: number; pot: number };
+export type DojoPick = { matchId: number; pickLeft: boolean };
