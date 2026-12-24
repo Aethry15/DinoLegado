@@ -611,7 +611,7 @@ describe('mission resource consumption', () => {
 });
 
 describe('group mission KILL distribution', () => {
-	it('distributes kills sequentially between leader and followers', async () => {
+	it('credits each eligible group member and stops at completion', async () => {
 		const user = await createTestUser({
 			withTutorial: false
 		});
@@ -645,11 +645,11 @@ describe('group mission KILL distribution', () => {
 		});
 		expect(await getMission(follower1.id, 'kilgou')).toMatchObject({
 			progression: 1,
-			tracking: 1
+			tracking: 3
 		});
 		expect(await getMission(follower2.id, 'kilgou')).toMatchObject({
 			progression: 1,
-			tracking: 0
+			tracking: 3
 		});
 		// Deuxième combat : 5 monstres.
 		await prisma.$transaction(tx =>
@@ -664,10 +664,10 @@ describe('group mission KILL distribution', () => {
 			tracking: 0
 		});
 		expect(await getMission(follower2.id, 'kilgou')).toMatchObject({
-			progression: 1,
+			progression: 2,
 			tracking: 0
 		});
-		// Troisième combat : le dernier suiveur progresse.
+		// Troisième combat : la phase terminée ne progresse plus.
 		await prisma.$transaction(tx =>
 			advanceGroupDinozMissionsOnFightWon(tx, {
 				dinozIds,
@@ -676,12 +676,12 @@ describe('group mission KILL distribution', () => {
 			})
 		);
 		expect(await getMission(follower2.id, 'kilgou')).toMatchObject({
-			progression: 1,
-			tracking: 2
+			progression: 2,
+			tracking: 0
 		});
 	});
 
-	it('does not duplicate kills while the leader is incomplete', async () => {
+	it('credits followers even while the leader is incomplete', async () => {
 		const user = await createTestUser({ withTutorial: false });
 		const leader = await createTestDinoz({ userId: user.id });
 		const follower = await createTestDinoz({ userId: user.id });
@@ -700,7 +700,7 @@ describe('group mission KILL distribution', () => {
 			})
 		);
 		expect((await getMission(leader.id, 'kilgou')).tracking).toBe(2);
-		expect((await getMission(follower.id, 'kilgou')).tracking).toBe(0);
+		expect((await getMission(follower.id, 'kilgou')).tracking).toBe(2);
 	});
 
 	it('ignores monsters that do not match the current target', async () => {
@@ -731,7 +731,7 @@ describe('group mission KILL distribution', () => {
 		});
 		expect(await getMission(follower.id, 'kilgou')).toMatchObject({
 			progression: 1,
-			tracking: 1
+			tracking: 2
 		});
 	});
 

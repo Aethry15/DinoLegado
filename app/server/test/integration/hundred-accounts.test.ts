@@ -9,6 +9,10 @@ import { Item } from '@dinorpg/core/models/items/itemList.js';
 
 beforeEach(async () => {
 	await cleanDatabase();
+	// The centenary campaign table is installed independently of Prisma migrations.
+	await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "HundredAccountsGift" (
+		"userId" uuid PRIMARY KEY REFERENCES "User"(id) ON DELETE CASCADE, "claimedAt" timestamptz
+	)`;
 });
 const itemId = Item.BOX_LEGENDARY;
 async function eligible() {

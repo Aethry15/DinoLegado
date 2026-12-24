@@ -20,10 +20,9 @@ import {
 } from '../../src/Market/Service/expireMarketOffers.service.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 let server: FastifyInstance;
 
@@ -888,9 +887,9 @@ describe('market bidding', () => {
 		expect(responses.filter(response => response.statusCode === 200)).toHaveLength(1);
 		expect(responses.filter(response => response.statusCode === 400)).toHaveLength(1);
 		const rejectedResponse = responses.find(response => response.statusCode === 400);
-		expect(rejectedResponse?.json()).toMatchObject({
-			code: 'bidIsLower'
-		});
+		// The competing bid may commit before the provisional read (equal bid)
+		// or between that read and the offer lock (stale offer).
+		expect(['bidIsLower', 'invalidOffer']).toContain(rejectedResponse?.json().code);
 		const bids = await prisma.offerBid.findMany({
 			where: {
 				offerId: offer.id
@@ -899,7 +898,7 @@ describe('market bidding', () => {
 		expect(bids).toHaveLength(1);
 		expect(bids[0].value).toBe(MARKET_TEST_MINIMUM_BID);
 		const winnerId = bids[0].userId;
-		expect(winnerId).not.toBeNull();
+		expect(winnerId).toBe(firstResponse.statusCode === 200 ? firstBidder.id : secondBidder.id);
 		const firstTickets = await getTreasureTickets(firstBidder.id);
 		const secondTickets = await getTreasureTickets(secondBidder.id);
 		if (winnerId === firstBidder.id) {

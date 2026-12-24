@@ -1,13 +1,12 @@
 import { MonsterHuntPresetKey } from '@dinorpg/core/models/monsterHunt/monsterHunt.js';
 import type { FastifyInstance } from 'fastify';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MonsterHuntStatus } from '../../../prisma/index.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 let server: FastifyInstance;
 
@@ -19,10 +18,14 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+	// Avoid seasonal events while exercising the real overlap rules.
+	vi.useFakeTimers({ toFake: ['Date'] });
+	vi.setSystemTime(new Date('2026-09-10T12:00:00Z'));
 	await cleanDatabase();
 });
 
 afterAll(async () => {
+	vi.useRealTimers();
 	await server.close();
 });
 
