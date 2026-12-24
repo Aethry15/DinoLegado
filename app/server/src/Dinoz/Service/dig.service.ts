@@ -189,7 +189,7 @@ export async function digWithDinoz(userId: string, dinozId: number) {
 			for (const reward of treasure.rewards) {
 				rewards.push(await applyDigReward(player.id, activeDinoz.id, reward));
 			}
-		} else {
+		} else if (activeDinoz.placeId !== PlaceEnum.FORGES_DU_GTC) {
 			const gold = getRandomGold();
 			await addMoney(player.id, gold);
 			rewards.push({ type: 'gold', amount: gold });

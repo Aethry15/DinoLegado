@@ -1,9 +1,10 @@
 import { DinozStatusId as S } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
-import { beforeAll, beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
 import { loadDialogs } from '../../src/Dialog/Controller/dialog.registry.js';
 import { listAvailableDialogs, selectDialogLink, startDialog } from '../../src/Dialog/Service/dialog.service.js';
+import { digWithDinoz } from '../../src/Dinoz/Service/dig.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -30,6 +31,7 @@ async function setup(statusId: S, amount: number, miner = false) {
 	await prisma.userWallet.update({ where, data: { amount } });
 	const args = { userId, dinozId, dialogId: miner ? 'coral_miner' : 'forge_smith' };
 	return {
+		dig: () => digWithDinoz(userId, dinozId),
 		visible: async () => (await listAvailableDialogs({ userId, dinozId })).some(d => d.id === 'forge_smith'),
 		start: () => startDialog(args),
 		repair: (linkId: string) => selectDialogLink({ ...args, phaseId: 'begin', linkId }),
@@ -78,3 +80,40 @@ it('charges only once on a double click', async () => {
 	expect(await t.gold()).toBe(100);
 	expect(await t.statuses()).toContain(S.SHOVEL);
 });
+
+it.each(cases)('does not fund repeated $link repairs through digging at the forge', async ({ fixed, broken, link }) => {
+	const t = await setup(fixed, 200);
+
+	for (const balance of [200, 100]) {
+		const random = vi.spyOn(Math, 'random').mockReturnValue(0.2);
+		expect(await t.dig()).toMatchObject({ treasureId: null, rewards: [] });
+		expect(await t.gold()).toBe(balance);
+		expect(await t.statuses()).toContain(broken);
+		random.mockRestore();
+		await t.start();
+		await t.repair(link);
+		expect(await t.gold()).toBe(balance - 100);
+		expect(await t.statuses()).toContain(fixed);
+	}
+});
+it('pays nothing even if the enhanced shovel survives at the forge', async () => {
+	const t = await setup(S.ENHANCED_SHOVEL, 100);
+	vi.spyOn(Math, 'random').mockReturnValue(0.9);
+	expect((await t.dig()).rewards).toEqual([]);
+	expect(await t.gold()).toBe(100);
+	expect(await t.statuses()).toContain(S.ENHANCED_SHOVEL);
+});
+it.each([PlaceEnum.PENTES_DE_BASALTE, PlaceEnum.FOUTAINE_DE_JOUVENCE])(
+	'preserves treasure at %i and pays ordinary gold after it is claimed',
+	async placeId => {
+		const { id: userId } = await createTestUser({ withTutorial: false });
+		const { id } = await createTestDinoz({ userId, placeId });
+		await prisma.dinozStatus.create({ data: { dinozId: id, statusId: S.ENHANCED_SHOVEL } });
+		vi.spyOn(Math, 'random').mockReturnValue(0.5);
+		const treasure = await digWithDinoz(userId, id);
+		expect(treasure.rewards).toEqual([
+			{ type: 'status', statusId: placeId === PlaceEnum.PENTES_DE_BASALTE ? S.BASALT_SHARD : S.PURE_WATER }
+		]);
+		expect((await digWithDinoz(userId, id)).rewards).toEqual([{ type: 'gold', amount: 500 }]);
+	}
+);
