@@ -16,7 +16,7 @@ import { MBEGIN_STAGE } from '@dinorpg/core/models/scenarios/data/mbeginScenario
 import { getEffectiveArmor } from '@dinorpg/core/models/skills/getSpecialStats.js';
 import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { getLevelXp } from '@dinorpg/core/utils/dinozUtils.js';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, InjectOptions } from 'fastify';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
 import { prismaMtDungeonRunRepository } from '../../../src/Dungeon/Repository/prismaMtDungeonRun.repository.js';
@@ -25,10 +25,9 @@ import { prisma } from '../../../src/prisma.js';
 import { initialMonislScenarioState } from '../../../src/Scenario/Service/monislScenarioState.service.js';
 import buildServer from '../../../src/server.js';
 import { generateSyntheticProfiles } from '../../../tools/sim/syntheticProfiles.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 vi.mock(import('../../../src/config/game.config.js'), async original => {
 	const { default: config } = await original();
@@ -101,6 +100,19 @@ let server: FastifyInstance;
 async function openApp() {
 	server = await buildServer({ startBackgroundJobs: false });
 	await server.ready();
+}
+
+// A complete expedition can issue more than 1,000 requests per minute in CI.
+// Respect the real limiter and retry once only when it explicitly rejected the request.
+async function request(options: InjectOptions) {
+	const response = await server.inject(options);
+	if (response.statusCode !== 429) return response;
+	const { code, params } = response.json<{ code: string; params?: { seconds?: number } }>();
+	const seconds = params?.seconds;
+	if (code !== 'Rate_limit_exceeded' || !seconds || !Number.isInteger(seconds) || seconds < 1 || seconds > 60)
+		return response;
+	await new Promise(resolve => setTimeout(resolve, seconds * 1000 + 100));
+	return server.inject(options);
 }
 
 beforeAll(openApp);
@@ -202,7 +214,7 @@ function nextPath(
 
 function api(party: Party, method: 'GET' | 'POST', suffix: string, payload?: Record<string, unknown>) {
 	const target = suffix === '/start' ? suffix : `/${party.leaderDinozId}${suffix}`;
-	return server.inject({
+	return request({
 		method,
 		url: '/api/dungeon/mt' + target,
 		headers: { cookie: createAuthCookie(server, party.user) },
@@ -247,7 +259,7 @@ async function train(user: User, dinozId: number, level: number) {
 		);
 	};
 	while (level < 50) {
-		const offered = await server.inject({ method: 'GET', url: `/api/level/learnableskills/${dinozId}/1`, headers });
+		const offered = await request({ method: 'GET', url: `/api/level/learnableskills/${dinozId}/1`, headers });
 		expect(offered.statusCode, offered.body).toBe(200);
 		const { learnableSkills, unlockableSkills } = offered.json<{
 			learnableSkills: { skillId: number }[];
@@ -257,7 +269,7 @@ async function train(user: User, dinozId: number, level: number) {
 			.filter(skill => skill.skillId !== Skill.BRAVE)
 			.sort((a, b) => score(b) - score(a) || a.skillId - b.skillId)[0];
 		const skillIdList = choice ? [choice.skillId] : unlockableSkills.map(skill => skill.skillId);
-		const learned = await server.inject({
+		const learned = await request({
 			method: 'POST',
 			url: `/api/level/learnskill/${dinozId}`,
 			headers,
@@ -371,7 +383,7 @@ async function healIfAllowed(party: Party, run: MtDungeonSession, journal: Journ
 	const zone = `${run.mapId}:${key(run.position)}`;
 	for (const member of await livingParty(party)) {
 		for (let missing = member.maxLife - member.life; missing > 0; missing -= 100) {
-			const response = await server.inject({
+			const response = await request({
 				method: 'GET',
 				url: `/api/inventory/${member.id}/${Item.HOT_BREAD}`,
 				headers: { cookie: createAuthCookie(server, party.user) }
@@ -442,7 +454,7 @@ async function resolve(party: Party, run: MtDungeonSession, journal: Journey) {
 	for (const member of members) {
 		for (const itemId of [Item.FIGHT_RATION, Item.SURVIVING_RATION]) {
 			if (member.items.some(item => item.itemId === itemId)) continue;
-			const response = await server.inject({
+			const response = await request({
 				method: 'PUT',
 				url: `/api/inventory/equip/${member.id}`,
 				headers: { cookie: createAuthCookie(server, party.user) },
@@ -517,7 +529,7 @@ async function reenterAfterEvacuation(party: Party, dungeon: Dungeon) {
 	for (const member of members) {
 		expect(member.placeId).toBe(dungeon.entrance);
 		const use = async (itemId: Item) => {
-			const used = await server.inject({ method: 'GET', url: `/api/inventory/${member.id}/${itemId}`, headers });
+			const used = await request({ method: 'GET', url: `/api/inventory/${member.id}/${itemId}`, headers });
 			expect(used.statusCode, used.body).toBe(200);
 		};
 		if (member.life <= 0) await use(Item.POTION_ANGEL);
@@ -540,7 +552,7 @@ async function restorePartyMembership(party: Party) {
 		select: { id: true }
 	});
 	for (const member of ungrouped) {
-		const followed = await server.inject({
+		const followed = await request({
 			method: 'POST',
 			url: `/api/dinoz/${member.id}/follow/${party.leaderDinozId}`,
 			headers

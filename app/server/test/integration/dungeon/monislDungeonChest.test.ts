@@ -22,10 +22,9 @@ import { expireMarketOffer } from '../../../src/Market/Service/expireMarketOffer
 import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
 import { startQueued, withAdvisoryBarrier } from '../../helpers/advisoryLockBarrier.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 const feature = vi.hoisted(() => ({ enabled: true }));
 vi.mock(import('../../../src/config/game.config.js'), async original => {

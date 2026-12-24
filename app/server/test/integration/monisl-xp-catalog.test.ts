@@ -22,16 +22,16 @@ beforeEach(async () => {
 });
 
 it.each([
-	{ species: Monster.MOUKTIZ, base: 17, xp: [15, 7] },
-	{ species: Monster.FRUTOX_DEFENDER, base: 17, xp: [15, 9] },
-	{ species: Monster.VEGETOX_GUARD, base: 17, xp: [15, 9] },
-	{ species: Monster.MANTOOZE, base: 18, xp: [15, 18] },
-	{ species: Monster.FRUKOPTER, base: 18, xp: [15, 18] },
-	{ species: Monster.DEMYOM_2, base: 13, xp: [11, 13] },
-	{ species: Monster.DEMYOM, base: 20, xp: [17, 19] },
-	{ species: Monster.DEMYOM_RUINS, base: 20, xp: [17, 19] },
-	{ species: Boss.GROTOX, base: 30, xp: [25, 29] },
-	{ species: Boss.DEMYOM_DEFENDER, base: 130, xp: [109, 126] }
+	{ species: Monster.MOUKTIZ, base: 17, xp: [57, 29] },
+	{ species: Monster.FRUTOX_DEFENDER, base: 17, xp: [57, 38] },
+	{ species: Monster.VEGETOX_GUARD, base: 17, xp: [57, 38] },
+	{ species: Monster.MANTOOZE, base: 18, xp: [61, 70] },
+	{ species: Monster.FRUKOPTER, base: 18, xp: [61, 70] },
+	{ species: Monster.DEMYOM_2, base: 13, xp: [44, 51] },
+	{ species: Monster.DEMYOM, base: 20, xp: [67, 78] },
+	{ species: Monster.DEMYOM_RUINS, base: 20, xp: [67, 78] },
+	{ species: Boss.GROTOX, base: 30, xp: [101, 117] },
+	{ species: Boss.DEMYOM_DEFENDER, base: 130, xp: [437, 506] }
 ])('settles $species at base XP $base for a mixed-level team', async ({ species, base, xp }) => {
 	const user = await createTestUser({ withTutorial: false });
 	// Strong fixtures make the seeded motor victory independent of balance estimates.
@@ -54,7 +54,7 @@ it.each([
 			disableMonsterHuntReward: true
 		});
 	});
-	expect(result).toMatchObject({ xpEarned: xp[0]! + xp[1]!, levelUp: false, goldEarned: 0 });
+	expect(result).toMatchObject({ xpEarned: xp[0]! + xp[1]!, levelUp: species === Boss.DEMYOM_DEFENDER, goldEarned: 0 });
 	const fighters = [leader, follower];
 	const saved = await prisma.dinoz.findMany({
 		where: { id: { in: fighters.map(member => member.id) } },
@@ -76,7 +76,7 @@ it.each([
 				level: member.level,
 				previousExperience: member.experience,
 				newExperience: member.experience + xp[i]!,
-				levelup: false
+				levelup: species === Boss.DEMYOM_DEFENDER && i === 0
 			}
 		}))
 	);

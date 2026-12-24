@@ -29,6 +29,7 @@ async function party(strong: boolean) {
 		userId: account.id,
 		placeId: PlaceEnum.TOUR_SOMBRE,
 		canRename: false,
+		remaining: 3,
 		...(strong
 			? {
 					level: 65,
@@ -79,6 +80,7 @@ function snapshot({ account }: Party) {
 				placeId: true,
 				experience: true,
 				fight: true,
+				remaining: true,
 				leaderId: true,
 				status: { where: { statusId: DinozStatusId.SYLVENOIRE_KEY }, select: { statusId: true } }
 			}
@@ -109,7 +111,9 @@ it('commits a real victory, distributes keys and moves the group once for concur
 	expect(a.json()).toEqual(b.json());
 	expect(play).toHaveBeenCalledTimes(1);
 	const [dinoz] = await snapshot(team);
-	expect(dinoz.every(d => !d.fight && d.placeId === PlaceEnum.MARAIS_COLLANT && d.status.length === 1)).toBe(true);
+	expect(
+		dinoz.every(d => d.remaining === 2 && d.fight && d.placeId === PlaceEnum.MARAIS_COLLANT && d.status.length === 1)
+	).toBe(true);
 	expect(
 		(await prisma.userTracking.findFirst({ where: { userId: team.account.id, stat: StatTracking.MOVES } }))?.quantity
 	).toBe(1);

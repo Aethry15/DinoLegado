@@ -1,3 +1,4 @@
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { randomUUID } from 'node:crypto';
 
 import { getMtFlagIndex } from '@dinorpg/core/models/dungeon/dungeon.scene.js';
@@ -118,6 +119,15 @@ describe('MT dungeon original scenario combat lifecycle', () => {
 		const result = {
 			result: true,
 			dungeonReturn: { leaderDinozId: identity.leaderDinozId, mapId: session.mapId },
+			fighters: [],
+			history: [],
+			hpLost: [],
+			itemsUsed: [],
+			goldEarned: 0,
+			xpEarned: 3,
+			totalHpLost: 0,
+			place: PlaceEnum.DINOVILLE,
+			levelUp: false,
 			testMarker: randomUUID()
 		};
 		await prisma.mtDungeonFightAttempt.update({

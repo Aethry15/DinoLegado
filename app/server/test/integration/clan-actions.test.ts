@@ -4,10 +4,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 let server: FastifyInstance;
 
@@ -111,7 +110,8 @@ describe('MT clan action: clinique', () => {
 		const dinoz = await createTestDinoz({
 			userId: alice.id,
 			placeId: PlaceEnum.CLINIQUE,
-			canRename: false
+			canRename: false,
+			remaining: 0
 		});
 		expect((await contribute(alice, clan.id, dinoz.id)).statusCode).toBe(403);
 		await setClinicProgression(alice.id);
@@ -138,12 +138,14 @@ describe('MT clan action: clinique', () => {
 		const first = await createTestDinoz({
 			userId: alice.id,
 			placeId: PlaceEnum.CLINIQUE,
-			canRename: false
+			canRename: false,
+			remaining: 0
 		});
 		const second = await createTestDinoz({
 			userId: bob.id,
 			placeId: PlaceEnum.CLINIQUE,
-			canRename: false
+			canRename: false,
+			remaining: 0
 		});
 		const [a, b] = await Promise.all([contribute(alice, clan.id, first.id), contribute(bob, clan.id, second.id)]);
 		expect([a.statusCode, b.statusCode].sort()).toEqual([200, 409]);

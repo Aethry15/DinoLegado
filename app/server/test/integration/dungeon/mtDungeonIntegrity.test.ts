@@ -14,10 +14,9 @@ import { listMtDungeonIntegrity } from '../../../src/Dungeon/Service/mtDungeonIn
 import { getMtDungeonArchive } from '../../../src/Dungeon/Service/mtDungeonRuntime.service.js';
 import { prisma } from '../../../src/prisma.js';
 import buildServer from '../../../src/server.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 const path = '/api/admin/mt-dungeon/integrity';
 const privateSeed = 'private-fixture-fight-seed';
@@ -128,7 +127,8 @@ describe('MT integrity diagnosis', () => {
 		expect((await get()).statusCode).toBe(401);
 		const admin = await createTestUser({ role: 'ADMIN' });
 		await prisma.user.update({ where: { id: admin.id }, data: { role: 'PLAYER' } });
-		expect((await get(admin)).statusCode).toBe(403);
+		// A change of role revokes the existing account session at the database level.
+		expect((await get(admin)).statusCode).toBe(401);
 		await expect(listMtDungeonIntegrity(admin.id, { scope: 'runs', limit: 25 })).rejects.toMatchObject({
 			code: 'forbidden'
 		});

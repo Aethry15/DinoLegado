@@ -30,18 +30,6 @@ jobs:
       fail-fast: false
       matrix:
         task: [build, core, server, client, integration]
-    services:
-      postgres:
-        image: ${{ matrix.task == 'integration' && 'postgres:16-alpine' || '' }}
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: dinorpg_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd="pg_isready -U postgres -d dinorpg_test"
-          --health-interval=5s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@v6
         with:
@@ -95,9 +83,27 @@ jobs:
         run: |
           pnpm test:prepare
           pnpm --filter @dinorpg/${{ matrix.task }} test:unit
+      - name: Preparar PostgreSQL aislado para las pruebas de sesiones y personal
+        if: matrix.task == 'integration'
+        run: |
+          set -euo pipefail
+          # The staff and lock tests verify inet_server_addr() inside PostgreSQL.
+          # Listen only on runner loopback, without bridge address translation.
+          docker run --detach --rm --name pg-integration --network host \
+            -e POSTGRES_PASSWORD=postgres postgres:16-alpine \
+            -p 55432 -c listen_addresses=127.0.0.1 -c cluster_name=dinolegado_ci
+          for i in {1..60}; do
+            if docker exec pg-integration pg_isready -h 127.0.0.1 -p 55432 -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec pg-integration psql -p 55432 -U postgres -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE m1c_test LOGIN PASSWORD 'fixture' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS" \
+            -c "CREATE DATABASE dinorpg_test OWNER m1c_test"
       - name: Integración con PostgreSQL efímero
         if: matrix.task == 'integration'
         env:
+          M1C_EXPECTED_CLUSTER: dinolegado_ci
+          DATABASE_URL: postgresql://m1c_test:fixture@127.0.0.1:55432/dinorpg_test?schema=public
           NODE_ENV: test
           API_URL: http://127.0.0.1:8081
           SELF_URL: http://127.0.0.1:8080
@@ -110,4 +116,14 @@ jobs:
           MAX_ACCOUNTS_PER_DEVICE_PER_MONTH: 100
           MAX_ACCOUNTS_PER_IP_PER_MONTH: 100
           SIGNUP_COUNTER_GRACE_DAYS: 1
-        run: pnpm test:integration:ci
+        run: |
+          pnpm test:prepare
+          cd app/server
+          pnpm test:db:reset
+          pnpm prisma:generate
+          # Both suites provision the single owner. Keep their immutable audit histories isolated.
+          status=0
+          pnpm exec vitest run --config vitest.integration.config.ts --exclude 'test/integration/staff-totp.test.ts' || status=1
+          pnpm test:db:reset
+          pnpm exec vitest run --config vitest.integration.config.ts test/integration/staff-totp.test.ts || status=1
+          exit "$status"

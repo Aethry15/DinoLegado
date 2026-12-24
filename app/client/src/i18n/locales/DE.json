@@ -110,7 +110,7 @@
 		"eggPerkB": "In seinen ersten 4 Zügen kann er keine Züge verlieren, nicht vergiftet, verlangsamt oder um Energie gebracht werden.",
 		"eggPerkA": "Einmal pro Kampf kehrt er bei 0 LP mit 50 % seines Lebens zurück (höchstens 150 LP).",
 		"eggPerkS": "15 % Chance, bei jedem Treffer (auch bei Konterangriffen) einen zufälligen Gegner für 1 Zug zu lähmen.",
-		"eggPerkSS": "Einmal pro Kampf kommen 3 Gorillo-Geister, wenn er auf die Hälfte seines Lebens fällt: Jeder fängt einen Treffer für ihn ab. Fällt der erste, wirkt er Ranken, beim zweiten Primärzustand und beim dritten Vorzeitiger Frühling.",
+		"eggPerkSS": "Einmal pro Kampf kommen 3 Gorillo-Geister, wenn er auf die Hälfte seines Lebens fällt, und kämpfen an seiner Seite. Fällt der erste, wirkt er Ranken, beim zweiten Primärzustand und beim dritten Vorzeitiger Frühling.",
 		"blockedShort": {
 			"dead": "Kein Leben",
 			"lateJoin": "Nächste Schlacht",
@@ -1601,6 +1601,7 @@
 		"renacerPriceChanged": "Lade die Seite neu, um den aktuellen Preis der Wiedergeburt zu bestätigen.",
 		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
+		"fightTooSoon": "Warte einen Moment, bevor du wieder kämpfst.",
 		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
 		"noMovement": "Aujourd'hui, le marais est complètement inondé ! Vous ne pouvez pas vous déplacer ici. Vous devez attendre demain pour sortir de ce bourbier.",
 		"cannotFollowSelf": "Un Dinoz ne peut pas se suivre lui-même.",

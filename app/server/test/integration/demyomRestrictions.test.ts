@@ -13,10 +13,9 @@ import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
 import { withUserGameplayTransaction } from '../../src/utils/database/userGameplayLock.js';
 import { startQueued, withAdvisoryBarrier } from '../helpers/advisoryLockBarrier.js';
-import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createTestUser, TEST_USER_PASSWORD } from '../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser, TEST_USER_PASSWORD } from '../helpers/auth.js';
 
 const curse = DinozStatusId.CUSCOUZ_MALEDICTION;
 const minimumBid = Math.ceil(MARKET_MIN_VALUE / 1000);

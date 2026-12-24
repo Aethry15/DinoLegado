@@ -110,7 +110,7 @@
 		"eggPerkB": "Pendant ses 4 premiers tours, il ne peut ni perdre de tour, ni être empoisonné, ralenti ou vidé de son énergie.",
 		"eggPerkA": "Une fois par combat, en tombant à 0 PV, il revient avec 50 % de sa vie (150 PV au plus).",
 		"eggPerkS": "15 % de chances, à chaque coup réussi (contre-attaques comprises), d'immobiliser un adversaire au hasard pendant 1 tour.",
-		"eggPerkSS": "Une fois par combat, en tombant à la moitié de sa vie, 3 Esprits Gorilloz arrivent : chacun prend un coup à sa place. À la chute du premier il lance Vignes, du deuxième Etat Primal et du troisième Printemps précoce.",
+		"eggPerkSS": "Une fois par combat, en tombant à la moitié de sa vie, 3 Esprits Gorilloz arrivent et combattent à ses côtés. À la chute du premier il lance Vignes, du deuxième Etat Primal et du troisième Printemps précoce.",
 		"blockedShort": {
 			"dead": "Sans vie",
 			"lateJoin": "Prochaine bataille",
@@ -1626,6 +1626,7 @@
 		"renacerPriceChanged": "Rechargez la page pour confirmer le prix actuel de la renaissance.",
 		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
+		"fightTooSoon": "Attends un instant avant de combattre à nouveau.",
 		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
 		"noMovement": "Aujourd'hui, le marais est complètement inondé ! Vous ne pouvez pas vous déplacer ici. Vous devez attendre demain pour sortir de ce bourbier.",
 		"cannotFollowSelf": "Un Dinoz ne peut pas se suivre lui-même.",

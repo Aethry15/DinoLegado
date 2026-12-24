@@ -3,9 +3,11 @@ import { installMonsterFraming } from './monsterFraming';
 
 type Animations = typeof import('@eternaltwin/dinorpg_animations');
 export type SmallDinoz = typeof import('@eternaltwin/dinorpg_animations/sdino');
+export type BigDinoz = typeof import('@eternaltwin/dinorpg_animations/dino');
 
 let pending: Promise<Animations> | undefined;
 let pendingSmall: Promise<SmallDinoz> | undefined;
+let pendingBig: Promise<BigDinoz> | undefined;
 
 /**
  * The animation package weighs about 33 MB once bundled. Importing it on demand keeps it
@@ -46,4 +48,22 @@ export function loadSmallDinoz(): Promise<SmallDinoz> {
 		});
 	}
 	return pendingSmall;
+}
+
+/**
+ * Only the big Dinoz of the package. It shares its drawings with the small one, so the page of a Dinoz
+ * does not download the monsters, the backgrounds and the fights to show a single picture.
+ */
+export function loadBigDinoz(): Promise<BigDinoz> {
+	if (!pendingBig) {
+		const attempt = import('@eternaltwin/dinorpg_animations/dino').then(big => {
+			installClanEggPalettes({ sdino: big.dino as unknown as { prototype: object } });
+			return big;
+		});
+		pendingBig = attempt;
+		attempt.catch(() => {
+			if (pendingBig === attempt) pendingBig = undefined;
+		});
+	}
+	return pendingBig;
 }

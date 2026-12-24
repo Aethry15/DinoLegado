@@ -19,10 +19,9 @@ import { expireMarketOffer } from '../../../src/Market/Service/expireMarketOffer
 import { prisma } from '../../../src/prisma.js';
 import * as scenarioState from '../../../src/Scenario/Service/monislScenarioState.service.js';
 import buildServer from '../../../src/server.js';
-import { createAuthCookie } from '../../helpers/auth.js';
 import { cleanDatabase } from '../../helpers/database.js';
 import { createTestDinoz } from '../../helpers/factories/dinoz.factory.js';
-import { createTestUser } from '../../helpers/factories/user.factory.js';
+import { createAuthCookie, createTestUser } from '../../helpers/auth.js';
 
 const flags = vi.hoisted(() => ({ enabled: true }));
 vi.mock(import('../../../src/config/game.config.js'), async original => {
@@ -311,16 +310,30 @@ it.each(['return', 'defeat', 'incomplete'] as const)('does not grant Quetzaco co
 	expect((await story(a)).progression).toBe(4);
 });
 
-it('preserves the real alternative route from the Elite camp and blocks Hindy without the account completion', async () => {
+it('requires Quetzaco completion from the Elite camp and blocks Hindy on a premature arrival', async () => {
 	const a = await fixture(4, PlaceEnum.CAMP_D_ELITE);
 	const move = await api(a.user, 'PUT', '/api/dinoz/move', { dinozId: a.dinozId, placeId: ruins, autoReequip: false });
-	expect(move.statusCode, move.body).toBe(200);
-	expect(await prisma.dinoz.findUnique({ where: { id: a.dinozId } })).toMatchObject({ placeId: ruins });
+	expect(move.statusCode, move.body).toBe(400);
+	expect(move.json().code).toBe('missingStatus');
+	expect(await prisma.dinoz.findUnique({ where: { id: a.dinozId } })).toMatchObject({
+		placeId: PlaceEnum.CAMP_D_ELITE
+	});
+	// A legacy arrival must still not unlock the dialogue.
+	await prisma.dinoz.update({ where: { id: a.dinozId }, data: { placeId: ruins } });
 	expect((await available(a)).body).not.toContain(hindy);
 	expect((await opening(a)).statusCode).toBe(409);
 	expect(await completed(a)).toBeNull();
 	json(await start(a), 403);
 	expect((await story(a)).progression).toBe(4);
+	await prisma.dinoz.update({ where: { id: a.dinozId }, data: { placeId: PlaceEnum.CAMP_D_ELITE } });
+	await prepareCompletion(a);
+	const allowed = await api(a.user, 'PUT', '/api/dinoz/move', {
+		dinozId: a.dinozId,
+		placeId: ruins,
+		autoReequip: false
+	});
+	expect(allowed.statusCode, allowed.body).toBe(200);
+	expect(await prisma.dinoz.findUnique({ where: { id: a.dinozId } })).toMatchObject({ placeId: ruins });
 });
 
 it('rejects forged, borrowed and suspended choices and rolls back a write failure with no extra rewards', async () => {
