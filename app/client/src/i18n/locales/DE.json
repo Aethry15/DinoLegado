@@ -1600,6 +1600,7 @@
 		"renacerPriceChanged": "Lade die Seite neu, um den aktuellen Preis der Wiedergeburt zu bestätigen.",
 		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
+		"fightTooSoon": "Warte einen Moment, bevor du wieder kämpfst.",
 		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
 		"noMovement": "Aujourd'hui, le marais est complètement inondé ! Vous ne pouvez pas vous déplacer ici. Vous devez attendre demain pour sortir de ce bourbier.",
 		"cannotFollowSelf": "Un Dinoz ne peut pas se suivre lui-même.",

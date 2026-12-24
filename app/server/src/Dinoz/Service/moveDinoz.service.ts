@@ -12,6 +12,7 @@ import { assertNotInClanBattle } from '../../Clan/Service/clanBattle.service.js'
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import gameConfig from '../../config/game.config.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
+import { atChristmasPace } from '../../Events/Service/christmasFightPace.service.js';
 import { fightMonstersAtPlace } from '../../Fight/Service/fight.service.js';
 import { requireStoredFightReceipt } from '../../Fight/Service/fightReceipt.service.js';
 import { movementListener } from '../../Fight/Service/movementListener.service.js';
@@ -329,7 +330,14 @@ export async function moveDinozHandler(req: Req, reply: FastifyReply) {
 	const { placeId, operationId, dinozId, autoReequip = false } = req.body;
 	const userId = req.user.id;
 	if (placeId !== PlaceEnum.TOUR_SOMBRE_ENTREE) {
-		return withUserGameplayLock(userId, () => moveDinozUnlocked(req, reply));
+		// Arriving somewhere starts a fight there.
+		const destination = Object.values(placeListv2).find(place => place.placeId === placeId);
+		return atChristmasPace(
+			userId,
+			() => destination?.gotoPlaceId ?? placeId,
+			undefined,
+			() => withUserGameplayLock(userId, () => moveDinozUnlocked(req, reply))
+		);
 	}
 	if (!operationId) throw new ExpectedError('request.invalid');
 	return withUserGameplayTransaction(userId, async tx => {
