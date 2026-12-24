@@ -123,6 +123,17 @@ it('keeps future battles closed and only caches the finished replay', async () =
 	expect((await replayOf(battle.id, userId)).cache).toBe('private, max-age=300');
 });
 
+it('tells how many people are watching a battle, only while it is on', async () => {
+	const { battle, userId } = await scene();
+	const visitor = await createTestUser();
+	const params = { battleId: battle.id };
+	expect((await call(getClanBattle, userId, { params })).spectators).toBe(1);
+	expect((await call(getClanBattle, visitor.id, { params })).spectators).toBe(2);
+	expect((await call(getClanBattle, userId, { params })).spectators).toBe(2);
+	await prisma.clanBattle.update({ where: { id: battle.id }, data: { finishedAt: new Date() } });
+	expect(await call(getClanBattle, userId, { params })).not.toHaveProperty('spectators');
+});
+
 it('lists beside the board only the Dinoz standing on the battlefield', async () => {
 	const { userId, battle, dinoz } = await scene();
 	const present = await dinoz();

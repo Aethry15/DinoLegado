@@ -90,6 +90,7 @@
 		"replayPlay": "Play",
 		"replayPause": "Pause",
 		"refreshBoard": "Refresh the board",
+		"spectators": "Watching the battle now: {count}",
 		"replayBar": "Battle replay",
 		"replayBarHelp": "Click the bar to jump to that moment; its end brings you back to the current board.",
 		"replayEmpty": "Nothing happened in this battle.",

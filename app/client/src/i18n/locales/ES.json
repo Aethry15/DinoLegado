@@ -50,6 +50,7 @@
 		"replayPlay": "Reproducir",
 		"replayPause": "Pausa",
 		"refreshBoard": "Actualizar el tablero",
+		"spectators": "Viendo la batalla ahora: {count}",
 		"replayBar": "Repetición de la batalla",
 		"replayBarHelp": "Pulsa en la barra para ir a ese momento; al final vuelves al tablero actual.",
 		"replayEmpty": "En esta batalla no llegó a pasar nada.",

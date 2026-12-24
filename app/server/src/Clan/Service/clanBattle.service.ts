@@ -54,6 +54,7 @@ import {
 	createClanBattleSchema
 } from '../Schema/clanBattle.schema.js';
 import { clanBattleDamage } from './clanBattleDamage.js';
+import { closeClanBattleSpectators, watchClanBattle } from './clanBattleSpectators.js';
 
 export const CLAN_BATTLE_JOB_KEY = 'clan-battle-count';
 
@@ -362,7 +363,10 @@ export async function getClanBattle(req: FastifyRequest, reply: FastifyReply) {
 	const battle = await prisma.clanBattle.findUnique({ where: { id: battleId } });
 	if (!battle) throw new ExpectedError('clanBattle.notFound');
 	reply.header('Cache-Control', 'private, no-store');
-	return reply.send(await buildView(prisma, battle, req.user.id, new Date()));
+	const view = await buildView(prisma, battle, req.user.id, new Date());
+	if (view.status === 'active') view.spectators = watchClanBattle(battleId, req.user.id);
+	else closeClanBattleSpectators(battleId);
+	return reply.send(view);
 }
 
 /**
