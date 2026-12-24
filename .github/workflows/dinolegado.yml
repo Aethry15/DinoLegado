@@ -1,0 +1,113 @@
+name: DinoLegado · Node 22
+
+on:
+  push:
+    branches: [produccion/2026-12-12-historial]
+  pull_request:
+    branches: [produccion/2026-12-12-historial]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dinolegado-22-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: '0'
+  TZ: UTC
+  CHECKPOINT_DISABLE: '1'
+  PRISMA_HIDE_UPDATE_MESSAGE: '1'
+  PRISMA_GENERATE_SKIP_AUTOINSTALL: 'true'
+  DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/dinorpg_test?schema=public
+
+jobs:
+  validate:
+    if: github.repository == 'Aethry15/DinoLegado' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [build, core, server, client, integration]
+    services:
+      postgres:
+        image: ${{ matrix.task == 'integration' && 'postgres:16-alpine' || '' }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: dinorpg_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d dinorpg_test"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+          cache: false
+      - name: Verificar versiones e instalar
+        run: |
+          node -e "if (process.versions.node.split('.')[0] !== '22') process.exit(1)"
+          node --version
+          pnpm --version
+          pnpm install --frozen-lockfile
+      - name: Verificar búsquedas protegidas
+        if: matrix.task == 'build'
+        run: node scripts/bloqueo-busquedas.mjs comprobar
+      - name: Compilar núcleo, API y web
+        if: matrix.task == 'build'
+        run: |
+          pnpm build
+          test -s app/client/dist/index.html
+          test -s app/server/dist/main.js
+          test -d packages/core/dist
+          mkdir "$RUNNER_TEMP/candidate"
+          dest="$RUNNER_TEMP/candidate"
+          printf '%s\n' "$GITHUB_SHA" > "$dest/REVISION"
+          node --version > "$dest/NODE"
+          tar --exclude='*.map' --exclude='*.env' --exclude='.env*' -czf "$dest/dinolegado.tar.gz" \
+            app/client/dist app/server/dist packages/core/dist app/prisma
+          cd "$dest"
+          sha256sum REVISION NODE dinolegado.tar.gz | tee SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - name: Conservar solo el candidato solicitado expresamente
+        if: >-
+          matrix.task == 'build' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/produccion/2026-12-12-historial' &&
+          github.run_attempt > 1 && vars.DINOLEGADO_PACKAGE_SHA == github.sha
+        uses: actions/upload-artifact@v4
+        with:
+          name: dinolegado-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Pruebas unitarias
+        if: matrix.task == 'core' || matrix.task == 'server' || matrix.task == 'client'
+        run: |
+          pnpm test:prepare
+          pnpm --filter @dinorpg/${{ matrix.task }} test:unit
+      - name: Integración con PostgreSQL efímero
+        if: matrix.task == 'integration'
+        env:
+          NODE_ENV: test
+          API_URL: http://127.0.0.1:8081
+          SELF_URL: http://127.0.0.1:8080
+          DINORPG_SECRET_KEY_JWT: test_jwt_secret_for_integration_tests
+          DINORPG_SECRET_KEY_COOKIE: test_cookie_secret_for_integration_tests
+          SALT: test_salt
+          DEVICE_COOKIE: dz_device
+          DEVICE_TOKEN_SECRET: test_device_token_secret_for_integration
+          IP_TOKEN_SECRET: test_ip_token_secret_for_integration
+          MAX_ACCOUNTS_PER_DEVICE_PER_MONTH: 100
+          MAX_ACCOUNTS_PER_IP_PER_MONTH: 100
+          SIGNUP_COUNTER_GRACE_DAYS: 1
+        run: pnpm test:integration:ci
