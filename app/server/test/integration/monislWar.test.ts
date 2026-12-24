@@ -179,7 +179,7 @@ it('links 5 to 12 through the real dialogues, Grotox, shop, equipment and passag
 	const [combat, replay] = await Promise.all([fight(a, fightPhase), fight(a, fightPhase)]);
 	const result = json<FightResult>(combat);
 	expect(json(replay)).toEqual(result);
-	expect(result).toMatchObject({ result: true, goldEarned: 0, xpEarned: 320 });
+	expect(result).toMatchObject({ result: true, goldEarned: 0, xpEarned: 640 });
 	expect(result.itemWon).toBeUndefined();
 	expect(
 		result.fighters

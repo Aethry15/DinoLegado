@@ -21,17 +21,18 @@ beforeEach(async () => {
 	await cleanDatabase();
 });
 
+// Monster Island doubles each individual award after rounding, without changing the catalog base.
 it.each([
-	{ species: Monster.MOUKTIZ, base: 17, xp: [57, 29] },
-	{ species: Monster.FRUTOX_DEFENDER, base: 17, xp: [57, 38] },
-	{ species: Monster.VEGETOX_GUARD, base: 17, xp: [57, 38] },
-	{ species: Monster.MANTOOZE, base: 18, xp: [61, 70] },
-	{ species: Monster.FRUKOPTER, base: 18, xp: [61, 70] },
-	{ species: Monster.DEMYOM_2, base: 13, xp: [44, 51] },
-	{ species: Monster.DEMYOM, base: 20, xp: [67, 78] },
-	{ species: Monster.DEMYOM_RUINS, base: 20, xp: [67, 78] },
-	{ species: Boss.GROTOX, base: 30, xp: [101, 117] },
-	{ species: Boss.DEMYOM_DEFENDER, base: 130, xp: [437, 506] }
+	{ species: Monster.MOUKTIZ, base: 17, xp: [114, 58] },
+	{ species: Monster.FRUTOX_DEFENDER, base: 17, xp: [114, 76] },
+	{ species: Monster.VEGETOX_GUARD, base: 17, xp: [114, 76] },
+	{ species: Monster.MANTOOZE, base: 18, xp: [122, 140] },
+	{ species: Monster.FRUKOPTER, base: 18, xp: [122, 140] },
+	{ species: Monster.DEMYOM_2, base: 13, xp: [88, 102] },
+	{ species: Monster.DEMYOM, base: 20, xp: [134, 156] },
+	{ species: Monster.DEMYOM_RUINS, base: 20, xp: [134, 156] },
+	{ species: Boss.GROTOX, base: 30, xp: [202, 234] },
+	{ species: Boss.DEMYOM_DEFENDER, base: 130, xp: [874, 1012] }
 ])('settles $species at base XP $base for a mixed-level team', async ({ species, base, xp }) => {
 	const user = await createTestUser({ withTutorial: false });
 	// Strong fixtures make the seeded motor victory independent of balance estimates.
@@ -76,7 +77,7 @@ it.each([
 				level: member.level,
 				previousExperience: member.experience,
 				newExperience: member.experience + xp[i]!,
-				levelup: species === Boss.DEMYOM_DEFENDER && i === 0
+				levelup: species === Boss.DEMYOM_DEFENDER
 			}
 		}))
 	);
