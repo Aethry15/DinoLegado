@@ -364,6 +364,8 @@ export interface ClanBattleView {
 	endAt: string;
 	nextCountAt: string | null;
 	serverTime: string;
+	/** People with the board on screen right now, the viewer included; only when asking for the board of a battle that is on. */
+	spectators?: number;
 	dinoz: ClanBattleDinozView[];
 	fights: ClanBattleFightView[];
 	/** The viewer's part in the battle; `side` is `null` for a spectator. */

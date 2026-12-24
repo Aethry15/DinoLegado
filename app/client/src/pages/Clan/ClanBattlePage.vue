@@ -29,6 +29,15 @@
 				:format="startsIn"
 			/>
 			<span v-else>{{ $t('clanBattle.finished') }}</span>
+			<!-- A replay does not follow the battle live, so its count would be an old one. -->
+			<span
+				v-if="battle.status === 'active' && spectators && !replay"
+				class="spectators"
+				:aria-label="$t('clanBattle.spectators', { count: spectators })"
+				v-tippy="{ content: $t('clanBattle.spectators', { count: spectators }), theme: 'small' }"
+			>
+				<img :src="getImgURL('icons', 'small_eye')" alt="" />{{ spectators }}
+			</span>
 		</div>
 
 		<!-- Until the battle starts there is no board to see: only who the clan will face. -->
@@ -375,6 +384,7 @@ export default defineComponent({
 	data() {
 		return {
 			battle: null as ClanBattleView | null,
+			spectators: 0,
 			selectedId: null as number | null,
 			busy: false,
 			watching: null as string | null,
@@ -621,6 +631,8 @@ export default defineComponent({
 	methods: {
 		apply(battle: ClanBattleView) {
 			this.battle = battle;
+			// The answer to a move does not count them: the last count stays until the next refresh.
+			this.spectators = battle.spectators ?? this.spectators;
 			this.clockOffset = new Date(battle.serverTime).getTime() - Date.now();
 			const seen = this.lastFightId;
 			this.lastFightId = Math.max(seen ?? 0, ...battle.fights.map(fight => fight.id));
@@ -1013,6 +1025,22 @@ $right: #f08a24;
 .clock {
 	width: 14px;
 	height: 14px;
+}
+// At the end of the bar, so that the time stays in the middle.
+.timeBar {
+	position: relative;
+}
+.spectators {
+	position: absolute;
+	right: 14px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	cursor: default;
+	img {
+		width: 15px;
+		height: 9px;
+	}
 }
 .arena {
 	position: relative;

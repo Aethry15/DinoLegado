@@ -90,6 +90,7 @@
 		"replayPlay": "Lecture",
 		"replayPause": "Pause",
 		"refreshBoard": "Actualiser le plateau",
+		"spectators": "Regardent la bataille en ce moment : {count}",
 		"replayBar": "Rediffusion de la bataille",
 		"replayBarHelp": "Clique sur la barre pour aller à ce moment ; tout au bout, tu reviens au plateau actuel.",
 		"replayEmpty": "Rien ne s’est passé dans cette bataille.",
