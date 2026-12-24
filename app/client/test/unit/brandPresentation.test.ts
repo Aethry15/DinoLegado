@@ -9,8 +9,8 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 import BrandLogo from '../../src/components/common/BrandLogo.vue';
 import AuthMenu from '../../src/components/tools/AuthMenu.vue';
 import { usePublicBrand } from '../../src/composables/usePublicBrand';
-import { brandLogos, restoredBrandHeaders } from '../../src/config/brandAssets';
-import { getGameTheme } from '../../src/config/gameTheme.config';
+import { brandLogos } from '../../src/config/brandAssets';
+import { DEFAULT_GAME_THEME } from '../../src/config/gameTheme.config';
 import eventBus from '../../src/events';
 import de from '../../src/i18n/locales/DE.json';
 import en from '../../src/i18n/locales/EN.json';
@@ -20,9 +20,10 @@ import HomePage from '../../src/pages/HomePage.vue';
 import MainPage from '../../src/pages/MainPage.vue';
 import { UserService } from '../../src/services';
 
+const session = { isLogged: false };
 const theme = reactive<{ theme: GameTheme }>({ theme: GameTheme.DEFAULT });
 vi.mock('../../src/store/gameConfigStore', () => ({ gameConfigStore: () => theme }));
-vi.mock('../../src/store/userStore', () => ({ userStore: () => ({ isLogged: false }) }));
+vi.mock('../../src/store/userStore', () => ({ userStore: () => session }));
 vi.mock('../../src/components/fight/FightAnimation.vue', () => ({ default: { template: '<div />' } }));
 enableAutoUnmount(afterEach);
 
@@ -32,6 +33,7 @@ const brandResponse = (variant: string) => Response.json({ variant });
 const endpoints = vi.fn<typeof fetch>();
 
 beforeEach(() => {
+	session.isLogged = false;
 	theme.theme = GameTheme.DEFAULT;
 	endpoints.mockReset().mockResolvedValue(brandResponse('classic'));
 	vi.stubGlobal('fetch', endpoints);
@@ -39,6 +41,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	eventBus.off('authMenu');
+	vi.restoreAllMocks();
 	vi.unstubAllGlobals();
 	vi.useRealTimers();
 });
@@ -75,53 +79,45 @@ async function mountGameHeader() {
 	const header = mount(MainPage, {
 		global: {
 			plugins: [router, i18n()],
-			stubs: { LeftPanel: true, TutorialObjective: true, TutorialHelpers: true }
+			stubs: { RightPanel: true, LeftPanel: true, TutorialObjective: true, TutorialHelpers: true }
 		}
 	});
 	await flushPromises();
 	return { header, router };
 }
 
-it('keeps the Easter background and navigates through the named News link while the server selects Christmas', async () => {
-	theme.theme = GameTheme.EASTER;
-	endpoints.mockResolvedValueOnce(brandResponse('christmas'));
+it.each([
+	[GameTheme.EASTER, 'christmas'],
+	[GameTheme.APRIL_FOOLS, 'anniversary'],
+	[GameTheme.BASTILLE_DAY, 'anniversary'],
+	[GameTheme.VALENTINE, 'anniversary']
+] as const)('keeps the shared background, server logo and signed-in news link for %s', async (gameTheme, variant) => {
+	session.isLogged = true;
+	theme.theme = gameTheme;
+	endpoints.mockResolvedValueOnce(brandResponse(variant));
 	const { header, router } = await mountGameHeader();
-	expect(header.get('.mainpage-header').attributes('data-brand-header')).toBe('restored');
-	expect(header.get('.mainpage-header').classes()).not.toContain('has-historical-motif');
-	expect(header.get('[data-testid="brand-wordmark"]').attributes('data-variant')).toBe('christmas');
-	expect(header.get('.wordmark').attributes('src')).toContain('logo-christmas-r1.png');
-	expect(header.get('.mainpage').element.getAttribute('style')).toContain(restoredBrandHeaders[GameTheme.EASTER]);
-	expect(header.get('.mainpage').element.getAttribute('style')).toContain(getGameTheme(GameTheme.EASTER).footer);
+	const style = header.get('.mainpage').attributes('style');
+	expect(style).toContain(DEFAULT_GAME_THEME.header);
+	expect(style).toContain(DEFAULT_GAME_THEME.footer);
+	expect(header.findAll('[data-testid="brand-home-link"]')).toHaveLength(1);
 	const link = header.get('[data-testid="brand-home-link"]');
-	expect(link.attributes()).toMatchObject({ href: '/news', 'aria-label': 'DinoLegado – Noticias' });
+	expect(link.attributes()).toMatchObject({ href: '/news', 'aria-label': es.brand.newsLink });
+	expect(link.get('[data-testid="brand-wordmark"]').attributes('data-variant')).toBe(variant);
+	expect(link.get('.wordmark').attributes('src')).toBe(brandLogos[variant]);
+	expect(link.findAll('.brand-gem')).toHaveLength(1);
 	await link.trigger('click', { button: 0 });
 	await flushPromises();
 	expect(router.currentRoute.value.name).toBe('NewsPage');
 });
 
-it.each([
-	[GameTheme.APRIL_FOOLS, 'header-april-r1.png'],
-	[GameTheme.BASTILLE_DAY, 'header-bastille-r1.png'],
-	[GameTheme.VALENTINE, 'header-valentine-r1.png']
-] as const)(
-	'places one link and gem below the restored %s raster and keeps the server variant',
-	async (gameTheme, asset) => {
-		theme.theme = gameTheme;
-		endpoints.mockResolvedValueOnce(brandResponse('anniversary'));
-		const { header } = await mountGameHeader();
-		expect(header.get('.mainpage-header').classes()).toContain('has-historical-motif');
-		expect(header.get('.mainpage-header').attributes('data-brand-header')).toBe('restored');
-		const style = header.get('.mainpage').attributes('style');
-		expect(style).toContain(asset);
-		expect(style).not.toContain(getGameTheme(gameTheme).header);
-		expect(header.findAll('[data-testid="brand-home-link"]')).toHaveLength(1);
-		const link = header.get('[data-testid="brand-home-link"]');
-		expect(link.attributes('href')).toBe('/news');
-		expect(link.get('[data-testid="brand-wordmark"]').attributes('data-variant')).toBe('anniversary');
-		expect(link.findAll('.brand-gem')).toHaveLength(1);
-	}
-);
-
+it('sends guests to the public home page through the logo', async () => {
+	const { header, router } = await mountGameHeader();
+	const link = header.get('[data-testid="brand-home-link"]');
+	expect(link.attributes()).toMatchObject({ href: '/', 'aria-label': es.brand.homeLink });
+	await link.trigger('click', { button: 0 });
+	await flushPromises();
+	expect(router.currentRoute.value.name).toBe('HomePage');
+});
 const Query = defineComponent({
 	setup() {
 		return { variant: usePublicBrand() };
@@ -216,29 +212,65 @@ it('keeps the classic mark and original menu actions and restores the home tab t
 	expect(endpoints).not.toHaveBeenCalled();
 });
 
-it('keeps the original login and registration controls visible alongside the classic logo', async () => {
+it('loads registration documents and keeps the login controls separate', async () => {
+	const status = vi.spyOn(UserService, 'getAdmissionStatus').mockResolvedValue({ open: true });
+	endpoints.mockResolvedValueOnce(
+		Response.json({
+			id: 'docs',
+			termsVersion: '1',
+			privacyVersion: '1',
+			betaVersion: '1',
+			terms: 'T',
+			privacy: 'P',
+			beta: 'B'
+		})
+	);
 	const router = createRouter({
 		history: createMemoryHistory(),
-		routes: [{ name: 'RulesPage', path: '/rules', component: { template: '<div />' } }]
+		routes: [
+			{ name: 'RulesPage', path: '/rules', component: { template: '<div />' } },
+			{ name: 'LegalNoticesPage', path: '/legal', component: { template: '<div />' } }
+		]
 	});
 	await router.push('/rules');
 	const auth = mount(AuthMenu, { global: { plugins: [router, i18n()] } });
 	expect(auth.find('[data-testid="brand-wordmark"]').exists()).toBe(false);
 	eventBus.emit('authMenu', { show: true, mode: 'register' });
 	await flushPromises();
+	await flushPromises();
+	expect(status).toHaveBeenCalledOnce();
+	expect(endpoints).toHaveBeenCalledOnce();
+	expect(endpoints.mock.calls[0][0]).toMatch(/^\/api\/admission\/documents\?language=/);
 	expect(auth.get('[data-testid="brand-wordmark"]').attributes('data-variant')).toBe('classic');
-	expect(auth.get('input#name').exists()).toBe(true);
-	expect(auth.get('input#password').attributes('type')).toBe('password');
-	expect(auth.get('input[type="checkbox"]').exists()).toBe(true);
-	expect(auth.get('button[type="submit"]').attributes()).toHaveProperty('disabled');
+	const form = auth.get('.beta-admission form');
+	for (const field of [
+		'input[autocomplete=username]',
+		'input[type=email]',
+		'input[type=password][autocomplete=new-password]',
+		'input[type=checkbox]'
+	]) {
+		expect(form.get(field).attributes()).toHaveProperty('required');
+	}
+	expect(form.get('button[type=submit]').exists()).toBe(true);
+	expect((form.element as HTMLFormElement).checkValidity()).toBe(false);
 	eventBus.emit('authMenu', { show: true, mode: 'login' });
 	await flushPromises();
 	expect(auth.get('[data-testid="brand-wordmark"]').attributes('data-variant')).toBe('classic');
-	expect(auth.get('input#password').exists()).toBe(true);
-	expect(auth.find('input[type="checkbox"]').exists()).toBe(false);
-	expect(endpoints).not.toHaveBeenCalled();
+	expect(auth.get('input#name').exists()).toBe(true);
+	expect(auth.get('input#password').attributes('type')).toBe('password');
+	expect(auth.find('input[type=checkbox]').exists()).toBe(false);
+	expect(endpoints).toHaveBeenCalledOnce();
 });
 
+it('keeps signup closed when admission status cannot be read', async () => {
+	vi.spyOn(UserService, 'getAdmissionStatus').mockRejectedValue(new Error('offline'));
+	const auth = mount(AuthMenu, { global: { plugins: [i18n()] } });
+	eventBus.emit('authMenu', { show: true, mode: 'register' });
+	await flushPromises();
+	expect(auth.get('[role=status]').text()).toBe(es.betaAdmission.unavailable);
+	expect(auth.find('.beta-admission').exists()).toBe(false);
+	expect(endpoints).not.toHaveBeenCalled();
+});
 it('shows beta capacity for a closed registration without showing the signup form', async () => {
 	const status = vi.spyOn(UserService, 'getAdmissionStatus').mockResolvedValue({
 		open: false,
