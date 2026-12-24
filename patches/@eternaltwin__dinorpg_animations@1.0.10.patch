@@ -53,12 +53,16 @@ diff --git a/package.json b/package.json
 index 69b4f78..2def3df 100644
 --- a/package.json
 +++ b/package.json
-@@ -8,6 +8,10 @@
+@@ -8,6 +8,14 @@
  			"import": "./src/index.js",
  			"types": "./src/sdino.d.ts"
  		},
 +		"./sdino": {
 +			"import": "./src/sdino.js",
++			"types": "./src/sdino.d.ts"
++		},
++		"./dino": {
++			"import": "./src/dino.js",
 +			"types": "./src/sdino.d.ts"
 +		},
  		"./package.json": "./package.json",
@@ -425,3 +429,237 @@ index 7d7ba10..5b6761a 100644
  		}
  		return ret;
  	}
+diff --git a/src/display/PreloadData.js b/src/display/PreloadData.js
+index 8bf8223..8d72182 100644
+--- a/src/display/PreloadData.js
++++ b/src/display/PreloadData.js
+@@ -1,6 +1,6 @@
+ // @ts-check
+ 
+-import { Filter, Graphics, RenderTexture, Renderer, SpriteMaskFilter } from 'pixi.js';
++import { ColorMatrixFilter, Filter, Graphics, Matrix, RenderTexture, Renderer, SpriteMaskFilter } from 'pixi.js';
+ import { decompressFromBase64 } from 'lz-string';
+ 
+ import { fx_bubble } from '../gfx/fx/bubble.js';
+@@ -35,6 +35,12 @@ import { Environment } from '../fight/parts/skills/env/Environment.js';
+ import { WoodEnvironment } from '../fight/parts/skills/env/wood/WoodEnvironment.js';
+ import { Bolt } from '../fight/parts/life/Bolt.js';
+ import { Asset } from './Asset.js';
++import { PixiHelper } from './PixiHelper.js';
++import { Action } from '../fight/Enums.js';
++import { Settings } from '../fight/settings/Settings.js';
++import { dino } from '../dino.js';
++import { sdino } from '../sdino.js';
++import { smonster } from '../smonster.js';
+ 
+ /**
+  * Class used to preload part of the assets.
+@@ -99,6 +105,28 @@ export class PreloadData {
+ 		new SpriteMaskFilter(new Asset(ref.fx.vine.mask, 1, false)) // MovingVine
+ 	];
+ 
++	/**
++	 * Longest time spent building the fighters before the fight, in milliseconds. The ones left are built when they
++	 * enter, as if they had not been preloaded.
++	 * @type {number}
++	 */
++	static MAX_FIGHTERS_TIME = 8000;
++
++	/**
++	 * The filters of the first blows: the reddened portrait and life bar of the target, the border of the slots, the
++	 * announces and the wind. A glow is compiled once for each pair of distance and quality, whatever its color.
++	 * @returns {Filter[]} The filters to preload.
++	 */
++	static createHitFilters() {
++		return [
++			new ColorMatrixFilter(),
++			PixiHelper.colorOffsetFilter(0, 0, 0),
++			new GlowFilter({ distance: 6 }),
++			new GlowFilter({ distance: 2, quality: 0.5 }),
++			new GlowFilter({ distance: 5 })
++		];
++	}
++
+ 	/**
+ 	 * Preload a chosen set of assets/animations, creating them and rendering them once.
+ 	 * @param {Renderer} renderer The Fight's renderer.
+@@ -150,4 +178,76 @@ export class PreloadData {
+ 			Promise.all(promises).then(() => resolve());
+ 		});
+ 	}
++
++	/**
++	 * Prepares what the given fight is going to use: the filters of its blows and the parts of its fighters.
++	 * Otherwise, they are prepared when they are first displayed, which freezes the fight on phones.
++	 * @param {Renderer} renderer The Fight's renderer.
++	 * @param {{action: number, fighter?: object}[]} history The history of the fight.
++	 * @param {Settings} settings The settings of the fight.
++	 * @param {() => boolean} isCancelled Returns true once the fight is destroyed.
++	 * @returns {Promise<void>} A promise triggering once everything is ready.
++	 */
++	static async preloadFight(renderer, history, settings, isCancelled) {
++		const pause = () => new Promise((resolve) => setTimeout(resolve));
++		const limit = performance.now() + PreloadData.MAX_FIGHTERS_TIME;
++
++		// Draws an element once, out of sight, with its feet at the bottom of the picture.
++		const drawOnce = (element) => {
++			const target = RenderTexture.create({ width: 100, height: 100 });
++			renderer.render(element, { renderTexture: target, transform: new Matrix().translate(50, 90) });
++			target.destroy(true);
++			// The textures are kept, only the element goes.
++			element.destroy({ children: true });
++		};
++
++		for (const filter of PreloadData.createHitFilters()) {
++			await pause();
++			if (isCancelled()) return;
++			const shape = new Graphics().beginFill(0xffffff).drawRect(-25, -65, 50, 50);
++			shape.filters = [filter];
++			drawOnce(shape);
++		}
++
++		const built = new Set();
++		for (const { action, fighter } of history) {
++			if (action !== Action.Add || !fighter) continue;
++			// Same scale as in Fighter: the parts are drawn for a given scale.
++			const scale = Math.pow(!fighter.dino || settings.scaleDinoz ? fighter.scale ?? 1 : 1, 0.65);
++			const key = `${fighter.dino}|${fighter.gfx}|${scale}`;
++			if (built.has(key)) continue;
++			built.add(key);
++			const common = { autoUpdate: false, pflag: false, shadow: false };
++			const models = fighter.dino
++				? [() => new sdino({ ...common, data: fighter.gfx, scale }), () => new dino({ ...common, data: fighter.gfx })]
++				: [() => new smonster({ ...common, type: fighter.gfx, scale })];
++			for (const create of models) {
++				await pause();
++				if (isCancelled() || performance.now() > limit) return;
++				const model = create();
++				await new Promise((resolve) => {
++					model.onLoad = resolve;
++					setTimeout(resolve, limit - performance.now());
++				});
++				// A model destroyed while its textures load would fail when they arrive.
++				if (isCancelled() || !model.loaded) return;
++				PreloadData.uploadTextures(renderer, model);
++				drawOnce(model);
++			}
++		}
++	}
++
++	/**
++	 * Sends the textures of an element and its children to the graphics card.
++	 * @param {Renderer} renderer The Fight's renderer.
++	 * @param {import('pixi.js').DisplayObject} element The element to prepare.
++	 */
++	static uploadTextures(renderer, element) {
++		if (element.texture?.valid) {
++			renderer.texture.bind(element.texture.baseTexture);
++		}
++		for (const child of element.children ?? []) {
++			PreloadData.uploadTextures(renderer, child);
++		}
++	}
+ }
+diff --git a/src/display/TextureManager.js b/src/display/TextureManager.js
+index f5470ab..ccee210 100644
+--- a/src/display/TextureManager.js
++++ b/src/display/TextureManager.js
+@@ -14,6 +14,13 @@ export class TextureManager {
+ 	 */
+ 	static DEFAULT_RESOLUTION = 2;
+ 
++	/**
++	 * The textures already created, by reference then by scale.
++	 * Without it, every sprite decompressed its reference again to find a texture that already existed.
++	 * @type {WeakMap<object, Map<string, Texture>>}
++	 */
++	static _textures = new WeakMap();
++
+ 	/**
+ 	 * Returns a PixiJS Texture from the compressed reference data passed as parameter.
+ 	 * @param {{jpg?: string, png?: string, svg?: string, webp?: string}} data Object containing the data compressed to base64 with LZ-String.
+@@ -23,6 +30,31 @@ export class TextureManager {
+ 	 */
+ 	static getTextureFromCompressedReference(data, scale = 1, resolution = 1) {
+ 		scale = scale <= 0 ? 1 : scale;
++		let known = TextureManager._textures.get(data);
++		if (!known) {
++			known = new Map();
++			TextureManager._textures.set(data, known);
++		}
++		const key = data.svg ? `${scale}|${resolution}` : '';
++		const kept = known.get(key);
++		if (kept?.baseTexture && !kept.baseTexture.destroyed) {
++			return kept;
++		}
++		const texture = TextureManager.createTexture(data, scale, resolution);
++		if (texture) {
++			known.set(key, texture);
++		}
++		return texture;
++	}
++
++	/**
++	 * Creates the texture of a reference. See getTextureFromCompressedReference for the parameters.
++	 * @param {{jpg?: string, png?: string, svg?: string, webp?: string}} data Object containing the data compressed to base64 with LZ-String.
++	 * @param {number} scale The scale of the texture.
++	 * @param {number} resolution The resolution of the texture.
++	 * @returns {Texture} The PixiJS texture based on the image data and scale.
++	 */
++	static createTexture(data, scale, resolution) {
+ 		let scl = scale * resolution;
+ 		let texture = undefined;
+ 		if (data.svg) {
+diff --git a/src/fight/Fight.js b/src/fight/Fight.js
+index 92c3254..ea2202d 100644
+--- a/src/fight/Fight.js
++++ b/src/fight/Fight.js
+@@ -79,6 +79,12 @@ export class Fight {
+ 	 */
+ 	_loadTimeout;
+ 
++	/**
++	 * True once the Fight is destroyed, so that nothing starts afterwards.
++	 * @type {boolean}
++	 */
++	_destroyed = false;
++
+ 	/**
+ 	 * Creates a fight based on the data parameter.
+ 	 * @param {{legacy_data?: string, bg?: string, history?: Array, lang?: string, settings?: boolean}} data Object containing the data describing a fight.
+@@ -125,13 +131,21 @@ export class Fight {
+ 		this._history = new History(this, this._scene, this._data.history);
+ 
+ 		// Preload data and then starts the history.
+-		PreloadData.preload(this._renderer).then(() => {
++		PreloadData.preload(this._renderer).then(async () => {
++			const start = performance.now();
++			await PreloadData.preloadFight(this._renderer, this._data.history, this._settings, () => this._destroyed).catch(
++				(error) => console.error('[Fight]: the fighters were not preloaded', error)
++			);
++			if (this._destroyed) return;
+ 			// "Fake" loading delay to leave the time for the player to understand what is happening and for some resources to load.
+-			this._loadTimeout = setTimeout(() => {
+-				this._loadTimeout = undefined;
+-				this._settings.onFightStart();
+-				this._history.playNext();
+-			}, 1000);
++			this._loadTimeout = setTimeout(
++				() => {
++					this._loadTimeout = undefined;
++					this._settings.onFightStart();
++					this._history.playNext();
++				},
++				Math.max(0, 1000 - (performance.now() - start))
++			);
+ 		});
+ 	}
+ 
+@@ -203,6 +217,7 @@ export class Fight {
+ 	 * The Fight object is rendered useless after this method is called and will have to be discarded.
+ 	 */
+ 	destroy() {
++		this._destroyed = true;
+ 		// Destroy the timer and renderer after the timer finishes its last rendering.
+ 		this._timer.add(() => {
+ 			if (this._loadTimeout) {

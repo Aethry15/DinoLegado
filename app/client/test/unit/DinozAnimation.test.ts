@@ -9,7 +9,7 @@ const legacy = vi.hoisted(() => ({
 	create: vi.fn(),
 	destroy: vi.fn()
 }));
-vi.mock('@eternaltwin/dinorpg_animations', () => ({
+vi.mock('@eternaltwin/dinorpg_animations/dino', () => ({
 	dino: class {
 		constructor(options: unknown) {
 			legacy.create(options);
@@ -68,5 +68,31 @@ describe('Dinoz portrait rasterization', () => {
 		wrapper.unmount();
 		legacy.receive[2]!(secondFrame);
 		expect(legacy.destroy).toHaveBeenCalledTimes(3);
+	});
+
+	it('draws again after a failure, and stops once unmounted', async () => {
+		legacy.receive.length = 0;
+		vi.useFakeTimers();
+		try {
+			const wrapper = mount(DinozAnimation, { props: { display: 'dinoz', life: 1 } });
+			await settle();
+			legacy.receive[0]!('');
+			expect(legacy.receive).toHaveLength(1);
+			await vi.advanceTimersByTimeAsync(2_000);
+			await settle();
+			expect(legacy.receive).toHaveLength(2);
+			legacy.receive[1]!(firstFrame);
+			await nextTick();
+			expect(wrapper.get('img').attributes('src')).toBe(firstFrame);
+
+			await wrapper.setProps({ display: 'other' });
+			await settle();
+			legacy.receive[2]!('');
+			wrapper.unmount();
+			await vi.advanceTimersByTimeAsync(60_000);
+			expect(legacy.receive).toHaveLength(3);
+		} finally {
+			vi.useRealTimers();
+		}
 	});
 });
