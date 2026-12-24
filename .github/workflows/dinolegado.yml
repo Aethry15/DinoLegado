@@ -2,7 +2,7 @@ name: DinoLegado · Node 22
 
 on:
   push:
-    branches: [produccion/2026-12-12-historial, ci/produccion-node22]
+    branches: [produccion/2026-12-12-historial]
   pull_request:
     branches: [produccion/2026-12-12-historial]
 
@@ -70,8 +70,26 @@ jobs:
           test -s app/client/dist/index.html
           test -s app/server/dist/main.js
           test -d packages/core/dist
-          tar -czf "$RUNNER_TEMP/dinolegado.tar.gz" app/client/dist app/server/dist packages/core/dist app/prisma
-          sha256sum "$RUNNER_TEMP/dinolegado.tar.gz" >> "$GITHUB_STEP_SUMMARY"
+          mkdir "$RUNNER_TEMP/candidate"
+          dest="$RUNNER_TEMP/candidate"
+          printf '%s\n' "$GITHUB_SHA" > "$dest/REVISION"
+          node --version > "$dest/NODE"
+          tar --exclude='*.map' --exclude='*.env' --exclude='.env*' -czf "$dest/dinolegado.tar.gz" \
+            app/client/dist app/server/dist packages/core/dist app/prisma
+          cd "$dest"
+          sha256sum REVISION NODE dinolegado.tar.gz | tee SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - name: Conservar solo el candidato solicitado expresamente
+        if: >-
+          matrix.task == 'build' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/produccion/2026-12-12-historial' &&
+          github.run_attempt > 1 && vars.DINOLEGADO_PACKAGE_SHA == github.sha
+        uses: actions/upload-artifact@v4
+        with:
+          name: dinolegado-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
       - name: Pruebas unitarias
         if: matrix.task == 'core' || matrix.task == 'server' || matrix.task == 'client'
         run: |
