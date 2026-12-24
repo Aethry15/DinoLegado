@@ -1,5 +1,5 @@
 /** Connections this process may open to the database at the same time. */
-export const DATABASE_POOL_SIZE = 10;
+export const DATABASE_POOL_SIZE = 26;
 
 /**
  * How those connections are shared, so that an action can always get the one it needs to finish:
@@ -7,5 +7,5 @@ export const DATABASE_POOL_SIZE = 10;
  * - every other transaction keeps one, sometimes only to wait for the account lock of the actions above;
  * - at least one stays free for plain queries.
  */
-export const GAMEPLAY_LOCK_SLOTS = 3;
+export const GAMEPLAY_LOCK_SLOTS = 8;
 export const OTHER_TRANSACTION_SLOTS = DATABASE_POOL_SIZE - 2 * GAMEPLAY_LOCK_SLOTS - 1;
