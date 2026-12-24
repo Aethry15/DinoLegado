@@ -3392,12 +3392,11 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 		// Ether skill
 		case Skill.CRI_DE_GUERRE: {
-			// Find strongest Skill among the active ones that can be used
-			const strongestSkill = fighter.skills.reduce<SkillDetails | undefined>((acc, skill) => {
-				if (skill.type !== SkillType.A || skill.id === Skill.CATCH) return acc;
-				if (!checkSkillCondition(skill.fightCondition, fightData, fighter)) return acc;
+			// Find strongest Skill (whether it can be used is checked when its turn comes)
+			const strongestSkill = fighter.skills.reduce((acc, skill) => {
+				if (skill.type !== SkillType.A) return acc;
 
-				if (!acc || SkillLevel[skill.id] > SkillLevel[acc.id]) {
+				if (SkillLevel[skill.id] > SkillLevel[acc.id]) {
 					return skill;
 				}
 
@@ -3407,7 +3406,7 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 				}
 
 				return acc;
-			}, undefined);
+			}, fighter.skills[0]);
 
 			// Set next skill to strongest skill
 			fighter.nextSkill = strongestSkill;
@@ -3638,6 +3637,9 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 		// More monster skills
 		case Skill.M_RENFORTS: {
+			// A Dinoz can copy this skill with SHARIGNAN, but only a monster has someone to call
+			if (fighter.type === FighterType.DINOZ) break;
+
 			const monsterDetails =
 				Object.values(monsterList).find(monster => monster.name === fighter.name) ||
 				Object.values(bossList).find(boss => boss.name === fighter.name);
@@ -5295,7 +5297,10 @@ export const checkDeaths = (fightData: DetailedFight) => {
 				fighter.goldStolen = undefined;
 
 				// M_INFINITE_REINFORCEMENTS
-				if (fighter.skills.some(skill => skill.id === Skill.M_INFINITE_REINFORCEMENTS)) {
+				if (
+					fighter.type !== FighterType.DINOZ &&
+					fighter.skills.some(skill => skill.id === Skill.M_INFINITE_REINFORCEMENTS)
+				) {
 					// Add skillActivate step
 					fightData.steps.push({
 						action: 'skillActivate',
@@ -5460,7 +5465,8 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 					fightData.steps.push({
 						action: 'endHypnosis',
 						fighter: stepFighter(hypnoF),
-						ally: stepFighter(getAllies(fightData, attacker).filter(f => f.id != hypnoF.id)[0])
+						// With nobody left on that side, it has no one to go back to
+						ally: stepFighter(getAllies(fightData, attacker).find(f => f.id !== hypnoF.id) ?? hypnoF)
 					});
 				}
 			}

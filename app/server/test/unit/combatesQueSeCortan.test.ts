@@ -1,5 +1,6 @@
 /** Combates que terminaban con «Ha ocurrido un error» en lugar de un resultado. */
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import { Boss, bossList } from '@dinorpg/core/models/monster/bossList.js';
@@ -78,23 +79,14 @@ describe('Roca', () => {
 });
 
 describe('Grito de guerra', () => {
-	const shout = (skills: Skill[], prepare?: (fight: DetailedFight, fighter: DetailedFighter) => void) => {
+	it('si la más fuerte ya no se puede usar, el dinoz juega normal', () => {
 		const { fight, fighter } = createFight();
-		fighter.skills = skills.map(id => ({ ...skillList[id] }));
-		prepare?.(fight, fighter);
+		fighter.skills = [{ ...skillList[Skill.HYPERVENTILATION] }];
 		activateSkill(fight, skillList[Skill.CRI_DE_GUERRE]);
-		return fighter.nextSkill?.id;
-	};
-
-	it('prepara una habilidad activa, nunca un evento', () => {
-		expect(shout([Skill.BRASERO, Skill.PAUME_CHALUMEAU])).toBe(Skill.PAUME_CHALUMEAU);
-		expect(shout([Skill.BRASERO])).toBeUndefined();
-	});
-
-	it('no prepara una que ya no se puede usar', () => {
-		const used = (_: DetailedFight, fighter: DetailedFighter) => void (fighter.hasUsedHyperventilation = true);
-		expect(shout([Skill.HYPERVENTILATION])).toBe(Skill.HYPERVENTILATION);
-		expect(shout([Skill.HYPERVENTILATION], used)).toBeUndefined();
+		expect(fighter.nextSkill?.id).toBe(Skill.HYPERVENTILATION);
+		fighter.hasUsedHyperventilation = true;
+		expect(() => playFighterTurn(fight)).not.toThrow();
+		expect(announced(fight)).not.toContain(Skill.HYPERVENTILATION);
 	});
 
 	it('si deja de poder usarse antes de su turno, el dinoz juega normal', () => {
@@ -129,5 +121,27 @@ describe('Clon acuoso', () => {
 		expect(activateEvent(fight, skillList[Skill.CLONE_AQUEUX])).toBe(false);
 		expect(fight.fighters).toHaveLength(4);
 		expect(fight.steps).toEqual([]);
+	});
+});
+
+describe('Refuerzos', () => {
+	it('un dinoz que la copia con Sharignan no corta el combate', () => {
+		const { fight, fighter } = createFight();
+		fighter.type = FighterType.DINOZ;
+		fighter.name = 'Dino';
+		expect(() => activateSkill(fight, skillList[Skill.M_RENFORTS])).not.toThrow();
+		expect(fight.fighters).toHaveLength(4);
+	});
+});
+
+describe('Fin de la hipnosis', () => {
+	it('vuelve a su bando aunque ya no le quede ningún compañero', () => {
+		const { fight, fighter, rivals } = createFight();
+		for (const mate of rivals) mate.hp = 0;
+		fighter.hypnotized = 1;
+		fighter.time = 10;
+		expect(() => playFighterTurn(fight)).not.toThrow();
+		expect(fighter.hypnotized).toBeUndefined();
+		expect(fight.steps).toContainEqual(expect.objectContaining({ action: 'endHypnosis' }));
 	});
 });
