@@ -1289,8 +1289,8 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Rebirth. Keep destiny<br/>({price}{goldIcon})",
-			"action": "Rebirth",
+			"name": "Special reincarnation. Keep destiny<br/>({price}{goldIcon})",
+			"action": "Special",
 			"explanation": "You can reincarnate your Dinoz while keeping its destiny:",
 			"list1": "Will return to level 1",
 			"list2": "It will have the same elements, in the same order as in its first life."
@@ -1301,7 +1301,7 @@
 			"explanation": "You can reincarnate your Dinoz and change its destiny:",
 			"list2": "All its levels will be randomized again."
 		},
-		"renacerWarning": "Do you want this Dinoz to be reborn for {price} gold? A Dinoz can only be reborn once.",
+		"renacerWarning": "Use special reincarnation for {price} gold? Each Dinoz can use it only once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},
 	"modal": {
@@ -1624,7 +1624,7 @@
 		"tooManyMagicItemEquiped": "Your Dinoz cannot equip more magical items.",
 		"notEnoughItems": "You don't have enough of this item.",
 		"notEnoughMoney": "You don't have enough gold.",
-		"renacerPriceChanged": "Reload the page to confirm the current rebirth price.",
+		"renacerPriceChanged": "Reload to confirm the special reincarnation price.",
 		"maxQuantityInventory": "You already too many of this item in your inventory.",
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
 		"fightTooSoon": "Wait a moment before fighting again.",

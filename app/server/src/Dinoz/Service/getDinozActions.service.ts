@@ -386,7 +386,7 @@ export async function getAvailableActions(
 		availableActions.push(actionList[Action.RESURRECT]);
 		if (
 			dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) &&
-			(canReincarnate(dinoz, 'reincarnation') || canReincarnate(dinoz, 'rebirth'))
+			(canReincarnate(dinoz, 'reincarnation') || canReincarnate(dinoz, 'special'))
 		) {
 			availableActions.push(actionList[Action.REINCARNATION]);
 		}
