@@ -294,7 +294,7 @@ describe('Dinoz actions', () => {
 				name: 'IrmaFollower',
 				canRename: false,
 				remaining: 0,
-				fight: true,
+				fight: false,
 				gather: false
 			});
 			await prisma.dinoz.update({

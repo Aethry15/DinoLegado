@@ -42,7 +42,7 @@
 
 <script setup lang="ts">
 import type { DialogPhaseResponse } from '@dinorpg/core/models/dialogs/dialogResponse.js';
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
@@ -339,6 +339,25 @@ async function stop() {
 		loading.value = false;
 	}
 }
+
+/** Clicks that already mean something else: controls, the menus, the Dinoz list and the footer. */
+const OWN_CLICK = 'a, button, input, select, textarea, label, dialog, #topBar, #dynamic, #accountList, footer';
+/** A double click on the previous step must not skip a text that has just appeared. */
+const MIN_READING_MS = 400;
+let shownAt = 0;
+
+watch(dialogState, () => (shownAt = performance.now()));
+
+/** With nothing left to answer, a click anywhere leaves the conversation, as in the mission windows. */
+function leaveOnClick(event: MouseEvent) {
+	if (loading.value || !loaded.value || !isTerminalPhase.value) return;
+	if (performance.now() - shownAt < MIN_READING_MS) return;
+	if (event.target instanceof Element && event.target.closest(OWN_CLICK)) return;
+	void stop();
+}
+
+onMounted(() => document.addEventListener('click', leaveOnClick));
+onBeforeUnmount(() => document.removeEventListener('click', leaveOnClick));
 
 watch(
 	() => [

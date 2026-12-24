@@ -1301,7 +1301,7 @@
 			"explanation": "You can reincarnate your Dinoz and change its destiny:",
 			"list2": "All its levels will be randomized again."
 		},
-		"renacerWarning": "Do you want this Dinoz to be reborn for {price} gold? A Dinoz can only reincarnate once.",
+		"renacerWarning": "Do you want this Dinoz to be reborn for {price} gold? A Dinoz can only be reborn once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},
 	"modal": {
@@ -1505,6 +1505,7 @@
 		"missingData": "Missing data.",
 		"reincarnation": "Your Dinoz has been reincarnated.",
 		"loginToLike": "Sign in to like this news.",
+		"actionAvailable": "Your Dinoz can still move or fight: it doesn't need the potion.",
 		"shovelMine": "You aren't going to dig right next to the miner !?!",
 		"gatherAlertError": "Error during automatic collection.",
 		"dialogNotFound": "Dialogue not found.",
@@ -3970,7 +3971,7 @@
 			"rest": "Your Dinoz can *rest* to recover health points. During this time, he will not be able to do anything else!",
 			"stop_rest": "Your Dinoz is resting. You can interrupt him in order to move and fight again.",
 			"itinerant_shop": "The Itinerant Merchant travels throughout Dinoland and buys *Ingredients* from Dinoz Masters: he pays well.",
-			"reincarnation": "Your Dinoz can reincarnate! Choose to keep your current elemental destiny or receive a new one at random.",
+			"reincarnation": "Your Dinoz can start a new life! It will go back to level 1 with more points in its elements.",
 			"change_leader": "Your Dinoz can become the new leader of the group.",
 			"fb_tournament": "Access the BrutForce Tournament.",
 			"CEF": "Dear customer, welcome to the Lavapit Training Center!",

@@ -329,6 +329,8 @@ export async function processDialogFightUnlocked(
 	}
 	const result = await rewardFightVsMonsters(team, monsters, fightResult, dinozData.placeId, user, {
 		xpMultiplier: isIntroFight || isScriptedOutcome ? 0 : 1,
+		// La XP de Nimbao y Caushemesh no se dobla, aunque su historia pelee en otros mapas.
+		ignoreZoneXp: /^(nimbao|caush)_/.test(dialogId),
 		autoReequip: autoReequip
 	});
 	const activeDinozResult = fightResult.attackers.find(attacker => attacker.dinozId === dinozId);

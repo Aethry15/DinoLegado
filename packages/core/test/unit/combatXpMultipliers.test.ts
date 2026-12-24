@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
+
 import { PlaceEnum } from '../../src/models/enums/PlaceEnum.js';
-import {
-	calculatePvExp,
-	GENERAL_COMBAT_XP_MULTIPLIER,
-	getCombatZoneXpMultiplier,
-	JUNGLE_COMBAT_XP_MULTIPLIER
-} from '../../src/utils/dinozUtils.js';
+import { calculatePvExp, GENERAL_COMBAT_XP_MULTIPLIER, getCombatZoneXpMultiplier } from '../../src/utils/dinozUtils.js';
 
 describe('combat XP multipliers', () => {
 	it('applies the 4x general multiplier in calculatePvExp', () => {
@@ -17,34 +13,19 @@ describe('combat XP multipliers', () => {
 		expect(calculatePvExp(10, 1, 80, 50)).toBe(80);
 	});
 
-	it('doubles XP again (2x over new base, 8x total) only in Grumhel Forest / Jungle (MapZone.JUNGLE)', () => {
-		expect(JUNGLE_COMBAT_XP_MULTIPLIER).toBe(2);
-		for (const junglePlace of [
-			PlaceEnum.FLEUVE_JUMIN,
-			PlaceEnum.AUREE_DE_LA_FORET,
-			PlaceEnum.CHEMIN_GLAUQUE,
-			PlaceEnum.COLLINES_HANTEES,
-			PlaceEnum.CAMP_KORGON,
-			PlaceEnum.JUNGLE_SAUVAGE,
-			PlaceEnum.PORTE_DE_SYLVENOIRE
-		]) {
-			expect(getCombatZoneXpMultiplier(junglePlace)).toBe(2);
-		}
-
-		for (const otherPlace of [
-			PlaceEnum.DINOVILLE,
-			PlaceEnum.FORCEBRUT,
-			PlaceEnum.FOUTAINE_DE_JOUVENCE,
-			PlaceEnum.PENTES_DE_BASALTE,
-			PlaceEnum.ILE_WAIKIKI,
-			PlaceEnum.FRONTIERE_CREPITANTE,
-			PlaceEnum.TETE_DE_L_ILE,
-			PlaceEnum.PORT_MONSTRUEUX,
-			PlaceEnum.PORTAIL,
-			null,
-			undefined
-		]) {
-			expect(getCombatZoneXpMultiplier(otherPlace)).toBe(1);
-		}
+	it.each([
+		['the Jungle of Grumhel', 4, [PlaceEnum.FLEUVE_JUMIN, PlaceEnum.CAMP_KORGON, PlaceEnum.PORTE_DE_SYLVENOIRE]],
+		['the Kingdom of Dinoville', 2, [PlaceEnum.DINOPLAZA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE]],
+		['the Great Volcano', 2, [PlaceEnum.PENTES_DE_BASALTE, PlaceEnum.FOSSELAVE, PlaceEnum.TUNNEL_SOUS_LA_BRANCHE]],
+		['the Atlantean islands', 2, [PlaceEnum.ILE_WAIKIKI, PlaceEnum.MARAIS_COLLANT, PlaceEnum.BAO_BOB]],
+		['the Steppes', 2, [PlaceEnum.FRONTIERE_CREPITANTE, PlaceEnum.PYLONES_DE_MAGNETITES]],
+		['Monster Island', 2, [PlaceEnum.PORT_MONSTRUEUX, PlaceEnum.CAMP_D_ELITE]],
+		['the Dark World', 2, [PlaceEnum.PORTAIL, PlaceEnum.TOUR_SOMBRE]],
+		['the starting map', 1, [PlaceEnum.DINOVILLE, PlaceEnum.FORCEBRUT, PlaceEnum.FOUTAINE_DE_JOUVENCE]],
+		['Nimbao', 1, [PlaceEnum.TETE_DE_L_ILE, PlaceEnum.CITE_ARBORIS]],
+		['Caushemesh', 1, [PlaceEnum.CPORTE, PlaceEnum.CGRAV, PlaceEnum.CPYRA2]],
+		['nowhere', 1, [null, undefined]]
+	])('gives %s x%i combat XP', (_map, multiplier, places) => {
+		for (const place of places) expect(getCombatZoneXpMultiplier(place)).toBe(multiplier);
 	});
 });

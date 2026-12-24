@@ -115,7 +115,7 @@ describe('Dinoz reincarnation', () => {
 		const { id, status } = await prisma.dinoz.create({
 			data: {
 				...initializeDinoz(race, user.id, display),
-				level: 40,
+				level: keepSeed ? 80 : 40,
 				skills: { create: [...innate, Skill.REINCARNATION, Skill.FOCUS].map(skillId => ({ skillId })) }
 			},
 			include: { status: { select: { statusId: true } } }
@@ -173,7 +173,7 @@ describe('Dinoz reincarnation', () => {
 			expect(createdDinoz.status).toEqual([{ statusId: DinozStatusId.DEMON }]);
 			expect(born.skills.map(s => s.skillId).sort()).toEqual(innate);
 			expect(createdDinoz.skills.map((s: { skillId: number }) => s.skillId).sort()).toEqual(innate);
-			await prisma.dinoz.update({ where: { id }, data: { level: 40 } });
+			await prisma.dinoz.update({ where: { id }, data: { level: rank === 'SS' ? 80 : 40 } });
 			await prepareRanking(user.id, 40);
 			await addReincarnationSkill(id);
 			const keepSeed = rank === 'SS';
@@ -604,45 +604,68 @@ describe('Dinoz reincarnation', () => {
 		).toBe(40);
 	});
 
-	it('prevents reincarnating again while the Special Reincarnation status is present', async () => {
-		const user = await createTestUser({
-			name: 'DoubleSpecialReincarnationOwner',
-			withTutorial: false
-		});
-		await prepareRanking(user.id, 40);
-		const dinoz = await createTestDinoz({
-			userId: user.id,
-			canRename: false,
-			level: 40
-		});
+	it.each([
+		['rebirth', 79, []],
+		['rebirth', 80, [DinozStatusId.SPECIAL_REINCARNATION]],
+		['rebirth', 80, [DinozStatusId.SPECIAL_REINCARNATION, DinozStatusId.REINCARNATION]],
+		['reincarnation', 80, [DinozStatusId.SPECIAL_REINCARNATION, DinozStatusId.REINCARNATION]]
+	])('refuses a %s at level %i with the marks %j', async (kind, level, marks) => {
+		const user = await createTestUser({ name: 'NoMoreLives', withTutorial: false });
+		await prepareRanking(user.id, level);
+		const dinoz = await createTestDinoz({ userId: user.id, canRename: false, level });
 		await addReincarnationSkill(dinoz.id);
-		await prisma.dinozStatus.create({
-			data: {
-				dinozId: dinoz.id,
-				statusId: DinozStatusId.SPECIAL_REINCARNATION
-			}
-		});
+		await prisma.dinozStatus.createMany({ data: marks.map(statusId => ({ dinozId: dinoz.id, statusId })) });
+		const gold = await getGold(user.id);
 		const response = await server.inject({
 			method: 'PUT',
 			url: `/api/dinoz/reincarnate/${dinoz.id}`,
-			headers: {
-				cookie: await createPlayerSessionCookie(user.id)
-			},
-			payload: {}
+			headers: { cookie: await createPlayerSessionCookie(user.id) },
+			payload: kind === 'rebirth' ? { keepSeed: true, expectedPrice: 10_000 } : { keepSeed: false }
 		});
 		expect(response.statusCode).toBe(400);
-		expect(response.json()).toMatchObject({
-			code: 'reincarnationNotPossible'
+		expect(response.json()).toMatchObject({ code: 'reincarnationNotPossible' });
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: dinoz.id } })).level).toBe(level);
+		expect(await getGold(user.id)).toBe(gold);
+	});
+
+	it.each([
+		['rebirth then reincarnation', [true, false]],
+		['reincarnation then rebirth', [false, true]]
+	])('lives both once, keeping the points of the first: %s', async (_order, lives) => {
+		const user = await createTestUser({ name: 'BothLives', withTutorial: false });
+		const race = raceList[RaceEnum.WINKS];
+		const { id } = await prisma.dinoz.create({
+			data: initializeDinoz(race, user.id, race.swfLetter + '12345678901000')
 		});
-		expect(
-			(
-				await prisma.dinoz.findUniqueOrThrow({
-					where: {
-						id: dinoz.id
-					}
-				})
-			).level
-		).toBe(40);
+		const cookie = await createPlayerSessionCookie(user.id);
+		const base = race.nbrFire + race.nbrWood + race.nbrWater + race.nbrLightning + race.nbrAir;
+		const live = async (keepSeed: boolean) => {
+			const level = keepSeed ? 80 : 40;
+			await prisma.dinoz.update({ where: { id }, data: { level } });
+			await prepareRanking(user.id, level);
+			await addReincarnationSkill(id);
+			return server.inject({
+				method: 'PUT',
+				url: `/api/dinoz/reincarnate/${id}`,
+				headers: { cookie },
+				payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
+			});
+		};
+		const marks = [];
+		for (const [index, keepSeed] of lives.entries()) {
+			expect((await live(keepSeed)).statusCode).toBe(200);
+			marks.push(keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION);
+			const dino = await prisma.dinoz.findUniqueOrThrow({ where: { id }, include: { status: true } });
+			expect(dino.level).toBe(1);
+			expect(dino.status.map(s => s.statusId).sort()).toEqual([...marks].sort());
+			expect(dino.nbrUpFire + dino.nbrUpWood + dino.nbrUpWater + dino.nbrUpLightning + dino.nbrUpAir).toBe(
+				base + 5 * (index + 1)
+			);
+		}
+		for (const keepSeed of lives) {
+			await prisma.dinozSkills.deleteMany({ where: { dinozId: id, skillId: Skill.REINCARNATION } });
+			expect((await live(keepSeed)).statusCode).toBe(400);
+		}
 	});
 
 	it('keeps the destiny seed when keepSeed is purchased', async () => {
@@ -650,13 +673,13 @@ describe('Dinoz reincarnation', () => {
 			name: 'KeepSeedOwner',
 			withTutorial: false
 		});
-		await prepareRanking(user.id, 40);
+		await prepareRanking(user.id, 80);
 		const originalSeed = '22222222-2222-4222-8222-222222222222';
 		const dinoz = await createTestDinoz({
 			userId: user.id,
 			canRename: false,
 			raceId: RaceEnum.PIGMOU,
-			level: 40,
+			level: 80,
 			seed: originalSeed
 		});
 		await addReincarnationSkill(dinoz.id);
@@ -700,7 +723,7 @@ describe('Dinoz reincarnation', () => {
 			name: 'SixthKeepSeedOwner',
 			withTutorial: false
 		});
-		await prepareRanking(user.id, 40);
+		await prepareRanking(user.id, 80);
 		await prisma.user.update({
 			where: {
 				id: user.id
@@ -713,7 +736,7 @@ describe('Dinoz reincarnation', () => {
 			userId: user.id,
 			canRename: false,
 			raceId: RaceEnum.PIGMOU,
-			level: 40,
+			level: 80,
 			experience: 500
 		});
 		await addReincarnationSkill(dinoz.id);
@@ -752,7 +775,7 @@ describe('Dinoz reincarnation', () => {
 		let expectedGold = await getGold(player.id);
 		for (const [index, expectedPrice] of prices.entries()) {
 			await prepareRanking(player.id, 40);
-			const dinoz = await createTestDinoz({ userId: player.id, level: 40 });
+			const dinoz = await createTestDinoz({ userId: player.id, level: 80 });
 			await addReincarnationSkill(dinoz.id);
 			const response = await server.inject({
 				method: 'PUT',
@@ -772,8 +795,8 @@ describe('Dinoz reincarnation', () => {
 		const player = await createTestUser({ name: 'RenacerConcurrent', withTutorial: false });
 		await prepareRanking(player.id, 80);
 		const cookie = await createPlayerSessionCookie(player.id);
-		const first = await createTestDinoz({ userId: player.id, level: 40 });
-		const second = await createTestDinoz({ userId: player.id, level: 40 });
+		const first = await createTestDinoz({ userId: player.id, level: 80 });
+		const second = await createTestDinoz({ userId: player.id, level: 80 });
 		await addReincarnationSkill(first.id);
 		await addReincarnationSkill(second.id);
 		const initialGold = await getGold(player.id);
@@ -789,7 +812,7 @@ describe('Dinoz reincarnation', () => {
 		const rejectedIndex = responses.findIndex(response => response.statusCode === 409);
 		const pending = [first, second][rejectedIndex];
 		expect(responses[rejectedIndex].json()).toMatchObject({ code: 'renacerPriceChanged' });
-		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: pending.id } })).level).toBe(40);
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: pending.id } })).level).toBe(80);
 		expect(await getGold(player.id)).toBe(initialGold - 10_000);
 		expect((await request(pending.id, 20_000)).statusCode).toBe(200);
 		expect((await request(pending.id, 30_000)).statusCode).toBe(400);
@@ -803,7 +826,7 @@ describe('Dinoz reincarnation', () => {
 			name: 'PoorKeepSeedOwner',
 			withTutorial: false
 		});
-		await prepareRanking(user.id, 40);
+		await prepareRanking(user.id, 80);
 		await prisma.userWallet.update({
 			where: {
 				userId_type: {
@@ -819,7 +842,7 @@ describe('Dinoz reincarnation', () => {
 			userId: user.id,
 			canRename: false,
 			raceId: RaceEnum.PIGMOU,
-			level: 40,
+			level: 80,
 			experience: 999
 		});
 		await addReincarnationSkill(dinoz.id);
@@ -844,7 +867,7 @@ describe('Dinoz reincarnation', () => {
 				id: dinoz.id
 			}
 		});
-		expect(unchanged.level).toBe(40);
+		expect(unchanged.level).toBe(80);
 		expect(unchanged.experience).toBe(999);
 		expect(
 			await prisma.dinozItems.count({

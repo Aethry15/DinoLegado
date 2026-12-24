@@ -14,7 +14,7 @@
 <template>
 	<Transition>
 		<div v-if="textKey" class="modal-background" @click="$emit('close')">
-			<div class="modal-box" @click.stop>
+			<div class="modal-box">
 				<div class="result">
 					{{ completionTitle }}
 				</div>
@@ -80,7 +80,7 @@
 					</template>
 				</ul>
 				<div class="option">
-					<DZButton class="continue" @click="$emit('close')">
+					<DZButton class="continue">
 						{{ continueLabel }}
 					</DZButton>
 				</div>

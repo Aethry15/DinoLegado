@@ -353,7 +353,7 @@ describe.each(['scenario', 'guardian'] as const)('%s atomic fight settlement', k
 						level: before.level,
 						previousExperience: before.experience,
 						newExperience: experience,
-						levelup: index === 0
+						levelup: experience >= getLevelXp(before.level)
 					}
 				};
 			})

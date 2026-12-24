@@ -1,5 +1,6 @@
 import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/defaultConditionKeyMaps.js';
 import { Action, ActionFiche, actionList, IRMA_BATCH } from '@dinorpg/core/models/dinoz/dinozActions.js';
+import { canReincarnate } from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { MapZone } from '@dinorpg/core/models/enums/MapZone.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -385,10 +386,7 @@ export async function getAvailableActions(
 		availableActions.push(actionList[Action.RESURRECT]);
 		if (
 			dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) &&
-			dinoz.level >= 40 &&
-			!dinoz.status.some(
-				s => s.statusId === DinozStatusId.REINCARNATION || s.statusId === DinozStatusId.SPECIAL_REINCARNATION
-			)
+			(canReincarnate(dinoz, 'reincarnation') || canReincarnate(dinoz, 'rebirth'))
 		) {
 			availableActions.push(actionList[Action.REINCARNATION]);
 		}
@@ -397,8 +395,8 @@ export async function getAvailableActions(
 	const currentContext = getContext(dinoz.id);
 	const canGatherHere = normalGatherEntries.some(gatherFound => checkCondition(gatherFound.condition, currentContext));
 
-	// New action
-	if ((!dinoz.leaderId && (!dinoz.fight || !dinoz.gather)) || (dinoz.leaderId && !dinoz.gather && canGatherHere)) {
+	// New action: only once the Dinoz has moved or fought. Gathering does not spend its action.
+	if (!dinoz.fight && (!dinoz.leaderId || (!dinoz.gather && canGatherHere))) {
 		if (dinoz.remaining > 0) {
 			availableActions.push(actionList[Action.ACTION]);
 		} else {
@@ -406,10 +404,7 @@ export async function getAvailableActions(
 		}
 	}
 	// New group actions
-	if (
-		dinoz.followers.length > 0 &&
-		(!dinoz.fight || !dinoz.gather || dinoz.followers.filter(f => !f.fight).length > 0)
-	) {
+	if (dinoz.followers.length > 0 && (!dinoz.fight || dinoz.followers.filter(f => !f.fight).length > 0)) {
 		let index = availableActions.indexOf(actionList[Action.IRMA]);
 		if (index >= 0) {
 			availableActions.splice(index, 1);

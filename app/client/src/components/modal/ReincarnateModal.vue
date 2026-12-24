@@ -17,7 +17,7 @@
 			<button class="modal-close" @click="$emit('close')">{{ $t(`modal.close`) }}</button>
 			<p v-if="isCursed" role="status">{{ $t('toast.demyomRestriction.reincarnate') }}</p>
 			<div v-else class="details">
-				<div class="choice">
+				<div v-if="canRebirth" class="choice">
 					<div class="title">
 						<p
 							v-html="
@@ -41,7 +41,7 @@
 					<p></p>
 				</div>
 
-				<div class="choice">
+				<div v-if="canReincarnateHere" class="choice">
 					<div class="title">
 						<p v-html="formatContent($t(`reincarnate.choice2.name`))" />
 					</div>
@@ -67,6 +67,7 @@ import { errorHandler } from '../../utils/errorHandler.js';
 import eventBus from '../../events/index.js';
 import { getImgURL } from '../../utils/getImgURL.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
+import { canReincarnate } from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { userStore } from '../../store/userStore.js';
@@ -89,6 +90,12 @@ export default defineComponent({
 		isCursed(): boolean {
 			return this.dinoz.status.some(status => status.statusId === DinozStatusId.CUSCOUZ_MALEDICTION);
 		},
+		canRebirth(): boolean {
+			return canReincarnate(this.dinoz, 'rebirth');
+		},
+		canReincarnateHere(): boolean {
+			return canReincarnate(this.dinoz, 'reincarnation');
+		},
 		renacerPrice(): number {
 			return getRenacerPrice(this.uStore.keepSeedReincarnationCount);
 		}
@@ -101,9 +108,10 @@ export default defineComponent({
 
 			const confirmFinal = await this.$confirm({
 				header: this.$t('popup.attention'),
-				message: expectedPrice === undefined
-					? this.$t('reincarnate.finalWarning')
-					: this.$t('reincarnate.renacerWarning', { price: this.$n(expectedPrice) }),
+				message:
+					expectedPrice === undefined
+						? this.$t('reincarnate.finalWarning')
+						: this.$t('reincarnate.renacerWarning', { price: this.$n(expectedPrice) }),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject')
 			});
