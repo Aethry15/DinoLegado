@@ -151,7 +151,13 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 	}
 };
 
-const env: GameEnv =
-	GLOBAL.config.isProduction || process.env.DINOLEGADO_PUBLIC_BETA === '1' ? 'production' : 'development';
+const isPublicBeta = process.env.DINOLEGADO_PUBLIC_BETA === '1';
+const env: GameEnv = GLOBAL.config.isProduction || isPublicBeta ? 'production' : 'development';
+const selectedConfig = gameConfig[env];
 
-export default gameConfig[env];
+// Enable MONISL in official production without changing any existing feature or the public beta.
+if (env === 'production' && !isPublicBeta && !selectedConfig.world.activeFeatures.includes('monisl')) {
+	selectedConfig.world.activeFeatures.push('monisl');
+}
+
+export default selectedConfig;
