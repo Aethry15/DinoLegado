@@ -236,12 +236,17 @@ describe('S2 combat metrics', () => {
 		const fight = runSyntheticProfileFight(
 			profileMap().get('P6')!,
 			[Monster.MANTOOZE, Monster.MANTOOZE],
-			's1-coverage-003'
+			's2-mantooze-002'
 		);
 		const metrics = fight.metrics.deterministic.mantooze;
 		expect(metrics.healGroupAnnouncements).toBeGreaterThan(0);
 		expect(metrics.effectiveHealGroupHp).toBeGreaterThan(0);
 		expect(metrics.lastBreathAnnouncements).toBeGreaterThan(0);
+		expect(
+			fight.result.steps.some(
+				step => step.action === 'addStatus' && step.status === FightStatus.POISONED && step.fighter.attacker
+			)
+		).toBe(true);
 		expect(metrics.effectiveResurrections).toBeGreaterThan(0);
 		for (const fighter of fight.metrics.deterministic.combatants.filter(candidate => candidate.resurrections > 0)) {
 			expect(fighter.deaths).toBeGreaterThanOrEqual(fighter.resurrections);

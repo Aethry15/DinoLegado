@@ -6,7 +6,7 @@ import { configRoutes } from '../../src/config/Routes/config.routes.js';
 import { getBrandVariant, selectBrandVariant } from '../../src/config/Service/brandVariant.service.js';
 import { getActiveGameEvents, getCurrentGameTheme } from '../../src/GameEvent/Service/gameEvent.service.js';
 
-const calendar = vi.hoisted(() => ({ zone: 'UTC', anniversary: true }));
+const calendar = vi.hoisted(() => ({ zone: 'UTC', championshipEnabled: false }));
 vi.mock(import('../../src/config/game.config.js'), async original => {
 	const { default: config } = await original();
 	return {
@@ -18,8 +18,11 @@ vi.mock(import('../../src/config/game.config.js'), async original => {
 					return calendar.zone;
 				}
 			},
-			get events() {
-				return calendar.anniversary ? config.events : config.events.filter(event => event.event !== GameEvent.BIRTHDAY);
+			world: {
+				...config.world,
+				get clanChampionshipEnabled() {
+					return calendar.championshipEnabled;
+				}
 			}
 		}
 	};
@@ -27,7 +30,7 @@ vi.mock(import('../../src/config/game.config.js'), async original => {
 
 beforeEach(() => {
 	calendar.zone = 'UTC';
-	calendar.anniversary = true;
+	calendar.championshipEnabled = false;
 });
 
 describe('brand variant priorities', () => {
@@ -41,20 +44,23 @@ describe('brand variant priorities', () => {
 		expect(selectBrandVariant(signals)).toBe(variant);
 	});
 
-	it('uses the existing anniversary even when the game theme is for April Fools', () => {
-		const date = new Date('2027-04-01T12:00:00Z');
-		expect(getActiveGameEvents(date).map(event => event.event)).toEqual([GameEvent.APRIL_FOOLS, GameEvent.BIRTHDAY]);
-		expect(getCurrentGameTheme(date)).toBe(GameTheme.APRIL_FOOLS);
-		expect(getBrandVariant(date)).toBe('anniversary');
+	it('uses the classic brand on April 1 and Halloween when neither event is scheduled', () => {
+		for (const date of [new Date('2027-04-01T12:00:00Z'), new Date('2027-10-31T12:00:00Z')]) {
+			expect(getActiveGameEvents(date)).toEqual([]);
+			expect(getCurrentGameTheme(date)).toBe(GameTheme.DEFAULT);
+			expect(getBrandVariant(date)).toBe('classic');
+		}
 	});
 
-	it('preserves the anniversary endpoints and does not extend the existing Halloween event', () => {
-		expect(getBrandVariant(new Date('2027-01-06T23:59:59Z'))).toBe('christmas');
-		expect(getBrandVariant(new Date('2027-01-07T00:00:00Z'))).toBe('anniversary');
-		expect(getBrandVariant(new Date('2027-07-11T23:59:59Z'))).toBe('anniversary');
-		expect(getBrandVariant(new Date('2027-07-12T00:00:00Z'))).toBe('classic');
-		expect(getBrandVariant(new Date('2027-10-31T12:00:00Z'))).toBe('halloween');
-		expect(getBrandVariant(new Date('2027-11-01T00:00:00Z'))).toBe('classic');
+	it('uses the anniversary brand from June 1 through June 30 in server time', () => {
+		expect(getBrandVariant(new Date('2027-01-07T00:00:00Z'))).toBe('christmas');
+		expect(getBrandVariant(new Date('2027-05-31T23:59:59.999Z'))).toBe('classic');
+		for (const date of [new Date('2027-06-01T00:00:00Z'), new Date('2027-06-30T23:59:59.999Z')]) {
+			expect(getActiveGameEvents(date).map(e => e.event)).toEqual([GameEvent.BIRTHDAY]);
+			expect(getCurrentGameTheme(date)).toBe(GameTheme.BIRTHDAY);
+			expect(getBrandVariant(date)).toBe('anniversary');
+		}
+		expect(getBrandVariant(new Date('2027-07-01T00:00:00Z'))).toBe('classic');
 	});
 });
 
@@ -71,8 +77,6 @@ describe('brand seasonal calendar', () => {
 	});
 
 	it('includes Easter Sunday in a local date while leaving the game event active through Monday', () => {
-		// Isolate the lower-priority season from the real anniversary. The overlap is tested above.
-		calendar.anniversary = false;
 		calendar.zone = 'Europe/Paris';
 		const sunday = new Date('2027-03-28T21:59:59.999Z');
 		const monday = new Date('2027-03-28T22:00:00Z');
@@ -83,7 +87,6 @@ describe('brand seasonal calendar', () => {
 	});
 
 	it('uses the changing Easter date in the calendar year of the server', () => {
-		calendar.anniversary = false;
 		expect(getBrandVariant(new Date('2028-03-29T12:00:00Z'))).toBe('christmas');
 		expect(getBrandVariant(new Date('2028-04-16T23:59:59.999Z'))).toBe('christmas');
 		expect(getBrandVariant(new Date('2028-04-17T00:00:00Z'))).toBe('classic');
@@ -100,11 +103,17 @@ it('serves only the server-selected brand without shared caching or a client ove
 		expect(response.statusCode).toBe(200);
 		expect(response.headers['cache-control']).toBe('no-store');
 		expect(response.json()).toEqual({ variant: 'christmas' });
-		expect((await server.inject('/api/config')).json()).toEqual({
-			appearance: { theme: GameTheme.CHRISTMAS },
-			activeEvents: getActiveGameEvents(),
-			isEventLockActive: false
-		});
+		for (const enabled of [false, true]) {
+			calendar.championshipEnabled = enabled;
+			const config = await server.inject('/api/config');
+			expect(config.statusCode).toBe(200);
+			expect(config.json()).toStrictEqual({
+				appearance: { theme: GameTheme.CHRISTMAS },
+				activeEvents: [{ event: GameEvent.CHRISTMAS, theme: GameTheme.CHRISTMAS }],
+				isEventLockActive: false,
+				clanChampionshipEnabled: enabled
+			});
+		}
 	} finally {
 		await server.close();
 		vi.useRealTimers();
