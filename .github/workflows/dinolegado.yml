@@ -87,9 +87,11 @@ jobs:
         if: matrix.task == 'integration'
         run: |
           set -euo pipefail
-          docker run --detach --rm --name pg-integration -p 127.0.0.1:55432:55432 \
+          # The staff and lock tests verify inet_server_addr() inside PostgreSQL.
+          # Listen only on runner loopback, without bridge address translation.
+          docker run --detach --rm --name pg-integration --network host \
             -e POSTGRES_PASSWORD=postgres postgres:16-alpine \
-            -p 55432 -c cluster_name=dinolegado_ci
+            -p 55432 -c listen_addresses=127.0.0.1 -c cluster_name=dinolegado_ci
           for i in {1..60}; do
             if docker exec pg-integration pg_isready -h 127.0.0.1 -p 55432 -U postgres; then break; fi
             sleep 1

@@ -197,10 +197,10 @@ it('links 5 to 12 through the real dialogues, Grotox, shop, equipment and passag
 	expect(await prisma.directFightReceipt.count({ where: { userId: a.user.id } })).toBe(1);
 	await server.close();
 	await openServer();
-	vi.setSystemTime(clockStart + 20 * hour + 16 * 60_000);
+	// Keep the session clock monotonic when resuming the story after replay.
+	const replayAt = clockStart + 20 * hour + 16 * 60_000;
+	vi.setSystemTime(replayAt);
 	expect(json(await fight(a, fightPhase))).toEqual(result);
-	vi.setSystemTime(clockStart + 20 * hour + 1);
-
 	let p = await first(a, treaty);
 	for (const id of ['next', 'next2', 'how']) p = await select(a, p, id);
 	expect((await snapshot(a)).progression).toBe(9);
@@ -261,14 +261,14 @@ it('links 5 to 12 through the real dialogues, Grotox, shop, equipment and passag
 		state: {
 			timers: {
 				frutoxStartedAt: new Date(clockStart).toISOString(),
-				vegetoxStartedAt: new Date(clockStart + 20 * hour + 1).toISOString()
+				vegetoxStartedAt: new Date(replayAt).toISOString()
 			}
 		}
 	});
-	vi.setSystemTime(clockStart + 27 * hour + 1);
+	vi.setSystemTime(replayAt + 7 * hour);
 	expect((await select(a, await first(a, vegetox), 'come2')).links[0]?.id).toBe('wait');
 	expect(await snapshot(a)).toEqual(at11);
-	vi.setSystemTime(clockStart + 27 * hour + 2);
+	vi.setSystemTime(replayAt + 7 * hour + 1);
 	p = await select(a, await first(a, vegetox), 'come2');
 	json(await equip(a, Item.VEGETOX_COSTUME, false));
 	expect((await link(a, p, 'go')).statusCode).toBe(409);
