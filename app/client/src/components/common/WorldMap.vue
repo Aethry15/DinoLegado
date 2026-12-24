@@ -113,6 +113,15 @@ import { userStore } from '../../store/userStore.js';
 import eventBus from '../../events';
 import { useTutorialStore } from '../../store/tutorialStore.js';
 
+const rockPlaces = new Set<number>([
+	PlaceEnum.CGRAV,
+	PlaceEnum.CACROP,
+	PlaceEnum.CPUITS,
+	PlaceEnum.CTECNO,
+	PlaceEnum.CPYRA1
+]);
+const quarterHour = 15 * 60_000;
+
 export default defineComponent({
 	name: 'WorldMap',
 	props: {
@@ -136,6 +145,9 @@ export default defineComponent({
 			mapReady: false as boolean,
 			pendingTower: false,
 			movingTower: false,
+			rockMoving: false,
+			rockTimer: undefined as number | undefined,
+			rockQuarter: 0,
 			lastTouch: { x: 0, y: 0 },
 			containerRect: undefined as DOMRect | undefined,
 			mapImageRect: undefined as DOMRect | undefined,
@@ -145,6 +157,24 @@ export default defineComponent({
 	},
 	methods: {
 		getImgSrcset,
+		stopRockRefresh() {
+			window.clearTimeout(this.rockTimer);
+			document.removeEventListener('visibilitychange', this.checkRockRefresh);
+		},
+		scheduleRockRefresh() {
+			this.stopRockRefresh();
+			if (!this.onRockNetwork) return;
+			const now = Date.now();
+			this.rockQuarter = Math.floor(now / quarterHour);
+			this.rockTimer = window.setTimeout(this.checkRockRefresh, quarterHour - (now % quarterHour) + 500);
+			document.addEventListener('visibilitychange', this.checkRockRefresh);
+		},
+		checkRockRefresh() {
+			if (!this.onRockNetwork || document.hidden) return;
+			const changed = this.rockQuarter !== Math.floor(Date.now() / quarterHour);
+			this.scheduleRockRefresh();
+			if (changed && !this.rockMoving) eventBus.emit('refreshDinoz', true);
+		},
 		updatePendingTower() {
 			try {
 				this.pendingTower = Boolean(DinozService.pendingTowerFight(this.dinozData.id));
@@ -250,7 +280,12 @@ export default defineComponent({
 			}
 		},
 		async moveTo(placeId: number): Promise<void> {
-			if (this.dinozData.championshipOccupied) return;
+			if (this.dinozData.championshipOccupied || this.rockMoving) return;
+			const rockMove = this.dinozData.placeId === PlaceEnum.CGRAV || placeId === PlaceEnum.CGRAV;
+			if (rockMove && this.onRockNetwork && this.rockQuarter !== Math.floor(Date.now() / quarterHour)) {
+				this.checkRockRefresh();
+				return;
+			}
 			const tower = placeId === PlaceEnum.TOUR_SOMBRE_ENTREE;
 			const recovering = tower && this.pendingTower;
 			const dinozId = this.dinozData.id;
@@ -265,6 +300,7 @@ export default defineComponent({
 				return;
 			}
 			if (tower) this.movingTower = true;
+			if (rockMove) this.rockMoving = true;
 			try {
 				const { fight: moveTry, operationId } = await DinozService.move(
 					dinozId,
@@ -377,8 +413,10 @@ export default defineComponent({
 					params: { dinozId: this.dinozData.id?.toString() }
 				});
 			} catch (err) {
+				if (rockMove) eventBus.emit('refreshDinoz', true);
 				errorHandler.handle(err, this.$toast);
 			} finally {
+				if (rockMove) this.rockMoving = false;
 				if (tower) {
 					this.movingTower = false;
 					this.updatePendingTower();
@@ -441,15 +479,25 @@ export default defineComponent({
 		}
 	},
 	computed: {
+		onRockNetwork(): boolean {
+			return rockPlaces.has(this.dinozData.placeId) && !this.dinozData.leaderId && !this.dinozData.championshipOccupied;
+		},
 		isMouseDevice() {
 			return window.matchMedia('(pointer:fine)').matches;
 		}
 	},
 	mounted(): void {
+		this.scheduleRockRefresh();
 		this.containerRect = document.querySelector('.map_container')?.getBoundingClientRect(); //taille du wrapper (250*300)
 		this.waitForImageToLoad();
 	},
+	beforeUnmount() {
+		this.stopRockRefresh();
+	},
 	watch: {
+		onRockNetwork() {
+			this.scheduleRockRefresh();
+		},
 		'dinozData.id': {
 			immediate: true,
 			handler() {
