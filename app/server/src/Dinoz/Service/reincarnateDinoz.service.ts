@@ -1,4 +1,5 @@
 import { clanEggLifeBonus, demonBaseRaceSkills } from '@dinorpg/core/models/clan/clanEgg.js';
+import { canReincarnate, pastReincarnations, reincarnationMark } from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
@@ -74,13 +75,8 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	}
 	assertDinozAvailable(currentState?.state);
 	await assertDinozNotConcentratingTx(tx, dinozId);
-	if (
-		!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) ||
-		dinoz.level < 40 ||
-		dinoz.status.some(
-			s => s.statusId === DinozStatusId.REINCARNATION || s.statusId === DinozStatusId.SPECIAL_REINCARNATION
-		)
-	) {
+	const kind = keepSeed ? 'rebirth' : 'reincarnation';
+	if (!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) || !canReincarnate(dinoz, kind)) {
 		throw new ExpectedError('reincarnationNotPossible', {
 			params: {
 				id: dinozId
@@ -88,6 +84,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 		});
 	}
 	const race = getRace(dinoz.raceId);
+	const pastLives = pastReincarnations(dinoz);
 	if (keepSeed) {
 		const user = await tx.user.findUniqueOrThrow({
 			where: { id: authed.id },
@@ -132,7 +129,14 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	const egg = await tx.dinoz.findUnique({ where: { id: dinoz.id }, select: { clanEggRank: true } });
 	await updateDinoz(
 		dinoz.id,
-		reincarnateDinoz(race, dinoz.display, keepSeed, dinoz.seed, clanEggLifeBonus(egg?.clanEggRank)),
+		reincarnateDinoz(
+			race,
+			dinoz.display,
+			keepSeed,
+			dinoz.seed,
+			clanEggLifeBonus(egg?.clanEggRank),
+			pastLives.length + 1
+		),
 		tx
 	);
 	/*
@@ -155,11 +159,10 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	await updatePoints(authed.id, -dinoz.level, tx);
 	await computeUSkillsForUser(authed.id, tx);
 	/*
-	 * Ce statut empêche une nouvelle
-	 * réincarnation du même cycle.
+	 * Un Dinoz peut renaître une fois et se réincarner une fois :
+	 * la marque de sa vie précédente reste avec la nouvelle.
 	 */
-	const statusToApply = keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION;
-	await addStatusToDinoz(dinozId, statusToApply, tx);
+	for (const mark of [...pastLives, reincarnationMark[kind]]) await addStatusToDinoz(dinozId, mark, tx);
 }
 
 export async function reincarnate(req: ReincarnateRequest, _reply: FastifyReply) {

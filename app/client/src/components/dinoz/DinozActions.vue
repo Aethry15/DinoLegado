@@ -396,6 +396,7 @@ export default defineComponent({
 			pepperStep: undefined as PepperMissionStep | undefined,
 			missionReward: null as MissionInteractionRewardModal | null,
 			reincarnate: false as boolean,
+			missionTalkClosing: false,
 			fastGatherOver: false,
 			fastGatherResult: null as GatherResult | null,
 			dungeonEntryMessage: null as { title: string; text: string } | null,
@@ -1452,6 +1453,9 @@ export default defineComponent({
 			}
 		},
 		async closeMissionTalkModal() {
+			// The whole screen closes the window: a second click must not complete the step twice.
+			if (this.missionTalkClosing) return;
+			this.missionTalkClosing = true;
 			try {
 				const dinozIdToComplete = this.missionTalkDinozId ?? this.dinozId;
 				const result = await MissionService.completeAction(dinozIdToComplete, 'manual', this.pepperStep);
@@ -1466,6 +1470,8 @@ export default defineComponent({
 				await this.refreshDinoz();
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
+			} finally {
+				this.missionTalkClosing = false;
 			}
 		}
 	},

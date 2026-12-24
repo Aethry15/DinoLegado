@@ -14,10 +14,10 @@
 <template>
 	<Transition>
 		<div v-if="textKey" class="modal-background" @click="$emit('close')">
-			<div class="box" role="dialog" aria-modal="true" :aria-label="$t(nameKey)" @click.stop>
+			<div class="box" role="dialog" aria-modal="true" :aria-label="$t(nameKey)">
 				<p class="name">{{ $t(nameKey) }}</p>
 				<div class="dialog" tabindex="0" v-html="formatContent($t(textKey).toString())" />
-				<DZButton class="continue" @click="$emit('close')">
+				<DZButton class="continue">
 					{{ $t('button.continue') }}
 				</DZButton>
 			</div>

@@ -1300,7 +1300,7 @@
 			"explanation": "Vous pouvez réincarner votre Dinoz en changeant sa destinée :",
 			"list2": "Tous ses niveaux seront à nouveau aléatoires"
 		},
-		"renacerWarning": "Voulez-vous que ce Dinoz renaisse pour {price} pièces d’or ? Un Dinoz ne peut se réincarner qu’une fois.",
+		"renacerWarning": "Voulez-vous que ce Dinoz renaisse pour {price} pièces d’or ? Un Dinoz ne peut renaître qu’une fois.",
 		"finalWarning": "Voulez-vous vraiment réincarner ce Dinoz ? \nAttention, un Dinoz ne peut être réincarné qu'une seule fois !"
 	},
 	"modal": {
@@ -1504,6 +1504,7 @@
 		"missingData": "Données manquantes.",
 		"reincarnation": "Votre Dinoz s'est réincarné.",
 		"loginToLike": "Connectez-vous pour aimer cette news.",
+		"actionAvailable": "Votre Dinoz peut encore se déplacer ou combattre : il n'a pas besoin de la potion.",
 		"shovelMine": "Vous n'allez quand même pas creuser à côté du mineur !?!",
 		"gatherAlertError": "Erreur lors de la collecte automatique.",
 		"dialogNotFound": "Dialogue introuvable.",
@@ -3968,7 +3969,7 @@
 			"rest": "Votre Dinoz peut **se reposer** pour regagner des points de vie. Pendant ce temps, il ne pourra effectuer aucune autre action !",
 			"stop_rest": "Votre Dinoz se repose actuellement. Vous pouvez l'interrompre pour qu'il puisse à nouveau se déplacer et combattre.",
 			"itinerant_shop": "Vous pouvez vendre vos ingrédients au Marchand Ambulant.",
-			"reincarnation": "Votre Dinoz peut se réincarner ! Choisissez de conserver votre destinée élémentaire actuelle ou d'en tirer une nouvelle au hasard.",
+			"reincarnation": "Votre Dinoz peut commencer une nouvelle vie ! Il reviendra au niveau 1 avec plus de points dans ses éléments.",
 			"change_leader": "Votre Dinoz peut devenir le nouveau leader du groupe.",
 			"fb_tournament": "Accéder au Tournoi de Forcebrut.",
 			"CEF": "Cher client, bienvenue au Centre d'Entraînement de Fosselave !",

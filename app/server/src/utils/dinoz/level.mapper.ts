@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import { DinozRace } from '@dinorpg/core/models/dinoz/dinozRace.js';
+import { REINCARNATION_ELEMENT_POINTS } from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -160,7 +161,9 @@ export const reincarnateDinoz = (
 	keepSeed: boolean,
 	seed: string,
 	/** Life a rank egg gave the Dinoz: it stays after the reincarnation. */
-	lifeBonus = 0
+	lifeBonus = 0,
+	/** Lives after the first one, this included: the points of the previous reincarnation are not lost. */
+	lives = 1
 ): Prisma.DinozUpdateInput => {
 	const fullDisplay = [...display];
 	fullDisplay[1] = race.swfLetter[1];
@@ -170,7 +173,7 @@ export const reincarnateDinoz = (
 	let wood = 0;
 	let lightning = 0;
 	let air = 0;
-	for (let i = 0; i < 5; i++) {
+	for (let i = 0; i < REINCARNATION_ELEMENT_POINTS * lives; i++) {
 		const element = getRandomUpElement(race.upChance);
 		switch (element) {
 			case 1:

@@ -106,13 +106,25 @@ export const calculatePvPxp = (opponentLevel: number, dinozLevel: number) => {
 };
 
 export const GENERAL_COMBAT_XP_MULTIPLIER = 4.0;
-export const JUNGLE_COMBAT_XP_MULTIPLIER = 2.0;
 
-/** Extra XP multiplier for fights taking place in Grumhel Forest / Jungle (`MapZone.JUNGLE`). */
+/**
+ * Extra combat XP by map. The starting map (`DINOLAND`), Nimbao and Caushemesh are left out on purpose.
+ * Grumhel already gave twice the XP of the others, and keeps that lead.
+ */
+const COMBAT_ZONE_XP_MULTIPLIER: Partial<Record<MapZone, number>> = {
+	[MapZone.DINOWEST]: 2,
+	[MapZone.GTOUTCHAUD]: 2,
+	[MapZone.ILES]: 2,
+	[MapZone.STEPPE]: 2,
+	[MapZone.ILEMONSTRE]: 2,
+	[MapZone.DARKWORLD]: 2,
+	[MapZone.JUNGLE]: 4
+};
+
 export const getCombatZoneXpMultiplier = (placeId: number | null | undefined): number => {
 	if (placeId == null) return 1.0;
 	const place = Object.values(placeListv2).find(p => p.placeId === placeId);
-	return place?.map === MapZone.JUNGLE ? JUNGLE_COMBAT_XP_MULTIPLIER : 1.0;
+	return (place && COMBAT_ZONE_XP_MULTIPLIER[place.map]) ?? 1.0;
 };
 
 /**

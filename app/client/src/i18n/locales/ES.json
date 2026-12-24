@@ -1300,7 +1300,7 @@
 			"explanation": "Puedes reencarnar a tu Dino cambiando su destino:",
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
-		"renacerWarning": "¿Quieres que este Dino renazca por {price} monedas de oro? Solo puede reencarnarse una vez.",
+		"renacerWarning": "¿Quieres que este Dino renazca por {price} monedas de oro? Un Dino solo puede renacer una vez.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
 	},
 	"modal": {
@@ -1499,6 +1499,7 @@
 		"missingData": "Datos perdidos.",
 		"reincarnation": "Tu Dino ha sido reencarnado.",
 		"loginToLike": "Inicia sesión para darle me gusta a esta noticia.",
+		"actionAvailable": "Tu Dino todavía puede moverse o combatir: no necesita la poción.",
 		"shovelMine": "¡No vas a excavar al lado del minero, ¿verdad?!",
 		"gatherAlertError": "Error durante la recolección automática",
 		"dialogNotFound": "Diálogo no encontrado.",
@@ -3968,7 +3969,7 @@
 			"rest": "Tu Dino puede **descansar** para recuperar puntos de vida. Mientras tanto, ¡no podrá hacer ninguna otra acción!",
 			"stop_rest": "Tu Dino está descansando. Puedes interrumpirlo para que vuelva a moverse y combatir.",
 			"itinerant_shop": "Puedes vender tus ingredientes al Mercader Ambulante.",
-			"reincarnation": "¡Tu Dino puede reencarnarse! Elige si conservas tu destino elemental actual o si sacas uno nuevo al azar.",
+			"reincarnation": "¡Tu Dino puede empezar una nueva vida! Volverá al nivel 1 con más puntos en sus elementos.",
 			"change_leader": "Tu Dino puede convertirse en el nuevo líder del grupo.",
 			"fb_tournament": "Acceder al Torneo de Fuerzabruta.",
 			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosselave!",
