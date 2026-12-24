@@ -84,6 +84,14 @@ function getPlaceGatherEntries(place: { gathers?: number[] }): GatherEntry[] {
 	return (place.gathers ?? []).map(type => getCompiledGather(type));
 }
 
+/**
+ * A shop with nothing for sale is not offered. Gégé (Caushemesh Acropolis) has been listed since the shop
+ * migration without its MT items, which were paid in napodinoz, so players saw an empty, nameless shop.
+ */
+export function isShopOpen(shop: { listItemsSold: readonly unknown[] }): boolean {
+	return shop.listItemsSold.length > 0;
+}
+
 function pushUniqueAction(actions: ActionFiche[], action: ActionFiche) {
 	const exists = actions.some(
 		existing =>
@@ -493,6 +501,7 @@ export async function getAvailableActions(
 		shop =>
 			shop.placeId === dinoz.placeId &&
 			shop.placeId !== PlaceEnum.NOWHERE &&
+			isShopOpen(shop) &&
 			checkCondition(shop.condition, currentContext)
 	);
 	if (shopAvailable.length > 0) {
