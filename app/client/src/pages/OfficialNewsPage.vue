@@ -84,6 +84,11 @@
 							<span>{{ item.text }}</span>
 						</li>
 					</ul>
+					<p v-else-if="block.kind === 'topic'" class="official-news__body">
+						<a :href="block.path" style="color: inherit; text-decoration: underline; overflow-wrap: anywhere">
+							{{ block.text }}
+						</a>
+					</p>
 					<p v-else class="official-news__body">{{ block.text }}</p>
 				</template>
 				<fieldset v-if="article.poll" class="official-news__poll">
@@ -145,7 +150,7 @@ import GameNewsEditor from '../components/news/GameNewsEditor.vue';
 import clanChampionship from '../assets/news/clan_championship.webp';
 import { NewsService, type OfficialNewsItem } from '../services/news.service';
 import { userStore } from '../store/userStore';
-import { parseOfficialNewsContent } from '../utils/officialNewsContent';
+import { forumTopicPath, parseOfficialNewsContent } from '../utils/officialNewsContent';
 
 const reactionMessages = {
 	ES: {
@@ -188,10 +193,14 @@ let request = 0;
 let pendingPage: Promise<void> | undefined;
 
 const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }));
-// Keep the article readable as plain text. Only the four first-edition rewards have artwork.
+// Only the four first-edition rewards have artwork.
 const championshipIcons = ['ch1x3a', 'ch1x1a', 'ch1x1b', 'ch1x2b'];
 function newsBlocks(article: OfficialNewsItem) {
 	return parseOfficialNewsContent(article.content).map(block => {
+		if (block.kind === 'paragraph') {
+			const path = forumTopicPath(block.text);
+			if (path) return { kind: 'topic' as const, path, text: block.text };
+		}
 		if (block.kind !== 'list') return block;
 		const items = block.items.map(text => ({
 			text,
