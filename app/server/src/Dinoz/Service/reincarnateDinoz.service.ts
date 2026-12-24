@@ -15,12 +15,14 @@ import { computeUSkillsForUser } from '../../Level/Controller/applySkillEffect.c
 import { updatePoints } from '../../Ranking/Controller/updatePoints.js';
 import { removeMoney } from '../../User/Controller/money.controller.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
+import { assertDinozAvailable } from '../../utils/dinoz/assertDinozAvailable.js';
 import { reincarnateDinoz } from '../../utils/dinoz/level.mapper.js';
 import {
 	removeAllSkillFromDinoz,
 	removeAllUnlockableSkillsFromDinoz
 } from '../Controller/addMultipleSkill.controller.js';
 import { addSkillToDinoz } from '../Controller/addSkillToDinoz.controller.js';
+import { assertDinozNotConcentratingTx } from '../Controller/concentrationDinoz.controller.js';
 import { addStatusToDinoz, removeAllStatusFromDinoz } from '../Controller/dinozStatus.controller.js';
 import { getDinozToReincarnate, removeAllMissionsFromDinoz } from '../Controller/getDinozToReincarnate.controller.js';
 import { updateDinoz } from '../Controller/updateDinoz.controller.js';
@@ -70,6 +72,8 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	if (currentState?.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
 	}
+	assertDinozAvailable(currentState?.state);
+	await assertDinozNotConcentratingTx(tx, dinozId);
 	if (
 		!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) ||
 		dinoz.level < 40 ||
@@ -141,6 +145,10 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 		await addSkillToDinoz(dinoz.id, skill, true, tx);
 	}
 	await removeAllStatusFromDinoz(dinoz.id, tx);
+	// La Poción Anti-Sedh es de la búsqueda de la cuenta: sin ella Magnetita no puede continuar.
+	if (dinoz.status.some(s => s.statusId === DinozStatusId.ANTI_SEDH_POTION)) {
+		await addStatusToDinoz(dinozId, DinozStatusId.ANTI_SEDH_POTION, tx);
+	}
 	if (race.isDemon) await addStatusToDinoz(dinozId, DinozStatusId.DEMON, tx);
 	await removeAllMissionsFromDinoz(dinoz.id, tx);
 	await removeAllUnlockableSkillsFromDinoz(dinoz.id, tx);

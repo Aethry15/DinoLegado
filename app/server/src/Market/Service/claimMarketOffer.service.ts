@@ -46,6 +46,40 @@ function sameClaimParticipants(provisional: ClaimOffer, current: ClaimOffer) {
 	);
 }
 
+function isNoRoomError(error: unknown) {
+	return error instanceof ExpectedError && ['tooMuchDinoz', 'tooMuchItem', 'tooMuchIngredient'].includes(error.code);
+}
+
+async function paySellerTx(
+	tx: Prisma.TransactionClient,
+	sale: { offer: ClaimOffer; sellerId: string; winnerId: string | null; claimedBy: string; bidValue: number }
+) {
+	const sellerGold = sale.bidValue * 1000;
+	await tx.userWallet.update({
+		where: { userId_type: { userId: sale.sellerId, type: MoneyType.GOLD } },
+		data: { amount: { increment: sellerGold } }
+	});
+	await createGameLog(
+		{
+			type: GameLogType.GoldWon,
+			userId: sale.sellerId,
+			actorUserId: sale.claimedBy,
+			dinozId: sale.offer.dinoz?.id ?? null,
+			values: [String(sellerGold)],
+			metadata: {
+				source: 'market',
+				offerId: sale.offer.id,
+				winnerId: sale.winnerId,
+				claimedBy: sale.claimedBy,
+				bidValue: sale.bidValue,
+				amount: sellerGold,
+				wallet: MoneyType.GOLD
+			}
+		},
+		tx
+	);
+}
+
 export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
 	const params = offerIdParamsSchema.parse(req.params);
@@ -117,17 +151,39 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 			const ingredients = offer.items
 				.filter(item => item.isIngredient)
 				.map(item => ({ ingredientId: item.itemId, quantity: item.quantity }));
+			if (isSeller && hasValidWinner && offer.sellerPaidAt) throw new ExpectedError('invalidOffer');
 			if (!missingAdvertisedDinoz) {
-				await assertUserCanReceiveOfferContent(
-					targetUserId,
-					{
-						items,
-						ingredients,
-						dinozId: offer.dinozId,
-						originalOwnerId: offer.dinoz?.userId ?? null
-					},
-					tx
-				);
+				try {
+					await assertUserCanReceiveOfferContent(
+						targetUserId,
+						{
+							items,
+							ingredients,
+							dinozId: offer.dinozId,
+							originalOwnerId: offer.dinoz?.userId ?? null
+						},
+						tx
+					);
+				} catch (error) {
+					if (!isSeller || !validWinnerId || !winnerBid || !isNoRoomError(error)) throw error;
+					// El ganador no tiene sitio: el vendedor cobra ya y la compra sigue esperando a su dueño.
+					if (offer.dinoz && (offer.dinoz.userId !== sellerId || offer.dinoz.state !== DinozState.selling)) {
+						throw new ExpectedError('invalidDinozState');
+					}
+					const settled = await tx.offer.updateMany({
+						where: { id: offer.id, sellerId, status: OfferStatus.ENDED, sellerPaidAt: null },
+						data: { sellerPaidAt: new Date() }
+					});
+					if (settled.count !== 1) throw new ExpectedError('invalidOffer');
+					await paySellerTx(tx, {
+						offer,
+						sellerId,
+						winnerId: validWinnerId,
+						claimedBy: userId,
+						bidValue: winnerBid.value
+					});
+					return;
+				}
 			}
 			// 280B/281B legacy recoveries require the combined evidence of 316B, re-read
 			// under the locks above. Without it the offer stays ENDED for review (283B).
@@ -210,30 +266,15 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 						tx
 					);
 				} else {
-					const sellerGold = winnerBid.value * 1000;
-					await tx.userWallet.update({
-						where: { userId_type: { userId: sellerId, type: MoneyType.GOLD } },
-						data: { amount: { increment: sellerGold } }
-					});
-					await createGameLog(
-						{
-							type: GameLogType.GoldWon,
-							userId: sellerId,
-							actorUserId: userId,
-							dinozId: offer.dinoz?.id ?? null,
-							values: [String(sellerGold)],
-							metadata: {
-								source: 'market',
-								offerId: offer.id,
-								winnerId: validWinnerId,
-								claimedBy: userId,
-								bidValue: winnerBid.value,
-								amount: sellerGold,
-								wallet: MoneyType.GOLD
-							}
-						},
-						tx
-					);
+					if (!offer.sellerPaidAt) {
+						await paySellerTx(tx, {
+							offer,
+							sellerId,
+							winnerId: validWinnerId,
+							claimedBy: userId,
+							bidValue: winnerBid.value
+						});
+					}
 					await createGameLog(
 						{
 							type: GameLogType.OfferWon,

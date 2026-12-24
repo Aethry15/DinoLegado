@@ -717,6 +717,8 @@ model Offer {
 
   status       OfferStatus @default(ONGOING)
 
+  sellerPaidAt DateTime?   @db.Timestamptz(3)
+
 
 
   seller User?  @relation("OfferSeller", fields: [sellerId], references: [id], onDelete: SetNull)

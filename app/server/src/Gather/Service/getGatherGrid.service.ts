@@ -8,6 +8,7 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import { isAnniversaryMonth } from '../../Events/Service/anniversaryCandles.service.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
 import { checkCondition } from '../../utils/conditions/checkCondition.js';
+import { assertDinozAvailable } from '../../utils/dinoz/assertDinozAvailable.js';
 import { getNumberOfGatheringTries } from '../../utils/dinoz/getNumberOfGatheringTries.js';
 import { getCompiledGather } from '../../utils/gather/gather.compiler.js';
 import { getGridSize, hideGridIngredients, initializeGatherGrid } from '../../utils/gather/gather.mapper.js';
@@ -37,6 +38,7 @@ export async function getGatherGridHandler(
 	if (!dinozData) {
 		throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	}
+	assertDinozAvailable(dinozData.state);
 
 	const place = actualPlace(dinozData);
 	const availableGatherTypes = place.gathers ?? [];

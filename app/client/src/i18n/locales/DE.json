@@ -333,6 +333,7 @@
 	},
 	"notifications": {
 		"title": "Notifications",
+		"clearAll": "Alle ansehen",
 		"refreshRequired": "Du hast eine neue Nachricht. Lade die Seite neu, um sie zu lesen, bevor du auf OK klickst.",
 		"newsPublished": "Hallo, Meister! Es gibt Neuigkeiten in DinoLegado. Unter „Neuigkeiten“ erfährst du, was sich im Spiel ändert.",
 		"goNews": "Öffnen",
@@ -502,7 +503,9 @@
 			},
 			"statistics": "Eigenschaften",
 			"assaults": "Angriff",
+			"assaultsHelp": "Die **Angriffe** stehen für die Stärke der Nahkampfattacken des Dinoz in jedem Element.&&Im Kampf greift der Dinoz reihum mit seinen Elementen an, vom stärksten bis zum schwächsten.&&Jeder Elementpunkt bringt **5 Basis-Angriffspunkte** (+ Boni durch Fähigkeiten).&&&&**Schadensformel:**&&• Klassisches PvE: (Angriff − Verteidigung)&&• PvP und Bosse: (Angriff − Verteidigung)^0.6",
 			"defenses": "Verteidigung",
+			"defensesHelp": "Die **Verteidigungen** verringern die Stärke gegnerischer Angriffe und Fähigkeiten, bevor der Schaden berechnet wird.&&Jede Verteidigung hängt vom Kreislauf der Elemente ab: Deine starken Elemente schützen besser als deine schwachen.&&Die **neutrale Verteidigung** :neutre: ist der Durchschnitt deiner Verteidigungen und gilt gegen Angriffe des Elements Leere.&&&&**Schadensformel:**&&• Klassisches PvE: (Angriff − Verteidigung)&&• PvP und Bosse: (Angriff − Verteidigung)^0.6",
 			"specials": "Sonstiges",
 			"base": "Base",
 			"skill": "Fähigkeit",
@@ -524,6 +527,7 @@
 			"energyRecovery": "Energiegeneration",
 			"maxFollowers": "Maximale Anzahl von Begleitern",
 			"armor": "Rüstung",
+			"armorHelp": "Die **Rüstung** schützt den Dinoz, indem sie die Stärke der erlittenen Attacken verringert, bevor die Verteidigung greift (höchstens 90 %).&&&&**Schadensformel:**&&• (Attacke × (1 − Rüstung)) − Verteidigung&&",
 			"armorBreak": "Durchschlag",
 			"multihit": "Mehrfachschlag",
 			"evasion": "Ausweichen",
@@ -536,6 +540,7 @@
 			"lightningSpeed": ":lightning:-Rundendauer",
 			"airSpeed": ":air:-Rundendauer",
 			"bubbleRate": "Rate der Lufthülle",
+			"bubbleRateHelp": "Die Fähigkeit **Blase** schützt vor den meisten Zaubern und Fernattacken (außer :bois: und :neutre:).&&&&**Blasenrate:**&&• (:eau:+:air:) / (:feu:+:bois:+:eau:+:foudre:+:air:)&&&&**Erlittener Schaden:**&&• Schaden × (1 − Rate)",
 			"torchDamage": "Fackelschaden",
 			"acidBloodDamage": "Schaden des säurehaltigen Blutes",
 			"baseValue": "Basiswert",
@@ -734,7 +739,11 @@
 				"removeOfficer": "Offiziersrang entziehen"
 			},
 			"stat": {
-				"last_login": "Dernière connexion le {date}."
+				"last_login": "Dernière connexion le {date}.",
+				"last_login_today": "Zuletzt online: heute",
+				"last_login_one_day": "Zuletzt online: vor 1 Tag",
+				"last_login_days": "Zuletzt online: vor {count} Tagen",
+				"last_login_never": "Zuletzt online: unbekannt"
 			},
 			"presence": {
 				"online": "Online",
@@ -831,6 +840,7 @@
 		"disclaimer": {
 			"text": "Les Clans sont des groupes de joueurs qui combattent ensemble dans l'univers de Dinoland."
 		},
+		"cannot_create_info": "Um einen eigenen Clan zu gründen, brauchst du mindestens 15 Punkte in der Rangliste und {money} :gold:.",
 		"button": {
 			"create": "Créer un Clan"
 		},
@@ -871,6 +881,8 @@
 		"build": "Construire mon dojo",
 		"group": "Groupe {group}",
 		"seeFinal": "Voir la finale",
+		"remainingSeries": "Verbleibende Serien: {qty}",
+		"dailyResetTooltip": "Du hast noch {qty} Serien.&&Während der Qualifikation kommen jeden Tag um Mitternacht 5 Herausforderungsserien hinzu. Sie bleiben erhalten, wenn du sie nicht nutzt.&&Für jede abgeschlossene Serie erhältst du ein :ticket:.",
 		"dailyReset": "Vous en êtes à la vague {qty} de défis.&&À chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer {max} vagues par jour au maximum.//",
 		"soon": "Bientôt",
 		"seeFight": "Voir le combat entre {playerA} et {playerB}",
@@ -879,9 +891,11 @@
 		"on": "Activé",
 		"off": "Désactivé",
 		"timer": {
+			"starting": "Das Turnier beginnt bald! Die Qualifikation startet in {day} Tag(en), {hours} Stunde(n) und {minutes} Minute(n).",
 			"qualification": ":chrono: Il reste encore {day} jours, {hours} heures et {minutes} minutes avant la fin des qualifications.",
 			"pools": ":chrono: Le prochain match de poule aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
 			"finals": ":chrono: Le prochain match des finales aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
+			"over": "Das Turnier ist vorbei! Danke fürs Mitmachen und bis zum nächsten Turnier!",
 			"nextQualif": ":chrono: Les prochaines qualifications commenceront dans {day} jours, {hours} heures et {minutes} minutes.",
 			"cashPrice": ":gold: La cagnotte pour ce tournoi est de {cashPrice} :gold: !!",
 			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi."
@@ -902,6 +916,7 @@
 			"myDinoz": "Mes combattants",
 			"ennemis": "Adversaires",
 			"seeFight": "Voir le combat",
+			"seeTournament": "Turnier ansehen",
 			"link": "Lien",
 			"copyLink": "Copier le lien",
 			"tournamentType": "Type de tournois",
@@ -944,6 +959,12 @@
 			"validate": "Valider ma sélection",
 			"edit": "Modifier ma sélection",
 			"launch": "Lancer le combat",
+			"abandon": "Serie abbrechen",
+			"confirmAbandon": "Möchtest du die laufende Serie wirklich abbrechen? Sie zählt als verbraucht und dein Team wird zurückgesetzt, damit du ein neues zusammenstellen kannst.",
+			"abandonSuccess": "Du hast die Serie abgebrochen. Du kannst jetzt ein neues Team zusammenstellen.",
+			"noSeriesLeftDisclaimer": "**Keine Serien verfügbar**&&Du hast alle verfügbaren Kampfserien verbraucht. Komm morgen wieder und hol dir 5 neue Serien!",
+			"noActiveSeries": "Es läuft gerade keine Serie.",
+			"noSeriesLeft": "Du hast keine Serien mehr übrig.",
 			"challenge": {
 				"kill": "Remportez la victoire en anéantissant votre adversaire avant la fin du temps imparti, ne lui laissez aucune chance !",
 				"takeAttack": "Remportez la victoire en subissant au maximum {goal} attaques de votre adversaire.",
@@ -979,6 +1000,10 @@
 			"notEnoughDinoz": "Dieser Spieler braucht mindestens 2 verfügbare Dinoz für einen Dojo-Kampf.",
 			"busy": "Das Dojo ist besetzt. Warte ein paar Sekunden und lade die Seite neu.",
 			"next": "Nächste Simulation"
+		},
+		"tournamentFormats": {
+			"ffa": "Alle Rassen",
+			"custom": "Benutzerdefiniert"
 		}
 	},
 	"manageDinoz": {
@@ -990,7 +1015,13 @@
 		"tournament": {
 			"start": {
 				"title": "Nouveau Tournoi inter Dojo",
+				"excerpt": "Ein neues Inter-Dojo-Turnier beginnt! Bereitet eure Teams vor und kämpft um den Ruhm!",
 				"content": "## Tournois \n\nLes phases qualificatives auront lieux jusqu'au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu rare, une boîte légendaire et 15% du cash price.\n* Pour les deuxième, un oeuf de toufufu, une boite légendaire et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, une boîte épique et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, une boîte rare et 4% du cash price chacun.\n* Pour les 9 à 16ème, une boîte rare et 2% du cash price chacun.\n* Pour les 17 à 32ème, 1% du cash price chacun.\n* Pour les 33 à 48ème, 0,75% du cash price chacun.\n* Pour les 49 à 64ème, 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les personnes atteignant les paliers de 500, 750, 1000, 1200, 1300 et 1400 points à la fin des qualifications!\n\nBon tournois à tous !"
+			},
+			"end": {
+				"title": "Ende des Inter-Dojo-Turniers!",
+				"excerpt": "Das Inter-Dojo-Turnier ist vorbei! Glückwunsch an unsere großen Champions!",
+				"content": "## Ende des Inter-Dojo-Turniers\n\n**D**as Inter-Dojo-Turnier ist nun vorbei!\n\n**G**lückwunsch an {winner} zur Zen-Medaille und zu wunderbaren Belohnungen! Glückwunsch auch an {runnerUp} für den tapferen Widerstand: Es war ein wunderschöner Kampf!\n\n**I**n deinem Dojo kannst du dir das Finale und das ganze Turnier immer wieder ansehen, um die Techniken der anderen Spieler zu studieren. So führst vielleicht auch du dein Team eines Tages an die Spitze der Rangliste und gewinnst die angesehene Zen-Medaille!\n\n**D**anke an alle fürs Mitmachen! Die Belohnungen wurden verteilt. Bis zum nächsten Turnier!"
 			},
 			"poison": {
 				"enabled": "Le poison est activé",
@@ -1014,12 +1045,38 @@
 					"content": "La grande chasse aux Piglous est officiellement terminée !\n\nGrâce à vos efforts conjoints, la menace des Piglous a été repoussée (du moins pour l'instant...). Les récompenses individuelles et de clan ont été distribuées automatiquement et ajoutées dans vos inventaires. Vous devriez avoir reçu une notification détaillant vos gains lors de votre connexion.\n\n### :conts1: Top 3 Joueurs\n{topPlayers}\n\n### :cup1: Top 3 Clans\n{topClans}\n\nFélicitations à tous les participants, et merci pour votre incroyable engouement !\n\nÀ très bientôt pour de prochaines aventures !"
 				}
 			},
+			"easter": {
+				"start": {
+					"title": "Frohe Ostern!",
+					"excerpt": "Madame Urma ist zurück in Dinoville!",
+					"content": "ZUM OSTERFEST:\n\nPROBIERT EIN EI VON MADAME URMA!\n\nDer König hat ihr erneut erlaubt, ihren Eiervorrat das ganze Wochenende und sogar bis Montag um Mitternacht in den Straßen von Dinoville zu verkaufen. Darin findet ihr bestimmt eine Überraschung!\n\nFrohe Ostern an alle Dinozmeister, lasst die Schokolade auf eurem Weg erzittern!"
+				}
+			},
+			"birthday": {
+				"start": {
+					"title": "Alles Gute zum Geburtstag, DinoRPG!",
+					"excerpt": "Loggt euch vom 1. bis 11. Juli täglich ein, um ein Geburtstagsticket zu erhalten, und versucht euer Glück im Predigerhafen!",
+					"content": "Am **4. Juli** feiert DinoRPG Geburtstag! \n\nZu diesem Anlass wartet eine Überraschung auf alle Züchter von Dinoland!\n\n## Jeden Tag ein Geschenk!\n\nVom **1. bis 7. Juli** erhaltet ihr an jedem Tag, an dem ihr euch einloggt, **1 Geburtstagsticket** direkt in euer Inventar.\n\n## Auf zum Predigerhafen!\n\nNutzt eure Tickets für ein **besonderes Geburtstags-Rubbelfeld** und gewinnt zahlreiche Schätze sowie exklusive Belohnungen!\n\nMit jedem Ticket könnt ihr **3 Felder freirubbeln**.\n\nVergesst nicht, euch täglich einzuloggen, um eure Chancen zu erhöhen!\n\nDas ganze Team von DinoRPG Remastered dankt euch, dass ihr dieses Abenteuer am Leben haltet. Alles Gute zum Geburtstag, DinoRPG!"
+				}
+			},
 			"bastille_day": {
 				"start": {
 					"title": "Schönen Nationalfeiertag!",
 					"excerpt": "Vom 14. bis 28. Juli erstrahlt Dinoville im Glanz! Loggt euch täglich ein, um Magische Knallkörper zu erhalten und die Schätze des Feuerwerks freizulegen!",
 					"content": "Anlässlich des **Nationalfeiertags** erstrahlt Dinoville in tausend Lichtern!\n\nVom **14. bis 28. Juli** lädt der König von Dinoland alle Dinoz-Meister ein, an den großen Feuerwerksfeierlichkeiten teilzunehmen!\n\n## Jeden Tag Magische Knallkörper!\n\n* **Erster Tag beim Einloggen:** Erhaltet ein Startpaket von **6 :fire_cracker: Magischen Knallkörpern**!\n* **Folgende Tage:** Loggt euch täglich ein, um **2 weitere :fire_cracker: Magische Knallkörper** zu erhalten.\n\n## Auf nach Dinoville zum Feuerwerk!\n\nReist mit euren Dinoz nach **Dinoville**, um eure Knallkörper zu zünden. Jeder gezündete magische Knallkörper ermöglicht es, unglaubliche Belohnungen zu gewinnen: seltene Dinoz-Eier, Kampfausrüstung, Elementarenergien, Gold und vieles mehr!\n\nDas Event endet am **{eventEndDate} um 23:59 Uhr**."
 				}
+			}
+		},
+		"monsterHunt": {
+			"start": {
+				"title": "Die Jagd ist eröffnet! Auf die dunklen Monster!",
+				"excerpt": "Das Portal zur dunklen Welt hat sich einen Spalt geöffnet und mächtige Monster fallen in Dinoland ein!",
+				"content": "Das Portal zur dunklen Welt hat sich einen Spalt geöffnet!\n\nOffenbar haben sich viele Dinozmeister mithilfe einer seltsamen Gestalt in diese albtraumhafte Welt geschlichen. Weil so viele hineingegangen sind, konnten mächtige Monster entkommen und fallen nun in Dinoland ein!\n\nMacht euch bereit für den Angriff der furchterregenden dunklen Monster auf Dinoland! Manchmal lassen diese Monster einen Gegenstand fallen, der dem Dinozmeister Punkte einbringt. Sammelt diese Gegenstände, um in der Rangliste der Monsterjagd aufzusteigen.\n\n## Belohnungen der Rangliste\n\n* **1. Platz**: 1 Mahamuti-Ei + 1 Toufufu-Ei + die Auszeichnung Ultimativer Jäger\n* **2. bis 5. Platz**: 1 Toufufu-Ei\n* **6. bis 10. Platz**: 1 Kabuki-Ei\n* **11. bis 20. Platz**: 5 Taque-Tickets\n* **21. bis 50. Platz**: 50 Schatzbriefe\n* **51. bis 100. Platz**: 25 Schatzbriefe\n\n## Persönliche Belohnungen\n\nDer König belohnt euch außerdem jedes Mal, wenn ihr eine Stufe erreicht:\n\n* **500 Punkte**: 5 Irma-Tränke\n* **1000 Punkte**: 2 Warme Brote\n* **1500 Punkte**: 2 Warme Brote + 3 Engelstränke + 10 Irma-Tränke\n* **2000 Punkte**: 1 Set Nimbao-Gegenstände\n* **3000 Punkte**: 1 Taque-Ticket + 1 Weihnachtsticket\n* **4000 Punkte**: 200 Dämonentickets\n* **5000 Punkte**: 1 Napodino\n\nDie Jagd endet am **{endDate}**.\n\n[Rangliste der Monsterjagd ansehen]({rankingUrl})"
+			},
+			"end": {
+				"title": "Die Monsterjagd ist vorbei!",
+				"excerpt": "Die dunklen Monster wurden zurückgeschlagen! Entdeckt die drei besten Jäger dieser Ausgabe.",
+				"content": "Die Monsterjagd ist offiziell beendet!\n\nDank des Einsatzes der Dinozmeister wurde der Angriff der dunklen Monster zurückgeschlagen. Die Endbelohnungen der Rangliste wurden an die betreffenden Spieler verteilt.\n\n### Top 3 der Jäger\n\n**Platz — Meister — Punkte — Gegenstände**\n\n{topPlayers}\n\nGlückwunsch an alle Teilnehmer und danke, dass ihr Dinoland verteidigt habt!\n\n[Vollständige Rangliste ansehen]({rankingUrl})"
 			}
 		}
 	},
@@ -1480,6 +1537,24 @@
 		"errorFetchingRankings": "Beim Abrufen der Rangliste ist ein Fehler aufgetreten.",
 		"maxDinozSelected": "Du hast bereits die Höchstanzahl an Dinoz ausgewählt.",
 		"noDinozSelected": "Keine Dinoz ausgewählt.",
+		"notEnoughDinozSelected": "Du musst mindestens {min} Dinoz auswählen (ausgewählt: {count}).",
+		"dojo": {
+			"tournament": {
+				"qualificationOver": "Die Qualifikation für das Inter-Dojo-Turnier ist beendet.",
+				"wrongNumberOfDinoz": "Dein Team muss aus genau {expected} Dinoz bestehen (ausgewählt: {count}).",
+				"dojoNotFound": "Du brauchst ein Dojo, um ein Team für das Turnier anzumelden.",
+				"teamAlreadyRegistered": "Du hast für dieses Turnier bereits ein Team angemeldet.",
+				"dinozNotFound": "Mindestens ein ausgewählter Dinoz wurde nicht gefunden, ist nicht verfügbar oder gehört dir nicht.",
+				"wrongRaceSelected": "Mindestens ein ausgewählter Dinoz gehört nicht zu den für dieses Turnier zugelassenen Rassen.",
+				"dinozTooHighLevel": "Alle Dinoz deines Teams dürfen höchstens Stufe {maxLevel} haben.",
+				"notEnoughDiversity": "Dein Team muss aus mindestens {required} verschiedenen Rassen bestehen (derzeit {count}).",
+				"noTeamToDelete": "Du hast kein angemeldetes Team, das gelöscht werden könnte."
+			},
+			"challenge": {
+				"noActiveSeries": "Es läuft gerade keine Serie.",
+				"noSeriesLeft": "Du hast keine Serien mehr übrig."
+			}
+		},
 		"basicError": "Ein Fehler ist aufgetreten",
 		"special": {
 			"box_common": "Die gewöhnliche Box enthielt {qty} {value}!",
@@ -1589,6 +1664,25 @@
 		"caushUnionStopped": "Dein Dinoz hat die Formation verlassen.",
 		"caushDoorEntered": "Dein Dinoz hat die Tür geöffnet... welche Geheimnisse verbergen sich dahinter?",
 		"clan": {
+			"create": {
+				"alreadyInClan": "Du gehörst bereits einem Clan an.",
+				"hasPendingJoinRequest": "Du hast bereits eine offene Beitrittsanfrage. Du musst sie zurückziehen, bevor du einen Clan gründen kannst.",
+				"notEnoughPoints": "Du brauchst mindestens {required} Punkte in der Rangliste, um einen Clan zu gründen (derzeit hast du {current}).",
+				"notEnoughMoney": "Du brauchst mindestens {required} :gold:, um einen Clan zu gründen (derzeit hast du {current}).",
+				"nameTaken": "Der Clanname „{name}“ ist bereits vergeben.",
+				"nameRequired": "Gib einen Namen für deinen Clan ein.",
+				"nameTooShort": "Der Clanname muss mindestens {min} Zeichen lang sein.",
+				"nameTooLong": "Der Clanname darf höchstens {max} Zeichen lang sein.",
+				"nameInvalidCharacters": "Der Clanname darf nur Buchstaben, Zahlen, Leerzeichen, Bindestriche und Unterstriche enthalten.",
+				"descriptionTooLong": "Die Clanbeschreibung darf höchstens {max} Zeichen lang sein.",
+				"success": "Der Clan „{name}“ wurde erfolgreich gegründet!"
+			},
+			"join": {
+				"alreadyInClan": "Du gehörst bereits einem Clan an.",
+				"hasPendingRequest": "Du hast bereits eine offene Beitrittsanfrage bei einem Clan.",
+				"clanIsFull": "Dieser Clan hat die maximale Mitgliederzahl erreicht.",
+				"requestNotFound": "Diese Beitrittsanfrage existiert nicht mehr."
+			},
 			"homeImage": {
 				"invalid": "Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPG-, WEBP- oder GIF-Datei.",
 				"tooLarge": "Das Bild ist zu groß (höchstens 1 MB)."
@@ -1635,12 +1729,19 @@
 		"serverTime": "Server-Zeit"
 	},
 	"ranking": {
+		"event": {
+			"edition": "Ausgabe",
+			"archiveDisclaimer": "Die Ranglisten früherer Ausgaben bleiben erhalten.",
+			"viewEdition": "Rangliste der Ausgabe {edition} ansehen",
+			"archiveOnly": "Derzeit läuft kein Event mit Rangliste. Du siehst das Archiv früherer Ausgaben."
+		},
 		"tabs": {
 			"players": "Joueurs",
 			"average": "Moyenne",
 			"event": "Événement - Noël",
 			"eventPlayers": "Événement de Noël - Joueurs",
-			"eventClans": "Événement de Noël - Clans"
+			"eventClans": "Événement de Noël - Clans",
+			"monsterHunt": "Monsterjagd"
 		},
 		"th": {
 			"pos": "Platz",
@@ -1664,6 +1765,19 @@
 		"placeholder": {
 			"searchUser": "Rechercher un joueur",
 			"searchClan": "Klansuche"
+		},
+		"monsterHunt": {
+			"edition": "Ausgabe:",
+			"objects": "Gegenstände",
+			"lootDetails": "Gefundene Gegenstände",
+			"lootPoints": "{points} Punkte erhalten",
+			"noLoot": "Keine Gegenstände gefunden",
+			"archive": "Diese Ausgabe der Monsterjagd ist beendet. Du siehst ihre archivierte Rangliste.",
+			"period": "Vom {start} bis {end}",
+			"myRank": "Dein Platz:",
+			"myRankValue": "{position}. — {points} Punkte — {objects} Gegenstände",
+			"empty": "An dieser Jagd hat noch kein Dinozmeister teilgenommen.",
+			"noEdition": "Keine Ausgabe der Monsterjagd verfügbar."
 		}
 	},
 	"accountPage": {
@@ -2155,6 +2269,7 @@
 			"Contamination": "Contamination",
 			"WormCall": "Appel",
 			"Invisibility": "Unsichtbarkeit",
+			"Yakuzi": "Yakuzi!!!",
 			"MouktizSummon": "Minimouk-Beschwörung",
 			"Faster": "Schneller",
 			"Boom": "Bumm",
@@ -2651,6 +2766,7 @@
 			"battering_ram": "Rammbock",
 			"ember": "Braise",
 			"scale": "Balance",
+			"scale_discharged": "Balance",
 			"beer": "Bière",
 			"encyclopedia": "Encyclopédie",
 			"antichromatic": "Antichromatique",
@@ -2805,6 +2921,7 @@
 			"battering_ram": "Le Dinoz attaque deux fois le château adverse en cas de victoire.",
 			"ember": "Augmente les **assauts** de Feu de tous les combattants de 30%.",
 			"scale": "Un Dinoz est tué si votre Dinoz meurt pendant le combat.",
+			"scale_discharged": "Ein gegnerischer Dinoz stirbt, wenn dein Dinoz im Kampf stirbt.",
 			"beer": "Empêche tous les Dinoz de regagner des points de vie pendant le combat.",
 			"encyclopedia": "Augmente le gain d'expérience en fin de combat de 15%.",
 			"antichromatic": "Annule l'effet des Monochromatiques utilisés par l'adversaire.",
@@ -2911,6 +3028,7 @@
 			"fragment_g": "Du hast das siebte Fragment des dreiäugigen Medaillons gefunden. Laut dem Erzdorogon öffnet dir das wiederhergestellte Medaillon den Weg zum „Himmelstempel (?)“."
 		},
 		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
+		"scaleDischargedNotice": "//Dieser Gegenstand ist derzeit entladen. Er lädt sich um Mitternacht automatisch wieder auf.//",
 		"magicItemHomesickTooltip": "//Cet Objet Magique souffre du mal du pays. Il doit encore s'habituer à son porteur avant de pouvoir être retiré.//&&**Temps restant : {time}**"
 	},
 	"ingredients": {
@@ -3123,6 +3241,7 @@
 			"fake2": "????",
 			"gotow": "Entrer dans la Tour Sombre",
 			"rechut": "Retourner vers la surface",
+			"itlost": "Igors Verfolgung aufnehmen",
 			"sporte": "Tore von Caushemesh",
 			"gotost": "Zurück zu den Magnetsteppen",
 			"gotoca": "Caushemesh betreten",
@@ -3241,6 +3360,8 @@
 			"fake": "Une île déserte communément appelé l'île de la damnation, où quelques âmes en peine viennent s'échouer. Il fait particulièrement sombre par ici...",
 			"fake2": "Une île déserte communément appelé l'île des feu-follets, ces esprits errants sèment le désespoir et la mort. Il fait particulièrement sombre par ici...",
 			"rechut": "Grâce au morceau d'Orbe Sombre que votre Dinoz possède, vous pouvez revenir à la surface. La lumière omniprésente vous aveugle quelques minutes, il vaut mieux ne pas rester trop longtemps dans le Monde Sombre.",
+			"itlost": "Dank der Yakuzi-Aura kannst du zu den Korallenminen zurückkehren. Schnell! Diesmal musst du die Toteminsel erreichen!",
+			"itotem": "Auf der Toteminsel lebt eine Gruppe von Kabukis, die während der Großen Katastrophe wie durch ein Wunder von einem seltsamen Mann gerettet wurden. Ihr Wohltäter errichtete danach in der Mitte der Insel ein riesiges Totem, das allen den Zutritt verwehrt, die keine Kabuki-Aura besitzen...",
 			"cporte": "Endlich das Gesicht von Caushemesh, dieser so geheimnisvollen Nation. Kaum zu glauben, dass dies einst der mächtigste Staat Dinolands war. Caushemesh gleicht nun einem gesprengten Krater, getränkt in Äther – der unendlichen Energiequelle, die zur Katastrophe führte und dieser Welt ihr heutiges Gesicht gab.",
 			"cacrop": "Eine Stadt thront über einer riesigen, mit Äther gefüllten Grube. Die Akropolis ist verlassen, alle Häuser sind verrammelt, doch hinter den verschlossenen Mauern dringen verdächtige Geräusche hervor – ein Zeichen, dass hier noch jemand wohnt.",
 			"cgrav": "Einst wurde in einer Fabrik auf dieser Insel geforscht. Ein kleiner Unfall hat die Oberfläche des Eilands zerschmettert; da der Schwerkraftkondensator außer Kontrolle ist, hat sich ein Kern gebildet, der eine neue künstliche Schwerkraft erzeugt. Rund wie ein kleiner Planet treibt die Insel mit den Ätherströmen und braucht eine Stunde, um alle möglichen Ziele abzufahren.",
@@ -4068,6 +4189,21 @@
 			"gropi": "Gropignon",
 			"mimic": "Mimic",
 			"earth2": "Elémental jambes",
+			"marca2": "Marcanglier",
+			"megou2": "Mégapignon Sombre",
+			"megaw2": "Mega-loup",
+			"pirao3": "Pirhan-os",
+			"garou2": "Garouzore",
+			"amanp3": "Amenpenne",
+			"mimic3": "Mimic",
+			"yakuzi": "Yakuzi",
+			"???": "???",
+			"Ninjutsu": "Ninjutsu",
+			"Kage": "Kage",
+			"igor": "Prof. Igor",
+			"Barbara": "Barbara",
+			"Choupette": "Choupette",
+			"Poupoule": "Poupoule",
 			"ksudbs": "Süd-Korgon",
 			"doro": "Dorogon",
 			"groms": "Gromster",
@@ -4170,6 +4306,9 @@
 		},
 		"event": {
 			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
+		},
+		"monsterHunt": {
+			"points": "+{points} Jagdpunkte"
 		},
 		"vs": "VS"
 	},
@@ -4348,6 +4487,10 @@
 	"npc": {
 		"clinic": {
 			"name": "Anna Tomie",
+			"nurseName": "Krankenschwester",
+			"sellerName": "Weinhändler",
+			"eugeneName": "Professor Eugen",
+			"michelName": "Guide Michel",
 			"dialog": {
 				"services": {
 					"liste": "Hast du noch Zeit? Ich hätte einige Aufträge, damit die Klinik gut läuft.",
@@ -4360,6 +4503,59 @@
 					"ope": "Eine Schönheitsoperation verändert das Gesicht deines Dinoz dauerhaft. Sie dauert eine Stunde und ist pro Dinoz nur alle 30 Tage möglich. Seltene Merkmale können verloren gehen. Möchtest du fortfahren?",
 					"oui": "Dein Dinoz ist beim Chirurgen. Komm in einer Stunde wieder und sieh sein neues Gesicht!",
 					"non": "Dein Dinoz ist erleichtert. Du behältst lieber sein vertrautes Aussehen."
+				},
+				"intro": {
+					"begin": "Als du durch die Straßen von Dinoville gehst, bemerkst du jemanden, der dich zu sich winkt...",
+					"salut": "Guten Tag, Dinozmeister. Ich heiße Anna Tomie, bin gerade erst in der Stadt angekommen und könnte deine Hilfe gebrauchen.",
+					"aide": "Nun, stell dir vor, ich lasse mich in Dinoville nieder, um hier meinen Beruf auszuüben. Ich möchte eine Klinik bauen... Die Erlaubnis des Königs habe ich, aber ich finde keinen Platz dafür.",
+					"info": "Ich komme aus einer Gegend weiter im Norden. Anna Tomie ist nicht mein richtiger Name, ich wollte etwas mit mehr Lokalkolorit... Aber hast du mir überhaupt zugehört?",
+					"blabla": "Wenn du so gut wärst, durch Dinoville zu ziehen und die Bewohner zu fragen, wo es ein abgelegenes Plätzchen für dieses Gebäude gibt, wärst du ein Schatz.",
+					"end": "Anna Tomie ist schon weitergegangen, um mit jemand anderem zu sprechen. Wenn du sie beeindrucken willst, beeil dich!",
+					"quit": "Ich sehe, du bist nicht die Person, die ich suche... Schade."
+				},
+				"eugene": {
+					"avis": "Ach? Hat diese Krankenschwester dich auch um den Finger gewickelt? Ich weigere mich, eine so laute Nachbarin zu haben: Wir brauchen Ruhe für unsere Forschung.",
+					"non": "Spar dir die Mühe, in Dinoville gibt es schon zu viele Gebäude. Such woanders.",
+					"end": "Du gehst ein wenig enttäuscht davon. Wer könnte dir mehr sagen?"
+				},
+				"michel": {
+					"avis": "Eine Klinik? Gute Idee! Für ein Gebäude dieser Größe brauchst du einen etwas abgelegenen Ort. Vielleicht wirst du im Westen der Stadt fündig? Sieh dich dort mal um.",
+					"super": "Zufrieden machst du dich auf den Weg zum Dinoplaza."
+				},
+				"sommelier": {
+					"begin": "Guten Tag, Freund der guten Dinge! Lass mich dich durch unsere besten Weine führen. Der Château Moulinsart 128 ist köstlich, der Pet-Sec l'Oignon 142 wird langsam rar...",
+					"ou": "Eine Klinik? Was geht mich das an? Ich glaube nicht, dass Patienten Wein trinken.",
+					"oue": "Ach ja? Und wer sagt mir, dass diese Krankenschwester genug von Wein versteht, um ihn zu verkaufen?",
+					"truc": "Na ja, ich könnte einen Teil der Weinberge von Dinoville opfern... Das wäre kein großer Verlust. Ähm, ich habe nichts gesagt!",
+					"end": "Der Weinhändler ist bereit, einen Teil seiner Weinberge für den Bau der Klinik abzugeben.",
+					"quit": "Ich habe mich in dir getäuscht. Wir haben nicht dieselben Werte! Verschwinde!"
+				},
+				"return": {
+					"begin": "Ah, endlich Neuigkeiten von meinem Champion!",
+					"suite": "Das freut mich sehr! Sag mir schnell, wo dieser wunderbare Ort ist.",
+					"vin": "Der Weinhändler? Wie nett von ihm! Sehen wir uns das Grundstück an. Ich werde mich gebührend bei ihm bedanken.",
+					"end": "Anna Tomie ist schon losgegangen, ohne auf dich zu warten."
+				},
+				"site": {
+					"begin": "Das ist ein geeigneter Ort für die Klinik, aber jetzt müssen wir Arbeitskräfte finden...",
+					"cool": "Ich bin doch nur eine schwache Krankenschwester. Wolltest du mich alles mit meinen kleinen Händen bauen lassen?",
+					"snif": "Bitte deine Freunde um Hilfe. So stark, wie du bist, gehörst du bestimmt zu einem Clan!",
+					"dinoz": "Je mehr ihr seid, desto schneller geht es. Am besten wäre es, so viele Dinozmeister wie möglich zusammenzubringen.",
+					"voir": "Danke! Ich wusste, dass ich auf jemanden mit so großem Herzen zählen kann!",
+					"merci": "Du musst mit deinem Clan so viele Dinoz wie möglich zusammenbringen, um die Klinik zu bauen."
+				},
+				"finished": {
+					"begin": "Wie bitte? Du bist schon fertig? Zeig her!",
+					"ok": "Du zeigst Anna das Ergebnis all der Arbeitsstunden. Euer Teamgeist hat alle Schwierigkeiten überwunden!"
+				},
+				"opening": {
+					"begin": "Bravo! Du und deine Freunde habt eine prächtige Klinik gebaut! Na ja, ich habe schon Besseres gesehen, aber es wird schon gehen...",
+					"ok": "Na komm, niemand soll sagen, ich sei undankbar. Besuch mich ab und zu, dann biete ich dir meine Dienste kostenlos an!",
+					"merci": "Eigentlich bin ich schon verheiratet, tut mir leid, mein Großer..."
+				},
+				"lost": {
+					"begin": "Dinozmeister, wolltest du uns nicht helfen, die Klinik zu bauen? Dein neuer Clan hat keinen Zugang zu ihren Diensten: Bau sie mit ihm noch einmal auf.",
+					"end": "Los, los, an die Arbeit!"
 				}
 			},
 			"choice": {
@@ -4371,6 +4567,54 @@
 					"ope": "Ich möchte meinen Dinoz operieren lassen.",
 					"oui": "Ja, ich bestätige die unumkehrbare Operation!",
 					"non": "Nein, ich mag sein jetziges Aussehen."
+				},
+				"intro": {
+					"salut": "Guten Tag, Fräulein... (Wow)!",
+					"aide": "Natürlich, was kann ich für Sie tun?",
+					"beat": "Sie weiter verzückt anstarren...",
+					"blabla": "Das ist wirklich ein Problem, aber es ist für einen guten Zweck.",
+					"info": "Sie sind nicht von hier, oder irre ich mich?",
+					"bref": "Verzeihen Sie die Unterbrechung, was sagten Sie gerade?",
+					"end": "Ich renne, ich fliege, ich sause los... aber wohin eigentlich?"
+				},
+				"eugene": {
+					"avis": "Ich suche einen Platz, um eine Klinik zu bauen!",
+					"non": "Wie ärgerlich, dabei wäre hier doch Platz.",
+					"end": "Na gut, dann frage ich jemand anderen."
+				},
+				"michel": {
+					"avis": "Wo könnte man eine Klinik bauen?",
+					"super": "Danke, du bist mir wieder einmal eine große Hilfe!"
+				},
+				"sommelier": {
+					"ou": "Eigentlich suche ich einen Platz, um eine Klinik zu bauen.",
+					"et": "Man hat mir gesagt, Ihr Dinoville-Wein schmeckt scheußlich!",
+					"oue": "Sobald sie geheilt sind, kommen die Patienten und kaufen Wein! Die Krankenschwester kann Ihnen im Laden helfen.",
+					"truc": "Bei all diesen Dinozmeistern muss man kein Weinkenner sein...",
+					"end": "Ich habe nichts gehört!"
+				},
+				"return": {
+					"suite": "Ich habe einen idealen Platz für Ihre Klinik gefunden!",
+					"vin": "Der Weinhändler ist bereit, einen Teil seiner Weinberge zu opfern.",
+					"end": "Aber ich habe doch die ganze Arbeit gemacht!",
+					"end2": "Ja, dank ihm werden wir eine großartige Klinik bauen."
+				},
+				"site": {
+					"cool": "Ach?",
+					"snif": "Wie sollen wir das schaffen? Zu zweit ist das unmöglich!",
+					"dinoz": "Wie viele Dinoz genau?",
+					"voir": "Ich schaue mal, was ich tun kann...",
+					"merci": "Ich komme mit mehr Dinoz zurück!"
+				},
+				"finished": {
+					"ok": "Also gut, eins... zwei... drei... TADA!"
+				},
+				"opening": {
+					"ok": "Uff, uff... Dabei habe ich doch alles gegeben!",
+					"merci": "Vielen Dank, Fräulein!"
+				},
+				"lost": {
+					"end": "Aber..."
 				}
 			}
 		},
@@ -6031,6 +6275,34 @@
 					"ouf": "Retourne dans le monde sombre, et ne reviens jamais !",
 					"move": "Je...je me sens fatigué..."
 				}
+			}
+		},
+		"urma": {
+			"name": "Urma",
+			"dialog": {
+				"begin": "Sei gegrüßt, Dinozmeister.\nBestimmt hast du schon von meiner Schwester Irma gehört, aber verwechsle mich bitte nicht mit ihr!\nIch bin viel mächtiger, und das werde ich dir beweisen!",
+				"suivant": "Die Idee ist verlockend, aber zuerst muss ich meinen Eiervorrat loswerden...",
+				"irma": "Pfff, ich wusste es, die alte Ziege stiehlt mir schon wieder die Schau...\nImmer muss sie im Mittelpunkt stehen.\nSie braut nur einen einfachen Trank, ich aber habe etwas viel Interessanteres erschaffen!",
+				"popo": "Ich sage dir doch, ich bin nicht IRMA!\nWillst du wirklich nicht, dass ich dir mein Ei verkaufe?",
+				"oeuf": "Ein ganz besonderes Ei!\nIn Urmas Ei kann jeder Gegenstand aus Dinoland stecken!\nVielleicht findest du ein warmes Brot, eine Monochromatische oder sogar einen Dinoz in einer besonderen Farbe!\nNur mit Glück findest du den Gegenstand deiner Träume. Sei also vernünftig und achte auf freien Platz im Inventar, sonst ist der Gegenstand verloren!\nDieses Ei kostet dich nur 1000 Goldmünzen!",
+				"oui": "Vielen Dank, Dinozmeister. Ich hoffe, du findest in diesem Ei, was du suchst.\nKomm wieder, wann immer du willst, ich bleibe noch eine Weile hier.",
+				"oui3": "Vielen Dank, Dinozmeister. Ich hoffe, du findest in diesen Eiern, was du suchst.\nKomm wieder, wann immer du willst, ich bleibe noch eine Weile hier.",
+				"bye": "Du gehst davon, während sich die alte Urma die Hände reibt. Ob sie mit ihrem Ei Erfolg haben wird?",
+				"bof": "Du gehst davon. Die alte Urma wirkt etwas enttäuscht. Vielleicht hätte sie wie ihre Schwester Tränke verkaufen sollen?",
+				"soldOut": "Sei gegrüßt, Dinozmeister.\nEs tut mir leid, ich habe keine Eier mehr für dich: Du hast bereits den ganzen Vorrat aufgekauft, den ich dir überlassen konnte.\nIch hoffe, du hattest Glück und hast Gegenstände gefunden, die dir auf deiner Suche nützlich sind."
+			},
+			"choice": {
+				"suivant": "Was haben Sie vor? Mich in einen Dämonen-Wanwan verwandeln?",
+				"irma": "Sind Sie Irma? Sind Sie es, die die Tränke braut?",
+				"non": "Nein danke.",
+				"popo": "Können Sie mir Tränke geben?",
+				"bof": "Nein danke, Tränke sind mir lieber.",
+				"oeuf": "Ein Ei?",
+				"oui": "Ich nehme eins für 1000 Goldmünzen!",
+				"oui2": "Ich möchte ein Ei von Urma für 1000 Goldmünzen kaufen!",
+				"oui3": "Ich möchte 10 Eier von Urma für 10000 Goldmünzen kaufen!",
+				"bye": "Bis zum nächsten Mal!",
+				"soldOut": "..."
 			}
 		},
 		"dialog": {
@@ -11260,6 +11532,7 @@
 					"win": "Du hast den Blitz überlebt. Dank des Buches des Elementarmeisters verstehst du jetzt etwas besser, wie er wirkt ..."
 				},
 				"elmaTalk": "Seconde partie : il va aller tuer 3 Anguilloz du Marais pour étudier la façon dont leur peau génère de l'électricité !",
+				"killeeloz": "Anguilloz",
 				"eeloz": {
 					"name": "Etudier les Peaux d'Anguilloz",
 					"text": "Le Maître avait raison ! En observant bien les peaux d'Anguilloz, vous y trouvez des centaines de « Minilec » : ces petits insectes produisent de la Foudre naturellement ! Vos connaissances de cet élément sont désormais meilleures..."
@@ -12719,6 +12992,23 @@
 				"title": "Récompenses de Noël",
 				"content": "Félicitations pour votre participation à l'événement de Noël ! En guise de remerciement pour vos exploits face aux Piglous, vous avez reçu vos récompenses directement dans votre inventaire.\n\n{items}\n\nMerci de votre participation, le Père Joël."
 			}
+		},
+		"monsterHunt": {
+			"name": "Monsterjagd",
+			"edition": {
+				"darkWorldInvasion": {
+					"name": "Die Invasion der dunklen Welt"
+				}
+			},
+			"loot": {
+				"darkBoarTusk": "Geschwärzter Hauer",
+				"darkSpore": "Dunkle Spore",
+				"megaWolfFang": "Reißzahn des Mega-loup",
+				"pirhanosTooth": "Pirhan-os-Zahn",
+				"werezoreClaw": "Garouzore-Klaue",
+				"amenpenneFeather": "Amenpenne-Feder",
+				"cursedMimicFragment": "Verfluchter Mimic-Splitter"
+			}
 		}
 	},
 	"events": {
@@ -12812,7 +13102,8 @@
 		"sessionOutdated": "Die Sitzung hat sich während der Bewegung geändert. Bitte aktualisieren.",
 		"actionUnavailable": "Eine Aktion ist weiterhin nicht verfügbar. Überprüfe die Dinoz deiner Gruppe.",
 		"irmaUsedOne": "Du hast {count} Irma-Trank für deine Dinoz-Gruppe verwendet.",
-		"irmaUsedMany": "Du hast {count} Irma-Tränke für deine Dinoz-Gruppe verwendet."
+		"irmaUsedMany": "Du hast {count} Irma-Tränke für deine Dinoz-Gruppe verwendet.",
+		"guardianBlocks": "Ein Wächter versperrt dir den Weg."
 	},
 	"sneak": {
 		"title": "Infiltrierung",

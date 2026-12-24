@@ -156,11 +156,10 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply, _official
 					data: { life: newHp }
 				});
 			}
-			// Reset remaining for each dinoz. Las acciones de un Dino en la mina las gasta su jornada.
+			// Las acciones del día, sin quitar las que ya tenía guardadas. Las de un Dino en la mina las gasta su jornada.
 			for (const d of user.dinoz) {
 				if (d.state === DinozState.mining) continue;
-				let remaining = 3;
-				if (user.matelasseur) remaining++;
+				const remaining = Math.max(d.remaining, user.matelasseur ? 4 : 3);
 				await tx.dinoz.update({
 					where: { id: d.id },
 					data: { remaining }

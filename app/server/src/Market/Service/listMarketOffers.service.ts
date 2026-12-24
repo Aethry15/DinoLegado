@@ -72,7 +72,9 @@ export async function listMarketOffers(req: FastifyRequest, reply: FastifyReply)
 	if (query.onlyMines) {
 		where.OR = [
 			{
-				sellerId: userId
+				// Una venta ya cobrada solo queda pendiente para quien la ganó.
+				sellerId: userId,
+				sellerPaidAt: null
 			},
 			{
 				bids: {
@@ -151,7 +153,7 @@ export async function listMarketOffers(req: FastifyRequest, reply: FastifyReply)
 			}
 		})
 	]);
-	const mappedOffers = offers.map(offer => ({
+	const mappedOffers = offers.map(({ sellerPaidAt: _, ...offer }) => ({
 		...offer,
 		demyomRestricted:
 			offer.status !== OfferStatus.CLAIMED &&

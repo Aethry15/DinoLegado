@@ -176,7 +176,10 @@ export async function leaveMine(tx: Tx, userId: string, dinozId: number, now = n
 	// saltó por estar en la mina: al salir las recibe.
 	const shiftStart = new Date(mine.shiftEndsAt.getTime() - MINE_SHIFT_MS);
 	if (!isSameDay(shiftStart, now) && isSameDay(user.lastLogin, now)) {
-		await tx.dinoz.update({ where: { id: dinozId }, data: { remaining: user.matelasseur ? 4 : 3 } });
+		await tx.dinoz.update({
+			where: { id: dinozId },
+			data: { remaining: Math.max(dinoz.remaining, user.matelasseur ? 4 : 3) }
+		});
 	}
 	return readMine(tx, userId, dinozId, now);
 }
