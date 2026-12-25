@@ -49,6 +49,7 @@ import { gatherRoutes } from './Gather/Routes/gather.routes.js';
 import { inventoryRoutes } from './Inventory/Routes/inventory.routes.js';
 import { ensureJobsExist } from './jobs/ensureJobs.js';
 import { ensureSecretsExist } from './jobs/ensureSecrets.js';
+import { demonCemeteryJob } from './jobs/handlers/demonCemetery.js';
 import { devourerMidnightResetJob } from './jobs/handlers/devourerMidnightReset.js';
 import { checkEventNews } from './jobs/handlers/eventNews.js';
 import { expireDueMarketOffersJob } from './jobs/handlers/expireMarketOffers.js';
@@ -80,6 +81,7 @@ import { rankingRoutes } from './Ranking/Routes/ranking.routes.js';
 import { reportRoutes } from './Report/Routes/report.routes.js';
 import { roadmapRoutes } from './Roadmap/Routes/roadmap.routes.js';
 import { shopRoutes } from './Shop/Routes/shop.routes.js';
+import { DEMON_CEMETERY_JOB_KEY } from './Shop/Service/demonCemetery.service.js';
 import { sneakRoutes } from './Sneak/Routes/sneak.routes.js';
 import type { StaffQaPolicy } from './Staff/access.js';
 import { staffQaRoutes } from './Staff/routes.js';
@@ -518,6 +520,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 				},
 				[MARKET_EXPIRATION_JOB_KEY]: () => expireDueMarketOffersJob(server.log),
 				[GAME_LOG_MAINTENANCE_JOB_KEY]: () => gameLogMaintenanceJob(server.log),
+				[DEMON_CEMETERY_JOB_KEY]: () => demonCemeteryJob(server.log),
 				[BANK_EXCHANGE_RATE_JOB_KEY]: () => refreshBankExchangeRateJob(),
 				'reset-dojo-challenge': () => resetDojoChallenge(),
 				...(clanChampionshipEnabled && {

@@ -11,7 +11,6 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { type DemonShopProfile, type Dinoz, DinozState, GameLogType, type Prisma } from '../../../../prisma/index.js';
 import { assertNotInClanBattle } from '../../Clan/Service/clanBattle.service.js';
-import gameConfig from '../../config/game.config.js';
 import { addMultipleUnlockableSkills } from '../../Dinoz/Controller/addMultipleSkill.controller.js';
 import { assertNoDemyomCurseTx } from '../../Dinoz/demyomCurseRestriction.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
@@ -20,6 +19,12 @@ import { discoverUserSkillsTx } from '../../Skill/Controller/discoveredUserSkill
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { generateDinozDisplay } from '../../utils/dinoz/displayDinoz.js';
 import { assertDinozShopCapacity, registerPurchasedDinoz } from '../Controller/registerPurchasedDinoz.js';
+import {
+	canRecoverDemonSacrifice,
+	demonDeletionDate,
+	isDemonShopEnabled,
+	nextDemonSacrificeDate
+} from './demonCemetery.service.js';
 import { demonSacrificePrices } from './demonSacrificePrices.js';
 import { createDemonStartingProfile } from './demonStartingProfile.js';
 
@@ -66,10 +71,6 @@ function formatTradeDinoz(
 		},
 		skillIds: dinoz.skills.map(skill => skill.skillId)
 	};
-}
-
-function isDemonShopEnabled(): boolean {
-	return gameConfig.world.activeFeatures.includes('katatombs') && gameConfig.world.activeFeatures.includes('demonShop');
 }
 
 export function canAccessDemonShop(
@@ -133,13 +134,24 @@ async function spendTickets(tx: Prisma.TransactionClient, userId: string, amount
 	if (debit.count !== 1) throw new ExpectedError('demonShop.insufficientTickets');
 }
 
+// Read from its own table and not through the Dinoz: Prisma returns the dates of a nested row
+// shifted when the database session is not in UTC.
+function findLastTrade(tx: Prisma.TransactionClient, dinozId: number) {
+	return tx.demonShopSacrifice.findUnique({ where: { dinozId }, select: { version: true, changedAt: true } });
+}
+
 async function listSacrificed(tx: Prisma.TransactionClient, userId: string): Promise<DemonShopTrade[]> {
 	const sales = await tx.demonShopSacrifice.findMany({
 		where: { dinoz: { userId, state: DinozState.sacrificed } },
-		select: { price: true, version: true, dinoz: { select: tradeDinozSelect } },
+		select: { price: true, version: true, changedAt: true, dinoz: { select: tradeDinozSelect } },
 		orderBy: { dinozId: 'asc' }
 	});
-	return sales.map(({ price, version, dinoz }) => formatTradeDinoz(dinoz, price, version));
+	return sales
+		.filter(sale => canRecoverDemonSacrifice(sale))
+		.map(({ dinoz, ...sale }) => ({
+			...formatTradeDinoz(dinoz, sale.price, sale.version),
+			deletedAt: demonDeletionDate(sale).toISOString()
+		}));
 }
 
 export async function getSacrificedDinoz(userId: string): Promise<DemonShopRecovery> {
@@ -213,14 +225,22 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 		const invokedDinoz = new Map(dinoz.map(row => [row.id, row]));
 		const target = await tx.dinoz.findFirstOrThrow({
 			where: { id: dinozId, userId },
-			select: { ...tradeDinozSelect, demonSacrifice: { select: { version: true } } }
+			select: tradeDinozSelect
 		});
+		const lastTrade = await findLastTrade(tx, dinozId);
 		const price = demonSacrificePrices[target.level];
+		const sacrificeAt = nextDemonSacrificeDate(lastTrade)?.toISOString();
 		return {
 			day: label,
 			tickets: await countTickets(tx, userId),
 			sacrificed: await listSacrificed(tx, userId),
-			sacrifice: price === undefined ? null : formatTradeDinoz(target, price, target.demonSacrifice?.version ?? 0),
+			sacrifice:
+				price === undefined
+					? null
+					: {
+							...formatTradeDinoz(target, price, lastTrade?.version ?? 0),
+							...(sacrificeAt && { sacrificeAt })
+						},
 			offers: offers.flatMap(({ id, raceId, display, price, invokedDinozId }) => {
 				const definition = profilesByRaceId.get(raceId);
 				if (!definition) return [];
@@ -263,12 +283,15 @@ export async function sacrificeDinoz(userId: string, dinozId: number, quote: { v
 				followers: { select: { id: true }, take: 1 },
 				items: { select: { id: true }, take: 1 },
 				concentration: { select: { dinozId: true } },
-				DojoTeam: { where: { fighted: false }, select: { id: true }, take: 1 },
-				demonSacrifice: { select: { version: true } }
+				DojoTeam: { where: { fighted: false }, select: { id: true }, take: 1 }
 			}
 		});
-		if ((dinoz.demonSacrifice?.version ?? 0) !== quote.version) {
+		const lastTrade = await findLastTrade(tx, dinozId);
+		if ((lastTrade?.version ?? 0) !== quote.version) {
 			throw new ExpectedError('demonShop.tradeChanged', { statusCode: 409 });
+		}
+		if (nextDemonSacrificeDate(lastTrade)) {
+			throw new ExpectedError('demonShop.sacrificeWait', { statusCode: 409 });
 		}
 		if (
 			dinoz.leaderId ||
@@ -310,12 +333,13 @@ export async function sacrificeDinoz(userId: string, dinozId: number, quote: { v
 		});
 		if (credit.count !== 1) throw new ExpectedError('demonShop.ticketCapacity');
 
+		const now = new Date();
 		await tx.demonShopSacrifice.upsert({
 			where: { dinozId },
-			create: { dinozId, price, version: 1 },
-			update: { price, version: { increment: 1 } }
+			create: { dinozId, price, version: 1, changedAt: now },
+			update: { price, version: { increment: 1 }, changedAt: now }
 		});
-		if (!dinoz.demonSacrifice) {
+		if (!lastTrade) {
 			const { date } = await currentUtcDay(tx);
 			const offers = await currentOffers(tx, userId, date);
 			// Keep previous generations as purchase receipts, even for sold slots.
@@ -339,14 +363,23 @@ export async function recoverSacrificedDinoz(
 		await assertScroll(tx, userId);
 		const sale = await tx.demonShopSacrifice.findFirst({
 			where: { dinozId, dinoz: { userId, state: DinozState.sacrificed } },
-			select: { price: true, version: true }
+			select: { price: true, version: true, changedAt: true }
 		});
-		if (!sale || sale.version !== quote.version || sale.price !== quote.price || sale.version % 2 === 0) {
+		if (
+			!sale ||
+			sale.version !== quote.version ||
+			sale.price !== quote.price ||
+			sale.version % 2 === 0 ||
+			!canRecoverDemonSacrifice(sale)
+		) {
 			throw new ExpectedError('demonShop.tradeChanged', { statusCode: 409 });
 		}
 		await assertDinozShopCapacity(tx, userId);
 		await spendTickets(tx, userId, sale.price);
-		await tx.demonShopSacrifice.update({ where: { dinozId }, data: { version: { increment: 1 } } });
+		await tx.demonShopSacrifice.update({
+			where: { dinozId },
+			data: { version: { increment: 1 }, changedAt: new Date() }
+		});
 		const changed = await tx.dinoz.updateMany({
 			where: { id: dinozId, userId, state: DinozState.sacrificed },
 			data: { state: null, stateTimer: null }

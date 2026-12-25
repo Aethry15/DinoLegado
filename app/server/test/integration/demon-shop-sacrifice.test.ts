@@ -111,7 +111,9 @@ describe('Demon shop sacrifices', () => {
 		expect(after.statusCode).toBe(200);
 		const refreshed = after.json<DemonShopInventory>();
 		expect(refreshed.offers).toHaveLength(6);
-		expect(refreshed.offers.every(offer => !offer.invoked && !before.offers.some(old => old.id === offer.id))).toBe(true);
+		expect(refreshed.offers.every(offer => !offer.invoked && !before.offers.some(old => old.id === offer.id))).toBe(
+			true
+		);
 		const retry = await server.inject({
 			method: 'POST',
 			url: '/api/shop/demon/' + anchor.id + '/buy/' + purchased.id,
@@ -130,6 +132,11 @@ describe('Demon shop sacrifices', () => {
 		expect(await rank()).toMatchObject({ points: 11, dinozCount: 2 });
 		expect(await prisma.ranking.findUnique({ where: { userId: player.user.id } })).toMatchObject({ average: 6 });
 		expect((await player.action('sacrifice', quote(0))).statusCode).toBe(409);
+		expect((await player.action('sacrifice', quote(2))).json()).toMatchObject({ code: 'demonShop.sacrificeWait' });
+		await prisma.demonShopSacrifice.update({
+			where: { dinozId: player.dinoz.id },
+			data: { changedAt: new Date(Date.now() - 48 * 60 * 60 * 1000) }
+		});
 		expect((await player.action('sacrifice', quote(2))).statusCode).toBe(200);
 		expect(await rank()).toMatchObject({ points: 1, dinozCount: 1 });
 		expect((await player.action('recover', quote(1))).statusCode).toBe(409);

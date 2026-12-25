@@ -1379,6 +1379,8 @@ model DemonShopSacrifice {
   version Int
   withheldRankingPoints Int?
   withheldRankingDinoz Int?
+  // When it was last sacrificed (odd version) or recovered (even version).
+  changedAt DateTime @default(now()) @db.Timestamptz(3)
   dinoz Dinoz @relation(fields: [dinozId], references: [id], onDelete: Cascade)
 }
 

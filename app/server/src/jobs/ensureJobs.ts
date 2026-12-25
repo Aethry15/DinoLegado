@@ -12,6 +12,7 @@ import {
 	MonsterHuntManager
 } from '../MonsterHunt/Controller/monsterHuntManager.controller.js';
 import { prisma } from '../prisma.js';
+import { DEMON_CEMETERY_JOB_INTERVAL_MS, DEMON_CEMETERY_JOB_KEY } from '../Shop/Service/demonCemetery.service.js';
 import {
 	TOURNAMENT_FINALS_R0_JOB_KEY,
 	TOURNAMENT_FINALS_R1_JOB_KEY,
@@ -173,6 +174,21 @@ export async function ensureJobsExist(clanChampionshipEnabled = false) {
 			lockTimeoutS: 300,
 			enabled: true
 		}
+	});
+	// Demon shop cemetery
+	await prisma.jobDefinition.upsert({
+		where: { key: DEMON_CEMETERY_JOB_KEY },
+		create: {
+			key: DEMON_CEMETERY_JOB_KEY,
+			name: 'Delete the Dinoz sacrificed more than 30 days ago',
+			type: 'INTERVAL',
+			timezone: 'UTC',
+			intervalMs: DEMON_CEMETERY_JOB_INTERVAL_MS,
+			nextRunAt: new Date(Date.now() + DEMON_CEMETERY_JOB_INTERVAL_MS),
+			lockTimeoutS: 300,
+			enabled: true
+		},
+		update: {}
 	});
 	//TID
 	await prisma.jobDefinition.upsert({

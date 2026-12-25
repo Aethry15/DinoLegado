@@ -36,6 +36,9 @@
 				<ul v-else class="offers">
 					<li v-for="dino in inventory.sacrificed" :key="dino.id">
 						<DemonShopDinoCard v-model:expanded-key="expandedCard" :dino="dino" :detail-key="'recover-' + dino.id">
+							<template v-if="dino.deletedAt" #note>
+								{{ $t('demonShop.deletedIn', { time: timeLeft(dino.deletedAt) }) }}
+							</template>
 							<template #actions>
 								<span class="price">
 									<img :src="ticketIcon" alt="" width="18" height="18" />
@@ -54,13 +57,21 @@
 				</ul>
 			</div>
 			<div v-else>
-				<DemonShopDinoCard v-if="inventory.sacrifice" v-model:expanded-key="expandedCard" :dino="inventory.sacrifice" detail-key="sell">
+				<DemonShopDinoCard
+					v-if="inventory.sacrifice"
+					v-model:expanded-key="expandedCard"
+					:dino="inventory.sacrifice"
+					detail-key="sell"
+				>
+					<template v-if="mustWait" #note>
+						{{ $t('demonShop.sacrificeIn', { time: timeLeft(inventory.sacrifice.sacrificeAt) }) }}
+					</template>
 					<template #actions>
 						<span class="price">
 							<img :src="ticketIcon" alt="" width="18" height="18" />
 							{{ $t('demonShop.tickets', { count: $n(inventory.sacrifice.price) }) }}
 						</span>
-						<DZButton size="small" :disabled="busy" @click="previewTrade(inventory.sacrifice, false)">
+						<DZButton size="small" :disabled="busy || mustWait" @click="previewTrade(inventory.sacrifice, false)">
 							{{ $t('demonShop.sacrifice') }}
 						</DZButton>
 					</template>
@@ -95,13 +106,17 @@
 					{{
 						$t(pendingTrade.recovering ? 'demonShop.confirmRecover' : 'demonShop.confirmSacrifice', {
 							name: pendingTrade.dino.name,
-							count: $n(pendingTrade.dino.price)
+							count: $n(pendingTrade.dino.price),
+							days: DEMON_CEMETERY_DAYS,
+							hours: DEMON_SACRIFICE_WAIT_HOURS
 						})
 					}}
 				</p>
 				<div class="trade-actions">
 					<DZButton autofocus @click="tradeDialog?.close()">{{ $t('button.cancel') }}</DZButton>
-					<DZButton @click="submitTrade">{{ $t(pendingTrade.recovering ? 'demonShop.recover' : 'demonShop.sacrifice') }}</DZButton>
+					<DZButton @click="submitTrade">{{
+						$t(pendingTrade.recovering ? 'demonShop.recover' : 'demonShop.sacrifice')
+					}}</DZButton>
 				</div>
 			</template>
 		</dialog>
@@ -110,9 +125,15 @@
 
 <script setup lang="ts">
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
-import type { DemonShopInventory, DemonShopOffer, DemonShopTrade } from '@dinorpg/core/models/shop/demonShop.js';
+import {
+	DEMON_CEMETERY_DAYS,
+	DEMON_SACRIFICE_WAIT_HOURS,
+	type DemonShopInventory,
+	type DemonShopOffer,
+	type DemonShopTrade
+} from '@dinorpg/core/models/shop/demonShop.js';
 import { isAxiosError } from 'axios';
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -140,6 +161,21 @@ const cemeteryDino = computed(() =>
 	store.getDinozList.find(dino => dino.placeId === PlaceEnum.CIMETIERE && dino.life > 0 && dino.state === null)
 );
 
+const now = ref(Date.now());
+const clock = window.setInterval(() => (now.value = Date.now()), 1000);
+onBeforeUnmount(() => window.clearInterval(clock));
+const mustWait = computed(() => Date.parse(inventory.value?.sacrifice?.sacrificeAt ?? '') > now.value);
+
+function timeLeft(until = ''): string {
+	const seconds = Math.max(0, Math.floor((Date.parse(until) - now.value) / 1000));
+	const minutes = Math.floor(seconds / 60);
+	const hours = Math.floor(minutes / 60);
+	const days = Math.floor(hours / 24);
+	if (days > 0) return t('clanBattle.time.days', { days, hours: hours % 24 });
+	if (hours > 0) return t('clanBattle.time.hours', { hours, minutes: minutes % 60 });
+	return t('clanBattle.time.minutes', { minutes, seconds: seconds % 60 });
+}
+
 const tradeDialog = ref<HTMLDialogElement>();
 const pendingTrade = ref<{ dino: DemonShopTrade; recovering: boolean; path: string } | null>(null);
 
@@ -165,6 +201,7 @@ function showError(cause: unknown) {
 		case 'demonShop.ticketCapacity':
 		case 'demonShop.unknownPrice':
 		case 'demonShop.cannotSacrifice':
+		case 'demonShop.sacrificeWait':
 		case 'demonShop.tradeChanged':
 			error.value = code;
 			break;

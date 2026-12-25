@@ -1,5 +1,10 @@
 import type { RaceEnum } from '../enums/Race.js';
 
+/** Days a sacrificed Dinoz can be recovered before it is deleted for good. */
+export const DEMON_CEMETERY_DAYS = 30;
+/** Hours a recovered Dinoz has to wait before it can be sacrificed again. */
+export const DEMON_SACRIFICE_WAIT_HOURS = 48;
+
 export interface DemonShopDino {
 	raceId: RaceEnum;
 	display: string;
@@ -35,6 +40,10 @@ export interface DemonShopTrade extends DemonShopDino {
 	maxLife: number;
 	price: number;
 	version: number;
+	/** Only for a sacrificed Dinoz: when it is deleted for good. */
+	deletedAt?: string;
+	/** Only while a recovered Dinoz has to wait: when it can be sacrificed again. */
+	sacrificeAt?: string;
 }
 
 export type DemonShopRecovery = Pick<DemonShopInventory, 'tickets' | 'sacrificed'>;
