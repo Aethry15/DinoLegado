@@ -65,11 +65,17 @@ export async function startDinozMissionService(
 		dinoz,
 		condition: missionDefinition.condition
 	});
+	// Both favors start at the same entrance where Cassandra offers them.
+	const firstGoal = missionDefinition.goals[0];
+	const alreadyThere =
+		(missionDefinition.key === 'gift5' || missionDefinition.key === 'gifta') &&
+		firstGoal?.type === 'AT' &&
+		firstGoal.place === dinoz.placeId;
 	const createdMission = await tx.dinozMissions.create({
 		data: {
 			dinozId: params.dinozId,
 			missionKey: missionDefinition.key,
-			progression: 0,
+			progression: alreadyThere ? 1 : 0,
 			tracking: 0,
 			isCompleted: false
 		},
