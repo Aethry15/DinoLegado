@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import {
 	MONISL_HINDY_AFTER_CUSCOUZ_DIALOG_ID,
 	MONISL_HINDY_CUSCOUZ_DIALOG_ID,
-	MONISL_HINDY_DIALOG_ID
+	MONISL_HINDY_DIALOG_ID,
+	MONISL_MAYINCA_DIALOG_ID
 } from '@dinorpg/core/models/dialogs/data/monislResearch.dialog.js';
 import type { DialogPhaseResponse } from '@dinorpg/core/models/dialogs/dialogResponse.js';
 import type { RuntimeDialog } from '@dinorpg/core/models/dialogs/dialogRuntime.js';
@@ -99,7 +100,7 @@ function unavailable(): never {
 async function readResearch(tx: Prisma.TransactionClient, context: DialogContext) {
 	if (
 		!context.world.activeFeatures.has('monisl') ||
-		!context.dinoz.statusIds.has(DinozStatusId.MONISL) ||
+		(context.dialog.id !== MONISL_MAYINCA_DIALOG_ID && !context.dinoz.statusIds.has(DinozStatusId.MONISL)) ||
 		context.dinoz.life <= 0 ||
 		context.dinoz.placeId !== context.dialog.place
 	)

@@ -200,6 +200,27 @@ it('requires a signed Hindy sequence and unlocks the real Quetzaco entry only af
 	expect((await scenario(a)).progression).toBe(4);
 });
 
+it('lets different Dinoz without island access handle Mayinca for their account at the university', async () => {
+	const explorer = await fixture();
+	const student = await dinoz(explorer.user, PlaceEnum.UNIVERSITE, false);
+	const courier = await dinoz(explorer.user, PlaceEnum.UNIVERSITE, false);
+	await expect(open(student, mayinca)).rejects.toThrow();
+	await choose(explorer, await partnership(explorer, await open(explorer, hindy)), 'accept');
+	await expect(open(explorer, mayinca)).rejects.toThrow();
+	const list = await api(student.user, 'GET', '/api/dialog/?dinozId=' + student.dinozId);
+	expect(list.statusCode, list.body).toBe(200);
+	expect(list.body).toContain(mayinca);
+	await choose(student, await inscriptions(student, stamp), 'inscriptions', stamp);
+	expect((await open(courier, mayinca, expiry)).phaseId).toBe('working');
+	await give(explorer, Ingredient.VIEIL_ANNEAU_PRECIEUX, 1);
+	expect((await choose(courier, await payment(courier, ready), 'art1', ready)).phaseId).toBe('decoded');
+	expect((await scenario(explorer)).progression).toBe(3);
+	expect((await open(explorer, hindy)).phaseId).toBe('returnForest');
+	expect(await prisma.dinozStatus.count({ where: { dinozId: courier.dinozId, statusId: DinozStatusId.MONISL } })).toBe(
+		0
+	);
+});
+
 it('enforces strictly more than four hours and keeps the original timer across a fresh server', async () => {
 	const a = await fixture(1, PlaceEnum.UNIVERSITE);
 	const university = await inscriptions(a, stamp);
