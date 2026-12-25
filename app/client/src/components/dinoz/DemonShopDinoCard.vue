@@ -13,6 +13,7 @@
 				</span>
 			</p>
 			<Elements v-if="dino.elements" v-bind="dino.elements" />
+			<p v-if="$slots.note" class="note"><slot name="note" /></p>
 		</div>
 		<div v-if="$slots.actions" class="actions">
 			<slot name="actions" />
@@ -152,6 +153,11 @@ const skills = computed(() =>
 	gap: 0.12rem 0.62rem;
 	margin: 0 0 0.28rem;
 	font-size: 0.85rem;
+}
+.note {
+	margin: 0.28rem 0 0;
+	font-size: 0.85rem;
+	font-weight: bold;
 }
 .summary :deep(.element) {
 	flex-wrap: wrap;
