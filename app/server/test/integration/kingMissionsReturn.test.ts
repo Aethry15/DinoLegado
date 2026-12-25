@@ -1,5 +1,6 @@
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
+import { guideMichelMissions } from '@dinorpg/core/models/missions/data/guideMichel.missions.js';
 import { kingMissions } from '@dinorpg/core/models/missions/data/king.missions.js';
 import {
 	NPC_MISSIONS_ACCOUNT_POTIONS,
@@ -81,6 +82,23 @@ describe('The Captain missions are handed in at the castle', () => {
 		const done = await complete(dinoz.id);
 		expect(done.statusCode, done.body).toBe(200);
 		const potions = await prisma.userItems.findFirstOrThrow({ where: { userId, itemId: Item.POTION_IRMA } });
-		expect(potions.quantity).toBe(NPC_MISSIONS_ACCOUNT_POTIONS + npcMissionsDinozPotions(60));
+		expect(potions.quantity).toBe(NPC_MISSIONS_ACCOUNT_POTIONS + npcMissionsDinozPotions(last.group, 60));
 	}, 20_000);
+});
+
+describe('Guide Michel gives his own potions, outside the level table', () => {
+	it.each([5, 20, 45])('20 to a Dinoz of level %i', async level => {
+		const dinoz = await createTestDinoz({ userId, canRename: false, level, placeId: PlaceEnum.DINOVILLE });
+		const last = guideMichelMissions.at(-1)!;
+		for (const { key } of guideMichelMissions) {
+			await prisma.dinozMissions.create({
+				data: { dinozId: dinoz.id, missionKey: key, progression: 0, tracking: 0, isCompleted: key !== last.key }
+			});
+		}
+		await prisma.userItems.create({ data: { userId, itemId: Item.POTION_ANGEL, quantity: 1 } });
+		const done = await complete(dinoz.id);
+		expect(done.statusCode, done.body).toBe(200);
+		const potions = await prisma.userItems.findFirstOrThrow({ where: { userId, itemId: Item.POTION_IRMA } });
+		expect(potions.quantity).toBe(NPC_MISSIONS_ACCOUNT_POTIONS + 20);
+	});
 });

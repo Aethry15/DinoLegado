@@ -39,7 +39,7 @@ async function markAccountRewarded(db: Db, userId: string, group: string): Promi
 
 /**
  * Called in the transaction where a Dinoz completes a mission. If that mission was the last one the
- * Dinoz had left with its NPC, the account gets the Dinoz's potions (by its level) and, the first time one of its
+ * Dinoz had left with its NPC, the account gets the Dinoz's potions and, the first time one of its
  * Dinoz does it with that NPC, 300 more; a notification tells what arrived. The 300 only come whole:
  * without room for them they wait in the chest at the NPC's place. A mission can only be completed
  * once by a Dinoz, so its last one rewards it once.
@@ -71,7 +71,7 @@ export async function rewardNpcMissionListTx(db: Db, params: { dinozId: number; 
 		held += NPC_MISSIONS_ACCOUNT_POTIONS;
 		accountPotions = NPC_MISSIONS_ACCOUNT_POTIONS;
 	}
-	const dinozPotions = potionsThatFit(npcMissionsDinozPotions(dinoz.level), held, potion.maxQuantity);
+	const dinozPotions = potionsThatFit(npcMissionsDinozPotions(list.group, dinoz.level), held, potion.maxQuantity);
 	if (dinozPotions > 0) await addItemToInventory(params.userId, potion.itemId, dinozPotions, db);
 
 	await newNotif(

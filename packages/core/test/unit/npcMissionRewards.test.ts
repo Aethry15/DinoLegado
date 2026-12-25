@@ -5,6 +5,7 @@ import { missionList } from '../../src/models/missions/data/index.js';
 import {
 	completesNpcMissionList,
 	NPC_MISSION_LISTS,
+	NPC_MISSIONS_FIXED_DINOZ_POTIONS,
 	npcMissionsDinozPotions,
 	npcMissionListsAt,
 	potionsThatFit
@@ -31,9 +32,17 @@ describe('NPC mission list rewards', () => {
 	});
 
 	it('gives a Dinoz more potions the higher its level', () => {
-		expect([1, 20, 21, 30, 31, 40, 41, 50, 51, 60, 61, 70, 71, 80].map(npcMissionsDinozPotions)).toEqual([
-			30, 30, 50, 50, 80, 80, 100, 100, 130, 130, 180, 180, 220, 220
+		const levels = [1, 20, 21, 30, 31, 40, 41, 50, 51, 60, 61, 70, 71, 80];
+		expect(levels.map(level => npcMissionsDinozPotions('papy_joe', level))).toEqual([
+			50, 50, 80, 80, 110, 110, 140, 140, 170, 170, 200, 200, 230, 230
 		]);
+	});
+
+	it('gives 20 with Guide Michel at any level, and only with him', () => {
+		expect([1, 20, 21, 80].map(level => npcMissionsDinozPotions('michel', level))).toEqual([20, 20, 20, 20]);
+		const fixed = Object.keys(NPC_MISSIONS_FIXED_DINOZ_POTIONS);
+		expect(fixed).toEqual(['michel']);
+		expect(NPC_MISSION_LISTS.get('michel')?.npcNameKey).toBe('npc.guideMichel.name');
 	});
 
 	it('fits potions in the room the inventory has left', () => {
