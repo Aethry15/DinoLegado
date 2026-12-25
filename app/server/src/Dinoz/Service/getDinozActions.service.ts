@@ -395,8 +395,8 @@ export async function getAvailableActions(
 	const currentContext = getContext(dinoz.id);
 	const canGatherHere = normalGatherEntries.some(gatherFound => checkCondition(gatherFound.condition, currentContext));
 
-	// New action: only once the Dinoz has moved or fought. Gathering does not spend its action.
-	if (!dinoz.fight && (!dinoz.leaderId || (!dinoz.gather && canGatherHere))) {
+	// New action
+	if ((!dinoz.leaderId && (!dinoz.fight || !dinoz.gather)) || (dinoz.leaderId && !dinoz.gather && canGatherHere)) {
 		if (dinoz.remaining > 0) {
 			availableActions.push(actionList[Action.ACTION]);
 		} else {
@@ -404,7 +404,10 @@ export async function getAvailableActions(
 		}
 	}
 	// New group actions
-	if (dinoz.followers.length > 0 && (!dinoz.fight || dinoz.followers.filter(f => !f.fight).length > 0)) {
+	if (
+		dinoz.followers.length > 0 &&
+		(!dinoz.fight || !dinoz.gather || dinoz.followers.filter(f => !f.fight).length > 0)
+	) {
 		let index = availableActions.indexOf(actionList[Action.IRMA]);
 		if (index >= 0) {
 			availableActions.splice(index, 1);

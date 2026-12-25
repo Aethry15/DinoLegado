@@ -8,6 +8,7 @@ export async function getDinozFicheItemRequest(dinozId: number) {
 			id: true,
 			state: true,
 			fight: true,
+			gather: true,
 			life: true,
 			maxLife: true,
 			experience: true,
