@@ -14,16 +14,16 @@ import { missionList } from './data/index.js';
 
 /**
  * Potions a Dinoz brings when it completes an NPC's whole mission list, by its level then: up to 20,
- * 30; up to 30, 50; up to 40, 80; up to 50, 100; up to 60, 130; up to 70, 180; above (to 80), 220.
+ * 50; up to 30, 80; up to 40, 110; up to 50, 140; up to 60, 170; up to 70, 200; above (to 80), 230.
  */
 export const NPC_MISSIONS_DINOZ_POTIONS_BY_LEVEL: readonly { upToLevel: number; potions: number }[] = [
-	{ upToLevel: 20, potions: 30 },
-	{ upToLevel: 30, potions: 50 },
-	{ upToLevel: 40, potions: 80 },
-	{ upToLevel: 50, potions: 100 },
-	{ upToLevel: 60, potions: 130 },
-	{ upToLevel: 70, potions: 180 },
-	{ upToLevel: Infinity, potions: 220 }
+	{ upToLevel: 20, potions: 50 },
+	{ upToLevel: 30, potions: 80 },
+	{ upToLevel: 40, potions: 110 },
+	{ upToLevel: 50, potions: 140 },
+	{ upToLevel: 60, potions: 170 },
+	{ upToLevel: 70, potions: 200 },
+	{ upToLevel: Infinity, potions: 230 }
 ];
 
 export function npcMissionsDinozPotions(level: number): number {

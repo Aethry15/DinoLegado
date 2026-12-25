@@ -32,7 +32,7 @@ describe('NPC mission list rewards', () => {
 
 	it('gives a Dinoz more potions the higher its level', () => {
 		expect([1, 20, 21, 30, 31, 40, 41, 50, 51, 60, 61, 70, 71, 80].map(npcMissionsDinozPotions)).toEqual([
-			30, 30, 50, 50, 80, 80, 100, 100, 130, 130, 180, 180, 220, 220
+			50, 50, 80, 80, 110, 110, 140, 140, 170, 170, 200, 200, 230, 230
 		]);
 	});
 

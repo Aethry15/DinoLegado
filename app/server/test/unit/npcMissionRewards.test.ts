@@ -53,16 +53,36 @@ describe('rewards for completing an NPC mission list', () => {
 	it('gives the Dinoz potions by its level and, the first time, 300 to the account', async () => {
 		const state = { potions: 0, rewarded: [] as string[], completed: { 7: papyKeys }, level: 25 };
 		await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group: 'papy_joe' });
-		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([300, 50]);
+		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([300, 80]);
 		expect(state.rewarded).toEqual(['papy_joe']);
-		expect(lastNotice()).toMatchObject({ dinozName: 'Trueno', dinozPotions: 50, accountPotions: 300, chestWaiting: false });
+		expect(lastNotice()).toMatchObject({ dinozName: 'Trueno', dinozPotions: 80, accountPotions: 300, chestWaiting: false });
 	});
 
 	it('gives only the Dinoz potions once the account was rewarded for that NPC', async () => {
 		const state = { potions: 0, rewarded: ['papy_joe'], completed: { 7: papyKeys }, level: 75 };
 		await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group: 'papy_joe' });
-		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([220]);
-		expect(lastNotice()).toMatchObject({ dinozPotions: 220, accountPotions: 0, chestWaiting: false });
+		expect(mocks.addItem.mock.calls.map(call => call[2])).toEqual([230]);
+		expect(lastNotice()).toMatchObject({ dinozPotions: 230, accountPotions: 0, chestWaiting: false });
+	});
+
+	it('pays every NPC by the same level table', async () => {
+		const table = [
+			[1, 20, 50],
+			[21, 30, 80],
+			[31, 40, 110],
+			[41, 50, 140],
+			[51, 60, 170],
+			[61, 70, 200],
+			[71, 80, 230]
+		] as const;
+		for (const [group, { missionKeys }] of NPC_MISSION_LISTS)
+			for (const [from, to, potions] of table)
+				for (const level of [from, to]) {
+					const state = { potions: 0, rewarded: [group], completed: { 7: missionKeys }, level };
+					await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group });
+					expect(mocks.addItem.mock.calls.at(-1)![2], `${group}, level ${level}`).toBe(potions);
+				}
+		expect(mocks.addItem).toHaveBeenCalledTimes(NPC_MISSION_LISTS.size * table.length * 2);
 	});
 
 	it('keeps the 300 in the chest when they do not fit, and fits what it can of the Dinoz potions', async () => {
