@@ -75,7 +75,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	}
 	assertDinozAvailable(currentState?.state);
 	await assertDinozNotConcentratingTx(tx, dinozId);
-	const kind = keepSeed ? 'rebirth' : 'reincarnation';
+	const kind = keepSeed ? 'special' : 'reincarnation';
 	if (!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) || !canReincarnate(dinoz, kind)) {
 		throw new ExpectedError('reincarnationNotPossible', {
 			params: {
@@ -159,7 +159,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	await updatePoints(authed.id, -dinoz.level, tx);
 	await computeUSkillsForUser(authed.id, tx);
 	/*
-	 * Un Dinoz peut renaître une fois et se réincarner une fois :
+	 * Chaque type de réincarnation est disponible une fois :
 	 * la marque de sa vie précédente reste avec la nouvelle.
 	 */
 	for (const mark of [...pastLives, reincarnationMark[kind]]) await addStatusToDinoz(dinozId, mark, tx);

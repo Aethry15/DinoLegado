@@ -1289,8 +1289,8 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Renacer. Conservar el destino<br/>({price}{goldIcon})",
-			"action": "Renacer",
+			"name": "Reencarnación especial. Conservar el destino<br/>({price}{goldIcon})",
+			"action": "Especial",
 			"explanation": "Puedes reencarnar a tu Dino conservando su destino:",
 			"list1": "Volverá al nivel 1",
 			"list2": "Tendrá los mismos elementos, en el mismo orden que durante su primera vida."
@@ -1301,7 +1301,7 @@
 			"explanation": "Puedes reencarnar a tu Dino cambiando su destino:",
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
-		"renacerWarning": "¿Quieres que este Dino renazca por {price} monedas de oro? Un Dino solo puede renacer una vez.",
+		"renacerWarning": "¿Quieres usar la reencarnación especial por {price} monedas de oro? Solo se puede usar una vez por Dino.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
 	},
 	"modal": {
@@ -1640,7 +1640,7 @@
 		"tooManyMagicItemEquiped": "Tu Dino no puede equiparse con más objetos mágicos.",
 		"notEnoughItems": "No tienes suficiente cantidad de este objeto.",
 		"notEnoughMoney": "No tienes suficiente oro.",
-		"renacerPriceChanged": "Recarga la página para confirmar el precio actual de Renacer.",
+		"renacerPriceChanged": "Recarga la página para confirmar el precio de la reencarnación especial.",
 		"maxQuantityInventory": "Ya tienes lo máximo permitido de este objeto en tu inventario",
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
 		"fightTooSoon": "Espera un momento antes de volver a combatir.",

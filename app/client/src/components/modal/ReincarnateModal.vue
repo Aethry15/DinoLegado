@@ -17,7 +17,7 @@
 			<button class="modal-close" @click="$emit('close')">{{ $t(`modal.close`) }}</button>
 			<p v-if="isCursed" role="status">{{ $t('toast.demyomRestriction.reincarnate') }}</p>
 			<div v-else class="details">
-				<div v-if="canRebirth" class="choice">
+				<div v-if="canSpecialReincarnate" class="choice">
 					<div class="title">
 						<p
 							v-html="
@@ -90,8 +90,8 @@ export default defineComponent({
 		isCursed(): boolean {
 			return this.dinoz.status.some(status => status.statusId === DinozStatusId.CUSCOUZ_MALEDICTION);
 		},
-		canRebirth(): boolean {
-			return canReincarnate(this.dinoz, 'rebirth');
+		canSpecialReincarnate(): boolean {
+			return canReincarnate(this.dinoz, 'special');
 		},
 		canReincarnateHere(): boolean {
 			return canReincarnate(this.dinoz, 'reincarnation');
