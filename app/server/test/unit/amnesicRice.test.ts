@@ -16,7 +16,7 @@ describe('Amnesic rice', () => {
 		{ level: 1, experience: 100 },
 		{ level: 1, experience: 0 },
 		{ level: 30, experience: 387 }
-	])('allows one rename without losing $experience XP at level $level', async ({ level, experience }) => {
+	])('allows one rename and resets $experience XP at level $level', async ({ level, experience }) => {
 		const user = { id: 'owner', items: [{ itemId: Item.AMNESIC_RICE, quantity: 1 }] };
 		const initial = {
 			id: 12,
@@ -42,13 +42,13 @@ describe('Amnesic rice', () => {
 		);
 		expect(result.effects).toMatchObject([{ effect: 'rice', value: 'amnesic_rice', quantity: 1 }]);
 		expect(db.removeItem).toHaveBeenCalledExactlyOnceWith(user.id, Item.AMNESIC_RICE, 1);
-		expect(dino).toEqual({ ...initial, name: '?', canRename: true });
+		expect(dino).toEqual({ ...initial, experience: 0, name: '?', canRename: true });
 		const rename = { user, params: { id: '12' }, body: { name: 'After' } } as never;
 		const tooLong = { user, params: { id: '12' }, body: { name: '1234567890123' } } as never;
 		await expect(setDinozName(tooLong, reply)).rejects.toThrow('OnlyLettersAndNumbers');
-		expect(dino).toEqual({ ...initial, name: '?', canRename: true });
+		expect(dino).toEqual({ ...initial, experience: 0, name: '?', canRename: true });
 		await setDinozName(rename, reply);
-		expect(dino).toEqual({ ...initial, name: 'After' });
+		expect(dino).toEqual({ ...initial, experience: 0, name: 'After' });
 		await expect(setDinozName(rename, reply)).rejects.toThrow("Can't update dinoz name");
 		expect(db.update).toHaveBeenCalledTimes(2);
 	});

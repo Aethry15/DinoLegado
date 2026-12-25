@@ -1603,7 +1603,7 @@
 			"box_epic": "Die epische Box enthielt {qty} {value}!",
 			"box_legendary": "Die legendäre Box enthielt {qty} {value}!",
 			"devil_ointment": "Du hast den Status „Verflucht“ von deinem Dinoz aufgehoben.",
-			"amnesic_rice": "Du kannst deinem Dinoz jetzt einen neuen Namen geben! Es behält alle Erfahrungspunkte.",
+			"amnesic_rice": "Du kannst dein Dinoz jetzt umbenennen! Die Erfahrungspunkte dieser Stufe wurden auf 0 zurückgesetzt.",
 			"pampleboum": "Autsch! Dieser Granatenapfel enthielt einen Kern!",
 			"easter_egg": "Urmas Ei enthielt {qty} {value}!",
 			"box_treasure_ticket": "Die legendäre Box enthielt {qty} Schatzbriefe!"
@@ -3040,7 +3040,7 @@
 			"smog_egg_christmas_green": "Cet œuf de Smog n'est pas comme les autres, tout droit sorti de l'équipe du Père Noël, il semble capable de distribuer autre chose que des paquets cadeaux !",
 			"triceragnon_baby": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
 			"christmas_egg": "Cet oeuf de Noël vous réserve la surprise de se transformer soit en Santaz soit en Tricéragnon. Ce sera la surprise !",
-			"amnesic_rice": "Mit diesem Reis kannst du dein Dinoz einmal umbenennen. Es behält alle Erfahrungspunkte, auch wenn der Erfahrungsbalken voll ist.",
+			"amnesic_rice": "Du kannst dein Dinoz einmal umbenennen. Der Reis setzt die Erfahrungspunkte der aktuellen Stufe auf 0 zurück, auch wenn der Balken voll ist. Dein Dinoz behält seine Stufe.",
 			"tik_bracelet": "Cet objet issu de la technologie de Caushemesh peut redonner chaque jour jusqu'à 10 points de vie au Dinoz qui le porte.",
 			"magic_star": "Ces mystérieuses étoiles sont réparties un peu partout dans le monde de Dinoland. Saurez-vous rassembler les 7 ?",
 			"golden_napodino": "Les Napodino d'or sont des pièces en or massif datant d'une civilisation pré-dinovillienne. Ils ont une très grande valeur auprès des collectionneurs, et on raconte qu'ils portent chance aux Dinoz qui les transportent.",
