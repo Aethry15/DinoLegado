@@ -65,7 +65,7 @@ describe('rewards for completing an NPC mission list', () => {
 		expect(lastNotice()).toMatchObject({ dinozPotions: 230, accountPotions: 0, chestWaiting: false });
 	});
 
-	it('pays every NPC by the same level table', async () => {
+	it('pays every NPC by the same level table, but Guide Michel, who always gives 20', async () => {
 		const table = [
 			[1, 20, 50],
 			[21, 30, 80],
@@ -80,7 +80,9 @@ describe('rewards for completing an NPC mission list', () => {
 				for (const level of [from, to]) {
 					const state = { potions: 0, rewarded: [group], completed: { 7: missionKeys }, level };
 					await rewardNpcMissionListTx(db(state), { dinozId: 7, userId: 'account', group });
-					expect(mocks.addItem.mock.calls.at(-1)![2], `${group}, level ${level}`).toBe(potions);
+					expect(mocks.addItem.mock.calls.at(-1)![2], `${group}, level ${level}`).toBe(
+						group === 'michel' ? 20 : potions
+					);
 				}
 		expect(mocks.addItem).toHaveBeenCalledTimes(NPC_MISSION_LISTS.size * table.length * 2);
 	});
