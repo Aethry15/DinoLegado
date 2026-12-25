@@ -239,7 +239,7 @@ export const reincarnateDinoz = (
 };
 
 export const useRice = async (dinoz: Pick<Dinoz, 'id'>) => {
-	await updateDinoz(dinoz.id, { name: '?', canRename: true });
+	await updateDinoz(dinoz.id, { name: '?', canRename: true, experience: 0 });
 };
 
 export const learnNextSphereSkill = (

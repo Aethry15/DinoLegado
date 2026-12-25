@@ -1628,7 +1628,7 @@
 			"box_epic": "La boîte épique contenait {qty} {value} !",
 			"box_legendary": "La boîte légendaire contenait {qty} {value} !",
 			"devil_ointment": "Vous avez soigné le statut maudit de votre Dinoz.",
-			"amnesic_rice": "Vous pouvez maintenant renommer votre Dinoz ! Il garde toute son expérience.",
+			"amnesic_rice": "Vous pouvez maintenant renommer votre Dinoz ! Son expérience pour ce niveau est revenue à 0.",
 			"pampleboum": "Ouille ! Il y avait un noyau dans ce pampleboum !",
 			"easter_egg": "L'œuf d'Urma contenait {qty} {value} !",
 			"box_treasure_ticket": "La boîte légendaire contenait {qty} bons du trésor !"
@@ -3040,7 +3040,7 @@
 			"smog_egg_christmas_green": "Cet œuf de Smog n'est pas comme les autres, tout droit sorti de l'équipe du Père Noël, il semble capable de distribuer autre chose que des paquets cadeaux !",
 			"triceragnon_baby": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
 			"christmas_egg": "Cet oeuf de Noël vous réserve la surprise de se transformer soit en Santaz soit en Tricéragnon. Ce sera la surprise !",
-			"amnesic_rice": "Permet de renommer votre Dinoz une fois. Il garde toute son expérience, même si la barre est pleine.",
+			"amnesic_rice": "Permet de renommer votre Dinoz une fois. Le riz remet à 0 l’expérience du niveau actuel, même si la barre est pleine. Votre Dinoz garde son niveau.",
 			"tik_bracelet": "Cet objet issu de la technologie de Caushemesh peut redonner chaque jour jusqu'à 10 points de vie au Dinoz qui le porte.",
 			"magic_star": "Ces mystérieuses étoiles sont réparties un peu partout dans le monde de Dinoland. Saurez-vous rassembler les 7 ?",
 			"golden_napodino": "Les Napodino d'or sont des pièces en or massif datant d'une civilisation pré-dinovillienne. Ils ont une très grande valeur auprès des collectionneurs, et on raconte qu'ils portent chance aux Dinoz qui les transportent.",
