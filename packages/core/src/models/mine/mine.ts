@@ -72,8 +72,9 @@ function placesNamed(names: readonly string[]): PlaceEnum[] {
 }
 
 /**
- * Dinoeste, la Isla Monstruo y el Mundo Sombra no tienen puntos de recolección en el juego, así que no
- * se ofrecen. Los lugares de Caushemesh están en la zona común del mapa y se nombran uno a uno.
+ * Dinoeste y la Isla Monstruo no tienen puntos de recolección en el juego, así que no se ofrecen; el
+ * Mundo Sombra tampoco: su único punto solo se abre con una misión. Los lugares de Caushemesh están
+ * en la zona común del mapa y se nombran uno a uno.
  */
 export const mineZones: readonly MineZone[] = [
 	{ key: 'dinoland', minLevel: 1, places: placesOfMap(MapZone.DINOLAND) },

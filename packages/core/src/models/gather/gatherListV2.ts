@@ -183,7 +183,7 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 		minimumClick: 3,
 		apparence: 'CUEILLE',
 		label: 'Plantes',
-		skill: skillKey(Skill.CUEILLETTE),
+		// DinoLegado: no skill needed (the original asked for CUEILLETTE), so any Dinoz can finish `roid`.
 		found: [
 			ingredients(Ingredient.FEUILLES_DE_PELINAE, 8),
 			ingredients(Ingredient.BOLET_PHALISK_BLANC, 3),
@@ -192,11 +192,7 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 				2,
 				`skill(${skillKey(Skill.OEIL_DE_LYNX)})`
 			),
-			ingredients(
-				Ingredient.POUSSE_SOMBRE,
-				1,
-				`skill(${skillKey(Skill.OEIL_DE_LYNX)})+pos(${placeKey(PlaceEnum.TOUR_SOMBRE)})`
-			)
+			ingredients(Ingredient.POUSSE_SOMBRE, 1, `pos(${placeKey(PlaceEnum.DARK_FAKE_2)})`)
 		]
 	},
 	[GatherType.ENERGY1]: {
