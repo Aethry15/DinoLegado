@@ -183,7 +183,7 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 		minimumClick: 3,
 		apparence: 'CUEILLE',
 		label: 'Plantes',
-		skill: skillKey(Skill.CUEILLETTE),
+		// DinoLegado: no skill needed (the original asked for CUEILLETTE), so any Dinoz can finish `roid`.
 		found: [
 			ingredients(Ingredient.FEUILLES_DE_PELINAE, 8),
 			ingredients(Ingredient.BOLET_PHALISK_BLANC, 3),

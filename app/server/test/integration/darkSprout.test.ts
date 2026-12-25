@@ -2,10 +2,10 @@ import { GatherType } from '@dinorpg/core/models/enums/GatherType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { gatherListV2 } from '@dinorpg/core/models/gather/gatherListV2.js';
 import { Ingredient } from '@dinorpg/core/models/ingredients/ingredientList.js';
+import { MARKET_MIN_VALUE } from '@dinorpg/core/models/market/constants.js';
 import { kingMissions } from '@dinorpg/core/models/missions/data/king.missions.js';
-import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import type { FastifyInstance } from 'fastify';
-import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
@@ -29,14 +29,14 @@ beforeEach(async () => {
 	userId = (await createTestUser({ name: 'Brote', withTutorial: false })).id;
 	cookie = await createFixturePlayerSession(userId);
 });
+afterEach(() => vi.useRealTimers());
 afterAll(() => server.close());
 
 const call = (method: 'GET' | 'POST' | 'PUT', url: string, payload?: object) =>
 	server.inject({ method, url: `/api/${url}`, headers: { cookie }, ...(payload ? { payload } : {}) });
 
-it('gathers the dark sprout of the Captain mission in fake2 with the basic gathering skill, and gives it', async () => {
+it('gathers the dark sprout of the Captain mission in fake2 without any skill, and gives it', async () => {
 	const dinoz = await createTestDinoz({ userId, canRename: false, level: 60, placeId: PlaceEnum.DARK_FAKE_2 });
-	await prisma.dinozSkills.create({ data: { dinozId: dinoz.id, skillId: Skill.CUEILLETTE, state: true } });
 	const progression = kingMissions.find(m => m.key === 'roid')!.goals.findIndex(g => g.type === 'USE_INGREDIENT');
 	await prisma.dinozMissions.create({ data: { dinozId: dinoz.id, missionKey: 'roid', progression, tracking: 0 } });
 	const sprouts = async () =>
@@ -63,3 +63,28 @@ it('gathers the dark sprout of the Captain mission in fake2 with the basic gathe
 	const mission = await prisma.dinozMissions.findFirstOrThrow({ where: { dinozId: dinoz.id } });
 	expect(mission.progression).toBe(progression + 1);
 }, 60_000);
+
+it('sells the dark sprout to the itinerant merchant on tuesdays', async () => {
+	vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-29T15:00:00Z') });
+	cookie = await createFixturePlayerSession(userId);
+	const dinoz = await createTestDinoz({ userId, canRename: false, level: 60, placeId: PlaceEnum.DINOVILLE });
+	await prisma.userIngredients.create({ data: { userId, ingredientId: Ingredient.POUSSE_SOMBRE, quantity: 2 } });
+
+	const sold = await call('PUT', `shop/sellingredient/${dinoz.id}`, {
+		ingredients: [{ itemId: Ingredient.POUSSE_SOMBRE, quantity: 1 }]
+	});
+	expect(sold.statusCode, sold.body).toBe(200);
+	expect(sold.json().soldGold).toBe(300);
+});
+
+it('puts the dark sprout up for sale at the market', async () => {
+	await createTestDinoz({ userId, canRename: false, level: 60, placeId: PlaceEnum.PLACE_DU_MARCHE });
+	await prisma.userIngredients.create({ data: { userId, ingredientId: Ingredient.POUSSE_SOMBRE, quantity: 1 } });
+
+	const offer = await call('PUT', 'market', {
+		total: MARKET_MIN_VALUE,
+		ingredients: [{ ingredientId: Ingredient.POUSSE_SOMBRE, quantity: 1 }]
+	});
+	expect(offer.statusCode, offer.body).toBe(200);
+	expect(await prisma.offer.count({ where: { sellerId: userId } })).toBe(1);
+});
