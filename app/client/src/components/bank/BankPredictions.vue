@@ -1,20 +1,33 @@
 <template>
-	<section class="dz-box predictions" :aria-busy="busy">
+	<section v-if="!rewardsOnly || (!board?.round && records.length)" class="dz-box predictions" :aria-busy="busy">
 		<h3>
-			<img :src="getImgURL('icons', 'info_button')" alt="" />{{ $t('cdcPick.title')
+			<img :src="getImgURL('icons', 'info_button')" alt="" />{{
+				$t(war ? 'dojoPick.war' : dojo ? 'dojoPick.title' : 'cdcPick.title')
 			}}<img :src="getImgURL('icons', 'info_button')" alt="" />
 		</h3>
-		<div class="prizes">
+		<p v-if="war || (!rewardsOnly && board && !board.round)" class="empty" role="status">{{ $t('cdcPick.none') }}</p>
+		<div v-if="board?.round" class="prizes">
 			<span><img :src="getImgURL('item', 'item_box_rare')" alt="" />{{ $t('cdcPick.box') }}</span>
 			<strong>+</strong>
 			<span><img :src="getImgURL('item', 'item_clan_egg_a')" alt="" />{{ $t('cdcPick.egg', { chance: chance }) }}</span>
 		</div>
-		<p class="intro">{{ $t('cdcPick.rules') }}</p>
+		<p v-if="board?.round" class="intro">
+			{{ $t(dojo ? 'dojoPick.rules' : paidCdc ? 'dojoPick.cdcRules' : 'cdcPick.rules') }}
+		</p>
 		<div v-if="board" class="content">
+			<p v-if="board.round && (dojo || paidCdc)" class="locked">
+				{{
+					$t('dojoPick.balance', { gold: balance.toLocaleString($i18n.locale), pot: pot.toLocaleString($i18n.locale) })
+				}}
+			</p>
 			<div v-if="board.round" class="round">
 				<b>{{ $t('cdcPick.round', { n: board.round }) }}</b>
-				<span v-if="deadline"
-					><img :src="getImgURL('icons', 'small_hourglass')" alt="" />{{
+				<span v-if="dojo && deadline" class="countdown"
+					><img :src="getImgURL('icons', 'small_hourglass')" alt="" />{{ $t('dojoPick.remaining') }}
+					<strong role="timer">{{ remaining }}</strong></span
+				>
+				<span v-if="deadline" :class="{ kickoff: dojo }"
+					><img v-if="!dojo" :src="getImgURL('icons', 'small_hourglass')" alt="" />{{
 						$t('cdcPick.closes', { when: date(deadline) })
 					}}</span
 				>
@@ -23,9 +36,33 @@
 				<strong>✓ {{ $t('cdcPick.saved', { clan: current.pickedName }) }}</strong>
 				<div>{{ current.leftName }} vs. {{ current.rightName }}</div>
 			</div>
-			<template v-else-if="matches.length">
-				<div class="matches" role="group" :aria-label="$t('cdcPick.choose')">
-					<div v-for="match in matches" :key="match.matchId">
+			<div v-else-if="matches.length" :class="{ wager: dojo }">
+				<div class="tools" v-if="dojo">
+					<label class="search"
+						><img :src="getImgURL('icons', 'search')" alt="" /><input
+							type="search"
+							v-model="query"
+							@input="page = 1"
+							:placeholder="$t('dojoPick.search')"
+							:aria-label="$t('dojoPick.search')"
+					/></label>
+					<span class="count" role="status">{{ $t('dojoPick.count', { n: filtered.length }, filtered.length) }}</span>
+					<nav v-if="pages > 1" :aria-label="$t('dojoPick.pages')">
+						<button
+							type="button"
+							v-for="n in pages"
+							:key="n"
+							:aria-current="n === activePage ? 'page' : undefined"
+							@click="page = n"
+						>
+							{{ n }}
+						</button>
+					</nav>
+				</div>
+
+				<div class="matches" role="group" :aria-label="$t(dojo ? 'dojoPick.choose' : 'cdcPick.choose')">
+					<p v-if="!visibleMatches.length" class="empty">{{ $t('dojoPick.empty') }}</p>
+					<div v-for="match in visibleMatches" :key="match.matchId">
 						<time v-if="!deadline" :datetime="match.startAt">{{ date(match.startAt) }}</time>
 						<div class="pair">
 							<template v-for="(clan, i) in [match.left, match.right]" :key="clan.id">
@@ -42,15 +79,23 @@
 						</div>
 					</div>
 				</div>
-				<p class="selection" aria-live="polite">
-					{{ chosen ? $t('cdcPick.confirmHint', { clan: chosen.name }) : $t('cdcPick.choose') }}
-				</p>
-				<DZButton :disabled="!chosen || busy" @click="submit">{{ $t('cdcPick.confirm') }}</DZButton>
-			</template>
-			<p v-else class="empty">{{ $t(board.round ? 'cdcPick.noMatch' : 'cdcPick.none') }}</p>
-			<p v-if="board.round" class="note">{{ $t('cdcPick.result') }}</p>
+				<div :class="{ confirmation: dojo || paidCdc }">
+					<p class="selection" aria-live="polite">
+						{{
+							chosen
+								? $t(dojo || paidCdc ? 'dojoPick.confirmHint' : 'cdcPick.confirmHint', { clan: chosen.name })
+								: $t(dojo ? 'dojoPick.choose' : 'cdcPick.choose')
+						}}
+					</p>
+					<DZButton :disabled="!chosen || busy" @click="submit">{{
+						$t(dojo || paidCdc ? 'dojoPick.confirm' : 'cdcPick.confirm')
+					}}</DZButton>
+				</div>
+			</div>
+			<p v-else-if="board.round" class="empty" role="status">{{ $t('cdcPick.noMatch') }}</p>
+			<p v-if="board.round" class="note">{{ $t(dojo ? 'dojoPick.result' : 'cdcPick.result') }}</p>
 			<template v-if="records.length">
-				<h4>{{ $t('cdcPick.history') }}</h4>
+				<h4>{{ $t(dojo ? 'dojoPick.history' : 'cdcPick.history') }}</h4>
 				<article v-for="row in records" :key="row.matchId" class="record">
 					<div class="summary">
 						<small>{{ $t('cdcPick.round', { n: row.round }) }} · {{ date(row.createdAt) }}</small>
@@ -59,7 +104,7 @@
 						<span v-if="row.status === 'missed'">{{ $t('cdcPick.winner', { clan: row.winnerName }) }}</span>
 					</div>
 					<div class="result" :class="row.status">
-						<b>{{ $t('cdcPick.' + row.status) }}</b>
+						<b>{{ $t(dojo && row.status === 'draw' ? 'dojoPick.refund' : 'cdcPick.' + row.status) }}</b>
 						<span v-if="row.status === 'won' || row.status === 'claimed'" class="reward">
 							<img :src="getImgURL('item', 'item_box_rare')" :alt="$t('cdcPick.box')" />
 							<template v-if="row.eggRank">
@@ -75,7 +120,9 @@
 			</template>
 		</div>
 		<p v-else-if="busy" role="status">{{ $t('common.loading') }}</p>
-		<button type="button" v-if="!busy" class="reload" @click="refresh">{{ $t('cdcPick.refresh') }}</button>
+		<button type="button" v-if="!rewardsOnly && !war && !busy" class="reload" @click="refresh">
+			{{ $t('cdcPick.refresh') }}
+		</button>
 	</section>
 </template>
 
@@ -87,28 +134,66 @@ import {
 	type PredictionMatch
 } from '@dinorpg/core/models/bank/championshipPrediction.js';
 import { defineComponent } from 'vue';
+import { userStore } from '../../store/userStore';
 import { BankService } from '../../services/bank.service';
 import { errorHandler } from '../../utils/errorHandler';
 import { getImgURL } from '../../utils/getImgURL';
 import DZButton from '../utils/DZButton.vue';
 
+const PAGE_SIZE = 8;
+function normalizeName(value: string) {
+	return value.trim().normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
 export default defineComponent({
 	name: 'BankPredictions',
 	components: { DZButton },
+	props: { dojo: Boolean, war: Boolean, rewardsOnly: Boolean },
+	emits: ['board'],
 	data() {
 		return {
+			query: '',
+			page: 1,
+			pot: 0,
+			balance: 0,
 			board: null as PredictionBoard | null,
 			pick: null as ChampionshipPick | null,
 			busy: false,
 			chance: PREDICTION_EGG_PERCENT,
 			now: 0,
 			offset: 0,
+			nextCheck: 0,
 			timer: 0
 		};
 	},
 	computed: {
+		paidCdc(): boolean {
+			return !this.dojo && !!this.board?.cost;
+		},
 		matches(): PredictionMatch[] {
-			return this.board?.matches.filter(m => Date.parse(m.startAt) > this.now) ?? [];
+			if (!this.board?.round) return [];
+			return this.board.matches.filter(m => Date.parse(m.startAt) > this.now) ?? [];
+		},
+		filtered(): PredictionMatch[] {
+			const q = normalizeName(this.query);
+			if (!this.dojo || !q) return this.matches;
+			return this.matches.filter(m => [m.left, m.right].some(p => normalizeName(p.name).includes(q)));
+		},
+		pages(): number {
+			return Math.ceil(this.filtered.length / PAGE_SIZE);
+		},
+		activePage(): number {
+			return Math.max(1, Math.min(this.page, this.pages));
+		},
+		visibleMatches(): PredictionMatch[] {
+			if (!this.dojo) return this.matches;
+			const start = (this.activePage - 1) * PAGE_SIZE;
+			return this.filtered.slice(start, start + PAGE_SIZE);
+		},
+		remaining(): string {
+			const seconds = this.deadline ? Math.max(0, Math.ceil((Date.parse(this.deadline) - this.now) / 1000)) : 0;
+			return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+				.map(n => String(n).padStart(2, '0'))
+				.join(':');
 		},
 		deadline(): string | null {
 			const first = this.matches[0]?.startAt;
@@ -119,9 +204,11 @@ export default defineComponent({
 			return m && [m.left, m.right].find(c => c.id === this.pick?.clanId);
 		},
 		current() {
-			return this.board?.history.find(p => p.matchId === this.board?.currentPickId && p.status === 'pending');
+			if (!this.board?.round) return;
+			return this.board.history.find(p => p.matchId === this.board?.currentPickId && p.status === 'pending');
 		},
 		records() {
+			if (this.rewardsOnly) return this.board?.history.filter(row => row.status === 'won') ?? [];
 			return this.board?.history.filter(p => p.matchId !== this.current?.matchId) ?? [];
 		}
 	},
@@ -136,9 +223,19 @@ export default defineComponent({
 			if (this.busy) return;
 			this.busy = true;
 			try {
-				this.board = await request();
-				this.offset = Date.parse(this.board.serverTime) - Date.now();
-				this.now = Date.now() + this.offset;
+				const response = await request();
+				this.page = 1;
+				this.query = '';
+				this.board = response;
+				this.$emit('board', this.dojo ? 'dojo' : 'cdc', response);
+				this.nextCheck = Date.now() + 60000;
+				if (response.gold !== undefined && response.pot !== undefined) {
+					this.pot = response.pot;
+					this.balance = response.gold;
+					userStore().setGold(response.gold);
+				}
+				this.now = Math.max(this.now, Date.parse(response.serverTime));
+				this.offset = this.now - Date.now();
 				this.pick = null;
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
@@ -147,20 +244,39 @@ export default defineComponent({
 			}
 		},
 		refresh() {
-			return this.run(() => BankService.predictions());
+			return this.run(() => (this.dojo ? BankService.dojoBets() : BankService.predictions()));
 		},
 		submit() {
+			this.now = Math.max(this.now, Date.now() + this.offset);
 			const pick = this.pick;
-			if (pick && this.chosen) return this.run(() => BankService.predict(pick));
+			if (pick && this.chosen)
+				return this.run(() =>
+					this.dojo
+						? BankService.betDojo({ matchId: pick.matchId, pickLeft: pick.clanId === 1 })
+						: BankService.predict(this.paidCdc ? { ...pick, acceptedCost: this.board?.cost } : pick)
+				);
 		},
 		claim(matchId: number) {
-			return this.run(() => BankService.claimPrediction(matchId));
+			return this.run(() => (this.dojo ? BankService.claimDojo(matchId) : BankService.claimPrediction(matchId)));
 		}
 	},
 	mounted() {
+		if (this.war) return;
 		void this.refresh();
 		this.timer = window.setInterval(() => {
-			this.now = Date.now() + this.offset;
+			if (!this.board) return;
+			this.now = Math.max(this.now, Date.now() + this.offset);
+			// Refresh results only while waiting, without interrupting a selection.
+			if (
+				!this.busy &&
+				!this.matches.length &&
+				!document.hidden &&
+				Date.now() >= this.nextCheck &&
+				(this.board.round || this.board.history.some(p => p.status === 'pending'))
+			) {
+				this.nextCheck = Date.now() + 60000;
+				void this.refresh();
+			}
 		}, 1000);
 	},
 	beforeUnmount() {
@@ -243,6 +359,102 @@ export default defineComponent({
 		font-size: 13px;
 		gap: 4px;
 		color: #fff5d8;
+	}
+
+	.round .countdown strong {
+		font-variant-numeric: tabular-nums;
+		color: #fff5a0;
+		font-size: 15px;
+	}
+	.tools {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px;
+		background: #c97b43;
+		color: #fff4bb;
+		font-weight: bold;
+		.search {
+			display: flex;
+			align-items: center;
+			background: #fff4d4;
+			box-shadow: inset 0 1px 3px #c99762;
+			border: 1px solid #8a421e;
+			border-radius: 4px;
+			padding: 0 8px;
+			flex: 1;
+			min-width: 0;
+			gap: 6px;
+		}
+		.search:focus-within {
+			outline: 2px solid #ffdf68;
+		}
+		img {
+			width: 17px;
+			height: 17px;
+		}
+		input {
+			padding: 0;
+			min-width: 0;
+			width: 100%;
+			height: 34px;
+			border: 0;
+			background: transparent;
+			color: #642e10;
+			font: inherit;
+			outline: none;
+		}
+		input::placeholder {
+			font-weight: normal;
+			color: #8b5a33;
+		}
+		nav {
+			display: flex;
+			gap: 4px;
+		}
+		button {
+			cursor: pointer;
+			min-width: 36px;
+			min-height: 36px;
+			background: linear-gradient(#fff0bc, #eda858);
+			border: 1px solid #8b411b;
+			border-radius: 4px;
+			box-shadow: inset 0 0 0 1px #ffe4a0;
+			color: #732f15;
+			font-weight: bold;
+		}
+		button:hover {
+			background: #fff1cc;
+		}
+		button[aria-current] {
+			color: #fff7ba;
+			background: #843618;
+			box-shadow: inset 0 0 0 1px #f2bf5f;
+		}
+	}
+	.confirmation {
+		position: sticky;
+		bottom: 0;
+		z-index: 2;
+		background: #943f21;
+		border-top: 1px solid #ffcd76;
+		box-shadow: 0 -2px 4px #78301035;
+		padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		justify-content: space-between;
+		.selection {
+			margin: 0;
+			text-align: left;
+			font-size: 13px;
+		}
+		.button {
+			flex-shrink: 0;
+		}
+	}
+	.wager .pair button {
+		scroll-margin-bottom: 150px;
 	}
 	.matches {
 		background: #e8b475;
@@ -365,6 +577,43 @@ export default defineComponent({
 		.prizes span {
 			flex-direction: column;
 			gap: 3px;
+		}
+		.tools {
+			flex-wrap: wrap;
+			gap: 7px;
+			justify-content: space-between;
+			.search {
+				flex-basis: 100%;
+			}
+			input {
+				font-size: 16px;
+			}
+			button {
+				min-width: 39px;
+				min-height: 39px;
+			}
+			.count {
+				font-size: 13px;
+			}
+		}
+		.confirmation {
+			flex-direction: column;
+			gap: 7px;
+			padding-inline: 8px;
+			.selection {
+				text-align: center;
+			}
+		}
+		.round:has(.countdown) {
+			display: grid;
+			grid-template-columns: auto auto;
+			justify-content: space-between;
+			align-items: center;
+			.kickoff {
+				grid-column: 1/-1;
+				justify-content: center;
+				font-size: 12px;
+			}
 		}
 		.round {
 			justify-content: center;

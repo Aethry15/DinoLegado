@@ -201,8 +201,9 @@ const TOURNAMENT_STEPS = [
 	{ key: 'tournament-init', label: 'Annonce & création du tournoi (publication des règles)' },
 	{
 		key: 'tournament-pools-start',
-		label: 'Fermer les qualifications (2 semaines), assigner les poules et jouer Round 0'
+		label: 'Fermer les qualifications (2 semaines), tirer les poules à 00:00 UTC'
 	},
+	{ key: 'tournament-pools-r0', label: 'Poules — Round 0 (06:00 UTC)' },
 	{ key: 'tournament-pools-round-1', label: 'Poules — Round 1 (M3 et M4)' },
 	{ key: 'tournament-pools-round-2', label: 'Poules — Round 2 (M5 décisif) + générer l’arbre final' },
 	{ key: 'tournament-finals-r0', label: 'Finales — 1/16 de finale (32 → 16)' },

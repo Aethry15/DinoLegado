@@ -4,8 +4,13 @@ import type {
 	BankSavingsResponse,
 	ClaimBankSavingResponse
 } from '@dinorpg/core/models/bank/bank.js';
+import type {
+	ChampionshipPick,
+	DojoBoard,
+	DojoPick,
+	PredictionBoard
+} from '@dinorpg/core/models/bank/championshipPrediction.js';
 import axios from 'axios';
-import type { ChampionshipPick, PredictionBoard } from '@dinorpg/core/models/bank/championshipPrediction.js';
 
 import { userStore } from '../store/userStore';
 import { newDirectFightOperationId as newOperationId } from '../utils/fightOperation';
@@ -38,6 +43,15 @@ function readPending(key: string): PendingExchange | null {
 }
 
 export const BankService = {
+	dojoBets(): Promise<DojoBoard> {
+		return api.get('/bank/dojo-bets');
+	},
+	betDojo(pick: DojoPick): Promise<DojoBoard> {
+		return api.post('/bank/dojo-bets', pick);
+	},
+	claimDojo(matchId: number): Promise<DojoBoard> {
+		return api.post('/bank/dojo-bets/claim', { matchId });
+	},
 	predictions(): Promise<PredictionBoard> {
 		return api.get('/bank/predictions');
 	},
