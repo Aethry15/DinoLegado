@@ -30,7 +30,7 @@ export const monislMayincaDialog: DialogDefinition = {
 	id: MONISL_MAYINCA_DIALOG_ID,
 	place: PlaceEnum.UNIVERSITE,
 	name: 'npc.monislResearch.mayinca',
-	cond: parseCondition('active(monisl)+fx(monisl)'),
+	cond: parseCondition('active(monisl)'),
 	pnj: { gfx: 'mayinca', image: true, frame: 'speak', background: '1' },
 	phases: { begin: { id: 'begin', text: 'npc.monislResearch.university' } },
 	links: {}
