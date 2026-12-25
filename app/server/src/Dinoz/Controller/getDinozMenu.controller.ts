@@ -1,4 +1,5 @@
 import { prisma } from '../../prisma.js';
+import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 
 export async function getDinozMenuRequest(userId: string) {
 	return prisma.user.findUnique({
@@ -41,6 +42,7 @@ export async function getDinozMenuRequest(userId: string) {
 				}
 			},
 			dinoz: {
+				where: rosterDinozWhere,
 				orderBy: [
 					{
 						order: 'asc'

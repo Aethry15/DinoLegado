@@ -41,12 +41,14 @@
 
 <script lang="ts">
 import { defineAsyncComponent, defineComponent } from 'vue';
+import { isAxiosError } from 'axios';
 import eventBus from '../events';
 import { errorHandler } from '../utils/errorHandler';
 import { DinozService } from '../services/dinoz.service';
 import { dinozStore } from '../store/dinozStore';
 import { userStore } from '../store/userStore';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
+import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
 import { Action } from '@dinorpg/core/models/dinoz/dinozActions.js'; // STEP_20P_ORIGINAL_MT_ACTIONS
 import DinozName from '../components/dinoz/DinozName.vue';
 import DinozActions from '../components/dinoz/DinozActions.vue';
@@ -57,7 +59,8 @@ import DinozStatus from '../components/dinoz/DinozStatus.vue';
 import { localStore } from '../store/localStore.js';
 
 function isRenderableDinozFiche(dinoz: DinozFiche | undefined): dinoz is DinozFiche {
-	return !!dinoz && !!dinoz.race && Array.isArray(dinoz.borderPlace) && Array.isArray(dinoz.followers);
+	return !!dinoz && dinoz.state !== DINOZ_STATE.sacrificed && !!dinoz.race &&
+		Array.isArray(dinoz.borderPlace) && Array.isArray(dinoz.followers);
 }
 
 export default defineComponent({
@@ -109,9 +112,20 @@ export default defineComponent({
 			);
 			// One that left the group is not used, so its failure does not matter.
 			for (const request of followerRequests.values()) request.catch(() => undefined);
-			const dinozData = await DinozService.getDinozFiche(dinozId, {
-				silent: options.silent ?? false
-			});
+			let dinozData: DinozFiche;
+			try {
+				dinozData = await DinozService.getDinozFiche(dinozId, { silent: options.silent ?? false });
+			} catch (cause) {
+				if (!isAxiosError<{ code?: string }>(cause) || cause.response?.data?.code !== 'dinozSacrificed') {
+					throw cause;
+				}
+				this.dinozStore.removeDinoz(dinozId);
+				if (Number(this.$route.params.id) === dinozId && this.$route.name === 'DinozPage') {
+					this.isReady = false;
+					await this.$router.replace({ name: 'DemonShopSacrificed' });
+				}
+				return;
+			}
 			// Outside-world movement is disabled for an active dungeon run.
 			if (dinozData.actions.some(action => action.name === Action.DUNGEON)) dinozData.borderPlace = [];
 			const showsAnother = () =>
