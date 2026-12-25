@@ -9,7 +9,13 @@ import {
 } from '../Schema/shop.schema.js';
 import { buyDinoz } from '../Service/buyDinoz.service.js';
 import { buyItemHandler } from '../Service/buyItems.service.js';
-import { getDemonShop, invokeDemon } from '../Service/demonShop.service.js';
+import {
+	getDemonShop,
+	getSacrificedDinoz,
+	invokeDemon,
+	recoverSacrificedDinoz,
+	sacrificeDinoz
+} from '../Service/demonShop.service.js';
 import { getDinozFromDinozShop } from '../Service/getDinozFromDinozShop.service.js';
 import { getIngredientsFromItinerantShop } from '../Service/getIngredientsFromItinerantShop.service.js';
 import { getItemsFromShopHandler } from '../Service/getItemsFromShop.service.js';
@@ -19,6 +25,14 @@ export async function shopRoutes(app: FastifyInstance) {
 	const dinozId = z.coerce.number().int().positive().max(2_147_483_647);
 	const demonShopParams = z.object({ dinozId });
 	const demonPurchaseParams = demonShopParams.extend({ offerId: dinozId });
+	const demonTradeBody = z.object({
+		version: z.number().int().nonnegative().max(2_147_483_647),
+		price: z.number().int().positive().max(8000)
+	});
+	app.get('/demon/sacrificed', { preHandler: app.authenticate, schema: { tags: ['Shop'] } }, async (req, reply) => {
+		reply.header('Cache-Control', 'private, no-store');
+		return getSacrificedDinoz(req.user.id);
+	});
 	app.get<{ Params: z.infer<typeof demonShopParams> }>(
 		'/demon/:dinozId',
 		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonShopParams } },
@@ -31,6 +45,16 @@ export async function shopRoutes(app: FastifyInstance) {
 		'/demon/:dinozId/buy/:offerId',
 		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonPurchaseParams } },
 		async req => invokeDemon(req.user.id, req.params.dinozId, req.params.offerId)
+	);
+	app.post<{ Params: z.infer<typeof demonShopParams>; Body: z.infer<typeof demonTradeBody> }>(
+		'/demon/:dinozId/sacrifice',
+		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonShopParams, body: demonTradeBody } },
+		req => sacrificeDinoz(req.user.id, req.params.dinozId, req.body)
+	);
+	app.post<{ Params: z.infer<typeof demonShopParams>; Body: z.infer<typeof demonTradeBody> }>(
+		'/demon/:dinozId/recover',
+		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonShopParams, body: demonTradeBody } },
+		req => recoverSacrificedDinoz(req.user.id, req.params.dinozId, req.body)
 	);
 
 	// Shop Dinoz
