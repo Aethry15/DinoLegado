@@ -13,6 +13,8 @@ export enum NotificationType {
 	ELEMENTAL_MASTER_SPHERE = 'elementalMasterSphere',
 	BASTILLE_DAY_REWARD = 'bastilleDayReward',
 	CLAN_CHAMPIONSHIP_REWARD = 'clanChampionshipReward',
+	CLAN_WAR_DECLARED = 'clanWarDeclared',
+	CLAN_CASTLE_FALLEN = 'clanCastleFallen',
 	NPC_MISSIONS_COMPLETED = 'npcMissionsCompleted',
 	/** Jornadas de la mina cobradas: oro e ingredientes. */
 	MINE_SHIFT = 'mineShift'

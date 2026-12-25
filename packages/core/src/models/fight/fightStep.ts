@@ -52,6 +52,20 @@ export interface TimeLimitStep {
 	time: number;
 }
 
+/** The castle the defenders stand before. Comes once, before the fighters arrive. */
+export interface CastleStep {
+	action: 'castle';
+	life: number;
+	maxLife: number;
+}
+
+/** A surviving attacker strikes the wall, once the defence is beaten. */
+export interface AttackCastleStep {
+	action: 'attackCastle';
+	fid: number;
+	damage: number;
+}
+
 // Mark the timeout of the fight. Attach the last time increment to deplete the timeout bar.
 export interface TimeoutStep {
 	action: 'timeOut';
@@ -329,6 +343,8 @@ export interface AuraAntiHealStep {
 
 export type FightStep =
 	| TimeLimitStep
+	| CastleStep
+	| AttackCastleStep
 	| TimeoutStep
 	| PrepareStep
 	| ArriveStep

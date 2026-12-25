@@ -56,6 +56,8 @@ const withStatus = shape({ fighter: stepFighter, status: isString });
 const withEnvironment = shape({ environment: isId });
 const steps = {
 	timeLimit: shape({ time: isNumber }),
+	castle: shape({ life: isNumber, maxLife: isNumber }),
+	attackCastle: shape({ fid: isId, damage: isNumber }),
 	timeOut: shape({ delta: isNumber }),
 	prepare: shape({ dinozList: list(preparedFighter), monsterList: list(preparedFighter) }),
 	arrive: byFid,

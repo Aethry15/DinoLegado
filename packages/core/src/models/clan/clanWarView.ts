@@ -1,0 +1,119 @@
+import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarPhase } from './clanWar.js';
+
+/** The war tab of a clan's page, as sent by the server. Dates are ISO strings. */
+export interface ClanWarView {
+	serverTime: string;
+	season: ClanWarSeasonView;
+	/** Every clan with a castle, the one with the most mana first. */
+	ranking: ClanWarRankingRow[];
+	castle: ClanCastleView | null;
+	/** The running wars first, then the latest ones. */
+	wars: ClanWarSummary[];
+	/** Only for the clan's own members. */
+	member: ClanWarMemberView | null;
+}
+
+export interface ClanWarSeasonView {
+	startAt: string;
+	truceEndAt: string;
+	finalAt: string;
+	endAt: string;
+	phase: ClanWarPhase;
+}
+
+export interface ClanWarRankingRow {
+	rank: number;
+	clanId: number;
+	name: string;
+	mana: number;
+	standing: boolean;
+	/** For those who may declare a war: what it costs, and why not when it is not possible. */
+	declaration?: { cost: ClanWarCost; blocked: ClanWarDeclarationBlock | null };
+}
+
+export interface ClanCastleView {
+	life: number;
+	maxLife: number;
+	castleMana: number;
+	savedMana: number;
+	rebuildAt: string | null;
+	protectedUntil: string | null;
+	/** Where it stands: only for the clan's own members. */
+	placeId: number | null;
+}
+
+export interface ClanWarSideSummary {
+	damage: number;
+	mana: number;
+	/** Dinoz it has used, out of the quota. */
+	dinoz: number;
+}
+
+export interface ClanWarAssaultView {
+	id: number;
+	archiveId: string;
+	at: string;
+	own: boolean;
+	won: boolean;
+	leader: string;
+	attackers: number;
+	defenders: number;
+	damage: number;
+	mana: number;
+}
+
+export interface ClanWarSummary {
+	id: number;
+	rivalId: number;
+	rivalName: string;
+	/** Whether this clan declared the war. */
+	declared: boolean;
+	endAt: string;
+	outcome: 'running' | 'won' | 'lost' | 'held' | 'cancelled';
+	quota: number;
+	own: ClanWarSideSummary;
+	rival: ClanWarSideSummary;
+	/** While it runs, for the clan's own members. */
+	siege?: {
+		castleLife: number;
+		castleMaxLife: number;
+		/** Where the rival castle stands, once a member has found it. */
+		placeId: number | null;
+		/** Levels an attacking group may add up to. */
+		levelLimit: number;
+		assaults: ClanWarAssaultView[];
+	};
+}
+
+export type ClanWarGuardBlock = 'dead' | 'busy' | 'elsewhere' | 'playerLimit' | 'full';
+
+export interface ClanWarDinozView {
+	dinozId: number;
+	name: string;
+	display: string;
+	level: number;
+	userName: string;
+}
+
+export interface ClanWarMemberView {
+	/** Joined before the wars began: the only ones who may fight. */
+	takesPart: boolean;
+	canManage: boolean;
+	castleCost: ClanWarCost;
+	recipe: { cost: ClanWarCost; mana: number; done: boolean };
+	/** Ingredients the clan holds, by id. */
+	treasure: Record<number, number>;
+	/** In the order they come out to defend. */
+	guards: (ClanWarDinozView & { life: number; maxLife: number; mine: boolean })[];
+	/** The viewer's Dinoz that are not guards yet. */
+	candidates: (Omit<ClanWarDinozView, 'userName'> & { blocked?: ClanWarGuardBlock })[];
+	/** The viewer's Dinoz that already fight in a running war. */
+	fighters: {
+		warId: number;
+		dinozId: number;
+		name: string;
+		fallen: boolean;
+		assaults: number;
+		nextAt: string | null;
+	}[];
+}

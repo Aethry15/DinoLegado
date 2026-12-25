@@ -76,6 +76,15 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 					time: fightStep.time
 				})
 			];
+		case 'castle':
+			return [t(`fight.step.${fightStep.action}`, { life: fightStep.life, max: fightStep.maxLife })];
+		case 'attackCastle':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					name: getFighterName(fightStep.fid, t),
+					damage: fightStep.damage
+				})
+			];
 		case 'timeOut':
 			return [t(`fight.step.${fightStep.action}`)];
 		case 'prepare':

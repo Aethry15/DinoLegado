@@ -258,6 +258,10 @@
 							$t('action.clanAction.count', { progress: action.clanAction.progress, total: action.clanAction.total })
 						}}</small>
 					</p>
+					<p v-else-if="action.name === Action.CASTLE_ATTACK" class="clan-action-label">
+						{{ getActionLabel(action) }}
+						<small>{{ action.label }}</small>
+					</p>
 					<p v-else>
 						{{ action.forDinoz ? `${dinoz.followers.find(f => f.id === action.forDinoz)?.name}: ` : '' }}
 						{{ $t(`action.name.${action.name}`) }}
@@ -333,6 +337,7 @@ import Reincarnate from '../modal/ReincarnateModal.vue';
 import { FightService } from '../../services';
 import { fightReceiptHash, rememberFightReceipt } from '../../utils/fightReceiptRecovery.js';
 import { DinozService } from '../../services';
+import { ClanWarService } from '../../services/clanWar.service';
 import { ClanService } from '../../services/clan.service.js';
 import { dinozStore } from '../../store/dinozStore';
 import { sessionStore } from '../../store/sessionStore';
@@ -796,7 +801,7 @@ export default defineComponent({
 								cost: this.batchCost(action.clanAction.batch.contributions, action.clanAction.batch.potions)
 							})
 						: action.confirmMessageKey
-							? this.$t(action.confirmMessageKey)
+							? this.$t(action.confirmMessageKey, { clan: action.label ?? '' })
 							: this.$t('action.popupConfirm', {
 									action: this.$t(`action.name.${action.name}`)
 								});
@@ -1126,6 +1131,32 @@ export default defineComponent({
 							eventBus.emit('refreshDevourerDefenders');
 							await this.refreshDinoz();
 						}
+					} catch (e) {
+						errorHandler.handle(e, this.$toast);
+					}
+					break;
+				case Action.CASTLE_ATTACK:
+					try {
+						const { fightArchiveId } = await ClanWarService.attack(this.dinozId, Number(action.prop));
+						// The fight plays over the war tab, where its outcome shows.
+						await this.$router.push({
+							name: 'ClanWar',
+							params: { id: String(userStore().clanId) },
+							query: { fight: fightArchiveId }
+						});
+					} catch (e) {
+						errorHandler.handle(e, this.$toast);
+					}
+					break;
+				case Action.CASTLE_DEFEND:
+				case Action.STOP_DEFEND_CASTLE:
+					try {
+						if (action.name === Action.CASTLE_DEFEND) await ClanWarService.addGuard(this.dinozId);
+						else await ClanWarService.removeGuard(this.dinozId);
+						this.$toast.success(
+							this.$t(action.name === Action.CASTLE_DEFEND ? 'clanWar.defending' : 'clanWar.withdrawn').toString()
+						);
+						await this.refreshDinoz();
 					} catch (e) {
 						errorHandler.handle(e, this.$toast);
 					}

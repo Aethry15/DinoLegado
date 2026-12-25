@@ -1,0 +1,33 @@
+import type { FastifyInstance } from 'fastify';
+
+import { clanIdParamSchema } from '../Schema/clan.schema.js';
+import {
+	clanWarAttackSchema,
+	clanWarDinozSchema,
+	clanWarGuardOrderSchema,
+	clanWarRivalSchema
+} from '../Schema/clanWar.schema.js';
+import {
+	addCastleGuard,
+	attackClanCastle,
+	buildClanCastle,
+	convertClanWarRecipe,
+	declareClanWar,
+	getClanWar,
+	orderCastleGuards,
+	removeCastleGuard
+} from '../Service/clanWar.service.js';
+
+export async function clanWarRoutes(app: FastifyInstance) {
+	const tags = ['ClanWar'];
+	const preHandler = app.authenticate;
+
+	app.get('/clan/:clanId', { preHandler, schema: { tags, params: clanIdParamSchema } }, getClanWar);
+	app.post('/castle', { preHandler, schema: { tags } }, buildClanCastle);
+	app.post('/recipe', { preHandler, schema: { tags } }, convertClanWarRecipe);
+	app.post('/declare', { preHandler, schema: { tags, body: clanWarRivalSchema } }, declareClanWar);
+	app.post('/guards', { preHandler, schema: { tags, body: clanWarDinozSchema } }, addCastleGuard);
+	app.post('/guards/leave', { preHandler, schema: { tags, body: clanWarDinozSchema } }, removeCastleGuard);
+	app.post('/guards/order', { preHandler, schema: { tags, body: clanWarGuardOrderSchema } }, orderCastleGuards);
+	app.post('/attack', { preHandler, schema: { tags, body: clanWarAttackSchema } }, attackClanCastle);
+}

@@ -1,0 +1,30 @@
+import type { ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
+
+import { api } from '../utils/http';
+
+export const ClanWarService = {
+	async getWar(clanId: number): Promise<{ war: ClanWarView | null }> {
+		return api.get<{ war: ClanWarView | null }>(`/clan-war/clan/${clanId}`);
+	},
+	async build(): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/castle', {});
+	},
+	async convertRecipe(): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/recipe', {});
+	},
+	async declare(clanId: number): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/declare', { clanId });
+	},
+	async addGuard(dinozId: number): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/guards', { dinozId });
+	},
+	async removeGuard(dinozId: number): Promise<void> {
+		await api.post('/clan-war/guards/leave', { dinozId });
+	},
+	async orderGuards(dinozIds: number[]): Promise<void> {
+		await api.post('/clan-war/guards/order', { dinozIds });
+	},
+	async attack(dinozId: number, clanId: number): Promise<{ fightArchiveId: string }> {
+		return api.post<{ fightArchiveId: string }>('/clan-war/attack', { dinozId, clanId });
+	}
+};

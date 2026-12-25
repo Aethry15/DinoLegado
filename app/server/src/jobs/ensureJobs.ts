@@ -6,6 +6,7 @@ import {
 import { MARKET_EXPIRATION_INTERVAL_MS, MARKET_EXPIRATION_JOB_KEY } from '@dinorpg/core/models/market/constants.js';
 
 import { CLAN_BATTLE_JOB_KEY } from '../Clan/Service/clanBattle.service.js';
+import { CLAN_WAR_JOB_KEY } from '../Clan/Service/clanWar.service.js';
 import { getNextMarketOfferExpirationDate } from '../Market/Service/expireMarketOffers.service.js';
 import {
 	MONSTER_HUNT_LIFECYCLE_JOB_KEY,
@@ -26,7 +27,7 @@ import {
 } from '../utils/tournamentManager.js';
 import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 
-export async function ensureJobsExist(clanChampionshipEnabled = false) {
+export async function ensureJobsExist(clanChampionshipEnabled = false, clanWarEnabled = false) {
 	if (clanChampionshipEnabled) {
 		await prisma.jobDefinition.upsert({
 			where: { key: CLAN_BATTLE_JOB_KEY },
@@ -45,6 +46,27 @@ export async function ensureJobsExist(clanChampionshipEnabled = false) {
 	} else {
 		await prisma.jobDefinition.updateMany({
 			where: { key: CLAN_BATTLE_JOB_KEY, enabled: true },
+			data: { enabled: false }
+		});
+	}
+	if (clanWarEnabled) {
+		await prisma.jobDefinition.upsert({
+			where: { key: CLAN_WAR_JOB_KEY },
+			create: {
+				key: CLAN_WAR_JOB_KEY,
+				name: 'Clan war: castles rebuilt, wars over and seasons',
+				type: 'INTERVAL',
+				timezone: 'UTC',
+				intervalMs: 60_000,
+				nextRunAt: new Date(),
+				lockTimeoutS: 120,
+				enabled: true
+			},
+			update: { enabled: true }
+		});
+	} else {
+		await prisma.jobDefinition.updateMany({
+			where: { key: CLAN_WAR_JOB_KEY, enabled: true },
 			data: { enabled: false }
 		});
 	}

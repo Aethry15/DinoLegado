@@ -44,6 +44,7 @@ import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import type { GetClanMemberResponse } from '@dinorpg/core/models/clan/clanMember.js';
 import { defineComponent } from 'vue';
 import { ClanService } from '../../services/clan.service.ts';
+import { gameConfigStore } from '../../store/gameConfigStore.ts';
 import { errorHandler } from '../../utils/errorHandler.js';
 import DZInput from '../../components/utils/DZInput.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
@@ -94,6 +95,7 @@ export default defineComponent({
 			this.rights = [];
 			if (!this.clanMember) return;
 			for (const right of Object.values(ClanMemberRight)) {
+				if (right === ClanMemberRight.CLAN_WAR && !gameConfigStore().clanWarEnabled) continue;
 				this.rights.push({
 					name: right,
 					selected: this.clanMember.rights.findIndex(r => r == right) != -1
