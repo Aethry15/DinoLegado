@@ -6,7 +6,8 @@ import type {
 	MissionFightActionGoal,
 	MissionKillGoal,
 	MissionTalkDialogGoal,
-	MissionUseIngredientGoal
+	MissionUseIngredientGoal,
+	MissionValidateGoal
 } from '../missionGoal.js';
 import type { MissionMonsterKey } from '../missionKey.js';
 
@@ -121,6 +122,16 @@ const fight = (
 	}
 });
 
+const NAMES = 'npc.king.names';
+
+/** Toda misión se entrega volviendo con la Capitana al castillo: ahí se cobra la recompensa. */
+const returnToCaptain = (): MissionValidateGoal => ({
+	type: 'VALIDATE',
+	npcKey: 'king_captain',
+	place: PlaceEnum.CHATEAU_DE_DINOVILLE,
+	nameKey: `${NAMES}.captain`
+});
+
 const mission = (
 	key: string,
 	condition: string | null,
@@ -133,12 +144,11 @@ const mission = (
 	beginKey: k(key, 'begin'),
 	endKey: k(key, 'end'),
 	...(condition ? { condition } : {}),
-	goals,
+	goals: [...goals, returnToCaptain()],
 	rewards,
 	labels: {}
 });
 
-const NAMES = 'npc.king.names';
 const BROC = (id: string) => talk('roib', id, PlaceEnum.ATELIER_BROC, 'npc.broc.name', 'broc', '5');
 /** El liquen y la Capitana: `garde_dnv` con la pose de la poción (`pouf`) o hablando (`talk`). */
 const lichen = (id: string, place: PlaceEnum, background: string) =>

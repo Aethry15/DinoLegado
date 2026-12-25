@@ -150,16 +150,16 @@ describe('mission fight goals', () => {
 	// The request holds the player's gameplay lock; the rewards of the last mission of an NPC list take it too.
 	it('completes the last mission of an NPC list with a FIGHT_ACTION inside the locked request', async () => {
 		const user = await createTestUser({ withTutorial: false });
-		const dinoz = await createTestDinoz({ userId: user.id, placeId: PlaceEnum.TOUR_SOMBRE_DONJON_2 });
-		for (const missionKey of ['roia', 'roib', 'roic', 'roid', 'roie']) {
+		const dinoz = await createTestDinoz({ userId: user.id, placeId: PlaceEnum.FLEUVE_JUMIN });
+		for (const missionKey of ['bcasse', 'bchaud', 'trapkg', 'leakjb', 'suppel']) {
 			await prisma.dinozMissions.create({
 				data: { dinozId: dinoz.id, missionKey, progression: 0, tracking: 0, isCompleted: true }
 			});
 		}
-		const roif = missionList.find(entry => entry.key === 'roif')!;
-		const progression = roif.goals.length - 1;
-		expect(roif.goals[progression].type).toBe('FIGHT_ACTION');
-		await createMissionState(dinoz.id, 'roif', progression);
+		const airpur = missionList.find(entry => entry.key === 'airpur')!;
+		const progression = airpur.goals.length - 1;
+		expect(airpur.goals[progression].type).toBe('FIGHT_ACTION');
+		await createMissionState(dinoz.id, 'airpur', progression);
 		processMissionFightMock.mockResolvedValue({ result: true, source: 'mission' } as never);
 
 		const result = await withUserGameplayTransaction(user.id, tx =>
@@ -168,11 +168,11 @@ describe('mission fight goals', () => {
 
 		expect(result.mode === 'fight' && result.fight.missionCompletion).toMatchObject({ ok: true, completed: true });
 		const mission = await prisma.dinozMissions.findUniqueOrThrow({
-			where: { missionKey_dinozId: { missionKey: 'roif', dinozId: dinoz.id } }
+			where: { missionKey_dinozId: { missionKey: 'airpur', dinozId: dinoz.id } }
 		});
 		expect(mission.isCompleted).toBe(true);
 		const reward = await prisma.userNpcMissionReward.findMany({ where: { userId: user.id }, select: { group: true } });
-		expect(reward).toEqual([{ group: 'roi' }]);
+		expect(reward).toEqual([{ group: 'broc' }]);
 	}, 20_000);
 
 	it('rejects a FIGHT_ACTION from the wrong place', async () => {
