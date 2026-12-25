@@ -110,20 +110,22 @@ async function useWorldIrma(userId: string, dinozId: number, batchTx?: Prisma.Tr
 		}
 		await batchTx.userItems.deleteMany({ where: { ...inventory, quantity: 0 } });
 		for (const dino of team) {
-			// Having gathered is not having acted: only a move or a fight spends the action.
+			const actsNow = !dino.fight || !dino.gather;
 			await updateDinoz(
 				dino.id,
-				dino.fight
-					? { remaining: { increment: IRMA_BATCH } }
-					: { fight: true, gather: true, remaining: { increment: IRMA_BATCH - 1 } },
+				{
+					fight: true,
+					gather: true,
+					remaining: { increment: actsNow ? IRMA_BATCH - 1 : IRMA_BATCH }
+				},
 				batchTx
 			);
 		}
 		await incrementUserStat(StatTracking.ITEM_USED, userId, needed, batchTx);
 		return { category: ItemEffect.ACTION, value: needed };
 	}
-	// Only the Dinoz that moved or fought take a new action; having gathered does not spend it.
-	const spent = team.filter(d => !d.fight);
+	// The Dinoz that moved, fought or gathered take a new action; the others are not charged.
+	const spent = team.filter(d => !d.fight || !d.gather);
 	const neededIrma = spent.filter(d => d.remaining === 0).length;
 	if (neededIrma > 0 && (!irmaQuantity || irmaQuantity.quantity < neededIrma)) {
 		throw new ExpectedError('notEnoughIrma', { statusCode: 400 });

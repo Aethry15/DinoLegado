@@ -107,6 +107,18 @@ describe('Búsqueda del Rey de Dinovilla — misiones de la Capitana, parte 1 (m
 		}
 	});
 
+	it('las seis se entregan volviendo con la Capitana al castillo, y solo al final', () => {
+		for (const m of kingMissions) {
+			expect(m.goals.filter(goal => goal.type === 'VALIDATE')).toHaveLength(1);
+			expect(m.goals.at(-1), m.key).toEqual({
+				type: 'VALIDATE',
+				npcKey: 'king_captain',
+				place: PlaceEnum.CHATEAU_DE_DINOVILLE,
+				nameKey: byId.get('king_captain_missions')!.name
+			});
+		}
+	});
+
 	it('Los baúles están locos: 2, 4 y 6 mímicos en Dinovilla, la casa de Papy Joe y el Puerto', () => {
 		const kills = mission('roia').goals.flatMap(goal => (goal.type === 'KILL' ? [goal.kill] : []));
 		expect(kills.map(kill => [kill.place, kill.count, kill.monsterKeys, kill.force])).toEqual([
@@ -160,6 +172,8 @@ const route = (key: string) =>
 				return `combate ${goal.fightAction.monsterKeys} en ${placeListv2[goal.fightAction.place!].name}`;
 			case 'USE_INGREDIENT':
 				return `dar ${goal.quantity} ${goal.ingredientKey}`;
+			case 'VALIDATE':
+				return `volver ${placeListv2[goal.place!].name}`;
 			default:
 				return goal.type;
 		}
@@ -173,7 +187,8 @@ describe('Búsqueda del Rey de Dinovilla — misiones del Mundo Sombra, parte 2'
 			'ir fake2',
 			'hablar survivor/1/-',
 			'dar 1 pousse_sombre',
-			'hablar survivor/1/-'
+			'hablar survivor/1/-',
+			'volver chato'
 		]);
 		const ingredientNames = new Set(Object.values(ingredientList).map(ingredient => ingredient.name));
 		expect(ingredientNames.has('pousse_sombre')).toBe(true);
@@ -192,7 +207,8 @@ describe('Búsqueda del Rey de Dinovilla — misiones del Mundo Sombra, parte 2'
 			'ir dktow',
 			'matar 4 feufol en dktow',
 			'ir dkbao',
-			'matar 6 feufol en dkbao'
+			'matar 6 feufol en dkbao',
+			'volver chato'
 		]);
 	});
 
@@ -219,7 +235,8 @@ describe('Búsqueda del Rey de Dinovilla — misiones del Mundo Sombra, parte 2'
 			'combate upgrd en dktow4',
 			'ir dktowa',
 			'hablar roi/4/blabla',
-			'combate updwn en dktowa'
+			'combate updwn en dktowa',
+			'volver chato'
 		]);
 		// Los guardianes son jefes: existen como monstruos de misión.
 		for (const key of ['towgrd', 'upgrd', 'updwn'] as const) expect(monsterByKey[key]).toBeDefined();
@@ -253,6 +270,7 @@ describe('Búsqueda del Rey de Dinovilla — textos', () => {
 					keys.add(goal.nameKey);
 					keys.add(goal.descriptionKey);
 				}
+				if (goal.type === 'VALIDATE') keys.add(goal.nameKey);
 				if (goal.type === 'USE_INGREDIENT') keys.add(goal.nameKey);
 				if (goal.type === 'KILL' && goal.kill.displayNameKey) keys.add(goal.kill.displayNameKey);
 				if (goal.type === 'KILL') for (const key of goal.kill.monsterKeys ?? []) keys.add(`fight.monster.${key}`);
