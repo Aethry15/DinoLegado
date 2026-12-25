@@ -1425,5 +1425,52 @@ export const placeList: Array<PlaceDisplayed> = [
 		// mapa no se desplazaba lo bastante con el mouse para llegar al vecino.
 		xFactor: 2,
 		yFactor: 2
+	})),
+	// El paso entre los dos Pantanos Pegajosos: la ida en las Islas Atlanteínas y la vuelta en la Isla de Jazz.
+	{
+		placeId: 143,
+		name: 'gojazz',
+		posLeft: 352,
+		posTop: 98,
+		icon: PlaceIcon.DOOR,
+		map: MapZone.ILES,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 10,
+		alias: 145
+	},
+	{
+		placeId: 144,
+		name: 'gomara',
+		posLeft: 392,
+		posTop: 238,
+		icon: PlaceIcon.DOOR,
+		map: MapZone.JAZZ,
+		hidden: true,
+		xFactor: 10,
+		yFactor: 10,
+		alias: 29
+	},
+	...(
+		[
+			[145, 'jmarai', 392, 266, PlaceIcon.DEFAULT],
+			[146, 'jmarch', 634, 306, PlaceIcon.HOUSE],
+			[147, 'jfount', 114, 306, PlaceIcon.FOUNT],
+			[148, 'jjungl', 293, 365, PlaceIcon.FOREST],
+			[149, 'jcaver', 530, 410, PlaceIcon.CAVERN],
+			[150, 'jburde', 387, 158, PlaceIcon.MOUNTAIN],
+			[151, 'jsabio', 138, 194, PlaceIcon.HOUSE],
+			[152, 'jacade', 276, 186, PlaceIcon.CASTLE]
+		] as const
+	).map(([placeId, name, posLeft, posTop, icon]) => ({
+		placeId,
+		name,
+		hidden: false,
+		posLeft,
+		posTop,
+		icon,
+		map: MapZone.JAZZ,
+		xFactor: 1,
+		yFactor: 2
 	}))
 ];

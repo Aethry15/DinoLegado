@@ -1,0 +1,6 @@
+Isla de Jazz place pictures - Motion Twin (Dinoparc)
+Files: jmarai, jmarch, jfount, jjungl, jcaver, jburde, jsabio (.webp)
+Source: https://github.com/motion-twin/WebGamesArchives - Dinoparc/www/img/zones: zone16.gif, zone15.gif, zone19.jpg, zone17.gif, zone20.gif, zone18.gif, zone21.jpg
+Archive license: CC BY-NC-SA 4.0 - https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changes: cropped from 150 x 150 to 150 x 114 px, enlarged to 420 x 320 px and encoded as WebP. These derivatives keep the same license.
+jacade.webp is not a Dinoparc picture: it was painted for DinoLegado to match them.

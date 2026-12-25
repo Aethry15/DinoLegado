@@ -37,6 +37,10 @@ export type MonsterFiche = {
 	// PVE (aka monsters) is case by case
 	resilience: number;
 	groups?: groupMonster[];
+	// The group always comes complete, whatever the level and the number of the dinoz.
+	pack?: boolean;
+	// Other monsters that always come with this one. They come complete too.
+	escort?: { monster: Monster; groups: groupMonster[] };
 	xp?: number;
 	xpBonus?: number;
 	gold?: number;

@@ -2310,6 +2310,7 @@
 			"Invisibility": "Invisibility",
 			"Yakuzi": "Yakuzi!!!",
 			"MouktizSummon": "Minimouk Summon",
+			"JazzSting": "Venomous Sting",
 			"Faster": "Faster",
 			"Boom": "Boom",
 			"LastBreath": "Last Breath",
@@ -2625,6 +2626,7 @@
 			"Matelasseur": "All your active Dinoz recover an additional daily action (non-cumulative).",
 			"WormCall": "Summons a baby Worm",
 			"MouktizSummon": "Summons a Minimouk to fight by its side.",
+			"JazzSting": "One in five of its stings poisons the opponent.",
 			"LastBreath": "Poisons all opponents.",
 			"AirBlade": "Attacks one opponent with an Air power of 25.",
 			"Tornado": "Grounds flying opponents and attacks all opponents with an Air power of 40.",
@@ -3299,7 +3301,17 @@
 			"sinto2": "Approach the Syphon",
 			"itotem": "Totem Island",
 			"temple": "Celestial Temple",
-			"godw": "Return to the Surface"
+			"godw": "Return to the Surface",
+			"gojazz": "Travel to the past",
+			"gomara": "Return to the present",
+			"jmarai": "Sticky Swamp",
+			"jmarch": "Jazz Market",
+			"jfount": "Singing Fountain",
+			"jjungl": "Wistiti Jungle",
+			"jcaver": "Cavern of the Anomaly",
+			"jburde": "Skyedge",
+			"jsabio": "Old Sage's Hut",
+			"jacade": "Academy"
 		},
 		"description": {
 			"port": "Created by monks many years ago, Frish Port has flourished in recent years thanks to increased trade with the Atlanteid Islands. Unfortunately for you, the fish are so plentiful and easy to catch that there are no boats to take you to the nearby islands. The only ways to reach them are by learning to swim or finding a buoy.",
@@ -3411,7 +3423,15 @@
 			"cpyra1": "From here you can see that Caushemesh, however advanced its technology, is a dying world. Destroyed cities, sunken factories, a ruined laboratory... What surprises does the inside of the palace hold?",
 			"cpyra2": "The upkeep of this palace leaves a lot to be desired: the corridors are deserted and there is not a living soul. The halls are richly decorated, and beneath the thick layer of dust you can sense how extraordinarily beautiful the place once was. A beauty that was clearly short-lived. Only the throne room is lit...",
 			"temple": "A temple, carved from Nimbao rock, appears in front of you. Long hidden by a massive cloud, careless travellers can now look upon its intimidating exterior.",
-			"godw": "From here you can return to the portal in West Dinotown, your descent will be slowed by the light from the pentangle."
+			"godw": "From here you can return to the portal in West Dinotown, your descent will be slowed by the light from the pentangle.",
+			"jmarai": "The same mud, the same smell, the same puddles... but there is no sea around. This swamp lies at the center of a huge island full of life. This is the way back home.",
+			"jmarch": "Colorful awnings, crowded stalls and people who never stop talking. The whole island comes here to buy, to sell or to hear the latest news.",
+			"jfount": "The water falls on the stone and sounds like a melody. The islanders say it never plays the same one twice.",
+			"jjungl": "A thick jungle that stretches down to the lake. Giggles come from the leaves: the Wistitis saw you long before you saw them.",
+			"jcaver": "Stones float in front of the entrance and nobody on the island can explain why. The most careful prefer to go around it.",
+			"jburde": "A tower with a great telescope, at the foot of the highest peaks of the island. They say that on clear nights you can touch the sky from here.",
+			"jsabio": "A small house with a thatched roof and a chimney that never stops blowing bubbles. Its owner always has something on the fire.",
+			"jacade": "A giant stone foot with five towers on its toes, one for each element. This is where the elite of the island train."
 		},
 		"hint": {
 			"marais": {
@@ -4273,6 +4293,10 @@
 			"roking": "Rokking",
 			"cranit": "Cranite",
 			"crokoc": "Crokocroc",
+			"wistiti": "Wistiti",
+			"cocodrino": "Cocodrino",
+			"mosquito": "Mosquito",
+			"pacifica": "Pacifica",
 			"groule": "Groulem",
 			"chima": "Chimcheree",
 			"serpe2": "Serpether",

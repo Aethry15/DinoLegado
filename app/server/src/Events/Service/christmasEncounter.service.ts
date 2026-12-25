@@ -1,9 +1,11 @@
 import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 import type { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 
+import { drawMonsterGroup, fitMonsterGroup, monsterGroups } from '../../utils/fight/monsterGroup.js';
 import weightedRandom from '../../utils/fight/weightedRandom.js';
 
 type Entry = { monster: MonsterFiche; odds: number };
+const levelOf = (monsters: MonsterFiche[]) => monsters.reduce((total, { level }) => total + level, 0);
 const isPiglou = (monster: MonsterFiche) => monster.events?.includes(GameEvent.CHRISTMAS) ?? false;
 
 export function boostChristmasEncounter(
@@ -25,13 +27,13 @@ export function boostChristmasEncounter(
 		for (const { monster, odds } of entries) {
 			if (isPiglou(monster)) result += odds / totalWeight;
 			else if (!monster.special) {
-				const groups = monster.groups ?? [{ quantity: 0, odds: 1 }];
+				const groups = monsterGroups(monster);
 				const groupWeight = groups.reduce((sum, group) => sum + group.odds, 0);
 				for (const group of groups) {
 					result +=
 						(odds / totalWeight) *
 						(group.odds / groupWeight) *
-						probability(remaining - monster.level * (1 + group.quantity) - levelStep);
+						probability(remaining - levelOf(group.monsters) - levelStep);
 				}
 			}
 		}
@@ -48,26 +50,25 @@ export function boostChristmasEncounter(
 	const result: MonsterFiche[] = [];
 	let remaining = levelBudget;
 	while (remaining > 0) {
-		const choices = entries.flatMap<Entry & { group?: number }>(({ monster, odds }) => {
+		const choices = entries.flatMap<Entry & { group?: MonsterFiche[] }>(({ monster, odds }) => {
 			if (isPiglou(monster)) return [{ monster, group: undefined, odds }];
 			if (monster.special) return [];
-			const groups = monster.groups ?? [{ quantity: 0, odds: 1 }];
+			const groups = monsterGroups(monster);
 			const total = groups.reduce((sum, group) => sum + group.odds, 0);
 			return groups
 				.map(group => ({
 					monster,
-					group: group.quantity,
-					odds:
-						((odds * group.odds) / total) * probability(remaining - monster.level * (1 + group.quantity) - levelStep)
+					group: group.monsters,
+					odds: ((odds * group.odds) / total) * probability(remaining - levelOf(group.monsters) - levelStep)
 				}))
 				.filter(choice => choice.odds > 0);
 		});
 		const chosen = weightedRandom(choices, rng);
-		const group = chosen.group ?? (chosen.monster.groups ? weightedRandom(chosen.monster.groups, rng).quantity : 0);
-		let count = 1 + group;
-		if (chosen.monster.level > 0) count = Math.min(count, Math.ceil(remaining / chosen.monster.level));
-		for (let i = 0; i < count; i++) result.push(chosen.monster);
-		remaining -= count * chosen.monster.level + levelStep;
+		const group = chosen.group
+			? fitMonsterGroup(chosen.group, remaining)
+			: drawMonsterGroup(chosen.monster, remaining, rng);
+		result.push(...group);
+		remaining -= levelOf(group) + levelStep;
 		if (isPiglou(chosen.monster)) {
 			if (!chosen.monster.special && remaining > 0)
 				result.push(...drawOriginalSuffix(entries, remaining, levelStep, rng));
@@ -81,11 +82,9 @@ function drawOriginalSuffix(entries: Entry[], remaining: number, step: number, r
 	const monsters: MonsterFiche[] = [];
 	while (remaining > 0) {
 		const { monster } = weightedRandom(entries, rng);
-		const group = monster.groups ? weightedRandom(monster.groups, rng).quantity : 0;
-		for (let i = 0; i <= group && remaining > 0; i++) {
-			monsters.push(monster);
-			remaining -= monster.level;
-		}
+		const group = drawMonsterGroup(monster, remaining, rng);
+		monsters.push(...group);
+		remaining -= levelOf(group);
 		if (monster.special) break;
 		remaining -= step;
 	}

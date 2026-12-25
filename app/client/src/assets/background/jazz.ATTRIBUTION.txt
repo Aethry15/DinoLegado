@@ -1,0 +1,3 @@
+Isla de Jazz combat backgrounds
+Files: jazz/jmarai, jmarch, jfount, jjungl, jcaver, jburde, jsabio, jacade (.webp)
+Painted for DinoLegado. Only the brush texture of the floors is not new: its light and dark detail comes from floors of the DinoRPG combat backgrounds (Motion Twin) bundled in @eternaltwin/dinorpg_animations.

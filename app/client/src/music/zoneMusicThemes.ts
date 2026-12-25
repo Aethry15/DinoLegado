@@ -20,6 +20,7 @@ export type ThemeId =
 	| 'dinowest'
 	| 'jungle'
 	| 'iles'
+	| 'jazz'
 	| 'volcano'
 	| 'steppe'
 	| 'nimbao'
@@ -279,6 +280,26 @@ export const ZONE_THEMES: Record<ThemeId, ZoneTheme> = {
 		pad: { wave: 'triangle', volume: 0.08, drive: false },
 		drums: { volume: 0.42, bar: 'k h h s . h k h', fill: 'k . s . s s s s', crash: true, kit: 'light' }
 	}),
+	/** Isla de Jazz, in its golden age: the islands' tune before the fall, with a full swing and struck chords. */
+	jazz: theme({
+		bpm: 122,
+		swing: 0.33,
+		progression: ['F', 'Dm', 'Gm', 'C', 'F', 'Am', 'A#', 'C'],
+		melody: [
+			'A4 - C5 - F5 E5 C5 -',
+			'D5 - F5 D5 - A4 - .',
+			'A#4 - D5 - F5 D5 A#4 -',
+			'E5 - C5 G4 - E4 G4 .',
+			'A4 C5 F5 - C5 - F5 C5',
+			'E5 - C5 - A4 - C5 E5',
+			'D5 - F5 D5 A#4 - D5 -',
+			'C5 - - E5 - G4 . .'
+		],
+		lead: { wave: 'triangle', volume: 0.45, cutoff: 3000, detune: 4, echo: true, gate: 0.65 },
+		bass: { style: 'roll', wave: 'triangle', volume: 0.5, cutoff: 1000 },
+		pad: { wave: 'triangle', volume: 0.07, rhythm: OFFBEAT, drive: false },
+		drums: { volume: 0.42, bar: 'k h s h k h s h', fill: 'k h s h k s s s', crash: false, kit: 'light' }
+	}),
 	/** Gran Todo-Caliente (volcán): heavy metal riffs over the lava, E phrygian. */
 	volcano: theme({
 		bpm: 140,
@@ -444,6 +465,7 @@ export const ZONE_THEME: Partial<Record<MapZone, ThemeId>> = {
 	[MapZone.NIMBAO]: 'nimbao',
 	[MapZone.ILEMONSTRE]: 'monisl',
 	[MapZone.CAUSHEMESH]: 'caush',
+	[MapZone.JAZZ]: 'jazz',
 	[MapZone.DARKWORLD]: 'darkworld'
 };
 

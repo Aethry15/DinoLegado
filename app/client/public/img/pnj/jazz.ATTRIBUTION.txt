@@ -1,0 +1,8 @@
+Portraits of the Isla de Jazz characters (jazz_*.webp, 104 x 104 px), made for DinoLegado.
+- jazz_maestro, jazz_estudiante: adapted from original DinoRPG character art (archis, isabella, chen, elmaster, professor, sage_mentos) - Motion Twin.
+- jazz_mercader: adapted from original DinoRPG character art (pistache, paum) after the Dinoparc merchant Roberto Carlos - Motion Twin.
+- jazz_guardia, jazz_vigilante, jazz_hongo, jazz_cartel: new vector drawings after the original Dinoparc portraits (Dinoguardia, Vigilante, Emilio and the talking sign) - Motion Twin.
+- jazz_mensajera: new character drawn for DinoLegado, with a hat and medal inspired by the Dinoparc messenger Cerbero - Motion Twin.
+Source of the original art: https://github.com/motion-twin/WebGamesArchives
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes: redrawn or recombined shapes, colours, clothing, light and outlines.
+Backgrounds: the DinoLegado academy hall and blurred Dinoparc place art.

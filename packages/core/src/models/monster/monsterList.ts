@@ -135,6 +135,10 @@ export enum Monster {
 	ROKING = 'ROKING',
 	CRANITE = 'CRANITE',
 	CROKOCROC = 'CROKOCROC',
+	WISTITI = 'WISTITI',
+	COCODRINO = 'COCODRINO',
+	MOSQUITO = 'MOSQUITO',
+	PACIFICA = 'PACIFICA',
 	ANY = 'ANY'
 }
 
@@ -2859,6 +2863,93 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		odds: 100,
 		zones: [MapZone.ALL],
 		places: [PlaceEnum.CPORTE, PlaceEnum.CACROP, PlaceEnum.CPUITS, PlaceEnum.CTECNO, PlaceEnum.CCRANE],
+		canBeCaptured: false
+	},
+	// Isla de Jazz. It returns about one close blow in three: Waikikido and Vendetta add up to 32 %.
+	[Monster.WISTITI]: {
+		id: Monster.WISTITI,
+		name: 'wistiti',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 80,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 65,
+		xp: 15,
+		gold: 0.3,
+		odds: 100,
+		skills: [Skill.WAIKIKIDO, Skill.VENDETTA],
+		// Never alone: always three or four
+		groups: [
+			{ quantity: 2, odds: 1 },
+			{ quantity: 3, odds: 1 }
+		],
+		pack: true,
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JMARAI, PlaceEnum.JJUNGL, PlaceEnum.JCAVER],
+		canBeCaptured: false
+	},
+	// The crocodile of the lake of the jungle. It never returns a blow, but one in five of its bites is followed by another.
+	[Monster.COCODRINO]: {
+		id: Monster.COCODRINO,
+		name: 'cocodrino',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 65,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 140,
+		xp: 35,
+		gold: 0.5,
+		odds: 100,
+		skills: [Skill.COUP_DOUBLE],
+		// One or two mosquitoes of the swamp follow it to the lake
+		escort: {
+			monster: Monster.MOSQUITO,
+			groups: [
+				{ quantity: 1, odds: 1 },
+				{ quantity: 2, odds: 1 }
+			]
+		},
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JJUNGL],
+		canBeCaptured: false
+	},
+	// The armoured mosquito of the swamp. It hits softly, but it is hard to catch and one in five of its stings poisons.
+	[Monster.MOSQUITO]: {
+		id: Monster.MOSQUITO,
+		name: 'mosquito',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 40,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 60,
+		xp: 25,
+		gold: 0.5,
+		odds: 100,
+		// REMANENCE_HERTZIENNE: dodges one blow in five
+		skills: [Skill.REMANENCE_HERTZIENNE, Skill.M_JAZZ_STING],
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JMARAI],
+		canBeCaptured: false
+	},
+	// The carnivorous flower that drags itself by its roots. It never dodges, returns a blow or repeats it: it is tough
+	// and its bites and lashes hurt.
+	[Monster.PACIFICA]: {
+		id: Monster.PACIFICA,
+		name: 'pacifica',
+		level: 70,
+		elements: { fire: 0, wood: 0, water: 0, lightning: 0, air: 0 },
+		bonus_attack: 110,
+		bonus_defense: 70,
+		resilience: 40,
+		hp: 180,
+		xp: 55,
+		gold: 1,
+		odds: 100,
+		zones: [MapZone.JAZZ],
+		places: [PlaceEnum.JFOUNT, PlaceEnum.JJUNGL],
 		canBeCaptured: false
 	},
 	[Monster.ANY]: {

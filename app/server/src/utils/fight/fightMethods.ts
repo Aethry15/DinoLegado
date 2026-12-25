@@ -4082,6 +4082,10 @@ const poison = (
 			poisonDamage = 5;
 			break;
 		}
+		case Skill.M_JAZZ_STING: {
+			poisonDamage = 8;
+			break;
+		}
 		case Skill.M_CONTAMINATION: {
 			poisonDamage = 3;
 			break;
@@ -4766,6 +4770,17 @@ const checkAfterAttackEffects = (
 	// Poison opponent if fighter has Skill.HALEINE_FETIVE and landed a hit with an assault
 	if (isCloseCombat && damage > 0 && hasSkill(attacker, Skill.HALEINE_FETIVE)) {
 		poison(fightData, target, attacker, Skill.HALEINE_FETIVE, FightStatusLength.LONG);
+	}
+
+	// Mosquito (Isla de Jazz): one in five of its stings poisons, without announcing it
+	if (
+		isCloseCombat &&
+		damage > 0 &&
+		hasSkill(attacker, Skill.M_JAZZ_STING) &&
+		!hasStatus(target, FightStatus.POISONED) &&
+		randomBetweenSeeded(fightData.rng, 0, 4) === 0
+	) {
+		poison(fightData, target, attacker, Skill.M_JAZZ_STING, FightStatusLength.MEDIUM);
 	}
 
 	// Burn opponent if fighter has Skill.GRIFFES_INFERNALES and landed a hit with an assault that was not dodged

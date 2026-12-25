@@ -3,6 +3,8 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
+const jazzPlaces = ['jmarai', 'jmarch', 'jfount', 'jjungl', 'jcaver', 'jburde', 'jsabio', 'jacade'];
+
 // Keep the renderer's own compressed texture format and lazy-loading boundary.
 export function dojoChampion(): Plugin {
 	let assets: string;
@@ -34,7 +36,9 @@ export function dojoChampion(): Plugin {
 			const backgrounds = {
 				dojo_champion: texture('background/dojo-champion.webp'),
 				tourbt: texture('place/tourbt.webp'),
-				gorges: texture('place/gorges.webp')
+				gorges: texture('place/gorges.webp'),
+				// The Isla de Jazz: one painted scene per place, keyed by the name of the place.
+				...Object.fromEntries(jazzPlaces.map(name => [name, texture(`background/jazz/${name}.webp`)]))
 			};
 			const entries = Object.entries(backgrounds).map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
 			return { code: code.replace(entry, () => entries.join(',\n')), map: null };
