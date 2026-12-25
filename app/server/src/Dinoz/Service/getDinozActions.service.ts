@@ -395,7 +395,7 @@ export async function getAvailableActions(
 	const currentContext = getContext(dinoz.id);
 	const canGatherHere = normalGatherEntries.some(gatherFound => checkCondition(gatherFound.condition, currentContext));
 
-	// New action: once the Dinoz has moved, fought or gathered, so it can gather again without having to fight.
+	// New action
 	if ((!dinoz.leaderId && (!dinoz.fight || !dinoz.gather)) || (dinoz.leaderId && !dinoz.gather && canGatherHere)) {
 		if (dinoz.remaining > 0) {
 			availableActions.push(actionList[Action.ACTION]);

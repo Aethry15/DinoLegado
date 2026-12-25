@@ -110,21 +110,19 @@ async function useWorldIrma(userId: string, dinozId: number, batchTx?: Prisma.Tr
 		}
 		await batchTx.userItems.deleteMany({ where: { ...inventory, quantity: 0 } });
 		for (const dino of team) {
-			const actsNow = !dino.fight || !dino.gather;
+			// A renewal restores gathering even if the Dinoz could still move.
 			await updateDinoz(
 				dino.id,
-				{
-					fight: true,
-					gather: true,
-					remaining: { increment: actsNow ? IRMA_BATCH - 1 : IRMA_BATCH }
-				},
+				dino.fight && dino.gather
+					? { remaining: { increment: IRMA_BATCH } }
+					: { fight: true, gather: true, remaining: { increment: IRMA_BATCH - 1 } },
 				batchTx
 			);
 		}
 		await incrementUserStat(StatTracking.ITEM_USED, userId, needed, batchTx);
 		return { category: ItemEffect.ACTION, value: needed };
 	}
-	// The Dinoz that moved, fought or gathered take a new action; the others are not charged.
+	// Charge only members who used movement, combat or gathering.
 	const spent = team.filter(d => !d.fight || !d.gather);
 	const neededIrma = spent.filter(d => d.remaining === 0).length;
 	if (neededIrma > 0 && (!irmaQuantity || irmaQuantity.quantity < neededIrma)) {

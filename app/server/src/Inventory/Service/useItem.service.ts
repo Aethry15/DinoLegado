@@ -114,7 +114,6 @@ export async function useItemUnlocked(
 	switch (item.effect?.category) {
 		case ItemEffect.ACTION: {
 			await assertNoActiveMtDungeon(authed.id, [dinozId]);
-			// The potion is kept while it would give nothing back: neither the move or fight nor the gathering is spent.
 			if (dinoz.fight && dinoz.gather) throw new ExpectedError('actionAvailable');
 			await updateDinoz(dinoz.id, { fight: true, gather: true });
 			effects.push({ category: ItemEffect.ACTION, value: 1 });
