@@ -68,17 +68,39 @@ async function newActionButtons(id: number) {
 	return (answer.json().actions as { name: Action }[]).map(a => a.name).filter(name => NEW_ACTION.includes(name));
 }
 
-describe('Gathering does not spend the action', () => {
-	it.each([0, 4])('keeps the action and offers no new one with %i stored', async remaining => {
+describe('Optional renewal after gathering', () => {
+	it.each([0, 4])('keeps movement and lets the player renew gathering with %i stored', async remaining => {
 		const id = await gatherer({ remaining });
 		await gatherOnce(id);
-
 		expect(await state(id)).toEqual({ fight: true, gather: false, remaining });
-		expect(await newActionButtons(id)).toEqual([]);
-		// Not even with a button left on an old page.
-		expect((await call('POST', `dinoz/${id}/irma`)).json().value).toBe(0);
-		expect(await state(id)).toEqual({ fight: true, gather: false, remaining });
+		const fiche = await call('GET', `dinoz/fiche/${id}`);
+		expect(fiche.json().actions.map((a: { name: Action }) => a.name)).toContain(Action.FIGHT);
+		expect(await newActionButtons(id)).toEqual(remaining ? [Action.ACTION] : [Action.IRMA, Action.IRMA5]);
 		expect(await potions()).toBe(50);
+		expect((await call('POST', `dinoz/${id}/irma`)).json().value).toBe(remaining ? 0 : 1);
+		expect((await call('POST', `dinoz/${id}/irma`)).json().value).toBe(0);
+		expect(await state(id)).toEqual({ fight: true, gather: true, remaining: Math.max(remaining - 1, 0) });
+		expect(await potions()).toBe(remaining ? 50 : 49);
+		await gatherOnce(id);
+	});
+	it('renews a collecting leader without charging an idle follower', async () => {
+		const leader = await gatherer();
+		const follower = await gatherer({}, leader);
+		await gatherOnce(leader);
+		expect(await newActionButtons(leader)).toEqual([Action.IRMAS, Action.IRMAS5]);
+		expect((await call('POST', `dinoz/${leader}/irma`)).json().value).toBe(1);
+		expect(await potions()).toBe(49);
+		expect(await state(follower)).toEqual({ fight: true, gather: true, remaining: 0 });
+		expect(await state(leader)).toEqual({ fight: true, gather: true, remaining: 0 });
+	});
+	it('allows a follower to renew its own gathering', async () => {
+		const leader = await gatherer();
+		const id = await gatherer({}, leader);
+		await gatherOnce(id);
+		expect(await newActionButtons(id)).toEqual([Action.IRMA, Action.IRMA5]);
+		expect((await call('POST', `dinoz/${id}/irma`)).json().value).toBe(1);
+		expect(await state(id)).toEqual({ fight: true, gather: true, remaining: 0 });
+		expect(await potions()).toBe(49);
 	});
 
 	it('gives the gathering back with every action spent out of the five', async () => {
@@ -97,31 +119,31 @@ describe('Gathering does not spend the action', () => {
 		expect(await newActionButtons(id)).toEqual([Action.IRMA, Action.IRMA5]);
 	});
 
-	it('does not charge a member of the group that only gathered', async () => {
+	it('uses a stored action for a member that gathered', async () => {
 		const leader = await gatherer({ fight: false, remaining: 2 });
 		const follower = await gatherer({ gather: false, remaining: 3 }, leader);
 		await call('POST', `dinoz/${leader}/irma`);
 		expect(await state(leader)).toEqual({ fight: true, gather: true, remaining: 1 });
-		expect(await state(follower)).toEqual({ fight: true, gather: false, remaining: 3 });
+		expect(await state(follower)).toEqual({ fight: true, gather: true, remaining: 2 });
 	});
 
-	it('stores the five whole actions for whoever only gathered', async () => {
+	it('renews gathering and stores four actions for the gathering follower', async () => {
 		const leader = await gatherer({ fight: false });
 		const follower = await gatherer({ gather: false }, leader);
 		expect((await call('POST', `dinoz/${leader}/irma5`)).statusCode).toBe(200);
 		expect(await state(leader)).toEqual({ fight: true, gather: true, remaining: 4 });
-		expect(await state(follower)).toEqual({ fight: true, gather: false, remaining: 5 });
+		expect(await state(follower)).toEqual({ fight: true, gather: true, remaining: 4 });
 		expect(await potions()).toBe(40);
 	});
 
-	it('keeps the inventory potion while the Dinoz can still act', async () => {
-		const id = await gatherer({ gather: false });
+	it('keeps the inventory potion until either action is spent', async () => {
+		const id = await gatherer();
 		const refused = await call('GET', `inventory/${id}/${POTION}`);
 		expect(refused.statusCode).toBe(400);
 		expect(refused.body).toContain('actionAvailable');
 		expect(await potions()).toBe(50);
 
-		await prisma.dinoz.update({ where: { id }, data: { fight: false } });
+		await gatherOnce(id);
 		expect((await call('GET', `inventory/${id}/${POTION}`)).statusCode).toBe(200);
 		expect(await state(id)).toEqual({ fight: true, gather: true, remaining: 0 });
 		expect(await potions()).toBe(49);
