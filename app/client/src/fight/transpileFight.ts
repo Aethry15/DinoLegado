@@ -70,6 +70,10 @@ const FIGHT_BACKGROUND_ALIASES: Readonly<Record<string, string>> = {
 	cextra: 'c_labo',
 	cpyra1: 'c_palais',
 	cpyra2: 'c_trone',
+	// The animation bundle only includes the portal, whirlpool and tower exterior for Dark World.
+	dk_baobob: 's_dkBaobob',
+	dk_damne: 's_dkChutes',
+	s_dkTower: 's_dkSwamp',
 	dw_cine: 's_cinema',
 	dw_portal: 'dnv_portal',
 	dw_chato: 'dnv_chateau',
