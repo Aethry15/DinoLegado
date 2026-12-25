@@ -762,6 +762,8 @@ export const placeListv2 = definePlaces({
 		name: 'fake2',
 		map: MapZone.DARKWORLD,
 		moves: [{ target: PlaceEnum.PORTAIL }],
+		// Motion Twin, map.xml: gather="cu4". The dark sprout of the mission `roid` grows here.
+		gathers: [GatherType.CUEILLE4],
 		background: 'dk_damne'
 	},
 	[PlaceEnum.TOUR_SOMBRE_ENTREE]: {

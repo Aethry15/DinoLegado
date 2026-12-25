@@ -192,11 +192,7 @@ export const gatherListV2: Record<GatherType, GatherDataV2> = {
 				2,
 				`skill(${skillKey(Skill.OEIL_DE_LYNX)})`
 			),
-			ingredients(
-				Ingredient.POUSSE_SOMBRE,
-				1,
-				`skill(${skillKey(Skill.OEIL_DE_LYNX)})+pos(${placeKey(PlaceEnum.TOUR_SOMBRE)})`
-			)
+			ingredients(Ingredient.POUSSE_SOMBRE, 1, `pos(${placeKey(PlaceEnum.DARK_FAKE_2)})`)
 		]
 	},
 	[GatherType.ENERGY1]: {
