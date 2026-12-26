@@ -503,6 +503,7 @@ export const initializeMonster = (
 		energy: BaseSpecialStats[SpecialStat.ENERGY],
 		maxEnergy: BaseSpecialStats[SpecialStat.ENERGY],
 		resilience: monster.resilience,
+		...(monster.firstBlow ? { firstBlow: monster.firstBlow } : {}),
 		stats: {
 			base: {
 				[ElementType.AIR]: monster.elements.air,

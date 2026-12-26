@@ -91,6 +91,8 @@ export interface DetailedFighter {
 	// Min damage
 	minDamage: number;
 	minAssaultDamage: number;
+	// Share of the full life of the target that the first assault takes at least. Gone once it lands.
+	firstBlow?: number;
 	// Perception
 	perception: boolean;
 	// Flying

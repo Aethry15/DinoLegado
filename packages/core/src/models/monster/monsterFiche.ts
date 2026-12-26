@@ -49,6 +49,8 @@ export type MonsterFiche = {
 	minDinozLevel?: number;
 	// The XP of this monster gets at least this zone multiplier, even where the map gives less.
 	minZoneXp?: number;
+	// Its first assault that lands takes at least this share of the full life of the target, whatever its defense.
+	firstBlow?: number;
 	special?: boolean;
 	skills?: Skill[];
 	canBeCaptured: boolean;
