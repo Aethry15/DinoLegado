@@ -135,8 +135,32 @@ export enum Monster {
 	ROKING = 'ROKING',
 	CRANITE = 'CRANITE',
 	CROKOCROC = 'CROKOCROC',
+	// Around Dinotown, the islands and the Dark World from level 60 (MT monsters.xml)
+	DARK_WANWAN = 'DARK_WANWAN',
+	DARK_ETHERWASP = 'DARK_ETHERWASP',
+	DARK_KABUKI = 'DARK_KABUKI',
+	DARK_MAHAMUTI = 'DARK_MAHAMUTI',
+	DARK_FEROSS = 'DARK_FEROSS',
+	DARK_QUETZU = 'DARK_QUETZU',
 	ANY = 'ANY'
 }
+
+/** Every place of the Dark World, for the monsters that live in all of it and also in places of other maps. */
+const DARK_WORLD_PLACES: readonly PlaceEnum[] = [
+	PlaceEnum.GOUFFRE,
+	PlaceEnum.TOUR_SOMBRE,
+	PlaceEnum.TOUR_SOMBRE_1,
+	PlaceEnum.TOUR_SOMBRE_2,
+	PlaceEnum.TOUR_SOMBRE_DONJON_1,
+	PlaceEnum.TOUR_SOMBRE_DONJON_2,
+	PlaceEnum.TOUR_SOMBRE_DONJON_3,
+	PlaceEnum.TOUR_SOMBRE_DONJON_LAST,
+	PlaceEnum.DARK_FAKE,
+	PlaceEnum.DARK_FAKE_2,
+	PlaceEnum.TOUR_SOMBRE_ENTREE,
+	PlaceEnum.PORTAIL,
+	PlaceEnum.GOSOMB
+];
 
 export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 	/* -------------------------------------------------
@@ -2860,6 +2884,176 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.ALL],
 		places: [PlaceEnum.CPORTE, PlaceEnum.CACROP, PlaceEnum.CPUITS, PlaceEnum.CTECNO, PlaceEnum.CCRANE],
 		canBeCaptured: false
+	},
+	// Dark Dinoz of levels 62 to 68. Motion Twin: DinoRPG/xml/fr/monsters.xml, darkic to darkih.
+	// The original gives them zones="4" (the Dark World) and a list of places of other maps, and both add up.
+	// Here `places` narrows `zones`, so the maps and every place are listed.
+	[Monster.DARK_WANWAN]: {
+		id: Monster.DARK_WANWAN,
+		name: 'darkic',
+		level: 62,
+		elements: { fire: 15, wood: 25, water: 5, lightning: 25, air: 15 },
+		resilience: 0,
+		hp: 200,
+		xp: 55,
+		odds: 40,
+		skills: [
+			Skill.MUR_DE_BOUE,
+			Skill.SHARIGNAN,
+			Skill.MAINS_COLLANTES,
+			Skill.BERSERK,
+			Skill.AMAZONIE,
+			Skill.PERCEPTION
+		],
+		zones: [MapZone.DINOWEST, MapZone.DARKWORLD],
+		places: [PlaceEnum.VILLA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE, ...DARK_WORLD_PLACES],
+		onlyInLevelRange: true,
+		canBeCaptured: false,
+		display: 'dinoz:BA0180B3141600100',
+		dark: true,
+		size: 350
+	},
+	[Monster.DARK_ETHERWASP]: {
+		id: Monster.DARK_ETHERWASP,
+		name: 'darkid',
+		level: 63,
+		elements: { fire: 10, wood: 20, water: 20, lightning: 25, air: 25 },
+		resilience: 0,
+		hp: 200,
+		xp: 60,
+		odds: 40,
+		skills: [
+			Skill.DOUBLE_FACE,
+			Skill.MAINS_COLLANTES,
+			Skill.RIVIERE_DE_VIE,
+			Skill.RECEPTABLE_THERMIQUE,
+			Skill.TWINOID_500MG,
+			Skill.SHARIGNAN,
+			Skill.PERCEPTION
+		],
+		zones: [MapZone.ILES, MapZone.ALL, MapZone.DARKWORLD],
+		places: [PlaceEnum.CHUTES_MUTANTES, PlaceEnum.DOME_SOULAFLOTTE, PlaceEnum.CCRANE, ...DARK_WORLD_PLACES],
+		onlyInLevelRange: true,
+		canBeCaptured: false,
+		display: 'dinoz:GJ02EOYoK98650000',
+		dark: true,
+		size: 350
+	},
+	[Monster.DARK_KABUKI]: {
+		id: Monster.DARK_KABUKI,
+		name: 'darkie',
+		level: 64,
+		elements: { fire: 20, wood: 15, water: 10, lightning: 10, air: 5 },
+		resilience: 0,
+		hp: 200,
+		xp: 65,
+		odds: 30,
+		skills: [
+			Skill.DOUBLE_FACE,
+			Skill.TWINOID_500MG,
+			Skill.BERSERK,
+			Skill.MUTINERIE,
+			Skill.MAINS_COLLANTES,
+			Skill.RIVIERE_DE_VIE,
+			Skill.PERCEPTION
+		],
+		zones: [MapZone.DINOWEST, MapZone.ALL, MapZone.DARKWORLD],
+		places: [PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE, PlaceEnum.CEXTRA, ...DARK_WORLD_PLACES],
+		onlyInLevelRange: true,
+		canBeCaptured: false,
+		display: 'dinoz:EK02BDTkG90550000',
+		dark: true,
+		size: 450
+	},
+	[Monster.DARK_MAHAMUTI]: {
+		id: Monster.DARK_MAHAMUTI,
+		name: 'darkif',
+		level: 65,
+		elements: { fire: 5, wood: 10, water: 20, lightning: 20, air: 10 },
+		resilience: 0,
+		hp: 300,
+		xp: 70,
+		odds: 20,
+		skills: [
+			Skill.MUE_ACQUEUSE,
+			Skill.DIETE_CHROMATIQUE,
+			Skill.CLEPTOMANE,
+			Skill.BANNI_DES_DIEUX,
+			Skill.ABYSSE,
+			Skill.DOUBLE_FACE,
+			Skill.RIVIERE_DE_VIE,
+			Skill.PERCEPTION
+		],
+		zones: [MapZone.ILES, MapZone.DINOWEST, MapZone.ALL, MapZone.DARKWORLD],
+		places: [PlaceEnum.DOME_SOULAFLOTTE, PlaceEnum.VILLA, PlaceEnum.CCRANE, ...DARK_WORLD_PLACES],
+		onlyInLevelRange: true,
+		canBeCaptured: false,
+		display: 'dinoz:FA00A1RJG90790000',
+		dark: true,
+		size: 450
+	},
+	[Monster.DARK_FEROSS]: {
+		id: Monster.DARK_FEROSS,
+		name: 'darkig',
+		level: 66,
+		elements: { fire: 25, wood: 20, water: 25, lightning: 20, air: 10 },
+		resilience: 0,
+		hp: 250,
+		xp: 75,
+		odds: 20,
+		skills: [
+			Skill.DOUBLE_FACE,
+			Skill.MAINS_COLLANTES,
+			Skill.FIEVRE_BRULANTE,
+			Skill.PLUMES_DE_PHOENIX,
+			Skill.PERCEPTION
+		],
+		zones: [MapZone.ILES, MapZone.DINOWEST, MapZone.ALL, MapZone.DARKWORLD],
+		places: [
+			PlaceEnum.DOME_SOULAFLOTTE,
+			PlaceEnum.VILLA,
+			PlaceEnum.POSTE_DE_GARDE,
+			PlaceEnum.CHATEAU_DE_DINOVILLE,
+			PlaceEnum.CEXTRA,
+			...DARK_WORLD_PLACES
+		],
+		onlyInLevelRange: true,
+		canBeCaptured: false,
+		display: 'dinoz:DK07HKYiQA8250000',
+		dark: true,
+		size: 400
+	},
+	[Monster.DARK_QUETZU]: {
+		id: Monster.DARK_QUETZU,
+		name: 'darkih',
+		level: 68,
+		elements: { fire: 10, wood: 25, water: 5, lightning: 25, air: 10 },
+		resilience: 0,
+		hp: 300,
+		xp: 80,
+		odds: 10,
+		skills: [
+			Skill.MORSURE_DU_SOLEIL,
+			Skill.EXTENUATION,
+			Skill.PLUMES_DE_PHOENIX,
+			Skill.RECEPTACLE_ROCHEUX,
+			Skill.PERCEPTION
+		],
+		zones: [MapZone.ILES, MapZone.DINOWEST, MapZone.ALL, MapZone.DARKWORLD],
+		places: [
+			PlaceEnum.CHUTES_MUTANTES,
+			PlaceEnum.DOME_SOULAFLOTTE,
+			PlaceEnum.VILLA,
+			PlaceEnum.POSTE_DE_GARDE,
+			PlaceEnum.CHATEAU_DE_DINOVILLE,
+			PlaceEnum.CEXTRA,
+			...DARK_WORLD_PLACES
+		],
+		onlyInLevelRange: true,
+		canBeCaptured: false,
+		display: 'dinoz:IJ02BDTkG919H0000',
+		dark: true,
+		size: 400
 	},
 	[Monster.ANY]: {
 		id: Monster.ANY,

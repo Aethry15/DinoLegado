@@ -1262,7 +1262,7 @@ export async function generateMonsterList(
 				)
 			: encounterMonsters;
 		for (const monsterEntry of fallback) {
-			monsterEntry.p = 100;
+			if (!monsterEntry.monster.onlyInLevelRange) monsterEntry.p = 100;
 		}
 	}
 	const mdelta = Math.max(Math.round(teamPowerLevel / 4), 2);
