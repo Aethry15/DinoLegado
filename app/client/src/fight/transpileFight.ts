@@ -303,6 +303,8 @@ const equippedCostumeDisplays = [Monster.VEGETOX_GUARD, Monster.GOBLIN].map(id =
 type VisualFighter = Extract<transpiled, { action: DinoAction.ADD }>['fighter'];
 
 const roamingColossi = new Set([Boss.DWARF_ARCHELION, Boss.BEHEMOTIN, Boss.SERPETHER].map(id => bossList[id].name));
+export const isRoamingColossus = (fighter: Pick<FighterRecap, 'attacker' | 'type' | 'name'>) =>
+	!fighter.attacker && fighter.type === FighterType.BOSS && roamingColossi.has(fighter.name);
 
 // Stagger the party on the left, clear of the giant sprite. Scene Y coordinates are half-scale.
 function colossusPartyPosition(index: number, count: number) {
@@ -517,7 +519,7 @@ export function transpileFight(
 	outcome?: PublicFightOutcome
 ) {
 	const fight = holdRevivedLife(rawFight);
-	const hasColossus = fighters.some(f => !f.attacker && f.type === FighterType.BOSS && roamingColossi.has(f.name));
+	const hasColossus = fighters.some(isRoamingColossus);
 	const history: transpiled[] = [];
 	// Basic tracking of active fighters, this may not cover all cases.
 	const activeFighters: FighterRecap[] = [];
