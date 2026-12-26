@@ -854,9 +854,9 @@ const startFight = (fightData: DetailedFight) => {
 				}
 			});
 
-			// Curse locker
+			// Curse locker: any opponent, monsters and bosses included (MT: `_loking` in ObjectsImpl.hx)
 			if (fighter.items.some(item => item.itemId === Item.CURSE_LOCKER)) {
-				const opponent = getLimitedRandomOpponent(fightData, fighter, [FighterType.DINOZ]);
+				const opponent = getLimitedRandomOpponent(fightData, fighter);
 
 				if (opponent) {
 					fightData.steps.push({
