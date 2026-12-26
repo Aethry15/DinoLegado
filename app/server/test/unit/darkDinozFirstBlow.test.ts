@@ -14,6 +14,9 @@ type User = Parameters<typeof calculateFightVsMonsters>[1];
 
 const DARK = ['darkic', 'darkid', 'darkie', 'darkif', 'darkig', 'darkih'] as const;
 const LIFE = 1000;
+const FIRST_BLOW = { min: 90, max: 150 };
+/** What a normal hit takes at most from a Dinoz with this defense. */
+const NORMAL_HIT = 20;
 /** With this defense, every normal hit stays at the minimum of 1. */
 const armoured = {
 	id: 1,
@@ -36,11 +39,11 @@ const armoured = {
 } as unknown as Team[number];
 
 /** Assaults of the monster, in order. A dodged one has no damage. */
-function assaults(key: (typeof DARK)[number] | 'goupi', seed: number, skillIds: Skill[] = []) {
+function assaults(key: (typeof DARK)[number] | 'goupi', seed: number, skillIds: Skill[] = [], life = LIFE) {
 	// So much life that it is still there after many turns.
 	const monster = { ...monsterByKey[key]!, hp: 1_000_000 };
 	const fight = calculateFightVsMonsters(
-		[{ ...armoured, skills: skillIds.map(skillId => ({ skillId })) }],
+		[{ ...armoured, life, maxLife: life, skills: skillIds.map(skillId => ({ skillId })) }],
 		{ id: 'player', cooker: false } as unknown as User,
 		PlaceEnum.FORCEBRUT,
 		[monster],
@@ -54,16 +57,23 @@ function assaults(key: (typeof DARK)[number] | 'goupi', seed: number, skillIds: 
 const seeds = Array.from({ length: 15 }, (_, i) => i);
 
 describe('first blow of the Dark Dinoz', () => {
-	it.each(DARK)('%s takes 30 % of the life with the first assault that lands, and only with that one', key => {
+	it.each(DARK)('%s takes 90 to 150 points with the first assault that lands, and only with that one', key => {
 		let landed = 0;
 		for (const seed of seeds) {
 			const [first, ...rest] = assaults(key, seed).filter(damage => damage !== null && damage > 0);
 			if (first === undefined) continue;
 			landed++;
-			expect(first).toBe(LIFE * 0.3);
-			for (const damage of rest) expect(damage).toBeLessThan(LIFE * 0.1);
+			expect(first).toBeGreaterThanOrEqual(FIRST_BLOW.min);
+			expect(first).toBeLessThanOrEqual(FIRST_BLOW.max);
+			for (const damage of rest) expect(damage).toBeLessThan(NORMAL_HIT);
 		}
 		expect(landed).toBeGreaterThan(10);
+	});
+
+	it('never takes more than 80 % of the life, so a Dinoz with little of it stands the first blow', () => {
+		const first = seeds.flatMap(seed => DARK.map(key => assaults(key, seed, [], 100).find(damage => damage)));
+		expect(first.filter(damage => damage === 80).length).toBeGreaterThan(50);
+		for (const damage of first) expect(damage ?? 0).toBeLessThanOrEqual(80);
 	});
 
 	it('is still to come after a dodge', () => {
@@ -71,12 +81,14 @@ describe('first blow of the Dark Dinoz', () => {
 			.flatMap(seed => DARK.map(key => assaults(key, seed, [Skill.REMANENCE_HERTZIENNE])))
 			.filter(damages => damages[0] === null && damages.some(damage => damage));
 		expect(dodgedFirst.length).toBeGreaterThan(0);
-		for (const damages of dodgedFirst) expect(damages.find(damage => damage)).toBe(LIFE * 0.3);
+		for (const damages of dodgedFirst) {
+			expect(damages.find(damage => damage)).toBeGreaterThanOrEqual(FIRST_BLOW.min);
+		}
 	});
 
 	it('changes nothing for the other monsters', () => {
 		for (const seed of seeds) {
-			for (const damage of assaults('goupi', seed)) expect(damage ?? 0).toBeLessThan(LIFE * 0.1);
+			for (const damage of assaults('goupi', seed)) expect(damage ?? 0).toBeLessThan(NORMAL_HIT);
 		}
 	});
 });

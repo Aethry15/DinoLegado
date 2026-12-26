@@ -4334,7 +4334,10 @@ const attackTarget = (
 
 		// The first blow of the Dark Dinoz always hurts, whatever the defense of the target.
 		const firstBlow = isAssault ? attacker.firstBlow : undefined;
-		if (firstBlow) damage = Math.max(damage, Math.round(target.maxHp * firstBlow));
+		if (firstBlow) {
+			const blow = randomBetweenSeeded(fightData.rng, firstBlow.min, firstBlow.max);
+			damage = Math.max(damage, Math.min(blow, Math.floor(target.maxHp * firstBlow.maxShare)));
+		}
 
 		// Apply defensive effects
 		damage = checkDefensiveEffects(

@@ -146,8 +146,9 @@ export enum Monster {
 }
 
 // With elements at 60 %, the defense of a trained Dinoz stopped nearly every hit of the Dark Dinoz. In the
-// original game their first one was the feared one.
-const DARK_DINOZ_FIRST_BLOW = 0.3;
+// original game their assaults took more than 100 points. Here only the first one does, and it never takes
+// more than 80 % of the life by itself, so that a Dinoz of level 60 still wins alone.
+const DARK_DINOZ_FIRST_BLOW = { min: 90, max: 150, maxShare: 0.8 } as const;
 
 export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 	/* -------------------------------------------------

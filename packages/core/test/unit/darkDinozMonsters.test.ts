@@ -39,7 +39,7 @@ describe('Dark Dinoz of levels 62 to 68', () => {
 				elements: { fire, wood, water, lightning, air },
 				dark: true,
 				minZoneXp: 2,
-				firstBlow: 0.3,
+				firstBlow: { min: 90, max: 150, maxShare: 0.8 },
 				minDinozLevel: 55,
 				canBeCaptured: false
 			});
