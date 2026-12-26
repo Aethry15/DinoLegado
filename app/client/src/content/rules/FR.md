@@ -1,6 +1,6 @@
 ## 1. Respect et comportement
 
-DinoRPG Remastered doit être utilisé de manière loyale et respectueuse.
+DinoLegado doit être utilisé de manière loyale et respectueuse.
 
 - Les insultes, menaces, comportements de harcèlement, propos discriminatoires et contenus manifestement illicites ou inappropriés sont interdits.
 - Le spam, la publicité abusive, l'usurpation d'identité, la divulgation des données personnelles d'un tiers ainsi que les liens dangereux, frauduleux ou trompeurs sont interdits.
@@ -27,12 +27,12 @@ DinoRPG Remastered doit être utilisé de manière loyale et respectueuse.
 
 ## 5. Signalements et sanctions
 
-- Un bug, une faille ou un comportement interdit peut être signalé à [contact@dinorpg.fr](mailto:contact@dinorpg.fr). Indiquez si possible le pseudonyme concerné, la date, une description précise et les éventuelles preuves ou étapes de reproduction.
+- Un bug, une faille ou un comportement interdit peut être signalé à [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com). Indiquez si possible le pseudonyme concerné, la date, une description précise et les éventuelles preuves ou étapes de reproduction.
 - Une faille non corrigée ne doit pas être publiée ou exploitée. Un signalement effectué de bonne foi ne sera pas considéré comme une tentative de triche.
 - Selon la gravité des faits, une infraction peut entraîner un avertissement, l'annulation d'un avantage ou d'une transaction, une restriction, une suspension ou la fermeture définitive du compte.
 - La sanction tient notamment compte de la gravité, de la répétition et du caractère volontaire des faits.
 - Il est interdit de contourner une sanction à l'aide d'un autre compte, d'un autre joueur ou de tout autre moyen.
-- Une sanction peut être contestée de manière respectueuse et factuelle à [contact@dinorpg.fr](mailto:contact@dinorpg.fr).
+- Une sanction peut être contestée de manière respectueuse et factuelle à [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com).
 
 ## 6. Modification du règlement
 
