@@ -113,6 +113,9 @@
 				<img :src="getImgURL('icons', 'info_button')" alt="info_button" />
 			</h3>
 			<div class="buttonLand" v-if="isMyAccount()">
+				<DZButton class="no-first-letter btn-wide nick-button" @click="nicknameOpen = true">{{
+					$t('accountPage.nickname.title')
+				}}</DZButton>
 				<DZButton class="no-first-letter btn-wide" @click="openPasswordModal">{{
 					$t(`accountPage.options.mdp`)
 				}}</DZButton>
@@ -122,11 +125,18 @@
 				<DZButton class="no-first-letter btn-wide" @click="openDeleteModal">{{
 					$t(`accountPage.options.delete`)
 				}}</DZButton>
-				<a class="privacy-contact" href="mailto:privacidad@dinolegado.com">{{ $t('betaAdmission.deletionRequest') }}</a>
 				<DZButton class="bSmall no-first-letter" back @click="option = false">{{ $t(`common.back`) }}</DZButton>
 			</div>
 		</div>
 	</transition>
+	<NicknameEditor
+		v-if="nicknameOpen && profile && isMyAccount()"
+		:key="profile.id"
+		:name="profile.name"
+		:available-at="profile.nicknameAvailableAt"
+		@changed="$emit('renamed', $event)"
+		@close="nicknameOpen = false"
+	/>
 	<ChangePasswordModal
 		v-if="passwordModalOpen"
 		:loading="passwordLoading"
@@ -159,9 +169,9 @@ import { RankingService } from '../../services/ranking.service.js';
 import DZButton from '../utils/DZButton.vue';
 //import { formatText } from '../../utils/formatText.js';
 import { formatDate } from '../../utils/formatDate.js';
-import { type UserProfile } from '@dinorpg/core/models/user/userProfile.js';
+import NicknameEditor from './NicknameEditor.vue';
 import ChangePasswordModal from '../modal/ChangePasswordModal.vue';
-import { UserService } from '../../services/user.service.js';
+import { UserService, type AccountProfile, type NicknameChange } from '../../services/user.service.js';
 
 export default defineComponent({
 	name: 'Profile',
@@ -176,6 +186,7 @@ export default defineComponent({
 			option: false as boolean,
 			//localStore: localStore(),
 			//dinozStore: dinozStore()
+			nicknameOpen: false,
 			passwordModalOpen: false,
 			passwordLoading: false,
 			passwordError: null as string | null,
@@ -189,7 +200,9 @@ export default defineComponent({
 			}
 		};
 	},
+	emits: { renamed: (_change: NicknameChange) => true },
 	components: {
+		NicknameEditor,
 		DZUser: defineAsyncComponent(() => import('../utils/DZUser.vue')),
 		DZButton,
 		ChangePasswordModal,
@@ -197,7 +210,7 @@ export default defineComponent({
 	},
 	props: {
 		profile: {
-			type: Object as PropType<UserProfile> | null,
+			type: Object as PropType<AccountProfile> | null,
 			required: true
 		},
 		isOwner: {
@@ -500,17 +513,18 @@ export default defineComponent({
 		margin-bottom: 5px;
 	}
 }
+.nick-button {
+	font-size: 9pt;
+	max-width: 100%;
+	white-space: nowrap;
+}
 .btn-wide {
 	width: auto !important;
 	min-width: 145px;
 	padding: 0 15px;
 	background-size: 100% 100% !important;
 }
-.privacy-contact {
-	flex-basis: 100%;
-	margin-block: 6px;
-	text-align: center;
-}
+
 .no-first-letter {
 	&::first-letter {
 		color: inherit !important;

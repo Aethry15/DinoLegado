@@ -1131,6 +1131,7 @@ model User {
   forumRestriction ForumRestriction?
 
   name        String    @unique
+  nicknameChangedAt DateTime? @db.Timestamptz(3)
 
   password    String
 

@@ -17,7 +17,7 @@
 		<div class="cards">
 			<GoalsCard :profileStats="profile.stats" :isOwner="isOwner" />
 			<div class="profilCard">
-				<ProfileGame :profile="profile" :isOwner="isOwner" />
+				<ProfileGame @renamed="onRenamed" :profile="profile" :isOwner="isOwner" />
 				<EpicRewardsCard :epicRewards="profile.rewards" :isOwner="isOwner" />
 			</div>
 		</div>
@@ -48,7 +48,7 @@ import GoalsCard from '../components/account/GoalsCard.vue';
 import EpicRewardsCard from '../components/account/EpicRewardsCard.vue';
 import ProfileGame from '../components/account/ProfileGame.vue';
 import MyDinoz from '../components/account/MyDinoz.vue';
-import { UserService } from '../services/user.service.js';
+import { type AccountProfile, type NicknameChange, UserService } from '../services/user.service.js';
 import { userStore } from '../store/userStore';
 import { sessionStore } from '../store/sessionStore';
 import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
@@ -65,7 +65,7 @@ export default defineComponent({
 	},
 	data() {
 		return {
-			profile: null as UserProfile | null,
+			profile: null as AccountProfile | null,
 			isOwner: false,
 			dataLoaded: false as boolean
 		};
@@ -124,6 +124,12 @@ export default defineComponent({
 		},
 		async onProfileUpdated() {
 			await this.loadProfile();
+		},
+		onRenamed(change: NicknameChange) {
+			if (!this.profile || this.profile.id !== this.uStore.id) return;
+			this.profile.name = change.name;
+			this.profile.nicknameAvailableAt = change.availableAt;
+			this.uStore.name = change.name;
 		},
 		async notifyTutorialAccountVisit(): Promise<void> {
 			try {

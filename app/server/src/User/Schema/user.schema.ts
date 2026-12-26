@@ -12,6 +12,14 @@ export const createUserSchema = z.object({
 
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 
+export const nicknameSchema = z.strictObject({
+	name: z
+		.string()
+		.trim()
+		.normalize('NFC')
+		.pipe(createUserSchema.shape.name.regex(/^[\p{L}\p{N}][\p{L}\p{N} ._-]*$/u))
+});
+
 export const acceptGameRulesSchema = z.object({
 	version: z.literal(GAME_RULES_VERSION)
 });

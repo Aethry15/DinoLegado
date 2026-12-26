@@ -9,6 +9,7 @@ import { databaseStaffClock } from '../Staff/access.js';
 import { SALT_ROUNDS } from '../User/Controller/createUser.controller.js';
 import { ensureAccountIdentity } from '../User/Service/accountSession.service.js';
 import { accountTokenHash, issueAccountToken } from '../User/Service/accountToken.service.js';
+import { lockNickname, nicknameTaken } from '../User/Service/nickname.service.js';
 import { provisionUserTx } from '../User/Service/provisionUserTx.service.js';
 import {
 	attachBetaInvitation,
@@ -232,6 +233,7 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 			const invitationId = codeHash && (await findOpenBetaInvitation(tx, campaign.id, codeHash));
 			if (policy.invitationKey && !invitationId) return { status: 'unavailable' as const };
 			// Alias availability is checked only after ownership of the submitted mailbox is proved.
+			await lockNickname(tx, input.name);
 			const pending = await tx.betaAdmissionRequest.create({
 				select: { id: true },
 				data: {
@@ -383,7 +385,8 @@ export function createAdmission(policy: AdmissionQaPolicy, official?: OfficialAd
 				}))
 			)
 				return false;
-			if (await tx.user.findUnique({ where: { name: pending.name }, select: { id: true } })) return false;
+			await lockNickname(tx, pending.name);
+			if (await nicknameTaken(tx, pending.name)) return false;
 			const user = await provisionUserTx(tx, {
 				name: pending.name,
 				passwordHash: pending.passwordHash,
