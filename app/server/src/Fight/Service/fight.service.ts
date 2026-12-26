@@ -379,6 +379,8 @@ export async function fightMonstersAtPlace(
 		);
 	}
 	const result = await settleFightRewards(tx ?? null, team, monsters, fightResult, placeId, user, {
+		// On the move the group still stands at the place it leaves: the XP is that of the place of the fight.
+		zoneXpPlaceId: placeId,
 		...options,
 		// Los Colosos son de Caushemesh, cuya XP no se dobla, aunque dos se cacen fuera de su mapa.
 		ignoreZoneXp: !!colossus,
@@ -675,6 +677,7 @@ async function settleFightRewards(
 
 		let xp = 0;
 		const cur = d.level / teamLevel;
+		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(options.zoneXpPlaceId ?? d.placeId);
 
 		/** Restrict the use of low level dinoz in order to make easy money **/
 		let gfact = 1.0;
@@ -692,13 +695,14 @@ async function settleFightRewards(
 			if (d.level <= 5) monsterXp += XP_NEWB_BONUS[d.level - 1] * cur;
 			// bonus for fighters of same level of the monster
 			if (Math.abs(f.level - d.level) <= 5 && f.xpBonus) monsterXp += f.xpBonus;
+			// The Dark Dinoz give x2 in Dinoland too, where the other monsters stay at x1.
+			if (f.minZoneXp && !options.ignoreZoneXp) monsterXp *= Math.max(1, f.minZoneXp / zoneMultiplier);
 			xp += monsterXp;
 		}
 
 		xp = calculatePvExp(xp, d.level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel);
 
 		xp = calculateXPBonus(d, xp, user);
-		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(d.placeId);
 		xp = Math.max(0, Math.round(xp * zoneMultiplier * (options.xpMultiplier ?? 1)));
 		const max = getMaxXp(d);
 		const reachedXpThreshold = d.experience + xp >= max;
@@ -1068,6 +1072,9 @@ function getMonsterActiveEvent(monster: MonsterFiche, activeEvents: ActiveGameEv
 	return activeEvents.find(activeEvent => monster.events?.includes(activeEvent.event));
 }
 
+/** Chance that a Dinoz of their level attracts a Dark Dinoz to an encounter. */
+const DARK_DINOZ_CHANCE = 0.5;
+
 /**
  * @summary Return a list of monsters to fight
  * @param team List of dinoz
@@ -1167,6 +1174,10 @@ export async function generateMonsterList(
 		// MT dungeons have their own canonical XML monster roster.
 		if (dungeonRoster !== null) {
 			return dungeonRoster.has(getMonsterKeyById(monster.id) ?? '');
+		}
+		// The Dark Dinoz are attracted one by one, below: by level they would hide the other monsters.
+		if (monster.minDinozLevel) {
+			return false;
 		}
 		// Febrez is inserted once per encounter using the original 30% event chance.
 		if (monster.id === Monster.FEBREZA) {
@@ -1296,6 +1307,19 @@ export async function generateMonsterList(
 	}
 	if (ml.length === 0) {
 		return monsterArray;
+	}
+	// Each Dinoz of their level, leader or follower, attracts a Dark Dinoz in half of the encounters.
+	// The whole group fights it, and the usual monsters fill the rest.
+	if (dungeonRoster === null) {
+		const darkDinoz = Object.values(monsterList).filter(m => m.minDinozLevel && monsterLivesAt(m, place));
+		for (const { level } of team) {
+			if (monsterLevel >= teamPowerLevel) break;
+			const attracted = darkDinoz.filter(monster => level >= monster.minDinozLevel!);
+			if (attracted.length === 0 || Math.random() >= DARK_DINOZ_CHANCE) continue;
+			const { monster } = weightedRandom(attracted.map(monster => ({ monster, odds: monster.odds })));
+			monsterLevel += monster.level;
+			monsterArray.push(monster);
+		}
 	}
 	const initialCount = monsterArray.length;
 	const initialBudget = teamPowerLevel - monsterLevel;
