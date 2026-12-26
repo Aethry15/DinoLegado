@@ -1,6 +1,6 @@
 /**
  * The Dark Dinoz of levels 62 to 68: who meets them, and the XP they give with the general multiplier (x4)
- * and the one of the zone (x2 in the west of Dinotown, and also in the rest of Dinoland,
+ * and the one of the zone (x2 in the west of Dinotown and in the islands, and also in the rest of Dinoland,
  * where the other monsters stay at x1).
  */
 import { randomUUID } from 'node:crypto';
@@ -95,17 +95,26 @@ async function winAgainst(keys: MonsterKey[], placeId: PlaceEnum, levels: number
 	return experience(ids);
 }
 
-async function met(placeId: PlaceEnum, ...levels: number[]) {
+/** 200 encounters of a group, always the same ones. */
+async function encounters(placeId: PlaceEnum, ...levels: number[]) {
 	const team = levels.map((level, index) => ({ id: index + 1, level, placeId }));
-	const random = vi.spyOn(Math, 'random');
-	const seen = new Set<string>();
-	for (let i = 0; i < 200; i++) {
-		random.mockReturnValue((i + 0.5) / 200);
-		for (const monster of await generateMonsterList(team, placeId)) seen.add(monster.name);
-	}
+	let seed = 12345;
+	const random = vi.spyOn(Math, 'random').mockImplementation(() => {
+		seed = (seed * 1103515245 + 12345) % 2147483648;
+		return seed / 2147483648;
+	});
+	const lists: string[][] = [];
+	for (let i = 0; i < 200; i++) lists.push((await generateMonsterList(team, placeId)).map(monster => monster.name));
 	random.mockRestore();
+	return lists;
+}
+
+async function met(placeId: PlaceEnum, ...levels: number[]) {
+	const seen = new Set((await encounters(placeId, ...levels)).flat());
 	return DARK.filter(key => seen.has(key));
 }
+
+const darkIn = (list: string[]) => list.filter(name => DARK.includes(name)).length;
 
 /** XP of the original formula, with x1.6 and x4 for these levels, for the monsters that were really fought. */
 function expectedXp(fight: FightResult, placeId: PlaceEnum, level: number, teamLevel: number, zone: number) {
@@ -124,56 +133,55 @@ function expectedXp(fight: FightResult, placeId: PlaceEnum, level: number, teamL
 }
 
 describe('Who meets the Dark Dinoz', () => {
-	it('starts three levels below each of them', async () => {
-		expect(await met(PlaceEnum.VILLA, 58)).toEqual([]);
-		expect(await met(PlaceEnum.VILLA, 59)).toEqual(['darkic']);
-		expect(await met(PlaceEnum.VILLA, 60)).toEqual(['darkic', 'darkid']);
-		expect(await met(PlaceEnum.VILLA, 65)).toEqual(DARK);
-	});
-
 	it.each([
 		PlaceEnum.FORCEBRUT,
 		PlaceEnum.COLLINES_ESCARPEES,
 		PlaceEnum.FOUTAINE_DE_JOUVENCE,
 		PlaceEnum.DINOVILLE,
 		PlaceEnum.PORT_DE_PRECHE,
-		PlaceEnum.DINOPLAZA
-	])('are also at place %i, from the same level', async placeId => {
-		expect(await met(placeId, 58)).toEqual([]);
-		expect(await met(placeId, 59)).toEqual(['darkic']);
-		expect(await met(placeId, 65)).toEqual(DARK);
+		PlaceEnum.DINOPLAZA,
+		PlaceEnum.VILLA,
+		PlaceEnum.CHUTES_MUTANTES,
+		PlaceEnum.DOME_SOULAFLOTTE
+	])('starts at level 55 at place %i', async placeId => {
+		expect(await met(placeId, 54)).toEqual([]);
+		expect(await met(placeId, 55)).toEqual(DARK);
 	});
 
 	it('has no upper level', async () => {
-		expect(await met(PlaceEnum.VILLA, 80)).toEqual(DARK);
 		expect(await met(PlaceEnum.FORCEBRUT, 80)).toEqual(DARK);
 	});
 
 	it('needs only one Dinoz of the level in the group, the leader or a follower', async () => {
-		expect(await met(PlaceEnum.VILLA, 20, 20)).toEqual([]);
-		expect(await met(PlaceEnum.VILLA, 59, 20, 5)).toEqual(['darkic']);
-		expect(await met(PlaceEnum.FORCEBRUT, 5, 20, 59)).toEqual(['darkic']);
+		expect(await met(PlaceEnum.FORCEBRUT, 54, 54, 54)).toEqual([]);
+		expect(await met(PlaceEnum.FORCEBRUT, 55, 20, 5)).toEqual(DARK);
+		expect(await met(PlaceEnum.FORCEBRUT, 5, 20, 55)).toEqual(DARK);
 	});
 
-	it.each([
-		PlaceEnum.CHUTES_MUTANTES,
-		PlaceEnum.DOME_SOULAFLOTTE,
-		PlaceEnum.GOUFFRE,
-		PlaceEnum.CCRANE,
-		PlaceEnum.CEXTRA
-	])('are not at place %i, outside Dinoland', async placeId => {
-		expect(await met(placeId, 65)).toEqual([]);
+	it.each([PlaceEnum.FORCEBRUT, PlaceEnum.VILLA, PlaceEnum.CHUTES_MUTANTES])(
+		'mixes them at random with the others at place %i',
+		async placeId => {
+			for (const level of [55, 60, 70]) {
+				const lists = await encounters(placeId, level);
+				const share = lists.filter(list => darkIn(list) > 0).length / lists.length;
+				expect(share).toBeGreaterThan(0.4);
+				expect(share).toBeLessThan(0.6);
+				for (const list of lists) expect(list.length).toBeGreaterThan(0);
+			}
+		}
+	);
+
+	it('brings at most one for each Dinoz of the level', async () => {
+		expect(Math.max(...(await encounters(PlaceEnum.FORCEBRUT, 60, 20, 20)).map(darkIn))).toBe(1);
+		expect(Math.max(...(await encounters(PlaceEnum.FORCEBRUT, 60, 60, 20)).map(darkIn))).toBe(2);
 	});
 
-	it.each([
-		[PlaceEnum.VILLA, 1],
-		[PlaceEnum.DINOVILLE, 1],
-		[PlaceEnum.FORCEBRUT, 45],
-		[PlaceEnum.POSTE_DE_GARDE, 45],
-		[PlaceEnum.CHATEAU_DE_DINOVILLE, 58]
-	])('keeps them away from the Dinoz without monsters of its level at place %i', async (placeId, level) => {
-		expect(await met(placeId, level)).toEqual([]);
-	});
+	it.each([PlaceEnum.GOUFFRE, PlaceEnum.CCRANE, PlaceEnum.CEXTRA])(
+		'are not at place %i, in the Dark World or Caushemesh',
+		async placeId => {
+			expect(await met(placeId, 65)).toEqual([]);
+		}
+	);
 });
 
 describe('XP of the Dark Dinoz', () => {
@@ -190,6 +198,8 @@ describe('XP of the Dark Dinoz', () => {
 		['darkie', PlaceEnum.POSTE_DE_GARDE, [64], [832]],
 		['darkif', PlaceEnum.VILLA, [65], [896]],
 		['darkih', PlaceEnum.POSTE_DE_GARDE, [68], [1024]],
+		// The islands give x2 too, from the first level that meets them.
+		['darkic', PlaceEnum.CHUTES_MUTANTES, [55], [704]],
 		// A group shares it by level: 65/130 for each one.
 		['darkih', PlaceEnum.CHATEAU_DE_DINOVILLE, [65, 65], [512, 512]],
 		// A follower far below the level gets its share too: 80 x 65/85 x 1.6 and 80 x 20/85 x 1.8.

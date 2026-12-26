@@ -45,9 +45,8 @@ export type MonsterFiche = {
 	level: number;
 	zones: MapZone[];
 	places?: PlaceEnum[];
-	// Never drawn when no monster of the place matches the level of the Dinoz: a level 45 Dinoz must not
-	// meet a level 66 one because of that fallback.
-	onlyInLevelRange?: boolean;
+	// Kept out of the usual draw by level: each Dinoz of at least this level may attract one, at random.
+	minDinozLevel?: number;
 	// The XP of this monster gets at least this zone multiplier, even where the map gives less.
 	minZoneXp?: number;
 	special?: boolean;

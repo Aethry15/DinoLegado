@@ -1063,6 +1063,9 @@ function getMonsterActiveEvent(monster: MonsterFiche, activeEvents: ActiveGameEv
 	return activeEvents.find(activeEvent => monster.events?.includes(activeEvent.event));
 }
 
+/** Chance that a Dinoz of their level attracts a Dark Dinoz to an encounter. */
+const DARK_DINOZ_CHANCE = 0.5;
+
 /**
  * @summary Return a list of monsters to fight
  * @param team List of dinoz
@@ -1162,6 +1165,10 @@ export async function generateMonsterList(
 		// MT dungeons have their own canonical XML monster roster.
 		if (dungeonRoster !== null) {
 			return dungeonRoster.has(getMonsterKeyById(monster.id) ?? '');
+		}
+		// The Dark Dinoz are attracted one by one, below: by level they would hide the other monsters.
+		if (monster.minDinozLevel) {
+			return false;
 		}
 		// Febrez is inserted once per encounter using the original 30% event chance.
 		if (monster.id === Monster.FEBREZA) {
@@ -1264,7 +1271,7 @@ export async function generateMonsterList(
 				)
 			: encounterMonsters;
 		for (const monsterEntry of fallback) {
-			if (!monsterEntry.monster.onlyInLevelRange) monsterEntry.p = 100;
+			monsterEntry.p = 100;
 		}
 	}
 	const mdelta = Math.max(Math.round(teamPowerLevel / 4), 2);
@@ -1291,6 +1298,19 @@ export async function generateMonsterList(
 	}
 	if (ml.length === 0) {
 		return monsterArray;
+	}
+	// Each Dinoz of their level, leader or follower, attracts a Dark Dinoz in half of the encounters.
+	// The whole group fights it, and the usual monsters fill the rest.
+	if (dungeonRoster === null) {
+		const darkDinoz = Object.values(monsterList).filter(m => m.minDinozLevel && monsterLivesAt(m, place));
+		for (const { level } of team) {
+			if (monsterLevel >= teamPowerLevel) break;
+			const attracted = darkDinoz.filter(monster => level >= monster.minDinozLevel!);
+			if (attracted.length === 0 || Math.random() >= DARK_DINOZ_CHANCE) continue;
+			const { monster } = weightedRandom(attracted.map(monster => ({ monster, odds: monster.odds })));
+			monsterLevel += monster.level;
+			monsterArray.push(monster);
+		}
 	}
 	const initialCount = monsterArray.length;
 	const initialBudget = teamPowerLevel - monsterLevel;
