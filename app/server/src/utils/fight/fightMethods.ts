@@ -4332,6 +4332,13 @@ const attackTarget = (
 		// Get damage
 		let damage = calculateDamage(fightData.rng, attacker, target, attack, defense, isAssault, isCritical);
 
+		// The first blow of the Dark Dinoz always hurts, whatever the defense of the target.
+		const firstBlow = isAssault ? attacker.firstBlow : undefined;
+		if (firstBlow) {
+			const blow = randomBetweenSeeded(fightData.rng, firstBlow.min, firstBlow.max);
+			damage = Math.max(damage, Math.min(blow, Math.floor(target.maxHp * firstBlow.maxShare)));
+		}
+
 		// Apply defensive effects
 		damage = checkDefensiveEffects(
 			fightData,
@@ -4405,6 +4412,9 @@ const attackTarget = (
 			// Difference with MT code, if the assault is dodged (due to flying or dodge) or the skill is super dodged, then intangible is not cancelled
 			break_intangible = false;
 		}
+
+		// A dodged blow, or one lost on an intangible target, is still to come.
+		if (firstBlow && damage > 0 && !break_intangible) delete attacker.firstBlow;
 
 		// Febrez's landed attacks heal instead of dealing damage (MT Saint-Valentin).
 		const febrezHeal =

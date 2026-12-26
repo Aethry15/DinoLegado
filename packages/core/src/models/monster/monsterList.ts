@@ -145,6 +145,11 @@ export enum Monster {
 	ANY = 'ANY'
 }
 
+// With elements at 60 %, the defense of a trained Dinoz stopped nearly every hit of the Dark Dinoz. In the
+// original game their assaults took more than 100 points. Here only the first one does, and it never takes
+// more than 80 % of the life by itself, so that a Dinoz of level 60 still wins alone.
+const DARK_DINOZ_FIRST_BLOW = { min: 90, max: 150, maxShare: 0.8 } as const;
+
 export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 	/* -------------------------------------------------
 	 * DINOVILLE
@@ -2892,6 +2897,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.DINOLAND, MapZone.DINOWEST, MapZone.ILES],
 		minDinozLevel: 55,
 		minZoneXp: 2,
+		firstBlow: DARK_DINOZ_FIRST_BLOW,
 		canBeCaptured: false,
 		display: 'dinoz:BA0180B3141600100',
 		dark: true,
@@ -2919,6 +2925,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.DINOLAND, MapZone.DINOWEST, MapZone.ILES],
 		minDinozLevel: 55,
 		minZoneXp: 2,
+		firstBlow: DARK_DINOZ_FIRST_BLOW,
 		canBeCaptured: false,
 		display: 'dinoz:GJ02EOYoK98650000',
 		dark: true,
@@ -2946,6 +2953,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.DINOLAND, MapZone.DINOWEST, MapZone.ILES],
 		minDinozLevel: 55,
 		minZoneXp: 2,
+		firstBlow: DARK_DINOZ_FIRST_BLOW,
 		canBeCaptured: false,
 		display: 'dinoz:EK02BDTkG90550000',
 		dark: true,
@@ -2974,6 +2982,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.DINOLAND, MapZone.DINOWEST, MapZone.ILES],
 		minDinozLevel: 55,
 		minZoneXp: 2,
+		firstBlow: DARK_DINOZ_FIRST_BLOW,
 		canBeCaptured: false,
 		display: 'dinoz:FA00A1RJG90790000',
 		dark: true,
@@ -2999,6 +3008,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.DINOLAND, MapZone.DINOWEST, MapZone.ILES],
 		minDinozLevel: 55,
 		minZoneXp: 2,
+		firstBlow: DARK_DINOZ_FIRST_BLOW,
 		canBeCaptured: false,
 		display: 'dinoz:DK07HKYiQA8250000',
 		dark: true,
@@ -3024,6 +3034,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		zones: [MapZone.DINOLAND, MapZone.DINOWEST, MapZone.ILES],
 		minDinozLevel: 55,
 		minZoneXp: 2,
+		firstBlow: DARK_DINOZ_FIRST_BLOW,
 		canBeCaptured: false,
 		display: 'dinoz:IJ02BDTkG919H0000',
 		dark: true,
