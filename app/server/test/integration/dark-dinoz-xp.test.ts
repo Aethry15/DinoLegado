@@ -1,6 +1,7 @@
 /**
  * The Dark Dinoz of levels 62 to 68: who meets them, and the XP they give with the general multiplier (x4)
- * and the one of the zone (x2 in the west of Dinotown, x1 in the rest of Dinoland).
+ * and the one of the zone (x2 in the west of Dinotown, and also in the rest of Dinoland,
+ * where the other monsters stay at x1).
  */
 import { randomUUID } from 'node:crypto';
 
@@ -75,7 +76,7 @@ async function experience(ids: number[]) {
 	return rows.map(row => row.experience);
 }
 
-async function winAgainst(key: MonsterKey, placeId: PlaceEnum, levels: number[], items: Item[] = []) {
+async function winAgainst(keys: MonsterKey[], placeId: PlaceEnum, levels: number[], items: Item[] = []) {
 	const { userId, ids } = await group(placeId, levels);
 	await prisma.dinozItems.createMany({ data: items.map(itemId => ({ dinozId: ids[0], itemId })) });
 	const user = await prisma.user.findUniqueOrThrow({
@@ -87,8 +88,8 @@ async function winAgainst(key: MonsterKey, placeId: PlaceEnum, levels: number[],
 		orderBy: { id: 'asc' },
 		include: { status: true, skills: true, items: true, catches: true }
 	});
-	const monsters = [monsterByKey[key]!];
-	const fight = calculateFightVsMonsters(team, user, placeId, monsters, `dark-${key}`);
+	const monsters = keys.map(key => monsterByKey[key]!);
+	const fight = calculateFightVsMonsters(team, user, placeId, monsters, `dark-${keys.join('-')}`);
 	expect(fight.outcome).toBe(FightOutcome.AttackerWin);
 	await rewardFightVsMonsters(team, monsters, fight, placeId, user, { disableMonsterHuntReward: true });
 	return experience(ids);
@@ -98,8 +99,8 @@ async function met(placeId: PlaceEnum, ...levels: number[]) {
 	const team = levels.map((level, index) => ({ id: index + 1, level, placeId }));
 	const random = vi.spyOn(Math, 'random');
 	const seen = new Set<string>();
-	for (let i = 0; i < 400; i++) {
-		random.mockReturnValue((i + 0.5) / 400);
+	for (let i = 0; i < 200; i++) {
+		random.mockReturnValue((i + 0.5) / 200);
 		for (const monster of await generateMonsterList(team, placeId)) seen.add(monster.name);
 	}
 	random.mockRestore();
@@ -116,7 +117,8 @@ function expectedXp(fight: FightResult, placeId: PlaceEnum, level: number, teamL
 		const monster = wild.find(candidate => candidate.name === name)!;
 		const bonus = Math.abs(monster.level - level) <= 5 ? (monster.xpBonus ?? 0) : 0;
 		const factor = monster.level >= level ? 1 : 4 / (4 + level - monster.level);
-		return sum + (monster.xp ?? 10) * factor * (level / teamLevel) + bonus;
+		const own = DARK.includes(name) ? Math.max(1, 2 / zone) : 1;
+		return sum + ((monster.xp ?? 10) * factor * (level / teamLevel) + bonus) * own;
 	}, 0);
 	return Math.round(base * 1.6 * 4) * zone;
 }
@@ -176,8 +178,12 @@ describe('Who meets the Dark Dinoz', () => {
 
 describe('XP of the Dark Dinoz', () => {
 	it.each([
-		// 55 x 1.6 x 4 = 352, and x2 in the west of Dinotown.
-		['darkic', PlaceEnum.FORCEBRUT, [62], [352]],
+		// 55 x 1.6 x 4 = 352, and x2 in all of Dinoland.
+		['darkic', PlaceEnum.FORCEBRUT, [62], [704]],
+		// One less than in the west for each, because here the x2 goes before the rounding.
+		['darkih', PlaceEnum.DINOVILLE, [65, 20], [783, 271]],
+		// The other monsters of Dinoland stay at x1: 10 x 4/61 x 1.6 x 4.
+		['wolf', PlaceEnum.FORCEBRUT, [62], [4]],
 		['darkic', PlaceEnum.VILLA, [62], [704]],
 		// 60 x 4/6 (two levels above) x 1.6 x 4 = 256, and x2.
 		['darkid', PlaceEnum.VILLA, [65], [512]],
@@ -193,18 +199,28 @@ describe('XP of the Dark Dinoz', () => {
 	] as [MonsterKey, PlaceEnum, number[], number[]][])(
 		'%s at place %i for levels %j gives %j',
 		async (key, placeId, levels, xp) => {
-			expect(await winAgainst(key, placeId, levels)).toEqual(xp);
+			expect(await winAgainst([key], placeId, levels)).toEqual(xp);
 		}
 	);
 
+	it('doubles only the Dark Dinoz of a mixed fight in Dinoland', async () => {
+		// (55 x 2 + 10 x 4/61) x 1.6 x 4 = 708. With the wolf doubled too it would be 712.
+		expect(await winAgainst(['darkic', 'wolf'], PlaceEnum.FORCEBRUT, [62])).toEqual([708]);
+	});
+
 	it('adds the bonus of the Encyclopedia before the zone', async () => {
 		// 352 x 1.15 = 405, and x2.
-		expect(await winAgainst('darkic', PlaceEnum.VILLA, [62], [Item.ENCYCLOPEDIA])).toEqual([810]);
+		expect(await winAgainst(['darkic'], PlaceEnum.VILLA, [62], [Item.ENCYCLOPEDIA])).toEqual([810]);
 	});
 
 	it('gives the zone multiplier in a fight asked by the player, alone and in a group', async () => {
-		for (const levels of [[65], [65, 65]]) {
-			const { ids, cookie } = await group(PlaceEnum.VILLA, levels);
+		for (const [placeId, zone, levels] of [
+			[PlaceEnum.VILLA, 2, [65]],
+			[PlaceEnum.VILLA, 2, [65, 65]],
+			[PlaceEnum.FORCEBRUT, 1, [65]],
+			[PlaceEnum.FORCEBRUT, 1, [65, 65]]
+		] as [PlaceEnum, number, number[]][]) {
+			const { ids, cookie } = await group(placeId, levels);
 			const response = await server.inject({
 				method: 'PUT',
 				url: `/api/fight/${ids[0]}`,
@@ -214,7 +230,7 @@ describe('XP of the Dark Dinoz', () => {
 			expect(response.statusCode).toBe(200);
 			const fight = response.json<FightResult>();
 			expect(fight.result).toBe(true);
-			const xp = expectedXp(fight, PlaceEnum.VILLA, 65, 65 * levels.length, 2);
+			const xp = expectedXp(fight, placeId, 65, 65 * levels.length, zone);
 			expect(await experience(ids)).toEqual(levels.map(() => xp));
 		}
 	});

@@ -35,6 +35,7 @@ describe('Dark Dinoz of levels 62 to 68', () => {
 			odds,
 			elements: { fire, wood, water, lightning, air },
 			dark: true,
+			minZoneXp: 2,
 			canBeCaptured: false
 		});
 		for (const skill of monster.skills!) expect(skillList[skill]).toBeDefined();

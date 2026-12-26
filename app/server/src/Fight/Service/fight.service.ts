@@ -668,6 +668,7 @@ async function settleFightRewards(
 
 		let xp = 0;
 		const cur = d.level / teamLevel;
+		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(options.zoneXpPlaceId ?? d.placeId);
 
 		/** Restrict the use of low level dinoz in order to make easy money **/
 		let gfact = 1.0;
@@ -685,13 +686,14 @@ async function settleFightRewards(
 			if (d.level <= 5) monsterXp += XP_NEWB_BONUS[d.level - 1] * cur;
 			// bonus for fighters of same level of the monster
 			if (Math.abs(f.level - d.level) <= 5 && f.xpBonus) monsterXp += f.xpBonus;
+			// The Dark Dinoz give x2 in Dinoland too, where the other monsters stay at x1.
+			if (f.minZoneXp && !options.ignoreZoneXp) monsterXp *= Math.max(1, f.minZoneXp / zoneMultiplier);
 			xp += monsterXp;
 		}
 
 		xp = calculatePvExp(xp, d.level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel);
 
 		xp = calculateXPBonus(d, xp, user);
-		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(options.zoneXpPlaceId ?? d.placeId);
 		xp = Math.max(0, Math.round(xp * zoneMultiplier * (options.xpMultiplier ?? 1)));
 		const max = getMaxXp(d);
 		const reachedXpThreshold = d.experience + xp >= max;
