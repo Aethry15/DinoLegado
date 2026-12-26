@@ -1,4 +1,4 @@
-import { alzaimDialogs } from './alzaim.dialog.js';
+import { alzaimDialogs, alzaimMissionDialogs } from './alzaim.dialog.js';
 import { archisageDialog } from './archisage.dialog.js';
 import { atlanteGuardDialog } from './atlanteGuard.dialog.js';
 import { baoBobDialog } from './baoBob.dialog.js';
@@ -225,6 +225,7 @@ export const dialogDefinitions = [
 	// Búsqueda del Rey de Dinovilla (king): del Guardia del Rey al castillo
 	...kingDialogs,
 	...alzaimDialogs,
+	...alzaimMissionDialogs,
 	// El medallón de tres ojos, el Templo Celeste y Rhubarbapapa (fmedal)
 	...fmedalDialogs
 ];

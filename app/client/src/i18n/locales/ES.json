@@ -4297,7 +4297,8 @@
 			"vener4": "El Venerable",
 			"upgrd": "Guardián de la Cima",
 			"updwn": "Guardián Inferior",
-			"rhubar": "Espíritu de Rhubarbapapa"
+			"rhubar": "Espíritu de Rhubarbapapa",
+			"vol1": "Ladrón de salchichas"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -9749,7 +9750,56 @@
 			"names": {
 				"tiredMan": "Hombre cansado",
 				"wineSeller": "Vendedor de vino",
-				"al": "Al Zeimuera"
+				"al": "Al Zeimuera",
+				"bao": "Señorita Bao"
+			},
+			"missions": {
+				"dialog": {
+					"begin": "¡Eh, hola! Hacía tiempo que no te beía... ¡veía! ¿Qué te cuentas?"
+				},
+				"choice": {
+					"bu": "Consultar la lista de misiones."
+				}
+			},
+			"fiesta": {
+				"dialog": {
+					"oui": "Sí. Celebro mi regreso y mi encuentro con Papy José.",
+					"quoi": "Sí. Ya sabes, no he tenido la suerte de haber vivido una vida de estudiante. Por eso quiero recuperar el tiempo perdido ahora. Por cierto te perdiste una fiesta ayer. Todo Dinovilla estaba allí (cierto es que no hay mucha población, pero bueno).",
+					"vie": "Pufff, claro que no. Y me gustaría repetir. Pero no algo improvisado y casero. No, no. ¡Te hablo de hacer una SUPER FIESTA! Y estaría genial que hubiera gente de mi edad. Jóvenes que sepan lo que es la juerga. ¿Podrías decirle a tus conocidos y amigos que están invitados a la MEGA FIESTA DE DINOVILLA?",
+					"revoir": "Y... bueno... si conoces alguna chica..., ¡puedes decírselo también! La entrada es gratis para las chicas. Cambiando de tema.... ¿no conocerás a un tal Tanguy? ¿No? Qué lástima... No pasa nada en realidad. No lo conozco pero los habitantes de la ciudad me dicen que me parezco mucho a él...",
+					"end": "Ya va siendo hora de ir distribuyendo las invitaciones para la Megafiesta."
+				},
+				"choice": {
+					"oui": "¿Quieres organizar una fiesta?",
+					"quoi": "¿Cómo? ¿Celebras tu regreso?",
+					"vie": "Entonces... ¿no es tu primera fiesta?",
+					"revoir": "Claro, ¡así tendré la ocasión de verlos de nuevo!",
+					"end": "..."
+				}
+			},
+			"mcrame": {
+				"dialog": {
+					"hum": "La verdad es que me he levantado tarde esta mañana y no he tenido tiempo. Espero que podamos encontrar a alguien para ocuparse de esto, pues necesitaremos salchichas quemadas. Ya sabes cómo me encantan... ¿Puedes hacerlo por mí? Venga, sé un buen amigo. Papy José está muy cansado con tanta fiesta y esto le ayudará.",
+					"arf": "Sabía que podía contar contigo. Va a ser la fiesta del año. Seguro que habrá quien se acueste super tarde... ¡incluso después de medianoche! Ja, ja, va a ser una locura.",
+					"go": "Te alejas de Al. Parece que se ha dormido de pie."
+				},
+				"choice": {
+					"hum": "¿Habrá salchichas?",
+					"arf": "De acuerdo. ¡Yo me encargo!",
+					"go": "Pssssí..."
+				}
+			},
+			"alcool": {
+				"dialog": {
+					"al": "Ah, ¿eres tú? Lo siento, no te había reconocido. Me cuesta abrir los ojos... ¡tengo tanto sueño!",
+					"boire": "No, Papy José no quiere que me ocupe de ello. No confía en mí. Dice que no soy razonable. Le gustaría que bebiéramos el agua de la fuente de la juventud. Pero somos jóvenes, ¡tenemos que encontrar algo más adaptado para nuestra super fiesta! ¡Me han dicho que el sirope de Lava está muy rico! ¿Podrías buscarnos un poco? Aunque habrá que acompañarlo con algo interesante... Je, je. ¡Confío en ti! Seguro que eres capaz de encontrarnos algo consistente. ¡Se te ve con talento para organizar fiestas!",
+					"rhon": "RRHOONNNN .... PPPSHHHUITTTT .... RONRRRORONNROON..... PSHHHHUIHHHHHHUUIII ........(duerme)....."
+				},
+				"choice": {
+					"al": "¿Qué quieres beber en la fiesta?",
+					"boire": "¿Ya te has ocupado de las bebidas?",
+					"rhon": "¿Ah? ¿Qué prefieres, entonces?"
+				}
 			}
 		},
 		"fmedal": {
@@ -10404,7 +10454,8 @@
 			"kill": "Matar {current}/{count} {nameKey}",
 			"killAtPlace": "Derrotar en {place}: {current}/{count} {nameKey}",
 			"wait": "Esperar",
-			"validate": "Volver a ver a {nameKey} para validar la misión"
+			"validate": "Volver a ver a {nameKey} para validar la misión",
+			"dig": "Excavar en: {place}"
 		},
 		"validate": "Validar la misión",
 		"papy": {
@@ -12728,6 +12779,101 @@
 					"name": "Combatir contra el espíritu de Rhubarbapapa",
 					"begin": "Prepárate para sufrir mis ataques. ¿Serás tan fuerte como crees?",
 					"win": "Te felicito. Me has vencido. Eres digno de recibir la máxima recompensa."
+				}
+			}
+		},
+		"alzaim": {
+			"fiesta": {
+				"name": "La fiesta de Al",
+				"begin": "Me gustaría organizar un encuentro para festejar mi regreso. Me he ocupado de casi todo. Sólo falta un par de detalles. Habrá que actuar con rapidez porque la fiesta empieza pronto. Si quieres saber más, me puedes preguntar aquí.",
+				"end": "Eres genial. Seguro que habrá mucha gente. Además has invitado a chicas guapas. ¡Toma esto! Te mereces una bonita recompensa.",
+				"isabella": {
+					"text": "¿Si acepto acompañarte a una fiesta? Esto... ¡claro que sí! Solo necesito buscarme algo que ponerme para la fiesta."
+				},
+				"nurse": {
+					"text": "¿Me quieres invitar a una fiesta? Pero ¿qué será de mis queridos dinitos cuando no esté? Aunque tampoco queda lejos... y puedo decir que estoy ocupada con una visita a domicilio. De acuerdo, ¡acepto!"
+				},
+				"shaman": {
+					"text": "Hey colega, ¡una fiestaza sin mí, el ssshamán blandengue, no es fiestaza! ¿Puedo invitar a unos amigos? Son de buena onda. Heeey, cool. Nos vemos allí, colega."
+				},
+				"bao": {
+					"text": "Mi querido maestro de Dinos, me alegro de verte. ¿Una fiesta, dices? Qué detalle el haber pensado en mí. Hacía tanto tiempo que no tenía la ocasión de bailar... Cuento contigo para ser mi acompañante."
+				},
+				"spelele": {
+					"text": "Hola. ¿Una fiesta en Dinovilla? Buena idea... iré encantado. Así me calentaré un poco al desplazarme hasta la ciudad. También aprovecharé para realizar un informe sobre mis investigaciones para mi tutor de la universidad."
+				},
+				"hulot": {
+					"text": "Abandonar esta tierra de misterios para encontrarme con mi público de la revista Ouïaïa... Abandonar a la Madre Naturaleza para encontrarme con una civilización madura y así celebrar el amor y la alegría... ¡secuencia Emoción! Te acompañaré encantado."
+				},
+				"dian": {
+					"text": "¿Quieres que deje a mis korgones queridos y al campamento? No sé si seré capaz. ¿Quién guiará a los turistas perdidos? Aunque bien es cierto que hay pocos turistas en este momento. Prefieren ir a las islas últimamente. ¡Acepto tu invitación!"
+				}
+			},
+			"mcrame": {
+				"name": "Salchichas o nada",
+				"begin": "Hay invitados que vienen desde muy lejos. Habrá que prever una buena comida para que puedan mantenerse en pie durante toda la fiesta. No he previsto nada para comer. ¿Te puedes encargar de ello? Puedes venir a hablarlo conmigo cuando quieras.",
+				"end": "Estupendo, los invitados van a estar muy contentos. Aunque estas salchichas quemadas van a dar sed. Toma, acepta esto.",
+				"ask": {
+					"text": "Me gustaría darte algunas salchichas quemadas, pero esta vez tendrás que hacerme un favor primero. ¡Deshazte de estos bribones que no paran de robarme las salchichas!"
+				},
+				"thieves": {
+					"name": "Ladrones de salchichas",
+					"text": "¡Ves a unos ladrones saqueando el puesto de salchichas!"
+				},
+				"attack": {
+					"name": "Atacarles"
+				},
+				"gang": {
+					"name": "Ladrones de salchichas",
+					"text": "Qué lástima, los ladrones han alertado a los otros miembros de su banda..."
+				},
+				"chase": {
+					"name": "Echarles de aquí"
+				},
+				"thanks": {
+					"text": "Gracias. No creo que vuelvan por un tiempo, esos pillos. Ten, ¡aquí tienes salchichas para un mes!"
+				}
+			},
+			"alcool": {
+				"name": "Al cool",
+				"begin": "Todavía no me he recuperado de la última fiesta y no he tenido el tiempo para ir a buscar las bebidas. ¿Podrías encargarte de ello? Puedes venir de nuevo si tienes preguntas.",
+				"end": "Perfecto. Ya lo tenemos todo para una fiesta que hará historia. Te mereces una recompensa, ¡amigo!",
+				"water": {
+					"name": "Tomar agua",
+					"text": "Te llevas contigo un poco de agua de la Fuente de la Juventud para complacer a Papy José."
+				},
+				"shaman": {
+					"text": "Hey, ¿sirope de lava? Claro que tengo. Te daré si a cambio me das tres sílex y algo con que encender mi pipa, que no veas lo complicado que está últimamente..."
+				},
+				"flint": {
+					"name": "Dar 3 sílex tallados"
+				},
+				"syrup": {
+					"name": "Llevarse el sirope de lava",
+					"text": "El Chamán te da las gracias y te da el sirope de lava. ¡Ya no queda más que un pequeño detalle final para preparar la fiesta perfecta!"
+				},
+				"spelele": {
+					"text": "Hola. ¿Quieres algo para alegrar las bebidas? ¿Has pensado en comprar hielo? El hielo es fundamental. Te aconsejo que busques hielo por bloques para evitar que se fundan demasiado rápido. La mejor técnica para encontrar es excavar. ¿Tienes una pala, no es así?"
+				},
+				"ice": {
+					"text": "Has conseguido un magnífico bloque de hielo. ¡Los cócteles van a ser un éxito!"
+				}
+			},
+			"minuit": {
+				"name": "Permiso de medianoche",
+				"begin": "Tienes que sobrevivir a la fiesta de Al...",
+				"end": "Has sobrevivido a esta gran fiesta. Ha sido un éxito, ¡menuda experiencia!",
+				"party": {
+					"name": "Hora de la fiesta",
+					"text": "La fiesta ya está en su máxima plenitud. Aprovechas para escaparte discretamente pero Al te atrapa y te obliga a bailar toda la noche..."
+				}
+			},
+			"magne": {
+				"name": "Exceso de magnetismo",
+				"begin": "Durante la noche, Al se ha movido tanto que ha alborotado los Caparrapaces de las Estepas hasta la ciudad. ¡Hay que proteger a los habitantes antes de que sea demasiado tarde!",
+				"end": "¡Muy bien! Has salvado el pueblo. Estos monstruos eran muy potentes.",
+				"kill": {
+					"name": "Eliminar a los Caparrapaces"
 				}
 			}
 		}

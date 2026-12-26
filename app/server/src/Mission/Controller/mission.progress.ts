@@ -203,6 +203,26 @@ export async function advanceDinozMissionOnAction(
 	});
 }
 
+/** Digging with the shovel where the current goal of the mission asks for it. Returns what the player finds. */
+export async function advanceDinozMissionOnDig(
+	tx: MissionTransaction,
+	params: { dinozId: number; place: number }
+): Promise<{ messageKey: string } | null> {
+	const activeMission = await getActiveMissionState(tx, params.dinozId);
+	const goal = activeMission?.currentGoal;
+	if (!activeMission || goal?.type !== 'DIG' || goal.place !== params.place) {
+		return null;
+	}
+	await finalizeMissionProgress(tx, {
+		dinozId: params.dinozId,
+		missionKey: activeMission.savedMission.missionKey,
+		nextProgression: activeMission.savedMission.progression + 1,
+		nextTracking: 0,
+		definition: activeMission.definition
+	});
+	return { messageKey: goal.messageKey };
+}
+
 export async function advanceDinozMissionOnFight(
 	tx: MissionTransaction,
 	params: {

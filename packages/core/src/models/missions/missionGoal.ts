@@ -127,8 +127,11 @@ export type MissionBranchGoal = {
 	condition?: MissionDelayedCondition | null;
 };
 
+/** `<dig>` del original. No tiene botón propio: se cumple con «Excavar» (la pala) en ese lugar. */
 export type MissionDigGoal = {
 	type: 'DIG';
+	place: PlaceEnum;
+	/** Lo que se encuentra: se muestra al excavar. */
 	messageKey: string;
 };
 

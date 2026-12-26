@@ -20,7 +20,7 @@ describe('NPC mission list rewards', () => {
 			expect(list.npcNameKey).not.toBe('');
 		}
 		expect(NPC_MISSION_LISTS.get('papy_joe')?.places).toEqual([PlaceEnum.PAPY_JOE]);
-		expect(npcMissionListsAt(PlaceEnum.PAPY_JOE).map(list => list.group)).toEqual(['papy_joe']);
+		expect(npcMissionListsAt(PlaceEnum.PAPY_JOE).map(list => list.group)).toEqual(['papy_joe', 'alzaim']);
 	});
 
 	it('counts a list as complete only when every one of its missions is', () => {

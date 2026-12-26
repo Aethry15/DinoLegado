@@ -4297,7 +4297,8 @@
 			"vener4": "Le Vénérable",
 			"upgrd": "Gardien supérieur",
 			"updwn": "Gardien inférieur",
-			"rhubar": "Esprit de Rhubarbapapa"
+			"rhubar": "Esprit de Rhubarbapapa",
+			"vol1": "Voleur de merguez"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -9749,7 +9750,56 @@
 			"names": {
 				"tiredMan": "Homme fatigué",
 				"wineSeller": "Vendeur de vin",
-				"al": "Al zaimeur"
+				"al": "Al zaimeur",
+				"bao": "Mademoiselle Bao"
+			},
+			"missions": {
+				"dialog": {
+					"begin": "Hey salut ! Ca fait longtemps qu'on s'est pas bu .... heu vu ! Tu deviens quoi ?"
+				},
+				"choice": {
+					"bu": "Consulter la liste des missions."
+				}
+			},
+			"fiesta": {
+				"dialog": {
+					"oui": "Oui, je fête mon retour et mes retrouvailles avec Papy Joe.",
+					"quoi": "Bah oui, tu sais j'ai pas vraiment eu la chance de vivre la vie d'étudiant, alors je veux en profiter maintenant. D'ailleurs tu as manqué une de ces soirées hier soir, tout DinoVille était là (bon ça fait pas grand monde mais bon).",
+					"vie": "Carrément pas. Et là j'aimerai remettre ça, mais pas faire un truc d'amateur cette fois-ci, je te parle d'une Méga soirée ! Et ce serait super qu'il y ait des gens de mon âge un peu, des jeunz qui savent faire la fête quoi. Tu pourrais aller voir ceux que tu connais pour leur proposer de nous rejoindre pour THE FIESTA DE DINOVILLE ?",
+					"revoir": "Et si tu connais des filles .... , tu peux leur demander hein. L'entrée est gratuite pour elles ! Autrement, tu connaitrais pas un certain Tanguy ? ... Dommage, c'est parce que je le connais pas encore et que les gens du village me disent que je lui ressemble beaucoup ...",
+					"end": "Il est temps de partir distribuer les invitations pour la Méga-fiesta."
+				},
+				"choice": {
+					"oui": "Tu veux organiser une fête ?",
+					"quoi": "Quoi ? Tu fêtes toujours ton retour ?",
+					"vie": "Mais... ça n'est pas ta première soirée ?",
+					"revoir": "Oui, ça me fera plaisir de les revoir !",
+					"end": "..."
+				}
+			},
+			"mcrame": {
+				"dialog": {
+					"hum": "A vrai dire, je me suis levé un peu tard ce matin et disons que j'ai pas eu le temps. Tu peux t'en occuper pour moi ? Allez sois sympa, Papy Joe est fatigué avec toutes ces soirées. Du coup il faut que quelqu'un reste pour s'occuper de lui, tu comprends ? Il faut absolument des saucisses cramées. Tu te souviens ? J'avais adoré en manger à nouveau...",
+					"arf": "Tu assures un max. Ça va être la meilleure fête de l'année. Je suis sûr qu'il y en a qui vont pas êtres couchés avant .... minuit au moins !!! Ahah, ça va être la folie.",
+					"go": "Vous vous éloignez d'Al, visiblement, il s'est endormi debout..."
+				},
+				"choice": {
+					"hum": "Tu as pas prévu les merguez ?",
+					"arf": "Ok je vais te chercher ça.",
+					"go": "Mouais..."
+				}
+			},
+			"alcool": {
+				"dialog": {
+					"al": "Ah c'est toi ? Désolé je t'avais pas reconnu, mais j'ai un peu de mal à ouvrir les yeux là tellement je suis fatigué. Ouais il ne reste plus qu'à trouver des choses à boire.",
+					"boire": "Non, Papy Joe refuse que je m'en occupe, il a pas confiance en moi, il dit que je ne sais pas être raisonnable. Il aimerait qu'on ne boive que de l'eau pure de la Fontaine de Jouvence... mais on est des jeunz nous, il nous faut quelque chose de plus adapté pour faire la fête ! On m'a dit que le sirop de Lave ça assure trop ! Tu pourrais nous en trouver ? Mais pas seul, il faut l'accompagner avec quelque chose de sympa. Enfin je sais que tu vas nous trouver des trucs sympa toi, ça se voit que tu sais organiser des soirées !",
+					"rhon": "RRHOONNNN .... PPPSHHHUITTTT .... RONRRRORONNROON..... PSHHHHUIHHHHHHUUIII ........(il dort)....."
+				},
+				"choice": {
+					"al": "Tu veux boire quoi à ta soirée ?",
+					"boire": "Tu t'en es pas occupé ?",
+					"rhon": "Ah ? Tu le vois à quoi ?"
+				}
 			}
 		},
 		"fmedal": {
@@ -10404,7 +10454,8 @@
 			"kill": "Tuer {current}/{count} {nameKey}",
 			"killAtPlace": "Vaincre à {place} : {current}/{count} {nameKey}",
 			"wait": "Attendre",
-			"validate": "Retourner voir {nameKey} pour valider la mission"
+			"validate": "Retourner voir {nameKey} pour valider la mission",
+			"dig": "Creuser à : {place}"
 		},
 		"validate": "Valider la mission",
 		"papy": {
@@ -12728,6 +12779,101 @@
 					"name": "combattre L'esprit de Rhubarbapapa",
 					"begin": "Prépare toi à subir mes assauts. Seras-tu assez puissant ?",
 					"win": "Je te félicite. Tu m'as vaincu. Tu es digne de recevoir ma récompense ultime."
+				}
+			}
+		},
+		"alzaim": {
+			"fiesta": {
+				"name": "La fiesta d'Al",
+				"begin": "Pour fêter mon retour chez Papy Joe, j'aimerais organiser une belle soirée à DinoVille. Je me suis occupé de presque tout, il faudrait juste que tu me rendes un service ou deux. Mais il va falloir être rapide, c'est bientôt ! si tu veux plus de détails, on peut en parler tous les deux...",
+				"end": "Tu es trop fort, va y avoir un max de monde et tu as ramené de trop jolies filles, tiens tu mérites une jolie récompense.",
+				"isabella": {
+					"text": "Si j'accepte de vous accompagner à une fête ? Et bien je .... oui avec grand plaisir ! Seulement il faudrait que ... je me trouve une nouvelle tenue de soirée."
+				},
+				"nurse": {
+					"text": "Vous voulez m'inviter à une soirée ? Mais que vont devenir mes dinoz chéries pendant mon absence ? Cela dit, je ne suis plus très loin, et je pourrai prétexter une visite à domicile ! J'accepte !"
+				},
+				"shaman": {
+					"text": "Yo, une teuf sans le shaman moua ca s'peu pas ! J'peux inviter des amis ? Sont coolos, pô problème. Yeaaahh carr'ment qu'on s'retrouve là bas. A toute mon pote."
+				},
+				"bao": {
+					"text": "Mon très cher maître Dinoz, que je suis ravie de te voir. Une fête dis-tu ? Mais c'est adooorable de penser à moi, cela fait tellement longtemps que je n'ai pas eu l'occasion de danser. Je compte sur toi pour être mon cavalier."
+				},
+				"spelele": {
+					"text": "Hello. Une soirée à Dinoville, oui très bonne idée, avec plaisir. Ça me réchaufferait un peu de me déplacer jusqu'en ville et je pourrai faire un bilan de mes recherches auprès de mon tuteur à l'université."
+				},
+				"hulot": {
+					"text": "Quitter cette terre de mystères pour retrouver mon public du magazine Ouïaïa ... Quitter Mère Nature pour retrouver une ère mature et célébrer amour et joie, séquence Émotion ! Je serai en votre compagnie."
+				},
+				"dian": {
+					"text": "Quitter mes Korgons chéris, quitter le campement ? Je ne sais pas si j'en suis capable ... Qui guidera les touristes égarés, qui les préviendra du danger qu'ils encourent ? Remarquez, il y a peu de touristes en ce moment, ils préfèrent aller sur les Îles. J'accepte votre invitation."
+				}
+			},
+			"mcrame": {
+				"name": "Des merguez sinon rien",
+				"begin": "Des invités viennent de loin, et du coup il faudrait leur prévoir un bon repas pour qu'ils soient bien en forme pour la soirée, et j'ai rien prévu côté bouffe, tu peux t'en occuper ? Tu peux venir en parler avec moi si tu veux.",
+				"end": "Excellent, ils vont se régaler. Et ces merguez cramées, ça va donner soif .. l'astuce ultime ! Tiens voilà pour toi.",
+				"ask": {
+					"text": "Je veux bien te donner quelques merguez cramées, mais cette fois-ci, il faut que tu me rendes un service, débarrasse moi des brigands qui ne cessent d'en vouloir à mes merguez !!"
+				},
+				"thieves": {
+					"name": "Voleurs de merguez",
+					"text": "Vous voyez des voleurs en train de chaparder des merguez !"
+				},
+				"attack": {
+					"name": "Leur foncer dessus"
+				},
+				"gang": {
+					"name": "Voleurs de merguez",
+					"text": "Mince les voleurs ont du alerter les autres membres de leur bande."
+				},
+				"chase": {
+					"name": "Les renvoyer chez eux"
+				},
+				"thanks": {
+					"text": "Merci à toi, ces brigands ne devraient pas revenir de si tôt. Tiens voilà assez de merguez pour tenir pendant 1 mois !"
+				}
+			},
+			"alcool": {
+				"name": "Al cool",
+				"begin": "J'ai eu du mal à me remettre de ma dernière soirée et j'ai pas eu le temps d'aller chercher les boissons, tu pourrais t'en occuper pour moi ? Tu peux venir en parler avec moi si tu veux avoir plus de détails.",
+				"end": "C'est parfait, nous avons vraiment tout pour faire une soirée d'anthologie. Tu mérites bien ta récompense mon ami.",
+				"water": {
+					"name": "Récupérer de l'eau",
+					"text": "Vous emportez avec vous de l'eau de la Fontaine de Jouvence pour faire plaisir à Papy Joe."
+				},
+				"shaman": {
+					"text": "Yo, du siro' d'lave ? Sûr que j'ai çô. Je t'en donne contre trois silex taillés, plus d'allum'-feu pour ma pipe, c'est trop la galère..."
+				},
+				"flint": {
+					"name": "Donner 3 silex taillés"
+				},
+				"syrup": {
+					"name": "Récupérer le sirop de lave",
+					"text": "Shaman mou vous a donné du sirop de lave en remerciement, il ne manque plus qu'à trouver le petit plus pour rendre la soirée parfaite !"
+				},
+				"spelele": {
+					"text": "Salut, tu veux un truc cool pour agrémenter vos boissons ? As tu déjà pensé à des glaçons ? Il suffit de se baisser pour en trouver, mais je te conseille de les prendre par blocs pour éviter qu'ils fondent trop vite. Oui pour ça le mieux est de creuser, tu as bien une pelle non ?"
+				},
+				"ice": {
+					"text": "Vous avez obtenu un magnifique bloc de glace, à vous les coktails avec glaçons !"
+				}
+			},
+			"minuit": {
+				"name": "Permission de minuit",
+				"begin": "Il vous faut survivre à la fête d'Al...",
+				"end": "Vous avez survécu à cette superbe soirée. Elle était vraiment réussie, quelle expérience !.",
+				"party": {
+					"name": "Party time",
+					"text": "La fête bat son plein, vous essayez de vous enfuir discrétement mais Al vous aggripe et vous fait danser durant toute la nuit..."
+				}
+			},
+			"magne": {
+				"name": "Excès de magnétisme",
+				"begin": "Durant la soirée, Al a tellement remué qu'il a ameuté des rapacarapaces des Steppes en ville. Il faut vite aller protéger les villageois en les attaquant.",
+				"end": "Bravo ! Là on peut vraiment dire que vous avez sauvé le village, ces monstres étaient surpuissants.",
+				"kill": {
+					"name": "Tuer les Rapacarapaces"
 				}
 			}
 		}
