@@ -513,8 +513,9 @@ $title-font: 'Berlin Sans FB Demi', 'Trebuchet MS', Arial, sans-serif;
 	right: 12px;
 	bottom: 12px;
 	z-index: 1150;
-	width: 380px;
-	max-width: calc(100vw - 24px);
+	box-sizing: border-box;
+	width: 386px;
+	max-width: calc(100% - 24px);
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
@@ -670,7 +671,7 @@ $title-font: 'Berlin Sans FB Demi', 'Trebuchet MS', Arial, sans-serif;
 }
 .pg-start {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 7px;
 }
 .pg-card {
@@ -698,7 +699,7 @@ $title-font: 'Berlin Sans FB Demi', 'Trebuchet MS', Arial, sans-serif;
 	margin: 0;
 	padding: 0;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 5px 7px;
 }
 .pg-section {
