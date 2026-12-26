@@ -22,7 +22,7 @@ import { skillList } from '@dinorpg/core/models/skills/skillList.js';
 
 import { sessionStore } from '../store/sessionStore';
 import { formatText } from '../utils/formatText';
-import { getSkillEnergy, resolveMonsterName } from './transpileFight';
+import { getSkillEnergy, isRoamingColossus, resolveMonsterName } from './transpileFight';
 
 export type TFunction = (key: string, data?: Record<string, string | number>) => string;
 
@@ -70,6 +70,8 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 	}
 
 	switch (fightStep.action) {
+		case 'leave':
+			return isRoamingColossus(fightStep.fighter) ? [t(`scenarios.caush.colossus.${fightStep.fighter.name}.fled`)] : [];
 		case 'timeLimit':
 			return [
 				t(`fight.step.${fightStep.action}`, {

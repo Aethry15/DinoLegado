@@ -15,7 +15,7 @@ import { calculatePvExp, getLevelXp } from '@dinorpg/core/utils/dinozUtils.js';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GameLogType, type Prisma } from '../../../prisma/index.js';
+import { GameLogType, MoneyType, type Prisma } from '../../../prisma/index.js';
 import gameConfig from '../../src/config/game.config.js';
 import { getDinozFightDataRequest } from '../../src/Dinoz/Controller/getDinozFight.controller.js';
 import { fightMonstersAtPlace } from '../../src/Fight/Service/fight.service.js';
@@ -285,7 +285,7 @@ describe('direct ordinary fight settlement', () => {
 		{ key: 'behemu', placeId: PlaceEnum.PYLONES_DE_MAGNETITES, progression: 29, size: 1 },
 		{ key: 'arcadu', placeId: PlaceEnum.FORGES_DU_GTC, progression: 30, size: 2 }
 	])('Colossus hunt: $key', ({ key, placeId, progression, size }) => {
-		it.each([1, 2, 3])('awards normal XP exactly once for victory %i', async victory => {
+		it.each([1, 2, 3])('only pays for the final defeat, victory %i', async victory => {
 			const f = await fixture(false);
 			const userId = f.user.id;
 			const scenarioKey = 'caush';
@@ -300,22 +300,46 @@ describe('direct ordinary fight settlement', () => {
 				await prisma.dinoz.update({ where: { id: follower.id }, data: { leaderId: f.leader.id } });
 			}
 
+			const gold = async () =>
+				(
+					await prisma.userWallet.findUniqueOrThrow({
+						where: { userId_type: { userId, type: MoneyType.GOLD } }
+					})
+				).amount;
+			const beforeGold = await gold();
+			// The fixture forces a win even if the simulated team lost. Supply the corresponding final blow.
+			vi.spyOn(engine, 'calculateFightVsMonsters').mockImplementationOnce((...args) => {
+				const fight = calculate(...args);
+				const { id, name, type, attacker } = fight.fighters.find(fighter => !fighter.attacker && fighter.name === key)!;
+				fight.steps = [{ action: 'death', fighter: { id, name, type, attacker } }];
+				fight.outcome = FightOutcome.AttackerWin;
+				fight.attackers.forEach(a => {
+					a.hpLost = 5;
+					a.goldLost = 0;
+				});
+				return fight;
+			});
 			const operationId = randomUUID();
 			const response = await direct(f, operationId);
 			expect(response.statusCode, response.body).toBe(200);
 			const eradicated = victory === 3;
-			const xp = calculatePvExp(500 / size, level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel);
+			const xp = eradicated
+				? calculatePvExp(500 / size, level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel)
+				: 0;
 			expect(response.json()).toMatchObject({
 				result: true,
+				history: [{ action: eradicated ? 'death' : 'leave', fighter: { name: key } }],
 				xpEarned: xp * size,
 				endText: { text: `scenarios.caush.colossus.${key}.${eradicated ? 'eradicated' : 'fled'}` }
 			});
-			expect(response.json().goldEarned).toBeGreaterThan(0);
+			if (eradicated) expect(response.json().goldEarned).toBeGreaterThan(0);
+			else expect(response.json().goldEarned).toBe(0);
 			expect((await direct(f, operationId)).json()).toEqual(response.json());
+			expect(await gold()).toBe(beforeGold + response.json().goldEarned);
 
 			const members = await prisma.dinoz.findMany({ where: { userId }, select: { experience: true } });
 			expect(members).toEqual(Array(size).fill({ experience: xp }));
-			expect(await prisma.gameLog.count({ where: { userId, type: GameLogType.XPEarned } })).toBe(size);
+			expect(await prisma.gameLog.count({ where: { userId, type: GameLogType.XPEarned } })).toBe(eradicated ? size : 0);
 			expect(await prisma.userTag.count({ where: { userId, tag: { startsWith: `caush_${key}_` } } })).toBe(victory);
 			const scenario = await prisma.userScenario.findUniqueOrThrow({
 				where: { scenarioKey_userId: { scenarioKey, userId } }

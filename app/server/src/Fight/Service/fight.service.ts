@@ -36,7 +36,7 @@ import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
 import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
-import { caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
+import { CAUSH_COLOSSUS_VICTORIES, caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
 import { CAUSH_SCENARIO_KEY } from '@dinorpg/core/models/scenarios/data/caushScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getCombatZoneXpMultiplier, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
@@ -369,11 +369,20 @@ export async function fightMonstersAtPlace(
 		monislOutpostGuardCount
 	});
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
-	// En la caza de Sofía, cada victoria da XP aunque el Coloso huya hasta la tercera.
+	// La huida cuenta para la búsqueda, pero solo la derrota definitiva da oro y XP.
+	const fled = colossus && winner && colossus.victories + 1 < CAUSH_COLOSSUS_VICTORIES;
+	if (fled) {
+		fightResult.steps = fightResult.steps.map(step =>
+			step.action === 'death' && !step.fighter.attacker && step.fighter.name === colossus.monster.name
+				? { action: 'leave', fighter: step.fighter }
+				: step
+		);
+	}
 	const result = await settleFightRewards(tx ?? null, team, monsters, fightResult, placeId, user, {
 		...options,
 		// Los Colosos son de Caushemesh, cuya XP no se dobla, aunque dos se cacen fuera de su mapa.
 		ignoreZoneXp: !!colossus,
+		...(fled && { disableGoldReward: true, xpMultiplier: 0 }),
 		...(fightResult.monislOutpostExpelled && { xpMultiplier: 0 })
 	});
 	let endText: FightResult['endText'];

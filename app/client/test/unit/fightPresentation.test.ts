@@ -158,6 +158,19 @@ describe('Karinbao and roaming Colossi', () => {
 		}
 	);
 
+	it.each(['arcadu', 'behemu', 'serpe'])('shows %s escaping instead of dying in the replay and log', name => {
+		const boss = recap({ id: -1, name, type: FighterType.BOSS, attacker: false, display: name });
+		const leave: FightStep = { action: 'leave', fighter: boss };
+		const steps: FightStep[] = [
+			{ action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [{ fid: -1, statusList: [] }] },
+			leave
+		];
+		const visual = transpileFight([recap(), boss], steps, t, true)!;
+		expect(visual).toContainEqual({ action: DinoAction.ESCAPE, fid: -1 });
+		expect(visual.some(step => step.action === DinoAction.DEAD)).toBe(false);
+		expect(translateFightStep(leave, t).join(' ')).toContain(`scenarios.caush.colossus.${name}.fled`);
+	});
+
 	it('keeps the usual victory exit in other encounters', () => {
 		expect(transpileFight([], [], t, true)?.at(-1)).toMatchObject({ left: FinishState.RUN });
 	});
