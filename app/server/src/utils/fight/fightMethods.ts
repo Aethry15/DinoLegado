@@ -3796,8 +3796,10 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 		case Skill.M_DEMYOM_ATTACK: {
 			attackAllOpponents(fightData, fighter, getElementalAttack(fighter, fighter.element, 8), skill.id);
 
-			// Change element
-			fighter.element = fighter.elements[(fighter.elements.indexOf(fighter.element) + 1) % fighter.elements.length];
+			// Change element, unless locked on it
+			if (!hasStatus(fighter, FightStatus.LOCKED)) {
+				fighter.element = fighter.elements[(fighter.elements.indexOf(fighter.element) + 1) % fighter.elements.length];
+			}
 			break;
 		}
 		case Skill.M_DEMYOM_HEAL: {
