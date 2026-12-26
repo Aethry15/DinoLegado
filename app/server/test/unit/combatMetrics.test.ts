@@ -236,7 +236,8 @@ describe('S2 combat metrics', () => {
 		const fight = runSyntheticProfileFight(
 			profileMap().get('P6')!,
 			[Monster.MANTOOZE, Monster.MANTOOZE],
-			's2-mantooze-002'
+			// P6 also has skills that change how soon it plays again: this seed keeps the heals and the revivals.
+			's2-mantooze-003'
 		);
 		const metrics = fight.metrics.deterministic.mantooze;
 		expect(metrics.healGroupAnnouncements).toBeGreaterThan(0);

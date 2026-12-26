@@ -3,7 +3,7 @@ import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
-import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
+import { type FightStep, LeaveAnimation, type StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
 import {
 	AuraFxType,
 	DinoAction,
@@ -512,6 +512,38 @@ describe('Monster Island fight presentation', () => {
 			{ fid: owner.id, amount: 2 }
 		]);
 		expect(animation?.map(step => step.action)).toContain(DinoAction.DEAD);
+	});
+
+	it('plays no aura on a fighter that has fallen or left, which would stop the replay', () => {
+		const aura: FightStep = { action: 'aura', fid: owner.id, type: AuraFxType.Spiral, color: '0xFF3366' };
+		const auras = (...before: FightStep[]) =>
+			transpileFight([recap()], [{ action: 'arrive', fid: owner.id }, ...before, aura], t, false)?.filter(
+				step => step.action === DinoAction.SKILL && step.skill === SkillVisualEffect.AURA
+			).length;
+		expect(auras()).toBe(1);
+		expect(auras({ action: 'death', fighter: owner })).toBe(0);
+		expect(auras({ action: 'leave', fighter: owner })).toBe(0);
+		expect(auras({ action: 'death', fighter: owner }, { action: 'revive', fighter: owner })).toBe(1);
+	});
+
+	it('draws the hole of the dimensional powder although its owner went through it first', () => {
+		const leave = (fighter: StepFighter): FightStep => ({
+			action: 'leave',
+			fighter,
+			animation: LeaveAnimation.BLACKHOLE,
+			attackerId: owner.id
+		});
+		const animation = transpileFight(
+			[recap(), recap({ id: caught.id })],
+			[{ action: 'arrive', fid: owner.id }, { action: 'arrive', fid: caught.id }, leave(owner), leave(caught)],
+			t,
+			false
+		);
+		expect(
+			animation?.flatMap(step =>
+				step.action === DinoAction.SKILL && step.skill === SkillVisualEffect.HOLE ? [step.details.fid] : []
+			)
+		).toEqual([owner.id, caught.id]);
 	});
 
 	it('preserves historical replay timing and the original victory cartela', () => {
