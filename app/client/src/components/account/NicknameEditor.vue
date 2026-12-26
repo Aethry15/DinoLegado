@@ -1,16 +1,16 @@
 <template>
 	<dialog ref="panel" class="nickname" aria-labelledby="nickname-title" @cancel.prevent="close" @click.self="close">
 		<div class="paper">
-			<h3 id="nickname-title">{{ $t('accountPage.nickname.title') }}</h3>
-			<p v-if="saved" role="status">{{ $t('accountPage.nickname.saved', { name }) }}</p>
-			<p v-else>{{ $t('accountPage.nickname.current', { name }) }}</p>
+			<h3 id="nickname-title">{{ t('accountPage.nickname.title') }}</h3>
+			<p v-if="saved" role="status">{{ t('accountPage.nickname.saved', { name }) }}</p>
+			<p v-else>{{ t('accountPage.nickname.current', { name }) }}</p>
 			<template v-if="locked">
-				<p role="status">{{ $t('accountPage.nickname.next', { date: formattedDate }) }}</p>
-				<DZButton back @click="close">{{ $t('common.back') }}</DZButton>
+				<p role="status">{{ t('accountPage.nickname.next', { date: formattedDate }) }}</p>
+				<DZButton back @click="close">{{ t('common.back') }}</DZButton>
 			</template>
 			<form v-else @submit.prevent="submit">
 				<template v-if="!confirming">
-					<label for="nick-new">{{ $t('accountPage.nickname.placeholder') }}</label>
+					<label for="nick-new">{{ t('accountPage.nickname.placeholder') }}</label>
 					<input
 						id="nick-new"
 						v-model="candidate"
@@ -22,16 +22,16 @@
 						aria-describedby="nick-help"
 						@input="error = ''"
 					/>
-					<p id="nick-help">{{ $t('accountPage.nickname.help') }}</p>
+					<p id="nick-help">{{ t('accountPage.nickname.help') }}</p>
 				</template>
-				<p v-else class="confirm">{{ $t('accountPage.nickname.confirm', { name: proposed }) }}</p>
-				<p v-if="error" class="error" role="alert">{{ $t('accountPage.nickname.' + error) }}</p>
+				<p v-else class="confirm">{{ t('accountPage.nickname.confirm', { name: proposed }) }}</p>
+				<p v-if="error" class="error" role="alert">{{ t('accountPage.nickname.' + error) }}</p>
 				<div class="actions">
 					<DZButton type="submit" :disabled="busy || !proposed || proposed === name">{{
-						confirming ? $t('accountPage.nickname.accept') : $t('accountPage.nickname.change')
+						confirming ? t('accountPage.nickname.accept') : t('accountPage.nickname.change')
 					}}</DZButton>
 					<DZButton :disabled="busy" back @click="confirming ? (confirming = false) : close()">{{
-						confirming ? $t('accountPage.nickname.cancel') : $t('common.back')
+						confirming ? t('accountPage.nickname.cancel') : t('common.back')
 					}}</DZButton>
 				</div>
 			</form>
