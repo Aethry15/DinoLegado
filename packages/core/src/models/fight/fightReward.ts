@@ -4,5 +4,7 @@ export type FightRewardOptions = {
 	xpMultiplier?: number;
 	/** Keeps the XP of the fight out of the bonus of the map it takes place in. */
 	ignoreZoneXp?: boolean;
+	/** Place whose zone multiplies the XP. By default, the place where each Dinoz stands. */
+	zoneXpPlaceId?: number;
 	autoReequip?: boolean;
 };

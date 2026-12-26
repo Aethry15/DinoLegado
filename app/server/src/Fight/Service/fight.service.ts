@@ -371,6 +371,8 @@ export async function fightMonstersAtPlace(
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
 	// En la caza de Sofía, cada victoria da XP aunque el Coloso huya hasta la tercera.
 	const result = await settleFightRewards(tx ?? null, team, monsters, fightResult, placeId, user, {
+		// On the move the group still stands at the place it leaves: the XP is that of the place of the fight.
+		zoneXpPlaceId: placeId,
 		...options,
 		// Los Colosos son de Caushemesh, cuya XP no se dobla, aunque dos se cacen fuera de su mapa.
 		ignoreZoneXp: !!colossus,
@@ -689,7 +691,7 @@ async function settleFightRewards(
 		xp = calculatePvExp(xp, d.level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel);
 
 		xp = calculateXPBonus(d, xp, user);
-		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(d.placeId);
+		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(options.zoneXpPlaceId ?? d.placeId);
 		xp = Math.max(0, Math.round(xp * zoneMultiplier * (options.xpMultiplier ?? 1)));
 		const max = getMaxXp(d);
 		const reachedXpThreshold = d.experience + xp >= max;
@@ -1260,7 +1262,7 @@ export async function generateMonsterList(
 				)
 			: encounterMonsters;
 		for (const monsterEntry of fallback) {
-			monsterEntry.p = 100;
+			if (!monsterEntry.monster.onlyInLevelRange) monsterEntry.p = 100;
 		}
 	}
 	const mdelta = Math.max(Math.round(teamPowerLevel / 4), 2);
