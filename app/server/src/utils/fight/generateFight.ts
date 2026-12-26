@@ -42,8 +42,10 @@ import {
 	addStatus,
 	applyStrategy,
 	checkDeaths,
+	chooseRandomOpponent,
 	createStatus,
 	getLimitedRandomOpponent,
+	getOpponents,
 	hasItem,
 	hasSkill,
 	hasStatus,
@@ -854,30 +856,33 @@ const startFight = (fightData: DetailedFight) => {
 				}
 			});
 
-			// Curse locker: any opponent, monsters and bosses included (MT: `_loking` in ObjectsImpl.hx)
-			if (fighter.items.some(item => item.itemId === Item.CURSE_LOCKER)) {
-				const opponent = getLimitedRandomOpponent(fightData, fighter);
+			// Curse locker: any opponent, monsters and bosses included (MT: `_loking` in ObjectsImpl.hx).
+			// Every locker carried counts. In MT two of them could fall on the same opponent; here each one
+			// takes an opponent that is still free, and does nothing once all of them are locked.
+			const lockers = fighter.items.filter(item => item.itemId === Item.CURSE_LOCKER).length;
+			for (let i = 0; i < lockers; i++) {
+				const free = getOpponents(fightData, fighter).filter(opponent => !opponent.locked);
+				if (!free.length) break;
+				const opponent = chooseRandomOpponent(free, fightData.rng);
 
-				if (opponent) {
-					fightData.steps.push({
-						action: 'itemUse',
-						fighter: stepFighter(fighter),
-						itemId: Item.CURSE_LOCKER
-					});
+				fightData.steps.push({
+					action: 'itemUse',
+					fighter: stepFighter(fighter),
+					itemId: Item.CURSE_LOCKER
+				});
 
-					// Weakest element is the last in the array
-					opponent.element = opponent.elements[opponent.elements.length - 1];
-					// Lock opponent for 3 cycles on that element
-					opponent.locked = 3 * CYCLE;
+				// Weakest element is the last in the array
+				opponent.element = opponent.elements[opponent.elements.length - 1];
+				// Lock opponent for 3 cycles on that element
+				opponent.locked = 3 * CYCLE;
 
-					// Add fx for locked
-					fightData.steps.push({
-						action: 'notify',
-						fids: [opponent.id],
-						notification: NotificationList.MonoElt
-					});
-					addStatus(fightData, opponent, FightStatus.LOCKED);
-				}
+				// Add fx for locked
+				fightData.steps.push({
+					action: 'notify',
+					fids: [opponent.id],
+					notification: NotificationList.MonoElt
+				});
+				addStatus(fightData, opponent, FightStatus.LOCKED);
 			}
 		});
 	}
