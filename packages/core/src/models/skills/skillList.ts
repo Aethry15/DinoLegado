@@ -1067,9 +1067,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		tree: SkillTreeType.ETHER,
 		unlockedFrom: [Skill.PROTEINES_DINOZIENNES],
 		isBaseSkill: false,
-		isSphereSkill: false,
-		priority: 7,
-		probability: 10
+		isSphereSkill: false
 	},
 	[Skill.CARAPACE_DE_MAGMA]: {
 		id: Skill.CARAPACE_DE_MAGMA,

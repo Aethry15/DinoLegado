@@ -91,6 +91,8 @@ export type DetailedFight = {
 		caster: DetailedFighter;
 		turnsLeft: number;
 		timeout: number;
+		/** What the environment gave to each fighter: only that ends with it */
+		applied?: { fid: number; status: FightStatus }[];
 	};
 	attackerData: {
 		hasCook: boolean;
@@ -567,9 +569,9 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		}
 
 		if (fighter.skills.some(skill => skill.id === Skill.BRANCARDIER)) {
-			// Get allies that lost HP
+			// Get allies that lost HP and are still standing
 			const allies = fightData.fighters.filter(
-				f => f.id !== fighter.id && f.attacker === fighter.attacker && f.hp < f.startingHp
+				f => f.id !== fighter.id && f.attacker === fighter.attacker && f.hp > 0 && !f.escaped && f.hp < f.startingHp
 			);
 
 			if (allies.length) {
