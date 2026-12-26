@@ -1,6 +1,6 @@
 ## 1. Respect and conduct
 
-DinoRPG Remastered must be used fairly and respectfully.
+DinoLegado must be used fairly and respectfully.
 
 - Insults, threats, harassment, discriminatory remarks, and clearly unlawful or inappropriate content are prohibited.
 - Spam, abusive advertising, impersonation, disclosure of another person's personal data, and dangerous, fraudulent, or misleading links are prohibited.
@@ -27,12 +27,12 @@ DinoRPG Remastered must be used fairly and respectfully.
 
 ## 5. Reports and sanctions
 
-- A bug, vulnerability, or prohibited behavior can be reported to [contact@dinorpg.fr](mailto:contact@dinorpg.fr). When possible, include the username concerned, the date, an accurate description, and any evidence or reproduction steps.
+- A bug, vulnerability, or prohibited behavior can be reported to [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com). When possible, include the username concerned, the date, an accurate description, and any evidence or reproduction steps.
 - An unpatched vulnerability must not be publicly disclosed or exploited. A good-faith report will not be considered an attempt to cheat.
 - Depending on the severity of the violation, sanctions may include a warning, cancellation of an advantage or transaction, a restriction, suspension, or permanent account closure.
 - Sanctions may take into account the severity, repetition, and intentional nature of the violation.
 - Attempting to bypass a sanction through another account, another player, or any other method is prohibited.
-- A sanction may be appealed respectfully and factually at [contact@dinorpg.fr](mailto:contact@dinorpg.fr).
+- A sanction may be appealed respectfully and factually at [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com).
 
 ## 6. Changes to the rules
 
