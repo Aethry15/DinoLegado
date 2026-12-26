@@ -76,7 +76,13 @@ async function experience(ids: number[]) {
 	return rows.map(row => row.experience);
 }
 
-async function winAgainst(keys: MonsterKey[], placeId: PlaceEnum, levels: number[], items: Item[] = []) {
+async function winAgainst(
+	keys: MonsterKey[],
+	placeId: PlaceEnum,
+	levels: number[],
+	items: Item[] = [],
+	mapProgression = false
+) {
 	const { userId, ids } = await group(placeId, levels);
 	await prisma.dinozItems.createMany({ data: items.map(itemId => ({ dinozId: ids[0], itemId })) });
 	const user = await prisma.user.findUniqueOrThrow({
@@ -91,7 +97,7 @@ async function winAgainst(keys: MonsterKey[], placeId: PlaceEnum, levels: number
 	const monsters = keys.map(key => monsterByKey[key]!);
 	const fight = calculateFightVsMonsters(team, user, placeId, monsters, `dark-${keys.join('-')}`);
 	expect(fight.outcome).toBe(FightOutcome.AttackerWin);
-	await rewardFightVsMonsters(team, monsters, fight, placeId, user, { disableMonsterHuntReward: true });
+	await rewardFightVsMonsters(team, monsters, fight, placeId, user, { disableMonsterHuntReward: true, mapProgression });
 	return experience(ids);
 }
 
@@ -116,7 +122,7 @@ async function met(placeId: PlaceEnum, ...levels: number[]) {
 
 const darkIn = (list: string[]) => list.filter(name => DARK.includes(name)).length;
 
-/** XP of the original formula, with x1.6 and x4 for these levels, for the monsters that were really fought. */
+/** Independent expectation for the level 65 map fights below, including mixed encounters. */
 function expectedXp(fight: FightResult, placeId: PlaceEnum, level: number, teamLevel: number, zone: number) {
 	const place = Object.values(placeListv2).find(p => p.placeId === placeId)!;
 	const wild = Object.values(monsterList).filter(monster => monsterLivesAt(monster, place));
@@ -125,11 +131,12 @@ function expectedXp(fight: FightResult, placeId: PlaceEnum, level: number, teamL
 	const base = monsters.reduce((sum, { name }) => {
 		const monster = wild.find(candidate => candidate.name === name)!;
 		const bonus = Math.abs(monster.level - level) <= 5 ? (monster.xpBonus ?? 0) : 0;
-		const factor = monster.level >= level ? 1 : 4 / (4 + level - monster.level);
+		const factor = monster.level >= level ? 1 : 8 / (8 + level - monster.level);
 		const own = DARK.includes(name) ? Math.max(1, 2 / zone) : 1;
 		return sum + ((monster.xp ?? 10) * factor * (level / teamLevel) + bonus) * own;
 	}, 0);
-	return Math.round(base * 1.6 * 4) * zone;
+	const raw = Math.round(base * 1.6 * 4) * zone * 1.35;
+	return Math.round(monsters.some(m => DARK.includes(m.name)) && raw > 240 ? 400 - 12800 / (raw - 160) : raw);
 }
 
 describe('Who meets the Dark Dinoz', () => {
@@ -185,6 +192,18 @@ describe('Who meets the Dark Dinoz', () => {
 });
 
 describe('XP of the Dark Dinoz', () => {
+	it('awards the base to each member of a trio and applies Encyclopedia afterwards', async () => {
+		const levels = [65, 65, 65];
+		const place = PlaceEnum.DINOVILLE;
+		expect(await winAgainst(['darkih', 'darkih'], place, levels, [], true)).toEqual([383, 383, 383]);
+		expect(await winAgainst(['darkih', 'darkih', 'darkih'], place, levels, [Item.ENCYCLOPEDIA], true)).toEqual([
+			Math.round(390 * 1.15),
+			390,
+			390
+		]);
+	});
+
+	// Scripted encounters remain on the original formula outside the map progression path.
 	it.each([
 		// 55 x 1.6 x 4 = 352, and x2 in all of Dinoland.
 		['darkic', PlaceEnum.FORCEBRUT, [62], [704]],
