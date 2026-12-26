@@ -1823,6 +1823,21 @@
 		}
 	},
 	"accountPage": {
+		"nickname": {
+			"cancel": "Cancelar",
+			"title": "Cambiar nombre de usuario",
+			"current": "Nombre actual: {name}",
+			"help": "Puedes cambiar tu nombre cada seis meses. También lo usarás para iniciar sesión.",
+			"placeholder": "Nuevo nombre",
+			"change": "Continuar",
+			"confirm": "¿Quieres usar «{name}»? Tendrás que esperar seis meses para volver a cambiarlo.",
+			"accept": "Confirmar",
+			"saved": "Cambio guardado. Inicia sesión con {name} y tu contraseña habitual.",
+			"next": "Podrás volver a cambiarlo el {date}.",
+			"invalid": "Usa entre 3 y 20 caracteres. Empieza con una letra o un número. También puedes usar espacios, puntos, guiones y guiones bajos.",
+			"taken": "Ese nombre ya está en uso o reservado. Prueba con otro.",
+			"failed": "No se pudo confirmar el cambio. Revisa tu perfil e inténtalo de nuevo."
+		},
 		"userTitle": "Jugador: {name}",
 		"noDescription": "Este perfil no tiene descripción...",
 		"editProfile": "Editar mi perfil",

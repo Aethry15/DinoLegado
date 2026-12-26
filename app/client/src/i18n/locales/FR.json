@@ -1823,6 +1823,21 @@
 		}
 	},
 	"accountPage": {
+		"nickname": {
+			"cancel": "Annuler",
+			"title": "Changer de pseudo",
+			"current": "Ton pseudo actuel est {name}.",
+			"help": "Tu peux le changer une fois tous les six mois. Ton nouveau pseudo te servira aussi à te connecter.",
+			"placeholder": "Nouveau pseudo",
+			"change": "Continuer",
+			"confirm": "Utiliser « {name} » ? Après confirmation, tu devras attendre six mois avant de pouvoir le modifier à nouveau.",
+			"accept": "Confirmer",
+			"saved": "Modification enregistrée. Connecte-toi avec {name} et ton mot de passe habituel.",
+			"next": "Tu pourras à nouveau changer de pseudo le {date}.",
+			"invalid": "Utilise 3 à 20 caractères en commençant par une lettre ou un chiffre. Les espaces, points, tirets et tirets bas sont aussi autorisés.",
+			"taken": "Ce pseudo est déjà pris ou réservé. Choisis-en un autre.",
+			"failed": "Impossible de confirmer la modification. Vérifie ton profil et réessaie."
+		},
 		"userTitle": "Joueur : {name}",
 		"noDescription": "Aucune description sur ce profil...",
 		"editProfile": "Editer mon profil",

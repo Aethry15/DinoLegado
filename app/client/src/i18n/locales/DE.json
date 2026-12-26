@@ -1823,6 +1823,21 @@
 		}
 	},
 	"accountPage": {
+		"nickname": {
+			"cancel": "Abbrechen",
+			"title": "Spielername ändern",
+			"current": "Dein aktueller Spielername ist {name}.",
+			"help": "Du kannst ihn alle sechs Monate ändern. Mit deinem neuen Spielernamen meldest du dich auch an.",
+			"placeholder": "Neuer Spielername",
+			"change": "Weiter",
+			"confirm": "„{name}“ verwenden? Nach der Bestätigung musst du sechs Monate warten, bevor du den Namen erneut ändern kannst.",
+			"accept": "Änderung bestätigen",
+			"saved": "Gespeichert. Melde dich mit {name} und deinem bisherigen Passwort an.",
+			"next": "Du kannst deinen Spielernamen am {date} wieder ändern.",
+			"invalid": "Verwende 3 bis 20 Zeichen. Beginne mit einem Buchstaben oder einer Zahl. Leerzeichen, Punkte, Binde- und Unterstriche sind ebenfalls erlaubt.",
+			"taken": "Dieser Name ist vergeben oder reserviert. Wähle einen anderen.",
+			"failed": "Die Änderung konnte nicht bestätigt werden. Prüfe dein Profil und versuche es erneut."
+		},
 		"userTitle": "Joueur : {name}",
 		"noDescription": "Aucune description sur ce profil...",
 		"editProfile": "Editer mon profil",

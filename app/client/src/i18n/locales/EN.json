@@ -1823,6 +1823,21 @@
 		}
 	},
 	"accountPage": {
+		"nickname": {
+			"cancel": "Cancel",
+			"title": "Change username",
+			"current": "Your current nickname is {name}.",
+			"help": "You can change it once every six months. Your new nickname will also be your login name.",
+			"placeholder": "New nickname",
+			"change": "Continue",
+			"confirm": "Use “{name}”? Once you confirm, you must wait six months to change it again.",
+			"accept": "Confirm change",
+			"saved": "Saved. Sign in with {name} and your usual password.",
+			"next": "You can change your nickname again on {date}.",
+			"invalid": "Use 3 to 20 characters and start with a letter or number. Spaces, periods, hyphens and underscores are also allowed.",
+			"taken": "This nickname is taken or reserved. Choose another.",
+			"failed": "Could not confirm the change. Check your profile and try again."
+		},
 		"userTitle": "Player: {name}",
 		"noDescription": "No description on this profile...",
 		"editProfile": "Edit my profile",
