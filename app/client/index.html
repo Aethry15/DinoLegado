@@ -60,6 +60,33 @@
 				doc.appendChild(script);
 			}
 		</script>
+		<!-- Keep Wanwan anchored even while the component stylesheet is loading or cached. -->
+		<style id="wanwan-anchor">
+			.pocket-guide [data-testid='pocket-guide-open'] {
+				position: fixed;
+				right: 6px;
+				bottom: 4px;
+				z-index: 1100;
+				width: 92px;
+				padding: 0;
+				border: 0;
+				background: transparent;
+				cursor: pointer;
+			}
+			.pocket-guide [data-testid='pocket-guide-open'] img {
+				display: block;
+				width: 100%;
+				height: auto;
+				transform: scaleX(-1);
+			}
+			@media (max-width: 600px) {
+				.pocket-guide [data-testid='pocket-guide-open'] {
+					width: 64px;
+					right: 2px;
+					bottom: 2px;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<noscript>

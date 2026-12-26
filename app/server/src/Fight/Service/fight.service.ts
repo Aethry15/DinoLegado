@@ -99,6 +99,7 @@ import weightedRandom from '../../utils/fight/weightedRandom.js';
 import { createXorShift32, hashStringToInt } from '../../utils/prng.js';
 import type { ProcessFightInput, ProcessFightParams } from '../Schema/fight.schema.js';
 import { resolveClinicFightBackground } from './clinicFightBackground.service.js';
+import { combatXpFactor, progressiveCombatXp } from './combatProgression.js';
 import { requireStoredFightReceipt } from './fightReceipt.service.js';
 import { getTriggeredMovementFights, movementListener } from './movementListener.service.js';
 
@@ -384,6 +385,7 @@ export async function fightMonstersAtPlace(
 		...options,
 		// Los Colosos son de Caushemesh, cuya XP no se dobla, aunque dos se cacen fuera de su mapa.
 		ignoreZoneXp: !!colossus,
+		mapProgression: !colossus,
 		...(fled && { disableGoldReward: true, xpMultiplier: 0 }),
 		...(fightResult.monislOutpostExpelled && { xpMultiplier: 0 })
 	});
@@ -552,7 +554,7 @@ export type DinozToRewardFight = Pick<Dinoz, 'id' | 'name' | 'level' | 'experien
 	items: Pick<DinozItems, 'itemId'>[];
 };
 
-type InternalFightRewardOptions = FightRewardOptions & { privateFightSeed?: true };
+type InternalFightRewardOptions = FightRewardOptions & { privateFightSeed?: true; mapProgression?: boolean };
 
 type DungeonFightRewardOptions = InternalFightRewardOptions & {
 	disableGoldReward: true;
@@ -579,7 +581,7 @@ export async function rewardFightVsMonstersTx(
 	return settleFightRewards(tx, team, monsters, fightResult, place, user, options);
 }
 
-export async function rewardFightVsMonsters(...args: [...FightRewardInputs, options?: FightRewardOptions]) {
+export async function rewardFightVsMonsters(...args: [...FightRewardInputs, options?: InternalFightRewardOptions]) {
 	return settleFightRewards(null, ...args);
 }
 
@@ -664,6 +666,7 @@ async function settleFightRewards(
 	let totalWinXP = 0;
 
 	const teamLevel = team.reduce((acc, dinoz) => acc + dinoz.level, 0);
+	const hasShadow = monsters.some(monster => monster.dark && monster.minDinozLevel === 55);
 
 	let fgold = 0;
 	let groupLevelUp = false;
@@ -677,6 +680,7 @@ async function settleFightRewards(
 
 		let xp = 0;
 		const cur = d.level / teamLevel;
+		const progressive = options.mapProgression && !options.ignoreZoneXp && d.level >= 1 && d.level <= 70;
 		const zoneMultiplier = options.ignoreZoneXp ? 1 : getCombatZoneXpMultiplier(options.zoneXpPlaceId ?? d.placeId);
 
 		/** Restrict the use of low level dinoz in order to make easy money **/
@@ -689,7 +693,8 @@ async function settleFightRewards(
 
 		for (const f of monsters) {
 			const factor = f.level >= d.level ? 1 : 4 / (4 + (d.level - f.level));
-			let monsterXp = (f.xp ?? 10) * factor * cur;
+			const xpFactor = progressive ? combatXpFactor(d.level, f.level) : factor;
+			let monsterXp = (f.xp ?? 10) * xpFactor * cur;
 			fgold += (f.gold ?? 1.0) * factor * cur * gfact;
 			// newbie bonus
 			if (d.level <= 5) monsterXp += XP_NEWB_BONUS[d.level - 1] * cur;
@@ -702,8 +707,9 @@ async function settleFightRewards(
 
 		xp = calculatePvExp(xp, d.level, gameConfig.dinoz.maxLevel, gameConfig.dinoz.initialMaxLevel);
 
+		if (progressive) xp = progressiveCombatXp(xp, d.level, zoneMultiplier, hasShadow);
 		xp = calculateXPBonus(d, xp, user);
-		xp = Math.max(0, Math.round(xp * zoneMultiplier * (options.xpMultiplier ?? 1)));
+		xp = Math.max(0, Math.round(xp * (progressive ? 1 : zoneMultiplier) * (options.xpMultiplier ?? 1)));
 		const max = getMaxXp(d);
 		const reachedXpThreshold = d.experience + xp >= max;
 		groupLevelUp ||= reachedXpThreshold;
