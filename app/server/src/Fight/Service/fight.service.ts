@@ -588,7 +588,7 @@ export async function rewardFightVsMonsters(...args: [...FightRewardInputs, opti
 /** Special combat retains ordinary reward rules inside its caller's account transaction. */
 export function rewardSpecialFightVsMonstersTx(
 	tx: Prisma.TransactionClient,
-	...args: [...FightRewardInputs, options?: FightRewardOptions]
+	...args: [...FightRewardInputs, options?: InternalFightRewardOptions]
 ) {
 	return settleFightRewards(tx, ...args);
 }
@@ -814,8 +814,9 @@ async function settleFightRewards(
 	const fprob = getRandomNumber(0, 100) - 10 * napo;
 
 	let goldMultiplier = 1;
-	if (fprob < 1) goldMultiplier = 10;
-	else if (fprob < 11) goldMultiplier = 3;
+	const jackpot = options.goldJackpotPercent ?? 1;
+	if (fprob < jackpot) goldMultiplier = 10;
+	else if (fprob < jackpot + 10) goldMultiplier = 3;
 
 	let teamSizeMalus = 1;
 	for (let i = 2; i <= team.length; i++) {

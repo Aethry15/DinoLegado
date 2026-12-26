@@ -380,7 +380,8 @@
 			"saved": "{name} terminó {shifts} jornada(s) en la mina ({zone}). Lleva guardado: {loot}.",
 			"paid": "{name} salió de la mina ({zone}) y cobró: {loot}.",
 			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
-		}
+		},
+		"bioshaReward": "¡Gracias por resistir contra Biosha! Tu premio del ranking:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Conexión",
@@ -597,7 +598,8 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Foro ]",
 		"missions": "Misiones",
-		"mine": "DinoLegado [ Mina ]"
+		"mine": "DinoLegado [ Mina ]",
+		"biosha": "DinoLegado [ The Avengers, Bioshasday ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1748,6 +1750,15 @@
 				"quest": "Tu cuenta no ha terminado la búsqueda de esa zona.",
 				"skill": "Tu Dino no tiene ninguna habilidad para recolectar en esa zona."
 			}
+		},
+		"biosha": {
+			"notActive": "La batalla contra Biosha no está en marcha.",
+			"defeated": "Biosha ya ha caído.",
+			"noAttacksLeft": "Ya usaste todos tus ataques de hoy contra Biosha.",
+			"wrongPlace": "Tu Dino debe estar en Fuerzabruta para enfrentar a Biosha.",
+			"followsLeader": "Tu Dino sigue a otro. Ataca con el líder del grupo.",
+			"unavailableDinoz": "Tu Dino está ocupado y no puede luchar ahora.",
+			"costChanged": "Las acciones de tus Dinos han cambiado. Mira lo que cuesta ahora y vuelve a atacar."
 		}
 	},
 	"tooltip": {
@@ -1783,7 +1794,8 @@
 			"event": "Evento de Navidad",
 			"eventPlayers": "Evento de Navidad - Jugadores",
 			"eventClans": "Evento de Navidad - Clanes",
-			"monsterHunt": "Cacería de Monstruos"
+			"monsterHunt": "Cacería de Monstruos",
+			"biosha": "Biosha"
 		},
 		"th": {
 			"pos": "Pos.",
@@ -2325,7 +2337,8 @@
 			"DemyomAttack": "Ataque Psiónico",
 			"DemyomHeal": "",
 			"FrukopterFlight": "Vuelo",
-			"VegetoxDefender": "Brote"
+			"VegetoxDefender": "Brote",
+			"BioshaBinary": "Ráfaga binaria"
 		},
 		"description": {
 			"GriffesEnflammees": "Aumenta la fuerza de todos los **asaltos** de Fuego en 7",
@@ -4028,7 +4041,8 @@
 			"sneak": "Atraviesa la zona sin que te vean los guardias de Grizorg.",
 			"stop_union": "Tu Dino espera refuerzos frente a la puerta de Caushemesh. Hacen falta 14 Dinos para derribarla.",
 			"enter_door": "¡14 Dinos se han reunido para derribar la puerta que lleva a Caushemesh!",
-			"mine": "Manda a tu Dino a recolectar solo durante jornadas de 24 horas, o mira cómo va su jornada."
+			"mine": "Manda a tu Dino a recolectar solo durante jornadas de 24 horas, o mira cómo va su jornada.",
+			"biosha": "Biosha espera en Fuerzabruta. Atácalo con tu grupo antes de que destruya DinoLegado."
 		},
 		"name": {
 			"fight": "Combatir",
@@ -4078,7 +4092,8 @@
 			"sneak": "Infiltrarse",
 			"stop_union": "Salir de las filas",
 			"enter_door": "Atravesar la puerta",
-			"mine": "Mina"
+			"mine": "Mina",
+			"biosha": "Enfrentar a Biosha"
 		}
 	},
 	"fight": {
@@ -4297,7 +4312,8 @@
 			"vener4": "El Venerable",
 			"upgrd": "Guardián de la Cima",
 			"updwn": "Guardián Inferior",
-			"rhubar": "Espíritu de Rhubarbapapa"
+			"rhubar": "Espíritu de Rhubarbapapa",
+			"biosha": "Biosha"
 		},
 		"status": {
 			"asleep": "dormido",
@@ -13330,5 +13346,54 @@
 		"pages": "{n} página | {n} páginas",
 		"home": "Portada de la guía",
 		"news": "Qué hay de nuevo"
+	},
+	"biosha": {
+		"title": "The Avengers, Bioshasday",
+		"life": "Vida de Biosha",
+		"lifeValue": "{hp} de {max}",
+		"timeLeft": "Destruirá el servidor en",
+		"defeated": "Biosha ha caído. Aethry y Freenzy están libres.",
+		"finisher": "Golpe final: {name}.",
+		"escaped": "Se acabó el tiempo y Biosha huyó con {hp} puntos de vida.",
+		"attack": "Atacar a Biosha",
+		"attacksLeft": "Te quedan {left} de {total} ataques hoy.",
+		"attacksBack": "Vuelves a tener ataques en {time}.",
+		"result": "Le quitaste {damage} puntos de vida a Biosha.",
+		"finalBlow": "¡El golpe final fue tuyo! Biosha ha caído.",
+		"mine": "Vas en el puesto {position} con {damage} de daño.",
+		"back": "Volver con Biosha",
+		"skip": "Ver el resultado",
+		"ranking": "Los que más daño le hacen",
+		"damage": "Daño",
+		"attacks": "Ataques",
+		"best": "Mejor golpe",
+		"fighters": "Jugadores que lo han atacado: {count}",
+		"empty": "Nadie lo ha atacado todavía. Sé el primero.",
+		"notStarted": "No hay ninguna batalla contra Biosha en este momento.",
+		"rules": "Todo el servidor lucha contra el mismo Biosha y su vida no se recupera. Cada ataque gasta una acción de cada Dino de tu grupo, o una Poción de la Bruja Lola si ya no le quedan, y da oro y experiencia. El oro sale ×10 más a menudo que en otros combates, y hay un 10 % de conseguir un huevo de rango, de F a SSS. Tus Dinos no pierden vida, pero los objetos que usen sí se gastan.",
+		"portrait": "Biosha, con la mitad de la cara de metal y un ojo rojo",
+		"boss": "Biosha con cuerpo de araña robot",
+		"taunts": {
+			"updates": "Nos estamos esforzando con actualizaciones grandes cada 6 meses",
+			"programmers": "Nosotros somos programadores reales",
+			"beta": "Nuestra beta por culpa de la pandemia",
+			"reset": "Sé que tienes dinos al 50 pero igual lo reiniciaremos!",
+			"stolen": "todos ustedes han estado jugando en un proyecto robado",
+			"reward": "Si vuelven a Ethernal los recompensaré con una gran recompensa de mil de oro y 10 lolas!"
+		},
+		"actionSpent": "Este ataque gasta la acción de tu Dino. | Este ataque gasta una acción de cada uno de tus {dinoz} Dinos.",
+		"potionsSpent": "Este ataque gasta 1 Poción de la Bruja Lola. Tienes {stock}. | Este ataque gasta {potions} Pociones de la Bruja Lola. Tienes {stock}.",
+		"potionsMissing": "Tu Dino no tiene acciones: necesitas 1 Poción de la Bruja Lola y tienes {stock}. | Tus Dinos no tienen acciones: necesitas {potions} Pociones de la Bruja Lola y tienes {stock}.",
+		"reward": "Ganaste {gold} de oro y {xp} de experiencia.",
+		"levelUp": "¡Hay un Dino listo para subir de nivel!",
+		"egg": "¡Biosha soltó un huevo de rango {rank}!",
+		"prizes": "Premios del ranking",
+		"prizePositions": "Puestos {from} a {to}",
+		"prizeOthers": "Los demás, con {attacks} ataques o más",
+		"news": {
+			"countdown": "El servidor caerá en",
+			"over": "El plazo de Biosha ha terminado",
+			"link": "Ver a Biosha"
+		}
 	}
 }

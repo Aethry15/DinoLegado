@@ -15,5 +15,7 @@ export enum NotificationType {
 	CLAN_CHAMPIONSHIP_REWARD = 'clanChampionshipReward',
 	NPC_MISSIONS_COMPLETED = 'npcMissionsCompleted',
 	/** Jornadas de la mina cobradas: oro e ingredientes. */
-	MINE_SHIFT = 'mineShift'
+	MINE_SHIFT = 'mineShift',
+	/** Prizes of the ranking of The Avengers, Bioshasday. */
+	BIOSHA_REWARD = 'bioshaReward'
 }

@@ -15,6 +15,7 @@ import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { DetailedFighter } from '@dinorpg/core/models/fight/detailedFighter.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
+import { Boss } from '@dinorpg/core/models/monster/bossList.js';
 import { ASSAULT_POWER, ATTACK_GLOBAL_FACTOR } from '@dinorpg/core/utils/fightConstants.js';
 
 import { SeededRandom } from '../prng.js';
@@ -193,7 +194,10 @@ export const calculateDamage = (
 
 	// If the attacker or target is a monster, reinforcement, or boss, apply the attacker's resilience.
 	// Else, apply the target resilience by default.
-	if (
+	// The resilience of Biosha only protects him: he still hits with all his strength.
+	if (attacker.monsterId === Boss.BIOSHA) {
+		damage = Math.max(0, Math.round(damage));
+	} else if (
 		attacker.type === FighterType.MONSTER ||
 		attacker.type === FighterType.REINFORCEMENT ||
 		attacker.type === FighterType.BOSS

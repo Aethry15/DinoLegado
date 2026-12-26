@@ -1311,6 +1311,10 @@ model User {
 
   monsterHuntParticipants MonsterHuntParticipant[]
 
+  bioshaFights BioshaFighter[]
+
+  bioshaFinishes BioshaEvent[]
+
   mtDungeonRuns MtDungeonRun[]
 
   mtDungeonProgress MtDungeonProgress[]
@@ -2666,6 +2670,10 @@ enum NewsType {
 
   monster_hunt_end
 
+  biosha_hack
+
+  biosha_end
+
   story
 
   announce
@@ -2813,6 +2821,58 @@ model DevourerAttackReset {
 }
 
 
+
+// «The Avengers, Bioshasday»: one Biosha for the whole server, with one life bar.
+model BioshaEvent {
+  id Int @id @default(autoincrement())
+
+  startAt DateTime @unique @db.Timestamptz(3)
+  endAt   DateTime @db.Timestamptz(3)
+
+  maxHp Int
+  // Only goes down, with the attacks of every player.
+  hp    Int
+
+  defeatedAt DateTime? @db.Timestamptz(3)
+  finisherId String?   @db.Uuid
+  finisher   User?     @relation(fields: [finisherId], references: [id], onDelete: SetNull)
+
+  // Set once its closing news is published.
+  closedAt DateTime? @db.Timestamptz(3)
+  // Set once every prize of the ranking is given.
+  rewardedAt DateTime? @db.Timestamptz(3)
+
+  fighters BioshaFighter[]
+
+  @@map("biosha_event")
+}
+
+model BioshaFighter {
+  eventId Int
+  event   BioshaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  damage     Int @default(0)
+  attacks    Int @default(0)
+  bestAttack Int @default(0)
+
+  // Day of the event of the last attack, and attacks made on that day.
+  day        Int @default(0)
+  dayAttacks Int @default(0)
+
+  // With the same damage, whoever reached it first goes ahead.
+  damageAt DateTime @default(now()) @db.Timestamptz(3)
+
+  // Set with the prize of the ranking, so that nobody gets it twice.
+  rewardedAt DateTime? @db.Timestamptz(3)
+
+  @@id([eventId, userId])
+  @@index([eventId, damage(sort: Desc)])
+  @@index([userId])
+  @@map("biosha_fighter")
+}
 
 model UserEventTracking {
 

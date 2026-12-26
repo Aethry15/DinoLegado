@@ -5,6 +5,7 @@ import {
 } from '@dinorpg/core/models/gamelog/constants.js';
 import { MARKET_EXPIRATION_INTERVAL_MS, MARKET_EXPIRATION_JOB_KEY } from '@dinorpg/core/models/market/constants.js';
 
+import { BIOSHA_EVENT_JOB_KEY } from '../Biosha/Service/bioshaEvent.service.js';
 import { CLAN_BATTLE_JOB_KEY } from '../Clan/Service/clanBattle.service.js';
 import { getNextMarketOfferExpirationDate } from '../Market/Service/expireMarketOffers.service.js';
 import {
@@ -27,7 +28,29 @@ import {
 } from '../utils/tournamentManager.js';
 import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 
-export async function ensureJobsExist(clanChampionshipEnabled = false) {
+export async function ensureJobsExist(clanChampionshipEnabled = false, bioshaStart: Date | null = null) {
+	// The Avengers, Bioshasday: with a start date, or until the last one is closed and its prizes are given.
+	if (bioshaStart || (await prisma.bioshaEvent.count({ where: { rewardedAt: null } }))) {
+		await prisma.jobDefinition.upsert({
+			where: { key: BIOSHA_EVENT_JOB_KEY },
+			create: {
+				key: BIOSHA_EVENT_JOB_KEY,
+				name: 'The Avengers, Bioshasday: start, news, ending and prizes',
+				type: 'INTERVAL',
+				timezone: 'UTC',
+				intervalMs: 60_000,
+				nextRunAt: new Date(),
+				lockTimeoutS: 120,
+				enabled: true
+			},
+			update: { enabled: true }
+		});
+	} else {
+		await prisma.jobDefinition.updateMany({
+			where: { key: BIOSHA_EVENT_JOB_KEY, enabled: true },
+			data: { enabled: false }
+		});
+	}
 	if (clanChampionshipEnabled) {
 		await prisma.jobDefinition.upsert({
 			where: { key: CLAN_BATTLE_JOB_KEY },

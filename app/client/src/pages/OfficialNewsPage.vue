@@ -11,7 +11,12 @@
 		<p v-else-if="!loading && !articles.length" class="official-news__status" role="status">
 			{{ t('officialNews.empty') }}
 		</p>
-		<article v-for="article in articles" :key="article.id" class="official-news__article">
+		<article
+			v-for="article in articles"
+			:key="article.id"
+			class="official-news__article"
+			:class="{ 'official-news__article--hacked': article.type === 'biosha_hack' }"
+		>
 			<header class="official-news__header">
 				<div
 					class="official-news__thumbnail"
@@ -19,7 +24,10 @@
 						'official-news__thumbnail--gift':
 							!article.imageVersion && !article.thumbnail && article.type === 'event_christmas',
 						'official-news__thumbnail--notice':
-							!article.imageVersion && !article.thumbnail && article.type !== 'event_christmas'
+							!article.imageVersion &&
+							!article.thumbnail &&
+							article.type !== 'event_christmas' &&
+							!bioshaPictures[article.type]
 					}"
 					aria-hidden="true"
 				>
@@ -32,6 +40,13 @@
 						loading="lazy"
 					/>
 					<img v-else-if="article.thumbnail === 'founder-gem'" :src="founderGem" alt="" width="80" height="80" />
+					<img
+						v-else-if="!article.thumbnail && bioshaPictures[article.type]"
+						:src="bioshaPictures[article.type]"
+						alt=""
+						width="80"
+						height="80"
+					/>
 				</div>
 				<div class="official-news__heading">
 					<h2>
@@ -76,7 +91,13 @@
 					height="520"
 					loading="lazy"
 				/>
-				<template v-for="(block, index) in structuredContent.get(article.id)" :key="index">
+				<HackedNews
+					v-if="article.type === 'biosha_hack'"
+					:content="article.content"
+					:published-at="article.publishedAt"
+					:over="articles.some(other => other.type === 'biosha_end' && other.id > article.id)"
+				/>
+				<template v-for="(block, index) in structuredContent.get(article.id)" v-else :key="index">
 					<h3 v-if="block.kind === 'heading'" class="official-news__subheading">{{ block.text }}</h3>
 					<ul v-else-if="block.kind === 'list'" class="official-news__content-list">
 						<li v-for="(item, itemIndex) in block.items" :key="itemIndex" :class="{ 'official-news__epic': item.epic }">
@@ -143,7 +164,10 @@ import type { Language } from '@dinorpg/core/models/config/language.js';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import bioshaEnd from '../assets/news/biosha_end.webp';
+import bioshaHack from '../assets/news/biosha_hack.webp';
 import founderGem from '../assets/epicRewards/collec_founder_gem.webp';
+import HackedNews from '../components/biosha/HackedNews.vue';
 import FirstChampionshipIcon from '../components/clan/FirstChampionshipIcon.vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import GameNewsEditor from '../components/news/GameNewsEditor.vue';
@@ -170,6 +194,8 @@ const reactionMessages = {
 		error: 'Die Reaktion konnte nicht gespeichert werden.'
 	}
 } satisfies Record<Language, { count: string; signIn: string; error: string }>;
+
+const bioshaPictures: Record<string, string | undefined> = { biosha_hack: bioshaHack, biosha_end: bioshaEnd };
 
 const { t, locale } = useI18n();
 const reactionLabels = computed(() => reactionMessages[locale.value as Language] ?? reactionMessages.EN);
@@ -363,6 +389,25 @@ watch(
 		linear-gradient(135deg, transparent 39%, #b78143 40% 49%, transparent 50%) 0 0 / 9px 14px,
 		linear-gradient(45deg, transparent 39%, #754421 40% 49%, transparent 50%) 0 7px / 9px 14px;
 	opacity: 0.58;
+}
+// The news Biosha wrote: the frame turns green and the title slips in two colours.
+.official-news__article--hacked {
+	border-color: #2f8f4a;
+	background: linear-gradient(112deg, #0d2415, #08160d 75%, #050d08);
+	box-shadow:
+		inset 0 0 0 2px #06120b,
+		inset 0 0 0 3px #2f8f4a;
+
+	h2 {
+		color: #b9ffc9;
+		font-family: 'Courier New', Courier, monospace;
+		text-shadow:
+			-2px 0 rgb(255 60 60 / 75%),
+			2px 0 rgb(60 220 255 / 75%);
+	}
+	&::before {
+		display: none;
+	}
 }
 .official-news__header {
 	display: flex;

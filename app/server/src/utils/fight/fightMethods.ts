@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { BIOSHA_PERCENT_LIFE } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import {
 	CLAN_EGG_LIFE_STEAL_ALLIES,
 	CLAN_EGG_LIFE_STEAL_SELF,
@@ -2920,6 +2921,9 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			attackAllOpponents(fightData, fighter, [[ElementType.VOID, fighter.stats.base[ElementType.VOID]]], skill.id);
 			break;
 		}
+		case Skill.M_BIOSHA_BINARY:
+			attackAllOpponents(fightData, fighter, getElementalAttack(fighter, ElementType.LIGHTNING, 3), skill.id);
+			break;
 		case Skill.M_WORM_2:
 			attackSingleOpponent(fightData, fighter, getElementalAttack(fighter, ElementType.VOID, 5), skill.id);
 			break;
@@ -2991,8 +2995,10 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			if (fighter.hp > 0 && !fighter.escaped) fightData.steps.push({ action: 'moveBack', fid: fighter.id });
 			if (
 				hit.hpLost > 0 &&
-				monster.hp > 0 && !monster.escaped &&
-				fighter.hp > 0 && !fighter.escaped &&
+				monster.hp > 0 &&
+				!monster.escaped &&
+				fighter.hp > 0 &&
+				!fighter.escaped &&
 				isAuthorizedCaptureSpecies(monster.monsterId)
 			) {
 				// Change team
@@ -5561,7 +5567,9 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			// Each LIGHTNING_STRUCK fighter loses 5% of its own HP (not the caster, once per struck fighter).
 			getFighters(fightData).forEach(f => {
 				if (hasStatus(f, FightStatus.LIGHTNING_STRUCK) && f.hp > 0) {
-					loseHp(fightData, f, Math.ceil(f.hp * 0.05), LifeEffect.Skull, attacker);
+					// Biosha keeps the life of a whole server: a share of it would be worth many attacks.
+					const life = f.monsterId === Boss.BIOSHA ? Math.min(f.hp, BIOSHA_PERCENT_LIFE) : f.hp;
+					loseHp(fightData, f, Math.ceil(life * 0.05), LifeEffect.Skull, attacker);
 				}
 			});
 		}

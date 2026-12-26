@@ -176,7 +176,9 @@ export const monsterKeys = [
 	'beliu2',
 	'tauru2',
 	// Templo Celeste
-	'rhubar'
+	'rhubar',
+	// The Avengers, Bioshasday
+	'biosha'
 ] as const;
 
 export type MonsterKey = (typeof monsterKeys)[number];

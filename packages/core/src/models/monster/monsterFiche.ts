@@ -25,6 +25,8 @@ export type MonsterFiche = {
 	name: string;
 	boss?: boolean;
 	hp: number;
+	// Full life, when the fight starts with the monster already hurt (`hp` is then what it has left).
+	maxHp?: number;
 	elements: { air: number; fire: number; lightning: number; water: number; wood: number };
 	// bonus attack for monster
 	bonus_attack?: number | undefined;
