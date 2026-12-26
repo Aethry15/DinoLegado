@@ -8,13 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { calculateFightBetweenPlayers, calculateFightVsMonsters } from '../../src/Fight/Service/fight.service.js';
 import { type DinozToGetFighter, MONSTER_FIGHT_RULES } from '../../src/utils/fight/fight.mapper.js';
-import {
-	activateSkill,
-	captureSuccessPercentage,
-	checkDeaths,
-	heal,
-	randomlyGetSkill
-} from '../../src/utils/fight/fightMethods.js';
+import { activateSkill, checkDeaths, heal, randomlyGetSkill } from '../../src/utils/fight/fightMethods.js';
 import generateFight, { type DetailedFight } from '../../src/utils/fight/generateFight.js';
 import getFighters, { initializeMonster } from '../../src/utils/fight/getFighters.js';
 import { createXorShift32, hashStringToInt, type SeededRandom } from '../../src/utils/prng.js';
@@ -107,13 +101,37 @@ const ownedCatch = (fighter: DetailedFight['fighters'][number]) =>
 	fighter.skills.find(skill => skill.id === Skill.CATCH);
 
 describe('capture and stored companions', () => {
-	it.each([
-		[1, 100, 7],
-		[5, 50, 40],
-		[10, 10, 70],
-		[35, 100, 75]
-	])('uses the N70 formula with level difference %i and health %i%%', (delta, hp, expected) => {
-		expect(captureSuccessPercentage(5 + delta, { level: 5, hp, maxHp: 100 })).toBe(expected);
+	it.each([-5, 0, 1, 50])('captures on a damaging hit even with target level offset %i and high rolls', delta => {
+		const { fighters, owner } = setup(dinoz(0));
+		const target = fighters.find(f => !f.attacker)!;
+		target.level = owner.level + delta;
+		const hp = target.hp;
+		const energy = owner.energy;
+		const data = fight(fighters, () => 0.99);
+		expect(activateSkill(data, ownedCatch(owner)!)).toBe(true);
+		expect(target.catcher).toBe(owner.id);
+		expect(target.hp).toBeLessThan(hp);
+		expect(owner.energy).toBe(energy - 12);
+		expect(data.steps.filter(step => step.action === 'hit')).toHaveLength(1);
+		expect(data.steps.findIndex(step => step.action === 'hypnotize')).toBeGreaterThan(
+			data.steps.findIndex(step => step.action === 'hit')
+		);
+	});
+
+	it.each(['dodge', 'lethal', 'forbidden'] as const)('does not recruit after a %s hit', reason => {
+		const { fighters, owner } = setup(dinoz(0));
+		const target = fighters.find(f => !f.attacker)!;
+		if (reason === 'dodge') target.stats.special.evasion = 2;
+		if (reason === 'lethal') target.hp = 1;
+		if (reason === 'forbidden') target.monsterId = Monster.MINIMOUK_2;
+		const hp = target.hp;
+		const data = fight(fighters, () => 0.5);
+		expect(activateSkill(data, ownedCatch(owner)!)).toBe(true);
+		expect(target.catcher).toBeUndefined();
+		expect(target.attacker).toBe(false);
+		expect(data.steps.some(step => step.action === 'hypnotize')).toBe(false);
+		if (reason === 'dodge') expect(target.hp).toBe(hp);
+		else expect(target.hp).toBeLessThan(hp);
 	});
 
 	it('counts only living stored catches and preserves dead legacy rows', () => {
@@ -127,7 +145,7 @@ describe('capture and stored companions', () => {
 		expect(input.catches).toHaveLength(5);
 	});
 
-	it('filters dead, equal-level, and unauthorized enemies before choosing a target, without doing damage', () => {
+	it('filters dead and escaped enemies before choosing a target', () => {
 		const input = dinoz(0);
 		const random = rng();
 		const roster = [enemy, enemy, enemy, monsterList[Monster.MINIMOUK_2]];
@@ -141,12 +159,12 @@ describe('capture and stored companions', () => {
 		const owner = fighters.find(f => f.id === input.id)!;
 		const targets = fighters.filter(f => !f.attacker);
 		targets[0].hp = 0;
-		targets[1].level = owner.level;
+		targets[1].escaped = true;
 		targets[2].hp = 20;
-		const data = fight(fighters, () => 0);
+		const data = fight(fighters, () => 0.3);
 		expect(activateSkill(data, ownedCatch(owner)!)).toBe(true);
 		expect(targets.map(f => f.catcher)).toEqual([undefined, undefined, input.id, undefined]);
-		expect(targets[2].hp).toBe(20);
+		expect(targets[2].hp).toBeLessThan(20);
 		expect(data.steps.find(step => step.action === 'hypnotize')).toMatchObject({
 			fighter: { id: owner.id, attacker: true },
 			target: { id: targets[2].id, attacker: true }
@@ -156,14 +174,15 @@ describe('capture and stored companions', () => {
 	it('separates initial PV, natural maximum and the new capture healing cap, including permanent death', () => {
 		const { fighters, owner } = setup(dinoz(0));
 		const target = fighters.find(f => !f.attacker)!;
-		const data = fight(fighters, () => 0);
+		const data = fight(fighters, () => 0.5);
 		target.hp = 15;
 		expect(activateSkill(data, ownedCatch(owner)!)).toBe(true);
-		expect(target.captureHealingLimit).toBe(15);
+		const remaining = target.hp;
+		expect(target.captureHealingLimit).toBe(remaining);
 		expect(target.maxHp).toBeGreaterThan(15);
 		target.hp = 3;
 		heal(data, target, 80);
-		expect(target.hp).toBe(15);
+		expect(target.hp).toBe(remaining);
 		target.hp = 0;
 		checkDeaths(data);
 		heal(data, target, 80);
@@ -305,9 +324,7 @@ describe('capture and stored companions', () => {
 			const owner = fighters.find(member => member.id === input.id)!;
 			const target = fighters.find(member => member.type === FighterType.MONSTER)!;
 			expect(target.name).toBe('goupignon');
-			// The capture roll is not what this test checks: a roll of 0 always succeeds, so the result no
-			// longer depends on how many random numbers the rest of the fight engine draws first.
-			const data = fight([owner, target], () => 0);
+			const data = fight([owner, target], () => 0.9);
 			expect(activateSkill(data, ownedCatch(owner)!)).toBe(true);
 			expect(target.catcher).toBe(input.id);
 			const result = generateFight(

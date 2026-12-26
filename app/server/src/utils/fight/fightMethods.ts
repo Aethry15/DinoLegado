@@ -483,19 +483,9 @@ export const randomlyGetEvent = (fightData: DetailedFight, fighter: DetailedFigh
 	return null;
 };
 
-export function captureSuccessPercentage(level: number, target: Pick<DetailedFighter, 'level' | 'hp' | 'maxHp'>) {
-	const difference = level - target.level;
-	if (difference <= 0 || target.hp <= 0 || target.maxHp <= 0) return 0;
-	return Math.min(75, 5 + 2 * difference + 50 * (1 - Math.min(1, target.hp / target.maxHp)));
-}
-
 function captureOpponents(fightData: DetailedFight, fighter: DetailedFighter): DetailedFighter[] {
 	return getOpponents(fightData, fighter, [FighterType.MONSTER]).filter(
-		opponent =>
-			!opponent.catcher &&
-			!fightData.monislOutpostGuardIds?.has(opponent.id) &&
-			isAuthorizedCaptureSpecies(opponent.monsterId) &&
-			captureSuccessPercentage(fighter.level, opponent) > 0
+		opponent => !opponent.catcher && !fightData.monislOutpostGuardIds?.has(opponent.id)
 	);
 }
 
@@ -2994,7 +2984,17 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			// Get random opponent
 			const monster = opponents[randomBetweenSeeded(fightData.rng, 0, opponents.length - 1)];
 
-			if (fightData.rng() * 100 < captureSuccessPercentage(fighter.level, monster)) {
+			// Motion Twin, Effects.hx:39-53. A single assault with zero elemental power.
+			// Resolve the hit before checking the species. There is no separate capture roll.
+			fightData.steps.push({ action: 'moveTo', fid: fighter.id, tid: monster.id, skill: skill.id });
+			const hit = attackTarget(fightData, fighter, monster, true, [], skill.id);
+			if (fighter.hp > 0 && !fighter.escaped) fightData.steps.push({ action: 'moveBack', fid: fighter.id });
+			if (
+				hit.hpLost > 0 &&
+				monster.hp > 0 && !monster.escaped &&
+				fighter.hp > 0 && !fighter.escaped &&
+				isAuthorizedCaptureSpecies(monster.monsterId)
+			) {
 				// Change team
 				monster.attacker = !monster.attacker;
 				monster.catcher = fighter.id;
