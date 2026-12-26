@@ -75,6 +75,7 @@ import {
 	advanceGroupDinozMissionsOnFightWon
 } from '../../Mission/Controller/mission.progress.js';
 import { resolveCurrentMission } from '../../Mission/Service/missionCurrent.service.js';
+import { accountCompletedNpcMissions } from '../../Mission/Service/npcMissionRewards.service.js';
 import {
 	ActiveMonsterHunt,
 	getActiveMonsterHunt,
@@ -1065,6 +1066,8 @@ function getMonsterActiveEvent(monster: MonsterFiche, activeEvents: ActiveGameEv
 
 /** Chance that a Dinoz of their level attracts a Dark Dinoz to an encounter. */
 const DARK_DINOZ_CHANCE = 0.5;
+/** An account meets them once one of its Dinoz has completed the missions of the Captain of the Guard. */
+const DARK_DINOZ_MISSION_GROUP = 'roi';
 
 /**
  * @summary Return a list of monsters to fight
@@ -1301,8 +1304,18 @@ export async function generateMonsterList(
 	}
 	// Each Dinoz of their level, leader or follower, attracts a Dark Dinoz in half of the encounters.
 	// The whole group fights it, and the usual monsters fill the rest.
-	if (dungeonRoster === null) {
-		const darkDinoz = Object.values(monsterList).filter(m => m.minDinozLevel && monsterLivesAt(m, place));
+	const darkDinoz =
+		dungeonRoster === null
+			? Object.values(monsterList).filter(
+					m => m.minDinozLevel && greatestFighterLevel >= m.minDinozLevel && monsterLivesAt(m, place)
+				)
+			: [];
+	const accountId = team[0].userId;
+	if (
+		darkDinoz.length > 0 &&
+		accountId &&
+		(await accountCompletedNpcMissions(tx ?? prisma, accountId, DARK_DINOZ_MISSION_GROUP))
+	) {
 		for (const { level } of team) {
 			if (monsterLevel >= teamPowerLevel) break;
 			const attracted = darkDinoz.filter(monster => level >= monster.minDinozLevel!);

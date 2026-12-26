@@ -1,5 +1,6 @@
 /**
- * The Dark Dinoz of levels 62 to 68: who meets them, and the XP they give with the general multiplier (x4)
+ * The Dark Dinoz of levels 62 to 68: who meets them (an account that has completed the missions of the
+ * Captain of the Guard once, with a Dinoz of level 55), and the XP they give with the general multiplier (x4)
  * and the one of the zone (x2 in the west of Dinotown and in the islands, and also in the rest of Dinoland,
  * where the other monsters stay at x1).
  */
@@ -10,6 +11,7 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
+import { NPC_MISSION_LISTS } from '@dinorpg/core/models/missions/npcMissionRewards.js';
 import type { MonsterKey } from '@dinorpg/core/models/monster/monsterKey.js';
 import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { monsterList } from '@dinorpg/core/models/monster/monsterList.js';
@@ -32,7 +34,11 @@ import { createTestUser } from '../helpers/factories/user.factory.js';
 import { createFixturePlayerSession } from '../helpers/player-session.js';
 
 const DARK = ['darkic', 'darkid', 'darkie', 'darkif', 'darkig', 'darkih'];
+const CAPTAIN = 'roi';
+const CAPTAIN_MISSIONS = NPC_MISSION_LISTS.get(CAPTAIN)!.missionKeys;
 let server: FastifyInstance;
+/** An account that has completed the Captain's missions. */
+let account: string;
 
 beforeAll(async () => {
 	server = await buildServer({ startBackgroundJobs: false });
@@ -41,13 +47,20 @@ beforeAll(async () => {
 afterAll(async () => server.close());
 beforeEach(async () => {
 	await cleanDatabase();
+	account = (await createTestUser({ withTutorial: false })).id;
+	await completedCaptainMissions(account);
 	vi.spyOn(gameEvents, 'getActiveGameEvents').mockReturnValue([]);
 });
 afterEach(() => vi.restoreAllMocks());
 
+/** The account received the reward of the Captain's list, which stays when the Dinoz reincarnates. */
+const completedCaptainMissions = (userId: string) =>
+	prisma.userNpcMissionReward.create({ data: { userId, group: CAPTAIN } });
+
 /** The first Dinoz leads the others. They are strong enough to win every fight. */
 async function group(placeId: PlaceEnum, levels: number[]) {
 	const user = await createTestUser({ withTutorial: false });
+	await completedCaptainMissions(user.id);
 	const ids: number[] = [];
 	for (const level of levels) {
 		const dinoz = await createTestDinoz({
@@ -97,7 +110,7 @@ async function winAgainst(keys: MonsterKey[], placeId: PlaceEnum, levels: number
 
 /** 200 encounters of a group, always the same ones. */
 async function encounters(placeId: PlaceEnum, ...levels: number[]) {
-	const team = levels.map((level, index) => ({ id: index + 1, level, placeId }));
+	const team = levels.map((level, index) => ({ id: index + 1, level, placeId, userId: account }));
 	let seed = 12345;
 	const random = vi.spyOn(Math, 'random').mockImplementation(() => {
 		seed = (seed * 1103515245 + 12345) % 2147483648;
@@ -182,6 +195,79 @@ describe('Who meets the Dark Dinoz', () => {
 			expect(await met(placeId, 65)).toEqual([]);
 		}
 	);
+});
+
+describe('The missions of the Captain of the Guard', () => {
+	/** A new account, whose Dinoz have completed these missions. Its one-time reward is not given yet. */
+	async function newAccount(...missionsByDinoz: string[][]) {
+		account = (await createTestUser({ withTutorial: false })).id;
+		for (const [index, missions] of missionsByDinoz.entries()) {
+			const { id } = await createTestDinoz({
+				userId: account,
+				placeId: PlaceEnum.FORCEBRUT,
+				level: 20,
+				name: `Guard ${index}`,
+				canRename: false
+			});
+			await prisma.dinozMissions.createMany({
+				data: missions.map(missionKey => ({ dinozId: id, missionKey, isCompleted: true }))
+			});
+		}
+	}
+
+	it('are the six of her list', () => {
+		expect(CAPTAIN_MISSIONS).toEqual(['roia', 'roib', 'roic', 'roid', 'roie', 'roif']);
+	});
+
+	it('are needed by the account, whatever the level', async () => {
+		await newAccount();
+		expect(await met(PlaceEnum.FORCEBRUT, 65)).toEqual([]);
+		expect(await met(PlaceEnum.VILLA, 80, 80)).toEqual([]);
+	});
+
+	it('must all be done, and by the same Dinoz', async () => {
+		await newAccount(CAPTAIN_MISSIONS.slice(0, 5));
+		expect(await met(PlaceEnum.FORCEBRUT, 65)).toEqual([]);
+		await newAccount(CAPTAIN_MISSIONS.slice(0, 3), CAPTAIN_MISSIONS.slice(3));
+		expect(await met(PlaceEnum.FORCEBRUT, 65)).toEqual([]);
+	});
+
+	it('count for the whole account once a Dinoz has done them, even with the reward still in the chest', async () => {
+		await newAccount([], CAPTAIN_MISSIONS);
+		expect(await met(PlaceEnum.FORCEBRUT, 65)).toEqual(DARK);
+	});
+
+	it('still count when the Dinoz that did them has reincarnated', async () => {
+		await newAccount(CAPTAIN_MISSIONS);
+		await completedCaptainMissions(account);
+		await prisma.dinozMissions.deleteMany({ where: { dinoz: { userId: account } } });
+		expect(await met(PlaceEnum.FORCEBRUT, 65)).toEqual(DARK);
+	});
+
+	it.each([
+		['a fight asked by the player', true, 'fight'],
+		['a move', true, 'move'],
+		['a fight asked by the player', false, 'fight'],
+		['a move', false, 'move']
+	] as const)('decide in %s: %s', async (_name, done, kind) => {
+		const { userId, ids, cookie } = await group(kind === 'fight' ? PlaceEnum.DINOVILLE : PlaceEnum.DINOPLAZA, [65]);
+		if (!done) await prisma.userNpcMissionReward.deleteMany({ where: { userId } });
+		// Always below the chance: the Dark Dinoz comes whenever the account can meet it.
+		vi.spyOn(Math, 'random').mockReturnValue(0.1);
+		const response = await server.inject({
+			method: 'PUT',
+			url: kind === 'fight' ? `/api/fight/${ids[0]}` : '/api/dinoz/move',
+			headers: { cookie },
+			payload:
+				kind === 'fight'
+					? { dinozId: ids[0], operationId: randomUUID(), autoReequip: false }
+					: { dinozId: ids[0], placeId: PlaceEnum.GO_TO_DINOVILLE }
+		});
+		expect(response.statusCode).toBe(200);
+		const monsters = response.json<FightResult>().fighters.filter(f => f.type === FighterType.MONSTER);
+		expect(monsters.length).toBeGreaterThan(0);
+		expect(darkIn(monsters.map(({ name }) => name))).toBe(done ? 1 : 0);
+	});
 });
 
 describe('XP of the Dark Dinoz', () => {
