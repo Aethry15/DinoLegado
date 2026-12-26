@@ -13301,5 +13301,33 @@
 			"noIngredients": "It found no ingredients.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		}
+	},
+	"pocketGuide": {
+		"open": "Open the Dinoland guide",
+		"hint": "Need a hand?",
+		"hintSub": "Dinoland guide · G key",
+		"title": "Hi! What are you looking for?",
+		"subtitle": "The Dinoland guide (in Spanish), without leaving the game",
+		"close": "Close the guide",
+		"search": "Clinic, Kabuki, skills…",
+		"searchLabel": "Search the guide",
+		"here": "Your Dinoz is here",
+		"popular": "Most viewed",
+		"results": "Results",
+		"noResults": "No page with that name. Try another word.",
+		"back": "Back",
+		"openTab": "Open in a new tab",
+		"loading": "Opening the page…",
+		"blocked": "The guide is not answering. Your network may be blocking it.",
+		"credit": "by Derrck and Titi · original content from Dino Archivos, by Ficachi (2010–2014)",
+		"offline": "Guide unreachable: searching the game’s copy.",
+		"minimize": "Minimize (keep playing)",
+		"restore": "Back to the guide",
+		"start": "Start here",
+		"sections": "Browse the guide by section",
+		"allSections": "All sections",
+		"pages": "{n} page | {n} pages",
+		"home": "Guide home page",
+		"news": "What’s new"
 	}
 }

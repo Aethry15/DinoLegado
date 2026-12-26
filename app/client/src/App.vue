@@ -11,6 +11,7 @@
 	<RouterView />
 	<Footer />
 	<Toast />
+	<PocketGuide />
 </template>
 
 <script lang="ts">
@@ -25,6 +26,7 @@ import LeftUserMenu from './components/tools/LeftUserMenu.vue';
 import Toast from './components/utils/Toast.vue';
 import Messaging from './components/modal/Messaging.vue';
 import Spinner from './components/utils/Spinner.vue';
+import PocketGuide from './components/pocketGuide/PocketGuide.vue';
 
 export default defineComponent({
 	name: 'App',
@@ -38,6 +40,7 @@ export default defineComponent({
 		Footer,
 		Toast,
 		Spinner,
+		PocketGuide
 	},
 	mounted() {
 		const authToast = sessionStorage.getItem('authToast');

@@ -13302,5 +13302,33 @@
 			"noIngredients": "Er hat keine Zutaten gefunden.",
 			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		}
+	},
+	"pocketGuide": {
+		"open": "Dinoland-Leitfaden öffnen",
+		"hint": "Brauchst du Hilfe?",
+		"hintSub": "Dinoland-Leitfaden · Taste G",
+		"title": "Hallo! Was suchst du?",
+		"subtitle": "Der Dinoland-Leitfaden (auf Spanisch), ohne das Spiel zu verlassen",
+		"close": "Leitfaden schließen",
+		"search": "Klinik, Kabuki, Fähigkeiten…",
+		"searchLabel": "Im Leitfaden suchen",
+		"here": "Dein Dinoz ist hier",
+		"popular": "Am häufigsten gelesen",
+		"results": "Ergebnisse",
+		"noResults": "Keine Seite mit diesem Namen. Versuch ein anderes Wort.",
+		"back": "Zurück",
+		"openTab": "In neuem Tab öffnen",
+		"loading": "Seite wird geöffnet…",
+		"blocked": "Der Leitfaden antwortet nicht. Vielleicht blockiert dein Netz ihn.",
+		"credit": "von Derrck und Titi · Originalinhalt von Dino Archivos, von Ficachi (2010–2014)",
+		"offline": "Leitfaden nicht erreichbar: Suche in der Kopie des Spiels.",
+		"minimize": "Minimieren (weiterspielen)",
+		"restore": "Zurück zum Leitfaden",
+		"start": "Hier geht’s los",
+		"sections": "Leitfaden nach Bereichen",
+		"allSections": "Alle Bereiche",
+		"pages": "{n} Seite | {n} Seiten",
+		"home": "Startseite des Leitfadens",
+		"news": "Was ist neu"
 	}
 }
