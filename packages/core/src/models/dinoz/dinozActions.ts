@@ -54,6 +54,7 @@ export enum Action {
 	STOP_REST = 'stop_rest',
 	REINCARNATION = 'reincarnation',
 	FB_TOURNAMENT = 'fb_tournament',
+	BIOSHA = 'biosha',
 	CEF = 'CEF',
 	TOWER_ATTACK = 'tower_attack',
 	TOWER_DEFEND = 'tower_defend',
@@ -315,6 +316,10 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	[Action.FB_TOURNAMENT]: {
 		name: Action.FB_TOURNAMENT,
 		imgName: 'act_tournament'
+	},
+	[Action.BIOSHA]: {
+		name: Action.BIOSHA,
+		imgName: 'act_defi'
 	},
 	[Action.CEF]: {
 		name: Action.CEF,

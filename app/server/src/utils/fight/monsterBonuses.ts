@@ -94,6 +94,12 @@ const setSkillProbability = (monster: DetailedFighter, skillId: Skill, value: nu
 };
 
 export const MonsterBonus: Partial<Record<Monster | Boss, (monster: DetailedFighter) => void>> = {
+	// Biosha hits very hard but is slow: a monster draws its first turn between 0 and 20 and a Dinoz between
+	// 0 and 9, minus its initiative. With 5 more, any Dinoz of initiative 5 or higher always acts before him.
+	[Boss.BIOSHA]: monster => {
+		monster.time += 5 * TIME_FACTOR;
+		monster.stats.speed.global *= 1.5;
+	},
 	[Monster.GOBLIN]: monster => {
 		monster.stats.special.counter *= 1.5;
 		monster.stats.special.multihit *= 1.3;

@@ -3,6 +3,7 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 
 import { Prisma } from '../../../../prisma/index.js';
+import { bioshaNewsFilter } from '../../Biosha/Service/bioshaNews.service.js';
 import { prisma } from '../../prisma.js';
 import { editorialCommand, type EditorialLanguage, editorialLanguage } from '../Schema/officialNews.schema.js';
 import { clanChampionshipNewsFilter } from '../Service/clanChampionshipNews.service.js';
@@ -37,7 +38,7 @@ export async function gameNewsEditorRoutes(app: FastifyInstance, { sources }: { 
 	const secured = { preHandler: app.authenticate };
 	const visible = Prisma.sql`(o."newsId" IS NOT NULL OR (
 		n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
-		AND (${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter})
+		AND (${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter})
 	))`;
 	app.addHook('onRequest', async (_req, reply) => {
 		reply.header('Cache-Control', 'private, no-store');

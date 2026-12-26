@@ -380,7 +380,8 @@
 			"saved": "{name} a terminé {shifts} journée(s) à la mine ({zone}). Gardé jusqu’ici : {loot}.",
 			"paid": "{name} est sorti de la mine ({zone}) et a reçu : {loot}.",
 			"lost": "{count} ingrédients ne tenaient pas dans l'inventaire et ont été perdus."
-		}
+		},
+		"bioshaReward": "Merci d’avoir résisté à Biosha ! Ta récompense du classement :<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Connexion",
@@ -597,7 +598,8 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
-		"mine": "DinoLegado [ Mine ]"
+		"mine": "DinoLegado [ Mine ]",
+		"biosha": "DinoLegado [ The Avengers, Bioshasday ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1748,6 +1750,15 @@
 				"quest": "Ton compte n'a pas terminé la quête de cette zone.",
 				"skill": "Ton Dinoz n'a aucune compétence pour récolter dans cette zone."
 			}
+		},
+		"biosha": {
+			"notActive": "La bataille contre Biosha n’est pas en cours.",
+			"defeated": "Biosha est déjà tombé.",
+			"noAttacksLeft": "Vous avez utilisé toutes vos attaques du jour contre Biosha.",
+			"wrongPlace": "Votre Dinoz doit être à Forcebrut pour affronter Biosha.",
+			"followsLeader": "Votre Dinoz en suit un autre. Attaquez avec le chef du groupe.",
+			"unavailableDinoz": "Votre Dinoz est occupé et ne peut pas combattre maintenant.",
+			"costChanged": "Les actions de tes Dinoz ont changé. Regarde ce que cela coûte maintenant et attaque de nouveau."
 		}
 	},
 	"tooltip": {
@@ -1783,7 +1794,8 @@
 			"event": "Événements",
 			"eventPlayers": "Événement - Joueurs",
 			"eventClans": "Événement - Clans",
-			"monsterHunt": "Chasse aux Monstres"
+			"monsterHunt": "Chasse aux Monstres",
+			"biosha": "Biosha"
 		},
 		"th": {
 			"pos": "Pos.",
@@ -2325,7 +2337,8 @@
 			"DemyomAttack": "Attaque Psionique",
 			"DemyomHeal": "",
 			"FrukopterFlight": "Envol",
-			"VegetoxDefender": "Repousse"
+			"VegetoxDefender": "Repousse",
+			"BioshaBinary": "Rafale binaire"
 		},
 		"description": {
 			"GriffesEnflammees": "Augmente la puissance de tous les **assauts** de Feu de 7",
@@ -4028,7 +4041,8 @@
 			"sneak": "Traversez la zone sans vous faire repérer par les gardes de Grizorg.",
 			"stop_union": "Votre Dinoz attend du renfort devant la porte de Caushemesh. Il faut 14 Dinoz pour l’enfoncer.",
 			"enter_door": "14 dinoz se sont réunis pour enfoncer la porte menant à Caushemesh !",
-			"mine": "Envoie ton Dinoz récolter tout seul pendant des journées de 24 heures, ou regarde où en est sa journée."
+			"mine": "Envoie ton Dinoz récolter tout seul pendant des journées de 24 heures, ou regarde où en est sa journée.",
+			"biosha": "Biosha attend à Forcebrut. Attaquez-le avec votre groupe avant qu’il ne détruise DinoLegado."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -4078,7 +4092,8 @@
 			"sneak": "S'infiltrer",
 			"stop_union": "Quitter la formation",
 			"enter_door": "Franchir la porte",
-			"mine": "Mine"
+			"mine": "Mine",
+			"biosha": "Affronter Biosha"
 		}
 	},
 	"fight": {
@@ -4297,7 +4312,8 @@
 			"vener4": "Le Vénérable",
 			"upgrd": "Gardien supérieur",
 			"updwn": "Gardien inférieur",
-			"rhubar": "Esprit de Rhubarbapapa"
+			"rhubar": "Esprit de Rhubarbapapa",
+			"biosha": "Biosha"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -13329,5 +13345,54 @@
 		"pages": "{n} page | {n} pages",
 		"home": "Accueil du guide",
 		"news": "Quoi de neuf"
+	},
+	"biosha": {
+		"title": "The Avengers, Bioshasday",
+		"life": "Vie de Biosha",
+		"lifeValue": "{hp} sur {max}",
+		"timeLeft": "Il détruira le serveur dans",
+		"defeated": "Biosha est tombé. Aethry et Freenzy sont libres.",
+		"finisher": "Coup final : {name}.",
+		"escaped": "Le temps est écoulé et Biosha s’est enfui avec {hp} points de vie.",
+		"attack": "Attaquer Biosha",
+		"attacksLeft": "Il vous reste {left} attaques sur {total} aujourd’hui.",
+		"attacksBack": "Vos attaques reviennent dans {time}.",
+		"result": "Vous avez pris {damage} points de vie à Biosha.",
+		"finalBlow": "Le coup final est de vous ! Biosha est tombé.",
+		"mine": "Vous êtes à la place {position} avec {damage} de dégâts.",
+		"back": "Retour à Biosha",
+		"skip": "Voir le résultat",
+		"ranking": "Le plus de dégâts infligés",
+		"damage": "Dégâts",
+		"attacks": "Attaques",
+		"best": "Meilleure attaque",
+		"fighters": "Joueurs qui l’ont attaqué : {count}",
+		"empty": "Personne ne l’a encore attaqué. Soyez le premier.",
+		"notStarted": "Il n’y a pas de bataille contre Biosha en ce moment.",
+		"rules": "Tout le serveur combat le même Biosha et sa vie ne remonte jamais. Chaque attaque dépense une action de chaque Dinoz de ton groupe, ou une Potion de Madame Irma s’il n’en a plus, et rapporte de l’or et de l’expérience. L’or sort ×10 plus souvent que dans les autres combats, et il y a 10 % de chances d’obtenir un œuf de rang, de F à SSS. Tes Dinoz ne perdent pas de vie, mais les objets utilisés sont dépensés.",
+		"portrait": "Biosha, avec la moitié du visage en métal et un œil rouge",
+		"boss": "Biosha avec un corps d’araignée robot",
+		"taunts": {
+			"updates": "On travaille dur sur de grosses mises à jour tous les 6 mois",
+			"programmers": "Nous, on est de vrais programmeurs",
+			"beta": "Notre bêta, à cause de la pandémie",
+			"reset": "Je sais que tu as des dinos niveau 50 mais on va quand même tout réinitialiser !",
+			"stolen": "vous avez tous joué sur un projet volé",
+			"reward": "Si vous revenez sur Ethernal, je vous donnerai une grande récompense de mille pièces d’or et 10 lolas !"
+		},
+		"actionSpent": "Cette attaque dépense l’action de ton Dinoz. | Cette attaque dépense une action de chacun de tes {dinoz} Dinoz.",
+		"potionsSpent": "Cette attaque dépense 1 Potion de Madame Irma. Tu en as {stock}. | Cette attaque dépense {potions} Potions de Madame Irma. Tu en as {stock}.",
+		"potionsMissing": "Ton Dinoz n’a plus d’action : il faut 1 Potion de Madame Irma et tu en as {stock}. | Tes Dinoz n’ont plus d’action : il faut {potions} Potions de Madame Irma et tu en as {stock}.",
+		"reward": "Tu gagnes {gold} d’or et {xp} d’expérience.",
+		"levelUp": "Un Dinoz est prêt à monter de niveau !",
+		"egg": "Biosha a lâché un œuf de rang {rank} !",
+		"prizes": "Récompenses du classement",
+		"prizePositions": "Places {from} à {to}",
+		"prizeOthers": "Les autres, avec {attacks} attaques ou plus",
+		"news": {
+			"countdown": "Le serveur tombera dans",
+			"over": "Le délai de Biosha est terminé",
+			"link": "Voir Biosha"
+		}
 	}
 }

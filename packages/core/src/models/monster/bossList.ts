@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { BIOSHA_MAX_HP } from '../biosha/bioshaEvent.js';
 import { MapZone } from '../enums/MapZone.js';
 import { EntranceEffect } from '../fight/transpiler.js';
 import { Skill } from '../skills/skillList.js';
@@ -88,7 +89,9 @@ export enum Boss {
 	BELIUS = 'BELIUS',
 	BELIUS_2 = 'BELIUS_2',
 	TAURUS_2 = 'TAURUS_2',
-	RHUBARBAPAPA = 'RHUBARBAPAPA'
+	RHUBARBAPAPA = 'RHUBARBAPAPA',
+	// The Avengers, Bioshasday
+	BIOSHA = 'BIOSHA'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1813,5 +1816,37 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		skills: [Skill.BOULE_DE_FEU, Skill.CONCENTRATION, Skill.COUP_DOUBLE, Skill.ESQUIVE],
 		zones: [],
 		canBeCaptured: false
+	},
+	/**
+	 * Biosha, el jefe del evento «The Avengers, Bioshasday». Su vida es una sola para todo el servidor:
+	 * cada ataque empieza con la que le queda (`hp`) sobre la total (`maxHp`). Pega muy duro, pero es lento
+	 * (monsterBonuses.ts): un Dino con iniciativa siempre actúa antes que él.
+	 */
+	[Boss.BIOSHA]: {
+		id: Boss.BIOSHA,
+		boss: true,
+		name: 'biosha',
+		level: 80,
+		elements: {
+			fire: 45,
+			wood: 15,
+			water: 15,
+			lightning: 60,
+			air: 0
+		},
+		bonus_attack: 40,
+		// Tuned by measuring: three Dinoz of level 60 take off some 380 per attack, and the strongest groups
+		// around 1300. Without resilience, five attacks of these would end the event.
+		resilience: 30,
+		hp: BIOSHA_MAX_HP,
+		maxHp: BIOSHA_MAX_HP,
+		// Each attack pays about what an ordinary fight does: measured in five places, from level 10 to 60.
+		xp: 20,
+		gold: 1,
+		odds: 0,
+		skills: [Skill.METEORES, Skill.FOUDRE, Skill.M_BIOSHA_BINARY, Skill.COUP_DOUBLE],
+		zones: [],
+		canBeCaptured: false,
+		entrance: EntranceEffect.FALL
 	}
 };

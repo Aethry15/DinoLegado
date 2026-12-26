@@ -1333,6 +1333,9 @@ export default defineComponent({
 						query: { dinozId: this.dinozId }
 					});
 					break;
+				case Action.BIOSHA:
+					this.$router.push({ name: 'BioshaPage', params: { id: this.dinozId } });
+					break;
 				case Action.BUILD_DOJO:
 					const res = await this.$confirm({
 						message: this.$t('popup.dojoConfirmMessage'),

@@ -674,10 +674,13 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		return [{ dinozId: fighter.catcher, monsterId: monsterId as Monster, hp: fighter.hp, id: fighter.catchId }];
 	});
 
+	const biosha = fightData.fighters.find(fighter => fighter.monsterId === Boss.BIOSHA);
+
 	return {
 		seed: config.seed,
 		...(fightData.grotoxDefeated ? { grotoxDefeated: true } : {}),
 		...(fightData.monislOutpostExpelled ? { monislOutpostExpelled: true } : {}),
+		...(biosha ? { bioshaHpLeft: Math.max(0, biosha.hp) } : {}),
 		outcome: fightOutcome,
 		attackers: attackersResults,
 		defenders: defendersResults,

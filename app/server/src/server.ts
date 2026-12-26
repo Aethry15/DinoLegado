@@ -26,6 +26,9 @@ import { adminRoutes } from './Admin/Routes/admin.routes.js';
 import { type AdmissionQaPolicy, hasAdmissionChallenge, type OfficialAdmissionPolicy } from './Admission/admission.js';
 import { admissionQaRoutes, officialAdmissionRoutes } from './Admission/routes.js';
 import { bankRoutes } from './Bank/Routes/bank.routes.js';
+import { bioshaRoutes } from './Biosha/Routes/biosha.routes.js';
+import { advanceBioshaEvent, BIOSHA_EVENT_JOB_KEY, readBioshaStart } from './Biosha/Service/bioshaEvent.service.js';
+import { rewardBioshaFighters } from './Biosha/Service/bioshaRewards.service.js';
 import { clanRoutes } from './Clan/Routes/clan.routes.js';
 import { clanBattleRoutes } from './Clan/Routes/clanBattle.routes.js';
 import { CLAN_BATTLE_JOB_KEY, settleDueClanBattles } from './Clan/Service/clanBattle.service.js';
@@ -456,6 +459,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	server.register(mineRoutes, { prefix: 'api/mine' });
 	server.register(marketRoutes, { prefix: 'api/market' });
 	server.register(forcebrutRoutes, { prefix: 'api/forcebrut' });
+	server.register(bioshaRoutes, { prefix: 'api/biosha' });
 	server.register(clanRoutes, { prefix: 'api/clan' });
 	if (clanChampionshipEnabled) server.register(clanBattleRoutes, { prefix: 'api/clan-battle' });
 	server.register(devourerRoutes, { prefix: 'api/devourer' });
@@ -469,7 +473,12 @@ async function buildServer(options: BuildServerOptions = {}) {
 	// 10. Scheduler
 	//------------------------------------------------------
 	if (startBackgroundJobs) {
-		await ensureJobsExist(clanChampionshipEnabled);
+		const bioshaStart = readBioshaStart(process.env.BIOSHA_START_AT);
+		if (process.env.BIOSHA_START_AT?.trim() && !bioshaStart)
+			server.log.error(
+				'BIOSHA_START_AT is not a date with its time zone (2026-12-28T18:00:00-05:00): the event stays off'
+			);
+		await ensureJobsExist(clanChampionshipEnabled, bioshaStart);
 		if (official) {
 			let pending: Promise<void> | undefined;
 			const checkNews = () => {
@@ -523,6 +532,11 @@ async function buildServer(options: BuildServerOptions = {}) {
 				[DEMON_CEMETERY_JOB_KEY]: () => demonCemeteryJob(server.log),
 				[BANK_EXCHANGE_RATE_JOB_KEY]: () => refreshBankExchangeRateJob(),
 				'reset-dojo-challenge': () => resetDojoChallenge(),
+				[BIOSHA_EVENT_JOB_KEY]: async () => {
+					const { started, closed } = await advanceBioshaEvent(bioshaStart);
+					await rewardBioshaFighters();
+					if (started || closed) server.log.info({ started, closed }, '[jobs] biosha-event processed');
+				},
 				...(clanChampionshipEnabled && {
 					[CLAN_BATTLE_JOB_KEY]: async () => {
 						await settleDueClanBattles();
