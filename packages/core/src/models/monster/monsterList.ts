@@ -2888,8 +2888,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			Skill.AMAZONIE,
 			Skill.PERCEPTION
 		],
-		zones: [MapZone.DINOWEST],
-		places: [PlaceEnum.VILLA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE],
+		zones: [MapZone.DINOLAND, MapZone.DINOWEST],
 		onlyInLevelRange: true,
 		canBeCaptured: false,
 		display: 'dinoz:BA0180B3141600100',
@@ -2914,8 +2913,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			Skill.SHARIGNAN,
 			Skill.PERCEPTION
 		],
-		zones: [MapZone.DINOWEST],
-		places: [PlaceEnum.VILLA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE],
+		zones: [MapZone.DINOLAND, MapZone.DINOWEST],
 		onlyInLevelRange: true,
 		canBeCaptured: false,
 		display: 'dinoz:GJ02EOYoK98650000',
@@ -2940,8 +2938,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			Skill.RIVIERE_DE_VIE,
 			Skill.PERCEPTION
 		],
-		zones: [MapZone.DINOWEST],
-		places: [PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE],
+		zones: [MapZone.DINOLAND, MapZone.DINOWEST],
 		onlyInLevelRange: true,
 		canBeCaptured: false,
 		display: 'dinoz:EK02BDTkG90550000',
@@ -2967,8 +2964,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			Skill.RIVIERE_DE_VIE,
 			Skill.PERCEPTION
 		],
-		zones: [MapZone.DINOWEST],
-		places: [PlaceEnum.VILLA],
+		zones: [MapZone.DINOLAND, MapZone.DINOWEST],
 		onlyInLevelRange: true,
 		canBeCaptured: false,
 		display: 'dinoz:FA00A1RJG90790000',
@@ -2991,8 +2987,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			Skill.PLUMES_DE_PHOENIX,
 			Skill.PERCEPTION
 		],
-		zones: [MapZone.DINOWEST],
-		places: [PlaceEnum.VILLA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE],
+		zones: [MapZone.DINOLAND, MapZone.DINOWEST],
 		onlyInLevelRange: true,
 		canBeCaptured: false,
 		display: 'dinoz:DK07HKYiQA8250000',
@@ -3015,8 +3010,7 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 			Skill.RECEPTACLE_ROCHEUX,
 			Skill.PERCEPTION
 		],
-		zones: [MapZone.DINOWEST],
-		places: [PlaceEnum.VILLA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE],
+		zones: [MapZone.DINOLAND, MapZone.DINOWEST],
 		onlyInLevelRange: true,
 		canBeCaptured: false,
 		display: 'dinoz:IJ02BDTkG919H0000',

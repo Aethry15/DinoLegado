@@ -1,6 +1,6 @@
 /**
  * The Dark Dinoz of levels 62 to 68: who meets them, and the XP they give with the general multiplier (x4)
- * and the one of the zone (x2 in the west of Dinotown).
+ * and the one of the zone (x2 in the west of Dinotown, x1 in the rest of Dinoland).
  */
 import { randomUUID } from 'node:crypto';
 
@@ -126,18 +126,31 @@ describe('Who meets the Dark Dinoz', () => {
 		expect(await met(PlaceEnum.VILLA, 58)).toEqual([]);
 		expect(await met(PlaceEnum.VILLA, 59)).toEqual(['darkic']);
 		expect(await met(PlaceEnum.VILLA, 60)).toEqual(['darkic', 'darkid']);
-		expect(await met(PlaceEnum.VILLA, 65)).toEqual(['darkic', 'darkid', 'darkif', 'darkig', 'darkih']);
-		expect(await met(PlaceEnum.CHATEAU_DE_DINOVILLE, 65)).toEqual(['darkic', 'darkid', 'darkie', 'darkig', 'darkih']);
+		expect(await met(PlaceEnum.VILLA, 65)).toEqual(DARK);
+	});
+
+	it.each([
+		PlaceEnum.FORCEBRUT,
+		PlaceEnum.COLLINES_ESCARPEES,
+		PlaceEnum.FOUTAINE_DE_JOUVENCE,
+		PlaceEnum.DINOVILLE,
+		PlaceEnum.PORT_DE_PRECHE,
+		PlaceEnum.DINOPLAZA
+	])('are also at place %i, from the same level', async placeId => {
+		expect(await met(placeId, 58)).toEqual([]);
+		expect(await met(placeId, 59)).toEqual(['darkic']);
+		expect(await met(placeId, 65)).toEqual(DARK);
 	});
 
 	it('has no upper level', async () => {
-		expect(await met(PlaceEnum.VILLA, 80)).toEqual(['darkic', 'darkid', 'darkif', 'darkig', 'darkih']);
+		expect(await met(PlaceEnum.VILLA, 80)).toEqual(DARK);
+		expect(await met(PlaceEnum.FORCEBRUT, 80)).toEqual(DARK);
 	});
 
 	it('needs only one Dinoz of the level in the group, the leader or a follower', async () => {
 		expect(await met(PlaceEnum.VILLA, 20, 20)).toEqual([]);
 		expect(await met(PlaceEnum.VILLA, 59, 20, 5)).toEqual(['darkic']);
-		expect(await met(PlaceEnum.VILLA, 5, 20, 59)).toEqual(['darkic']);
+		expect(await met(PlaceEnum.FORCEBRUT, 5, 20, 59)).toEqual(['darkic']);
 	});
 
 	it.each([
@@ -146,13 +159,14 @@ describe('Who meets the Dark Dinoz', () => {
 		PlaceEnum.GOUFFRE,
 		PlaceEnum.CCRANE,
 		PlaceEnum.CEXTRA
-	])('are not at place %i, outside Dinotown', async placeId => {
+	])('are not at place %i, outside Dinoland', async placeId => {
 		expect(await met(placeId, 65)).toEqual([]);
 	});
 
 	it.each([
 		[PlaceEnum.VILLA, 1],
-		[PlaceEnum.VILLA, 45],
+		[PlaceEnum.DINOVILLE, 1],
+		[PlaceEnum.FORCEBRUT, 45],
 		[PlaceEnum.POSTE_DE_GARDE, 45],
 		[PlaceEnum.CHATEAU_DE_DINOVILLE, 58]
 	])('keeps them away from the Dinoz without monsters of its level at place %i', async (placeId, level) => {
@@ -162,7 +176,8 @@ describe('Who meets the Dark Dinoz', () => {
 
 describe('XP of the Dark Dinoz', () => {
 	it.each([
-		// 55 x 1.6 x 4 = 352, and x2 around Dinotown.
+		// 55 x 1.6 x 4 = 352, and x2 in the west of Dinotown.
+		['darkic', PlaceEnum.FORCEBRUT, [62], [352]],
 		['darkic', PlaceEnum.VILLA, [62], [704]],
 		// 60 x 4/6 (two levels above) x 1.6 x 4 = 256, and x2.
 		['darkid', PlaceEnum.VILLA, [65], [512]],
@@ -209,15 +224,18 @@ describe('XP of the Dark Dinoz', () => {
 			'the Jungle (x4) to the Mutant Falls (x2)',
 			PlaceEnum.AUREE_DE_LA_FORET,
 			PlaceEnum.GO_TO_CHUTES,
-			PlaceEnum.CHUTES_MUTANTES
+			PlaceEnum.CHUTES_MUTANTES,
+			2
 		],
+		['Dinoplaza (x2) to Dinotown (x1)', PlaceEnum.DINOPLAZA, PlaceEnum.GO_TO_DINOVILLE, PlaceEnum.DINOVILLE, 1],
 		[
 			'Dinoland (x1) to the Great Volcano (x2)',
 			PlaceEnum.COLLINES_ESCARPEES,
 			PlaceEnum.GO_TO_GRAND_TOUT_CHAUD,
-			PlaceEnum.PENTES_DE_BASALTE
+			PlaceEnum.PENTES_DE_BASALTE,
+			2
 		]
-	])('uses the zone of the fight, not the one it leaves, on the move from %s', async (_name, from, door, to) => {
+	])('uses the zone of the fight, not the one it leaves, on the move from %s', async (_name, from, door, to, zone) => {
 		const { ids, cookie } = await group(from, [65]);
 		await prisma.dinozStatus.create({ data: { dinozId: ids[0], statusId: DinozStatusId.CLIMBING_GEAR } });
 		const response = await server.inject({
@@ -229,6 +247,6 @@ describe('XP of the Dark Dinoz', () => {
 		expect(response.statusCode).toBe(200);
 		const fight = response.json<FightResult>();
 		expect(fight.result).toBe(true);
-		expect(await experience(ids)).toEqual([expectedXp(fight, to, 65, 65, 2)]);
+		expect(await experience(ids)).toEqual([expectedXp(fight, to, 65, 65, zone)]);
 	});
 });

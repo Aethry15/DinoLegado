@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { MapZone } from '../../src/models/enums/MapZone.js';
 import { PlaceEnum } from '../../src/models/enums/PlaceEnum.js';
 import { monsterByKey } from '../../src/models/monster/monsterKeyMap.js';
 import { monsterList } from '../../src/models/monster/monsterList.js';
@@ -39,16 +40,27 @@ describe('Dark Dinoz of levels 62 to 68', () => {
 		for (const skill of monster.skills!) expect(skillList[skill]).toBeDefined();
 	});
 
-	it('lists them in the west of Dinotown', () => {
-		expect(darkAt(PlaceEnum.VILLA)).toEqual(['darkic', 'darkid', 'darkif', 'darkig', 'darkih']);
-		expect(darkAt(PlaceEnum.POSTE_DE_GARDE)).toEqual(['darkic', 'darkid', 'darkie', 'darkig', 'darkih']);
-		expect(darkAt(PlaceEnum.CHATEAU_DE_DINOVILLE)).toEqual(['darkic', 'darkid', 'darkie', 'darkig', 'darkih']);
-	});
-
-	it('has none in the islands, Nimbao, the Monster Island, Caushemesh or any other place', () => {
-		const listed = new Set([PlaceEnum.VILLA, PlaceEnum.POSTE_DE_GARDE, PlaceEnum.CHATEAU_DE_DINOVILLE]);
+	it('has the six in every place of Dinoland and of the west of Dinotown, and nowhere else', () => {
+		for (const id of [
+			PlaceEnum.FORCEBRUT,
+			PlaceEnum.COLLINES_ESCARPEES,
+			PlaceEnum.FOUTAINE_DE_JOUVENCE,
+			PlaceEnum.DINOVILLE,
+			PlaceEnum.UNIVERSITE,
+			PlaceEnum.PLACE_DU_MARCHE,
+			PlaceEnum.PAPY_JOE,
+			PlaceEnum.PORT_DE_PRECHE,
+			PlaceEnum.DINOPLAZA,
+			PlaceEnum.VILLA,
+			PlaceEnum.POSTE_DE_GARDE,
+			PlaceEnum.CHATEAU_DE_DINOVILLE
+		]) {
+			expect(darkAt(id)).toEqual([...keys]);
+		}
+		// Not in the islands, Nimbao, the Monster Island, Caushemesh or the Dark World.
 		for (const place of places) {
-			if (!listed.has(place.placeId)) expect([place.name, darkAt(place.placeId)]).toEqual([place.name, []]);
+			const expected = place.map === MapZone.DINOLAND || place.map === MapZone.DINOWEST ? [...keys] : [];
+			expect([place.name, darkAt(place.placeId)]).toEqual([place.name, expected]);
 		}
 	});
 
