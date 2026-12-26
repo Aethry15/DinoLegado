@@ -1,0 +1,234 @@
+/**
+ * The Dark Dinoz of levels 62 to 68: who meets them, and the XP they give with the general multiplier (x4)
+ * and the one of the zone (x2 in the west of Dinotown).
+ */
+import { randomUUID } from 'node:crypto';
+
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
+import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fightResult.js';
+import { Item } from '@dinorpg/core/models/items/itemList.js';
+import type { MonsterKey } from '@dinorpg/core/models/monster/monsterKey.js';
+import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
+import { monsterList } from '@dinorpg/core/models/monster/monsterList.js';
+import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
+import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
+import type { FastifyInstance } from 'fastify';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import {
+	calculateFightVsMonsters,
+	generateMonsterList,
+	rewardFightVsMonsters
+} from '../../src/Fight/Service/fight.service.js';
+import * as gameEvents from '../../src/GameEvent/Service/gameEvent.service.js';
+import { prisma } from '../../src/prisma.js';
+import buildServer from '../../src/server.js';
+import { cleanDatabase } from '../helpers/database.js';
+import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
+import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createFixturePlayerSession } from '../helpers/player-session.js';
+
+const DARK = ['darkic', 'darkid', 'darkie', 'darkif', 'darkig', 'darkih'];
+let server: FastifyInstance;
+
+beforeAll(async () => {
+	server = await buildServer({ startBackgroundJobs: false });
+	await server.ready();
+});
+afterAll(async () => server.close());
+beforeEach(async () => {
+	await cleanDatabase();
+	vi.spyOn(gameEvents, 'getActiveGameEvents').mockReturnValue([]);
+});
+afterEach(() => vi.restoreAllMocks());
+
+/** The first Dinoz leads the others. They are strong enough to win every fight. */
+async function group(placeId: PlaceEnum, levels: number[]) {
+	const user = await createTestUser({ withTutorial: false });
+	const ids: number[] = [];
+	for (const level of levels) {
+		const dinoz = await createTestDinoz({
+			userId: user.id,
+			placeId,
+			level,
+			name: `Dark ${ids.length + 1}`,
+			canRename: false,
+			remaining: 0,
+			life: 100_000,
+			maxLife: 100_000,
+			nbrUpFire: 1000,
+			nbrUpWood: 1000,
+			nbrUpWater: 1000,
+			nbrUpLightning: 1000,
+			nbrUpAir: 1000
+		});
+		ids.push(dinoz.id);
+	}
+	await prisma.dinoz.updateMany({ where: { id: { in: ids.slice(1) } }, data: { leaderId: ids[0] } });
+	return { userId: user.id, ids, cookie: await createFixturePlayerSession(user.id) };
+}
+
+async function experience(ids: number[]) {
+	const rows = await prisma.dinoz.findMany({ where: { id: { in: ids } }, orderBy: { id: 'asc' } });
+	return rows.map(row => row.experience);
+}
+
+async function winAgainst(key: MonsterKey, placeId: PlaceEnum, levels: number[], items: Item[] = []) {
+	const { userId, ids } = await group(placeId, levels);
+	await prisma.dinozItems.createMany({ data: items.map(itemId => ({ dinozId: ids[0], itemId })) });
+	const user = await prisma.user.findUniqueOrThrow({
+		where: { id: userId },
+		select: { id: true, clanId: true, teacher: true, cooker: true, items: true }
+	});
+	const team = await prisma.dinoz.findMany({
+		where: { id: { in: ids } },
+		orderBy: { id: 'asc' },
+		include: { status: true, skills: true, items: true, catches: true }
+	});
+	const monsters = [monsterByKey[key]!];
+	const fight = calculateFightVsMonsters(team, user, placeId, monsters, `dark-${key}`);
+	expect(fight.outcome).toBe(FightOutcome.AttackerWin);
+	await rewardFightVsMonsters(team, monsters, fight, placeId, user, { disableMonsterHuntReward: true });
+	return experience(ids);
+}
+
+async function met(placeId: PlaceEnum, ...levels: number[]) {
+	const team = levels.map((level, index) => ({ id: index + 1, level, placeId }));
+	const random = vi.spyOn(Math, 'random');
+	const seen = new Set<string>();
+	for (let i = 0; i < 400; i++) {
+		random.mockReturnValue((i + 0.5) / 400);
+		for (const monster of await generateMonsterList(team, placeId)) seen.add(monster.name);
+	}
+	random.mockRestore();
+	return DARK.filter(key => seen.has(key));
+}
+
+/** XP of the original formula, with x1.6 and x4 for these levels, for the monsters that were really fought. */
+function expectedXp(fight: FightResult, placeId: PlaceEnum, level: number, teamLevel: number, zone: number) {
+	const place = Object.values(placeListv2).find(p => p.placeId === placeId)!;
+	const wild = Object.values(monsterList).filter(monster => monsterLivesAt(monster, place));
+	const monsters = fight.fighters.filter(f => f.type === FighterType.MONSTER);
+	expect(monsters.length).toBeGreaterThan(0);
+	const base = monsters.reduce((sum, { name }) => {
+		const monster = wild.find(candidate => candidate.name === name)!;
+		const bonus = Math.abs(monster.level - level) <= 5 ? (monster.xpBonus ?? 0) : 0;
+		const factor = monster.level >= level ? 1 : 4 / (4 + level - monster.level);
+		return sum + (monster.xp ?? 10) * factor * (level / teamLevel) + bonus;
+	}, 0);
+	return Math.round(base * 1.6 * 4) * zone;
+}
+
+describe('Who meets the Dark Dinoz', () => {
+	it('starts three levels below each of them', async () => {
+		expect(await met(PlaceEnum.VILLA, 58)).toEqual([]);
+		expect(await met(PlaceEnum.VILLA, 59)).toEqual(['darkic']);
+		expect(await met(PlaceEnum.VILLA, 60)).toEqual(['darkic', 'darkid']);
+		expect(await met(PlaceEnum.VILLA, 65)).toEqual(['darkic', 'darkid', 'darkif', 'darkig', 'darkih']);
+		expect(await met(PlaceEnum.CHATEAU_DE_DINOVILLE, 65)).toEqual(['darkic', 'darkid', 'darkie', 'darkig', 'darkih']);
+	});
+
+	it('has no upper level', async () => {
+		expect(await met(PlaceEnum.VILLA, 80)).toEqual(['darkic', 'darkid', 'darkif', 'darkig', 'darkih']);
+	});
+
+	it('needs only one Dinoz of the level in the group, the leader or a follower', async () => {
+		expect(await met(PlaceEnum.VILLA, 20, 20)).toEqual([]);
+		expect(await met(PlaceEnum.VILLA, 59, 20, 5)).toEqual(['darkic']);
+		expect(await met(PlaceEnum.VILLA, 5, 20, 59)).toEqual(['darkic']);
+	});
+
+	it.each([
+		PlaceEnum.CHUTES_MUTANTES,
+		PlaceEnum.DOME_SOULAFLOTTE,
+		PlaceEnum.GOUFFRE,
+		PlaceEnum.CCRANE,
+		PlaceEnum.CEXTRA
+	])('are not at place %i, outside Dinotown', async placeId => {
+		expect(await met(placeId, 65)).toEqual([]);
+	});
+
+	it.each([
+		[PlaceEnum.VILLA, 1],
+		[PlaceEnum.VILLA, 45],
+		[PlaceEnum.POSTE_DE_GARDE, 45],
+		[PlaceEnum.CHATEAU_DE_DINOVILLE, 58]
+	])('keeps them away from the Dinoz without monsters of its level at place %i', async (placeId, level) => {
+		expect(await met(placeId, level)).toEqual([]);
+	});
+});
+
+describe('XP of the Dark Dinoz', () => {
+	it.each([
+		// 55 x 1.6 x 4 = 352, and x2 around Dinotown.
+		['darkic', PlaceEnum.VILLA, [62], [704]],
+		// 60 x 4/6 (two levels above) x 1.6 x 4 = 256, and x2.
+		['darkid', PlaceEnum.VILLA, [65], [512]],
+		['darkie', PlaceEnum.POSTE_DE_GARDE, [64], [832]],
+		['darkif', PlaceEnum.VILLA, [65], [896]],
+		['darkih', PlaceEnum.POSTE_DE_GARDE, [68], [1024]],
+		// A group shares it by level: 65/130 for each one.
+		['darkih', PlaceEnum.CHATEAU_DE_DINOVILLE, [65, 65], [512, 512]],
+		// A follower far below the level gets its share too: 80 x 65/85 x 1.6 and 80 x 20/85 x 1.8.
+		['darkih', PlaceEnum.CHATEAU_DE_DINOVILLE, [65, 20], [784, 272]],
+		// 75 x 62/195, 75 x 65/195 and 75 x 4/6 x 68/195.
+		['darkig', PlaceEnum.VILLA, [62, 65, 68], [306, 320, 224]]
+	] as [MonsterKey, PlaceEnum, number[], number[]][])(
+		'%s at place %i for levels %j gives %j',
+		async (key, placeId, levels, xp) => {
+			expect(await winAgainst(key, placeId, levels)).toEqual(xp);
+		}
+	);
+
+	it('adds the bonus of the Encyclopedia before the zone', async () => {
+		// 352 x 1.15 = 405, and x2.
+		expect(await winAgainst('darkic', PlaceEnum.VILLA, [62], [Item.ENCYCLOPEDIA])).toEqual([810]);
+	});
+
+	it('gives the zone multiplier in a fight asked by the player, alone and in a group', async () => {
+		for (const levels of [[65], [65, 65]]) {
+			const { ids, cookie } = await group(PlaceEnum.VILLA, levels);
+			const response = await server.inject({
+				method: 'PUT',
+				url: `/api/fight/${ids[0]}`,
+				headers: { cookie },
+				payload: { dinozId: ids[0], operationId: randomUUID(), autoReequip: false }
+			});
+			expect(response.statusCode).toBe(200);
+			const fight = response.json<FightResult>();
+			expect(fight.result).toBe(true);
+			const xp = expectedXp(fight, PlaceEnum.VILLA, 65, 65 * levels.length, 2);
+			expect(await experience(ids)).toEqual(levels.map(() => xp));
+		}
+	});
+
+	it.each([
+		[
+			'the Jungle (x4) to the Mutant Falls (x2)',
+			PlaceEnum.AUREE_DE_LA_FORET,
+			PlaceEnum.GO_TO_CHUTES,
+			PlaceEnum.CHUTES_MUTANTES
+		],
+		[
+			'Dinoland (x1) to the Great Volcano (x2)',
+			PlaceEnum.COLLINES_ESCARPEES,
+			PlaceEnum.GO_TO_GRAND_TOUT_CHAUD,
+			PlaceEnum.PENTES_DE_BASALTE
+		]
+	])('uses the zone of the fight, not the one it leaves, on the move from %s', async (_name, from, door, to) => {
+		const { ids, cookie } = await group(from, [65]);
+		await prisma.dinozStatus.create({ data: { dinozId: ids[0], statusId: DinozStatusId.CLIMBING_GEAR } });
+		const response = await server.inject({
+			method: 'PUT',
+			url: '/api/dinoz/move',
+			headers: { cookie },
+			payload: { dinozId: ids[0], placeId: door }
+		});
+		expect(response.statusCode).toBe(200);
+		const fight = response.json<FightResult>();
+		expect(fight.result).toBe(true);
+		expect(await experience(ids)).toEqual([expectedXp(fight, to, 65, 65, 2)]);
+	});
+});

@@ -45,6 +45,9 @@ export type MonsterFiche = {
 	level: number;
 	zones: MapZone[];
 	places?: PlaceEnum[];
+	// Never drawn when no monster of the place matches the level of the Dinoz: a level 45 Dinoz must not
+	// meet a level 66 one because of that fallback.
+	onlyInLevelRange?: boolean;
 	special?: boolean;
 	skills?: Skill[];
 	canBeCaptured: boolean;
