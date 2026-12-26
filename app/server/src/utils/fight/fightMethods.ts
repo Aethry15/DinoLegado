@@ -2303,6 +2303,13 @@ export const addStatus = (
 		}
 		case FightStatus.STUNNED: {
 			fighter.time += FIGHT_INFINITE;
+			break;
+		}
+		case FightStatus.LOCKED: {
+			// The Curse locker (the only one that sets `locked`) leaves its weakest element to the opponent: a Dark Dinoz
+			// loses its first blow for good. A Chromatic Diet only keeps it on its current element.
+			if (fighter.locked) delete fighter.firstBlow;
+			break;
 		}
 		default: {
 			break;
