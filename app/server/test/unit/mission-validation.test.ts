@@ -36,13 +36,15 @@ describe('validateMissionDefinition', () => {
 		{
 			type: 'BRANCH',
 			label: 'test'
-		},
-		{
-			type: 'DIG',
-			messageKey: 'test'
 		}
 	] as MissionGoal[])('rejects unsupported goal $type', goal => {
 		expect(() => validateMissionDefinition(createMission(goal))).toThrow(`unsupported goal type "${goal.type}"`);
+	});
+	it('accepts a DIG goal, but never as the last step', () => {
+		const dig: MissionGoal = { type: 'DIG', place: 1, messageKey: 'test' };
+		const back: MissionGoal = { type: 'VALIDATE', npcKey: 'test', place: 1, nameKey: 'test' };
+		expect(() => validateMissionDefinition({ ...createMission(dig), goals: [dig, back] })).not.toThrow();
+		expect(() => validateMissionDefinition(createMission(dig))).toThrow('cannot end with a DIG goal');
 	});
 	it('rejects an invalid USE_INGREDIENT quantity', () => {
 		expect(() =>

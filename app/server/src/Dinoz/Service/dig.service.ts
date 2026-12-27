@@ -1,5 +1,5 @@
 import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/defaultConditionKeyMaps.js';
-import { DigReward } from '@dinorpg/core/models/dinoz/digTreasure.js';
+import type { DigResponse, DigReward } from '@dinorpg/core/models/dinoz/digTreasure.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
@@ -10,6 +10,7 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import { MoneyType, type Prisma } from '../../../../prisma/index.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
+import { advanceDinozMissionOnDig } from '../../Mission/Controller/mission.progress.js';
 import { prisma } from '../../prisma.js';
 import { setUserScenarioProgression } from '../../Scenario/Controller/scenarioProgress.controller.js';
 import { advanceStarScenarioWithRewardTx } from '../../Scenario/Controller/starScenario.controller.js';
@@ -71,7 +72,23 @@ async function breakShovel(
 	return false;
 }
 
-export async function digWithDinoz(userId: string, dinozId: number) {
+/** The dig the Dinoz's current mission asks for at this place, if any. It uses up the shovel like any other. */
+function digForMission(
+	userId: string,
+	dinoz: { id: number; placeId: number },
+	statusIds: Set<number>
+): Promise<DigResponse | null> {
+	return prisma.$transaction(async tx => {
+		const found = await advanceDinozMissionOnDig(tx, { dinozId: dinoz.id, place: dinoz.placeId });
+		if (!found) return null;
+		if (await breakShovel(dinoz.id, statusIds, tx)) {
+			await incrementUserStat(StatTracking.BROKEN_SHOVEL, userId, 1, tx);
+		}
+		return { treasureId: null, rewards: [{ type: 'mission', messageKey: found.messageKey }] };
+	});
+}
+
+export async function digWithDinoz(userId: string, dinozId: number): Promise<DigResponse> {
 	const player = await prisma.user.findUnique({
 		where: { id: userId },
 		select: {
@@ -165,6 +182,11 @@ export async function digWithDinoz(userId: string, dinozId: number) {
 		if (!entry.cond) return true;
 		return checkCondition(entry.cond, conditionContext);
 	});
+	// Lo que pide una búsqueda sale antes que lo de la misión: con otra pala se consigue lo que falte, y nada se pierde.
+	if (!treasure) {
+		const missionDig = await digForMission(userId, activeDinoz, statusIds);
+		if (missionDig) return missionDig;
+	}
 	// En las Minas de Coral solo se excava si una búsqueda manda hacerlo (fragmento del medallón).
 	if (!treasure && activeDinoz.placeId === PlaceEnum.MINES_DE_CORAIL) {
 		throw new ExpectedError('shovelMine');
@@ -184,7 +206,7 @@ export async function digWithDinoz(userId: string, dinozId: number) {
 		});
 	}
 	return prisma.$transaction(async () => {
-		const rewards = [];
+		const rewards: DigResponse['rewards'] = [];
 		if (treasure) {
 			for (const reward of treasure.rewards) {
 				rewards.push(await applyDigReward(player.id, activeDinoz.id, reward));

@@ -2,7 +2,7 @@ import { MissionDefinition } from '@dinorpg/core/models/missions/mission.js';
 import type { MissionGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
-const unsupportedGoalTypes = new Set<MissionGoal['type']>(['COMPLETE_GROUP', 'REQUIRE_EFFECT', 'BRANCH', 'DIG']);
+const unsupportedGoalTypes = new Set<MissionGoal['type']>(['COMPLETE_GROUP', 'REQUIRE_EFFECT', 'BRANCH']);
 
 export function validateMissionDefinition(mission: MissionDefinition) {
 	if (!mission.key) {
@@ -39,6 +39,11 @@ export function validateMissionDefinition(mission: MissionDefinition) {
 		}
 		if (goal.type === 'USE_MONEY' && goal.quantity <= 0) {
 			throw new ExpectedError(`Mission "${mission.key}" has invalid USE_MONEY quantity`);
+		}
+		// Digging runs outside the transaction that holds the player's gameplay lock, and the rewards of a finished
+		// mission may take that lock: a dig is never the last step.
+		if (goal.type === 'DIG' && goal === mission.goals.at(-1)) {
+			throw new ExpectedError(`Mission "${mission.key}" cannot end with a DIG goal`);
 		}
 		if (unsupportedGoalTypes.has(goal.type)) {
 			throw new ExpectedError(`Mission "${mission.key}" uses unsupported goal type "${goal.type}"`);

@@ -4312,7 +4312,8 @@
 			"vener4": "Der Ehrwürdige",
 			"upgrd": "Turmwächter",
 			"updwn": "Lower Guardian",
-			"rhubar": "Spirit of Rhubabao'riley"
+			"rhubar": "Spirit of Rhubabao'riley",
+			"vol1": "Würstchendieb"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -9764,7 +9765,56 @@
 			"names": {
 				"tiredMan": "Müder Mann",
 				"wineSeller": "Wine Merchant",
-				"al": "Al Zaimeur"
+				"al": "Al Zaimeur",
+				"bao": "Miss Bao"
+			},
+			"missions": {
+				"dialog": {
+					"begin": "Hi! Es ist schon eine Weile her. Ich habe einige Missionen für dich, hast du Interesse daran?"
+				},
+				"choice": {
+					"bu": "Missionsliste anschauen."
+				}
+			},
+			"fiesta": {
+				"dialog": {
+					"oui": "Ja ich feiere meine Heimkehr.",
+					"quoi": "Warum nicht? Ich habe kein Studentenleben gehabt, also versuche ich jetzt, es alles nachzuholen. Apropos, du hast letzte Nacht eine Menge Spaß verpasst, alle Leute aus Dinoville waren hier bei der Party.",
+					"vie": "Natürlich nicht. Ich möchte noch eine Party, aber nicht so eine wie letztes Mal, sondern eine Megaparty. Eine richtige Festlichkeit! Es wäre Klasse, wenn Leute aus meinem Alter dabei wären, die Leute die richtig feiern! Könntest du rumfragen, ob einer deiner Bekannten zur Party kommt?",
+					"revoir": "Oh .... wenn du ein paar Mädels kennst .... denkst du, dass du sie auch fragen kannst, hehe! Mädels erhalten freien Eintritt....................... Noch eine Sache. Kennst du Tanguy? Es ist so: Ständig sagen alle, dass ich wie Tanguy aussehe, aber ich kenne den Kerl nicht!",
+					"end": "Wir müssen die Einladungen für die Festlichkeit verschicken."
+				},
+				"choice": {
+					"oui": "Willst du eine Party veranstalten?",
+					"quoi": "Was? Du feierst immer noch?",
+					"vie": "Wie bitte? Das wird nicht deine erste Party?",
+					"revoir": "Ja, es wäre gut meine Freunde wieder zu sehen.",
+					"end": "................"
+				}
+			},
+			"mcrame": {
+				"dialog": {
+					"hum": "Um ehrlich zu sein, ich bin heute Morgen ziemlich spät aufgewacht und ich habe keine Zeit dafür gehabt. Könntest du sie für mich holen? Papy Joe ist sehr müde nach der Feier und jemand soll hier bleiben, um auf ihn aufzupassen. Denk daran wieder die Verbrannten zu nehmen, wie letztes Mal. Ok? Ich kann's kaum erwarten wieder welche zu essen, mhhh...",
+					"arf": "Wunderbar! Es wird die beste Party dieses Jahres sein! Alle werden richtig Spaß haben und zwar mindestens bis... Mitternacht! Haha, es wird so ein Spaß!",
+					"go": "Du brichst auf, um die Goblinwürste zu holen. Es sieht so aus, als ob Al im Stehen eingeschlafen ist."
+				},
+				"choice": {
+					"hum": "Hast du die Goblinwürste beschafft?",
+					"arf": "Ok, ich hole sie.",
+					"go": "Sicher..."
+				}
+			},
+			"alcool": {
+				"dialog": {
+					"al": "Oh, du bist es. Verzeihung, ich habe dich gar nicht erkannt, ich habe Schwierigkeiten meine Augen offen zu halten. Ich bin wirklich sehr müde. Du hast recht, alles was wir jetzt brauchen, ist etwas zum Trinken.",
+					"boire": "Nein, Papy Joe erlaubt mir nicht, die Getränke zu holen, er vertraut mir nicht. Er sagt ich bin nicht vernünftig genug. Wenn es nach ihm ginge, hätten alle nur reines Wasser aus dem Jungbrunnen getrunken. Aber wir lassen uns nicht unterkriegen, wir brauchen ja etwas stärkeres um die Party richtig zum Dampfen zu bringen. Ich vermute Lava Sirup wird uns dabei helfen, kannst du etwas von dem Zeug holen? Wir werden aber noch etwas dazu brauchen. Du siehst so aus, als ob du der Aufgabe gewachsen bist!",
+					"rhon": "zzzZZZzzzzz .... RapüÜüh .... zzzzzZZZzzz..... RapÜüüh ........(er ist eingeschlafen)....."
+				},
+				"choice": {
+					"al": "Was willst du auf deiner Party trinken?",
+					"boire": "Was? Du hast noch nichts besorgt?",
+					"rhon": "Warum denn?"
+				}
 			}
 		},
 		"fmedal": {
@@ -10419,7 +10469,8 @@
 			"kill": "Tuer {current}/{count} {nameKey}",
 			"killAtPlace": "In {place} besiegen: {current}/{count} {nameKey}",
 			"wait": "Attendre",
-			"validate": "Retourner voir {nameKey} pour valider la mission"
+			"validate": "Retourner voir {nameKey} pour valider la mission",
+			"dig": "Graben in: {place}"
 		},
 		"validate": "Valider la mission",
 		"papy": {
@@ -12743,6 +12794,101 @@
 					"name": "fight the Spirit of Rhubabao'riley",
 					"begin": "Prepare yourself for my assaults. Do you have the strength?",
 					"win": "Well done. You have defeated me. You are worthy of receiving my ultimate reward."
+				}
+			}
+		},
+		"alzaim": {
+			"fiesta": {
+				"name": "Als Party",
+				"begin": "Ich möchte gerne eine Party in Dinotown veranstalten. Ich habe alles im Griff, aber ich möchte, dass du mir bei ein Paar Kleinigkeiten hilfst. Es wäre super, wenn du dich beeilen könntest, da die Party bald beginnt. Komm zurück zu mir, falls du die Hilfe brauchen solltest.",
+				"end": "Du bist der Beste! Es werden eine Menge Leute auf der Party sein und du hast es sogar geschafft ein paar schöne Frauen einzuladen! Hier, du hast dir eine Belohnung verdient.",
+				"isabella": {
+					"text": "Ob ich mit dir auf eine Party kommen will? Mmmhhh ....... Ja! Na klar! Ich muss nur noch ein neues Kleid finden."
+				},
+				"nurse": {
+					"text": "Du willst mich auf eine Party einladen? Aber was wird mit meinen Dinoz sein solange ich weg bin? Obwohl.. ich wohne nicht weit weg, ich könnte jederzeit sagen, dass ich heim gehe! Ich nehme deine Einladung an."
+				},
+				"shaman": {
+					"text": "Yo! Eine Party ohne den Schamanen ist doch keine Party! Kann ich noch'n paar Leute mitbringen? Keine Angst Alter, die sind total cool. Yeahhhh! Ich halt's kaum aus, sehn' uns später. Hau rein Kumpel......."
+				},
+				"bao": {
+					"text": "Ich bin so froh dich wieder zu sehen mein junger Dinozmeister! Eine Party sagst du?! So süß von dir, dass du an mich denkst! Es ist Jahre her, seitdem ich das letzte Mal getanzt habe."
+				},
+				"spelele": {
+					"text": "Hallo! Eine Party in Dinoville? Ja, gute Idee. Wenn ich in die Stadt gehe wärmt mich das bestimmt ein wenig auf. Außerdem könnte mir mein Tutor bei dem Bericht für die Universität helfen."
+				},
+				"hulot": {
+					"text": "Dieses mysteriöse Land verlassen um die Leser vom Hellno Magazin zu treffen... Mutter Natur verlassen für ein erkundetes Land. Mal richtig feiern. Hört sich gut an! Ich werde da sein....."
+				},
+				"dian": {
+					"text": "Meine geliebten Korgonen alleine lassen? Das Camp verlassen? Ich weiß nicht ob ich das tun kann... Wer soll den verschollenen Touristen helfen? Wer warnt sie vor den Gefahren die vor ihnen liegen? Das wird nicht angenehm für sie sein.."
+				}
+			},
+			"mcrame": {
+				"name": "Würstchen oder nichts",
+				"begin": "Die Gäste werden weite Reisen hinter sich haben, sie werden ein Festmahl brauchen um in Topform zu sein. Leider habe ich nichts für sie zu essen. Denkst du, dass du auch das Essen besorgen kannst?",
+				"end": "Ausgezeichnet, die Würstchen sind ein echter Leckerbissen! Aber sie werden alle total durstig machen, aber genau das ist was wir wollen! Hier, nimm deine Belohnung.",
+				"ask": {
+					"text": "Ich würde dir gerne ein paar von den Goblinwürsten geben, aber dieses Mal musst DU MIR einen Gefallen tun! Hilf mir die Gauner loszuwerden. Sie wollen meine Würstchen klauen!"
+				},
+				"thieves": {
+					"name": "Würstchendiebe",
+					"text": "Du siehst einen Dieb der eine Goblinwurst klauen will!"
+				},
+				"attack": {
+					"name": "Auf sie!"
+				},
+				"gang": {
+					"name": "Würstchendiebe",
+					"text": "Oh nein, einer der Diebe hat die anderen Mitglieder der Gang alarmiert!"
+				},
+				"chase": {
+					"name": "Verjagen"
+				},
+				"thanks": {
+					"text": "Danke sehr! Hier, nimm........ es sind genug Würstchen für einen ganzen Monat!"
+				}
+			},
+			"alcool": {
+				"name": "Al Cool",
+				"begin": "Aaach Mist! Ich hab immer noch einen Kater von meiner Party gestern Nacht und hatte deshalb keine Zeit die Getränke zu holen! Kannst du das für mich übernehmen?",
+				"end": "Perfekt! Jetzt haben wir alles um eine riesige Party zu schmeißen. Deine Belohnung hast du dir redlich verdient!",
+				"water": {
+					"name": "Wasser holen",
+					"text": "Du holst ein wenig Wasser vom Jungbrunnen, nur um Papy Joe glücklich zu machen."
+				},
+				"shaman": {
+					"text": "Yo! Lava Sirup? Klar hab ich davon was. Ich geb dir was wenn du mir dafür drei geschliffene Silex und ein Feuerzeug für meine Pfeife besorgst. Ansonsten kann ich das Teil ja nicht rauchen!"
+				},
+				"flint": {
+					"name": "3 geschliffene Silex geben"
+				},
+				"syrup": {
+					"name": "Lavasirup mitnehmen",
+					"text": "Der Schamane hat dir das Lava Sirup gegeben. Jetzt brauchst du nur noch ein wenig Eis für die perfekten Cocktails!"
+				},
+				"spelele": {
+					"text": "Hey! Ich hab gehört, dass du etwas Kühles suchst um deinen Getränken den letzten Schliff zu verpassen? Hast du drüber nachgedacht ein paar Eiswürfel zu holen? Du musst dich nur hinknien um welche zu holen, aber ich empfehle dir große Eiswürfel zu nehmen, ansonsten schmelzen sie zu schnell. Du wirst ein wenig graben müssen um die Größten zu finden, du hast doch eine Schaufel oder?!"
+				},
+				"ice": {
+					"text": "Du hast einen riesigen Eiswürfel gefunden. Es scheint so als ob du die Cocktails heute machen wirst!"
+				}
+			},
+			"minuit": {
+				"name": "Ausgang bis Mitternacht",
+				"begin": "Du musst Al's Party überleben......",
+				"end": "Du hattest eine wirklich gute Zeit auf der Party. Sie war ein voller Erfolg, somit hast du dir eine dicke Belohnung verdient.",
+				"party": {
+					"name": "Partyzeit",
+					"text": "Die Party ist in vollem Gange. Du versuchst heimlich zu verschwinden, aber Al schnappt dich und zwingt dich die ganze Nacht zu tanzen......."
+				}
+			},
+			"magne": {
+				"name": "Magnetischer Exzess",
+				"begin": "Während der Party hat Al so sehr getanzt, dass er alle Papagaragaks von den Magnetischen Steppen angelockt hat. Schnell, besiege sie um die Bewohner zu beschützen!",
+				"end": "Gut gemacht! Du hast die Stadt gerettet, was nicht einfach war, denn diese Monster waren sehr stark!",
+				"kill": {
+					"name": "Die Papagaragaks besiegen"
 				}
 			}
 		}

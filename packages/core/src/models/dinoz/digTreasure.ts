@@ -37,6 +37,8 @@ export type DigResponse = {
 				progression: number;
 				messageKey?: string;
 		  }
+		/** La excavación que pedía la misión en curso del Dino. */
+		| { type: 'mission'; messageKey: string }
 	>;
 };
 

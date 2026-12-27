@@ -4312,7 +4312,8 @@
 			"vener4": "The Venerable",
 			"upgrd": "Summit Guardian",
 			"updwn": "Lower Guardian",
-			"rhubar": "Spirit of Rhubabao'riley"
+			"rhubar": "Spirit of Rhubabao'riley",
+			"vol1": "Merguez Thief"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -9764,7 +9765,56 @@
 			"names": {
 				"tiredMan": "Tired Man",
 				"wineSeller": "Wine Merchant",
-				"al": "Al Zaimeur"
+				"al": "Al Zaimeur",
+				"bao": "Miss Bao"
+			},
+			"missions": {
+				"dialog": {
+					"begin": "Hey! It's been a while... I've got some missions for you if you're interested?"
+				},
+				"choice": {
+					"bu": "Check list of missions."
+				}
+			},
+			"fiesta": {
+				"dialog": {
+					"oui": "Yeah, I'm celebrating my homecoming.",
+					"quoi": "Why not? I missed the chance to live the student life, so now I'm trying to make up for it. By the way, you missed one of my parties last night, all of Dinotown was there.",
+					"vie": "Of course not. I'd like to have another one, but not an amateurish one like last time, I want a massive party, a real fiesta! It would be great if there were people my own age there, people who really know how to party! Could you see if anyone you know wants to come?",
+					"revoir": "Oh .... if you know some girls .... do you think you could ask them too, hehe! Entry is free for girls....................... One more thing, do you know someone called Tanguy? No? Ok, don't worry. It's just that everyone keeps saying I look like him, but I don't know who he is!",
+					"end": "We need to send out the invitations to the Fiesta."
+				},
+				"choice": {
+					"oui": "Do you want to organise a party?",
+					"quoi": "What? You're still celebrating?",
+					"vie": "What? This isn't your first party?",
+					"revoir": "Yeah, it'll be good to see some of my friends again!",
+					"end": "................"
+				}
+			},
+			"mcrame": {
+				"dialog": {
+					"hum": "To be honest, I got up a bit late this morning and didn't have time. Could you get them for me? Grandpa Joe is tired after all the parties, someone needs to stay here and take care of him, is that OK? Remember to get the burnt ones like last time ok? I can't wait to eat some again, mmmmmm...",
+					"arf": "You rock! It's going to be the best party of the year. Everyone will stay up until at least.... midnight! Haha, it's gonna be fun!",
+					"go": "You set off in search of the merguez. It seems that Al has fallen asleep while standing up!"
+				},
+				"choice": {
+					"hum": "Have you got the merguez?",
+					"arf": "Ok, I'll go and get them.",
+					"go": "Sure..."
+				}
+			},
+			"alcool": {
+				"dialog": {
+					"al": "Ah, it's you? Sorry I didn't recognise you, I'm having trouble opening my eyes ... I'm really tired. You're right, all we need to do now is get some drinks.",
+					"boire": "No, Grandpa Joe wouldn't let me go and get them, he doesn't trust me. He says I'm not sensible enough. He'd prefer it if everyone drank pure water from the Fountain of Youth ... but we're too young for that, we need something to really get the party started! Apparently Lava syrup does the trick! Could you go and get some? We need something else to go with it though. You look like you're up to the job!",
+					"rhon": "RRHOONNNN .... PPPSHHHUITTTT .... RONRRRORONNROON..... PSHHHHUIHHHHHHUUIII ........(he's asleep)....."
+				},
+				"choice": {
+					"al": "What do you want to drink at the party?",
+					"boire": "What? You haven't got any?",
+					"rhon": "Oh yeah? Why's that?"
+				}
 			}
 		},
 		"fmedal": {
@@ -10419,7 +10469,8 @@
 			"kill": "Kill {current}/{count} {nameKey}",
 			"killAtPlace": "Defeat in {place}: {current}/{count} {nameKey}",
 			"wait": "Wait",
-			"validate": "Return to {nameKey} to validate the mission"
+			"validate": "Return to {nameKey} to validate the mission",
+			"dig": "Dig in {place}"
 		},
 		"validate": "Validate the mission",
 		"papy": {
@@ -12743,6 +12794,101 @@
 					"name": "fight the Spirit of Rhubabao'riley",
 					"begin": "Prepare yourself for my assaults. Do you have the strength?",
 					"win": "Well done. You have defeated me. You are worthy of receiving my ultimate reward."
+				}
+			}
+		},
+		"alzaim": {
+			"fiesta": {
+				"name": "Al's Party",
+				"begin": "I'd really like to organise a big party in Dinotown to celebrate my homecoming. I've got most of it under control, but I still need you to do me a couple of favours. You'll need to be quick though as the party's going to start soon! Come and see me again if you need any help.",
+				"end": "You're the best! Loads of people are going to be at the party and you've even managed to invite some pretty girls. Here, you deserve a nice reward.",
+				"isabella": {
+					"text": "Do I want to come to a party with you? Mmmmmm ....... Yes! Of course! I just need to find a new dress to wear."
+				},
+				"nurse": {
+					"text": "You want to invite me to a party? But what will happen to my dear Dinoz whilst I'm away? Although I don't live very far away, I could just say I'm going home! I accept your invitation!"
+				},
+				"shaman": {
+					"text": "Yo! A party isn't a party without the Shaman! Can I bring some friends? Don't worry, they're cool. Yeahhhh! I can't wait, I'll see you there. Later dude........."
+				},
+				"bao": {
+					"text": "I'm so happy to see you again my young Dinoz master! A party you say? It's so cute of you to think of me, it's been years since I've been dancing."
+				},
+				"spelele": {
+					"text": "Hello! A party in Dinotown? Yeah good idea. Walking into town would warm me up a bit and I could even get my tutor to help me with my report at the University."
+				},
+				"hulot": {
+					"text": "To leave this mysterious land to meet the readers of Hellno magazine ... To leave Mother Nature for a developed land and celebrate joy and love, Emotional Scene! I'll be there........."
+				},
+				"dian": {
+					"text": "Leave my dear Korgons? Leave the camp? I'm not sure if I can do that ... Who will help lost tourists? Who will warn them of the dangers that lie ahead? It's not going to be very pleasant for them."
+				}
+			},
+			"mcrame": {
+				"name": "Merguez or Nothing",
+				"begin": "The guests are travelling a long way to come to the party so they'll need to have a really good meal to be in top form. Unfortunately I haven't got anything for them to eat. Do you think you could go and get some food for tonight?",
+				"end": "Fantastic, they're in for a real treat! These burnt merguez will make everyone very thirsty, but that's just what we want! Haha! Here, take your reward.",
+				"ask": {
+					"text": "I'd love to give you some burnt merguez, but this time I need YOU to do ME a favour! Help me get rid of the crooks who keep pinching my sausage!"
+				},
+				"thieves": {
+					"name": "Merguez Thief",
+					"text": "You see a thief trying to steal a merguez!"
+				},
+				"attack": {
+					"name": "Fight!"
+				},
+				"gang": {
+					"name": "Merguez Thieves",
+					"text": "Oh no! One of the thieves has alerted the other members of the gang!"
+				},
+				"chase": {
+					"name": "Fight!"
+				},
+				"thanks": {
+					"text": "Thanks a lot! Here, take these...........there's enough merguez there for a whole month!"
+				}
+			},
+			"alcool": {
+				"name": "Al Cool",
+				"begin": "Arrrgghh! I'm still hungover from my party last night and haven't had time to get the drinks! Do you think you could take care of it for me?",
+				"end": "Perfect! Now we have everything we need for a great party. Your reward is well-deserved.",
+				"water": {
+					"name": "Fetch Water",
+					"text": "You fetch some water from the Fountain of Youth just to make Grandpa Joe happy."
+				},
+				"shaman": {
+					"text": "Yo! Lava Syrup? Yeah, I've got some. I'll give you some in exchange for 3 sharpened flints and a lighter for my pipe. I can't smoke it otherwise!"
+				},
+				"flint": {
+					"name": "Give 3 sharpened flints"
+				},
+				"syrup": {
+					"name": "Collect Lava Syrup",
+					"text": "The Shaman has given you some Lava Syrup. All you need now is some ice to make the perfect cocktail!"
+				},
+				"spelele": {
+					"text": "Hey! I hear you're looking for something cool to liven up your drinks? Have you thought about getting some ice cubes? All you need to do is to bend down to find some, but I advise you to take big blocks otherwise they'll melt quickly. You'll need to dig to find the biggest blocks, you've got a shovel haven't you?"
+				},
+				"ice": {
+					"text": "You've found a great big block of ice, it seems you'll be the one making the cocktails tonight!"
+				}
+			},
+			"minuit": {
+				"name": "Licence To Party",
+				"begin": "You must survive Al's party......",
+				"end": "You've had a really good time at the party. It was a great success, so you deserve a big reward.",
+				"party": {
+					"name": "Party Time",
+					"text": "The party is in full swing, you try to leave discretely but Al grabs you and makes you dance all night......."
+				}
+			},
+			"magne": {
+				"name": "Magnetic Excess",
+				"begin": "During the party, Al moved around so much he attracted all the Rapacarapaces from the Magnetic Steppes to the village. Hurry! Go and defeat them all to protect the villagers.",
+				"end": "Well done! You've saved the village, it's a good job too! Those monsters were very powerful!",
+				"kill": {
+					"name": "Kill The Rapacarapaces"
 				}
 			}
 		}
