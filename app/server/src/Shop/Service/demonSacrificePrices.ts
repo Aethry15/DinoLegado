@@ -1,4 +1,5 @@
-// DinoArchivos, Bonos Demonio. Levels without a verified value are omitted.
+// DinoArchivos. Fill missing levels 52, 53, 56, 63 and 65-69 by geometric interpolation
+// between adjacent known prices, rounded to the nearest whole ticket.
 export const demonSacrificePrices: Readonly<Partial<Record<number, number>>> = {
 	1: 1,
 	2: 2,
@@ -51,14 +52,23 @@ export const demonSacrificePrices: Readonly<Partial<Record<number, number>>> = {
 	49: 563,
 	50: 608,
 	51: 657,
+	52: 710,
+	53: 768,
 	54: 830,
 	55: 897,
+	56: 969,
 	57: 1047,
 	58: 1131,
 	59: 1222,
 	60: 1320,
 	61: 1425,
 	62: 1539,
+	63: 1662,
 	64: 1795,
+	65: 1938,
+	66: 2092,
+	67: 2259,
+	68: 2438,
+	69: 2632,
 	70: 2842
 };

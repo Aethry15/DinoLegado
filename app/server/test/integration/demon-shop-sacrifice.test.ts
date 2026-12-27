@@ -266,6 +266,25 @@ describe('Demon shop sacrifices', () => {
 		);
 	});
 
+	it.each([
+		[52, 710],
+		[53, 768],
+		[56, 969],
+		[63, 1662],
+		[65, 1938],
+		[66, 2092],
+		[67, 2259],
+		[68, 2438],
+		[69, 2632]
+	])('quotes, pays and recovers a level %i Dinoz at %i tickets', async (level, price) => {
+		const player = await fixture(level);
+		expect((await player.read()).json().sacrifice?.price).toBe(price);
+		expect((await player.action('sacrifice', quote(0, price))).statusCode).toBe(200);
+		expect((await prisma.userItems.findUnique({ where: walletKey(player.user.id) }))?.quantity).toBe(price);
+		expect((await player.action('recover', quote(1, price))).statusCode).toBe(200);
+		expect((await prisma.userItems.findUnique({ where: walletKey(player.user.id) }))?.quantity ?? 0).toBe(0);
+	});
+
 	it('rejects a sale that exceeds the ticket cap or has no verified price', async () => {
 		const full = await fixture(10, 7990);
 		const missing = await fixture(71);
