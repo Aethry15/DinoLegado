@@ -4230,13 +4230,8 @@ model ClanWar {
   seasonId       Int
   attackerClanId Int
   defenderClanId Int
-  // Dinoz each side may attack with, the same for both.
-  quota          Int
   // Ingredients paid to declare it, given back when a third clan cuts it short.
   cost           Json      @default("[]")
-  // Levels a group of each side may add up to when it attacks.
-  attackerLimit  Int
-  defenderLimit  Int
   // Whether each side has found where the other's castle stands.
   attackerFound  Boolean   @default(false)
   defenderFound  Boolean   @default(false)
@@ -4257,7 +4252,7 @@ model ClanWar {
   @@index([defenderClanId])
 }
 
-/// A Dinoz that has fought in a war: it takes one of its side's places, to attack or only to defend.
+/// A Dinoz that has fought in a war, attacking or defending.
 model ClanWarDinoz {
   warId         Int
   dinozId       Int

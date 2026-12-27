@@ -1,12 +1,9 @@
 import {
-	canPostClanCastleGuard,
 	CLAN_CASTLE_LIFE,
-	CLAN_CASTLE_MAX_GUARDS,
 	CLAN_CASTLE_REBUILD_MS,
 	CLAN_WAR_ACTIVE_MS,
 	CLAN_WAR_ANNOUNCE_MS,
 	CLAN_WAR_ASSAULT_INTERVAL_MS,
-	CLAN_WAR_DINOZ_PER_PLAYER,
 	CLAN_WAR_DURATION_MS,
 	CLAN_WAR_GUARD_RECOVERY_MS,
 	CLAN_WAR_HOLD_MANA,
@@ -17,19 +14,15 @@ import {
 	CLAN_WAR_START_MANA,
 	CLAN_WAR_WALL_DAMAGE,
 	clanCastleCost,
-	clanWarArmyLevels,
 	clanWarAssaults,
 	type ClanWarContender,
 	type ClanWarCost,
 	clanWarDay,
 	clanWarDeclarationBlock,
 	clanWarDeclarationCost,
-	clanWarGroupLevelLimit,
-	clanWarGuardPlaces,
 	clanWarLoot,
 	type ClanWarPhase,
 	clanWarPhase,
-	clanWarQuota,
 	clanWarRecipe,
 	type ClanWarResult,
 	clanWarSeasonDates,
@@ -37,7 +30,6 @@ import {
 	clanWarTotalMana,
 	currentOrNextClanWarSeason,
 	isClanWarDinozOut,
-	isClanWarGroupAllowed,
 	otherClanWarSide,
 	pickClanCastlePlace,
 	pickClanWarDefenders,
@@ -272,24 +264,6 @@ const activeMembers = (season: Pick<ClanWarSeason, 'startAt'>, clanId: number, n
 const countActive = (db: Pick<Tx, 'clanMember'>, season: Pick<ClanWarSeason, 'startAt'>, clanId: number, now: Date) =>
 	db.clanMember.count({ where: activeMembers(season, clanId, now) });
 
-/** Levels of the Dinoz each active player of a clan could bring to a war. */
-async function playersLevels(tx: Tx, season: LockedSeason, clanId: number): Promise<number[][]> {
-	const members = await tx.clanMember.findMany({
-		where: activeMembers(season.row, clanId, season.now),
-		select: {
-			user: {
-				select: {
-					dinoz: {
-						where: { OR: [{ state: null }, { state: { notIn: UNAVAILABLE_STATES } }] },
-						select: { level: true }
-					}
-				}
-			}
-		}
-	});
-	return members.map(member => member.user.dinoz.map(dinoz => dinoz.level));
-}
-
 async function pay(tx: Tx, clanId: number, cost: ClanWarCost) {
 	for (const { ingredientId, quantity } of cost) {
 		const { count } = await tx.clanIngredient.updateMany({
@@ -361,7 +335,7 @@ async function castleGuards(tx: Tx, castle: ClanWarCastle, season: Pick<ClanWarS
 	return tx.clanWarGuard.findMany({
 		where: { castleId: castle.id },
 		orderBy: { position: 'asc' },
-		include: { dinoz: { select: { userId: true } } }
+		include: { dinoz: { select: { id: true, life: true, state: true } } }
 	});
 }
 
@@ -386,16 +360,6 @@ export async function addCastleGuard(req: FastifyRequest, reply: FastifyReply) {
 
 		const guards = await castleGuards(tx, castle, season.row);
 		if (guards.some(guard => guard.dinozId === dinozId)) throw new ExpectedError('clanWar.alreadyGuard');
-		if (guards.length >= CLAN_CASTLE_MAX_GUARDS) throw new ExpectedError('clanWar.castleFull');
-		const wars = await tx.clanWar.findMany({
-			where: { seasonId: season.row.id, finishedAt: null, ...involving(clanId) },
-			select: { dinoz: { where: { userId }, select: { dinozId: true } } }
-		});
-		const mine = guards.filter(guard => guard.dinoz.userId === userId).map(guard => guard.dinozId);
-		const fought = wars.map(war => war.dinoz.map(row => row.dinozId));
-		if (!canPostClanCastleGuard(dinozId, mine, fought)) {
-			throw new ExpectedError('clanWar.playerLimit', { params: { max: CLAN_WAR_DINOZ_PER_PLAYER } });
-		}
 		await tx.clanWarGuard.create({
 			data: { dinozId, castleId: castle.id, position: (guards.at(-1)?.position ?? 0) + 1 }
 		});
@@ -467,20 +431,15 @@ export async function declareClanWar(req: FastifyRequest, reply: FastifyReply) {
 		});
 		if (blocked) throw new ExpectedError(`clanWar.declaration.${blocked}`);
 
-		const [own, theirs] = [await playersLevels(tx, season, clanId), await playersLevels(tx, season, rivalId)];
-		const cost = clanWarDeclarationCost(rival.castleMana, own.length);
+		const cost = clanWarDeclarationCost(rival.castleMana, await countActive(tx, season.row, clanId, now));
 		await pay(tx, clanId, cost);
-		const quota = clanWarQuota(own.length, theirs.length);
 		const end = Math.min(now.getTime() + CLAN_WAR_DURATION_MS, clanWarSeasonDates(season.row.startAt).endAt.getTime());
 		await tx.clanWar.create({
 			data: {
 				seasonId: season.row.id,
 				attackerClanId: clanId,
 				defenderClanId: rivalId,
-				quota,
 				cost: cost as unknown as Prisma.InputJsonValue,
-				attackerLimit: clanWarGroupLevelLimit(clanWarArmyLevels(theirs, quota)),
-				defenderLimit: clanWarGroupLevelLimit(clanWarArmyLevels(own, quota)),
 				startAt: now,
 				endAt: new Date(end)
 			}
@@ -542,67 +501,30 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 		if (!group.every(isAvailable)) throw new ExpectedError('clanWar.dinozBusy');
 		const guarding = await tx.clanWarGuard.count({ where: { dinozId: { in: group.map(dinoz => dinoz.id) } } });
 		if (guarding > 0) throw new ExpectedError('clanWar.guardCannotAttack');
-		const limit = side === 'attacker' ? war.attackerLimit : war.defenderLimit;
-		const levels = group.map(dinoz => dinoz.level);
-		if (!isClanWarGroupAllowed(levels, limit)) throw new ExpectedError('clanWar.groupTooStrong', { params: { limit } });
 
-		// Places each side has left in the war, for Dinoz that have not fought in it yet.
 		const enlisted = new Map(fighters.map(row => [row.dinozId, row]));
-		const recruiter = (
-			recruits: ClanWarSide,
-			raiding: boolean,
-			garrison: { dinozId: number; dinoz: { userId: string } }[] = []
-		) => {
-			const army = fighters.filter(row => row.side === recruits);
-			// Raiders and guards do not take each other's places; a guard that attacks becomes a raider.
-			const raiders = army.filter(row => row.attacks > 0).length;
-			let left = raiding ? war.quota - raiders : clanWarGuardPlaces(war.quota) - (army.length - raiders);
-			const byPlayer = new Map<string, Set<number>>();
-			const used = (player: string) => byPlayer.get(player) ?? byPlayer.set(player, new Set()).get(player)!;
-			for (const row of army) used(row.userId).add(row.dinozId);
-			for (const guard of garrison) used(guard.dinoz.userId).add(guard.dinozId);
-			return (dinoz: { id: number; userId: string }): 'ok' | 'fallen' | 'otherSide' | 'playerLimit' | 'quota' => {
-				const row = enlisted.get(dinoz.id);
-				if (row && row.side !== recruits) return 'otherSide';
-				if (row && isClanWarDinozOut(row, now)) return 'fallen';
-				const own = used(dinoz.userId);
-				if (!row && own.size >= CLAN_WAR_DINOZ_PER_PLAYER) return 'playerLimit';
-				if (!row || (raiding && !row.attacks)) {
-					if (left <= 0) return 'quota';
-					left--;
-				}
-				own.add(dinoz.id);
-				return 'ok';
-			};
+		/** Why a Dinoz cannot fight for a side of this war now, or null when it can. */
+		const unfit = (id: number, army: ClanWarSide): 'fallen' | 'otherSide' | null => {
+			const row = enlisted.get(id);
+			if (!row) return null;
+			if (row.side !== army) return 'otherSide';
+			return isClanWarDinozOut(row, now) ? 'fallen' : null;
 		};
 		const heldBy = (id: number) => {
 			const row = enlisted.get(id);
 			return clanWarAssaults(row?.assaults ?? CLAN_WAR_START_ASSAULTS, row?.assaultsSince ?? war.startAt, now);
 		};
-
-		// The player's guards keep their places: they may have to defend in this very war.
-		const enlist = recruiter(side, true, await castleGuards(tx, castle, season.row));
-		for (const dinoz of group) {
-			const answer = enlist(dinoz);
-			if (answer !== 'ok') {
-				const max = answer === 'quota' ? war.quota : CLAN_WAR_DINOZ_PER_PLAYER;
-				throw new ExpectedError(`clanWar.${answer}`, { params: { name: dinoz.name, max } });
-			}
-			if (heldBy(dinoz.id).assaults < 1) throw new ExpectedError('clanWar.noAssault', { params: { name: dinoz.name } });
+		for (const { id, name } of group) {
+			const reason = unfit(id, side);
+			if (reason) throw new ExpectedError(`clanWar.${reason}`, { params: { name } });
+			if (heldBy(id).assaults < 1) throw new ExpectedError('clanWar.noAssault', { params: { name } });
 		}
 
 		const guards = await castleGuards(tx, rival, season.row);
-		const garrison = await tx.dinoz.findMany({
-			where: { id: { in: guards.map(guard => guard.dinozId) } },
-			include: FIGHTER
-		});
-		const enlistGuard = recruiter(otherClanWarSide(side), false);
-		const defenders = pickClanWarDefenders(
-			guards
-				.flatMap(guard => garrison.filter(dinoz => dinoz.id === guard.dinozId))
-				.filter(dinoz => isAvailable(dinoz) && enlistGuard(dinoz) === 'ok'),
-			levels
-		);
+		const ready = guards.filter(({ dinoz }) => isAvailable(dinoz) && !unfit(dinoz.id, otherClanWarSide(side)));
+		const chosen = pickClanWarDefenders(ready, group.length).map(guard => guard.dinozId);
+		const garrison = await tx.dinoz.findMany({ where: { id: { in: chosen } }, include: FIGHTER });
+		const defenders = chosen.flatMap(id => garrison.filter(dinoz => dinoz.id === id));
 
 		const fight = calculateFightBetweenPlayers(
 			CLAN_WAR_RULES,
@@ -943,7 +865,6 @@ async function buildView(
 							? 'won'
 							: 'lost'
 						: (result ?? 'held'),
-				quota: war.quota,
 				own: summary(side),
 				rival: summary(otherClanWarSide(side)),
 				...(isMember && isRunning && rivalCastle
@@ -952,7 +873,6 @@ async function buildView(
 								castleLife: rivalCastle.life,
 								castleMaxLife: rivalCastle.maxLife,
 								placeId: found ? rivalCastle.placeId : null,
-								levelLimit: side === 'attacker' ? war.attackerLimit : war.defenderLimit,
 								assaults: warAssaults.map(assault => ({
 									id: assault.id,
 									archiveId: assault.archiveId,
@@ -1038,14 +958,10 @@ async function memberView(
 		include: { dinoz: { select: { name: true } } }
 	});
 
-	const mine = guards.filter(guard => guard.dinoz.userId === viewerId).map(guard => guard.dinozId);
-	const fought = runningIds.map(id => fighters.filter(row => row.warId === id).map(row => row.dinozId));
 	const guardBlock = (dinoz: (typeof own)[number]): ClanWarGuardBlock | undefined => {
 		if (dinoz.life <= 0) return 'dead';
 		if (!isAvailable(dinoz)) return 'busy';
-		if (dinoz.placeId !== castle?.placeId) return 'elsewhere';
-		if (!canPostClanCastleGuard(dinoz.id, mine, fought)) return 'playerLimit';
-		return guards.length >= CLAN_CASTLE_MAX_GUARDS ? 'full' : undefined;
+		return dinoz.placeId === castle?.placeId ? undefined : 'elsewhere';
 	};
 	return {
 		takesPart,

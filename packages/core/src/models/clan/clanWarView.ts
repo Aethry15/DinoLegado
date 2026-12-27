@@ -45,7 +45,7 @@ export interface ClanCastleView {
 export interface ClanWarSideSummary {
 	damage: number;
 	mana: number;
-	/** Dinoz it has attacked with, out of the quota. */
+	/** Dinoz it has attacked with. */
 	dinoz: number;
 }
 
@@ -70,7 +70,6 @@ export interface ClanWarSummary {
 	declared: boolean;
 	endAt: string;
 	outcome: 'running' | 'won' | 'lost' | 'held' | 'cancelled';
-	quota: number;
 	own: ClanWarSideSummary;
 	rival: ClanWarSideSummary;
 	/** While it runs, for the clan's own members. */
@@ -79,13 +78,11 @@ export interface ClanWarSummary {
 		castleMaxLife: number;
 		/** Where the rival castle stands, once a member has found it. */
 		placeId: number | null;
-		/** Levels an attacking group may add up to. */
-		levelLimit: number;
 		assaults: ClanWarAssaultView[];
 	};
 }
 
-export type ClanWarGuardBlock = 'dead' | 'busy' | 'elsewhere' | 'playerLimit' | 'full';
+export type ClanWarGuardBlock = 'dead' | 'busy' | 'elsewhere';
 
 export interface ClanWarDinozView {
 	dinozId: number;

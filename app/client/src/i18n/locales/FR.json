@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerre des clans",
-		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Dans chaque guerre, les deux clans peuvent attaquer avec le même nombre de Dinoz, et les défenseurs ont leurs propres places : ceux qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue.",
+		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; les défenseurs qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue.",
 		"none": "La prochaine guerre n'a pas encore de date.",
 		"phase": {
 			"scheduled": "La guerre commence dans {time}",
@@ -45,7 +45,7 @@
 		"rebuild": "En ruines : relevé dans {time}",
 		"protected": "Protégé pendant {time}",
 		"inRuins": "En ruines",
-		"guards": "Défenseurs ({count}/{max})",
+		"guards": "Défenseurs ({count})",
 		"moveUp": "Faire sortir {name} plus tôt",
 		"withdraw": "Retirer",
 		"defend": "Défendre",
@@ -55,9 +55,7 @@
 		"lateJoin": "Tu as rejoint le clan une fois la guerre commencée : tu pourras combattre dans la prochaine.",
 		"guardBlocked": {
 			"dead": "Sans vie",
-			"busy": "Occupé",
-			"playerLimit": "{max} par joueur au plus",
-			"full": "Château plein"
+			"busy": "Occupé"
 		},
 		"wars": "Guerres",
 		"outcome": {
@@ -69,7 +67,6 @@
 		"refunded": "Interrompue : ingrédients rendus",
 		"raiders": "Attaquants",
 		"hidden": "Château introuvé",
-		"levelLimit": "Groupes de {limit} niveaux au plus",
 		"damage": "Dégâts",
 		"mana": "Mana",
 		"assaults": "Assauts : {count}/{max}",
@@ -1503,16 +1500,12 @@
 			"elsewhere": "Le Dinoz doit être là où se dresse le château.",
 			"alreadyGuard": "Ce Dinoz défend déjà le château.",
 			"notGuard": "Ce Dinoz ne défend pas le château.",
-			"castleFull": "Le château a déjà tous ses défenseurs.",
-			"playerLimit": "Chaque joueur peut utiliser {max} Dinoz par guerre, en comptant ceux qui défendent le château.",
 			"guardCannotTravel": "Ce Dinoz défend le château de son clan : retire-le avant de voyager.",
 			"guardCannotAttack": "Un des Dinoz défend ton château : retire-le avant d'attaquer.",
 			"notAtWar": "Ton clan n'est pas en guerre avec ce clan.",
 			"castleNotHere": "Le château rival n'est pas ici.",
-			"groupTooStrong": "Ton groupe est trop fort pour ce rival : il peut totaliser {limit} niveaux.",
 			"fallen": "{name} est tombé dans cette guerre et se repose encore.",
 			"otherSide": "{name} a déjà combattu pour l'autre clan dans cette guerre.",
-			"quota": "Ton clan a déjà attaqué avec ses {max} Dinoz dans cette guerre. Attaque avec l'un d'eux.",
 			"noAssault": "{name} n'a pas encore récupéré son assaut.",
 			"declaration": {
 				"phase": "Pas encore.",

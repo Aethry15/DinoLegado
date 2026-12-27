@@ -73,7 +73,7 @@
 			</section>
 
 			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
-				<h3>{{ $t('clanWar.guards', { count: member.guards.length, max: maxGuards }) }}</h3>
+				<h3>{{ $t('clanWar.guards', { count: member.guards.length }) }}</h3>
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
 				<ol v-if="member.guards.length" class="guards">
 					<li v-for="(guard, index) in member.guards" :key="guard.dinozId">
@@ -121,7 +121,7 @@
 							<strong>{{ dinoz.name }}</strong>
 							<span>{{ $t('clanWar.level', { level: dinoz.level }) }}</span>
 						</div>
-						<em v-if="dinoz.blocked">{{ $t(`clanWar.guardBlocked.${dinoz.blocked}`, { max: perPlayer }) }}</em>
+						<em v-if="dinoz.blocked">{{ $t(`clanWar.guardBlocked.${dinoz.blocked}`) }}</em>
 						<button
 							v-else
 							class="small"
@@ -161,7 +161,6 @@
 						<p>
 							<template v-if="row.siege.placeId">{{ placeName(row.siege.placeId) }}</template>
 							<template v-else>{{ $t('clanWar.hidden') }}</template>
-							· {{ $t('clanWar.levelLimit', { limit: row.siege.levelLimit }) }}
 						</p>
 					</template>
 					<table class="tally">
@@ -178,7 +177,7 @@
 								<th>{{ side.name }}</th>
 								<td>{{ side.damage }}</td>
 								<td>{{ side.mana }}</td>
-								<td>{{ side.dinoz }} / {{ row.quota }}</td>
+								<td>{{ side.dinoz }}</td>
 							</tr>
 						</tbody>
 					</table>
@@ -269,12 +268,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import {
-	CLAN_CASTLE_MAX_GUARDS,
-	CLAN_WAR_DINOZ_PER_PLAYER,
-	CLAN_WAR_MAX_ASSAULTS,
-	type ClanWarCost
-} from '@dinorpg/core/models/clan/clanWar.js';
+import { CLAN_WAR_MAX_ASSAULTS, type ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ClanWarService } from '../../services/clanWar.service';
@@ -301,8 +295,6 @@ export default defineComponent({
 			clockOffset: 0,
 			watching: null as string | null,
 			timer: 0,
-			maxGuards: CLAN_CASTLE_MAX_GUARDS,
-			perPlayer: CLAN_WAR_DINOZ_PER_PLAYER,
 			maxAssaults: CLAN_WAR_MAX_ASSAULTS
 		};
 	},

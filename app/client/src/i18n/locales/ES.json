@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerra de clanes",
-		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. En cada guerra los dos clanes pueden atacar con la misma cantidad de Dinos, y los defensores tienen sus propias plazas: si caen, vuelven a las 12 horas. Al terminar sus guerras, una muralla en pie recupera la mitad de la vida perdida.",
+		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. Pueden luchar todos los Dinos que quieras, de cualquier nivel. Si atacas con un grupo de 4, 5 o 6, salen a defender otros tantos; los defensores que caen vuelven a las 12 horas. Al terminar sus guerras, una muralla en pie recupera la mitad de la vida perdida.",
 		"none": "Todavía no hay fecha para la próxima guerra.",
 		"phase": {
 			"scheduled": "La guerra empieza en {time}",
@@ -45,7 +45,7 @@
 		"rebuild": "En ruinas: se levanta en {time}",
 		"protected": "Protegido durante {time}",
 		"inRuins": "En ruinas",
-		"guards": "Defensores ({count}/{max})",
+		"guards": "Defensores ({count})",
 		"moveUp": "Sacar antes a {name}",
 		"withdraw": "Retirar",
 		"defend": "Defender",
@@ -55,9 +55,7 @@
 		"lateJoin": "Te uniste al clan con la guerra empezada: podrás luchar en la próxima.",
 		"guardBlocked": {
 			"dead": "Sin vida",
-			"busy": "Ocupado",
-			"playerLimit": "Máximo {max} por jugador",
-			"full": "Castillo lleno"
+			"busy": "Ocupado"
 		},
 		"wars": "Guerras",
 		"outcome": {
@@ -69,7 +67,6 @@
 		"refunded": "Interrumpida: ingredientes devueltos",
 		"raiders": "Atacantes",
 		"hidden": "Castillo sin encontrar",
-		"levelLimit": "Grupos de hasta {limit} niveles",
 		"damage": "Daño",
 		"mana": "Maná",
 		"assaults": "Asaltos: {count}/{max}",
@@ -1504,16 +1501,12 @@
 			"elsewhere": "El Dino tiene que estar donde se levanta el castillo.",
 			"alreadyGuard": "Este Dino ya defiende el castillo.",
 			"notGuard": "Este Dino no defiende el castillo.",
-			"castleFull": "El castillo ya tiene todos sus defensores.",
-			"playerLimit": "Cada jugador puede usar {max} Dinos por guerra, contando los que defienden el castillo.",
 			"guardCannotTravel": "Este Dino defiende el castillo de su clan: retíralo antes de viajar.",
 			"guardCannotAttack": "Hay un Dino que defiende tu castillo: retíralo antes de atacar.",
 			"notAtWar": "Tu clan no está en guerra con ese clan.",
 			"castleNotHere": "El castillo rival no está aquí.",
-			"groupTooStrong": "Tu grupo es demasiado fuerte para este rival: puede sumar hasta {limit} niveles.",
 			"fallen": "{name} cayó en esta guerra y todavía descansa.",
 			"otherSide": "{name} ya luchó por el otro clan en esta guerra.",
-			"quota": "Tu clan ya atacó con sus {max} Dinos en esta guerra. Ataca con uno de ellos.",
 			"noAssault": "{name} todavía no ha recuperado su asalto.",
 			"declaration": {
 				"phase": "Todavía no.",

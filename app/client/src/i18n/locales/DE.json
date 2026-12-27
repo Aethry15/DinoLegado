@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clankrieg",
-		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. In jedem Krieg dürfen beide Clans mit gleich vielen Dinoz angreifen, und die Verteidiger haben eigene Plätze: Wer fällt, ist nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück.",
+		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen kämpfen. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; gefallene Verteidiger sind nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück.",
 		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
 		"phase": {
 			"scheduled": "Der Krieg beginnt in {time}",
@@ -45,7 +45,7 @@
 		"rebuild": "In Trümmern: steht wieder in {time}",
 		"protected": "Geschützt für {time}",
 		"inRuins": "In Trümmern",
-		"guards": "Verteidiger ({count}/{max})",
+		"guards": "Verteidiger ({count})",
 		"moveUp": "{name} früher einsetzen",
 		"withdraw": "Abziehen",
 		"defend": "Verteidigen",
@@ -55,9 +55,7 @@
 		"lateJoin": "Du bist dem Clan erst nach Kriegsbeginn beigetreten: Beim nächsten Mal kannst du kämpfen.",
 		"guardBlocked": {
 			"dead": "Keine Lebenspunkte",
-			"busy": "Beschäftigt",
-			"playerLimit": "Höchstens {max} pro Spieler",
-			"full": "Burg voll"
+			"busy": "Beschäftigt"
 		},
 		"wars": "Kriege",
 		"outcome": {
@@ -69,7 +67,6 @@
 		"refunded": "Abgebrochen: Zutaten zurückerstattet",
 		"raiders": "Angreifer",
 		"hidden": "Burg noch nicht gefunden",
-		"levelLimit": "Gruppen bis {limit} Stufen",
 		"damage": "Schaden",
 		"mana": "Mana",
 		"assaults": "Angriffe: {count}/{max}",
@@ -1451,16 +1448,12 @@
 			"elsewhere": "Der Dinoz muss dort sein, wo die Burg steht.",
 			"alreadyGuard": "Dieser Dinoz verteidigt die Burg bereits.",
 			"notGuard": "Dieser Dinoz verteidigt die Burg nicht.",
-			"castleFull": "Die Burg hat schon alle Verteidiger.",
-			"playerLimit": "Jeder Spieler kann pro Krieg {max} Dinoz einsetzen, die Verteidiger der Burg eingerechnet.",
 			"guardCannotTravel": "Dieser Dinoz verteidigt die Burg seines Clans: Zieh ihn ab, bevor er reist.",
 			"guardCannotAttack": "Ein Dinoz verteidigt deine Burg: Zieh ihn ab, bevor du angreifst.",
 			"notAtWar": "Dein Clan ist mit diesem Clan nicht im Krieg.",
 			"castleNotHere": "Die gegnerische Burg steht nicht hier.",
-			"groupTooStrong": "Deine Gruppe ist für diesen Gegner zu stark: Sie darf höchstens {limit} Stufen haben.",
 			"fallen": "{name} ist in diesem Krieg gefallen und ruht sich noch aus.",
 			"otherSide": "{name} hat in diesem Krieg schon für den anderen Clan gekämpft.",
-			"quota": "Dein Clan hat in diesem Krieg schon mit seinen {max} Dinoz angegriffen. Greif mit einem von ihnen an.",
 			"noAssault": "{name} hat seinen Angriff noch nicht zurück.",
 			"declaration": {
 				"phase": "Noch nicht.",

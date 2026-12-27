@@ -1,30 +1,24 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-	canPostClanCastleGuard,
 	CLAN_CASTLE_PLACES,
 	CLAN_WAR_MAX_ASSAULTS,
 	clanCastleCost,
 	clanCastleManaMade,
 	type ClanCastleState,
-	clanWarArmyLevels,
 	clanWarAssaults,
 	type ClanWarContender,
 	clanWarCostValue,
 	clanWarDay,
 	clanWarDeclarationBlock,
 	clanWarDeclarationCost,
-	clanWarGroupLevelLimit,
-	clanWarGuardPlaces,
 	clanWarLoot,
 	clanWarPhase,
-	clanWarQuota,
 	clanWarRankValue,
 	clanWarRecipe,
 	clanWarSeasonDates,
 	currentOrNextClanWarSeason,
 	isClanWarDinozOut,
-	isClanWarGroupAllowed,
 	pickClanCastlePlace,
 	pickClanWarDefenders,
 	repairedClanCastleLife,
@@ -131,44 +125,26 @@ describe('the castle as time goes by', () => {
 	});
 });
 
-describe('fairness between clans', () => {
-	it('gives both sides the Dinoz the smaller clan can bring', () => {
-		expect(clanWarQuota(5, 30)).toBe(15);
-		expect(clanWarQuota(30, 5)).toBe(15);
-		expect(clanWarQuota(1, 1)).toBe(9);
-		expect(clanWarQuota(40, 40)).toBe(45);
+describe('defenders', () => {
+	const guards = Array.from({ length: 40 }, (_, index) => ({ id: index, level: index % 2 ? 1 : 80 }));
+
+	it.each([
+		[1, 3],
+		[3, 3],
+		[4, 4],
+		[5, 5],
+		[6, 6]
+	])('against a group of %i, the first %i of the clan come out, whatever their level', (attackers, defenders) => {
+		expect(pickClanWarDefenders(guards, attackers)).toEqual(guards.slice(0, defenders));
 	});
 
-	it('gives the guards places of their own, one for every three raiders', () => {
-		expect([9, 12, 30, 45].map(clanWarGuardPlaces)).toEqual([3, 4, 10, 15]);
+	it('are those left when there are not enough', () => {
+		expect(pickClanWarDefenders(guards.slice(0, 2), 6)).toHaveLength(2);
+		expect(pickClanWarDefenders([], 6)).toEqual([]);
 	});
+});
 
-	it('limits how strong an attacking group is, but always lets a lone Dinoz attack', () => {
-		const limit = clanWarGroupLevelLimit([20, 20, 20]);
-		expect(limit).toBe(78);
-		expect(isClanWarGroupAllowed([26, 26, 26], limit)).toBe(true);
-		expect(isClanWarGroupAllowed([50, 50], limit)).toBe(false);
-		expect(isClanWarGroupAllowed([80], limit)).toBe(true);
-	});
-
-	it('sends as many defenders as attackers, from 3 to 5, in the order of the clan', () => {
-		const guards = Array.from({ length: 8 }, (_, id) => ({ id, level: 10 }));
-		const ids = (attackers: number[]) => pickClanWarDefenders(guards, attackers).map(guard => guard.id);
-		expect(ids([40])).toEqual([0, 1, 2]);
-		expect(ids([20, 20, 20, 20])).toEqual([0, 1, 2, 3]);
-		expect(ids([20, 20, 20, 20, 20, 20])).toEqual([0, 1, 2, 3, 4]);
-	});
-
-	it('never lets the defence be over 1.3 times as strong as the attack', () => {
-		const guards = [60, 30, 12, 9].map(level => ({ level }));
-		expect(pickClanWarDefenders(guards, [20, 20]).map(guard => guard.level)).toEqual([30, 12, 9]);
-	});
-
-	it('sends the weakest guard alone when every one of them is too strong', () => {
-		expect(pickClanWarDefenders([{ level: 60 }, { level: 45 }], [10])).toEqual([{ level: 45 }]);
-		expect(pickClanWarDefenders([], [10])).toEqual([]);
-	});
-
+describe('costs', () => {
 	it('asks every active player for the same, whatever the size of the clan', () => {
 		const each = (players: number) => clanWarCostValue(clanCastleCost(players)) / players;
 		expect(each(10)).toBeGreaterThan(700);
@@ -300,7 +276,7 @@ describe('declaring a war', () => {
 	});
 });
 
-describe('guards of a player', () => {
+describe('guards', () => {
 	it('come back after a rest, unlike the raiders', () => {
 		const back = at('2027-03-05T12:00:00Z');
 		const before = new Date(back.getTime() - 1);
@@ -308,25 +284,5 @@ describe('guards of a player', () => {
 		expect(isClanWarDinozOut({ fallen: true, recoversAt: back }, back)).toBe(false);
 		expect(isClanWarDinozOut({ fallen: true, recoversAt: null }, back)).toBe(true);
 		expect(isClanWarDinozOut({ fallen: false, recoversAt: null }, back)).toBe(false);
-	});
-
-	it('take up places among the 3 Dinoz a player may use in each war', () => {
-		expect(canPostClanCastleGuard(1, [], [])).toBe(true);
-		expect(canPostClanCastleGuard(4, [1, 2, 3], [])).toBe(false);
-		expect(canPostClanCastleGuard(4, [], [[1, 2, 3]])).toBe(false);
-		expect(canPostClanCastleGuard(4, [1], [[1, 2]])).toBe(true);
-		expect(canPostClanCastleGuard(4, [1], [[2, 3]])).toBe(false);
-	});
-
-	it('are welcome when they may defend in the other war', () => {
-		expect(canPostClanCastleGuard(4, [], [[1, 2, 3], []])).toBe(true);
-		// A Dinoz that already fought does not take a new place.
-		expect(canPostClanCastleGuard(3, [], [[1, 2, 3]])).toBe(true);
-	});
-});
-
-describe('army levels', () => {
-	it('takes the highest levels each player may bring, up to the quota', () => {
-		expect(clanWarArmyLevels([[10, 50, 40, 30], [20]], 3)).toEqual([50, 40, 30]);
 	});
 });

@@ -79,7 +79,6 @@ async function warOf(players = 1, rivalPlayers = players) {
 	for (const clan of [own, rival]) await call(buildClanCastle, clan.leader);
 	at(49);
 	await prisma.user.updateMany({ data: { lastLogin: new Date() } });
-	for (const clan of [own, rival]) await createTestDinoz({ userId: clan.leader, level: 20 });
 	await call(declareClanWar, own.leader, { clanId: rival.id });
 	return { own, rival, war: await prisma.clanWar.findFirstOrThrow() };
 }
@@ -140,7 +139,7 @@ describe('castle', () => {
 });
 
 describe('guards', () => {
-	it('come from the castle, at most 3 per player, and stay there', async () => {
+	it('come from the castle and stay there', async () => {
 		at(1);
 		await prisma.clanWarSeason.create({ data: { startAt: START } });
 		const clan = await createClan('Alpha');
@@ -151,7 +150,6 @@ describe('guards', () => {
 		const away = await createTestDinoz({ userId: clan.leader, placeId: placeId + 1 });
 		await expect(call(addCastleGuard, clan.leader, { dinozId: away.id })).rejects.toThrow('clanWar.elsewhere');
 		for (const { id } of dinoz.slice(0, 3)) await call(addCastleGuard, clan.leader, { dinozId: id });
-		await expect(call(addCastleGuard, clan.leader, { dinozId: dinoz[3].id })).rejects.toThrow('clanWar.playerLimit');
 		await expect(assertNotGuardingCastle([dinoz[3].id, dinoz[0].id])).rejects.toThrow('clanWar.guardCannotTravel');
 		await expect(assertNotGuardingCastle([dinoz[3].id])).resolves.toBeUndefined();
 
@@ -175,9 +173,8 @@ describe('guards', () => {
 });
 
 describe('declaring', () => {
-	it('tells the rival, gives both the same quota and hides where the castles are', async () => {
-		const { own, rival, war } = await warOf(2, 6);
-		expect(war.quota).toBe(9);
+	it('tells the rival and hides where the castles are', async () => {
+		const { own, rival } = await warOf(2, 6);
 		expect(await prisma.notification.count({ where: { type: NotificationType.CLAN_WAR_DECLARED } })).toBe(6);
 		const [mine] = (await view(own.leader, own.id)).wars;
 		expect(mine).toMatchObject({ rivalId: rival.id, declared: true, outcome: 'running' });
@@ -280,73 +277,60 @@ describe('assaults', () => {
 		expect(await last()).toMatchObject({ defenders: 1 });
 	});
 
-	it('keeps the attack fair: group strength, Dinoz per player and quota', async () => {
-		const { own, rival, war } = await warOf();
+	it('has no limit of Dinoz nor of levels: one player attacks with groups of 6 and as many defend', async () => {
+		const { own, rival } = await warOf();
 		const { placeId } = await castleOf(rival.id);
-		const attack = (dinozId: number) => call(attackClanCastle, own.leader, { dinozId, clanId: rival.id });
-		expect(war.attackerLimit).toBe(78);
-		const giants = [];
-		for (let i = 0; i < 4; i++)
-			giants.push(await createTestDinoz({ userId: own.leader, placeId, ...strong, level: 40 }));
-		await prisma.dinoz.update({ where: { id: giants[1].id }, data: { leaderId: giants[0].id } });
-		await expect(attack(giants[0].id)).rejects.toThrow('clanWar.groupTooStrong');
-		await prisma.dinoz.update({ where: { id: giants[1].id }, data: { leaderId: null } });
-		for (const giant of giants.slice(0, 3)) await attack(giant.id);
-		await expect(attack(giants[3].id)).rejects.toThrow('clanWar.playerLimit');
-		await prisma.clanWarDinoz.updateMany({ data: { userId: rival.leader } });
-		await prisma.clanWar.update({ where: { id: war.id }, data: { quota: 3 } });
-		await expect(attack(giants[3].id)).rejects.toThrow('clanWar.quota');
+		const guards = [];
+		for (let i = 0; i < 20; i++)
+			guards.push(await createTestDinoz({ userId: rival.leader, placeId, level: 1, life: 1 }));
+		for (const { id } of guards) await call(addCastleGuard, rival.leader, { dinozId: id });
+		const member = (await view(rival.leader, rival.id)).member!;
+		expect(member.guards.map(guard => guard.dinozId)).toEqual(guards.map(guard => guard.id));
+
+		for (let assault = 0; assault < 3; assault++) {
+			const leader = await createTestDinoz({ userId: own.leader, placeId, ...strong, level: 80 });
+			for (let i = 0; i < 5; i++) {
+				const { id } = await createTestDinoz({ userId: own.leader, placeId, ...strong, level: 80 });
+				await prisma.dinoz.update({ where: { id }, data: { leaderId: leader.id } });
+			}
+			await call(attackClanCastle, own.leader, { dinozId: leader.id, clanId: rival.id });
+		}
+		const assaults = await prisma.clanWarAssault.findMany({ orderBy: { id: 'asc' } });
+		expect(assaults.map(row => [row.attackers, row.defenders, row.won, row.damage])).toEqual([
+			[6, 6, true, 36],
+			[6, 6, true, 36],
+			[6, 6, true, 36]
+		]);
+		// They come out in the order of the clan; those that have fallen give way to the next ones.
+		const defended = await prisma.clanWarDinoz.findMany({ where: { side: 'defender' }, orderBy: { dinozId: 'asc' } });
+		expect(defended.map(row => row.dinozId)).toEqual(guards.slice(0, 18).map(guard => guard.id));
+		expect((await view(own.leader, own.id)).wars[0].own.dinoz).toBe(18);
+
 		const away = await createTestDinoz({ userId: own.leader, placeId: placeId + 1 });
-		await expect(attack(away.id)).rejects.toThrow('clanWar.castleNotHere');
+		await expect(call(attackClanCastle, own.leader, { dinozId: away.id, clanId: rival.id })).rejects.toThrow(
+			'clanWar.castleNotHere'
+		);
 	});
 
-	it('gives the guards places of their own, however many attack', async () => {
-		const { own, rival, war } = await warOf(3);
-		const { placeId } = await castleOf(rival.id);
-		const home = (await castleOf(own.id)).placeId;
-		const guard = await createTestDinoz({ userId: own.users[0], placeId: home });
-		await call(addCastleGuard, own.users[0], { dinozId: guard.id });
-		const attack = (userId: string, dinozId: number) => call(attackClanCastle, userId, { dinozId, clanId: rival.id });
-		const raider = (userId: string) => createTestDinoz({ userId, placeId, level: 5 });
-		await prisma.clanWar.update({ where: { id: war.id }, data: { quota: 6 } });
-		for (const userId of [own.users[1], own.users[1], own.users[1], own.users[2], own.users[2], own.users[2]])
-			await attack(userId, (await raider(userId)).id);
-		await expect(attack(own.users[0], (await raider(own.users[0])).id)).rejects.toThrow('clanWar.quota');
-
-		const foe = await createTestDinoz({ userId: rival.leader, placeId: home });
-		await call(attackClanCastle, rival.leader, { dinozId: foe.id, clanId: own.id });
-		expect(await prisma.clanWarAssault.findFirst({ where: { side: 'defender' } })).toMatchObject({ defenders: 1 });
-
-		// It took no raider's place, and still needs one to attack.
-		expect((await view(own.leader, own.id)).wars[0].own.dinoz).toBe(6);
-		await call(removeCastleGuard, own.users[0], { dinozId: guard.id });
-		await prisma.clanWarDinoz.updateMany({ where: { dinozId: guard.id }, data: { fallen: false, recoversAt: null } });
-		await prisma.dinoz.update({ where: { id: guard.id }, data: { placeId } });
-		await expect(attack(own.users[0], guard.id)).rejects.toThrow('clanWar.quota');
-	});
-
-	it('keeps a place for the guards of the player, so that they do defend', async () => {
+	it('may be led by a guard once withdrawn, unless it has just fallen', async () => {
 		const { own, rival } = await warOf();
 		const [home, away] = [(await castleOf(own.id)).placeId, (await castleOf(rival.id)).placeId];
-		const guard = await createTestDinoz({ userId: own.leader, placeId: home });
+		const guard = await createTestDinoz({ userId: own.leader, placeId: home, life: 1, name: 'Rexo' });
 		await call(addCastleGuard, own.leader, { dinozId: guard.id });
-		const raiders = [];
-		for (let i = 0; i < 3; i++) raiders.push(await createTestDinoz({ userId: own.leader, placeId: away, level: 5 }));
-		const attack = (dinozId: number) => call(attackClanCastle, own.leader, { dinozId, clanId: rival.id });
-		for (const raider of raiders.slice(0, 2)) await attack(raider.id);
-		await expect(attack(raiders[2].id)).rejects.toThrow('clanWar.playerLimit');
-
-		const foe = await createTestDinoz({ userId: rival.leader, placeId: home });
+		const foe = await createTestDinoz({ userId: rival.leader, placeId: home, ...strong });
 		await call(attackClanCastle, rival.leader, { dinozId: foe.id, clanId: own.id });
-		expect(await prisma.clanWarAssault.findFirst({ where: { side: 'defender' } })).toMatchObject({ defenders: 1 });
 
-		// Once withdrawn, the guard that fought still counts: a third raider does not fit, nor a new guard.
+		const attack = () => call(attackClanCastle, own.leader, { dinozId: guard.id, clanId: rival.id });
+		await prisma.dinoz.update({ where: { id: guard.id }, data: { placeId: away } });
+		await expect(attack()).rejects.toThrow('clanWar.guardCannotAttack');
 		await call(removeCastleGuard, own.leader, { dinozId: guard.id });
-		await expect(attack(raiders[2].id)).rejects.toThrow('clanWar.playerLimit');
-		const late = await createTestDinoz({ userId: own.leader, placeId: home });
-		await expect(call(addCastleGuard, own.leader, { dinozId: late.id })).rejects.toThrow('clanWar.playerLimit');
-		const blocked = (await view(own.leader, own.id)).member?.candidates.find(dinoz => dinoz.dinozId === late.id);
-		expect(blocked?.blocked).toBe('playerLimit');
+		await expect(attack()).rejects.toThrow('clanWar.fallen');
+		at(62);
+		await attack();
+		expect(await prisma.clanWarDinoz.findFirst({ where: { dinozId: guard.id } })).toMatchObject({
+			attacks: 1,
+			defences: 1
+		});
 	});
 
 	it('brings the castle down: the war is won, the others stop and the guards go free', async () => {
@@ -354,7 +338,6 @@ describe('assaults', () => {
 		const third = await createClan('Charlie');
 		await call(buildClanCastle, third.leader);
 		await prisma.clanWarCastle.updateMany({ data: { castleMana: 1_000, settledAt: new Date() } });
-		await createTestDinoz({ userId: third.leader, level: 20 });
 		const stock = () => prisma.clanIngredient.findMany({ where: { clanId: rival.id }, orderBy: { id: 'asc' } });
 		const before = await stock();
 		await call(declareClanWar, rival.leader, { clanId: third.id });
@@ -423,7 +406,6 @@ describe('as time goes by', () => {
 		const { own, rival } = await warOf();
 		const third = await createClan('Charlie');
 		await call(buildClanCastle, third.leader);
-		await createTestDinoz({ userId: third.leader, level: 20 });
 		at(60);
 		await prisma.clanWarCastle.updateMany({ data: { castleMana: 1_000, settledAt: new Date() } });
 		await call(declareClanWar, rival.leader, { clanId: third.id });

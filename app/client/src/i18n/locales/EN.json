@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clan war",
-		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. In every war both clans may attack with the same number of Dinoz, and the defenders have places of their own: those that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost.",
+		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight. Attack with a group of 4, 5 or 6 and as many come out to defend; defenders that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost.",
 		"none": "The next war has no date yet.",
 		"phase": {
 			"scheduled": "The war starts in {time}",
@@ -45,7 +45,7 @@
 		"rebuild": "In ruins: rises again in {time}",
 		"protected": "Protected for {time}",
 		"inRuins": "In ruins",
-		"guards": "Defenders ({count}/{max})",
+		"guards": "Defenders ({count})",
 		"moveUp": "Send {name} out earlier",
 		"withdraw": "Withdraw",
 		"defend": "Defend",
@@ -55,9 +55,7 @@
 		"lateJoin": "You joined the clan after the war had started: you can fight in the next one.",
 		"guardBlocked": {
 			"dead": "No life left",
-			"busy": "Busy",
-			"playerLimit": "{max} per player at most",
-			"full": "Castle full"
+			"busy": "Busy"
 		},
 		"wars": "Wars",
 		"outcome": {
@@ -69,7 +67,6 @@
 		"refunded": "Interrupted: ingredients returned",
 		"raiders": "Attackers",
 		"hidden": "Castle not found yet",
-		"levelLimit": "Groups of up to {limit} levels",
 		"damage": "Damage",
 		"mana": "Mana",
 		"assaults": "Assaults: {count}/{max}",
@@ -1488,16 +1485,12 @@
 			"elsewhere": "The Dinoz must be where the castle stands.",
 			"alreadyGuard": "This Dinoz is already defending the castle.",
 			"notGuard": "This Dinoz is not defending the castle.",
-			"castleFull": "The castle has all its defenders.",
-			"playerLimit": "Each player may use {max} Dinoz per war, counting those defending the castle.",
 			"guardCannotTravel": "This Dinoz is defending its clan's castle: withdraw it before travelling.",
 			"guardCannotAttack": "One of the Dinoz is defending your castle: withdraw it before attacking.",
 			"notAtWar": "Your clan is not at war with that clan.",
 			"castleNotHere": "The rival castle is not here.",
-			"groupTooStrong": "Your group is too strong for this rival: it may add up to {limit} levels.",
 			"fallen": "{name} fell in this war and is still resting.",
 			"otherSide": "{name} already fought for the other clan in this war.",
-			"quota": "Your clan already attacked with its {max} Dinoz in this war. Attack with one of them.",
 			"noAssault": "{name} has not recovered its assault yet.",
 			"declaration": {
 				"phase": "Not yet.",

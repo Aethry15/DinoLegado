@@ -66,7 +66,6 @@ export const CLAN_CASTLE_LIFE = 300;
 /** A fallen castle rises again on its own, somewhere else, and is then left in peace for a while. */
 export const CLAN_CASTLE_REBUILD_MS = 10 * HOUR;
 export const CLAN_CASTLE_PROTECTION_MS = 24 * HOUR;
-export const CLAN_CASTLE_MAX_GUARDS = 15;
 /** Castles only stand around Dinotown, so nobody has to comb the whole world to find one. */
 export const CLAN_CASTLE_PLACES: readonly PlaceEnum[] = [
 	PlaceEnum.DINOVILLE,
@@ -181,73 +180,19 @@ export const otherClanWarSide = (side: ClanWarSide): ClanWarSide => (side === 'a
  */
 export type ClanWarResult = ClanWarSide | 'held' | 'cancelled';
 
-// --- Fairness --------------------------------------------------------------------------------------
+// --- Fighters --------------------------------------------------------------------------------------
 
-/** A player takes part with this many Dinoz at most, between attack and defence. */
-export const CLAN_WAR_DINOZ_PER_PLAYER = 3;
-const QUOTA_MIN = 9;
-const QUOTA_MAX = 45;
 /** A member counts as active when seen in this time: only active members weigh on a clan's size. */
 export const CLAN_WAR_ACTIVE_MS = 7 * DAY;
 
-/**
- * Dinoz each side may attack with in a war. It is the same for both and follows the smaller clan, so having
- * more players gives a clan more to choose from but never more blows.
- */
-export function clanWarQuota(activePlayers: number, rivalActivePlayers: number): number {
-	const smaller = Math.min(activePlayers, rivalActivePlayers) * CLAN_WAR_DINOZ_PER_PLAYER;
-	return Math.max(QUOTA_MIN, Math.min(QUOTA_MAX, smaller));
-}
-
-/**
- * Dinoz that may only defend, on top of those that attack: otherwise the raids would use up every place
- * and nobody would be left to come out. The largest quota gives one to each guard of a full castle.
- */
-export const clanWarGuardPlaces = (quota: number) => Math.floor(quota / CLAN_WAR_DINOZ_PER_PLAYER);
-
-/** Neither the attacking group nor the defence may be stronger than this many times the other. */
-export const CLAN_WAR_STRENGTH_RATIO = 1.3;
-const TRIO = 3;
-
-/**
- * Levels an attacking group may add up to against a clan, from the levels of the Dinoz that clan can
- * bring. A Dinoz on its own may always attack, whatever its level.
- */
-export function clanWarGroupLevelLimit(rivalLevels: readonly number[]): number {
-	if (rivalLevels.length === 0) return 0;
-	const average = rivalLevels.reduce((sum, level) => sum + level, 0) / rivalLevels.length;
-	return Math.floor(average * TRIO * CLAN_WAR_STRENGTH_RATIO);
-}
-
-export const isClanWarGroupAllowed = (levels: readonly number[], limit: number) =>
-	levels.length <= 1 || levels.reduce((sum, level) => sum + level, 0) <= limit;
-
 const MIN_DEFENDERS = 3;
-const MAX_DEFENDERS = 5;
 
 /**
- * The guards that come out to face a group: in the order the clan gave them, as many as the attackers
- * (3 to 5), skipping those that would make the defence too strong. When none fits, the weakest one
- * defends alone rather than leaving the wall bare.
+ * The guards that come out to face a group: the first ones in the order the clan gave them, as many as
+ * the attackers and never fewer than 3. Their level does not matter.
  */
-export function pickClanWarDefenders<T extends { level: number }>(
-	guards: readonly T[],
-	attackerLevels: readonly number[]
-): T[] {
-	if (guards.length === 0) return [];
-	const limit = attackerLevels.reduce((sum, level) => sum + level, 0) * CLAN_WAR_STRENGTH_RATIO;
-	const wanted = Math.max(MIN_DEFENDERS, Math.min(MAX_DEFENDERS, attackerLevels.length));
-	const chosen: T[] = [];
-	let strength = 0;
-	for (const guard of guards) {
-		if (chosen.length >= wanted) break;
-		if (strength + guard.level > limit) continue;
-		chosen.push(guard);
-		strength += guard.level;
-	}
-	if (chosen.length > 0) return chosen;
-	return [guards.reduce((weakest, guard) => (guard.level < weakest.level ? guard : weakest))];
-}
+export const pickClanWarDefenders = <T>(guards: readonly T[], attackers: number): T[] =>
+	guards.slice(0, Math.max(MIN_DEFENDERS, attackers));
 
 // --- Assaults --------------------------------------------------------------------------------------
 
@@ -271,18 +216,6 @@ export const CLAN_WAR_GUARD_RECOVERY_MS = 12 * HOUR;
 
 export const isClanWarDinozOut = (dinoz: { fallen: boolean; recoversAt: Date | null }, now: Date) =>
 	dinoz.fallen && !(dinoz.recoversAt && dinoz.recoversAt <= now);
-
-/**
- * Whether a player may post one more guard. Guards take up places among the Dinoz the player may use in
- * each war, next to those that already fought in it: one that fits in no war would never defend.
- */
-export function canPostClanCastleGuard(dinozId: number, guards: readonly number[], fought: readonly number[][]) {
-	if (guards.length >= CLAN_WAR_DINOZ_PER_PLAYER) return false;
-	return (
-		fought.length === 0 ||
-		fought.some(dinoz => new Set([...dinoz, ...guards, dinozId]).size <= CLAN_WAR_DINOZ_PER_PLAYER)
-	);
-}
 
 /** Life points a Dinoz takes off the wall, whatever its level. A battering ram lets it strike twice. */
 export const CLAN_WAR_WALL_DAMAGE = 6;
@@ -421,15 +354,6 @@ export interface ClanWarContender {
 	/** It already has a war of each kind running. */
 	declared: boolean;
 	received: boolean;
-}
-
-/** Levels of the Dinoz a clan can bring to a war: the best 3 of each player, up to the quota. */
-export function clanWarArmyLevels(playersLevels: readonly (readonly number[])[], quota: number): number[] {
-	const strongest = (levels: readonly number[]) => [...levels].sort((a, b) => b - a);
-	return strongest(playersLevels.flatMap(levels => strongest(levels).slice(0, CLAN_WAR_DINOZ_PER_PLAYER))).slice(
-		0,
-		quota
-	);
 }
 
 export type ClanWarDeclarationBlock =
