@@ -4,11 +4,11 @@ import {
 	completesNpcMissionList,
 	NPC_MISSION_LISTS,
 	NPC_MISSIONS_ACCOUNT_POTIONS,
-	npcMissionsDinozPotions,
 	NPC_MISSIONS_REWARD_ITEM,
+	type NpcMissionList,
 	npcMissionListsAt,
-	potionsThatFit,
-	type NpcMissionList
+	npcMissionsDinozPotions,
+	potionsThatFit
 } from '@dinorpg/core/models/missions/npcMissionRewards.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -51,7 +51,13 @@ export async function rewardNpcMissionListTx(db: Db, params: { dinozId: number; 
 		where: { dinozId: params.dinozId, isCompleted: true, missionKey: { in: list.missionKeys } },
 		select: { missionKey: true }
 	});
-	if (!completesNpcMissionList(list.group, completed.map(mission => mission.missionKey))) return;
+	if (
+		!completesNpcMissionList(
+			list.group,
+			completed.map(mission => mission.missionKey)
+		)
+	)
+		return;
 
 	const dinoz = await db.dinoz.findUnique({ where: { id: params.dinozId }, select: { name: true, level: true } });
 	if (!dinoz) return;
@@ -100,15 +106,38 @@ export async function npcMissionChestsAt(db: Db, userId: string, place: PlaceEnu
 		where: { userId, group: { in: lists.map(list => list.group) } },
 		select: { group: true }
 	});
-	const open = lists.filter(list => !rewarded.some(row => row.group === list.group));
-	if (open.length === 0) return [];
+	return listsCompletedByADinoz(
+		db,
+		userId,
+		lists.filter(list => !rewarded.some(row => row.group === list.group))
+	);
+}
+
+/** The lists, among these, that one of the account's Dinoz has completed whole. */
+async function listsCompletedByADinoz(db: Db, userId: string, lists: NpcMissionList[]): Promise<NpcMissionList[]> {
+	if (lists.length === 0) return [];
 	const completed = await db.dinozMissions.findMany({
-		where: { isCompleted: true, missionKey: { in: open.flatMap(list => list.missionKeys) }, dinoz: { userId } },
+		where: { isCompleted: true, missionKey: { in: lists.flatMap(list => list.missionKeys) }, dinoz: { userId } },
 		select: { dinozId: true, missionKey: true }
 	});
 	const byDinoz = new Map<number, string[]>();
 	for (const row of completed) byDinoz.set(row.dinozId, [...(byDinoz.get(row.dinozId) ?? []), row.missionKey]);
-	return open.filter(list => [...byDinoz.values()].some(keys => completesNpcMissionList(list.group, keys)));
+	return lists.filter(list => [...byDinoz.values()].some(keys => completesNpcMissionList(list.group, keys)));
+}
+
+/**
+ * Whether the account has completed an NPC's whole mission list at least once. Its one-time reward
+ * proves it even after the Dinoz reincarnates, which erases its missions; an account that has not
+ * received it yet (its chest is waiting) is judged by the missions of its Dinoz.
+ */
+export async function accountCompletedNpcMissions(db: Db, userId: string, group: string): Promise<boolean> {
+	const list = NPC_MISSION_LISTS.get(group);
+	if (!list) return false;
+	const rewarded = await db.userNpcMissionReward.findUnique({
+		where: { userId_group: { userId, group } },
+		select: { id: true }
+	});
+	return rewarded !== null || (await listsCompletedByADinoz(db, userId, [list])).length > 0;
 }
 
 /** Opens the chest of an NPC mission list, from a Dinoz standing at the NPC's place. */
