@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clankrieg",
-		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen kämpfen. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; gefallene Verteidiger sind nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück.",
+		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; gefallene Verteidiger sind nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück.",
 		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
 		"phase": {
 			"scheduled": "Der Krieg beginnt in {time}",

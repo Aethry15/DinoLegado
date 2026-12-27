@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerre des clans",
-		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; les défenseurs qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue.",
+		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; les défenseurs qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue.",
 		"none": "La prochaine guerre n'a pas encore de date.",
 		"phase": {
 			"scheduled": "La guerre commence dans {time}",

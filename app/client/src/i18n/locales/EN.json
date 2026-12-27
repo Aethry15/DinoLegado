@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clan war",
-		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight. Attack with a group of 4, 5 or 6 and as many come out to defend; defenders that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost.",
+		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight, with all their equipment: single-use items are spent. Attack with a group of 4, 5 or 6 and as many come out to defend; defenders that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost.",
 		"none": "The next war has no date yet.",
 		"phase": {
 			"scheduled": "The war starts in {time}",

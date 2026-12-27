@@ -44,6 +44,7 @@ import type {
 	ClanWarView
 } from '@dinorpg/core/models/clan/clanWarView.js';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
+import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
@@ -55,6 +56,8 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { DinozState } from '../../../../prisma/client.js';
 import type { ClanWar, ClanWarAssault, ClanWarCastle, ClanWarSeason, Prisma } from '../../../../prisma/index.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
+import { dischargeDinozScale } from '../../Inventory/Controller/dischargeDinozScale.controller.js';
+import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
 import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
@@ -462,6 +465,15 @@ function standingAttackers(steps: FightStep[], survivors: number[]): number[] {
 	return survivors.filter(id => !gone.has(id));
 }
 
+/** What a Dinoz uses in an assault is spent, as in any other fight; its amulets are not. */
+async function spendItems(tx: Tx, dinozId: number, itemsUsed: Item[]) {
+	for (const item of itemsUsed) {
+		const lasting = item === Item.GOLDEN_NAPODINO || item === Item.BAMBOO_FRIEND;
+		if (itemList[item].itemType === ItemType.CLASSIC && !lasting) await removeItemFromDinoz(dinozId, item, tx);
+		if (item === Item.SCALE) await dischargeDinozScale(dinozId, tx);
+	}
+}
+
 /** The leader's group assaults the castle of a clan it is at war with. */
 export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
@@ -470,8 +482,14 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 
 	const archiveId = await prisma.$transaction(async tx => {
 		const season = await lockSeason(tx, now);
-		await lockUserGameplayTransaction(tx, userId);
 		const clanId = await requireFighter(tx, season, userId);
+		// The fight spends the equipment of the guards too: take every account, in one order.
+		const owners = await tx.clanWarGuard.findMany({
+			where: { castle: { seasonId: season.row.id, clanId: rivalId } },
+			select: { dinoz: { select: { userId: true } } }
+		});
+		const accounts = new Set([userId, ...owners.flatMap(({ dinoz }) => dinoz.userId ?? [])]);
+		for (const account of [...accounts].sort()) await lockUserGameplayTransaction(tx, account);
 		const war = await tx.clanWar.findFirst({
 			where: {
 				seasonId: season.row.id,
@@ -588,6 +606,9 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 					update: { ...data, ...(attacking ? { attacks: { increment: 1 } } : { defences: { increment: 1 } }) }
 				});
 			}
+		}
+		for (const { dinozId, itemsUsed } of [...fight.attackers, ...fight.defenders]) {
+			await spendItems(tx, dinozId, itemsUsed);
 		}
 		await incrementUserStat(StatTracking.GDC_ATK, userId, 1, tx);
 		for (const defender of new Set(defenders.map(dinoz => dinoz.userId))) {

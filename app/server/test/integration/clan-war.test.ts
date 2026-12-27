@@ -312,6 +312,32 @@ describe('assaults', () => {
 		);
 	});
 
+	it('is fought with all the equipment, and what is used is spent on both sides', async () => {
+		const { own, rival } = await warOf();
+		const { placeId } = await castleOf(rival.id);
+		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
+		const guard = await createTestDinoz({ userId: rival.leader, placeId, ...strong });
+		await call(addCastleGuard, rival.leader, { dinozId: guard.id });
+		// Used on half of the turns, whatever happens: a fight this long always spends it.
+		const carried = [Item.LITTLE_PEPPER, Item.GOLDEN_NAPODINO, Item.BAMBOO_FRIEND, Item.BATTERING_RAM];
+		await prisma.dinozItems.createMany({
+			data: [raider, guard].flatMap(({ id }) => carried.map(item => ({ dinozId: id, itemId: itemList[item].itemId })))
+		});
+		const { fightArchiveId } = await call<{ fightArchiveId: string }>(attackClanCastle, own.leader, {
+			dinozId: raider.id,
+			clanId: rival.id
+		});
+		const { steps } = await prisma.fightArchive.findUniqueOrThrow({ where: { id: fightArchiveId } });
+		const users = (JSON.parse(steps) as FightStep[]).flatMap(step =>
+			step.action === 'itemUse' && step.itemId === Item.LITTLE_PEPPER ? step.fighter.id : []
+		);
+		expect(users.sort()).toEqual([raider.id, guard.id].sort());
+		for (const { id } of [raider, guard]) {
+			const left = await prisma.dinozItems.findMany({ where: { dinozId: id } });
+			expect(left.map(row => row.itemId).sort()).toEqual(carried.slice(1).sort());
+		}
+	});
+
 	it('may be led by a guard once withdrawn, unless it has just fallen', async () => {
 		const { own, rival } = await warOf();
 		const [home, away] = [(await castleOf(own.id)).placeId, (await castleOf(rival.id)).placeId];

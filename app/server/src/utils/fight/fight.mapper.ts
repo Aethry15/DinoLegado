@@ -86,11 +86,10 @@ export const CLAN_BATTLE_RULES: FightRules = {
 	clanChampionship: true
 };
 
-/** Castle assaults cost nothing: no potion or other consumable is used. */
+/** Castle assaults: every Dinoz fights with all its equipment, as in DinoRPG. */
 export const CLAN_WAR_RULES: FightRules = {
 	...STANDARD_PVP_RULES,
-	castleFight: true,
-	canUsePermanentEquipmentOnly: true
+	castleFight: true
 };
 
 export type ScriptedEncounter =
