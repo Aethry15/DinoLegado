@@ -45,7 +45,7 @@ export interface ClanCastleView {
 export interface ClanWarSideSummary {
 	damage: number;
 	mana: number;
-	/** Dinoz it has used, out of the quota. */
+	/** Dinoz it has attacked with, out of the quota. */
 	dinoz: number;
 }
 
@@ -113,6 +113,8 @@ export interface ClanWarMemberView {
 		dinozId: number;
 		name: string;
 		fallen: boolean;
+		/** When it will fight again, if it fell defending. */
+		recoversAt: string | null;
 		assaults: number;
 		nextAt: string | null;
 	}[];

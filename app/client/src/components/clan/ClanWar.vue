@@ -151,7 +151,7 @@
 							:clockOffset="clockOffset"
 							:format="clock"
 						/>
-						<span v-else class="end">{{ $t(`clanWar.outcome.${row.outcome}`) }}</span>
+						<span v-else class="end">{{ outcome(row) }}</span>
 					</header>
 					<template v-if="row.siege">
 						<div class="life rival">
@@ -170,7 +170,7 @@
 								<th />
 								<th>{{ $t('clanWar.damage') }}</th>
 								<th>{{ $t('clanWar.mana') }}</th>
-								<th>{{ $t('clanWar.dinoz') }}</th>
+								<th>{{ $t('clanWar.raiders') }}</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -185,7 +185,13 @@
 					<ul v-if="fightersOf(row.id).length" class="fighters">
 						<li v-for="fighter in fightersOf(row.id)" :key="fighter.dinozId" :class="{ fallen: fighter.fallen }">
 							<strong>{{ fighter.name }}</strong>
-							<span v-if="fighter.fallen">{{ $t('clanWar.fallen') }}</span>
+							<ClanBattleCountdown
+								v-if="fighter.recoversAt"
+								:until="fighter.recoversAt"
+								:clockOffset="clockOffset"
+								:format="recovery"
+							/>
+							<span v-else-if="fighter.fallen">{{ $t('clanWar.fallen') }}</span>
 							<template v-else>
 								<span>{{ $t('clanWar.assaults', { count: fighter.assaults, max: maxAssaults }) }}</span>
 								<ClanBattleCountdown
@@ -381,6 +387,10 @@ export default defineComponent({
 				{ name: row.rivalName, ...row.rival }
 			];
 		},
+		/** A war of ours cut short by a third clan was paid for nothing: it says that we got it back. */
+		outcome({ outcome, declared }: ClanWarSummary): string {
+			return this.$t(outcome === 'cancelled' && declared ? 'clanWar.refunded' : `clanWar.outcome.${outcome}`);
+		},
 		fightersOf(warId: number) {
 			return this.member?.fighters.filter(fighter => fighter.warId === warId) ?? [];
 		},
@@ -422,6 +432,9 @@ export default defineComponent({
 		},
 		nextAssault(ms: number): string {
 			return this.$t('clanWar.nextAssault', { time: this.clock(ms) });
+		},
+		recovery(ms: number): string {
+			return this.$t('clanWar.recovers', { time: this.clock(ms) });
 		},
 		/** An attack from the Dinoz page lands here with its fight in the address. */
 		closeFight() {

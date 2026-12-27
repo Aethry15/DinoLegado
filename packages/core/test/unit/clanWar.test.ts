@@ -15,6 +15,7 @@ import {
 	clanWarDeclarationBlock,
 	clanWarDeclarationCost,
 	clanWarGroupLevelLimit,
+	clanWarGuardPlaces,
 	clanWarLoot,
 	clanWarPhase,
 	clanWarQuota,
@@ -22,9 +23,11 @@ import {
 	clanWarRecipe,
 	clanWarSeasonDates,
 	currentOrNextClanWarSeason,
+	isClanWarDinozOut,
 	isClanWarGroupAllowed,
 	pickClanCastlePlace,
 	pickClanWarDefenders,
+	repairedClanCastleLife,
 	settleClanCastle
 } from '../../src/models/clan/clanWar.js';
 
@@ -117,6 +120,11 @@ describe('the castle as time goes by', () => {
 		expect(rebuilt.protectedUntil?.toISOString()).toBe('2027-03-05T23:00:00.000Z');
 	});
 
+	it('gets back half of the life lost when repaired, but not while in ruins', () => {
+		expect([300, 99, 12].map(life => repairedClanCastleLife(castle({ life })))).toEqual([300, 200, 156]);
+		expect(repairedClanCastleLife(castle({ life: 0, rebuildAt: at('2027-03-06T00:00:00Z') }))).toBe(0);
+	});
+
 	it('keeps everything at stake in the final assault and stops when the season ends', () => {
 		const last = settle(castle({ settledAt: at('2027-03-27T20:00:00Z') }), '2027-04-20T00:00:00Z');
 		expect(last).toMatchObject({ castleMana: 100 + 48 * 4, savedMana: 0, settledAt: season.endAt });
@@ -129,6 +137,10 @@ describe('fairness between clans', () => {
 		expect(clanWarQuota(30, 5)).toBe(15);
 		expect(clanWarQuota(1, 1)).toBe(9);
 		expect(clanWarQuota(40, 40)).toBe(45);
+	});
+
+	it('gives the guards places of their own, one for every three raiders', () => {
+		expect([9, 12, 30, 45].map(clanWarGuardPlaces)).toEqual([3, 4, 10, 15]);
 	});
 
 	it('limits how strong an attacking group is, but always lets a lone Dinoz attack', () => {
@@ -225,17 +237,17 @@ describe('loot', () => {
 	};
 
 	it('follows the damage done to the wall', () => {
-		expect(clanWarLoot(assault)).toEqual({ lost: 100, won: 100 });
+		expect(clanWarLoot(assault)).toEqual({ lost: 125, won: 125 });
 		expect(clanWarLoot({ ...assault, damage: 0 })).toEqual({ lost: 0, won: 0 });
 	});
 
 	it('adds a bonus to bring the castle down', () => {
-		expect(clanWarLoot({ ...assault, damage: 300, fell: true }).lost).toBeCloseTo(250);
+		expect(clanWarLoot({ ...assault, damage: 300, fell: true }).lost).toBeCloseTo(350);
 	});
 
 	it('pays less and less for beating the same clan again', () => {
 		const lost = [0, 1, 2, 3, 9].map(earlierVictories => clanWarLoot({ ...assault, earlierVictories }).lost);
-		expect(lost).toEqual([100, 50, 25, 0, 0]);
+		expect(lost).toEqual([125, 62.5, 31.25, 0, 0]);
 	});
 
 	it('pays more against a stronger clan and less against a weaker one, within limits', () => {
@@ -289,6 +301,15 @@ describe('declaring a war', () => {
 });
 
 describe('guards of a player', () => {
+	it('come back after a rest, unlike the raiders', () => {
+		const back = at('2027-03-05T12:00:00Z');
+		const before = new Date(back.getTime() - 1);
+		expect(isClanWarDinozOut({ fallen: true, recoversAt: back }, before)).toBe(true);
+		expect(isClanWarDinozOut({ fallen: true, recoversAt: back }, back)).toBe(false);
+		expect(isClanWarDinozOut({ fallen: true, recoversAt: null }, back)).toBe(true);
+		expect(isClanWarDinozOut({ fallen: false, recoversAt: null }, back)).toBe(false);
+	});
+
 	it('take up places among the 3 Dinoz a player may use in each war', () => {
 		expect(canPostClanCastleGuard(1, [], [])).toBe(true);
 		expect(canPostClanCastleGuard(4, [1, 2, 3], [])).toBe(false);

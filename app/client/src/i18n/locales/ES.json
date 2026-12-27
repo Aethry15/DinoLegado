@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerra de clanes",
-		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. En cada guerra los dos clanes usan la misma cantidad de Dinos.",
+		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. En cada guerra los dos clanes pueden atacar con la misma cantidad de Dinos, y los defensores tienen sus propias plazas: si caen, vuelven a las 12 horas. Al terminar sus guerras, una muralla en pie recupera la mitad de la vida perdida.",
 		"none": "Todavía no hay fecha para la próxima guerra.",
 		"phase": {
 			"scheduled": "La guerra empieza en {time}",
@@ -66,14 +66,16 @@
 			"held": "Los castillos resistieron",
 			"cancelled": "Interrumpida"
 		},
+		"refunded": "Interrumpida: ingredientes devueltos",
+		"raiders": "Atacantes",
 		"hidden": "Castillo sin encontrar",
 		"levelLimit": "Grupos de hasta {limit} niveles",
 		"damage": "Daño",
 		"mana": "Maná",
-		"dinoz": "Dinos",
 		"assaults": "Asaltos: {count}/{max}",
 		"nextAssault": "+1 en {time}",
 		"fallen": "Fuera hasta el final de esta guerra",
+		"recovers": "Vuelve a luchar en {time}",
 		"assaultWon": "{name} golpea la muralla: {damage} PV, {mana} de maná",
 		"assaultLost": "{name} no pasa de la defensa",
 		"watch": "Ver",
@@ -1509,9 +1511,9 @@
 			"notAtWar": "Tu clan no está en guerra con ese clan.",
 			"castleNotHere": "El castillo rival no está aquí.",
 			"groupTooStrong": "Tu grupo es demasiado fuerte para este rival: puede sumar hasta {limit} niveles.",
-			"fallen": "{name} cayó en esta guerra y descansa hasta que termine.",
+			"fallen": "{name} cayó en esta guerra y todavía descansa.",
 			"otherSide": "{name} ya luchó por el otro clan en esta guerra.",
-			"quota": "Tu clan ya usó sus {max} Dinos en esta guerra. Ataca con uno de ellos.",
+			"quota": "Tu clan ya atacó con sus {max} Dinos en esta guerra. Ataca con uno de ellos.",
 			"noAssault": "{name} todavía no ha recuperado su asalto.",
 			"declaration": {
 				"phase": "Todavía no.",

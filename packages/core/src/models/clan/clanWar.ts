@@ -154,6 +154,13 @@ export function settleClanCastle<T extends ClanCastleState>(
 	return state;
 }
 
+/** Share of the lost life a wall gets back once its clan's last war is over: the next one is not won in a blow. */
+export const CLAN_CASTLE_REPAIR_SHARE = 0.5;
+
+/** Life of a castle after its repairs. Ruins are not repaired: they rise again whole. */
+export const repairedClanCastleLife = ({ life, maxLife, rebuildAt }: ClanCastleState) =>
+	rebuildAt ? life : life + Math.ceil((maxLife - life) * CLAN_CASTLE_REPAIR_SHARE);
+
 export const clanWarTotalMana = (clan: { castleMana: number; savedMana: number }) => clan.castleMana + clan.savedMana;
 
 // --- War --------------------------------------------------------------------------------------------
@@ -184,13 +191,19 @@ const QUOTA_MAX = 45;
 export const CLAN_WAR_ACTIVE_MS = 7 * DAY;
 
 /**
- * Dinoz each side may use in a war. It is the same for both and follows the smaller clan, so having
+ * Dinoz each side may attack with in a war. It is the same for both and follows the smaller clan, so having
  * more players gives a clan more to choose from but never more blows.
  */
 export function clanWarQuota(activePlayers: number, rivalActivePlayers: number): number {
 	const smaller = Math.min(activePlayers, rivalActivePlayers) * CLAN_WAR_DINOZ_PER_PLAYER;
 	return Math.max(QUOTA_MIN, Math.min(QUOTA_MAX, smaller));
 }
+
+/**
+ * Dinoz that may only defend, on top of those that attack: otherwise the raids would use up every place
+ * and nobody would be left to come out. The largest quota gives one to each guard of a full castle.
+ */
+export const clanWarGuardPlaces = (quota: number) => Math.floor(quota / CLAN_WAR_DINOZ_PER_PLAYER);
 
 /** Neither the attacking group nor the defence may be stronger than this many times the other. */
 export const CLAN_WAR_STRENGTH_RATIO = 1.3;
@@ -253,6 +266,12 @@ export function clanWarAssaults(held: number, since: Date, now: Date): { assault
 	return { assaults, since: new Date(since.getTime() + earned * CLAN_WAR_ASSAULT_INTERVAL_MS) };
 }
 
+/** A Dinoz that falls defending is back this long after; one that falls attacking is out until the war ends. */
+export const CLAN_WAR_GUARD_RECOVERY_MS = 12 * HOUR;
+
+export const isClanWarDinozOut = (dinoz: { fallen: boolean; recoversAt: Date | null }, now: Date) =>
+	dinoz.fallen && !(dinoz.recoversAt && dinoz.recoversAt <= now);
+
 /**
  * Whether a player may post one more guard. Guards take up places among the Dinoz the player may use in
  * each war, next to those that already fought in it: one that fits in no war would never defend.
@@ -271,8 +290,8 @@ export const CLAN_WAR_WALL_DAMAGE = 6;
 // --- Loot -----------------------------------------------------------------------------------------
 
 /** Share of the castle's mana that its whole wall is worth, and the bonus for bringing it down. */
-export const CLAN_WAR_WALL_LOOT = 0.2;
-export const CLAN_WAR_FALL_LOOT = 0.05;
+export const CLAN_WAR_WALL_LOOT = 0.25;
+export const CLAN_WAR_FALL_LOOT = 0.1;
 /** What each new victory over the same clan is still worth: beating a friendly clan again does not pay. */
 const REPEAT_VALUE: readonly number[] = [1, 0.5, 0.25];
 
@@ -326,7 +345,8 @@ const COST_PLAYERS = 10;
 const COST_PLAYERS_MAX = 30;
 
 export const CLAN_CASTLE_BUILD_GOLD = 8_000;
-const DECLARATION_GOLD_PER_MANA = 100;
+/** Gold for each point of mana in the castle a clan goes for. */
+const DECLARATION_GOLD_PER_MANA = 25;
 const DECLARATION_GOLD_MIN = 5_000;
 
 export const clanWarCostValue = (cost: ClanWarCost) =>
@@ -347,8 +367,7 @@ export const clanCastleCost = (activePlayers: number) =>
 
 /** Declaring a war costs according to what it can bring. */
 export function clanWarDeclarationCost(rivalCastleMana: number, activePlayers: number): ClanWarCost {
-	const prize = rivalCastleMana * (CLAN_WAR_WALL_LOOT + CLAN_WAR_FALL_LOOT);
-	const gold = Math.max(DECLARATION_GOLD_MIN, prize * DECLARATION_GOLD_PER_MANA);
+	const gold = Math.max(DECLARATION_GOLD_MIN, rivalCastleMana * DECLARATION_GOLD_PER_MANA);
 	return costWorth(CASTLE_MATERIALS, gold, activePlayers);
 }
 
@@ -371,7 +390,8 @@ const RECIPE_INGREDIENTS: readonly Ingredient[] = [
 	Ingredient.SADIQUAE_MORDICUS
 ];
 const RECIPE_SIZE = 3;
-const RECIPE_GOLD = CLAN_WAR_RECIPE_MANA * DECLARATION_GOLD_PER_MANA;
+const RECIPE_GOLD_PER_MANA = 100;
+const RECIPE_GOLD = CLAN_WAR_RECIPE_MANA * RECIPE_GOLD_PER_MANA;
 
 /** The day a recipe belongs to, as days since 1970: it changes at midnight. */
 export const clanWarDay = (now: Date) => Math.floor(now.getTime() / DAY);

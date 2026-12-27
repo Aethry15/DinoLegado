@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerre des clans",
-		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Dans chaque guerre, les deux clans utilisent le même nombre de Dinoz.",
+		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Dans chaque guerre, les deux clans peuvent attaquer avec le même nombre de Dinoz, et les défenseurs ont leurs propres places : ceux qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue.",
 		"none": "La prochaine guerre n'a pas encore de date.",
 		"phase": {
 			"scheduled": "La guerre commence dans {time}",
@@ -66,14 +66,16 @@
 			"held": "Les châteaux ont tenu",
 			"cancelled": "Interrompue"
 		},
+		"refunded": "Interrompue : ingrédients rendus",
+		"raiders": "Attaquants",
 		"hidden": "Château introuvé",
 		"levelLimit": "Groupes de {limit} niveaux au plus",
 		"damage": "Dégâts",
 		"mana": "Mana",
-		"dinoz": "Dinoz",
 		"assaults": "Assauts : {count}/{max}",
 		"nextAssault": "+1 dans {time}",
 		"fallen": "Hors combat jusqu'à la fin de cette guerre",
+		"recovers": "Se bat à nouveau dans {time}",
 		"assaultWon": "{name} frappe la muraille : {damage} PV, {mana} de mana",
 		"assaultLost": "{name} est arrêté par la défense",
 		"watch": "Voir",
@@ -1508,9 +1510,9 @@
 			"notAtWar": "Ton clan n'est pas en guerre avec ce clan.",
 			"castleNotHere": "Le château rival n'est pas ici.",
 			"groupTooStrong": "Ton groupe est trop fort pour ce rival : il peut totaliser {limit} niveaux.",
-			"fallen": "{name} est tombé dans cette guerre et se repose jusqu'à la fin.",
+			"fallen": "{name} est tombé dans cette guerre et se repose encore.",
 			"otherSide": "{name} a déjà combattu pour l'autre clan dans cette guerre.",
-			"quota": "Ton clan a déjà utilisé ses {max} Dinoz dans cette guerre. Attaque avec l'un d'eux.",
+			"quota": "Ton clan a déjà attaqué avec ses {max} Dinoz dans cette guerre. Attaque avec l'un d'eux.",
 			"noAssault": "{name} n'a pas encore récupéré son assaut.",
 			"declaration": {
 				"phase": "Pas encore.",

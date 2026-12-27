@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clan war",
-		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. In every war both clans use the same number of Dinoz.",
+		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. In every war both clans may attack with the same number of Dinoz, and the defenders have places of their own: those that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost.",
 		"none": "The next war has no date yet.",
 		"phase": {
 			"scheduled": "The war starts in {time}",
@@ -66,14 +66,16 @@
 			"held": "The castles held out",
 			"cancelled": "Interrupted"
 		},
+		"refunded": "Interrupted: ingredients returned",
+		"raiders": "Attackers",
 		"hidden": "Castle not found yet",
 		"levelLimit": "Groups of up to {limit} levels",
 		"damage": "Damage",
 		"mana": "Mana",
-		"dinoz": "Dinoz",
 		"assaults": "Assaults: {count}/{max}",
 		"nextAssault": "+1 in {time}",
 		"fallen": "Out until this war ends",
+		"recovers": "Fights again in {time}",
 		"assaultWon": "{name} strikes the wall: {damage} HP, {mana} mana",
 		"assaultLost": "{name} is stopped by the defence",
 		"watch": "Watch",
@@ -1493,9 +1495,9 @@
 			"notAtWar": "Your clan is not at war with that clan.",
 			"castleNotHere": "The rival castle is not here.",
 			"groupTooStrong": "Your group is too strong for this rival: it may add up to {limit} levels.",
-			"fallen": "{name} fell in this war and rests until it ends.",
+			"fallen": "{name} fell in this war and is still resting.",
 			"otherSide": "{name} already fought for the other clan in this war.",
-			"quota": "Your clan already used its {max} Dinoz in this war. Attack with one of them.",
+			"quota": "Your clan already attacked with its {max} Dinoz in this war. Attack with one of them.",
 			"noAssault": "{name} has not recovered its assault yet.",
 			"declaration": {
 				"phase": "Not yet.",
