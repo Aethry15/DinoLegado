@@ -195,6 +195,26 @@ async function generateOffers(
 	});
 }
 
+// Caller holds the account gameplay lock. Preserve old generations as purchase receipts.
+async function rotateOffers(
+	tx: Prisma.TransactionClient,
+	userId: string,
+	day: Date,
+	profiles: readonly DemonShopProfile[],
+	offers: readonly { slot: number; generation: number }[]
+) {
+	const slots = Array.from({ length: dailyOfferCount }, (_, slot) => ({
+		slot,
+		generation: (offers.find(row => row.slot === slot)?.generation ?? -1) + 1
+	}));
+	await generateOffers(tx, userId, day, slots, profiles);
+}
+async function refreshAfterTrade(tx: Prisma.TransactionClient, userId: string, day: Date) {
+	const profiles = await tx.demonShopProfile.findMany({ where: { enabled: true }, orderBy: { raceId: 'asc' } });
+	const offers = await currentOffers(tx, userId, day);
+	await rotateOffers(tx, userId, day, profiles, offers);
+}
+
 export async function getDemonShop(userId: string, dinozId: number): Promise<DemonShopInventory> {
 	return withUserGameplayTransaction(userId, async tx => {
 		await assertAccess(tx, userId, dinozId);
@@ -203,26 +223,11 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 		if (profiles.length === 0) throw new ExpectedError('demonShop.unavailable', { statusCode: 403 });
 		const { label, date } = await currentUtcDay(tx);
 		let offers = await currentOffers(tx, userId, date);
-		if (offers.length === 0) {
-			const slots = Array.from({ length: dailyOfferCount }, (_, slot) => ({ slot, generation: 0 }));
-			await generateOffers(tx, userId, date, slots, profiles);
+		// Also refresh a pre-upgrade shop with a purchased slot, once.
+		if (!offers.length || offers.some(offer => offer.invokedDinozId !== null)) {
+			await rotateOffers(tx, userId, date, profiles, offers);
 			offers = await currentOffers(tx, userId, date);
 		}
-		const invokedIds = offers.flatMap(offer => (offer.invokedDinozId === null ? [] : [offer.invokedDinozId]));
-		const dinoz = await tx.dinoz.findMany({
-			where: { userId, id: { in: invokedIds } },
-			select: {
-				id: true,
-				level: true,
-				nbrUpFire: true,
-				nbrUpWood: true,
-				nbrUpWater: true,
-				nbrUpLightning: true,
-				nbrUpAir: true,
-				skills: { select: { skillId: true }, orderBy: { id: 'asc' } }
-			}
-		});
-		const invokedDinoz = new Map(dinoz.map(row => [row.id, row]));
 		const target = await tx.dinoz.findFirstOrThrow({
 			where: { id: dinozId, userId },
 			select: tradeDinozSelect
@@ -241,20 +246,17 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 							...formatTradeDinoz(target, price, lastTrade?.version ?? 0),
 							...(sacrificeAt && { sacrificeAt })
 						},
-			offers: offers.flatMap(({ id, raceId, display, price, invokedDinozId }) => {
+			offers: offers.flatMap(({ id, raceId, display, price }) => {
 				const definition = profilesByRaceId.get(raceId);
 				if (!definition) return [];
-				const purchased = invokedDinozId === null ? undefined : invokedDinoz.get(invokedDinozId);
-				const { stats, skillIds } = purchased
-					? { stats: purchased, skillIds: purchased.skills.map(skill => skill.skillId) }
-					: createDemonStartingProfile(definition, display);
+				const { stats, skillIds } = createDemonStartingProfile(definition, display);
 				return [
 					{
 						id,
 						raceId,
 						display,
 						price,
-						invoked: invokedDinozId !== null,
+						invoked: false,
 						level: stats.level,
 						elements: {
 							fire: stats.nbrUpFire,
@@ -263,7 +265,7 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 							lightning: stats.nbrUpLightning,
 							air: stats.nbrUpAir
 						},
-						skillIds: invokedDinozId === null || purchased ? skillIds : []
+						skillIds
 					}
 				];
 			})
@@ -341,14 +343,7 @@ export async function sacrificeDinoz(userId: string, dinozId: number, quote: { v
 		});
 		if (!lastTrade) {
 			const { date } = await currentUtcDay(tx);
-			const offers = await currentOffers(tx, userId, date);
-			// Keep previous generations as purchase receipts, even for sold slots.
-			const slots = Array.from({ length: dailyOfferCount }, (_, slot) => ({
-				slot,
-				generation: (offers.find(offer => offer.slot === slot)?.generation ?? -1) + 1
-			}));
-			const profiles = await tx.demonShopProfile.findMany({ where: { enabled: true }, orderBy: { raceId: 'asc' } });
-			await generateOffers(tx, userId, date, slots, profiles);
+			await refreshAfterTrade(tx, userId, date);
 		}
 		return { tickets: await countTickets(tx, userId) };
 	});
@@ -436,6 +431,7 @@ export async function invokeDemon(userId: string, dinozId: number, offerId: numb
 		if (Object.keys(accountSkills).length) await tx.user.update({ where: { id: userId }, data: accountSkills });
 		await discoverUserSkillsTx(tx, { userId, skillIds: profile.learnedSkillIds });
 		await tx.demonShopOffer.update({ where: { id: offer.id }, data: { invokedDinozId: created.id } });
+		await refreshAfterTrade(tx, userId, date);
 		return { dinozId: created.id, created };
 	});
 	if (result.created) {

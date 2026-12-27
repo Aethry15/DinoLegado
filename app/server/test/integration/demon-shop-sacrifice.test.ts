@@ -75,6 +75,44 @@ async function fixture(level = 10, quantity = 0) {
 }
 
 describe('Demon shop sacrifices', () => {
+	it('rotates all six once per purchase, rejects stale slots and keeps retries free', async () => {
+		const player = await fixture(10, 3500);
+		const readShop = async () => (await player.read()).json<DemonShopInventory>();
+		const buy = (id: number) =>
+			server.inject({ method: 'POST', url: player.url + '/buy/' + id, headers: { cookie: player.cookie } });
+		const before = await readShop();
+		const first = before.offers[0];
+		const [a, b] = await Promise.all([buy(first.id), buy(first.id)]);
+		expect(a.statusCode).toBe(200);
+		expect(b.statusCode).toBe(200);
+		expect(a.json()).toEqual(b.json());
+		const after = await readShop();
+		expect(after.tickets).toBe(before.tickets - first.price);
+		expect(after.offers).toHaveLength(6);
+		expect(after.offers.every(o => !o.invoked && !before.offers.some(old => old.id === o.id))).toBe(true);
+		expect((await buy(before.offers[1].id)).statusCode).toBe(409);
+		expect((await readShop()).offers.map(o => o.id)).toEqual(after.offers.map(o => o.id));
+		expect(await prisma.demonShopOffer.count({ where: { userId: player.user.id } })).toBe(12);
+		expect((await buy(after.offers[0].id)).statusCode).toBe(200);
+		const third = await readShop();
+		expect(third.offers).toHaveLength(6);
+		expect(third.offers.every(o => !after.offers.some(old => old.id === o.id))).toBe(true);
+		expect(third.tickets).toBe(after.tickets - after.offers[0].price);
+	});
+	it('refreshes a legacy purchase on opening exactly once without charging', async () => {
+		const player = await fixture();
+		const before = (await player.read()).json<DemonShopInventory>();
+		await prisma.demonShopOffer.update({
+			where: { id: before.offers[0].id },
+			data: { invokedDinozId: player.dinoz.id }
+		});
+		const after = (await player.read()).json<DemonShopInventory>();
+		expect(after.offers).toHaveLength(6);
+		expect(after.offers.every(o => !o.invoked && !before.offers.some(old => old.id === o.id))).toBe(true);
+		expect(after.tickets).toBe(before.tickets);
+		expect((await player.read()).json<DemonShopInventory>().offers).toEqual(after.offers);
+	});
+
 	it('pays once for concurrent confirmations and rotates only the first time for each Dinoz', async () => {
 		const player = await fixture();
 		const anchor = await createTestDinoz({ userId: player.user.id, placeId: PlaceEnum.CIMETIERE });

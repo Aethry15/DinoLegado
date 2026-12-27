@@ -22,7 +22,7 @@
 		"hideDetails": "Masquer les détails",
 		"level": "Niveau {level}",
 		"attacks": "Attaques et compétences",
-		"description": "Vous recevez le Dino dès la confirmation de l’achat. Les six offres sont renouvelées chaque jour à 00:00 UTC.",
+		"description": "Les six offres se renouvellent après chaque achat, au premier sacrifice de chaque Dino et tous les jours à 00:00 UTC.",
 		"tickets": "{count} tickets démoniaques",
 		"invoke": "Invoquer",
 		"invoked": "Invoqué",

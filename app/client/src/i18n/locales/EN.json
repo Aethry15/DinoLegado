@@ -22,7 +22,7 @@
 		"hideDetails": "Hide details",
 		"level": "Level {level}",
 		"attacks": "Attacks and abilities",
-		"description": "You receive the Dino as soon as you confirm the purchase. The six offers refresh daily at 00:00 UTC.",
+		"description": "All six offers refresh after each purchase, the first time you sacrifice each Dino and daily at 00:00 UTC.",
 		"tickets": "{count} demon tickets",
 		"invoke": "Summon",
 		"invoked": "Summoned",

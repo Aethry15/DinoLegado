@@ -22,7 +22,7 @@
 		"hideDetails": "Ocultar detalles",
 		"level": "Nivel {level}",
 		"attacks": "Ataques y competencias",
-		"description": "Recibes al Dino al confirmar la compra. Las seis ofertas se renuevan cada día a las 00:00 UTC.",
+		"description": "Las seis ofertas se renuevan al comprar un Dino, al sacrificar uno por primera vez y cada día a las 00:00 UTC.",
 		"tickets": "{count} Bonos Demonio",
 		"invoke": "Invocar",
 		"invoked": "Invocado",
