@@ -40,9 +40,9 @@
 								{{ $t('demonShop.deletedIn', { time: timeLeft(dino.deletedAt) }) }}
 							</template>
 							<template #actions>
-								<span class="price">
-									<img :src="ticketIcon" alt="" width="18" height="18" />
-									{{ $t('demonShop.tickets', { count: $n(dino.price) }) }}
+								<span class="price" :title="$t('demonShop.tickets', { count: $n(dino.price) })">
+									{{ $n(dino.price) }}
+									<img :src="ticketIcon" :alt="$t('demonShop.tickets', { count: '' }).trim()" width="18" height="18" />
 								</span>
 								<DZButton
 									size="small"
@@ -67,9 +67,9 @@
 						{{ $t('demonShop.sacrificeIn', { time: timeLeft(inventory.sacrifice.sacrificeAt) }) }}
 					</template>
 					<template #actions>
-						<span class="price">
-							<img :src="ticketIcon" alt="" width="18" height="18" />
-							{{ $t('demonShop.tickets', { count: $n(inventory.sacrifice.price) }) }}
+						<span class="price" :title="$t('demonShop.tickets', { count: $n(inventory.sacrifice.price) })">
+							{{ $n(inventory.sacrifice.price) }}
+							<img :src="ticketIcon" :alt="$t('demonShop.tickets', { count: '' }).trim()" width="18" height="18" />
 						</span>
 						<DZButton size="small" :disabled="busy || mustWait" @click="previewTrade(inventory.sacrifice, false)">
 							{{ $t('demonShop.sacrifice') }}
@@ -77,13 +77,14 @@
 					</template>
 				</DemonShopDinoCard>
 				<p v-else>{{ $t('demonShop.unknownPrice') }}</p>
+				<h2 class="offers-title">{{ $t('demonShop.offersTab') }}</h2>
 				<ul class="offers">
 					<li v-for="offer in inventory.offers" :key="offer.id">
 						<DemonShopDinoCard v-model:expanded-key="expandedCard" :dino="offer" :detail-key="'offer-' + offer.id">
 							<template #actions>
-								<span class="price">
-									<img :src="ticketIcon" alt="" width="18" height="18" />
-									{{ $t('demonShop.tickets', { count: $n(offer.price) }) }}
+								<span class="price" :title="$t('demonShop.tickets', { count: $n(offer.price) })">
+									{{ $n(offer.price) }}
+									<img :src="ticketIcon" :alt="$t('demonShop.tickets', { count: '' }).trim()" width="18" height="18" />
 								</span>
 								<span v-if="offer.invoked">{{ $t('demonShop.invoked') }}</span>
 								<DZButton v-else size="small" :disabled="busy || inventory.tickets < offer.price" @click="buy(offer)">
@@ -307,55 +308,86 @@ watch(
 </script>
 
 <style scoped>
-.demon-shop header {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem 1rem;
-	margin-bottom: 0.75rem;
+.demon-shop {
+	margin-top: 16px;
+}
+.demon-shop-page :deep(.section) {
+	background-size: 100% 20px;
+}
+.demon-shop :deep(.actions .button) {
+	width: 104px;
+	padding-inline: 4px;
+	background-size: 100% 100%;
 }
 .demon-shop header p {
 	margin: 0;
 }
-.balance {
-	padding: 0.28rem 0.65rem;
-	border: 1px solid #ad743e;
-	background: #f8d89c;
-	color: #713516;
+.demon-shop header p:first-child:not(.balance) {
+	background: #b86a3e;
+	color: #fff1c7;
+	padding: 9px 12px;
+	margin-bottom: 8px;
+}
+.demon-shop header {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
 }
 .balance,
 .price {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.35rem;
+	gap: 5px;
+	color: #ffefaa;
+	font-weight: bold;
+}
+.price {
+	white-space: nowrap;
+	background: #943e28;
+	min-width: 94px;
+	border-radius: 12px;
+	padding: 2px 4px;
+}
+.balance {
+	background: #934129;
+	padding: 5px 9px;
+	justify-content: flex-end;
 }
 .balance img,
 .price img {
 	object-fit: contain;
-	image-rendering: pixelated;
 }
 .offers {
-	display: flex;
-	flex-direction: column;
-	gap: 0.6rem;
 	padding: 0;
 	list-style: none;
+	margin: 0;
 }
 .shop-tabs {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem 1rem;
-	margin: 0.65rem 0;
-}
-.shop-tabs [aria-pressed='true'] {
-	outline: 2px solid #713516;
-	outline-offset: 2px;
+	gap: 5px;
+	padding: 4px 6px;
+	background: #b86a3e;
 }
 .shop-tabs :deep(button) {
-	min-width: 8rem;
+	background: none;
+	width: auto;
+	min-width: 90px;
+	padding: 3px 10px;
+}
+.shop-tabs [aria-pressed='true'] {
+	background: #923d28;
+	border: 1px solid #ffdf9d;
+	color: white;
+}
+.demon-shop h2 {
+	font-variant: small-caps;
+	font-size: 17px;
+	color: #ffebad;
+	background: #b86a3e;
+	padding: 3px 9px;
+	margin: 20px 0 0;
 }
 .trade-dialog {
 	width: min(27rem, calc(100% - 2rem));

@@ -1,31 +1,34 @@
 <template>
 	<article class="demon-card" :class="{ trade: dino.name, compact }">
-		<div v-if="dino.display" class="portrait">
-			<DinozAnimation :display="dino.display" :life="lifeRatio" />
-		</div>
-		<div class="summary">
-			<h3>{{ dino.name || raceName }}</h3>
-			<p class="stats">
-				<span v-if="dino.name">{{ raceName }}</span>
-				<span>{{ $t('demonShop.level', { level: dino.level }) }}</span>
-				<span v-if="dino.life !== undefined && dino.maxLife !== undefined">
-					{{ $t('demonShop.life', { life: $n(dino.life), max: $n(dino.maxLife) }) }}
-				</span>
-			</p>
-			<Elements v-if="dino.elements" v-bind="dino.elements" />
-			<p v-if="$slots.note" class="note"><slot name="note" /></p>
-		</div>
-		<div v-if="$slots.actions" class="actions">
-			<slot name="actions" />
-			<DZButton
-				v-if="!compact && skills.length"
-				size="small"
-				:aria-expanded="expanded"
-				:aria-controls="detailsId"
-				@click="expandedKey = expanded ? null : detailKey"
-			>
-				{{ $t(expanded ? 'demonShop.hideDetails' : 'demonShop.details') }}
-			</DZButton>
+		<div class="classic-row">
+			<div v-if="dino.display" class="portrait">
+				<DinozAnimation :display="dino.display" :life="lifeRatio" flip />
+			</div>
+			<div class="summary">
+				<h3>{{ dino.name || raceName }}</h3>
+				<p class="stats">
+					<span v-if="dino.name">{{ raceName }}</span>
+					<span>{{ $t('demonShop.level', { level: dino.level }) }}</span>
+					<span v-if="dino.life !== undefined && dino.maxLife !== undefined">
+						{{ $t('demonShop.life', { life: $n(dino.life), max: $n(dino.maxLife) }) }}
+					</span>
+				</p>
+				<Elements v-if="dino.elements" v-bind="dino.elements" />
+				<DZButton
+					v-if="!compact && $slots.actions && skills.length"
+					class="details-toggle"
+					size="small"
+					:aria-expanded="expanded"
+					:aria-controls="detailsId"
+					@click="expandedKey = expanded ? null : detailKey"
+				>
+					{{ $t(expanded ? 'demonShop.hideDetails' : 'demonShop.details') }}
+				</DZButton>
+				<p v-if="$slots.note" class="note"><slot name="note" /></p>
+			</div>
+			<div v-if="$slots.actions" class="actions">
+				<slot name="actions" />
+			</div>
 		</div>
 		<div v-if="!compact && skills.length" v-show="expanded" :id="detailsId" class="skills">
 			<DZTable class="skill-table" :aria-label="$t('demonShop.attacks')">
@@ -102,40 +105,41 @@ const skills = computed(() =>
 
 <style scoped>
 .demon-card {
+	max-width: 550px;
+	margin: 32px auto 0;
+	container-type: inline-size;
+}
+.classic-row {
 	display: grid;
-	grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+	grid-template-columns: 28% minmax(0, 1fr) 108px;
 	align-items: center;
-	gap: 0.55rem 0.8rem;
-	padding: 0.55rem;
-	border: 1px solid #9a572c;
-	color: #632d16;
-	background: #edc387;
+	gap: 6px;
+	padding: 8px 12px 8px 0;
+	box-sizing: border-box;
+	min-height: 90px;
+	background: url('../../assets/background/shop_dinoz_bg.webp') center / 100% 100% no-repeat;
+	color: #fff1bf;
 }
-.demon-card.trade {
-	border: 1px solid #945122;
-	box-shadow:
-		inset 0 0 0 2px #f9dda1,
-		0 2px 0 #9a572c3d;
-	background: linear-gradient(110deg, #ebbc78, #f8d79c 58%, #edc187);
+.compact {
+	margin: 0;
 }
-.demon-card.compact {
-	grid-template-columns: 5rem minmax(0, 1fr);
+.compact .classic-row {
+	grid-template-columns: 28% minmax(0, 1fr);
 }
 .portrait {
 	grid-column: 1;
-	display: grid;
-	place-items: center;
-	aspect-ratio: 190 / 165;
-}
-.trade .portrait {
-	border: 1px solid #9e5d33;
-	background: radial-gradient(ellipse at 50% 65%, #fbd78d, #d59559);
-	box-shadow: inset 0 0 0 2px #f2bc75;
+	position: relative;
+	align-self: stretch;
 }
 .portrait img {
-	display: block;
-	width: 100%;
-	height: auto;
+	position: absolute;
+	bottom: -14px;
+	width: 112%;
+	height: calc(100% + 42px);
+	max-height: 128px;
+	left: -6%;
+	object-fit: contain;
+	object-position: center bottom;
 }
 .summary {
 	grid-column: 2;
@@ -143,37 +147,55 @@ const skills = computed(() =>
 	overflow-wrap: anywhere;
 }
 .summary h3 {
-	margin: 0 0 0.23rem;
-	font-size: 1.08rem;
+	margin: 0;
+	background: #953e29;
+	color: #ffed9a;
+	border-radius: 10px;
+	padding: 2px 9px;
+	font-size: 15px;
 	line-height: 1.2;
 }
 .stats {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.12rem 0.62rem;
-	margin: 0 0 0.28rem;
-	font-size: 0.85rem;
+	gap: 2px 8px;
+	margin: 2px 0;
+	font-size: 13px;
+	color: white;
 }
 .note {
-	margin: 0.28rem 0 0;
-	font-size: 0.85rem;
+	margin: 3px 0 0;
 	font-weight: bold;
+	font-size: 13px;
+	color: white;
 }
 .summary :deep(.element) {
-	flex-wrap: wrap;
 	justify-content: flex-start;
+}
+.summary .details-toggle {
+	background: #a44e2d;
+	border: 1px solid #ffd7a0;
+	color: #fff2cb;
+	width: auto;
+	height: auto;
+	min-height: 22px;
+	padding: 2px 7px;
+	margin: 2px 0;
 }
 .actions {
 	grid-column: 3;
 	display: grid;
 	justify-items: center;
-	gap: 0.35rem;
+	gap: 4px;
 	text-align: center;
+	overflow-wrap: anywhere;
 }
 .skills {
-	grid-column: 1 / -1;
-	border-top: 1px solid #9a572c65;
-	padding-top: 0.25rem;
+	padding: 7px;
+	margin-top: 7px;
+	background: #b5673f;
+	border-radius: 7px;
+	color: #692a12;
 	overflow-wrap: anywhere;
 }
 .skill-table {
@@ -206,16 +228,25 @@ td.skill-type {
 .skill-description {
 	margin: 0.3rem 0.55rem;
 }
-@media (max-width: 540px) {
-	.demon-card {
-		grid-template-columns: 4.75rem minmax(0, 1fr);
+
+@container (max-width: 465px) {
+	.classic-row {
+		grid-template-columns: 28% minmax(0, 1fr);
+		padding-right: 8px;
 	}
 	.actions {
-		grid-column: 1 / -1;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-column: 1/-1;
+		display: flex;
+		justify-content: space-between;
 		align-items: center;
-		justify-items: start;
-		text-align: start;
+		padding-left: 10px;
+		flex-wrap: wrap;
+	}
+	.portrait img {
+		bottom: 0;
+	}
+	.summary .details-toggle {
+		min-height: 28px;
 	}
 }
 </style>
