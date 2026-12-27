@@ -1,3 +1,4 @@
+import type { ClanCastleWork } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import type { ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 
 import { api } from '../utils/http';
@@ -8,6 +9,9 @@ export const ClanWarService = {
 	},
 	async build(): Promise<ClanWarView> {
 		return api.post<ClanWarView>('/clan-war/castle', {});
+	},
+	async startWork(work: ClanCastleWork): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/works', { work });
 	},
 	async convertRecipe(): Promise<ClanWarView> {
 		return api.post<ClanWarView>('/clan-war/recipe', {});

@@ -57,6 +57,11 @@ export interface CastleStep {
 	action: 'castle';
 	life: number;
 	maxLife: number;
+	/** Levels of its plates, swamp and builder, and whether there is a monster's cage: none in older fights. */
+	armor?: number;
+	ground?: number;
+	repair?: number;
+	cage?: boolean;
 }
 
 /** A surviving attacker strikes the wall, once the defence is beaten. */

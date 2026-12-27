@@ -445,6 +445,7 @@ export function calculateFightVsMonsters(
  * - stats are enabled
  *
  * The monsters are considered the defending team and in case of draw, the monsters (defenders) are considered as winners.
+ * `monstersB` fight along with the defenders.
  *
  * @returns FightProcessResult
  **/
@@ -456,7 +457,8 @@ export function calculateFightBetweenPlayers(
 	cookerB: boolean,
 	place: PlaceEnum,
 	timeout?: number,
-	seed?: string
+	seed?: string,
+	monstersB: MonsterFiche[] = []
 ): FightProcessResult {
 	const rng_seed = seed ?? generateString(20);
 	const rng = createXorShift32(hashStringToInt(rng_seed));
@@ -495,7 +497,7 @@ export function calculateFightBetweenPlayers(
 		},
 		{
 			dinozList: preparedTeamB,
-			monsterList: []
+			monsterList: monstersB
 		},
 		place,
 		rng,

@@ -45,6 +45,42 @@
 		"rebuild": "En ruinas: se levanta en {time}",
 		"protected": "Protegido durante {time}",
 		"inRuins": "En ruinas",
+		"works": {
+			"title": "Mejoras del castillo",
+			"note": "Se construyen de una en una con los ingredientes del tesoro, y se pierden si el castillo cae.",
+			"start": "Construir ({time})",
+			"ready": "Lista en {time}",
+			"armor": {
+				"1": "Tablas de Madera",
+				"2": "Placas de Cobre",
+				"3": "Placas de Acero",
+				"effect": "Cada golpe quita {life} PV menos a la muralla."
+			},
+			"swamp": {
+				"1": "Charco de agua",
+				"2": "Barro",
+				"3": "Pantano Pegajoso",
+				"effect": "Quien ataca el castillo tarda {time} más en ganar su próximo asalto."
+			},
+			"walls": {
+				"1": "Fortificación",
+				"2": "Refuerzo",
+				"3": "Parche",
+				"effect": "La muralla tiene {life} PV más."
+			},
+			"builder": {
+				"1": "Reparador Aprendiz",
+				"2": "Reparador Novato",
+				"3": "Reparador Experimentado",
+				"effect": "Repara 1 PV cada {hours} h."
+			},
+			"cage": {
+				"1": "Jaula de Gupión",
+				"2": "Jaula de Flamacha",
+				"3": "Jaula de Korgón",
+				"effect": "Un monstruo ayuda a los defensores."
+			}
+		},
 		"guards": "Defensores ({count})",
 		"moveUp": "Sacar antes a {name}",
 		"withdraw": "Retirar",
@@ -1494,6 +1530,8 @@
 			"alreadyBuilt": "Tu clan ya tiene castillo.",
 			"inRuins": "El castillo está en ruinas.",
 			"recipeDone": "La receta de hoy ya está hecha.",
+			"workUnderWay": "Ya hay una mejora en construcción.",
+			"workComplete": "Esa mejora ya está completa.",
 			"notEnoughIngredients": "Al tesoro del clan le faltan ingredientes.",
 			"noRight": "No tienes permiso para dirigir la guerra de tu clan.",
 			"lateJoin": "Te uniste al clan con la guerra empezada: podrás luchar en la próxima.",

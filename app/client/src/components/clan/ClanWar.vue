@@ -73,6 +73,45 @@
 			</section>
 
 			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
+				<h3>{{ $t('clanWar.works.title') }}</h3>
+				<ul class="works">
+					<li v-for="row in member.works" :key="row.work">
+						<p v-if="row.level" class="finished">
+							<strong>{{ $t(`clanWar.works.${row.work}.${row.level}`) }}</strong>
+							<span>{{ workEffect(row.work, row.level) }}</span>
+						</p>
+						<template v-if="row.next">
+							<p>
+								<strong>{{ $t(`clanWar.works.${row.work}.${row.level + 1}`) }}</strong>
+								<span>{{ workEffect(row.work, row.level + 1) }}</span>
+							</p>
+							<ClanBattleCountdown
+								v-if="row.readyAt"
+								class="ready"
+								:until="row.readyAt"
+								:clockOffset="clockOffset"
+								:format="workReady"
+							/>
+							<template v-else>
+								<ClanWarPrice :cost="row.next.cost" :treasure="member.treasure" />
+								<button
+									v-if="member.canManage"
+									class="small"
+									type="button"
+									:disabled="busy || building || !canPay(row.next.cost)"
+									@click="run(() => service.startWork(row.work))"
+								>
+									{{ $t('clanWar.works.start', { time: clock(row.next.ms) }) }}
+								</button>
+								<span v-else>{{ clock(row.next.ms) }}</span>
+							</template>
+						</template>
+					</li>
+				</ul>
+				<p class="note">{{ $t('clanWar.works.note') }}</p>
+			</section>
+
+			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
 				<h3>{{ $t('clanWar.guards', { count: member.guards.length }) }}</h3>
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
 				<ol v-if="member.guards.length" class="guards">
@@ -268,6 +307,13 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import {
+	CLAN_CASTLE_WALLS_LIFE,
+	type ClanCastleWork,
+	clanCastleArmor,
+	clanCastleBuilderHours,
+	clanCastleSwampDelay
+} from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import { CLAN_WAR_MAX_ASSAULTS, type ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
@@ -316,6 +362,10 @@ export default defineComponent({
 			if (!this.war) return null;
 			const { phase, startAt, truceEndAt, finalAt, endAt } = this.war.season;
 			return { scheduled: startAt, truce: truceEndAt, war: finalAt, final: endAt, finished: null }[phase];
+		},
+		/** Only one work at a time. */
+		building(): boolean {
+			return this.member?.works.some(row => row.readyAt) ?? false;
 		},
 		/** The viewer's Dinoz at the castle: the ones elsewhere cannot defend it. */
 		here() {
@@ -421,6 +471,20 @@ export default defineComponent({
 		},
 		protectedText(ms: number): string {
 			return this.$t('clanWar.protected', { time: this.clock(ms) });
+		},
+		workReady(ms: number): string {
+			return this.$t('clanWar.works.ready', { time: this.clock(ms) });
+		},
+		/** What a level of a work gives. */
+		workEffect(work: ClanCastleWork, level: number): string {
+			const values: Record<ClanCastleWork, Record<string, unknown>> = {
+				armor: { life: clanCastleArmor(level) },
+				swamp: { time: this.clock(clanCastleSwampDelay(level)) },
+				walls: { life: CLAN_CASTLE_WALLS_LIFE * level },
+				builder: { hours: clanCastleBuilderHours(level) },
+				cage: {}
+			};
+			return this.$t(`clanWar.works.${work}.effect`, values[work]);
 		},
 		nextAssault(ms: number): string {
 			return this.$t('clanWar.nextAssault', { time: this.clock(ms) });
@@ -577,6 +641,46 @@ h4 {
 	text-align: center;
 	.button {
 		margin-inline: auto;
+	}
+}
+.works {
+	display: grid;
+	gap: 6px;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	margin: 0 0 6px;
+	padding: 0;
+	list-style: none;
+	li {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+		padding: 8px 10px;
+		border: 1px solid #e0b27a;
+		border-radius: 4px;
+		background: #f9ddb0;
+		font-size: 12px;
+	}
+	p {
+		margin: 0;
+	}
+	strong {
+		display: block;
+		font-size: 14px;
+	}
+	.finished {
+		width: 100%;
+		color: #2f7d1a;
+		&:not(:last-child) {
+			padding-bottom: 6px;
+			border-bottom: 1px solid #e0b27a;
+		}
+	}
+	.small {
+		margin-top: auto;
+	}
+	.ready {
+		font-weight: bold;
 	}
 }
 .guards,

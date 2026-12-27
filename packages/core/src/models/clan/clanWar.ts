@@ -1,5 +1,6 @@
 import { PlaceEnum } from '../enums/PlaceEnum.js';
 import { Ingredient, ingredientList } from '../ingredients/ingredientList.js';
+import { CLAN_CASTLE_WALLS_LIFE, clanCastleRepairs } from './clanCastleWorks.js';
 
 /**
  * The clan war: one single event. Clans besiege each other's castles, and what they win is mana.
@@ -63,6 +64,13 @@ export function clanWarPhase(season: ClanWarSeasonDates, now: Date): ClanWarPhas
 // --- Castle -----------------------------------------------------------------------------------------
 
 export const CLAN_CASTLE_LIFE = 300;
+/** A castle just built, and what is left of one that falls: no works, neither finished nor under way. */
+export const BARE_CLAN_CASTLE = {
+	maxLife: CLAN_CASTLE_LIFE,
+	works: [] as string[],
+	work: null,
+	workReadyAt: null
+};
 /** A fallen castle rises again on its own, somewhere else, and is then left in peace for a while. */
 export const CLAN_CASTLE_REBUILD_MS = 10 * HOUR;
 export const CLAN_CASTLE_PROTECTION_MS = 24 * HOUR;
@@ -112,11 +120,16 @@ export interface ClanCastleState {
 	/** Set while the castle lies in ruins: when it will stand again. */
 	rebuildAt: Date | null;
 	protectedUntil: Date | null;
+	/** Finished works, and the one under way with the moment it will be ready. */
+	works: string[];
+	work: string | null;
+	workReadyAt: Date | null;
 }
 
 /**
  * What a castle has become at `now`: the mana it made while standing, what the King put away each
- * midnight before the final assault, and its rebuilding, somewhere else, once its time has come.
+ * midnight before the final assault, its works and repairs, and its rebuilding, somewhere else, once its
+ * time has come.
  */
 export function settleClanCastle<T extends ClanCastleState>(
 	castle: T,
@@ -130,15 +143,30 @@ export function settleClanCastle<T extends ClanCastleState>(
 	while (time < end) {
 		const midnight = nextMidnight(time);
 		const rebuilt = state.rebuildAt ? Math.max(time, state.rebuildAt.getTime()) : Infinity;
-		const next = Math.min(end, midnight, rebuilt);
-		let { castleMana, savedMana } = state;
-		if (!state.rebuildAt) castleMana += clanCastleManaMade(new Date(time), new Date(next));
+		const ready = state.workReadyAt ? Math.max(time, state.workReadyAt.getTime()) : Infinity;
+		const next = Math.min(end, midnight, rebuilt, ready);
+		let { castleMana, savedMana, life } = state;
+		if (!state.rebuildAt) {
+			castleMana += clanCastleManaMade(new Date(time), new Date(next));
+			life = Math.min(state.maxLife, life + clanCastleRepairs(state.works, time, next));
+		}
 		if (next === midnight && midnight < season.finalAt.getTime()) {
 			const collected = castleMana * CLAN_WAR_KING_SHARE;
 			castleMana -= collected;
 			savedMana += collected;
 		}
-		state = { ...state, castleMana, savedMana, settledAt: new Date(next) };
+		state = { ...state, castleMana, savedMana, life, settledAt: new Date(next) };
+		if (next === ready && state.work) {
+			const added = state.work === 'walls' ? CLAN_CASTLE_WALLS_LIFE : 0;
+			state = {
+				...state,
+				life: state.life + added,
+				maxLife: state.maxLife + added,
+				works: [...state.works, state.work],
+				work: null,
+				workReadyAt: null
+			};
+		}
 		if (next === rebuilt) {
 			state = {
 				...state,

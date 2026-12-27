@@ -4196,6 +4196,10 @@ model ClanWarCastle {
   protectedUntil DateTime? @db.Timestamptz(3)
   // Last day the clan turned the recipe's ingredients into mana.
   recipeDay      Int?
+  // Finished works, one entry for each level, and the one under way.
+  works          String[]  @default([])
+  work           String?   @db.VarChar(16)
+  workReadyAt    DateTime? @db.Timestamptz(3)
   finalRank      Int?
   createdAt      DateTime  @default(now()) @db.Timestamptz(3)
 

@@ -1,3 +1,4 @@
+import type { ClanCastleWork } from './clanCastleWorks.js';
 import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarPhase } from './clanWar.js';
 
 /** The war tab of a clan's page, as sent by the server. Dates are ISO strings. */
@@ -82,6 +83,15 @@ export interface ClanWarSummary {
 	};
 }
 
+export interface ClanCastleWorkView {
+	work: ClanCastleWork;
+	level: number;
+	/** The next level, unless the line is complete. */
+	next: { cost: ClanWarCost; ms: number } | null;
+	/** When that next level will be ready, once it is under way. */
+	readyAt: string | null;
+}
+
 export type ClanWarGuardBlock = 'dead' | 'busy' | 'elsewhere';
 
 export interface ClanWarDinozView {
@@ -98,6 +108,8 @@ export interface ClanWarMemberView {
 	canManage: boolean;
 	castleCost: ClanWarCost;
 	recipe: { cost: ClanWarCost; mana: number; done: boolean };
+	/** Works of the castle, one row for each line. */
+	works: ClanCastleWorkView[];
 	/** Ingredients the clan holds, by id. */
 	treasure: Record<number, number>;
 	/** In the order they come out to defend. */

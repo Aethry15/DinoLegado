@@ -1,4 +1,12 @@
 import {
+	CLAN_CASTLE_WORKS,
+	clanCastleArmor,
+	clanCastleSwampDelay,
+	clanCastleWorkLevel,
+	nextClanCastleWork
+} from '@dinorpg/core/models/clan/clanCastleWorks.js';
+import {
+	BARE_CLAN_CASTLE,
 	CLAN_CASTLE_LIFE,
 	CLAN_CASTLE_REBUILD_MS,
 	CLAN_WAR_ACTIVE_MS,
@@ -49,6 +57,7 @@ import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
@@ -66,6 +75,7 @@ import { CLAN_WAR_RULES } from '../../utils/fight/fight.mapper.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import { clanIdParamSchema } from '../Schema/clan.schema.js';
 import {
+	clanCastleWorkSchema,
 	clanWarAttackSchema,
 	clanWarDinozSchema,
 	clanWarGuardOrderSchema,
@@ -86,6 +96,8 @@ interface LockedSeason {
 
 const TRANSACTION = { maxWait: 5_000, timeout: 30_000 };
 const RECENT_WARS = 10;
+/** The monster each level of the cage keeps: it comes out to defend along with the guards. */
+const CAGE_MONSTERS = [Monster.GOUPIGNON, Monster.FLAM, Monster.KORGON];
 const UNAVAILABLE_STATES: DinozState[] = [
 	DinozState.frozen,
 	DinozState.sacrificed,
@@ -127,6 +139,10 @@ const saveCastle = (tx: Tx, castle: ClanWarCastle) =>
 		data: {
 			placeId: castle.placeId,
 			life: castle.life,
+			maxLife: castle.maxLife,
+			works: castle.works,
+			work: castle.work,
+			workReadyAt: castle.workReadyAt,
 			castleMana: castle.castleMana,
 			savedMana: castle.savedMana,
 			settledAt: castle.settledAt,
@@ -297,12 +313,32 @@ export async function buildClanCastle(req: FastifyRequest, reply: FastifyReply) 
 				seasonId: season.row.id,
 				clanId,
 				placeId: pickClanCastlePlace(Math.random),
+				...BARE_CLAN_CASTLE,
 				life: CLAN_CASTLE_LIFE,
-				maxLife: CLAN_CASTLE_LIFE,
 				castleMana: CLAN_WAR_START_MANA,
 				settledAt: now
 			}
 		});
+		return buildView(tx, season.row, clanId, req.user.id, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+/** The next level of a line of works, paid from the treasure. One at a time. */
+export async function startClanCastleWork(req: FastifyRequest, reply: FastifyReply) {
+	const clanId = await requireManager(req.user.id);
+	const { work } = clanCastleWorkSchema.parse(req.body);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		if (season.phase === 'scheduled' || season.phase === 'finished') throw new ExpectedError('clanWar.closed');
+		const castle = await requireCastle(tx, season, clanId);
+		if (castle.rebuildAt) throw new ExpectedError('clanWar.inRuins');
+		if (castle.work) throw new ExpectedError('clanWar.workUnderWay');
+		const next = nextClanCastleWork(castle.works, work);
+		if (!next) throw new ExpectedError('clanWar.workComplete');
+		await pay(tx, clanId, next.cost);
+		await saveCastle(tx, { ...castle, work, workReadyAt: new Date(now.getTime() + next.ms) });
 		return buildView(tx, season.row, clanId, req.user.id, now);
 	}, TRANSACTION);
 	return reply.send(view);
@@ -543,6 +579,9 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 		const chosen = pickClanWarDefenders(ready, group.length).map(guard => guard.dinozId);
 		const garrison = await tx.dinoz.findMany({ where: { id: { in: chosen } }, include: FIGHTER });
 		const defenders = chosen.flatMap(id => garrison.filter(dinoz => dinoz.id === id));
+		const [armor, swamp, builder, cage] = (['armor', 'swamp', 'builder', 'cage'] as const).map(work =>
+			clanCastleWorkLevel(rival.works, work)
+		);
 
 		const fight = calculateFightBetweenPlayers(
 			CLAN_WAR_RULES,
@@ -550,7 +589,12 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			leader.user.cooker,
 			defenders,
 			defenders[0]?.user.cooker ?? false,
-			rival.placeId
+			rival.placeId,
+			undefined,
+			undefined,
+			CAGE_MONSTERS.slice(0, cage)
+				.slice(-1)
+				.map(monster => monsterList[monster])
 		);
 		const won = fight.outcome === FightOutcome.AttackerWin;
 		const survived = (id: number) => {
@@ -570,7 +614,7 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 		const wall: FightStep[] = [];
 		for (const fid of strikes) {
 			if (life <= 0) break;
-			const damage = Math.min(CLAN_WAR_WALL_DAMAGE, life);
+			const damage = Math.min(CLAN_WAR_WALL_DAMAGE - clanCastleArmor(armor), life);
 			life -= damage;
 			wall.push({ action: 'attackCastle', fid, damage });
 		}
@@ -579,7 +623,15 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 		const opening = fight.steps.findIndex(step => step.action === 'prepare');
 		const steps: FightStep[] = [
 			...fight.steps.slice(0, opening),
-			{ action: 'castle', life: rival.life, maxLife: rival.maxLife },
+			{
+				action: 'castle',
+				life: rival.life,
+				maxLife: rival.maxLife,
+				armor,
+				ground: swamp,
+				repair: builder,
+				cage: cage > 0
+			},
 			...fight.steps.slice(opening),
 			...wall
 		];
@@ -595,7 +647,7 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 				const fallen = !survived(dinoz.id);
 				const data = {
 					assaults: held.assaults - (attacking ? 1 : 0),
-					assaultsSince: held.since,
+					assaultsSince: new Date(held.since.getTime() + (attacking ? clanCastleSwampDelay(swamp) : 0)),
 					fallen,
 					recoversAt: fallen && !attacking ? new Date(now.getTime() + CLAN_WAR_GUARD_RECOVERY_MS) : null
 				};
@@ -638,7 +690,9 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			...rival,
 			life,
 			castleMana: rival.castleMana - loot.lost,
-			...(fell ? { rebuildAt: new Date(now.getTime() + CLAN_CASTLE_REBUILD_MS), protectedUntil: null } : {})
+			...(fell
+				? { ...BARE_CLAN_CASTLE, rebuildAt: new Date(now.getTime() + CLAN_CASTLE_REBUILD_MS), protectedUntil: null }
+				: {})
 		});
 
 		const archive = await tx.fightArchive.create({
@@ -989,6 +1043,14 @@ async function memberView(
 		canManage,
 		castleCost: clanCastleCost(active),
 		recipe: { cost: clanWarRecipe(day, active), mana: CLAN_WAR_RECIPE_MANA, done: castle?.recipeDay === day },
+		works: castle
+			? CLAN_CASTLE_WORKS.map(work => ({
+					work,
+					level: clanCastleWorkLevel(castle.works, work),
+					next: nextClanCastleWork(castle.works, work),
+					readyAt: castle.work === work ? (castle.workReadyAt?.toISOString() ?? null) : null
+				}))
+			: [],
 		treasure: Object.fromEntries(treasure.map(row => [row.ingredientId, row.quantity])),
 		guards: guards.map(({ dinoz }) => ({
 			dinozId: dinoz.id,

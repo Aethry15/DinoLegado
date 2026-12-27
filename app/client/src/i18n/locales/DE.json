@@ -45,6 +45,42 @@
 		"rebuild": "In Trümmern: steht wieder in {time}",
 		"protected": "Geschützt für {time}",
 		"inRuins": "In Trümmern",
+		"works": {
+			"title": "Ausbau der Burg",
+			"note": "Es wird immer nur ein Ausbau mit den Zutaten des Schatzes errichtet; fällt die Burg, sind alle verloren.",
+			"start": "Bauen ({time})",
+			"ready": "Fertig in {time}",
+			"armor": {
+				"1": "Holzplatten",
+				"2": "Kupferplatten",
+				"3": "Stahlplatten",
+				"effect": "Jeder Schlag nimmt der Mauer {life} LP weniger."
+			},
+			"swamp": {
+				"1": "Wasserpfütze",
+				"2": "Schlamm",
+				"3": "Klebriger Sumpf",
+				"effect": "Wer die Burg angreift, wartet {time} länger auf seinen nächsten Angriff."
+			},
+			"walls": {
+				"1": "Befestigungsanlage",
+				"2": "Verstärkung",
+				"3": "Flickwerk",
+				"effect": "Die Mauer hat {life} LP mehr."
+			},
+			"builder": {
+				"1": "Lehrling",
+				"2": "Geselle",
+				"3": "Meister",
+				"effect": "Repariert alle {hours} Std. 1 LP."
+			},
+			"cage": {
+				"1": "Gupignonkäfig",
+				"2": "Flammenkäfig",
+				"3": "Korgonenkäfig",
+				"effect": "Ein Monster hilft den Verteidigern."
+			}
+		},
 		"guards": "Verteidiger ({count})",
 		"moveUp": "{name} früher einsetzen",
 		"withdraw": "Abziehen",
@@ -1441,6 +1477,8 @@
 			"alreadyBuilt": "Dein Clan hat bereits eine Burg.",
 			"inRuins": "Die Burg liegt in Trümmern.",
 			"recipeDone": "Das heutige Rezept ist schon erledigt.",
+			"workUnderWay": "Es wird bereits ein Ausbau errichtet.",
+			"workComplete": "Dieser Ausbau ist bereits vollständig.",
 			"notEnoughIngredients": "Dem Clanschatz fehlen Zutaten.",
 			"noRight": "Du darfst den Krieg deines Clans nicht führen.",
 			"lateJoin": "Du bist dem Clan erst nach Kriegsbeginn beigetreten: Beim nächsten Mal kannst du kämpfen.",

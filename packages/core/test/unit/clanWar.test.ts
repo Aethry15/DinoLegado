@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	BARE_CLAN_CASTLE,
 	CLAN_CASTLE_PLACES,
 	CLAN_WAR_MAX_ASSAULTS,
 	clanCastleCost,
@@ -75,9 +76,9 @@ describe('castle', () => {
 describe('the castle as time goes by', () => {
 	const season = clanWarSeasonDates(at('2027-03-01T20:00:00Z'));
 	const castle = (changes: Partial<ClanCastleState> = {}): ClanCastleState => ({
+		...BARE_CLAN_CASTLE,
 		placeId: CLAN_CASTLE_PLACES[0],
 		life: 300,
-		maxLife: 300,
 		castleMana: 100,
 		savedMana: 0,
 		settledAt: at('2027-03-04T20:00:00Z'),

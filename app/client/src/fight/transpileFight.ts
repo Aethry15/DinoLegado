@@ -569,10 +569,11 @@ export function transpileFight(
 					castle: {
 						life: step.life,
 						maxLife: step.maxLife,
-						enclos: false,
-						ground: 0,
-						armor: 0,
-						repair: 0,
+						enclos: step.cage ?? false,
+						ground: step.ground ?? 0,
+						// The player's drawings run in another order: 3 is wood, 1 copper and 2 steel.
+						armor: step.armor ? ((step.armor + 1) % 3) + 1 : 0,
+						repair: step.repair ?? 0,
 						color: 0,
 						invisible: false
 					}

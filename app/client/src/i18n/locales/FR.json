@@ -45,6 +45,42 @@
 		"rebuild": "En ruines : relevé dans {time}",
 		"protected": "Protégé pendant {time}",
 		"inRuins": "En ruines",
+		"works": {
+			"title": "Améliorations du château",
+			"note": "Elles se construisent une par une avec les ingrédients du trésor, et sont perdues si le château tombe.",
+			"start": "Construire ({time})",
+			"ready": "Prête dans {time}",
+			"armor": {
+				"1": "Plaques de Bois",
+				"2": "Plaques de Cuivre",
+				"3": "Plaques d'Acier",
+				"effect": "Chaque coup retire {life} PV de moins à la muraille."
+			},
+			"swamp": {
+				"1": "Flaque d'eau",
+				"2": "Boue",
+				"3": "Marais Collant",
+				"effect": "Ceux qui attaquent le château attendent {time} de plus leur prochain assaut."
+			},
+			"walls": {
+				"1": "Fortification",
+				"2": "Renforcement",
+				"3": "Rafistolage",
+				"effect": "La muraille a {life} PV de plus."
+			},
+			"builder": {
+				"1": "Apprenti Réparateur",
+				"2": "Réparateur Novice",
+				"3": "Réparateur Expérimenté",
+				"effect": "Répare 1 PV toutes les {hours} h."
+			},
+			"cage": {
+				"1": "Cage à Goupignon",
+				"2": "Cage à Flammèche",
+				"3": "Cage à Korgon",
+				"effect": "Un monstre aide les défenseurs."
+			}
+		},
 		"guards": "Défenseurs ({count})",
 		"moveUp": "Faire sortir {name} plus tôt",
 		"withdraw": "Retirer",
@@ -1493,6 +1529,8 @@
 			"alreadyBuilt": "Ton clan a déjà un château.",
 			"inRuins": "Le château est en ruines.",
 			"recipeDone": "La recette du jour est déjà faite.",
+			"workUnderWay": "Une amélioration est déjà en construction.",
+			"workComplete": "Cette amélioration est déjà complète.",
 			"notEnoughIngredients": "Il manque des ingrédients dans le trésor du clan.",
 			"noRight": "Tu n'as pas le droit de diriger la guerre de ton clan.",
 			"lateJoin": "Tu as rejoint le clan une fois la guerre commencée : tu pourras combattre dans la prochaine.",

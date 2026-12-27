@@ -45,6 +45,42 @@
 		"rebuild": "In ruins: rises again in {time}",
 		"protected": "Protected for {time}",
 		"inRuins": "In ruins",
+		"works": {
+			"title": "Castle improvements",
+			"note": "They are built one at a time with the treasure's ingredients, and lost if the castle falls.",
+			"start": "Build ({time})",
+			"ready": "Ready in {time}",
+			"armor": {
+				"1": "Wood Plating",
+				"2": "Steel Plating",
+				"3": "Hardened Steel Plating",
+				"effect": "Each strike takes {life} HP less off the wall."
+			},
+			"swamp": {
+				"1": "Waterlogged",
+				"2": "Mud",
+				"3": "Sticky Swamp",
+				"effect": "Those who attack the castle wait {time} longer for their next assault."
+			},
+			"walls": {
+				"1": "Patching Up",
+				"2": "Strengthening",
+				"3": "Fortification",
+				"effect": "The wall has {life} more HP."
+			},
+			"builder": {
+				"1": "Apprentice Builder",
+				"2": "Experienced Builder",
+				"3": "Master Builder",
+				"effect": "Repairs 1 HP every {hours} h."
+			},
+			"cage": {
+				"1": "Smashroom Cage",
+				"2": "Flamelet Cage",
+				"3": "Korgon Cage",
+				"effect": "A monster helps the defenders."
+			}
+		},
 		"guards": "Defenders ({count})",
 		"moveUp": "Send {name} out earlier",
 		"withdraw": "Withdraw",
@@ -1478,6 +1514,8 @@
 			"alreadyBuilt": "Your clan already has a castle.",
 			"inRuins": "The castle is in ruins.",
 			"recipeDone": "Today's recipe is already done.",
+			"workUnderWay": "An improvement is already being built.",
+			"workComplete": "That improvement is already complete.",
 			"notEnoughIngredients": "The clan's treasure is short of ingredients.",
 			"noRight": "You are not allowed to lead your clan's war.",
 			"lateJoin": "You joined the clan after the war had started: you can fight in the next one.",
