@@ -28,8 +28,19 @@
 	</div>
 	<div class="dinozList" v-if="filteredDinozList.length > 0">
 		<Tippy class="dinoz" tag="div" v-for="dinoz in filteredDinozList" :key="dinoz.id" theme="small" interactive>
-			<Suspense>
-				<DinozAnimation :display="dinoz.display" :life="dinoz.life / dinoz.maxLife" flip :isFrozen="dinoz.isFrozen" />
+			<ClinicSphere
+				v-if="surgeries.has(dinoz.id)"
+				:ready-at="surgeries.get(dinoz.id)!"
+				refresh-account
+				@refresh="refreshClinic"
+			/>
+			<Suspense v-else>
+				<DinozAnimation
+					:display="(isOwner && menu.getDinoz(dinoz.id)?.display) || dinoz.display"
+					:life="dinoz.life / dinoz.maxLife"
+					flip
+					:isFrozen="dinoz.isFrozen"
+				/>
 				<template #fallback><Loading /></template>
 			</Suspense>
 			<RouterLink class="name" :to="`/dinoz/${dinoz.id}`" v-if="isOwner">
@@ -75,6 +86,8 @@
 import { defineAsyncComponent, defineComponent, type PropType } from 'vue';
 
 import { raceList } from '../../constants/race.js';
+import ClinicSphere from '../dinoz/ClinicSphere.vue';
+import { dinozStore } from '../../store/dinozStore.js';
 import { statusList } from '../../constants/status.js';
 import { dinozPlacement } from '../../constants/dinozPlacement.js';
 
@@ -112,6 +125,7 @@ export default defineComponent({
 	name: 'MyDinoz',
 	components: {
 		DZSelect,
+		ClinicSphere,
 		DinozAnimation: defineAsyncComponent(() => import('../dinoz/DinozAnimation.vue')),
 		ReportModal
 	},
@@ -125,6 +139,7 @@ export default defineComponent({
 	data() {
 		return {
 			raceList: raceList,
+			menu: dinozStore(),
 			statusList: statusList,
 			position: dinozPlacement,
 			sortedDinozList: [] as DinozPublicFiche[],
@@ -136,6 +151,15 @@ export default defineComponent({
 		};
 	},
 	computed: {
+		surgeries(): Map<number, string> {
+			const pending = new Map<number, string>();
+			if (this.isOwner) {
+				for (const dino of this.menu.getDinozList) {
+					if (dino.clinic?.kind === 'surgery') pending.set(dino.id, dino.clinic.readyAt);
+				}
+			}
+			return pending;
+		},
 		raceOptions(): SelectOption<number>[] {
 			return [
 				{
@@ -196,6 +220,13 @@ export default defineComponent({
 		}
 	},
 	methods: {
+		async refreshClinic() {
+			try {
+				await this.menu.refreshDinozMenu(undefined, { force: true });
+			} catch (error) {
+				console.error('[clinic] Cannot refresh surgery status', error);
+			}
+		},
 		openReportModal(dinoz: DinozPublicFiche) {
 			this.reportedDinoz = dinoz;
 			this.showReportModal = true;

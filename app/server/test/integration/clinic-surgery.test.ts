@@ -141,6 +141,15 @@ describe('Anna Tomie — cosmetic surgery', () => {
 		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id));
 		const surgery = await prisma.dinozSurgery.findUniqueOrThrow({ where: { dinozId: first.id } });
 		await prisma.$transaction(tx => finishClinicSurgeryIfReady(tx, user.id, first.id, surgery.readyAt));
+		const recovery = await selectDialogLink({
+			userId: user.id,
+			dinozId: first.id,
+			dialogId: 'clinic_anna_services',
+			phaseId: 'begin',
+			linkId: 'ope'
+		});
+		expect(recovery.text).toBe('npc.clinic.dialog.services.surgeryRecovery');
+		expect(recovery.links).toEqual([]);
 		await expect(prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id))).rejects.toThrow();
 		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, second.id));
 		const afterMonth = new Date(surgery.startedAt.getTime() + CLINIC_SURGERY_COOLDOWN_MS + 1);
