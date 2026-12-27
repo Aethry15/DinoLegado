@@ -22,7 +22,7 @@
 		"hideDetails": "Details ausblenden",
 		"level": "Stufe {level}",
 		"attacks": "Angriffe und Fähigkeiten",
-		"description": "Du erhältst den Dino sofort nach der Bestätigung. Die sechs Angebote wechseln täglich um 00:00 UTC.",
+		"description": "Alle sechs Angebote wechseln nach jedem Kauf, beim ersten Opfern jedes Dinos und täglich um 00:00 UTC.",
 		"tickets": "{count} Dämonentickets",
 		"invoke": "Beschwören",
 		"invoked": "Beschworen",
