@@ -17,9 +17,9 @@
 					{{ $t('demonShop.sacrificedTab') }}
 				</DZButton>
 			</nav>
-			<p v-else-if="cemeteryDino">
-				<RouterLink :to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }">
-					{{ $t('demonShop.offersTab') }}
+			<p v-else-if="cemeteryDino" class="return-offers">
+				<RouterLink class="button button--small" :to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }">
+					<span class="content">{{ $t('demonShop.offersTab') }}</span>
 				</RouterLink>
 			</p>
 			<p v-if="error" role="alert">{{ $t(error) }}</p>
@@ -310,6 +310,13 @@ watch(
 <style scoped>
 .demon-shop {
 	margin-top: 16px;
+}
+.return-offers {
+	margin: 8px 0;
+}
+.return-offers .button {
+	color: #ffeb7a;
+	text-decoration: none;
 }
 .demon-shop-page :deep(.section) {
 	background-size: 100% 20px;
