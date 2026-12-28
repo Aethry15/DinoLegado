@@ -209,8 +209,27 @@ async function rotateOffers(
 	}));
 	await generateOffers(tx, userId, day, slots, profiles);
 }
+// These profiles are seeded outside the general pool. Only the account trophy grants access.
+const beliusRaces = [RaceEnum.MOUEFFE_DEMON, RaceEnum.PLANAILLE_DEMON, RaceEnum.KABUKI_DEMON];
+
+async function availableProfiles(tx: Prisma.TransactionClient, userId: string) {
+	const trophy = await tx.userRewards.findUnique({
+		where: { rewardId_userId: { rewardId: Reward.BELIUS, userId } },
+		select: { rewardId: true }
+	});
+	return tx.demonShopProfile.findMany({
+		where: {
+			OR: [
+				{ enabled: true, raceId: { notIn: beliusRaces } },
+				{ raceId: { in: trophy ? beliusRaces : [] } }
+			]
+		},
+		orderBy: { raceId: 'asc' }
+	});
+}
+
 async function refreshAfterTrade(tx: Prisma.TransactionClient, userId: string, day: Date) {
-	const profiles = await tx.demonShopProfile.findMany({ where: { enabled: true }, orderBy: { raceId: 'asc' } });
+	const profiles = await availableProfiles(tx, userId);
 	const offers = await currentOffers(tx, userId, day);
 	await rotateOffers(tx, userId, day, profiles, offers);
 }
@@ -218,13 +237,13 @@ async function refreshAfterTrade(tx: Prisma.TransactionClient, userId: string, d
 export async function getDemonShop(userId: string, dinozId: number): Promise<DemonShopInventory> {
 	return withUserGameplayTransaction(userId, async tx => {
 		await assertAccess(tx, userId, dinozId);
-		const profiles = await tx.demonShopProfile.findMany({ where: { enabled: true }, orderBy: { raceId: 'asc' } });
+		const profiles = await availableProfiles(tx, userId);
 		const profilesByRaceId = new Map(profiles.map(profile => [profile.raceId, profile]));
 		if (profiles.length === 0) throw new ExpectedError('demonShop.unavailable', { statusCode: 403 });
 		const { label, date } = await currentUtcDay(tx);
 		let offers = await currentOffers(tx, userId, date);
 		// Also refresh a pre-upgrade shop with a purchased slot, once.
-		if (!offers.length || offers.some(offer => offer.invokedDinozId !== null)) {
+		if (!offers.length || offers.some(offer => offer.invokedDinozId !== null || !profilesByRaceId.has(offer.raceId))) {
 			await rotateOffers(tx, userId, date, profiles, offers);
 			offers = await currentOffers(tx, userId, date);
 		}
@@ -399,9 +418,7 @@ export async function invokeDemon(userId: string, dinozId: number, offerId: numb
 		if (offer.day.getTime() !== date.getTime() || latest?.id !== offer.id) {
 			throw new ExpectedError('demonShop.offerExpired', { statusCode: 409 });
 		}
-		const definition = await tx.demonShopProfile.findUnique({
-			where: { raceId: offer.raceId, enabled: true }
-		});
+		const definition = (await availableProfiles(tx, userId)).find(profile => profile.raceId === offer.raceId);
 		if (!definition) throw new ExpectedError('demonShop.offerExpired', { statusCode: 404 });
 		await assertDinozShopCapacity(tx, userId);
 		await spendTickets(tx, userId, offer.price);
