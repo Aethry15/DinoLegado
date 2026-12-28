@@ -589,15 +589,16 @@
 		"market": "DinoLegado [ Marché des Éleveurs ]",
 		"skillTrees": "DinoLegado [ Arbres de Compétences ]",
 		"bank": "DinoLegado [ Banque de Dinoland ]",
-		"admin": "DinoLegado [ Admin Dashboard ]",
-		"moderation": "DinoLegado [ Moderation ]",
+		"admin": "DinoLegado [ Administration ]",
+		"moderation": "DinoLegado [ Modération ]",
 		"clan": "DinoLegado [ Clan : {clan} ]",
 		"createClan": "DinoLegado [ Créer un Clan ]",
 		"clansList": "DinoLegado [ Clans ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
-		"mine": "DinoLegado [ Mine ]"
+		"mine": "DinoLegado [ Mine ]",
+		"itinerant": "DinoLegado [ Marchand ambulant ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1101,7 +1102,8 @@
 				"excerpt": "Les monstres sombres ont été repoussés ! Découvrez les trois meilleurs chasseurs de cette édition.",
 				"content": "La Chasse aux Monstres est officiellement terminée !\n\nGrâce aux efforts des maîtres Dinoz, l'invasion des monstres sombres a été repoussée. Les récompenses finales du classement ont été distribuées aux joueurs concernés.\n\n### Top 3 des chasseurs\n\n**Position — Maître — Points — Objets**\n\n{topPlayers}\n\nFélicitations à tous les participants et merci d'avoir défendu Dinoland !\n\n[Consulter le classement complet]({rankingUrl})"
 			}
-		}
+		},
+		"noTranslation": "Traduction indisponible."
 	},
 	"newsPage": {
 		"qaWelcome": {
@@ -1260,7 +1262,8 @@
 			"subscription": "Impossible de modifier le suivi de ce sujet.",
 			"restoreMessage": "Impossible de restaurer ce message.",
 			"deleteTopic": "Impossible de supprimer le sujet.",
-			"moderateMessage": "Impossible de modérer ce message."
+			"moderateMessage": "Impossible de modérer ce message.",
+			"deleteMessage": "Impossible de supprimer le message."
 		}
 	},
 	"button": {
@@ -1753,7 +1756,10 @@
 				"quest": "Ton compte n'a pas terminé la quête de cette zone.",
 				"skill": "Ton Dinoz n'a aucune compétence pour récolter dans cette zone."
 			}
-		}
+		},
+		"noShop": "La boutique est indisponible.",
+		"error": "Une erreur est survenue.",
+		"maxParticipantInThread": "Cette conversation a atteint le nombre maximal de participants."
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",
@@ -2325,7 +2331,7 @@
 			"Immaterial": "Intangible",
 			"Flight": "Envol",
 			"Capture": "Capture",
-			"Venerable": "",
+			"Venerable": "Attaque du Vénérable",
 			"Renforts": "Renforts",
 			"Resistance": "Résistance",
 			"ElementalDisciple": "Disciple élémentaire",
@@ -2347,7 +2353,7 @@
 			"Tornado": "Tornade",
 			"Untouchable": "Intangibilité",
 			"HealGroup": "Soin de groupe",
-			"Grizou": "",
+			"Grizou": "Coup de grisou",
 			"AllForOne": "Tous ensemble",
 			"DemyomAttack": "Attaque Psionique",
 			"DemyomHeal": "",
@@ -3940,11 +3946,11 @@
 			"chpx2b": "Ce hot-dog issus de la plus pure tradition de street-food chinoise vous est offert pour avoir participé aux phases finales de la ligue Pro du 16ème Championnat des clans.",
 			"chpx3a": "Cet incroyable trophée vous est offert pour avoir remporté la finale de la ligue Starter du 16ème Championnat des clans. Le croquer vous donne du baume au cœur !",
 			"chpx3b": "Cette incroyable trophée vous a été offert pour avoir participé aux phases finales de la ligue Starter du 16ème Championnat des clans. Une carotte qui donne la patate !",
-			"cinec1": "This magnificent trophy was awarded to the first winner of the Grand Prize at the first Cinema Paradino Film Festival.",
-			"cinec2": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Outstanding Contribution Award.",
-			"cinec3": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Parody Award.",
-			"cinec4": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Adaptation Award.",
-			"hallow": "This magnificent trophy was awarded to the winner of the Halloween's parade!",
+			"cinec1": "Ce magnifique trophée récompense le premier lauréat du Grand Prix du festival Cinéma Paradino.",
+			"cinec2": "Ce magnifique trophée récompense une contribution exceptionnelle au festival Cinéma Paradino.",
+			"cinec3": "Ce magnifique trophée récompense la meilleure parodie du festival Cinéma Paradino.",
+			"cinec4": "Ce magnifique trophée récompense la meilleure adaptation du festival Cinéma Paradino.",
+			"hallow": "Ce magnifique trophée récompense le vainqueur du défilé d’Halloween !",
 			"tid1": "Félicitation pour avoir gagné le Tournoi Inter-Dojo ! La Médaille Zen récompense le meilleur Dojo existant à Dinoland, aucun maître Dinoz ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
 			"tid2": "Félicitation pour avoir gagné le Tournoi des Dinoz ! La figurine de maître Zenit en or massif est l'équivalent de l'Oscar du plus vaillant maîtres Dinoz de tous Dinoland, aucun maître ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
 			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres Dinoz vanteront les mérites de votre prose à travers le monde !",
@@ -4105,7 +4111,8 @@
 			"sneak": "S'infiltrer",
 			"stop_union": "Quitter la formation",
 			"enter_door": "Franchir la porte",
-			"mine": "Mine"
+			"mine": "Mine",
+			"mission": "Mission"
 		}
 	},
 	"fight": {
@@ -4575,7 +4582,7 @@
 				"services": {
 					"liste": "Vous avez encore du temps ? J’ai quelques missions utiles au fonctionnement de la clinique !",
 					"quit": "Vous prenez la fuite avant qu’Anna ne vous confie davantage de travail.",
-					"go": "",
+					"go": "Continuer",
 					"begin": "Bonjour Maître Dinoz, je peux soigner complètement un de vos Dinoz. Laissez-le-moi une heure. Vous ne pouvez bénéficier de ce service gratuit qu’une fois toutes les 20 heures.",
 					"soinok": "Et voilà. Revenez dans une heure, il sera comme neuf !",
 					"soinok2": "Ça va ? L’attente n’a pas été trop longue ?",
@@ -4920,7 +4927,7 @@
 				"ok": "JE NE VOUS ENTENDS PAS, LE BLEU !!!",
 				"yes3": "C'est bien, c'est bien... GARDE À VOUS ! Et ne bougez pas avant mon retour !",
 				"missionsBegin": "GARDE À VOUS ! LE BLEU, on ne traîne pas, et on écoute les instructions !",
-				"missions": "",
+				"missions": "Voir les missions",
 				"gloveBegin": "EH TIENS ! Salut LE BLEU ! Quoi de NEUF ?"
 			},
 			"monisl_antraxov_glove": {
@@ -6209,7 +6216,7 @@
 			}
 		},
 		"guideMichel": {
-			"name": "Leguide Michel",
+			"name": "Guide Michel",
 			"dialog": {
 				"begin": "Michel raconte qu'il a été embauché par le Royaume de Dinoville pour guider les jeunes Maîtres Dinoz dans leurs aventures, mais on ne sait pas trop si c'est vrai ou s'il aime juste aider les gens qui viennent le voir... En tout cas, on peut se fier à ses conseils !",
 				"pub": "Je vois que tu as envie de parcourir le monde.\nJe te conseille d'aller au port de prêche en passant par la fontaine de jouvence en partant d'ici.\nTu entendras surement des choses intéressantes sur le monde de Dinoland...",
@@ -6268,7 +6275,7 @@
 					"explo": "Oh, ça ?\nC'est juste la brêche des chutes mutantes qui a sauté...\nHa, mais au fait, c'est moi qui suis sensé surveiller cette brêche !\nMême pas le temps de boire un petit coup, c'est bien triste, je retiens mon maître, lui et son cadeau empoisonné...",
 					"fightWin": "Voilà qui est facheux, les monstres sombres ne sont pas supposés être si puissant...\nJ'espère qu'un des anciens n'a pas décidé de mettre le nez dans notre monde, ce serait gravissime...",
 					"fin": "En avant, je vais te conduire aux îles atlantéinées, tu verras comment on botte les fesses des monstres par ici !",
-					"fight": ""
+					"fight": "Combattre"
 				},
 				"choice": {
 					"poivrot": "Je veux devenir le plus puissant maître dinoz !",
@@ -6299,7 +6306,7 @@
 					"fightWin": "Bien joué, tu me rappelles ma prime jeunesse...\nEnfin, je ne suis pas encore aussi vieux que Papy joe...Tu le connais ?",
 					"papy": "C'est un ancien champion de surf sur Anguilloz et grand séducteur de ces dames, il ne conserve plus que ses lunettes en mémoire de ce glorieux passé.\nIl a fait la promesse de ne plus jamais se raser il y a 40 ans, décision forcée puisque d'après la légende, il aurait perdu le pari d'être capable de s'arracher un poil de nez sans pleurer.\nIl reste néanmoins un personnage important de Dinoville et il te sera utile de le consulter régulièrement.",
 					"papy2": "Continuons notre périple, nous sommes bientôt arrivés !",
-					"fight": ""
+					"fight": "Combattre"
 				},
 				"choice": {
 					"pop": "Par où doit-on passer ?",
@@ -6316,7 +6323,7 @@
 					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
 					"zenith": "Personnage au style vestimentaire encore plus étrange que son affreuse habitude à boire des breuvages à base de feuilles infusées..\nIl hérita de sa mère une technique martiale certes douloureuse mais *unique*, la *capilotraction* !\nIl essaie de promouvoir l'art et la rigueur de l'entrainement au combat aux maîtres Dinoz, il t'aidera à te créer ton Dojo.",
 					"zenith2": "Continuons notre chemin.",
-					"fight": ""
+					"fight": "Combattre"
 				},
 				"choice": {
 					"baston": "Mon dinoz ne frappe pas toujours avec la même force !",
@@ -6347,7 +6354,7 @@
 					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
 					"ouf": "Bon débarras !...\nIl te reste encore bien du chemin à parcourir, mais un jour, je n'en doute pas, tu seras plus fort que moi,\net à ce moment, ce seras toi qui sauvera le monde de Dinoland, en attendant, deviens plus fort !",
 					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé...",
-					"fight": ""
+					"fight": "Combattre"
 				},
 				"choice": {
 					"taurus": "Je ne peux pas bouger, sa force est trop écrasante !",
@@ -7067,7 +7074,7 @@
 			"broc_workshop": {
 				"dialog": {
 					"begin": "Broc, inventeur content pour rien à votre service, qu'est-ce que je peux faire pour vous ?",
-					"missions": "",
+					"missions": "Voir les missions",
 					"voyage": "Je suis la personne idéale pour ce genre de demande ! Voyez-vous même mon fidèle destrier \"Flying Broky 5\" qui attend patiemment son baptême de vol !",
 					"gloups": "Disons que les précédents Flying Brokys n'auront pas eu la chance de voler dans les nuages !",
 					"go": "De toute façon, c'est du satisfait ou remboursé ! Bon comme la traversée est gratuite, je rembourse rien, mais là n'est pas la question.\n\nIl me faudrait juste un moyen de lui insuffler la vie à cette pauvre bête. Il lui faudrait une énergie foudre, histoire de remplir ses batteries à fond !\n\nAprès, c'est quand vous voulez !",
@@ -7272,7 +7279,7 @@
 			"chenShop": {
 				"dialog": {
 					"begin": "Bonjour voyageur. Je crée et vends des objets utiles pour combattre les nombreux monstres que tu croiseras sur ton chemin.\n\nMa boutique vient d'ouvrir, tu peux y jeter un coup d'oeil ! Je suis sûre que tu trouveras quelque chose d'utile.",
-					"missions": ""
+					"missions": "Voir les missions"
 				},
 				"choice": {
 					"missions": "Consulter la liste des Missions"
@@ -7286,7 +7293,7 @@
 					"yes": "Eh eh (chouette, un client) ... j'en ai quelques uns tu sais ! Regarde, ils ont l'air vrais hein ! Je te les vends pour un bon prix ! Avec des taxes bien entendu... faut bien que je nourrisse mes sept enfants, tu comprends mon gars...",
 					"convert": "Pas de problème, je vois que tu as une autorisation du Roi pour ce genre de pratique. Je ne peux t'échanger que quelques bons, sinon j'aurai trop de scrupules... euh, sinon il n'y en aura pas pour tout le monde.",
 					"convert2": "Désolé mon gars, je garde mes bons pour les maîtres privilégiés.... C'est que, ..., je suis assez demandé figure toi !",
-					"view": ""
+					"view": "Regarder"
 				},
 				"choice": {
 					"listen": "S'approcher de l'homme",
@@ -10213,7 +10220,7 @@
 				"dialog": {
 					"begin": "Un squelette de dorogon pris dans la roche vous fait face.\nUn esprit l'habite encore, ses yeux vous scrutent avec la plus grande attention.",
 					"yo": "Siiiiii tu veux briser les limites de ton dinoz, il te faudra subir mooooon initiation.\n\nEs-tu prêt ?",
-					"mission": ""
+					"mission": "Voir les missions"
 				},
 				"choice": {
 					"yo": "Sage Rhubarbapapa ?",
@@ -10487,7 +10494,8 @@
 			"killAtPlace": "Vaincre à {place} : {current}/{count} {nameKey}",
 			"wait": "Attendre",
 			"validate": "Retourner voir {nameKey} pour valider la mission",
-			"dig": "Creuser à : {place}"
+			"dig": "Creuser à : {place}",
+			"killUnknown": "Monstres"
 		},
 		"validate": "Valider la mission",
 		"papy": {
@@ -12104,12 +12112,12 @@
 			"move": {
 				"name": "Découverte bucolique",
 				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parcourir les vertes contrées de notre monde, tiens-toi prêt... Essaie d'aller à l'université et parle moi là-bas !",
-				"end": "LeGuide Michel semble satisfait, il te donne une potion d'irma en cadeau, tu pourras te déplacer une fois de plus !",
+				"end": "Le Guide Michel est satisfait. Il t’offre une potion d’Irma pour te déplacer une fois de plus !",
 				"guideMichel": {
 					"text": "Bravo, tu as réussi à venir jusqu'ici, il ne te reste plus qu'à valider la mission en revenant me voir à Dinoville"
 				},
 				"madameSeyche": {
-					"name": "Leguide Michel",
+					"name": "Guide Michel",
 					"text": "Bien joué ! On peut passer à la suite."
 				}
 			},
@@ -12272,7 +12280,7 @@
 				},
 				"killFish": "Pirhanoz ou Kazkadine",
 				"killAnguil": "Anguilloz",
-				"killCobra": "Cobrasero",
+				"killCobra": "Cobraseros",
 				"rasca": {
 					"name": "Combattre les Rascaphandres"
 				}
@@ -13147,7 +13155,7 @@
 			},
 			"baobob": {
 				"title": "Suivez Bao Bob",
-				"begin": "",
+				"begin": "Suis Bao Bob.",
 				"end": "Suis Baobob vers cette nouvelle aventure, il t'apprendra sûrement beaucoup de choses...",
 				"helpers": {
 					"intro4": "C'est ici !",
@@ -13507,5 +13515,9 @@
 		"pages": "{n} page | {n} pages",
 		"home": "Accueil du guide",
 		"news": "Quoi de neuf"
+	},
+	"adminNews": {
+		"previewPollTitle": "Sondage",
+		"emptyPollOption": "Option vide"
 	}
 }

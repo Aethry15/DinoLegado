@@ -597,7 +597,8 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Foro ]",
 		"missions": "Misiones",
-		"mine": "DinoLegado [ Mina ]"
+		"mine": "DinoLegado [ Mina ]",
+		"itinerant": "DinoLegado [ Mercader ambulante ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1101,7 +1102,8 @@
 				"excerpt": "¡Los monstruos oscuros han sido repelidos! Descubre a los tres mejores cazadores de esta edición.",
 				"content": "¡La Cacería de Monstruos ha terminado oficialmente!\n\nGracias al esfuerzo de los maestros Dinos, la invasión de los monstruos oscuros ha sido repelida. Las recompensas finales de la clasificación se han repartido a los jugadores correspondientes.\n\n### Top 3 de cazadores\n\n**Posición — Maestro — Puntos — Objetos**\n\n{topPlayers}\n\n¡Felicidades a todos los participantes y gracias por defender Dinoland!\n\n[Ver la clasificación completa]({rankingUrl})"
 			}
-		}
+		},
+		"noTranslation": "Traducción no disponible."
 	},
 	"newsPage": {
 		"qaWelcome": {
@@ -1260,7 +1262,8 @@
 			"subscription": "No se pudo cambiar el seguimiento de este tema.",
 			"restoreMessage": "No se pudo restaurar este mensaje.",
 			"deleteTopic": "No se pudo borrar el tema.",
-			"moderateMessage": "No se pudo moderar este mensaje."
+			"moderateMessage": "No se pudo moderar este mensaje.",
+			"deleteMessage": "No se pudo eliminar el mensaje."
 		}
 	},
 	"button": {
@@ -1753,7 +1756,10 @@
 				"quest": "Tu cuenta no ha terminado la búsqueda de esa zona.",
 				"skill": "Tu Dino no tiene ninguna habilidad para recolectar en esa zona."
 			}
-		}
+		},
+		"noShop": "La tienda no está disponible.",
+		"error": "Se ha producido un error.",
+		"maxParticipantInThread": "Has alcanzado el límite de participantes en esta conversación."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -2325,7 +2331,7 @@
 			"Immaterial": "Intangible",
 			"Flight": "Vuelo",
 			"Capture": "Captura",
-			"Venerable": "",
+			"Venerable": "Ataque del Venerable",
 			"Renforts": "Refuerzos",
 			"Resistance": "Resistencia",
 			"ElementalDisciple": "Discípulo elemental",
@@ -2347,7 +2353,7 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Intangibilidad",
 			"HealGroup": "Curación de grupo",
-			"Grizou": "",
+			"Grizou": "Explosión de grisú",
 			"AllForOne": "Todos juntos",
 			"DemyomAttack": "Ataque Psiónico",
 			"DemyomHeal": "",
@@ -4105,7 +4111,8 @@
 			"sneak": "Infiltrarse",
 			"stop_union": "Salir de las filas",
 			"enter_door": "Atravesar la puerta",
-			"mine": "Mina"
+			"mine": "Mina",
+			"mission": "Misión"
 		}
 	},
 	"fight": {
@@ -4575,7 +4582,7 @@
 				"services": {
 					"liste": "¿Aún tienes tiempo? Tengo algunas misiones para que la clínica siga funcionando.",
 					"quit": "Te marchas antes de que Anna te encargue más trabajo.",
-					"go": "",
+					"go": "Continuar",
 					"begin": "¡Hola, Maestro Dino! Puedo curar por completo a uno de tus Dinos. Déjamelo durante una hora. Este servicio gratuito se puede utilizar una vez cada 20 horas.",
 					"soinok": "¡Ya está! Vuelve dentro de una hora y estará como nuevo.",
 					"soinok2": "¡Hola de nuevo! Espero que la espera no haya sido demasiado larga.",
@@ -4920,7 +4927,7 @@
 				"ok": "NO LE OIGO, ¡¡CADETE!!",
 				"yes3": "Bien, bien. ¡EN GUARDIA! ¡Y no te muevas hasta mi vuelta!",
 				"missionsBegin": "¡EN GUARDIA! CADETE, no te despistes, ¡escucha mis instrucciones!",
-				"missions": "",
+				"missions": "Ver misiones",
 				"gloveBegin": "¡ANDA MIRA! Hola, ¡CADETE! ¿ALGUNA NOVEDAD?"
 			},
 			"monisl_antraxov_glove": {
@@ -6268,7 +6275,7 @@
 					"explo": "¿Oh, eso?\nSolo es la brecha de las cataratas mutantes, que ha saltado...\n¡Ah, pero por cierto, se supone que soy yo quien vigila esa brecha!\nNi tiempo para un traguito, qué pena. Me acordaré de mi maestro, de él y de su regalo envenenado...",
 					"fightWin": "Esto es un fastidio: se supone que los monstruos oscuros no son tan poderosos...\nEspero que ninguno de los antiguos haya decidido meter las narices en nuestro mundo, sería gravísimo...",
 					"fin": "¡Adelante! Te llevaré a las islas atlanteínas: ¡verás cómo les pateamos el trasero a los monstruos por aquí!",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"poivrot": "¡Quiero ser el maestro dino más poderoso!",
@@ -6299,7 +6306,7 @@
 					"fightWin": "Bien hecho, me recuerdas a mi primera juventud...\nBueno, todavía no soy tan viejo como Papy José... ¿Lo conoces?",
 					"papy": "Es un antiguo campeón de surf sobre Anguilloz y un gran seductor de damas; de aquel glorioso pasado solo conserva las gafas.\nHace 40 años prometió no volver a afeitarse nunca, una decisión forzada, porque según la leyenda perdió una apuesta: arrancarse un pelo de la nariz sin llorar.\nAun así, sigue siendo un personaje importante de Dinovilla y te será útil consultarlo a menudo.",
 					"papy2": "Sigamos nuestro viaje, ¡ya casi hemos llegado!",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"pop": "¿Por dónde tenemos que pasar?",
@@ -6316,7 +6323,7 @@
 					"fightWin": "¡Jaja, menos mal que estoy aquí!\nCuando vuelvas a Dinovilla, te aconsejo que vayas a ver al Maestro Zenit.",
 					"zenith": "Un personaje con un estilo de vestir todavía más extraño que su horrible costumbre de beber brebajes de hojas en infusión...\nHeredó de su madre una técnica marcial dolorosa, sí, pero *única*: ¡la *capilotracción*!\nIntenta promover entre los maestros Dinos el arte y el rigor del entrenamiento de combate, y te ayudará a crear tu Dojo.",
 					"zenith2": "Sigamos nuestro camino.",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"baston": "¡Mi dino no siempre golpea con la misma fuerza!",
@@ -6347,7 +6354,7 @@
 					"fightWin": "Cof... Gruf...\nNo creas que te has librado del gran Taurus, el Moueffe infernal. Volveré... y entonces...\nVuestro mundo se hundirá en una pesadilla permanente.\nPor ahora me retiro...",
 					"ouf": "¡Hasta nunca!...\nTodavía te queda mucho camino por recorrer, pero algún día, no lo dudo, serás más fuerte que yo,\ny entonces serás tú quien salve el mundo de Dinoland. Mientras tanto, ¡hazte más fuerte!",
 					"move": "Te desplomas, agotado por tantos combates. Don Bao Bob te lleva hasta Dinovilla.\nTodo ha vuelto a ser como antes, como si no hubiera pasado nada...",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"taurus": "¡No puedo moverme, su fuerza es demasiado aplastante!",
@@ -7067,7 +7074,7 @@
 			"broc_workshop": {
 				"dialog": {
 					"begin": "Broc, inventor fuera de serie a tu servicio. ¿Qué puedo hacer por ti?",
-					"missions": "",
+					"missions": "Ver misiones",
 					"voyage": "¡Pues soy la persona ideal para ese tipo de misiones! Aquí puedes ver mi digno invento, \"El Flying Broky 5\", ¡que espera impacientemente su primer vuelo!",
 					"gloups": "Sí... digamos que... las versiones anteriores de los Flying Brokys no tuvieron mucha suerte en su camino hacia las nubes.",
 					"go": "De todos modos, si no estás satisfecho, ¡te devolvemos tu dinero! Bueno, como el transporte es gratis, no devuelvo nada. Pero eso no importa ahora.\n\nNecesito un modo de resucitar a esta pobre máquina. ¡Se requiere una energía rayo para cargar sus baterías!\n\nTeniendo eso, ¡cuando tú digas!",
@@ -7272,7 +7279,7 @@
 			"chenShop": {
 				"dialog": {
 					"begin": "¡Hola hola, viajero! Creo y vendo objetos muy útiles para enfrentar a los monstruos que aparecerán en tu camino.\n\nAcabo de abrir mi tienda, ¡pasa cuando quieras! Te aseguro que encontrarás cosas muy interesantes.",
-					"missions": ""
+					"missions": "Ver misiones"
 				},
 				"choice": {
 					"missions": "Consultar la lista de misiones"
@@ -7286,7 +7293,7 @@
 					"yes": "Je, je (genial, un cliente)... ¡tengo algunos! Mira, parecen verdaderos, ¿a que sí? Te los vendo por un precio muy bueno. Con los impuestos incluidos por supuesto... tengo que alimentar a mis 7 hijos, ¿sabes?",
 					"convert": "No hay problema, veo que tienes una autorización del Rey para este tipo de negocios. Pero, ehhh, solo puedo intercambiar algunos bonos, sino, tu sabes, no tendré suficiente para todos...",
 					"convert2": "Lo siento muchacho, pero estos bonos son para los Maestros con ciertos privilegios.... Porque, ..., estoy muy solicitado últimamente...",
-					"view": ""
+					"view": "Mirar"
 				},
 				"choice": {
 					"listen": "Acercarse",
@@ -10213,7 +10220,7 @@
 				"dialog": {
 					"begin": "Un esqueleto de dorogón se impone ante ti.\nHabitado aún por un espíritu, sus ojos te observan con atención.",
 					"yo": "Si quieres romper los límites de tus Dinos, deberás recibir mi iniciación.\n\n¿Estás listo?",
-					"mission": ""
+					"mission": "Ver misiones"
 				},
 				"choice": {
 					"yo": "¿Sabio Rhubarbapapa?",
@@ -10290,7 +10297,7 @@
 				"species": {
 					"ecu": "Ecurenne",
 					"groms": "Gromster",
-					"grom2": "Gromster rose",
+					"grom2": "Gromster rosa",
 					"lapouf": "Lapouf"
 				}
 			},
@@ -10487,7 +10494,8 @@
 			"killAtPlace": "Derrotar en {place}: {current}/{count} {nameKey}",
 			"wait": "Esperar",
 			"validate": "Volver a ver a {nameKey} para validar la misión",
-			"dig": "Excavar en: {place}"
+			"dig": "Excavar en: {place}",
+			"killUnknown": "Monstruos"
 		},
 		"validate": "Validar la misión",
 		"papy": {
@@ -12272,7 +12280,7 @@
 				},
 				"killFish": "Piranta o Kazkadine",
 				"killAnguil": "Anguilloz",
-				"killCobra": "Cobrasero",
+				"killCobra": "Cobraseros",
 				"rasca": {
 					"name": "Combatir contra las Rascafandras"
 				}
@@ -13147,7 +13155,7 @@
 			},
 			"baobob": {
 				"title": "Sigue a Don Bao Bob",
-				"begin": "",
+				"begin": "Sigue a Don Bao Bob.",
 				"end": "Sigue a Don Bao Bob en esta nueva aventura: seguro que te enseñará muchas cosas...",
 				"helpers": {
 					"intro4": "¡Es aquí!",
@@ -13508,5 +13516,9 @@
 		"pages": "{n} página | {n} páginas",
 		"home": "Portada de la guía",
 		"news": "Qué hay de nuevo"
+	},
+	"adminNews": {
+		"previewPollTitle": "Encuesta",
+		"emptyPollOption": "Opción sin texto"
 	}
 }

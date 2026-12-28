@@ -597,7 +597,8 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
-		"mine": "DinoLegado [ Mine ]"
+		"mine": "DinoLegado [ Mine ]",
+		"itinerant": "DinoLegado [ Travelling Merchant ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1101,7 +1102,8 @@
 				"excerpt": "The dark monsters have been driven back! Discover the three best hunters of this edition.",
 				"content": "The Monster Hunt is officially over!\n\nThanks to the efforts of the Dinoz Masters, the invasion of the dark monsters has been stopped. Final ranking rewards have been distributed to the eligible players.\n\n### Top 3 hunters\n\n**Position — Master — Points — Items**\n\n{topPlayers}\n\nCongratulations to everyone who took part and helped defend Dinoland!\n\n[View the full ranking]({rankingUrl})"
 			}
-		}
+		},
+		"noTranslation": "Translation unavailable."
 	},
 	"newsPage": {
 		"qaWelcome": {
@@ -1260,7 +1262,8 @@
 			"subscription": "Unable to update your subscription to this topic.",
 			"restoreMessage": "Unable to restore this message.",
 			"deleteTopic": "Could not delete the topic.",
-			"moderateMessage": "Unable to moderate this message."
+			"moderateMessage": "Unable to moderate this message.",
+			"deleteMessage": "Could not delete the message."
 		}
 	},
 	"button": {
@@ -1753,7 +1756,10 @@
 				"quest": "Your account has not finished the quest of that area.",
 				"skill": "Your Dinoz has no skill to gather in that area."
 			}
-		}
+		},
+		"noShop": "The shop is unavailable.",
+		"error": "Something went wrong.",
+		"maxParticipantInThread": "This conversation has reached its participant limit."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -2325,7 +2331,7 @@
 			"Immaterial": "Intangible",
 			"Flight": "Flight",
 			"Capture": "Catch",
-			"Venerable": "",
+			"Venerable": "Venerable’s Attack",
 			"Renforts": "Reinforcements",
 			"Resistance": "Resistance",
 			"ElementalDisciple": "Elemental Disciple",
@@ -2347,7 +2353,7 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Intangibility",
 			"HealGroup": "Group Heal",
-			"Grizou": "",
+			"Grizou": "Firedamp Explosion",
 			"AllForOne": "All For One",
 			"DemyomAttack": "Psychic Attack",
 			"DemyomHeal": "",
@@ -4105,7 +4111,8 @@
 			"sneak": "Infiltrate",
 			"stop_union": "Leave the formation",
 			"enter_door": "Go through the gate",
-			"mine": "Mine"
+			"mine": "Mine",
+			"mission": "Mission"
 		}
 	},
 	"fight": {
@@ -4164,7 +4171,7 @@
 			"wolf": "Wolf",
 			"gluon": "Gluon",
 			"greeng": "Green giant",
-			"coq": "Giant Chicken | Giant Chicken | Giant Chickens",
+			"coq": "Giant Chicken",
 			"piglou": "Piglounou",
 			"piglo2": "Pigloubi",
 			"piglo3": "Piglouglou",
@@ -4181,10 +4188,10 @@
 			"korgon": "Facetious Korgon",
 			"barche": "Baby Archelion",
 			"flam": "Flamelet",
-			"cobra": "Cobraziero | Cobraziero | Cobrazieros",
+			"cobra": "Cobraziero",
 			"goblin": "Goblin",
-			"bat": "Tawny-Bat | Tawny-Bat | Tawny-Bats",
-			"ronciv": "Bramble Eater | Bramble Eater | Bramble Eaters",
+			"bat": "Tawny-Bat",
+			"ronciv": "Bramble Eater",
 			"gardien": "Tree Guardian",
 			"grdien": "Tree Guardian",
 			"rkrgns": "Korgon Reinforcement",
@@ -4193,7 +4200,7 @@
 			"ewater": "Water Elemental",
 			"efire": "Fire Elemental",
 			"vener": "The Venerable",
-			"rasca": "Old Scorpscuba | Old Scorpscuba | Old Scorpscubas",
+			"rasca": "Old Scorpscuba",
 			"eearth": "Earth Elemental",
 			"pirask": "Pirhan-os",
 			"megawf": "Mega-wolf",
@@ -4575,7 +4582,7 @@
 				"services": {
 					"liste": "Still have time? I have a few assignments to help keep the clinic running.",
 					"quit": "You hurry away before Anna can give you another job.",
-					"go": "",
+					"go": "Continue",
 					"begin": "Hello, Dinoz Master! I can restore one of your Dinoz to full health. Leave it with me for one hour. This free service is available once every 20 hours.",
 					"soinok": "All done! Come back in an hour; your Dinoz will be as good as new!",
 					"soinok2": "Hello again! I hope the wait was not too long.",
@@ -4920,7 +4927,7 @@
 				"ok": "I CAN'T HEAR YOU, ROOKIE!",
 				"yes3": "Good, good...ATTENTION! Don't move until I get back!",
 				"missionsBegin": "ATTENTION! We don't mess about here, and we listen to instructions! Capiche?",
-				"missions": "",
+				"missions": "View missions",
 				"gloveBegin": "Hey! Rook! What's up?"
 			},
 			"monisl_antraxov_glove": {
@@ -6209,7 +6216,7 @@
 			}
 		},
 		"guideMichel": {
-			"name": "Michael The Guide",
+			"name": "Michael the Guide",
 			"dialog": {
 				"begin": "Michael claims he has been hired by the Dinotown Kingdom to guide young Dinoz Masters through their adventures, but the word on the street is that he just likes helping and was never officially hired by anyone. Whatever the truth is, you can rest assured that you can always trust his advice.",
 				"pub": "I can tell you're keen to travel the world.\n If I were you, I'd leave here and go to Frish Port via the Fountain of Youth. You will surely find out some interesting facts about Dinoland...",
@@ -6268,7 +6275,7 @@
 					"explo": "Oh, that?\n It's just the breach at Mutant falls opening...\n Ah, dammit, yeah - I'm supposed to be keeping an eye on that too!\n No time for a drink now (more's the pity) - I won't let my master down... him or his poisoned chalice...",
 					"fightWin": "You know what yanks my chain? These dark monsters are not supposed to be as strong as this...\n I hope that one of the ancient ones hasn't decided to start poking their nose into this world, that would mean there's trouble ahead for sure...",
 					"fin": "Let's go then, I'll take you to the Atlanteid Islands and you'll see how we kick monster butt round here!",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"poivrot": "I want to become the most powerful Dinoz Master ever!",
@@ -6299,7 +6306,7 @@
 					"fightWin": "Well played, you remind me of my younger self...\n Although let's be honest, I'm not as old as Papy Joe...Do you know him?",
 					"papy": "He is an ex-champion of Anguilloz surfing and notorious womanizer, the only keepsake he holds on to from his glory days are his glasses.\n 40 years ago, he promised to never shave again, after (according to legend), he bet he could pull a hair out his nose without crying... and lost.\n He is still something of a local celebrity, and a guy that you should definitely get to know and visit regularly. He is kind of a big deal around here.",
 					"papy2": "Let's keep moving, we're nearly there!",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"pop": "Where do we need to go?",
@@ -6316,7 +6323,7 @@
 					"fightWin": "Haha, don't worry, I'm here to make sure nothing too bad happens to you!\n When you get back to Dinotown, I suggest you go and see Master Zen.",
 					"zenith": "He's a character with a dress sense which is marginally more bizarre than his habit of drinking concoctions brewed from infused leaves...\n He learned an admittedly painful but definitely *unique* martial art from his mother, called *capilotraction*!\n He is trying to promote this art and combat training to Dinoz masters, and he'll help you to set up your own Dojo.",
 					"zenith2": "Let's get back on the road.",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"baston": "Does my dinoz always attack with the same power?",
@@ -6347,7 +6354,7 @@
 					"fightWin": "Cough... Grumph...\n Don't think the great Taurus is gone for good, the infernal moueffe, I'll be back... and then..\n Your world will be plunged into a permanent nightmare.\n I'll make myself scarce for the moment though...",
 					"ouf": "Good Riddance!...\n You still have a long way to go, but rest assured, one day you'll be even stronger than me, and then it will be you who saves Dinoland, but in the mean time - get to training, you must focus on becoming harder, better, faster and yes, stronger!",
 					"move": "You collapse, exhausted by all these combats. Bao Bobtakes you back to Dinotown. All is once more as it was before, as if nothing had ever happened...",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"taurus": "I can't move, its power is crushing me!",
@@ -7067,7 +7074,7 @@
 			"broc_workshop": {
 				"dialog": {
 					"begin": "Klutz, perpetually perplexed inventor, at your service, what can I do for you?",
-					"missions": "",
+					"missions": "View missions",
 					"voyage": "I am just the man for the job! Take a look at my trusty charger \"Flying Klutzo 5\" which patiently awaits its maiden voyage!",
 					"gloups": "Let's just say that the previous Klutzos will will never get the chance to fly in the clouds!",
 					"go": "In any case, It's a 100% satisfaction or your money back kind of deal! As the trip is gratis, I wouldn't owe you a penny, but I guess that's not really the point.\n\nI just need to find a way to breathe life into the poor beast. She needs some lightning energy, just to fill her batteries to the gunnels!\n\nThen she's ready to go when you are!",
@@ -7272,7 +7279,7 @@
 			"chenShop": {
 				"dialog": {
 					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey.\n\nMy shop has just opened, you should take a look! I'm sure you'll find something of interest.",
-					"missions": ""
+					"missions": "View missions"
 				},
 				"choice": {
 					"missions": "View Mission List"
@@ -7286,7 +7293,7 @@
 					"yes": "Aha! (Yes! A buyer!)... Lucky for you then that I've got some! Look, in perfect condition aren't they, just like the real ones! I'll sell them to you for a good price! Taxes included of course ... I have to feed my seven children, I'm sure you understand man....",
 					"convert": "No problem, I see you have the King's authority to engage in this kind of transaction. I can only exchange a few notes for you, otherwise people would think me scrupulous... eh, I mean no, then there wouldn't be enough for everyone else.",
 					"convert2": "Sorry my friend, I have to keep these ones for privileged masters.... I mean, ..., I'm in demand around here I'll have you know!",
-					"view": ""
+					"view": "Look"
 				},
 				"choice": {
 					"listen": "Approach the man",
@@ -8387,7 +8394,7 @@
 				"dialog": {
 					"begin": "You find yourself facing a gigantic gate. Nothing has changed since your last visit, the gates are still seized, the sand being carried in the wind claws at your face and those of your Dinoz. What's going to happen when you use the lodestone...",
 					"nouvre": "Maybe it's best to wait a while and not do anything stupid...",
-					"ouvre": "You grab the shard, and you begin to feel the power. Grating noise from a huge mechanism echoes through the desert, the whole facade of the structure begins tio shake. Les portes s'enfoncent lourdement de quelques centimètres...",
+					"ouvre": "You grab the shard and feel its power. The grinding of a huge mechanism echoes across the desert. The entire façade shakes and the heavy doors sink a few centimetres into the ground…",
 					"clan": "Everything suddenly halts, the noise dies away, and the gates seize... The power of the lodestone has been exhausted.",
 					"force": "The lodestone will be of no more use to you now. Even if you were to recharge it again, it's unlikely that it would store enough energy to move a structure of this magnitude."
 				},
@@ -9891,7 +9898,7 @@
 			"menthosTranslated": {
 				"dialog": {
 					"missing": "(I've just finished translating part of the book, I was pulling my hair out trying to get the most accurate information possible.\n\nI learned that he was one ot those responsible for limiting dinoz' growth to avoid overpopulation of this fauna which would otherwise be too dangerous for humans to handle.\n\nInteresting, isn't it?",
-					"omg": "The last part is most interesting, he found a way to store his memories in a cerebrock, a stone which can capture the spirit of a person whose energy is in sync with that of the earth.\n\nCan you imagine if we were able to find exactly where he stored his spirit?\n\nJe n'ai plus été aussi excité depuis mon premier siècle d'existence.",
+					"omg": "The last part is most interesting, he found a way to store his memories in a cerebrock, a stone which can capture the spirit of a person whose energy is in sync with that of the earth.\n\nCan you imagine if we were able to find exactly where he stored his spirit?\n\nI haven’t been this excited since my first century of life!",
 					"roche": "Alas, the last chapter only mentions a portal to a secret temple. No doubt that's where he's currently residing.\n\nThe last page is missing, someone's clearly torn it out.\n\nWe were so close too...\n\nI'll give you the translation in the meantime, you can give it to the university."
 				},
 				"choice": {
@@ -10213,7 +10220,7 @@
 				"dialog": {
 					"begin": "The skeleton of a dorogon is trapped in the rock in front of you.\nA spirit still lives within, its eyes watch you intently.",
 					"yo": ".... IF you wish to break your dinoz' limits, you must undergo the initiation.\n\nAre you ready?",
-					"mission": ""
+					"mission": "View missions"
 				},
 				"choice": {
 					"yo": "Sage Rhubabao'riley?",
@@ -10487,7 +10494,8 @@
 			"killAtPlace": "Defeat in {place}: {current}/{count} {nameKey}",
 			"wait": "Wait",
 			"validate": "Return to {nameKey} to validate the mission",
-			"dig": "Dig in {place}"
+			"dig": "Dig in {place}",
+			"killUnknown": "Monsters"
 		},
 		"validate": "Validate the mission",
 		"papy": {
@@ -12103,13 +12111,13 @@
 		"michel": {
 			"move": {
 				"name": "Voyage of Discovery",
-				"begin": "Welcome to Dinoland, I'm going to teach you how to travel around the green wilderness of these parts, brace yourself... Try to lake it to the University and I'll speak to you there!",
-				"end": "Mitchell Starr seems impressed, he gives you an Irma's potion as a gift, this gives you an extra move!",
+				"begin": "Welcome to Dinoland! I’ll show you how to travel through our green countryside. Head to the University and speak to me there!",
+				"end": "Michael the Guide is impressed. He gives you one of Irma’s potions so you can move again!",
 				"guideMichel": {
 					"text": "Bravo, you made it, all you need to do now is confirm that you've completed the mission by meeting me in Dinotown again"
 				},
 				"madameSeyche": {
-					"name": "Michael The Guide",
+					"name": "Michael the Guide",
 					"text": "Well played! Let's move on to the next one."
 				}
 			},
@@ -12272,7 +12280,7 @@
 				},
 				"killFish": "Pirhanoz or Kazkadine",
 				"killAnguil": "Eeloz",
-				"killCobra": "Cobraziero | Cobraziero | Cobrazieros",
+				"killCobra": "Cobrazieros",
 				"rasca": {
 					"name": "Fight the Rascaphandres"
 				}
@@ -13147,7 +13155,7 @@
 			},
 			"baobob": {
 				"title": "Follow Bao Bob",
-				"begin": "",
+				"begin": "Follow Bao Bob.",
 				"end": "Follow baobob on this new adventure, you're sure to learn a lot...",
 				"helpers": {
 					"intro4": "It's here!",
@@ -13507,5 +13515,9 @@
 		"pages": "{n} page | {n} pages",
 		"home": "Guide home page",
 		"news": "What’s new"
+	},
+	"adminNews": {
+		"previewPollTitle": "Poll",
+		"emptyPollOption": "Empty option"
 	}
 }
