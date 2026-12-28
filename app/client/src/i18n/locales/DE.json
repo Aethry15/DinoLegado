@@ -696,6 +696,10 @@
 				"limit": "Weniger Formatierung oder Text verwenden (max. 5.000 Zeichen).",
 				"left": "Linksbündig",
 				"clear": "Formatierung entfernen",
+				"photo": "Bild einfügen",
+				"icons": "Symbole",
+				"compress": "Bild wird komprimiert…",
+				"photoError": "Bild konnte nicht eingefügt werden. PNG, JPG, WebP oder GIF bis 10 MB und 32 Megapixel verwenden.",
 				"unlink": "Link entfernen",
 				"confirm": "Link zu {domain} öffnen?"
 			},
