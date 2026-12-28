@@ -606,6 +606,9 @@ describe('Dinoz reincarnation', () => {
 
 	it.each([
 		['special', 39, []],
+		['reincarnation', 39, []],
+		['special', 80, [DinozStatusId.REINCARNATION]],
+		['reincarnation', 80, [DinozStatusId.SPECIAL_REINCARNATION]],
 		['special', 80, [DinozStatusId.SPECIAL_REINCARNATION]],
 		['special', 80, [DinozStatusId.SPECIAL_REINCARNATION, DinozStatusId.REINCARNATION]],
 		['reincarnation', 80, [DinozStatusId.SPECIAL_REINCARNATION, DinozStatusId.REINCARNATION]]
@@ -631,7 +634,7 @@ describe('Dinoz reincarnation', () => {
 	it.each([
 		['special then reincarnation', [true, false]],
 		['reincarnation then special', [false, true]]
-	])('lives both once, keeping the points of the first: %s', async (_order, lives) => {
+	])('rejects a second choice after reaching level 40 again: %s', async (_order, lives) => {
 		const user = await createTestUser({ name: 'BothLives', withTutorial: false });
 		const race = raceList[RaceEnum.WINKS];
 		const { id } = await prisma.dinoz.create({
@@ -651,21 +654,19 @@ describe('Dinoz reincarnation', () => {
 				payload: keepSeed ? { keepSeed, expectedPrice: 10_000 } : { keepSeed }
 			});
 		};
-		const marks = [];
-		for (const [index, keepSeed] of lives.entries()) {
-			expect((await live(keepSeed)).statusCode).toBe(200);
-			marks.push(keepSeed ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION);
-			const dino = await prisma.dinoz.findUniqueOrThrow({ where: { id }, include: { status: true } });
-			expect(dino.level).toBe(1);
-			expect(dino.status.map(s => s.statusId).sort()).toEqual([...marks].sort());
-			expect(dino.nbrUpFire + dino.nbrUpWood + dino.nbrUpWater + dino.nbrUpLightning + dino.nbrUpAir).toBe(
-				base + 5 * (index + 1)
-			);
-		}
-		for (const keepSeed of lives) {
-			await prisma.dinozSkills.deleteMany({ where: { dinozId: id, skillId: Skill.REINCARNATION } });
-			expect((await live(keepSeed)).statusCode).toBe(400);
-		}
+		const [first, second] = lives;
+		expect((await live(first)).statusCode).toBe(200);
+		const readDino = () => prisma.dinoz.findUniqueOrThrow({ where: { id }, include: { status: true } });
+		const dino = await readDino();
+		expect(dino.level).toBe(1);
+		expect(dino.status.map(s => s.statusId)).toEqual([
+			first ? DinozStatusId.SPECIAL_REINCARNATION : DinozStatusId.REINCARNATION
+		]);
+		expect(dino.nbrUpFire + dino.nbrUpWood + dino.nbrUpWater + dino.nbrUpLightning + dino.nbrUpAir).toBe(base + 5);
+		const gold = await getGold(user.id);
+		expect((await live(second)).statusCode).toBe(400);
+		expect(await readDino()).toMatchObject({ level: 40, seed: dino.seed, status: dino.status });
+		expect(await getGold(user.id)).toBe(gold);
 	});
 
 	it('keeps the destiny seed when keepSeed is purchased', async () => {
