@@ -1131,6 +1131,7 @@ model User {
   forumRestriction ForumRestriction?
 
   name        String    @unique
+  nicknameChangedAt DateTime? @db.Timestamptz(3)
 
   password    String
 
@@ -2839,7 +2840,7 @@ model BioshaEvent {
 
   // Set once its closing news is published.
   closedAt DateTime? @db.Timestamptz(3)
-  // Set once every prize of the ranking is given.
+  // Set once every player has the prize, or at once if he escaped: then there is none.
   rewardedAt DateTime? @db.Timestamptz(3)
 
   fighters BioshaFighter[]
@@ -2858,14 +2859,13 @@ model BioshaFighter {
   attacks    Int @default(0)
   bestAttack Int @default(0)
 
-  // Day of the event of the last attack, and attacks made on that day.
-  day        Int @default(0)
-  dayAttacks Int @default(0)
+  // Last attack: the next one has to wait.
+  attackedAt DateTime? @db.Timestamptz(3)
 
   // With the same damage, whoever reached it first goes ahead.
   damageAt DateTime @default(now()) @db.Timestamptz(3)
 
-  // Set with the prize of the ranking, so that nobody gets it twice.
+  // Set with the prize, so that nobody gets it twice. Players who never attacked get their row then.
   rewardedAt DateTime? @db.Timestamptz(3)
 
   @@id([eventId, userId])

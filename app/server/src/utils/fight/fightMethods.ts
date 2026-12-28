@@ -804,7 +804,11 @@ const launchAssault = (
 
 		// Get all allies (including summons) excluding the ones with the Whistle, and that are alive
 		const allies = getAllies(fightData, attacker).filter(
-			ally => ally.id !== attacker.id && ally.hp > 0 && !ally.items.some(item => item.itemId === Item.FRIENDLY_WHISTLE)
+			ally =>
+				ally.id !== attacker.id &&
+				ally.hp > 0 &&
+				!isIncapacitated(ally) &&
+				!ally.items.some(item => item.itemId === Item.FRIENDLY_WHISTLE)
 		);
 
 		if (allies.length > 0) {
@@ -1203,14 +1207,32 @@ const checkReinforcementBan = (fightData: DetailedFight, invocation: DetailedFig
 	invocation.escaped = true;
 };
 
+/** Feu de St Elme: each LIGHTNING_STRUCK fighter, its caster included, loses 5% of its own HP. */
+const strikeWithLightning = (fightData: DetailedFight, caster: DetailedFighter) => {
+	getFighters(fightData).forEach(f => {
+		if (hasStatus(f, FightStatus.LIGHTNING_STRUCK) && f.hp > 0) {
+			// Biosha keeps the life of a whole server: a share of it would be worth many attacks.
+			const life = f.monsterId === Boss.BIOSHA ? Math.min(f.hp, BIOSHA_PERCENT_LIFE) : f.hp;
+			loseHp(fightData, f, Math.ceil(life * 0.05), LifeEffect.Skull, caster);
+		}
+	});
+};
+
 // TODO rework: avoid using statuses, add "executeEnvironment" method
 const activateEnvironment = (fightData: DetailedFight, caster: DetailedFighter, environment: Skill) => {
+	const applied: NonNullable<NonNullable<DetailedFight['environment']>['applied']> = [];
+	const afflict = (fighter: DetailedFighter, ...statuses: FightStatus[]) =>
+		statuses.forEach(status => {
+			if (addStatus(fightData, fighter, status)) applied.push({ fid: fighter.id, status });
+		});
+
 	// Set environment
 	fightData.environment = {
 		type: environment,
 		caster,
 		turnsLeft: 3,
-		timeout: ENVIRONMENT_TIMEOUT
+		timeout: ENVIRONMENT_TIMEOUT,
+		applied
 	};
 
 	// Add activate environment step
@@ -1224,7 +1246,7 @@ const activateEnvironment = (fightData: DetailedFight, caster: DetailedFighter, 
 			// Make all fighters with WOOD < 10 fall asleep
 			getFighters(fightData).forEach(f => {
 				if (f.stats.base[ElementType.WOOD] < 10) {
-					addStatus(fightData, f, FightStatus.ASLEEP);
+					afflict(f, FightStatus.ASLEEP);
 				}
 			});
 			break;
@@ -1233,8 +1255,7 @@ const activateEnvironment = (fightData: DetailedFight, caster: DetailedFighter, 
 			// Add NO_EVENT, NO_SKILL to all fighters with FIRE < 10
 			getFighters(fightData).forEach(f => {
 				if (f.stats.base[ElementType.FIRE] < 10) {
-					addStatus(fightData, f, FightStatus.NO_EVENT);
-					addStatus(fightData, f, FightStatus.NO_SKILL);
+					afflict(f, FightStatus.NO_EVENT, FightStatus.NO_SKILL);
 				}
 			});
 			break;
@@ -1244,7 +1265,7 @@ const activateEnvironment = (fightData: DetailedFight, caster: DetailedFighter, 
 			getFighters(fightData).forEach(f => {
 				if (f.stats.base[ElementType.WATER] < 10) {
 					// TODO: this probably needs rework as it applies a nextAssaultMultiplier = 0.75
-					addStatus(fightData, f, FightStatus.WEAKENED);
+					afflict(f, FightStatus.WEAKENED);
 				}
 			});
 			break;
@@ -1253,16 +1274,18 @@ const activateEnvironment = (fightData: DetailedFight, caster: DetailedFighter, 
 			// Add LIGHTNING_STRUCK to all fighters with LIGHTNING < 10
 			getFighters(fightData).forEach(f => {
 				if (f.stats.base[ElementType.LIGHTNING] < 10) {
-					addStatus(fightData, f, FightStatus.LIGHTNING_STRUCK);
+					afflict(f, FightStatus.LIGHTNING_STRUCK);
 				}
 			});
+			// It strikes as soon as it is cast
+			strikeWithLightning(fightData, caster);
 			break;
 		}
 		case Skill.OURANOS: {
 			// Add AIR_SLOWED to all fighters with AIR < 10
 			getFighters(fightData).forEach(f => {
 				if (f.stats.base[ElementType.AIR] < 10) {
-					addStatus(fightData, f, FightStatus.AIR_SLOWED);
+					afflict(f, FightStatus.AIR_SLOWED);
 				}
 			});
 			break;
@@ -1278,46 +1301,11 @@ const cancelEnvironment = (fightData: DetailedFight) => {
 		return;
 	}
 
-	switch (fightData.environment.type) {
-		case Skill.AMAZONIE: {
-			// Wake up all fighters
-			getFighters(fightData).forEach(f => {
-				removeStatus(fightData, f, FightStatus.ASLEEP);
-			});
-			break;
-		}
-		case Skill.PAYS_DE_CENDRE: {
-			// Remove NO_EVENT, NO_SKILL from all fighters
-			getFighters(fightData).forEach(f => {
-				removeStatus(fightData, f, FightStatus.NO_EVENT, FightStatus.NO_SKILL);
-			});
-			break;
-		}
-		case Skill.ABYSSE: {
-			// Remove WEAKENED from all fighters
-			getFighters(fightData).forEach(f => {
-				removeStatus(fightData, f, FightStatus.WEAKENED);
-			});
-			break;
-		}
-		case Skill.FEU_DE_ST_ELME: {
-			// Remove LIGHTNING_STRUCK from all fighters
-			getFighters(fightData).forEach(f => {
-				removeStatus(fightData, f, FightStatus.LIGHTNING_STRUCK);
-			});
-			break;
-		}
-		case Skill.OURANOS: {
-			// Remove AIR_SLOWED from all fighters
-			getFighters(fightData).forEach(f => {
-				removeStatus(fightData, f, FightStatus.AIR_SLOWED);
-			});
-			break;
-		}
-		default:
-			console.warn('Unknown environment', fightData.environment.type);
-			break;
-	}
+	// Remove what it gave, and nothing else: BERSERK keeps its own NO_EVENT and NO_SKILL, SIESTE its own sleep
+	const applied = fightData.environment.applied ?? [];
+	getFighters(fightData).forEach(f => {
+		removeStatus(fightData, f, ...applied.filter(({ fid }) => fid === f.id).map(({ status }) => status));
+	});
 
 	// Add expire environment step
 	fightData.steps.push({
@@ -1326,6 +1314,19 @@ const cancelEnvironment = (fightData: DetailedFight) => {
 	});
 
 	fightData.environment = undefined;
+};
+
+/**
+ * Time after which the environment ends without waiting for a turn of its caster: when that caster has left, or when
+ * nobody can play. Otherwise Amazonie could put everyone to sleep until the fight runs out of time.
+ */
+const environmentTimeLeft = (fightData: DetailedFight) => {
+	const { environment } = fightData;
+	if (!environment) return FIGHT_INFINITE;
+	const stuck =
+		environment.caster.escaped ||
+		getFighters(fightData).every(({ status }) => status.some(({ type }) => IncapacitatingStatus.includes(type)));
+	return stuck ? environment.timeout : FIGHT_INFINITE;
 };
 
 /** Vignes: a random opponent loses initiative, unless it flies. */
@@ -1688,11 +1689,6 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 				});
 				break;
 			}
-			case Skill.THERAPIE_DE_GROUPE: {
-				// TODO the effect needs to start next turn
-				addStatus(fightData, fighter, FightStatus.COPY_HEAL);
-				break;
-			}
 			case Skill.MORSURE_DU_SOLEIL: {
 				const opponent = getRandomOpponent(fightData, fighter);
 				addSkillFx(fightData, fighter.id, event.id, [opponent.id]);
@@ -2033,13 +2029,15 @@ export const activateEvent = (fightData: DetailedFight, event: SkillDetails | It
 					throw new Error(`Loris Costume conditions not met`);
 				}
 
-				// Get random opponent attacker
-				const opponentAttacker = getRandomOpponent(fightData, fighter);
+				// Get random opponent attacker, among those that can move
+				const ableOpponents = opponents.filter(opponent => !isIncapacitated(opponent));
 
-				// Nothing happens if target is petrifed or stunned
-				if (hasStatus(opponentAttacker, FightStatus.PETRIFIED) || hasStatus(opponentAttacker, FightStatus.STUNNED)) {
-					break;
+				// Keep the costume for later if there is none
+				if (!ableOpponents.length) {
+					fightData.steps.pop();
+					return false;
 				}
+				const opponentAttacker = ableOpponents[randomBetweenSeeded(fightData.rng, 0, ableOpponents.length - 1)];
 
 				// Get other opponents
 				const opponentsWithoutAttacker = opponents.filter(opponent => opponent.id !== opponentAttacker.id);
@@ -2308,6 +2306,13 @@ export const addStatus = (
 		}
 		case FightStatus.STUNNED: {
 			fighter.time += FIGHT_INFINITE;
+			break;
+		}
+		case FightStatus.LOCKED: {
+			// The Curse locker (the only one that sets `locked`) leaves its weakest element to the opponent: a Dark Dinoz
+			// loses its first blow for good. A Chromatic Diet only keeps it on its current element.
+			if (fighter.locked) delete fighter.firstBlow;
+			break;
 		}
 		default: {
 			break;
@@ -2369,6 +2374,9 @@ const removeStatus = (fightData: DetailedFight, fighter: DetailedFighter, ...sta
 			}
 			case FightStatus.ASLEEP: {
 				fighter.time = fightData.time + randomBetweenSeeded(fightData.rng, 0, TIME_BASE * TIME_FACTOR);
+				// Waking up does not free from being petrified or stunned
+				if (hasStatus(fighter, FightStatus.PETRIFIED)) fighter.time += FIGHT_INFINITE;
+				if (hasStatus(fighter, FightStatus.STUNNED)) fighter.time += FIGHT_INFINITE;
 				break;
 			}
 			case FightStatus.TORCHED: {
@@ -2907,6 +2915,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			);
 			break;
 		case Skill.M_VENERABLE:
+		// Biosha has the strength of the Venerable, with a drawing of his own.
+		case Skill.M_BIOSHA_BINARY:
 			attackAllOpponents(
 				fightData,
 				fighter,
@@ -2921,9 +2931,6 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			attackAllOpponents(fightData, fighter, [[ElementType.VOID, fighter.stats.base[ElementType.VOID]]], skill.id);
 			break;
 		}
-		case Skill.M_BIOSHA_BINARY:
-			attackAllOpponents(fightData, fighter, getElementalAttack(fighter, ElementType.LIGHTNING, 3), skill.id);
-			break;
 		case Skill.M_WORM_2:
 			attackSingleOpponent(fightData, fighter, getElementalAttack(fighter, ElementType.VOID, 5), skill.id);
 			break;
@@ -3363,14 +3370,26 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 
 			fighter.invocations -= 1;
 
-			showInvocation(fightData, fighter, skill.id, getOpponents(fightData, fighter));
+			// It steps on every opponent
+			attackAllOpponents(
+				fightData,
+				fighter,
+				getMultiElementalAttack(fighter, [
+					[ElementType.FIRE, 3],
+					[ElementType.WOOD, 3],
+					[ElementType.WATER, 3],
+					[ElementType.LIGHTNING, 3],
+					[ElementType.AIR, 3]
+				]),
+				skill.id
+			);
 
 			getFighters(fightData).forEach(f => {
-				// Empty everyone's energy
-				f.energy = 0;
+				// Empty everyone's energy, its own team included
+				if (!isClanEggGuarded(f.clanPerks)) f.energy = 0;
 
 				// Alter opponents statuses
-				if (f.attacker !== fighter.attacker) {
+				if (f.attacker !== fighter.attacker && f.hp > 0) {
 					removeStatus(fightData, f, FightStatus.FLYING, FightStatus.INTANGIBLE);
 					addStatus(fightData, f, FightStatus.STUNNED, FightStatusLength.MEDIUM);
 				}
@@ -3381,20 +3400,20 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 		// Ether skill
 		case Skill.CRI_DE_GUERRE: {
 			// Find strongest Skill (whether it can be used is checked when its turn comes)
-			const strongestSkill = fighter.skills.reduce((acc, skill) => {
-				if (skill.type !== SkillType.A) return acc;
+			const strongestSkill = fighter.skills
+				.filter(({ id, type, probability }) => type === SkillType.A && probability && id !== Skill.CRI_DE_GUERRE)
+				.reduce<SkillDetails | undefined>((acc, skill) => {
+					if (!acc || SkillLevel[skill.id] > SkillLevel[acc.id]) {
+						return skill;
+					}
 
-				if (SkillLevel[skill.id] > SkillLevel[acc.id]) {
-					return skill;
-				}
+					// Random if same level
+					if (SkillLevel[skill.id] === SkillLevel[acc.id]) {
+						return randomBetweenSeeded(fightData.rng, 0, 1) ? skill : acc;
+					}
 
-				// Random if same level
-				if (SkillLevel[skill.id] === SkillLevel[acc.id]) {
-					return randomBetweenSeeded(fightData.rng, 0, 1) ? skill : acc;
-				}
-
-				return acc;
-			}, fighter.skills[0]);
+					return acc;
+				}, undefined);
 
 			// Set next skill to strongest skill
 			fighter.nextSkill = strongestSkill;
@@ -3789,8 +3808,10 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 		case Skill.M_DEMYOM_ATTACK: {
 			attackAllOpponents(fightData, fighter, getElementalAttack(fighter, fighter.element, 8), skill.id);
 
-			// Change element
-			fighter.element = fighter.elements[(fighter.elements.indexOf(fighter.element) + 1) % fighter.elements.length];
+			// Change element, unless locked on it
+			if (!hasStatus(fighter, FightStatus.LOCKED)) {
+				fighter.element = fighter.elements[(fighter.elements.indexOf(fighter.element) + 1) % fighter.elements.length];
+			}
 			break;
 		}
 		case Skill.M_DEMYOM_HEAL: {
@@ -4128,12 +4149,15 @@ export const heal = (
 	if (fighter.catcher && fighter.hp <= 0 && fightData.deads.includes(fighter.id)) return;
 	// No heal if BEER
 	if (hasStatus(fighter, FightStatus.BEER)) {
-		fightData.steps.push({
-			action: 'aura',
-			fid: fighter.id,
-			type: AuraFxType.Spiral,
-			color: '0xFF3366'
-		});
+		// The replay cannot draw anything on a fighter that has fallen or left
+		if (!fighter.escaped && !fightData.deads.includes(fighter.id)) {
+			fightData.steps.push({
+				action: 'aura',
+				fid: fighter.id,
+				type: AuraFxType.Spiral,
+				color: '0xFF3366'
+			});
+		}
 		return;
 	}
 
@@ -4196,16 +4220,17 @@ export const heal = (
 	updateStat(fightData, fighter, 'hpHealed', healAmount);
 
 	// Group therapy
-	const opponentsWhoCanCopyHeal = getOpponents(fightData, fighter).filter(opponent =>
-		hasStatus(opponent, FightStatus.COPY_HEAL)
-	);
+	if (healAmount <= 0) return;
+	getOpponents(fightData, fighter)
+		.filter(opponent => opponent.hp > 0 && hasSkill(opponent, Skill.THERAPIE_DE_GROUPE))
+		.forEach(opponent => {
+			// Once per turn: with one on each side they would copy each other forever
+			if (opponent.copiedHeal || randomBetweenSeeded(fightData.rng, 0, 99) >= 15) return;
+			opponent.copiedHeal = true;
 
-	opponentsWhoCanCopyHeal.forEach(opponent => {
-		// Heal opponent
-		heal(fightData, opponent, healAmount, undefined, LifeEffect.Heal);
-
-		removeStatus(fightData, opponent, FightStatus.COPY_HEAL);
-	});
+			fightData.steps.push({ action: 'skillAnnounce', fid: opponent.id, skill: Skill.THERAPIE_DE_GROUPE });
+			heal(fightData, opponent, healAmount, undefined, LifeEffect.Heal);
+		});
 };
 
 /**
@@ -4671,21 +4696,17 @@ const checkDefensiveEffects = (
 	}
 
 	// Check for mud wall
-	if (target.mudWall) {
+	if (target.mudWall && damage > 0) {
 		// TODO announce skill only the first time it tanks damage
 		fightData.steps.push({
 			action: 'skillAnnounce',
 			fid: target.id, // Different fighter id?
 			skill: Skill.MUR_DE_BOUE
 		});
-		target.mudWall -= damage;
-
-		// If negative, the overflow damage goes through the mud wall
-		if (target.mudWall < 0) {
-			damage = -target.mudWall; // Negative of negative: positive!
-		} else {
-			target.mudWall = 0;
-		}
+		// The wall takes what it can, only the rest goes through it
+		const absorbed = Math.min(target.mudWall, damage);
+		target.mudWall -= absorbed;
+		damage -= absorbed;
 
 		if (target.mudWall <= 0) {
 			target.mudWall = undefined;
@@ -4987,9 +5008,42 @@ const checkAfterDefenseEffects = (
 
 	// Repousse (garde végétox)
 
-	// Source de vie TODO
+	// Source de vie: 1/5 chance to absorb 5% of the attacker's life
+	if (
+		isCloseCombat &&
+		damage > 0 &&
+		target.type === FighterType.DINOZ &&
+		target.hp > 0 &&
+		attacker.hp > 0 &&
+		attacker.type !== FighterType.BOSS &&
+		hasSkill(target, Skill.SOURCE_DE_VIE) &&
+		randomBetweenSeeded(fightData.rng, 0, 4) === 0
+	) {
+		fightData.steps.push({
+			action: 'skillAnnounce',
+			fid: target.id,
+			skill: Skill.SOURCE_DE_VIE
+		});
+		const life = Math.floor(1 + attacker.hp * 0.05);
+		loseHp(fightData, attacker, life, LifeEffect.Skull, target);
+		heal(fightData, target, life, undefined, LifeEffect.Heal);
+	}
 
-	// Vide énergétique TODO
+	// Vide énergétique: 1/5 chance to reduce the energy recovery of the attacker by 15%
+	if (
+		isCloseCombat &&
+		damage > 0 &&
+		attacker.hp > 0 &&
+		!isClanEggGuarded(attacker.clanPerks) &&
+		hasSkill(target, Skill.VIDE_ENERGETIQUE) &&
+		randomBetweenSeeded(fightData.rng, 0, 4) === 0
+	) {
+		fightData.steps.push(
+			{ action: 'skillAnnounce', fid: target.id, skill: Skill.VIDE_ENERGETIQUE },
+			{ action: 'reduceEnergy', fighter: stepFighter(attacker) }
+		);
+		attacker.stats.special.energyRecovery *= 0.85;
+	}
 
 	// Mur de boue ??
 
@@ -5377,6 +5431,11 @@ const endTurnChecks = (fightData: DetailedFight, attacker: DetailedFighter) => {
 	if (fightData.environment && attacker.id === fightData.environment.caster.id) {
 		fightData.environment.turnsLeft--;
 	}
+
+	// Group therapy can copy a heal again
+	fightData.fighters.forEach(f => {
+		f.copiedHeal = undefined;
+	});
 };
 
 export const playFighterTurn = (fightData: DetailedFight) => {
@@ -5386,11 +5445,13 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	let deltaTime = attacker.time - fightData.time;
 
 	if (deltaTime > 0) {
-		const isStatusTurn = fightData.nextStatusTrigger < deltaTime;
+		const environmentTime = environmentTimeLeft(fightData);
+		const nextTrigger = Math.min(fightData.nextStatusTrigger, environmentTime);
+		const isStatusTurn = nextTrigger < deltaTime;
 
 		// If a status triggered before the turn of the current fighter, update the delta and handle that first.
 		if (isStatusTurn) {
-			deltaTime = fightData.nextStatusTrigger;
+			deltaTime = nextTrigger;
 			// Log a new status turn
 			fightData.steps.push({
 				action: 'statusTurn',
@@ -5427,8 +5488,11 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 
 		// 2rd - Handle special time based effects (environment, hypnosis, locked)
 		// Environment timeout
-		if (fightData.environment && attacker.id === fightData.environment.caster.id) {
-			// Decrease turns left
+		if (
+			fightData.environment &&
+			(attacker.id === fightData.environment.caster.id || environmentTime < FIGHT_INFINITE)
+		) {
+			// Decrease time left
 			fightData.environment.timeout -= deltaTime;
 
 			// Cancel environment if no more time left
@@ -5509,6 +5573,8 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			const fightersToSuck = getFighters(fightData).filter(
 				f => f.type === FighterType.DINOZ && f.hp > 0 && f.hp < 10 && f.startingHp > 10 && !f.powderResisted
 			);
+			// The one that throws the powder goes last: the replay needs it for the others
+			fightersToSuck.sort((a, b) => Number(a === powderFighter) - Number(b === powderFighter));
 
 			if (fightersToSuck.length > 0) {
 				let first = true;
@@ -5558,24 +5624,18 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 
 	// 4th - Activate the active environment if it's its caster turn
 	if (fightData.environment && attacker.id === fightData.environment.caster.id) {
-		// Decrease turns left
-		fightData.environment.turnsLeft--;
-
 		// Execute/apply environment
 		// TODO check the others if they need to be re-applied
 		if (fightData.environment.type === Skill.FEU_DE_ST_ELME) {
-			// Each LIGHTNING_STRUCK fighter loses 5% of its own HP (not the caster, once per struck fighter).
-			getFighters(fightData).forEach(f => {
-				if (hasStatus(f, FightStatus.LIGHTNING_STRUCK) && f.hp > 0) {
-					// Biosha keeps the life of a whole server: a share of it would be worth many attacks.
-					const life = f.monsterId === Boss.BIOSHA ? Math.min(f.hp, BIOSHA_PERCENT_LIFE) : f.hp;
-					loseHp(fightData, f, Math.ceil(life * 0.05), LifeEffect.Skull, attacker);
-				}
-			});
+			strikeWithLightning(fightData, attacker);
+
+			// Its caster can be struck too: a fighter it kills does not play its turn
+			checkDeaths(fightData);
+			if (fightData.outcome !== null || attacker.hp <= 0 || attacker.escaped) return;
 		}
 
 		// Remove environment if no more turns left
-		if (fightData.environment.turnsLeft <= 0) {
+		if (fightData.environment && fightData.environment.turnsLeft <= 0) {
 			cancelEnvironment(fightData);
 		}
 	}
@@ -5615,6 +5675,9 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			action: 'tired',
 			fighter: stepFighter(attacker)
 		});
+		// It rests: it recovers energy even if it also plays next. Otherwise, alone against sleeping rivals, it would
+		// never act again and nobody would wake them up.
+		fightData.lastFighterId = undefined;
 		endTurnChecks(fightData, attacker);
 		return;
 	}
@@ -5631,7 +5694,8 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	if (possibleEvent) {
 		activateEvent(fightData, possibleEvent);
 		checkDeaths(fightData);
-		if (fightData.outcome !== null) {
+		// The event may have ended the fight, or killed the one that used it
+		if (fightData.outcome !== null || attacker.hp <= 0 || attacker.escaped) {
 			return;
 		}
 	}

@@ -16,13 +16,13 @@
 		"sacrificeWait": "Du hast diesen Dinoz vor weniger als 48 Stunden zurückgeholt. Du kannst ihn noch nicht wieder verkaufen.",
 		"cannotSacrifice": "Nimm den Dinoz vor dem Verkauf aus Gruppen und Aktivitäten und lege seine Gegenstände ab.",
 		"unknownPrice": "Für diese Stufe ist noch kein Preis verfügbar.",
-		"ticketCapacity": "Dieser Verkauf würde das Limit von 8.000 Dämonentickets überschreiten.",
+		"ticketCapacity": "Dieser Verkauf würde das Limit von 12.000 Dämonentickets überschreiten.",
 		"tradeChanged": "Dieses Angebot hat sich geändert. Lade die Daten neu und versuche es erneut.",
 		"details": "Details",
 		"hideDetails": "Details ausblenden",
 		"level": "Stufe {level}",
 		"attacks": "Angriffe und Fähigkeiten",
-		"description": "Du erhältst den Dino sofort nach der Bestätigung. Die sechs Angebote wechseln täglich um 00:00 UTC.",
+		"description": "Alle sechs Angebote wechseln nach jedem Kauf, beim ersten Opfern jedes Dinos und täglich um 00:00 UTC.",
 		"tickets": "{count} Dämonentickets",
 		"invoke": "Beschwören",
 		"invoked": "Beschworen",
@@ -381,7 +381,7 @@
 			"paid": "{name} hat die Mine verlassen ({zone}) und bekam: {loot}.",
 			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		},
-		"bioshaReward": "Danke, dass du Biosha widerstanden hast! Dein Preis der Rangliste:<br><br>{rewards}"
+		"bioshaReward": "Biosha ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Anmeldung",
@@ -1754,7 +1754,9 @@
 		"biosha": {
 			"notActive": "Der Kampf gegen Biosha läuft gerade nicht.",
 			"defeated": "Biosha ist bereits gefallen.",
-			"noAttacksLeft": "Du hast heute alle deine Angriffe auf Biosha verbraucht.",
+			"tooSoon": "Seit deinem letzten Angriff auf Biosha sind noch keine 5 Minuten vergangen.",
+			"alreadyAttacking": "Dein letzter Angriff wartet noch, bis er an der Reihe ist.",
+			"queueFull": "Zu viele Spieler greifen Biosha an. Versuch es in ein paar Sekunden noch einmal.",
 			"wrongPlace": "Dein Dinoz muss in Forcebrut sein, um Biosha herauszufordern.",
 			"followsLeader": "Dein Dinoz folgt einem anderen. Greife mit dem Anführer der Gruppe an.",
 			"unavailableDinoz": "Dein Dinoz ist beschäftigt und kann gerade nicht kämpfen.",
@@ -1835,6 +1837,21 @@
 		}
 	},
 	"accountPage": {
+		"nickname": {
+			"cancel": "Abbrechen",
+			"title": "Spielername ändern",
+			"current": "Dein aktueller Spielername ist {name}.",
+			"help": "Du kannst ihn alle sechs Monate ändern. Mit deinem neuen Spielernamen meldest du dich auch an.",
+			"placeholder": "Neuer Spielername",
+			"change": "Weiter",
+			"confirm": "„{name}“ verwenden? Nach der Bestätigung musst du sechs Monate warten, bevor du den Namen erneut ändern kannst.",
+			"accept": "Änderung bestätigen",
+			"saved": "Gespeichert. Melde dich mit {name} und deinem bisherigen Passwort an.",
+			"next": "Du kannst deinen Spielernamen am {date} wieder ändern.",
+			"invalid": "Verwende 3 bis 20 Zeichen. Beginne mit einem Buchstaben oder einer Zahl. Leerzeichen, Punkte, Binde- und Unterstriche sind ebenfalls erlaubt.",
+			"taken": "Dieser Name ist vergeben oder reserviert. Wähle einen anderen.",
+			"failed": "Die Änderung konnte nicht bestätigt werden. Prüfe dein Profil und versuche es erneut."
+		},
 		"userTitle": "Joueur : {name}",
 		"noDescription": "Aucune description sur ce profil...",
 		"editProfile": "Editer mon profil",
@@ -1964,6 +1981,13 @@
 			"triceragnon": "Tricéragnon"
 		},
 		"description": {
+			"winks_demon": "Dämonische Variante der Rasse Winks. Les Winks ont d'étranges pouvoirs. Ils sont les rares Dinoz à pouvoir effectuer des mutations temporaires ou définitives. Ils ont développé avec le temps une véritable science, transmise de génération en génération.",
+			"gorilloz_demon": "Dämonische Variante der Rasse Gorilloz. Les Gorilloz sont les Gardiens des grandes forêts de Dinoland, et en particulier de la Forêt de Grumhel. Ils sont forts, féroces, se montrent rarement et protègent toute altération de leurs territoires par des intrus. Les Gorilloz vivent en parfaite harmonie avec la nature, et derrière leurs visages durs sont doués d'une grande intelligence.",
+			"wanwan_demon": "Dämonische Variante der Rasse Wanwan. Jadis le meilleur ami de l’Homme, les Wanwan ont muté peu à peu et sont revenus à l’état sauvage. Ce sont des Dinoz très vifs, capables de mener de nombreuses attaques rapides, et dont les longues dents pointues sont redoutées. Leur pelage est conducteur d’électricité, ce qui leur permet de stocker la foudre puis de la décharger à volonté.",
+			"pigmou_demon": "Dämonische Variante der Rasse Pigmou. Les Pigmous sont de petits animaux féroces et têtus. Ils ne comprennent qu’une seule chose : une force supérieure à la leur. Ils sont donc difficiles à dresser, mais une fois la supériorité du Maître établie, ils vont alors le défendre sans faillir.",
+			"planaille_demon": "Dämonische Variante der Rasse Planaille. Les Planailles sont d’étranges Dinoz volants. Leur corps est muni d’un grand nombre de petits récepteurs et de muscles leur permettant de contrôler de façon quasi-parfaite chaque centimètre de leurs ailes. Ces dernières leurs permettent de manipuler et d’amplifier le vent et l’électricité, pour en faire des armes redoutables. Ils ne sont pas doués d'une grande intelligence et sont facilement contrôlables par un Maître.",
+			"moueffe_demon": "Dämonische Variante der Rasse Moueffe. Les Moueffes sont de lointains descendants des Dragons, et ils en sont très fiers. Ils ont conservés d’eux une grande affinité avec le feu, une peau dure et résistante, ainsi qu’un sens du combat hors pair.",
+			"kabuki_demon": "Dämonische Variante der Rasse Kabuki. Originaire des montagnes de Caushemesh, on ne trouve que très peu de Kabuki dans le Royaume de Dinoville. On raconte pourtant qu'il en existerait un petit groupe, vivant isolé sur une île au Sud... En tout cas, ce sont des combattants redoutables !",
 			"winks": "Les Winks ont d'étranges pouvoirs. Ils sont les rares Dinoz à pouvoir effectuer des mutations temporaires ou définitives. Ils ont développé avec le temps une véritable science, transmise de génération en génération.",
 			"sirain": "Les Sirains sont les maîtres des Îles Altantéinées. Ils ont un assez bon sens tactique et savent garder une vision claire du combat à tout moment et exploiter les faiblesses de leurs adversaires.",
 			"castivore": "Couverts de grandes quantités de poils, les Castivores sont de paisibles herbivores. Malgré leurs courtes pattes, leur vitesse de course est très rapide et ils sont dotés d'une grande agilité. Ce sont des fidèles compagnons des Maîtres, qui ne causent pas trop de soucis hormis côté nettoyage quand ils renouvellent leurs poils.",
@@ -2553,7 +2577,7 @@
 			"PlumesDePhoenix": "Le Dinoz est ramené une fois à la vie avec 12 PV et gagne +10 en vitesse et en initiative, mais ne peut plus se régénérer",
 			"AcclamationFraternelle": "Augmente la récupération d'énergie de tous les Dinoz de 30%",
 			"PoingDeFeu": "Augmente de 20 la puissance des **assauts** Feu",
-			"VideEnergetique": "A 5% de chance de diminuer de 15% la capacité de récupération d’un adversaire lors d'un assaut",
+			"VideEnergetique": "A 20% de chance de diminuer de 15% la capacité de récupération d’un adversaire lors d'un assaut",
 			"BouclierDinoz": "Protège le Dinoz avec le moins de PV en prenant les dégâts à sa place pendant la durée du combat",
 			"Courbatures": "Diminue l'énergie maximale d'un adversaire de 30%",
 			"ForceControl": "Le Dinoz inflige au minimum 10 points de dégâts lors d'un assaut",
@@ -2628,7 +2652,7 @@
 			"Hercolubus": "Une puissante attaque sur tous les ennemis (environ 50 de dégâts)",
 			"ReineDeLaRuche": "Vide l'énergie de tous les dinozs adverses",
 			"RoiDesSinges": "Les alliés gagnent 20% de chance d'esquive",
-			"BigMama": " Vide l’énergie des Dinoz adverses et leur inflige 20 points de dégâts",
+			"BigMama": "Écrase et assomme tous les adversaires, et vide l’énergie de tous les Dinoz, y compris ceux de son groupe",
 			"Yggdrasil": "Augmente la défense des alliés contre le Bois de 20",
 			"BaleineBlanche": "Augmente la défense des alliés contre l'Eau de 20",
 			"Invocateur": "Permet au Dinoz d'apprendre les compétences d'invocation",
@@ -2960,7 +2984,7 @@
 			"goblin_costume": "Ce costume permet de déguiser votre Dinoz en Gobelin pendant le combat. Attention, il résiste assez mal au feu...",
 			"pampleboum_pit": "Le noyau du Pampleboum est particulièrement fragile et peut se briser au moindre choc. Son contenu est particulièrement toxique ! C'est la raison pour laquelle certains l'utilisent en combat pour s'assurer un petit avantage lors d'un assaut.",
 			"portable_love": "L'amour donne des ailes... Votre Dinoz pourra attaquer les ennemis volants.",
-			"danger_detector": "Cet objet permet de protéger une fois votre Dinoz contre un effet indirect entrainant la perte de plus de 10 PV.",
+			"danger_detector": "Cet objet permet de protéger une fois votre Dinoz contre un effet indirect entrainant la perte de plus de 25 PV.",
 			"pirhanoz_in_bag": "Un Pirhanoz enfermé dans son sachet, prêt à être déployé en combat quand on a besoin de lui !",
 			"devil_ointment": "Un puissant onguent, pâteux, de couleur sombre, et à l'odeur extrêmement désagréable. Il faut s'en enduire le corps pour faire disparaître certaines malédictions !",
 			"land_of_ashes": "Cet objet plonge la zone de combat dans une fournaise suffocante. Tous les Dinoz n'ayant pas au moins 10 points en élément feu n'utilisent plus de compétences A et E pendant les 3 prochains tours du lanceur.",
@@ -2991,7 +3015,7 @@
 			"cuzcussian_mask": "Empêche les membres de l'équipe du porteur d'être hypnotisés.",
 			"anti_grave_suit": "Annule les aspirations dans les trous noirs de toute l'équipe du Dinoz porteur de l'objet.",
 			"enchanted_steroid": "Protège le porteur contre tous les malus d'endurance.",
-			"curse_locker": "Bloque au hasard un Dinoz adverse sur son élément le plus faible durant 3 cycles.",
+			"curse_locker": "Bloque au hasard un adversaire sur son élément le plus faible durant 3 cycles.",
 			"fear_factor": "Un Dinoz ayant acquis la compétence brave et portant cet objet, pourra se grouper avec des Dinoz ayant la même affinité élémentaire que lui.",
 			"life_stealer": "Lorsque le Dinoz passe en dessous des 20 points de vie, il vole 30 points de vie à un adversaire aléatoire et se les attribue.",
 			"fire_sphere": "Une Sphère Élémentaire permet à votre Dinoz d'apprendre directement une des compétences sphériques !",
@@ -4313,7 +4337,8 @@
 			"upgrd": "Turmwächter",
 			"updwn": "Lower Guardian",
 			"rhubar": "Spirit of Rhubabao'riley",
-			"biosha": "Biosha"
+			"biosha": "Biosha",
+			"vol1": "Würstchendieb"
 		},
 		"status": {
 			"asleep": "endormi",
@@ -4504,6 +4529,10 @@
 		}
 	},
 	"pmi": {
+		"dinos": "Dinoz",
+		"missions": "Missionen",
+		"total": "Gesamt",
+		"intro": "Mit dem Gegenstand {book} kannst du die Missionen deiner Dinoz verfolgen.",
 		"title": "Illustriertes Missionsbuch",
 		"navigation": "Missionen meiner Dinoz",
 		"openDinozMenu": "Menü meiner Dinoz öffnen",
@@ -4564,6 +4593,7 @@
 					"soinok": "Geschafft! Komm in einer Stunde zurück, dann ist er wieder wie neu!",
 					"soinok2": "Da bist du ja wieder! Ich hoffe, die Wartezeit war nicht zu lang.",
 					"soinko": "Tut mir leid, du kannst nur alle 20 Stunden einen Dinoz behandeln lassen. Komm später wieder.",
+					"surgeryRecovery": "Verzeihung, Meister. Dein Dino braucht nach seiner letzten Schönheitsoperation 30 Tage zur Erholung. Komm danach gerne wieder.",
 					"ope": "Eine Schönheitsoperation verändert das Gesicht deines Dinoz dauerhaft. Sie dauert eine Stunde und ist pro Dinoz nur alle 30 Tage möglich. Seltene Merkmale können verloren gehen. Möchtest du fortfahren?",
 					"oui": "Dein Dinoz ist beim Chirurgen. Komm in einer Stunde wieder und sieh sein neues Gesicht!",
 					"non": "Dein Dinoz ist erleichtert. Du behältst lieber sein vertrautes Aussehen."
@@ -9765,7 +9795,56 @@
 			"names": {
 				"tiredMan": "Müder Mann",
 				"wineSeller": "Wine Merchant",
-				"al": "Al Zaimeur"
+				"al": "Al Zaimeur",
+				"bao": "Miss Bao"
+			},
+			"missions": {
+				"dialog": {
+					"begin": "Hi! Es ist schon eine Weile her. Ich habe einige Missionen für dich, hast du Interesse daran?"
+				},
+				"choice": {
+					"bu": "Missionsliste anschauen."
+				}
+			},
+			"fiesta": {
+				"dialog": {
+					"oui": "Ja ich feiere meine Heimkehr.",
+					"quoi": "Warum nicht? Ich habe kein Studentenleben gehabt, also versuche ich jetzt, es alles nachzuholen. Apropos, du hast letzte Nacht eine Menge Spaß verpasst, alle Leute aus Dinoville waren hier bei der Party.",
+					"vie": "Natürlich nicht. Ich möchte noch eine Party, aber nicht so eine wie letztes Mal, sondern eine Megaparty. Eine richtige Festlichkeit! Es wäre Klasse, wenn Leute aus meinem Alter dabei wären, die Leute die richtig feiern! Könntest du rumfragen, ob einer deiner Bekannten zur Party kommt?",
+					"revoir": "Oh .... wenn du ein paar Mädels kennst .... denkst du, dass du sie auch fragen kannst, hehe! Mädels erhalten freien Eintritt....................... Noch eine Sache. Kennst du Tanguy? Es ist so: Ständig sagen alle, dass ich wie Tanguy aussehe, aber ich kenne den Kerl nicht!",
+					"end": "Wir müssen die Einladungen für die Festlichkeit verschicken."
+				},
+				"choice": {
+					"oui": "Willst du eine Party veranstalten?",
+					"quoi": "Was? Du feierst immer noch?",
+					"vie": "Wie bitte? Das wird nicht deine erste Party?",
+					"revoir": "Ja, es wäre gut meine Freunde wieder zu sehen.",
+					"end": "................"
+				}
+			},
+			"mcrame": {
+				"dialog": {
+					"hum": "Um ehrlich zu sein, ich bin heute Morgen ziemlich spät aufgewacht und ich habe keine Zeit dafür gehabt. Könntest du sie für mich holen? Papy Joe ist sehr müde nach der Feier und jemand soll hier bleiben, um auf ihn aufzupassen. Denk daran wieder die Verbrannten zu nehmen, wie letztes Mal. Ok? Ich kann's kaum erwarten wieder welche zu essen, mhhh...",
+					"arf": "Wunderbar! Es wird die beste Party dieses Jahres sein! Alle werden richtig Spaß haben und zwar mindestens bis... Mitternacht! Haha, es wird so ein Spaß!",
+					"go": "Du brichst auf, um die Goblinwürste zu holen. Es sieht so aus, als ob Al im Stehen eingeschlafen ist."
+				},
+				"choice": {
+					"hum": "Hast du die Goblinwürste beschafft?",
+					"arf": "Ok, ich hole sie.",
+					"go": "Sicher..."
+				}
+			},
+			"alcool": {
+				"dialog": {
+					"al": "Oh, du bist es. Verzeihung, ich habe dich gar nicht erkannt, ich habe Schwierigkeiten meine Augen offen zu halten. Ich bin wirklich sehr müde. Du hast recht, alles was wir jetzt brauchen, ist etwas zum Trinken.",
+					"boire": "Nein, Papy Joe erlaubt mir nicht, die Getränke zu holen, er vertraut mir nicht. Er sagt ich bin nicht vernünftig genug. Wenn es nach ihm ginge, hätten alle nur reines Wasser aus dem Jungbrunnen getrunken. Aber wir lassen uns nicht unterkriegen, wir brauchen ja etwas stärkeres um die Party richtig zum Dampfen zu bringen. Ich vermute Lava Sirup wird uns dabei helfen, kannst du etwas von dem Zeug holen? Wir werden aber noch etwas dazu brauchen. Du siehst so aus, als ob du der Aufgabe gewachsen bist!",
+					"rhon": "zzzZZZzzzzz .... RapüÜüh .... zzzzzZZZzzz..... RapÜüüh ........(er ist eingeschlafen)....."
+				},
+				"choice": {
+					"al": "Was willst du auf deiner Party trinken?",
+					"boire": "Was? Du hast noch nichts besorgt?",
+					"rhon": "Warum denn?"
+				}
 			}
 		},
 		"fmedal": {
@@ -10420,7 +10499,8 @@
 			"kill": "Tuer {current}/{count} {nameKey}",
 			"killAtPlace": "In {place} besiegen: {current}/{count} {nameKey}",
 			"wait": "Attendre",
-			"validate": "Retourner voir {nameKey} pour valider la mission"
+			"validate": "Retourner voir {nameKey} pour valider la mission",
+			"dig": "Graben in: {place}"
 		},
 		"validate": "Valider la mission",
 		"papy": {
@@ -12746,6 +12826,101 @@
 					"win": "Well done. You have defeated me. You are worthy of receiving my ultimate reward."
 				}
 			}
+		},
+		"alzaim": {
+			"fiesta": {
+				"name": "Als Party",
+				"begin": "Ich möchte gerne eine Party in Dinotown veranstalten. Ich habe alles im Griff, aber ich möchte, dass du mir bei ein Paar Kleinigkeiten hilfst. Es wäre super, wenn du dich beeilen könntest, da die Party bald beginnt. Komm zurück zu mir, falls du die Hilfe brauchen solltest.",
+				"end": "Du bist der Beste! Es werden eine Menge Leute auf der Party sein und du hast es sogar geschafft ein paar schöne Frauen einzuladen! Hier, du hast dir eine Belohnung verdient.",
+				"isabella": {
+					"text": "Ob ich mit dir auf eine Party kommen will? Mmmhhh ....... Ja! Na klar! Ich muss nur noch ein neues Kleid finden."
+				},
+				"nurse": {
+					"text": "Du willst mich auf eine Party einladen? Aber was wird mit meinen Dinoz sein solange ich weg bin? Obwohl.. ich wohne nicht weit weg, ich könnte jederzeit sagen, dass ich heim gehe! Ich nehme deine Einladung an."
+				},
+				"shaman": {
+					"text": "Yo! Eine Party ohne den Schamanen ist doch keine Party! Kann ich noch'n paar Leute mitbringen? Keine Angst Alter, die sind total cool. Yeahhhh! Ich halt's kaum aus, sehn' uns später. Hau rein Kumpel......."
+				},
+				"bao": {
+					"text": "Ich bin so froh dich wieder zu sehen mein junger Dinozmeister! Eine Party sagst du?! So süß von dir, dass du an mich denkst! Es ist Jahre her, seitdem ich das letzte Mal getanzt habe."
+				},
+				"spelele": {
+					"text": "Hallo! Eine Party in Dinoville? Ja, gute Idee. Wenn ich in die Stadt gehe wärmt mich das bestimmt ein wenig auf. Außerdem könnte mir mein Tutor bei dem Bericht für die Universität helfen."
+				},
+				"hulot": {
+					"text": "Dieses mysteriöse Land verlassen um die Leser vom Hellno Magazin zu treffen... Mutter Natur verlassen für ein erkundetes Land. Mal richtig feiern. Hört sich gut an! Ich werde da sein....."
+				},
+				"dian": {
+					"text": "Meine geliebten Korgonen alleine lassen? Das Camp verlassen? Ich weiß nicht ob ich das tun kann... Wer soll den verschollenen Touristen helfen? Wer warnt sie vor den Gefahren die vor ihnen liegen? Das wird nicht angenehm für sie sein.."
+				}
+			},
+			"mcrame": {
+				"name": "Würstchen oder nichts",
+				"begin": "Die Gäste werden weite Reisen hinter sich haben, sie werden ein Festmahl brauchen um in Topform zu sein. Leider habe ich nichts für sie zu essen. Denkst du, dass du auch das Essen besorgen kannst?",
+				"end": "Ausgezeichnet, die Würstchen sind ein echter Leckerbissen! Aber sie werden alle total durstig machen, aber genau das ist was wir wollen! Hier, nimm deine Belohnung.",
+				"ask": {
+					"text": "Ich würde dir gerne ein paar von den Goblinwürsten geben, aber dieses Mal musst DU MIR einen Gefallen tun! Hilf mir die Gauner loszuwerden. Sie wollen meine Würstchen klauen!"
+				},
+				"thieves": {
+					"name": "Würstchendiebe",
+					"text": "Du siehst einen Dieb der eine Goblinwurst klauen will!"
+				},
+				"attack": {
+					"name": "Auf sie!"
+				},
+				"gang": {
+					"name": "Würstchendiebe",
+					"text": "Oh nein, einer der Diebe hat die anderen Mitglieder der Gang alarmiert!"
+				},
+				"chase": {
+					"name": "Verjagen"
+				},
+				"thanks": {
+					"text": "Danke sehr! Hier, nimm........ es sind genug Würstchen für einen ganzen Monat!"
+				}
+			},
+			"alcool": {
+				"name": "Al Cool",
+				"begin": "Aaach Mist! Ich hab immer noch einen Kater von meiner Party gestern Nacht und hatte deshalb keine Zeit die Getränke zu holen! Kannst du das für mich übernehmen?",
+				"end": "Perfekt! Jetzt haben wir alles um eine riesige Party zu schmeißen. Deine Belohnung hast du dir redlich verdient!",
+				"water": {
+					"name": "Wasser holen",
+					"text": "Du holst ein wenig Wasser vom Jungbrunnen, nur um Papy Joe glücklich zu machen."
+				},
+				"shaman": {
+					"text": "Yo! Lava Sirup? Klar hab ich davon was. Ich geb dir was wenn du mir dafür drei geschliffene Silex und ein Feuerzeug für meine Pfeife besorgst. Ansonsten kann ich das Teil ja nicht rauchen!"
+				},
+				"flint": {
+					"name": "3 geschliffene Silex geben"
+				},
+				"syrup": {
+					"name": "Lavasirup mitnehmen",
+					"text": "Der Schamane hat dir das Lava Sirup gegeben. Jetzt brauchst du nur noch ein wenig Eis für die perfekten Cocktails!"
+				},
+				"spelele": {
+					"text": "Hey! Ich hab gehört, dass du etwas Kühles suchst um deinen Getränken den letzten Schliff zu verpassen? Hast du drüber nachgedacht ein paar Eiswürfel zu holen? Du musst dich nur hinknien um welche zu holen, aber ich empfehle dir große Eiswürfel zu nehmen, ansonsten schmelzen sie zu schnell. Du wirst ein wenig graben müssen um die Größten zu finden, du hast doch eine Schaufel oder?!"
+				},
+				"ice": {
+					"text": "Du hast einen riesigen Eiswürfel gefunden. Es scheint so als ob du die Cocktails heute machen wirst!"
+				}
+			},
+			"minuit": {
+				"name": "Ausgang bis Mitternacht",
+				"begin": "Du musst Al's Party überleben......",
+				"end": "Du hattest eine wirklich gute Zeit auf der Party. Sie war ein voller Erfolg, somit hast du dir eine dicke Belohnung verdient.",
+				"party": {
+					"name": "Partyzeit",
+					"text": "Die Party ist in vollem Gange. Du versuchst heimlich zu verschwinden, aber Al schnappt dich und zwingt dich die ganze Nacht zu tanzen......."
+				}
+			},
+			"magne": {
+				"name": "Magnetischer Exzess",
+				"begin": "Während der Party hat Al so sehr getanzt, dass er alle Papagaragaks von den Magnetischen Steppen angelockt hat. Schnell, besiege sie um die Bewohner zu beschützen!",
+				"end": "Gut gemacht! Du hast die Stadt gerettet, was nicht einfach war, denn diese Monster waren sehr stark!",
+				"kill": {
+					"name": "Die Papagaragaks besiegen"
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -13356,8 +13531,8 @@
 		"finisher": "Letzter Schlag: {name}.",
 		"escaped": "Die Zeit ist um und Biosha ist mit {hp} Lebenspunkten geflohen.",
 		"attack": "Biosha angreifen",
-		"attacksLeft": "Du hast heute noch {left} von {total} Angriffen.",
-		"attacksBack": "Deine Angriffe kommen in {time} zurück.",
+		"nextAttack": "Du kannst in {time} wieder angreifen.",
+		"waiting": "Warte, bis du an der Reihe bist …",
 		"result": "Du hast Biosha {damage} Lebenspunkte genommen.",
 		"finalBlow": "Der letzte Schlag war deiner! Biosha ist gefallen.",
 		"mine": "Du bist auf Platz {position} mit {damage} Schaden.",
@@ -13370,7 +13545,7 @@
 		"fighters": "Spieler, die ihn angegriffen haben: {count}",
 		"empty": "Noch hat ihn niemand angegriffen. Sei der Erste.",
 		"notStarted": "Im Moment gibt es keinen Kampf gegen Biosha.",
-		"rules": "Der ganze Server kämpft gegen denselben Biosha und sein Leben füllt sich nie wieder auf. Jeder Angriff kostet eine Aktion jedes Dinoz deiner Gruppe, oder einen Trank von Madame Irma, wenn er keine mehr hat, und bringt Gold und Erfahrung. Das Gold kommt öfter ×10 als in anderen Kämpfen, und mit 10 % Chance gibt es ein Rang-Ei, von F bis SSS. Deine Dinoz verlieren kein Leben, aber die benutzten Gegenstände werden verbraucht.",
+		"rules": "Der ganze Server kämpft gegen denselben Biosha und sein Leben füllt sich nie wieder auf. Du kannst ihn alle 5 Minuten angreifen, so oft du willst. Jeder Angriff kostet eine Aktion jedes Dinoz deiner Gruppe, oder einen Trank von Madame Irma, wenn er keine mehr hat, und bringt Gold und Erfahrung. Das Gold kommt öfter ×10 als in anderen Kämpfen. Deine Dinoz verlieren kein Leben, aber die benutzten Gegenstände werden verbraucht.",
 		"portrait": "Biosha mit halbem Gesicht aus Metall und einem roten Auge",
 		"boss": "Biosha mit dem Körper einer Roboterspinne",
 		"taunts": {
@@ -13386,10 +13561,8 @@
 		"potionsMissing": "Dein Dinoz hat keine Aktion mehr: Du brauchst 1 Trank von Madame Irma und hast {stock}. | Deine Dinoz haben keine Aktion mehr: Du brauchst {potions} Tränke von Madame Irma und hast {stock}.",
 		"reward": "Du bekommst {gold} Gold und {xp} Erfahrung.",
 		"levelUp": "Ein Dinoz kann aufsteigen!",
-		"egg": "Biosha hat ein Ei von Rang {rank} fallen lassen!",
-		"prizes": "Preise der Rangliste",
-		"prizePositions": "Plätze {from} bis {to}",
-		"prizeOthers": "Alle anderen, ab {attacks} Angriffen",
+		"rankEgg": "Zufälliges Rang-Ei, von F bis SSS",
+		"prizes": "Preis für alle, wenn Biosha fällt",
 		"news": {
 			"countdown": "Der Server fällt in",
 			"over": "Bioshas Frist ist abgelaufen",

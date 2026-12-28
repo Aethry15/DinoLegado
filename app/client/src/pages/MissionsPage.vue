@@ -162,6 +162,7 @@ export default defineComponent({
 			// Las misiones del Rey las da la Capitana de la Guardia.
 			if (groupLower === 'roi') return this.$t('npc.king.names.captain');
 			if (groupLower === 'rhubar') return this.$t('npc.fmedal.names.rhubarbe');
+			if (groupLower === 'alzaim') return this.$t('npc.alzaim.names.al');
 			const groupToNpcKey: Record<string, string> = {
 				bob: 'baoBob',
 				dian: 'dian',

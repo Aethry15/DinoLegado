@@ -1819,34 +1819,35 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 	},
 	/**
 	 * Biosha, el jefe del evento «The Avengers, Bioshasday». Su vida es una sola para todo el servidor:
-	 * cada ataque empieza con la que le queda (`hp`) sobre la total (`maxHp`). Pega muy duro, pero es lento
-	 * (monsterBonuses.ts): un Dino con iniciativa siempre actúa antes que él.
+	 * cada ataque empieza con la que le queda (`hp`) sobre la total (`maxHp`). Las demás estadísticas son las
+	 * del Venerable, con algo más de defensa, y su Ráfaga binaria pega como el ataque de este.
 	 */
 	[Boss.BIOSHA]: {
 		id: Boss.BIOSHA,
 		boss: true,
 		name: 'biosha',
-		level: 80,
+		level: 50,
 		elements: {
-			fire: 45,
-			wood: 15,
-			water: 15,
-			lightning: 60,
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
 			air: 0
 		},
-		bonus_attack: 40,
-		// Tuned by measuring: three Dinoz of level 60 take off some 380 per attack, and the strongest groups
-		// around 1300. Without resilience, five attacks of these would end the event.
-		resilience: 30,
+		bonus_attack: 0,
+		// The Venerable has 60: with it, the strongest groups ended with him too soon.
+		bonus_defense: 80,
+		resilience: 0,
 		hp: BIOSHA_MAX_HP,
 		maxHp: BIOSHA_MAX_HP,
-		// Each attack pays about what an ordinary fight does: measured in five places, from level 10 to 60.
+		// The XP of about an ordinary fight, before BIOSHA_XP_MULTIPLIER, and 15 % more gold than one.
 		xp: 20,
-		gold: 1,
+		gold: 1.15,
 		odds: 0,
-		skills: [Skill.METEORES, Skill.FOUDRE, Skill.M_BIOSHA_BINARY, Skill.COUP_DOUBLE],
+		skills: [Skill.M_BIOSHA_BINARY],
 		zones: [],
 		canBeCaptured: false,
+		noMove: true,
 		entrance: EntranceEffect.FALL
 	}
 };

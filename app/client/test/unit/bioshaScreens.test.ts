@@ -61,7 +61,7 @@ const response = (event: object | null = {}, player: object = {}, cost: object =
 			fighters: 2,
 			...event
 		},
-		player: { attacksLeft: 20, nextAttacksAt: null, damage: 0, attacks: 0, bestAttack: 0, position: null, ...player },
+		player: { nextAttackAt: null, damage: 0, attacks: 0, bestAttack: 0, position: null, ...player },
 		ranking: [
 			{ position: 1, userId: 'other', name: 'Rival', damage: 4790, attacks: 6, bestAttack: 860 },
 			{ position: 2, userId: 'me', name: 'Yo', damage: 1337, attacks: 1, bestAttack: 1337 }
@@ -97,7 +97,7 @@ describe('the clock', () => {
 });
 
 describe('the hacked news', () => {
-	const content = 'JA JA JA JA. Soy Biosha.\n\n## Resistirse\n\n- 20 ataques\n\nNi así me van a despeinar.';
+	const content = 'JA JA JA JA. Soy Biosha.\n\n## Resistirse\n\n- Vengan\n\nNi así me van a despeinar.';
 	const open = (props = {}) =>
 		mount(HackedNews, {
 			props: { content, publishedAt: new Date(now.getTime() - HOUR), ...props },
@@ -133,12 +133,13 @@ describe('the hacked news', () => {
 });
 
 describe('the page of Biosha', () => {
-	it('shows his life, the attacks left and who hits him hardest', async () => {
+	it('shows his life, the time left and who hits him hardest', async () => {
 		const wrapper = await openPage();
 		expect(wrapper.find('h1').text()).toBe('The Avengers, Bioshasday');
 		expect(wrapper.find('[role=progressbar]').attributes('aria-valuenow')).toBe('19580');
 		expect(wrapper.find('[role=timer]').text()).toBe('45:00:00');
-		expect(wrapper.text()).toContain('Te quedan 20 de 20 ataques hoy.');
+		expect(wrapper.find('.biosha__attack').text()).toBe('Atacar a Biosha');
+		expect(wrapper.text()).toContain('cada 5 minutos, todas las veces que quieras');
 		expect(wrapper.find('.biosha-board__me').text()).toContain('Yo');
 		wrapper.unmount();
 	});
@@ -153,11 +154,9 @@ describe('the page of Biosha', () => {
 			xpEarned: 159,
 			levelUp: true,
 			biosha: {
-				egg: 'SS',
 				damage: 379,
 				hp: 19_201,
 				maxHp: 50_000,
-				attacksLeft: 19,
 				totalDamage: 1716,
 				position: 2,
 				defeated: false
@@ -165,6 +164,7 @@ describe('the page of Biosha', () => {
 		});
 		const button = wrapper.find('.biosha__attack');
 		await Promise.all([button.trigger('click'), button.trigger('click')]);
+		expect(service.attack).toHaveBeenCalledTimes(1);
 		await flushPromises();
 		await vi.dynamicImportSettled();
 		await flushPromises();
@@ -177,7 +177,6 @@ describe('the page of Biosha', () => {
 		expect(result).toContain('Le quitaste 379 puntos de vida a Biosha.');
 		expect(result).toMatch(/Ganaste 6.?100 de oro y 159 de experiencia\./);
 		expect(result).toContain('¡Hay un Dino listo para subir de nivel!');
-		expect(result).toContain('¡Biosha soltó un huevo de rango SS!');
 		await wrapper.find('.biosha-result button').trigger('click');
 		expect(wrapper.find('.fight').exists()).toBe(false);
 		expect(wrapper.find('.biosha__attack').exists()).toBe(true);
@@ -200,21 +199,34 @@ describe('the page of Biosha', () => {
 		poor.unmount();
 	});
 
-	it('lists the prizes of the ranking', async () => {
+	it('says that the attack is waiting for its turn', async () => {
 		const wrapper = await openPage();
-		const rows = wrapper.findAll('.biosha-prizes tr').map(row => row.text());
-		expect(rows).toHaveLength(5);
-		expect(rows[0]).toContain('Puestos 1 a 5');
-		expect(rows[0]).toContain('×100');
-		expect(rows[4]).toContain('Los demás, con 20 ataques o más');
+		service.attack.mockReturnValue(new Promise(() => undefined));
+		await wrapper.find('.biosha__attack').trigger('click');
+		expect(wrapper.find('.biosha__attack').text()).toBe('Esperando tu turno…');
+		expect(wrapper.find('.biosha__attack').attributes('disabled')).toBeDefined();
 		wrapper.unmount();
 	});
 
-	it('says when the attacks come back', async () => {
-		const nextAttacksAt = new Date(now.getTime() + 21 * HOUR).toISOString();
-		const wrapper = await openPage(response({}, { attacksLeft: 0, nextAttacksAt }));
+	it('counts the five minutes to the next attack, and then lets the player attack', async () => {
+		const wrapper = await openPage(response({}, { nextAttackAt: new Date(now.getTime() + 2000).toISOString() }));
+		expect(wrapper.text()).toContain('Podrás volver a atacar en 00:00:02.');
 		expect(wrapper.find('.biosha__attack').attributes('disabled')).toBeDefined();
-		expect(wrapper.text()).toContain('Vuelves a tener ataques en 21:00:00.');
+		await vi.advanceTimersByTimeAsync(2000);
+		expect(wrapper.text()).not.toContain('Podrás volver a atacar');
+		expect(wrapper.find('.biosha__attack').attributes('disabled')).toBeUndefined();
+		wrapper.unmount();
+	});
+
+	it('shows one prize for everyone', async () => {
+		const wrapper = await openPage();
+		expect(wrapper.find('.biosha-prizes h3').text()).toBe('Premio para todos si Biosha cae');
+		expect(wrapper.findAll('.biosha-prizes__prize').map(prize => prize.text())).toEqual([
+			'×1',
+			'×10',
+			'×1 F–SSS',
+			'×50'
+		]);
 		wrapper.unmount();
 	});
 

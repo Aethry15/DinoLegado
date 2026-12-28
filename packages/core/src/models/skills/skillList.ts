@@ -1068,9 +1068,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		tree: SkillTreeType.ETHER,
 		unlockedFrom: [Skill.PROTEINES_DINOZIENNES],
 		isBaseSkill: false,
-		isSphereSkill: false,
-		priority: 7,
-		probability: 10
+		isSphereSkill: false
 	},
 	[Skill.CARAPACE_DE_MAGMA]: {
 		id: Skill.CARAPACE_DE_MAGMA,
@@ -5287,14 +5285,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		id: Skill.M_BIOSHA_BINARY,
 		name: 'BioshaBinary',
 		type: SkillType.A,
-		energy: Energy.E25,
-		element: [ElementType.LIGHTNING],
+		energy: Energy.E20,
+		element: [ElementType.VOID],
 		activatable: false,
 		unlockedFrom: [],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
-		probability: 25,
+		probability: 100,
 		visualEffect: SkillVisualEffect.PROJECTILE,
 		fx: 'binary'
 	},

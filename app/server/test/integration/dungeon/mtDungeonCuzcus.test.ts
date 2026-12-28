@@ -419,7 +419,8 @@ describe('Z-A Cuzcus Demyom', () => {
 			? await prisma.dinozStatus.create({ data: { dinozId: id, statusId: curse } })
 			: null;
 		const prepared = await prepare(f);
-		const seed = createHash('sha256').update('j14c-demonstration-input:75').digest('hex');
+		// This Pigmou knows CELERITE and BRAVE: a seed where both fall, now that they speed it up.
+		const seed = createHash('sha256').update('j14c-demonstration-input:45').digest('hex');
 		const control = await prisma.mtDungeonFightAttempt.updateMany({
 			where: { token: prepared.token, runId: f.run.id, status: 'PREPARED', atomicPreparationVersion: 2 },
 			data: { fightSeed: seed }

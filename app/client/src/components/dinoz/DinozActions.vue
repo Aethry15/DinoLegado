@@ -995,6 +995,7 @@ export default defineComponent({
 									});
 									break;
 								}
+								case 'mission':
 								case 'scenario':
 									if (reward.messageKey) {
 										this.$toast.open({

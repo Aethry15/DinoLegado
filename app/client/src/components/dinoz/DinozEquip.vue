@@ -21,7 +21,7 @@
 				:src="getImgURL('item', `item_${itemNameList[item]}`)"
 				:alt="itemNameList[item]"
 				@click="unequip(item)"
-				:class="{ locked: isLocked(item), discharged: isDischargedScale(item) }"
+				:class="{ locked: isLocked(item) }"
 			>
 				<template #content>
 					<h1 v-html="formatContent($t(`items.name.${itemNameList[item]}`))" />
@@ -218,11 +218,6 @@ export default defineComponent({
 		&:hover {
 			outline: 1px solid white;
 			cursor: pointer;
-		}
-		&.locked,
-		&.discharged {
-			filter: grayscale(100%);
-			opacity: 0.95;
 		}
 		&.locked {
 			&:hover {

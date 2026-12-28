@@ -433,7 +433,8 @@ function canAddItemToInventory(
 ): boolean {
 	const itemFiche = itemList[item];
 	const inventoryItem = user.items.find(entry => entry.itemId === itemFiche.itemId);
-	const maxQuantity = user.shopKeeper ? Math.round(itemFiche.maxQuantity * 1.5) : itemFiche.maxQuantity;
+	const maxQuantity =
+		user.shopKeeper && item !== Item.DEMON_TICKET ? Math.round(itemFiche.maxQuantity * 1.5) : itemFiche.maxQuantity;
 	return !inventoryItem || inventoryItem.quantity < maxQuantity;
 }
 

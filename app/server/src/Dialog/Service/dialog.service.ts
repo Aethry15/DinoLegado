@@ -11,6 +11,7 @@ import { dinozStatusIdByKey } from '@dinorpg/core/models/dinoz/statusKeyMap.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
+import { clinicRecoveryPhase } from '../../Clinic/Service/clinicRecovery.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { assertNotMining } from '../../Mine/mineGuard.js';
 import { advanceDinozMissionOnTalk } from '../../Mission/Controller/mission.progress.js';
@@ -383,7 +384,16 @@ export async function selectDialogLink(params: SelectDialogLinkParams): Promise<
 				if (result.kind !== 'applied') throw new ExpectedError('dialogNotAvailable');
 			}
 		}
-		const targetPhase = getDialogPhase(dialog, selectedLink.target);
+		let targetPhase = getDialogPhase(dialog, selectedLink.target);
+		if (dialog.id === 'clinic_anna_services' && (targetPhase.id === 'ope' || targetPhase.id === 'oui')) {
+			const previous = await tx.dinozSurgery.findUnique({
+				where: { dinozId: params.dinozId },
+				select: { startedAt: true, finishedAt: true }
+			});
+			if (previous?.finishedAt) {
+				targetPhase = clinicRecoveryPhase(targetPhase, previous.startedAt, currentContext.now);
+			}
+		}
 		return enterDialogPhase(tx, dialog, targetPhase, params.userId, params.dinozId, { now: params.now });
 	});
 }

@@ -8,6 +8,8 @@ import type { AxiosRequestConfig } from 'axios';
 import { api } from '../utils/http';
 
 type AdmissionStatus = { open: boolean; capacity?: number | null; admitted?: number; available?: number };
+export type AccountProfile = UserProfile & { nicknameAvailableAt?: string | null };
+export type NicknameChange = { code: 'changed'; name: string; availableAt: string };
 
 export const UserService = {
 	getAdmissionStatus(): Promise<AdmissionStatus> {
@@ -33,8 +35,11 @@ export const UserService = {
 			silent: true
 		});
 	},
-	getMyProfile(): Promise<UserProfile> {
-		return api.get<UserProfile>('/users/me/profile');
+	getMyProfile(): Promise<AccountProfile> {
+		return api.get<AccountProfile>('/users/me/profile');
+	},
+	changeNickname(name: string) {
+		return api.patch<NicknameChange>('/users/me/nickname', { name }, { silent: true });
 	},
 	getPublicProfile(id: string): Promise<UserProfile> {
 		return api.get<UserProfile>(`/users/${encodeURIComponent(id)}/profile`);

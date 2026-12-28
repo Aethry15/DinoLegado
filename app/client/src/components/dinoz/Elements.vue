@@ -107,6 +107,8 @@ export default defineComponent({
 		cursor: help;
 		.numb {
 			width: 100%;
+			// The Demon Shop card breaks long names anywhere: keep the digits of a number together
+			white-space: nowrap;
 			span {
 				color: white;
 				font-size: 13.3px;

@@ -1,12 +1,9 @@
 import {
-	BIOSHA_DAY_MS,
-	BIOSHA_DAYS,
 	BIOSHA_DURATION_MS,
 	BIOSHA_MAX_HP,
 	BIOSHA_RANKING_SIZE,
 	type BioshaAttackCost,
-	bioshaAttacksLeft,
-	bioshaEventDay,
+	bioshaNextAttack,
 	type BioshaRankingEntry,
 	type BioshaResponse,
 	bioshaStatus
@@ -106,11 +103,10 @@ export async function getBiosha(
 		db.bioshaFighter.findUnique({ where: { eventId_userId: { eventId: event.id, userId } } }),
 		bioshaPosition(db, event.id, userId),
 		bioshaRanking(db, event.id),
-		db.bioshaFighter.count({ where: { eventId: event.id } }),
+		db.bioshaFighter.count({ where: { eventId: event.id, attacks: { gt: 0 } } }),
 		dinozId ? bioshaAttackCost(db, userId, dinozId) : null
 	]);
 	const status = bioshaStatus(event, now);
-	const nextDay = bioshaEventDay(event.startAt, now) + 1;
 	return {
 		event: {
 			id: event.id,
@@ -124,11 +120,7 @@ export async function getBiosha(
 			fighters
 		},
 		player: {
-			attacksLeft: bioshaAttacksLeft(event, record, now),
-			nextAttacksAt:
-				status === 'active' && nextDay < BIOSHA_DAYS
-					? new Date(event.startAt.getTime() + nextDay * BIOSHA_DAY_MS).toISOString()
-					: null,
+			nextAttackAt: bioshaNextAttack(record?.attackedAt, now)?.toISOString() ?? null,
 			damage: record?.damage ?? 0,
 			attacks: record?.attacks ?? 0,
 			bestAttack: record?.bestAttack ?? 0,
@@ -154,7 +146,7 @@ export async function closeBioshaEvent(tx: Tx, eventId: number, now: Date) {
 			defeated: status === 'defeated',
 			hpLeft: event.hp,
 			finisher: event.finisher?.name ?? null,
-			fighters: await tx.bioshaFighter.count({ where: { eventId } }),
+			fighters: await tx.bioshaFighter.count({ where: { eventId, attacks: { gt: 0 } } }),
 			top: await bioshaRanking(tx, eventId, 10)
 		},
 		status === 'defeated' ? (event.defeatedAt ?? now) : event.endAt

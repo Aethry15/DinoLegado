@@ -1,18 +1,16 @@
 import {
-	BIOSHA_DAY_MS,
+	BIOSHA_DURATION_MS,
 	BIOSHA_FIGHT_TIMEOUT,
 	BIOSHA_MAX_HP,
 	BIOSHA_TAUNTS,
-	bioshaAttacksLeft,
-	bioshaEventDay,
-	bioshaPrize,
+	bioshaNextAttack,
 	bioshaStatus
 } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
-import type { FightStep, HitStep } from '@dinorpg/core/models/fight/fightStep.js';
-import { Item } from '@dinorpg/core/models/items/itemList.js';
+import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
 import { Boss, bossList } from '@dinorpg/core/models/monster/bossList.js';
-import { Skill } from '@dinorpg/core/models/skills/skillList.js';
+import type { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
+import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it } from 'vitest';
 
 import { readBioshaStart } from '../../src/Biosha/Service/bioshaEvent.service.js';
@@ -23,8 +21,7 @@ import { calculateFightVsMonsters } from '../../src/utils/fight/calculateFightVs
 type Team = Parameters<typeof calculateFightVsMonsters>[0];
 type User = Parameters<typeof calculateFightVsMonsters>[1];
 
-/** SPRINT gives 6 points of initiative. */
-const dinoz = (id: number, power: number, skills: Skill[] = []) =>
+const dinoz = (id: number, power: number) =>
 	({
 		id,
 		userId: 'player',
@@ -40,7 +37,7 @@ const dinoz = (id: number, power: number, skills: Skill[] = []) =>
 		nbrUpAir: power,
 		clanEggRank: null,
 		items: [],
-		skills: skills.map(skillId => ({ skillId })),
+		skills: [],
 		status: [],
 		catches: []
 	}) as unknown as Team[number];
@@ -64,21 +61,35 @@ describe('Biosha in combat', () => {
 		expect(fight([dinoz(1, 60)], 'last', 1).bioshaHpLeft).toBe(0);
 	});
 
-	it('always acts after a Dinoz with initiative', () => {
-		for (let seed = 0; seed < 300; seed++) {
-			const { steps } = fight([dinoz(1, 12, [Skill.SPRINT])], `slow-${seed}`);
-			const first = steps.find((step): step is HitStep => step.action === 'hit');
-			expect(first?.fighter.id).toBe(1);
-		}
+	it('has the stats of the Venerable, with more life and some more defence', () => {
+		const stats = ({ level, elements, bonus_attack, bonus_defense, resilience, noMove }: MonsterFiche) => ({
+			level,
+			elements,
+			bonus_attack,
+			bonus_defense,
+			resilience,
+			noMove
+		});
+		expect(stats(bossList[Boss.BIOSHA])).toEqual({ ...stats(bossList[Boss.VENERABLE]), bonus_defense: 80 });
+		expect(bossList[Boss.BIOSHA].hp).toBe(100_000);
+		const [his, venerable] = [Skill.M_BIOSHA_BINARY, Skill.M_VENERABLE].map(skill => skillList[skill]);
+		for (const key of ['energy', 'element', 'priority', 'probability', 'type'] as const)
+			expect(his[key]).toEqual(venerable[key]);
 	});
 
-	it('hits very hard', () => {
-		const blows = Array.from({ length: 40 }, (_, seed) => fight([dinoz(1, 12)], `hard-${seed}`).steps)
-			.flat()
-			.filter((step): step is HitStep => step.action === 'hit' && step.target.id === 1 && !!step.damage)
-			.map(step => step.damage!);
-		expect(blows.length).toBeGreaterThan(20);
-		expect(blows.reduce((sum, damage) => sum + damage, 0) / blows.length).toBeGreaterThan(80);
+	it('hits as hard as the Venerable', () => {
+		const blows = (boss: Boss) =>
+			calculateFightVsMonsters(
+				[dinoz(1, 25)],
+				{ id: 'player', cooker: false } as unknown as User,
+				PlaceEnum.FORCEBRUT,
+				[{ ...bossList[boss], hp: BIOSHA_MAX_HP, maxHp: BIOSHA_MAX_HP }],
+				'same',
+				undefined,
+				{ canUseCapture: false, timeout: BIOSHA_FIGHT_TIMEOUT }
+			).steps.flatMap(step => (step.action === 'skillActivate' && step.fid < 0 ? step.targets : []));
+		expect(blows(Boss.BIOSHA).length).toBeGreaterThan(0);
+		expect(blows(Boss.BIOSHA)).toEqual(blows(Boss.VENERABLE));
 	});
 });
 
@@ -118,31 +129,23 @@ describe('the binary volley and the boasts', () => {
 	});
 });
 
-describe('the prizes of the ranking', () => {
-	it('are those of the players at Christmas, without the Golden Napodinos', () => {
-		const tickets = [1, 5, 6, 20, 21, 50, 51, 100].map(position => bioshaPrize(position, 1)?.tickets);
-		expect(tickets).toEqual([100, 100, 75, 75, 50, 50, 25, 25]);
-		expect(bioshaPrize(101, 19)).toBeNull();
-		expect(bioshaPrize(101, 20)).toEqual({ items: [{ item: Item.CHRISTMAS_TICKET, quantity: 10 }], tickets: 0 });
-		for (let position = 1; position <= 101; position++)
-			expect(bioshaPrize(position, 40)!.items.map(({ item }) => item)).not.toContain(Item.GOLDEN_NAPODINO);
+describe('the time of the event', () => {
+	it('lets a player attack again five minutes later', () => {
+		const attackedAt = new Date('2026-12-28T23:00:00Z');
+		expect(bioshaNextAttack(null, attackedAt)).toBeNull();
+		expect(bioshaNextAttack(attackedAt, new Date('2026-12-28T23:04:59.999Z'))?.toISOString()).toBe(
+			'2026-12-28T23:05:00.000Z'
+		);
+		expect(bioshaNextAttack(attackedAt, new Date('2026-12-28T23:05:00Z'))).toBeNull();
 	});
-});
 
-describe('days and attacks of the event', () => {
-	const startAt = new Date('2026-12-28T23:00:00Z');
-	const event = { hp: 10, startAt, endAt: new Date(startAt.getTime() + 2 * BIOSHA_DAY_MS) };
-	const at = (days: number) => new Date(startAt.getTime() + days * BIOSHA_DAY_MS);
-
-	it('counts the days from the start, not from midnight', () => {
-		expect(bioshaEventDay(startAt, new Date('2026-12-29T00:30:00Z'))).toBe(0);
-		expect(bioshaEventDay(startAt, new Date('2026-12-29T23:00:00Z'))).toBe(1);
-		expect(bioshaAttacksLeft(event, null, at(0.5))).toBe(20);
-		expect(bioshaAttacksLeft(event, { day: 0, dayAttacks: 20 }, at(0.9))).toBe(0);
-		expect(bioshaAttacksLeft(event, { day: 0, dayAttacks: 20 }, at(1))).toBe(20);
-		expect(bioshaAttacksLeft(event, null, at(2))).toBe(0);
-		expect(bioshaAttacksLeft({ ...event, hp: 0 }, null, at(0.5))).toBe(0);
-		expect(bioshaStatus(event, at(2))).toBe('escaped');
+	it('ends when his life or the 48 hours do', () => {
+		const startAt = new Date('2026-12-28T23:00:00Z');
+		const event = { hp: 10, endAt: new Date(startAt.getTime() + BIOSHA_DURATION_MS) };
+		expect(event.endAt.toISOString()).toBe('2026-12-30T23:00:00.000Z');
+		expect(bioshaStatus(event, startAt)).toBe('active');
+		expect(bioshaStatus(event, event.endAt)).toBe('escaped');
+		expect(bioshaStatus({ ...event, hp: 0 }, event.endAt)).toBe('defeated');
 	});
 
 	it.each([
@@ -160,15 +163,18 @@ describe('days and attacks of the event', () => {
 });
 
 describe('news of the event', () => {
-	it('names the admins and the attacks of each day in the four languages', () => {
+	it('names the admins in the four languages, and the prize for everyone only if he falls', () => {
 		for (const lang of ['ES', 'EN', 'FR', 'DE'] as const) {
 			const [title, content] = bioshaHackCopy(lang);
 			expect(title).toBe('The Avengers, Bioshasday');
-			for (const words of ['Aethry', 'Freenzy', 'Ethernal', '48', '20']) expect(content).toContain(words);
+			for (const words of ['Aethry', 'Freenzy', 'Ethernal', '48']) expect(content).toContain(words);
 			// His life and the ranking are only seen when facing him.
 			expect(content).not.toMatch(/50.?000|ranking|clasificaci|classement|rangliste/i);
 			const ending = { hpLeft: 0, finisher: 'Ana', fighters: 12, top: [{ position: 1, name: 'Ana', damage: 900 }] };
+			const prize = /servidor y llega|whole server|tout le serveur|ganzen Server/;
 			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toContain('- 1. Ana: 900');
+			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toMatch(prize);
+			expect(bioshaEndCopy(lang, { ...ending, defeated: false, hpLeft: 7 })[1]).not.toMatch(prize);
 			expect(bioshaEndCopy(lang, { ...ending, defeated: false, hpLeft: 7 })[1]).not.toContain('Ana.');
 		}
 	});

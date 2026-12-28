@@ -1,6 +1,6 @@
 ## 1. Respekt und Verhalten
 
-DinoRPG Remastered muss fair und respektvoll genutzt werden.
+DinoLegado muss fair und respektvoll genutzt werden.
 
 - Beleidigungen, Drohungen, Belästigungen, diskriminierende Äußerungen sowie eindeutig rechtswidrige oder unangemessene Inhalte sind verboten.
 - Spam, missbräuchliche Werbung, Identitätsdiebstahl, die Veröffentlichung personenbezogener Daten Dritter sowie gefährliche, betrügerische oder irreführende Links sind verboten.
@@ -27,12 +27,12 @@ DinoRPG Remastered muss fair und respektvoll genutzt werden.
 
 ## 5. Meldungen und Sanktionen
 
-- Ein Bug, eine Sicherheitslücke oder ein verbotenes Verhalten kann an [contact@dinorpg.fr](mailto:contact@dinorpg.fr) gemeldet werden. Gib nach Möglichkeit den betroffenen Spielernamen, das Datum, eine genaue Beschreibung sowie vorhandene Beweise oder Schritte zur Reproduktion an.
+- Ein Bug, eine Sicherheitslücke oder ein verbotenes Verhalten kann an [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com) gemeldet werden. Gib nach Möglichkeit den betroffenen Spielernamen, das Datum, eine genaue Beschreibung sowie vorhandene Beweise oder Schritte zur Reproduktion an.
 - Eine noch nicht behobene Sicherheitslücke darf nicht veröffentlicht oder ausgenutzt werden. Eine Meldung in gutem Glauben wird nicht als Cheating-Versuch betrachtet.
 - Je nach Schwere des Verstoßes kann eine Sanktion aus einer Verwarnung, der Rücknahme eines Vorteils oder einer Transaktion, einer Einschränkung, einer Sperre oder der dauerhaften Schließung des Kontos bestehen.
 - Bei der Sanktion können insbesondere die Schwere, die Wiederholung und die Absicht des Verstoßes berücksichtigt werden.
 - Das Umgehen einer Sanktion mithilfe eines anderen Kontos, eines anderen Spielers oder auf andere Weise ist verboten.
-- Gegen eine Sanktion kann sachlich und respektvoll unter [contact@dinorpg.fr](mailto:contact@dinorpg.fr) Einspruch eingelegt werden.
+- Gegen eine Sanktion kann sachlich und respektvoll unter [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com) Einspruch eingelegt werden.
 
 ## 6. Änderungen der Spielregeln
 

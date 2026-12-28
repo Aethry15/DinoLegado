@@ -115,6 +115,8 @@ export interface DetailedFighter {
 	// Survival
 	canSurvive?: boolean;
 	canPhoenix?: boolean;
+	/** THERAPIE_DE_GROUPE has already copied a heal during this turn */
+	copiedHeal?: boolean;
 	// Costume
 	costume?: {
 		skin: MonsterFiche;

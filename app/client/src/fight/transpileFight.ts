@@ -914,11 +914,13 @@ export function transpileFight(
 				break;
 			case 'leave': {
 				if (step.animation === LeaveAnimation.BLACKHOLE) {
+					// The one that opened the hole may have gone through it already.
+					const opener = step.attackerId ?? step.fighter.id;
 					history.push({
 						action: DinoAction.SKILL,
 						skill: SkillVisualEffect.HOLE,
 						details: {
-							fid: step.attackerId ?? step.fighter.id,
+							fid: withdrawnFighterIds.has(opener) ? step.fighter.id : opener,
 							targets: [{ id: step.fighter.id, life: 0 }]
 						}
 					});
@@ -1250,6 +1252,8 @@ export function transpileFight(
 				break;
 			}
 			case 'aura': {
+				// A fighter that has fallen or left never gets ready to play an effect: the replay would stop there.
+				if (fallen.has(step.fid) || withdrawnFighterIds.has(step.fid)) break;
 				history.push({
 					action: DinoAction.SKILL,
 					skill: SkillVisualEffect.AURA,

@@ -1,5 +1,6 @@
 import { PlaceEnum } from '../../enums/PlaceEnum.js';
 import { Item } from '../../items/itemList.js';
+import { ALZAIM_MISSION_GROUP } from '../../missions/data/alzaim.missions.js';
 import {
 	ALZAIM_ARCHIVES_WAIT_HOURS,
 	ALZAIM_SCENARIO_KEY,
@@ -40,7 +41,9 @@ import type { DialogEffect } from '../dialogEffect.js';
  *   la mochila), y en la misma fase que el paso 19, así que solo se cobran una vez por cuenta.
  * - El Hombre cansado usa el retrato de Al Zeimuera (`al_zaimeur`): el original tenía un segundo
  *   dibujo (`al_zaimeur2`) que no se conserva.
- * - No están las 5 misiones de Al que se abrían después (`malzaim`, desactivadas en el original).
+ *
+ * Al terminar, Al Zeimuera se queda en la Casa de Papy José y da sus 5 misiones (`alzaimMissionDialogs`,
+ * función `malzaim`): missions/data/alzaim.missions.ts.
  */
 
 const c = (source: string) => parseCondition(source);
@@ -492,6 +495,73 @@ export const alzaimPapyRewardDialog = defineDialog({
 	),
 	inject: inPapy('heureux')
 });
+
+// Tras la búsqueda — Casa de Papy José: Al Zeimuera y sus misiones.
+const alPnj = pnj(AL, '2', 'speak');
+const AL_MISSIONS = 'al_zaimeur_missions';
+export const alMissionsDialog = defineDialog({
+	id: AL_MISSIONS,
+	place: PlaceEnum.PAPY_JOE,
+	name: `${NAMES}.al`,
+	cond: c(`${DONE}+(active(malzaim)|admin())`),
+	first: 'begin',
+	pnj: alPnj,
+	phases: phases('missions', [
+		['begin', ['bu']],
+		['bu', [], { text: '', special: [{ type: 'missions', group: ALZAIM_MISSION_GROUP }] }]
+	]),
+	links: links('missions', [['bu']])
+});
+
+/** Lo que cuenta Al de la misión recién aceptada, antes de dar el primer paso (`curmission(<misión>,0)`). */
+const alMissionTalk = (
+	mission: string,
+	list: Parameters<typeof phases>[1],
+	answers: Parameters<typeof links>[1]
+): DialogDefinition =>
+	defineDialog({
+		id: `al_zaimeur_${mission}`,
+		place: PlaceEnum.PAPY_JOE,
+		name: `${NAMES}.al`,
+		cond: c(`curmission(${mission},0)`),
+		pnj: alPnj,
+		phases: phases(mission, list),
+		links: links(mission, answers, `curmission(${mission},0)`),
+		inject: [{ dialogId: AL_MISSIONS, phaseId: 'begin', linkIds: [answers[0]![0]] }]
+	});
+
+export const alzaimMissionDialogs: DialogDefinition[] = [
+	alMissionsDialog,
+	alMissionTalk(
+		'fiesta',
+		[
+			['oui', ['quoi']],
+			['quoi', ['vie']],
+			['vie', ['revoir']],
+			['revoir', ['end']],
+			['end', [], FAST]
+		],
+		[['oui'], ['quoi'], ['vie'], ['revoir'], ['end']]
+	),
+	alMissionTalk(
+		'mcrame',
+		[
+			['hum', ['arf']],
+			['arf', ['go']],
+			['go', [], { ...FAST, frame: 'dodo' }]
+		],
+		[['hum'], ['arf'], ['go']]
+	),
+	alMissionTalk(
+		'alcool',
+		[
+			['al', ['boire']],
+			['boire', ['rhon']],
+			['rhon', [], { frame: 'dodo' }]
+		],
+		[['al'], ['boire'], ['rhon']]
+	)
+];
 
 export const alzaimDialogs: DialogDefinition[] = [
 	alzaimPapyStartDialog,

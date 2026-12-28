@@ -16,13 +16,13 @@
 		"sacrificeWait": "You recovered this Dino less than 48 hours ago. You cannot sell it again yet.",
 		"cannotSacrifice": "Remove the Dino from groups and activities and unequip its items before selling it.",
 		"unknownPrice": "There is no price for this level yet.",
-		"ticketCapacity": "This sale would exceed the 8,000 Demon Token limit.",
+		"ticketCapacity": "This sale would exceed the 12,000 Demon Token limit.",
 		"tradeChanged": "This trade has changed. Refresh and try again.",
 		"details": "Details",
 		"hideDetails": "Hide details",
 		"level": "Level {level}",
 		"attacks": "Attacks and abilities",
-		"description": "You receive the Dino as soon as you confirm the purchase. The six offers refresh daily at 00:00 UTC.",
+		"description": "All six offers refresh after each purchase, the first time you sacrifice each Dino and daily at 00:00 UTC.",
 		"tickets": "{count} demon tickets",
 		"invoke": "Summon",
 		"invoked": "Summoned",
@@ -381,7 +381,7 @@
 			"paid": "{name} left the mine ({zone}) and got: {loot}.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		},
-		"bioshaReward": "Thank you for resisting Biosha! Your prize of the ranking:<br><br>{rewards}"
+		"bioshaReward": "Biosha has fallen! This is the prize for the whole server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Login",
@@ -1754,7 +1754,9 @@
 		"biosha": {
 			"notActive": "The battle against Biosha is not under way.",
 			"defeated": "Biosha has already fallen.",
-			"noAttacksLeft": "You have used all your attacks on Biosha for today.",
+			"tooSoon": "It has not been 5 minutes since your last attack on Biosha.",
+			"alreadyAttacking": "Your last attack is still waiting for its turn.",
+			"queueFull": "Too many players are attacking Biosha. Try again in a few seconds.",
 			"wrongPlace": "Your Dinoz must be in Forcebrut to face Biosha.",
 			"followsLeader": "Your Dinoz is following another one. Attack with the leader of the group.",
 			"unavailableDinoz": "Your Dinoz is busy and cannot fight right now.",
@@ -1835,6 +1837,21 @@
 		}
 	},
 	"accountPage": {
+		"nickname": {
+			"cancel": "Cancel",
+			"title": "Change username",
+			"current": "Your current nickname is {name}.",
+			"help": "You can change it once every six months. Your new nickname will also be your login name.",
+			"placeholder": "New nickname",
+			"change": "Continue",
+			"confirm": "Use “{name}”? Once you confirm, you must wait six months to change it again.",
+			"accept": "Confirm change",
+			"saved": "Saved. Sign in with {name} and your usual password.",
+			"next": "You can change your nickname again on {date}.",
+			"invalid": "Use 3 to 20 characters and start with a letter or number. Spaces, periods, hyphens and underscores are also allowed.",
+			"taken": "This nickname is taken or reserved. Choose another.",
+			"failed": "Could not confirm the change. Check your profile and try again."
+		},
 		"userTitle": "Player: {name}",
 		"noDescription": "No description on this profile...",
 		"editProfile": "Edit my profile",
@@ -1964,6 +1981,13 @@
 			"triceragnon": "Tricerithumps"
 		},
 		"description": {
+			"winks_demon": "Demon variant of the Winks breed. Winks have strange powers. They are rare Dinoz who can mutate, both temporarily and permanently. They have developed in time a veritable science, passed from generation to generation.",
+			"gorilloz_demon": "Demon variant of the Gorilloz breed. Gorilloz are guardians of Dinoland's large forests, especially the Grumhel Forest. Although they are strong and ferocious, they rarely show themselves unless they must protect their territory from intruders. Gorilloz are at one with nature, and behind their stern looks they are very intelligent Dinoz.",
+			"wanwan_demon": "Demon variant of the Wanwan breed. Wanwan were once considered man's best friend, before they returned to the wild. Wanwan are vivacious, able to make multi-assaults, and their long, sharp teeth are deadly. Their fur conducts electricity, enabling them to store lightning and discharge when they choose.",
+			"pigmou_demon": "Demon variant of the Softpig breed. Softpigs are small animals, renowned for their ferocity and stubbornness. They only understand those more powerful than themselves. For this reason they are notoriously hard to tame, but once a Master has established his authority, they will defend him without fail.",
+			"planaille_demon": "Demon variant of the Glidwings breed. Glidwings are strange flying Dinoz. Their body contains many small receptors and muscles perfectly accustomed to control every inch of their wings. This enables them to manipulate and amplify wind and electricity, which they can use as powerful weapons. Although it must be said that they are not very intelligent and are easily controlled by a Master.",
+			"moueffe_demon": "Demon variant of the Moueffe breed. Moueffes are distant cousins of Dragons, and are proud of it. They love fire, have a tough and resistant hide, plus an outstanding sense of combat.",
+			"kabuki_demon": "Demon variant of the Kabuki breed. Natives of the Caushemesh mountains, only a few Kakubis can be found in Dinotown Kingdom. People say that a small group of them exist, living isolated on a Southern island. In any case, they are fierce fighters !",
 			"winks": "Winks have strange powers. They are rare Dinoz who can mutate, both temporarily and permanently. They have developed in time a veritable science, passed from generation to generation.",
 			"sirain": "Sirains are masters of the Atlanteid Islands. They have good tactical knowledge and always keep cool head in battle. Due to these skills, they can expose their opponents' weaknesses.",
 			"castivore": "Covered in thick hair, Castivorous are peaceful herbivores. Despite their small legs they are very agile and can run quite fast. They are loyal companions to their masters and don't cause any trouble, except when they shed their thick coat of fur.",
@@ -2553,7 +2577,7 @@
 			"PlumesDePhoenix": "Revive the Dinoz with 12 HP during the battle, increase initiative and speed by 10 but the Dinoz cannot be healed",
 			"AcclamationFraternelle": "Increase the energy recovery speed of all Dinoz by 30%",
 			"PoingDeFeu": "Increase Fire **assaults** power by 20",
-			"VideEnergetique": "5% chance to reduce the energy speed recovery by 15% when hit with an assault",
+			"VideEnergetique": "20% chance to reduce the energy speed recovery by 15% when hit with an assault",
 			"BouclierDinoz": "Automatically protect the Dinoz with the least life points by taking damage in its stead for the duration of the combat",
 			"Courbatures": "Decrease the maximum energy of an opponent by 30%",
 			"ForceControl": "The Dinoz will deal a minimum of 10 damage on assaults",
@@ -2611,7 +2635,7 @@
 			"Bigmagnon": "The Dinoz charges its opponent and stuns them for several turns",
 			"DurACuire": "Increase all defenses by 6",
 			"LoupGarou": "Attack all enemies with a Wood power of 30",
-			"Salamandre": "Attack one enemy with a Fire power of 40",
+			"Salamandre": "Attack one enemy with a Fire power of 30",
 			"BenedictionDesFees": "All allies gain 10 initiative",
 			"Bouddha": "All allies gain 10 defense for each element",
 			"TotemAncestralAeroporte": "Attack one enemy with an Air power of 30",
@@ -2628,7 +2652,7 @@
 			"Hercolubus": "Deal non-elemental damage on all foes",
 			"ReineDeLaRuche": "Drain energy from all opponents",
 			"RoiDesSinges": "Increase evasion chance by 20% for all the Dinoz in group",
-			"BigMama": "Empty the energy of the opposing Dinoz and inflicts 20 points of damage on them",
+			"BigMama": "Squashes and stuns all the enemies, and empties the energy of all the Dinoz, including those of its own Group",
 			"Yggdrasil": "Increase Wood defense of all allies by 20",
 			"BaleineBlanche": "Increase Water defense of all allies by 20",
 			"Invocateur": "Allow a Dinoz to learn its invocation skill.",
@@ -4313,7 +4337,8 @@
 			"upgrd": "Summit Guardian",
 			"updwn": "Lower Guardian",
 			"rhubar": "Spirit of Rhubabao'riley",
-			"biosha": "Biosha"
+			"biosha": "Biosha",
+			"vol1": "Merguez Thief"
 		},
 		"status": {
 			"asleep": "Asleep",
@@ -4504,6 +4529,10 @@
 		}
 	},
 	"pmi": {
+		"dinos": "Dinoz",
+		"missions": "Missions",
+		"total": "Total",
+		"intro": "With {book}, you can track the missions of each of your Dinoz.",
 		"title": "Illustrated Mission Guidebook",
 		"navigation": "My Dinoz’s quests",
 		"openDinozMenu": "Open my Dinoz menu",
@@ -4564,6 +4593,7 @@
 					"soinok": "All done! Come back in an hour; your Dinoz will be as good as new!",
 					"soinok2": "Hello again! I hope the wait was not too long.",
 					"soinko": "Sorry, only one Dinoz can receive treatment every 20 hours. Please come back later.",
+					"surgeryRecovery": "I’m sorry, Master. Your Dino needs 30 days to recover from its last cosmetic operation. Come back then and I’ll be happy to help.",
 					"ope": "Cosmetic surgery permanently changes your Dinoz’s face. It takes one hour and is allowed once every 30 days per Dinoz. Rare visual features may be lost. Do you want to continue?",
 					"oui": "Your Dinoz is now with the surgeon. Come back in one hour to discover its new face!",
 					"non": "Your Dinoz looks relieved. You decide to keep its familiar appearance."
@@ -9765,7 +9795,56 @@
 			"names": {
 				"tiredMan": "Tired Man",
 				"wineSeller": "Wine Merchant",
-				"al": "Al Zaimeur"
+				"al": "Al Zaimeur",
+				"bao": "Miss Bao"
+			},
+			"missions": {
+				"dialog": {
+					"begin": "Hey! It's been a while... I've got some missions for you if you're interested?"
+				},
+				"choice": {
+					"bu": "Check list of missions."
+				}
+			},
+			"fiesta": {
+				"dialog": {
+					"oui": "Yeah, I'm celebrating my homecoming.",
+					"quoi": "Why not? I missed the chance to live the student life, so now I'm trying to make up for it. By the way, you missed one of my parties last night, all of Dinotown was there.",
+					"vie": "Of course not. I'd like to have another one, but not an amateurish one like last time, I want a massive party, a real fiesta! It would be great if there were people my own age there, people who really know how to party! Could you see if anyone you know wants to come?",
+					"revoir": "Oh .... if you know some girls .... do you think you could ask them too, hehe! Entry is free for girls....................... One more thing, do you know someone called Tanguy? No? Ok, don't worry. It's just that everyone keeps saying I look like him, but I don't know who he is!",
+					"end": "We need to send out the invitations to the Fiesta."
+				},
+				"choice": {
+					"oui": "Do you want to organise a party?",
+					"quoi": "What? You're still celebrating?",
+					"vie": "What? This isn't your first party?",
+					"revoir": "Yeah, it'll be good to see some of my friends again!",
+					"end": "................"
+				}
+			},
+			"mcrame": {
+				"dialog": {
+					"hum": "To be honest, I got up a bit late this morning and didn't have time. Could you get them for me? Grandpa Joe is tired after all the parties, someone needs to stay here and take care of him, is that OK? Remember to get the burnt ones like last time ok? I can't wait to eat some again, mmmmmm...",
+					"arf": "You rock! It's going to be the best party of the year. Everyone will stay up until at least.... midnight! Haha, it's gonna be fun!",
+					"go": "You set off in search of the merguez. It seems that Al has fallen asleep while standing up!"
+				},
+				"choice": {
+					"hum": "Have you got the merguez?",
+					"arf": "Ok, I'll go and get them.",
+					"go": "Sure..."
+				}
+			},
+			"alcool": {
+				"dialog": {
+					"al": "Ah, it's you? Sorry I didn't recognise you, I'm having trouble opening my eyes ... I'm really tired. You're right, all we need to do now is get some drinks.",
+					"boire": "No, Grandpa Joe wouldn't let me go and get them, he doesn't trust me. He says I'm not sensible enough. He'd prefer it if everyone drank pure water from the Fountain of Youth ... but we're too young for that, we need something to really get the party started! Apparently Lava syrup does the trick! Could you go and get some? We need something else to go with it though. You look like you're up to the job!",
+					"rhon": "RRHOONNNN .... PPPSHHHUITTTT .... RONRRRORONNROON..... PSHHHHUIHHHHHHUUIII ........(he's asleep)....."
+				},
+				"choice": {
+					"al": "What do you want to drink at the party?",
+					"boire": "What? You haven't got any?",
+					"rhon": "Oh yeah? Why's that?"
+				}
 			}
 		},
 		"fmedal": {
@@ -10420,7 +10499,8 @@
 			"kill": "Kill {current}/{count} {nameKey}",
 			"killAtPlace": "Defeat in {place}: {current}/{count} {nameKey}",
 			"wait": "Wait",
-			"validate": "Return to {nameKey} to validate the mission"
+			"validate": "Return to {nameKey} to validate the mission",
+			"dig": "Dig in {place}"
 		},
 		"validate": "Validate the mission",
 		"papy": {
@@ -12746,6 +12826,101 @@
 					"win": "Well done. You have defeated me. You are worthy of receiving my ultimate reward."
 				}
 			}
+		},
+		"alzaim": {
+			"fiesta": {
+				"name": "Al's Party",
+				"begin": "I'd really like to organise a big party in Dinotown to celebrate my homecoming. I've got most of it under control, but I still need you to do me a couple of favours. You'll need to be quick though as the party's going to start soon! Come and see me again if you need any help.",
+				"end": "You're the best! Loads of people are going to be at the party and you've even managed to invite some pretty girls. Here, you deserve a nice reward.",
+				"isabella": {
+					"text": "Do I want to come to a party with you? Mmmmmm ....... Yes! Of course! I just need to find a new dress to wear."
+				},
+				"nurse": {
+					"text": "You want to invite me to a party? But what will happen to my dear Dinoz whilst I'm away? Although I don't live very far away, I could just say I'm going home! I accept your invitation!"
+				},
+				"shaman": {
+					"text": "Yo! A party isn't a party without the Shaman! Can I bring some friends? Don't worry, they're cool. Yeahhhh! I can't wait, I'll see you there. Later dude........."
+				},
+				"bao": {
+					"text": "I'm so happy to see you again my young Dinoz master! A party you say? It's so cute of you to think of me, it's been years since I've been dancing."
+				},
+				"spelele": {
+					"text": "Hello! A party in Dinotown? Yeah good idea. Walking into town would warm me up a bit and I could even get my tutor to help me with my report at the University."
+				},
+				"hulot": {
+					"text": "To leave this mysterious land to meet the readers of Hellno magazine ... To leave Mother Nature for a developed land and celebrate joy and love, Emotional Scene! I'll be there........."
+				},
+				"dian": {
+					"text": "Leave my dear Korgons? Leave the camp? I'm not sure if I can do that ... Who will help lost tourists? Who will warn them of the dangers that lie ahead? It's not going to be very pleasant for them."
+				}
+			},
+			"mcrame": {
+				"name": "Merguez or Nothing",
+				"begin": "The guests are travelling a long way to come to the party so they'll need to have a really good meal to be in top form. Unfortunately I haven't got anything for them to eat. Do you think you could go and get some food for tonight?",
+				"end": "Fantastic, they're in for a real treat! These burnt merguez will make everyone very thirsty, but that's just what we want! Haha! Here, take your reward.",
+				"ask": {
+					"text": "I'd love to give you some burnt merguez, but this time I need YOU to do ME a favour! Help me get rid of the crooks who keep pinching my sausage!"
+				},
+				"thieves": {
+					"name": "Merguez Thief",
+					"text": "You see a thief trying to steal a merguez!"
+				},
+				"attack": {
+					"name": "Fight!"
+				},
+				"gang": {
+					"name": "Merguez Thieves",
+					"text": "Oh no! One of the thieves has alerted the other members of the gang!"
+				},
+				"chase": {
+					"name": "Fight!"
+				},
+				"thanks": {
+					"text": "Thanks a lot! Here, take these...........there's enough merguez there for a whole month!"
+				}
+			},
+			"alcool": {
+				"name": "Al Cool",
+				"begin": "Arrrgghh! I'm still hungover from my party last night and haven't had time to get the drinks! Do you think you could take care of it for me?",
+				"end": "Perfect! Now we have everything we need for a great party. Your reward is well-deserved.",
+				"water": {
+					"name": "Fetch Water",
+					"text": "You fetch some water from the Fountain of Youth just to make Grandpa Joe happy."
+				},
+				"shaman": {
+					"text": "Yo! Lava Syrup? Yeah, I've got some. I'll give you some in exchange for 3 sharpened flints and a lighter for my pipe. I can't smoke it otherwise!"
+				},
+				"flint": {
+					"name": "Give 3 sharpened flints"
+				},
+				"syrup": {
+					"name": "Collect Lava Syrup",
+					"text": "The Shaman has given you some Lava Syrup. All you need now is some ice to make the perfect cocktail!"
+				},
+				"spelele": {
+					"text": "Hey! I hear you're looking for something cool to liven up your drinks? Have you thought about getting some ice cubes? All you need to do is to bend down to find some, but I advise you to take big blocks otherwise they'll melt quickly. You'll need to dig to find the biggest blocks, you've got a shovel haven't you?"
+				},
+				"ice": {
+					"text": "You've found a great big block of ice, it seems you'll be the one making the cocktails tonight!"
+				}
+			},
+			"minuit": {
+				"name": "Licence To Party",
+				"begin": "You must survive Al's party......",
+				"end": "You've had a really good time at the party. It was a great success, so you deserve a big reward.",
+				"party": {
+					"name": "Party Time",
+					"text": "The party is in full swing, you try to leave discretely but Al grabs you and makes you dance all night......."
+				}
+			},
+			"magne": {
+				"name": "Magnetic Excess",
+				"begin": "During the party, Al moved around so much he attracted all the Rapacarapaces from the Magnetic Steppes to the village. Hurry! Go and defeat them all to protect the villagers.",
+				"end": "Well done! You've saved the village, it's a good job too! Those monsters were very powerful!",
+				"kill": {
+					"name": "Kill The Rapacarapaces"
+				}
+			}
 		}
 	},
 	"clinic": {
@@ -13355,8 +13530,8 @@
 		"finisher": "Final blow: {name}.",
 		"escaped": "Time is up and Biosha fled with {hp} life left.",
 		"attack": "Attack Biosha",
-		"attacksLeft": "You have {left} of {total} attacks left today.",
-		"attacksBack": "Your attacks come back in {time}.",
+		"nextAttack": "You can attack again in {time}.",
+		"waiting": "Waiting for your turn…",
 		"result": "You took {damage} life from Biosha.",
 		"finalBlow": "The final blow was yours! Biosha has fallen.",
 		"mine": "You are number {position} with {damage} damage.",
@@ -13369,7 +13544,7 @@
 		"fighters": "Players who have attacked him: {count}",
 		"empty": "Nobody has attacked him yet. Be the first.",
 		"notStarted": "There is no battle against Biosha right now.",
-		"rules": "The whole server fights the same Biosha and his life never recovers. Each attack spends one action of every Dinoz in your group, or a Madam Irma's Potion if it has none left, and gives gold and experience. The gold comes out ×10 more often than in other fights, and there is a 10% chance of an egg of a rank, from F to SSS. Your Dinoz lose no life, but the items they use are spent.",
+		"rules": "The whole server fights the same Biosha and his life never recovers. You can attack him every 5 minutes, as many times as you want. Each attack spends one action of every Dinoz in your group, or a Madam Irma's Potion if it has none left, and gives gold and experience. The gold comes out ×10 more often than in other fights. Your Dinoz lose no life, but the items they use are spent.",
 		"portrait": "Biosha, with half of his face made of metal and a red eye",
 		"boss": "Biosha with the body of a robot spider",
 		"taunts": {
@@ -13385,10 +13560,8 @@
 		"potionsMissing": "Your Dinoz has no actions: you need 1 Madam Irma's Potion and have {stock}. | Your Dinoz have no actions: you need {potions} Madam Irma's Potions and have {stock}.",
 		"reward": "You earned {gold} gold and {xp} experience.",
 		"levelUp": "A Dinoz is ready to level up!",
-		"egg": "Biosha dropped an egg of rank {rank}!",
-		"prizes": "Prizes of the ranking",
-		"prizePositions": "Positions {from} to {to}",
-		"prizeOthers": "Everyone else, with {attacks} attacks or more",
+		"rankEgg": "Random rank egg, from F to SSS",
+		"prizes": "Prize for everyone if Biosha falls",
 		"news": {
 			"countdown": "The server will fall in",
 			"over": "Biosha's deadline is over",

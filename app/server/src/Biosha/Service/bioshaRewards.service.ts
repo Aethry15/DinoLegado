@@ -1,8 +1,7 @@
-import { BIOSHA_EGG_PERCENT, bioshaPrize } from '@dinorpg/core/models/biosha/bioshaEvent.js';
-import { CLAN_EGG_ITEM_IDS, type ClanEggRank, drawClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
+import { BIOSHA_PRIZE } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { CLAN_EGG_ITEM_IDS, drawClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { RewardEnum } from '@dinorpg/core/models/enums/Parser.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
-import { itemList } from '@dinorpg/core/models/items/itemList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
@@ -14,12 +13,12 @@ import { prisma } from '../../prisma.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { addTreasureTicketTx } from '../../User/Controller/money.controller.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
-import { bioshaRanking, LOLA_POTION, needsPotion } from './bioshaEvent.service.js';
+import { LOLA_POTION, needsPotion } from './bioshaEvent.service.js';
 
 type Tx = Prisma.TransactionClient;
 
-/** More than the players of the game: every one of them is looked at for the prizes. */
-const EVERYONE = 1_000_000;
+/** Players paid in each round of the job, which has two minutes: the rest wait for the next one. */
+const PLAYERS_PER_ROUND = 500;
 
 /**
  * Each Dinoz of the group pays the attack like any other fight: with its action, with one it had stored or
@@ -54,61 +53,60 @@ export async function payBioshaAttack(tx: Tx, userId: string, dinozIds: number[]
 	await useStoredAction(dinozIds, tx);
 }
 
-/** The egg an attack may bring, with the ranks as rare as in the Clan Championship. Never over the most one can hold. */
-export async function dropBioshaEgg(tx: Tx, userId: string, random = Math.random): Promise<ClanEggRank | null> {
-	if (random() * 100 >= BIOSHA_EGG_PERCENT) return null;
-	const rank = drawClanEggRank(random);
-	const itemId = CLAN_EGG_ITEM_IDS[rank];
-	const egg = Object.values(itemList).find(item => item.itemId === itemId);
-	const held = await tx.userItems.findUnique({
-		where: { itemId_userId: { itemId, userId } },
-		select: { quantity: true }
-	});
-	if (!egg || (held?.quantity ?? 0) >= egg.maxQuantity) return null;
-	await addItemToInventory(userId, itemId, 1, tx);
-	return rank;
-}
-
 /**
- * Gives the prizes of the ranking once the event is closed, each player only once. If one of them fails, the
- * event stays unpaid and the next round of the job goes on with those who are left.
+ * Gives the prize to every player who had an account when Biosha fell, whether they attacked him or not, each
+ * one only once. If he escaped there is none. A player whose prize fails is tried again in the next round.
  */
-export async function rewardBioshaFighters(now = new Date()): Promise<number> {
+export async function rewardBioshaPlayers(now = new Date(), limit = PLAYERS_PER_ROUND): Promise<number> {
 	const events = await prisma.bioshaEvent.findMany({
 		where: { closedAt: { not: null }, rewardedAt: null },
-		select: { id: true }
+		select: { id: true, defeatedAt: true }
 	});
+	const { tickets, rankEgg } = BIOSHA_PRIZE;
 	let rewarded = 0;
-	for (const { id: eventId } of events) {
-		let pending = false;
-		for (const { userId, position, attacks } of await bioshaRanking(prisma, eventId, EVERYONE)) {
-			const prize = bioshaPrize(position, attacks);
-			if (!prize) continue;
+	for (const { id: eventId, defeatedAt } of events) {
+		const players = defeatedAt
+			? await prisma.user.findMany({
+					where: {
+						createdDate: { lte: defeatedAt },
+						bioshaFights: { none: { eventId, rewardedAt: { not: null } } }
+					},
+					select: { id: true },
+					orderBy: { id: 'asc' },
+					take: limit
+				})
+			: [];
+		let failed = false;
+		for (const { id: userId } of players) {
 			try {
 				const paid = await withUserGameplayTransaction(userId, async tx => {
-					const claim = await tx.bioshaFighter.updateMany({
-						where: { eventId, userId, rewardedAt: null },
-						data: { rewardedAt: now }
-					});
-					if (!claim.count) return false;
-					for (const { item, quantity } of prize.items) await addItemToInventory(userId, item, quantity, tx);
-					if (prize.tickets) await addTreasureTicketTx(tx, userId, prize.tickets);
-					const rewards = [
-						...prize.items.map(({ item, quantity }) => ({ rewardType: RewardEnum.ITEM, value: item, quantity })),
-						...(prize.tickets
-							? [{ rewardType: RewardEnum.TREASURE_TICKET, value: prize.tickets, quantity: prize.tickets }]
-							: [])
+					const claim = await tx.$executeRaw`
+						INSERT INTO biosha_fighter ("eventId", "userId", "rewardedAt")
+						VALUES (${eventId}, ${userId}::uuid, ${now})
+						ON CONFLICT ("eventId", "userId") DO UPDATE SET "rewardedAt" = EXCLUDED."rewardedAt"
+						WHERE biosha_fighter."rewardedAt" IS NULL`;
+					if (!claim) return false;
+					const items = [
+						...BIOSHA_PRIZE.items,
+						...(rankEgg ? [{ item: CLAN_EGG_ITEM_IDS[drawClanEggRank()], quantity: 1 }] : [])
 					];
-					await newNotif(userId, NotificationType.BIOSHA_REWARD, JSON.stringify(rewards), tx);
+					for (const { item, quantity } of items) await addItemToInventory(userId, item, quantity, tx);
+					if (tickets) await addTreasureTicketTx(tx, userId, tickets);
+					const rewards = JSON.stringify([
+						...items.map(({ item, quantity }) => ({ rewardType: RewardEnum.ITEM, value: item, quantity })),
+						...(tickets ? [{ rewardType: RewardEnum.TREASURE_TICKET, value: tickets, quantity: tickets }] : [])
+					]);
+					await newNotif(userId, NotificationType.BIOSHA_REWARD, rewards, tx);
 					return true;
 				});
 				if (paid) rewarded++;
 			} catch (error) {
-				pending = true;
-				console.error(`[Biosha] The prize of position ${position} of event ${eventId} will be tried again`, error);
+				failed = true;
+				console.error(`[Biosha] A prize of event ${eventId} will be tried again`, error);
 			}
 		}
-		if (!pending) await prisma.bioshaEvent.update({ where: { id: eventId }, data: { rewardedAt: now } });
+		if (!failed && players.length < limit)
+			await prisma.bioshaEvent.update({ where: { id: eventId }, data: { rewardedAt: now } });
 	}
 	return rewarded;
 }

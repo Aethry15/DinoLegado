@@ -2,6 +2,7 @@ import { prisma } from '../../prisma.js';
 import { toDinozPublicFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 import { UpdateUserProfileInput } from '../Schema/user.schema.js';
+import { nextNicknameChange } from './nickname.service.js';
 
 export async function getOwnProfileService(userId: string) {
 	const user = await prisma.user.findUnique({
@@ -54,6 +55,7 @@ export async function getOwnProfileService(userId: string) {
 	return {
 		id: user.id,
 		name: user.name,
+		nicknameAvailableAt: nextNicknameChange(user.nicknameChangedAt),
 		createdAt: user.createdDate,
 		clan: user.clan ? { id: user.clan.id, name: user.clan.name } : null,
 		description: user.profile.description,

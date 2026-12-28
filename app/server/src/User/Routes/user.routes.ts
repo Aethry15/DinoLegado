@@ -22,6 +22,7 @@ import {
 	confirmActionSchema,
 	loginResponseSchema,
 	loginSchema,
+	nicknameSchema,
 	updateUserProfileResponseSchema,
 	updateUserProfileSchema,
 	userIdParamSchema,
@@ -29,8 +30,9 @@ import {
 } from '../Schema/user.schema.js';
 import type { AccountMail } from '../Service/accountRecovery.service.js';
 import { changeUserPassword } from '../Service/changeUserPassword.service.js';
-import { centenaryRoutes } from './centenary.routes.js';
+import { changeNickname } from '../Service/nickname.service.js';
 import { accountRecoveryRoutes } from './accountRecovery.routes.js';
+import { centenaryRoutes } from './centenary.routes.js';
 
 export async function userRoutes(
 	app: FastifyInstance,
@@ -71,6 +73,19 @@ export async function userRoutes(
 			}
 		},
 		getOwnProfileController
+	);
+	app.patch<{ Body: { name: string } }>(
+		'/me/nickname',
+		{
+			preHandler: [app.authenticate],
+			config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+			schema: { tags: ['Users'], body: nicknameSchema }
+		},
+		async (req, reply) => {
+			reply.header('Cache-Control', 'private, no-store');
+			const result = await changeNickname(req.user.id, req.body.name);
+			return reply.code(result.code === 'changed' ? 200 : 409).send(result);
+		}
 	);
 	app.patch(
 		'/me/password',

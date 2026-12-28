@@ -9,7 +9,7 @@
 			@animation-failed="ended = true"
 		/>
 		<div v-if="result" class="biosha-result" role="status">
-			<!-- A fight lasts more than a minute and there are 20 a day: nobody has to watch them all. -->
+			<!-- A fight lasts more than a minute and there is no limit of attacks: nobody has to watch them all. -->
 			<DZButton v-if="!ended" @click="ended = true">{{ t('biosha.skip') }}</DZButton>
 			<template v-else>
 				<p class="biosha-result__damage">{{ t('biosha.result', { damage: format(result.damage) }) }}</p>
@@ -17,10 +17,6 @@
 				<p>{{ t('biosha.mine', { position: result.position, damage: format(result.totalDamage) }) }}</p>
 				<p>{{ t('biosha.reward', { gold: format(reward.gold), xp: format(reward.xp) }) }}</p>
 				<p v-if="reward.levelUp">{{ t('biosha.levelUp') }}</p>
-				<p v-if="result.egg" class="biosha-result__egg">
-					<img :src="getImgURL('item', `item_clan_egg_${result.egg.toLowerCase()}`)" alt="" />
-					{{ t('biosha.egg', { rank: result.egg }) }}
-				</p>
 				<DZButton @click="back">{{ t('biosha.back') }}</DZButton>
 			</template>
 		</div>
@@ -31,13 +27,10 @@
 			<div class="biosha__panel">
 				<BioshaLife :event="state.event" />
 				<template v-if="state.event.status === 'active' && state.player">
-					<p class="biosha__attacks">
-						{{ t('biosha.attacksLeft', { left: state.player.attacksLeft, total: BIOSHA_DAILY_ATTACKS }) }}
-						<span v-if="!state.player.attacksLeft && state.player.nextAttacksAt">
-							{{ t('biosha.attacksBack', { time: nextAttacks.text.value }) }}
-						</span>
+					<p v-if="wait.left.value" class="biosha__cost" role="timer">
+						{{ t('biosha.nextAttack', { time: wait.text.value }) }}
 					</p>
-					<p v-if="cost && state.player.attacksLeft" class="biosha__cost">
+					<p v-else-if="cost" class="biosha__cost">
 						<img v-if="cost.potions" :src="getImgURL('item', 'item_potion_irma')" alt="" />
 						<span v-if="cost.potions > cost.stock">{{ t('biosha.potionsMissing', { ...cost }, cost.potions) }}</span>
 						<span v-else-if="cost.potions">{{ t('biosha.potionsSpent', { ...cost }, cost.potions) }}</span>
@@ -46,11 +39,11 @@
 					<button
 						class="biosha__attack"
 						type="button"
-						:disabled="attacking || !state.player.attacksLeft || (cost ? cost.potions > cost.stock : false)"
+						:disabled="attacking || wait.left.value > 0 || (cost ? cost.potions > cost.stock : false)"
 						@click="attack"
 					>
 						<img :src="getImgURL('act', 'act_attack')" alt="" />
-						<span>{{ t('biosha.attack') }}</span>
+						<span role="status">{{ t(attacking ? 'biosha.waiting' : 'biosha.attack') }}</span>
 					</button>
 				</template>
 			</div>
@@ -64,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { type BioshaAttackResult, BIOSHA_DAILY_ATTACKS } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import type { BioshaAttackResult } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
 import { computed, defineAsyncComponent, nextTick, ref, shallowRef, useTemplateRef } from 'vue';
@@ -97,7 +90,8 @@ const { state, loaded, refresh } = useBiosha(
 	() => dinozId.value
 );
 const cost = computed(() => state.value?.cost);
-const nextAttacks = useBioshaClock(() => state.value?.player?.nextAttacksAt);
+/** Counted from the attack, so the time of watching it is already part of the wait. */
+const wait = useBioshaClock(() => state.value?.player?.nextAttackAt);
 
 const attacking = ref(false);
 const attacks = ref(0);
@@ -168,14 +162,6 @@ function back() {
 	background: rgb(60 24 12 / 92%);
 	color: #fce3bc;
 }
-.biosha__attacks {
-	margin: 0;
-	text-align: center;
-
-	span {
-		display: block;
-	}
-}
 .biosha__cost {
 	display: flex;
 	align-items: center;
@@ -241,13 +227,6 @@ function back() {
 	p {
 		margin: 0;
 	}
-}
-.biosha-result__egg {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	color: #ffd76a;
-	font-weight: bold;
 }
 .biosha-result__damage {
 	font-size: 1.15em;

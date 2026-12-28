@@ -255,6 +255,8 @@ export default defineComponent({
 					return right.type === 'WAIT' && left.duration === right.duration;
 				case 'LOCK':
 					return right.type === 'LOCK' && left.nameKey === right.nameKey;
+				case 'DIG':
+					return right.type === 'DIG' && left.place === right.place && left.messageKey === right.messageKey;
 				default:
 					return false;
 			}
@@ -319,6 +321,8 @@ export default defineComponent({
 					return this.$t('missions.goals.named', {
 						nameKey: this.$t(goal.fightAction.nameKey).toString()
 					}).toString();
+				case 'DIG':
+					return this.$t('missions.goals.dig', { place: this.getPlaceName(goal.place) }).toString();
 				case 'WAIT':
 					return this.$t('missions.goals.wait', {
 						duration: goal.duration

@@ -12,7 +12,7 @@ import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fight
 import { Item } from '@dinorpg/core/models/items/itemList.js';
 import type { MonsterKey } from '@dinorpg/core/models/monster/monsterKey.js';
 import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
-import { monsterList } from '@dinorpg/core/models/monster/monsterList.js';
+import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import type { FastifyInstance } from 'fastify';
@@ -166,21 +166,41 @@ describe('Who meets the Dark Dinoz', () => {
 	});
 
 	it.each([PlaceEnum.FORCEBRUT, PlaceEnum.VILLA, PlaceEnum.CHUTES_MUTANTES])(
-		'mixes them at random with the others at place %i',
+		'come in 7 of 10 encounters at place %i, whatever the group, and never with other monsters',
 		async placeId => {
-			for (const level of [55, 60, 70]) {
-				const lists = await encounters(placeId, level);
-				const share = lists.filter(list => darkIn(list) > 0).length / lists.length;
-				expect(share).toBeGreaterThan(0.4);
-				expect(share).toBeLessThan(0.6);
+			for (const levels of [[55], [60], [70], [60, 60], [60, 20, 5], [60, 60, 60, 60, 60, 60]]) {
+				const lists = await encounters(placeId, ...levels);
+				const dark = lists.filter(list => darkIn(list) > 0);
+				expect(dark.length / lists.length).toBeGreaterThan(0.6);
+				expect(dark.length / lists.length).toBeLessThan(0.8);
+				for (const list of dark) expect(darkIn(list)).toBe(list.length);
 				for (const list of lists) expect(list.length).toBeGreaterThan(0);
 			}
 		}
 	);
 
-	it('brings at most one for each Dinoz of the level', async () => {
-		expect(Math.max(...(await encounters(PlaceEnum.FORCEBRUT, 60, 20, 20)).map(darkIn))).toBe(1);
-		expect(Math.max(...(await encounters(PlaceEnum.FORCEBRUT, 60, 60, 20)).map(darkIn))).toBe(2);
+	// The level of the group decides, as in the original: one for a Dinoz alone, two for a group.
+	it.each([
+		[[55], 1],
+		[[70], 1],
+		[[60, 20, 20], 1],
+		[[60, 60], 2],
+		[[60, 60, 20], 2],
+		[[60, 60, 60], 2],
+		[[60, 60, 60, 60, 60, 60], 2]
+	])('levels %j meet %i of them', async (levels, count) => {
+		const dark = (await encounters(PlaceEnum.FORCEBRUT, ...levels)).map(darkIn).filter(Boolean);
+		expect([...new Set(dark)]).toEqual([count]);
+	});
+
+	it('leave the monster that a mission forces on its own', async () => {
+		const mission = { id: 1, missionKey: 'kill2', progression: 0, tracking: 0, isCompleted: false } as const;
+		const team = [{ id: 1, level: 60, placeId: PlaceEnum.DINOPLAZA, missions: [mission] }];
+		for (let i = 0; i < 40; i++) {
+			const names = (await generateMonsterList(team, PlaceEnum.DINOPLAZA)).map(monster => monster.name);
+			expect(names).toContain(monsterList[Monster.COQDUR].name);
+			expect(darkIn(names)).toBe(0);
+		}
 	});
 
 	it.each([PlaceEnum.GOUFFRE, PlaceEnum.CCRANE, PlaceEnum.CEXTRA])(

@@ -100,8 +100,9 @@ export const initializeDinoz = (
 	};
 
 	// Turn scheduling uses a delay multiplier, so values below 1 make the next turn arrive sooner.
-	const airTurnDelay =
-		getSpecialStat(dinozWithItems, [], skills, SpecialStat.AIR_SPEED)?.value ?? BaseSpecialStats[SpecialStat.AIR_SPEED];
+	const turnDelay = (stat: SpecialStat) =>
+		getSpecialStat(dinozWithItems, [], skills, stat)?.value ?? BaseSpecialStats[stat];
+	const airTurnDelay = turnDelay(SpecialStat.AIR_SPEED);
 
 	const fighter: DetailedFighter = {
 		id: dinoz.id,
@@ -175,20 +176,11 @@ export const initializeDinoz = (
 				[SpecialStat.COUNTER]:
 					getSpecialStat(dinozWithItems, dinozStatus, skills, SpecialStat.COUNTER)?.value ??
 					BaseSpecialStats[SpecialStat.COUNTER],
-				[SpecialStat.SPEED]:
-					getSpecialStat(dinozWithItems, [], skills, SpecialStat.SPEED)?.value ?? BaseSpecialStats[SpecialStat.SPEED],
-				[SpecialStat.FIRE_SPEED]:
-					getSpecialStat(dinozWithItems, [], skills, SpecialStat.FIRE_SPEED)?.value ??
-					BaseSpecialStats[SpecialStat.FIRE_SPEED],
-				[SpecialStat.WOOD_SPEED]:
-					getSpecialStat(dinozWithItems, [], skills, SpecialStat.WOOD_SPEED)?.value ??
-					BaseSpecialStats[SpecialStat.WOOD_SPEED],
-				[SpecialStat.WATER_SPEED]:
-					getSpecialStat(dinozWithItems, [], skills, SpecialStat.WATER_SPEED)?.value ??
-					BaseSpecialStats[SpecialStat.WATER_SPEED],
-				[SpecialStat.LIGHTNING_SPEED]:
-					getSpecialStat(dinozWithItems, [], skills, SpecialStat.LIGHTNING_SPEED)?.value ??
-					BaseSpecialStats[SpecialStat.LIGHTNING_SPEED],
+				[SpecialStat.SPEED]: turnDelay(SpecialStat.SPEED),
+				[SpecialStat.FIRE_SPEED]: turnDelay(SpecialStat.FIRE_SPEED),
+				[SpecialStat.WOOD_SPEED]: turnDelay(SpecialStat.WOOD_SPEED),
+				[SpecialStat.WATER_SPEED]: turnDelay(SpecialStat.WATER_SPEED),
+				[SpecialStat.LIGHTNING_SPEED]: turnDelay(SpecialStat.LIGHTNING_SPEED),
 				[SpecialStat.AIR_SPEED]: airTurnDelay,
 				[SpecialStat.BUBBLE_RATE]:
 					getSpecialStat(dinozWithItems, dinozStatus, skills, SpecialStat.BUBBLE_RATE)?.value ??
@@ -208,12 +200,12 @@ export const initializeDinoz = (
 			},
 			speed: {
 				[ElementType.AIR]: airTurnDelay,
-				[ElementType.FIRE]: 1,
-				[ElementType.LIGHTNING]: 1,
-				[ElementType.WATER]: 1,
-				[ElementType.WOOD]: 1,
+				[ElementType.FIRE]: turnDelay(SpecialStat.FIRE_SPEED),
+				[ElementType.LIGHTNING]: turnDelay(SpecialStat.LIGHTNING_SPEED),
+				[ElementType.WATER]: turnDelay(SpecialStat.WATER_SPEED),
+				[ElementType.WOOD]: turnDelay(SpecialStat.WOOD_SPEED),
 				[ElementType.VOID]: 1,
-				global: 1
+				global: turnDelay(SpecialStat.SPEED)
 			}
 		},
 		items,
@@ -311,6 +303,7 @@ export const initializeDinoz = (
 export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight, preserveElementWheel = false) => {
 	const has_tear = dinoz.items.some(item => item.itemId === Item.TEAR_OF_LIFE);
 	const clone_id = -1 - fightData.fighters.filter(f => f.type !== FighterType.DINOZ).length;
+	const cloneHp = has_tear ? Math.max(1, Math.round(dinoz.maxHp * 0.1)) : 1;
 
 	const clone: DetailedFighter = {
 		id: clone_id,
@@ -321,16 +314,17 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight, pre
 		type: FighterType.CLONE,
 		attacker: dinoz.attacker,
 		maxHp: dinoz.maxHp,
-		startingHp: has_tear ? dinoz.maxHp * 0.1 : 1,
-		hp: has_tear ? dinoz.maxHp * 0.1 : 1,
+		startingHp: cloneHp,
+		hp: cloneHp,
 		// Clone alway use default max energy
 		energy: BaseSpecialStats[SpecialStat.ENERGY],
 		maxEnergy: BaseSpecialStats[SpecialStat.ENERGY],
 		resilience: dinoz.resilience,
 		stats: {
-			base: dinoz.stats.base,
-			assaultBonus: dinoz.stats.assaultBonus,
-			defense: dinoz.stats.defense,
+			// Its own copies: what changes the clone during the fight must not change the original too
+			base: { ...dinoz.stats.base },
+			assaultBonus: { ...dinoz.stats.assaultBonus },
+			defense: { ...dinoz.stats.defense },
 			special: {
 				[SpecialStat.INITIATIVE]: BaseSpecialStats[SpecialStat.INITIATIVE], // Default
 				[SpecialStat.ENERGY]: BaseSpecialStats[SpecialStat.ENERGY], // Default
@@ -353,7 +347,7 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight, pre
 				[SpecialStat.CRITICAL_HIT_CHANCE]: dinoz.stats.special[SpecialStat.CRITICAL_HIT_CHANCE],
 				[SpecialStat.CRITICAL_HIT_BONUS]: dinoz.stats.special[SpecialStat.CRITICAL_HIT_BONUS]
 			},
-			speed: dinoz.stats.speed
+			speed: { ...dinoz.stats.speed }
 		},
 		items: [], // No items for clones
 		itemsUsed: [],
@@ -364,7 +358,7 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight, pre
 		element: ElementType.AIR, // Temporary, is changed below
 		minDamage: dinoz.minDamage,
 		minAssaultDamage: dinoz.minAssaultDamage,
-		skillElementalBonus: dinoz.skillElementalBonus,
+		skillElementalBonus: { ...dinoz.skillElementalBonus },
 		allAssaultMultiplier: 1, // Not carried over to clone from original dinoz
 		nextAssaultBonus: 0, // Not carried over to clone from original dinoz
 		nextAssaultMultiplier: 1, // Not carried over to clone from original dinoz

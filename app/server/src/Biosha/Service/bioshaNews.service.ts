@@ -1,4 +1,4 @@
-import { BIOSHA_DAILY_ATTACKS, type BioshaRankingEntry } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import type { BioshaRankingEntry } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 
 import { Prisma } from '../../../../prisma/client.js';
 import { type EditorialLanguage, editorialLanguage } from '../../News/Schema/officialNews.schema.js';
@@ -30,7 +30,6 @@ export interface BioshaEnding {
 
 /** Written by Biosha himself, from the first word to the last. His life and the ranking are seen when facing him. */
 export function bioshaHackCopy(lang: EditorialLanguage): Copy {
-	const attacks = BIOSHA_DAILY_ATTACKS;
 	const texts: Record<EditorialLanguage, Copy> = {
 		ES: [
 			'The Avengers, Bioshasday',
@@ -45,7 +44,7 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 				'',
 				'Los espero en Fuerzabruta. Vengan todos juntos si quieren: la caída de DinoLegado es inevitable.',
 				'',
-				`Soy tan generoso que les dejo atacarme ${attacks} veces al día a cada uno. Ni así me van a despeinar.`
+				'Soy tan generoso que les dejo atacarme cada 5 minutos, todas las veces que quieran. Ni así me van a despeinar.'
 			].join('\n')
 		],
 		EN: [
@@ -61,7 +60,7 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 				'',
 				'I will be waiting in Forcebrut. Come all together if you like: the fall of DinoLegado is inevitable.',
 				'',
-				`I am so generous that each of you may attack me ${attacks} times a day. You will not even mess up my hair.`
+				'I am so generous that you may attack me every 5 minutes, as many times as you want. You will not even mess up my hair.'
 			].join('\n')
 		],
 		FR: [
@@ -77,7 +76,7 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 				'',
 				'Je vous attends à Forcebrut. Venez tous ensemble si vous voulez : la chute de DinoLegado est inévitable.',
 				'',
-				`Je suis si généreux que chacun de vous peut m’attaquer ${attacks} fois par jour. Vous n’arriverez même pas à me décoiffer.`
+				'Je suis si généreux que vous pouvez m’attaquer toutes les 5 minutes, autant de fois que vous voulez. Vous n’arriverez même pas à me décoiffer.'
 			].join('\n')
 		],
 		DE: [
@@ -93,7 +92,7 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 				'',
 				'Ich warte in Forcebrut. Kommt ruhig alle zusammen: Der Fall von DinoLegado ist unvermeidlich.',
 				'',
-				`Ich bin so großzügig, dass mich jeder von euch ${attacks}-mal am Tag angreifen darf. Nicht einmal meine Frisur bringt ihr durcheinander.`
+				'Ich bin so großzügig, dass ihr mich alle 5 Minuten angreifen dürft, so oft ihr wollt. Nicht einmal meine Frisur bringt ihr durcheinander.'
 			].join('\n')
 		]
 	};
@@ -113,8 +112,8 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Pasaron las 48 horas y Biosha no pudo destruir nada. Le quedaban ${hp} puntos de vida: soltó a Aethry y Freenzy y escapó de Fuerzabruta.`,
 			finisher: `El golpe final fue de ${finisher}.`,
 			heading: 'Los que más daño le hicieron',
-			outro:
-				'¡Gracias a todos los que resistieron en The Avengers, Bioshasday! Los premios del ranking llegan a cada jugador en unos minutos.'
+			outro: '¡Gracias a todos los que resistieron en The Avengers, Bioshasday!',
+			prize: 'El premio es para todo el servidor y llega a cada jugador en unos minutos.'
 		},
 		EN: {
 			title: defeated ? 'Biosha has fallen! DinoLegado is safe' : 'Biosha flees and DinoLegado still stands',
@@ -123,8 +122,8 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `The 48 hours went by and Biosha could not destroy anything. He had ${hp} life left: he let Aethry and Freenzy go and fled from Forcebrut.`,
 			finisher: `The final blow came from ${finisher}.`,
 			heading: 'Most damage dealt',
-			outro:
-				'Thank you to everyone who resisted in The Avengers, Bioshasday! The prizes of the ranking reach each player in a few minutes.'
+			outro: 'Thank you to everyone who resisted in The Avengers, Bioshasday!',
+			prize: 'The prize is for the whole server and reaches each player in a few minutes.'
 		},
 		FR: {
 			title: defeated
@@ -135,8 +134,8 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Les 48 heures sont passées et Biosha n’a rien pu détruire. Il lui restait ${hp} points de vie : il a relâché Aethry et Freenzy et s’est enfui de Forcebrut.`,
 			finisher: `Le coup final a été porté par ${finisher}.`,
 			heading: 'Le plus de dégâts infligés',
-			outro:
-				'Merci à tous ceux qui ont résisté lors de The Avengers, Bioshasday ! Les récompenses du classement arrivent chez chaque joueur dans quelques minutes.'
+			outro: 'Merci à tous ceux qui ont résisté lors de The Avengers, Bioshasday !',
+			prize: 'La récompense est pour tout le serveur et arrive chez chaque joueur dans quelques minutes.'
 		},
 		DE: {
 			title: defeated ? 'Biosha ist gefallen! DinoLegado ist gerettet' : 'Biosha flieht und DinoLegado steht noch',
@@ -145,8 +144,8 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Die 48 Stunden sind vorbei und Biosha konnte nichts zerstören. Er hatte noch ${hp} Lebenspunkte: Er ließ Aethry und Freenzy frei und floh aus Forcebrut.`,
 			finisher: `Der letzte Schlag kam von ${finisher}.`,
 			heading: 'Der meiste Schaden',
-			outro:
-				'Danke an alle, die bei The Avengers, Bioshasday Widerstand geleistet haben! Die Preise der Rangliste erreichen jeden Spieler in ein paar Minuten.'
+			outro: 'Danke an alle, die bei The Avengers, Bioshasday Widerstand geleistet haben!',
+			prize: 'Der Preis ist für den ganzen Server und erreicht jeden Spieler in ein paar Minuten.'
 		}
 	}[lang];
 	return [
@@ -156,7 +155,7 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 			...(defeated && finisher ? ['', texts.finisher] : []),
 			...(top.length ? ['', `## ${texts.heading}`, '', ...top] : []),
 			'',
-			texts.outro
+			defeated ? `${texts.outro} ${texts.prize}` : texts.outro
 		].join('\n')
 	];
 }

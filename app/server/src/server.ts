@@ -28,7 +28,7 @@ import { admissionQaRoutes, officialAdmissionRoutes } from './Admission/routes.j
 import { bankRoutes } from './Bank/Routes/bank.routes.js';
 import { bioshaRoutes } from './Biosha/Routes/biosha.routes.js';
 import { advanceBioshaEvent, BIOSHA_EVENT_JOB_KEY, readBioshaStart } from './Biosha/Service/bioshaEvent.service.js';
-import { rewardBioshaFighters } from './Biosha/Service/bioshaRewards.service.js';
+import { rewardBioshaPlayers } from './Biosha/Service/bioshaRewards.service.js';
 import { clanRoutes } from './Clan/Routes/clan.routes.js';
 import { clanBattleRoutes } from './Clan/Routes/clanBattle.routes.js';
 import { CLAN_BATTLE_JOB_KEY, settleDueClanBattles } from './Clan/Service/clanBattle.service.js';
@@ -534,7 +534,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 				'reset-dojo-challenge': () => resetDojoChallenge(),
 				[BIOSHA_EVENT_JOB_KEY]: async () => {
 					const { started, closed } = await advanceBioshaEvent(bioshaStart);
-					await rewardBioshaFighters();
+					await rewardBioshaPlayers();
 					if (started || closed) server.log.info({ started, closed }, '[jobs] biosha-event processed');
 				},
 				...(clanChampionshipEnabled && {

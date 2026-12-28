@@ -29,7 +29,8 @@
 			</router-link>
 		</div>
 		<Tippy theme="normal" tag="div" id="dinozVisual">
-			<Suspense>
+			<ClinicSphere v-if="dinozData.clinic?.kind === 'surgery'" :ready-at="dinozData.clinic.readyAt" />
+			<Suspense v-else>
 				<DinozAnimation
 					:display="dinozData.display"
 					:life="dinozData.life / dinozData.maxLife"
@@ -62,6 +63,7 @@ import { dinozPlacement } from '../../constants/dinozPlacement.js';
 import { raceList } from '../../constants/race.js';
 import { dinozStore } from '../../store/dinozStore.js';
 import DinozElements from './DinozElements.vue';
+import ClinicSphere from './ClinicSphere.vue';
 import DinozBars from './DinozBars.vue';
 import DinozEquip from './DinozEquip.vue';
 import DinozStatus from './DinozStatus.vue';
@@ -97,6 +99,7 @@ export default defineComponent({
 	directives: { fitName },
 	components: {
 		ClanEggRankBadge,
+		ClinicSphere,
 		DinozElements,
 		DinozBars,
 		DinozEquip,

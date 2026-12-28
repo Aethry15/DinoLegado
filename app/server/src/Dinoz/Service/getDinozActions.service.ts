@@ -385,10 +385,7 @@ export async function getAvailableActions(
 	// If dinoz is not alive, only show resurrect action
 	if (!isAlive(dinoz)) {
 		availableActions.push(actionList[Action.RESURRECT]);
-		if (
-			dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) &&
-			(canReincarnate(dinoz, 'reincarnation') || canReincarnate(dinoz, 'special'))
-		) {
+		if (dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) && canReincarnate(dinoz)) {
 			availableActions.push(actionList[Action.REINCARNATION]);
 		}
 		return availableActions;

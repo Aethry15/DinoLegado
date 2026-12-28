@@ -18,6 +18,7 @@ function goalPlace(goal: MissionGoal): number | null | undefined {
 		case 'USE_ITEM':
 		case 'USE_MONEY':
 		case 'USE_INGREDIENT':
+		case 'DIG':
 		case 'VALIDATE':
 			return goal.place;
 		case 'FIGHT_ACTION':

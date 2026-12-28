@@ -1,6 +1,6 @@
 ## 1. Respeto y comportamiento
 
-DinoRPG Remastered debe utilizarse de forma leal y respetuosa.
+DinoLegado debe utilizarse de forma leal y respetuosa.
 
 - Están prohibidos los insultos, las amenazas, el acoso, los comentarios discriminatorios y los contenidos manifiestamente ilícitos o inapropiados.
 - Están prohibidos el spam, la publicidad abusiva, la suplantación de identidad, la divulgación de datos personales de terceros y los enlaces peligrosos, fraudulentos o engañosos.
@@ -27,12 +27,12 @@ DinoRPG Remastered debe utilizarse de forma leal y respetuosa.
 
 ## 5. Informes y sanciones
 
-- Un error, una vulnerabilidad o un comportamiento prohibido puede comunicarse a [contact@dinorpg.fr](mailto:contact@dinorpg.fr). Siempre que sea posible, indica el nombre del jugador afectado, la fecha, una descripción precisa y cualquier prueba o paso necesario para reproducir el problema.
+- Un error, una vulnerabilidad o un comportamiento prohibido puede comunicarse a [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com). Siempre que sea posible, indica el nombre del jugador afectado, la fecha, una descripción precisa y cualquier prueba o paso necesario para reproducir el problema.
 - Una vulnerabilidad que aún no haya sido corregida no debe publicarse ni explotarse. Un informe realizado de buena fe no será considerado un intento de hacer trampas.
 - Según la gravedad de los hechos, una infracción puede provocar una advertencia, la anulación de una ventaja o transacción, una restricción, una suspensión o el cierre definitivo de la cuenta.
 - La sanción puede tener en cuenta la gravedad, la repetición y el carácter intencionado de los hechos.
 - Está prohibido eludir una sanción utilizando otra cuenta, otro jugador o cualquier otro medio.
-- Una sanción puede reclamarse de forma respetuosa y objetiva en [contact@dinorpg.fr](mailto:contact@dinorpg.fr).
+- Una sanción puede reclamarse de forma respetuosa y objetiva en [privacidad@dinolegado.com](mailto:privacidad@dinolegado.com).
 
 ## 6. Modificación del reglamento
 
