@@ -923,7 +923,7 @@
 			"cashPrice": ":gold: La cagnotte pour ce tournoi est de {cashPrice} :gold: !!",
 			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi."
 		},
-		"createTournamentTeam": "Vous n'avez pas d'équipe pour le prochain tournoi. L'équipe doit être constituée de **{team} Dinoz** étant au maximum **niveau {level}**. Les races de Dinoz acceptées sont **{races}**. Elles sont déjà filtrées pour vous.",
+		"createTournamentTeam": "Du hast noch kein Team für das nächste Turnier. Wähle genau **{team} Dinoz** bis **Stufe {level}** aus mindestens **{racesMin} verschiedenen Rassen**. Angezeigt werden nur die zugelassenen Rassen: **{races}**.",
 		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojos afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash prize est actuellement à **{cashPrice}** :gold:.",
 		"pools": "Les phases de poules sont en cours, elles termineront le {finalsStart}. &&La cagnotte est maintenant de **{cashPrice}** :gold:.",
 		"finals": "Et voici les phases finales tant attendues.&&La cagnotte est à présent de **{cashPrice}** :gold:.",
@@ -1037,9 +1037,9 @@
 	"news": {
 		"tournament": {
 			"start": {
-				"title": "Nouveau Tournoi inter Dojo",
+				"title": "Neues Inter-Dojo-Turnier",
 				"excerpt": "Ein neues Inter-Dojo-Turnier beginnt! Bereitet eure Teams vor und kämpft um den Ruhm!",
-				"content": "## Tournois \n\nLes phases qualificatives auront lieux jusqu'au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu rare, une boîte légendaire et 15% du cash price.\n* Pour les deuxième, un oeuf de toufufu, une boite légendaire et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, une boîte épique et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, une boîte rare et 4% du cash price chacun.\n* Pour les 9 à 16ème, une boîte rare et 2% du cash price chacun.\n* Pour les 17 à 32ème, 1% du cash price chacun.\n* Pour les 33 à 48ème, 0,75% du cash price chacun.\n* Pour les 49 à 64ème, 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les personnes atteignant les paliers de 500, 750, 1000, 1200, 1300 et 1400 points à la fin des qualifications!\n\nBon tournois à tous !"
+				"content": "## Turniere\n\nDie Qualifikation läuft vom {startDate} bis zum {endDate}. Für die Teamaufstellung gelten folgende Regeln:\n\n* Jedes Team besteht aus {teamSize} Mitgliedern aus mindestens {raceMinimum} verschiedenen Rassen.\n* Zugelassene Rassen: {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* Höchststufe: {levelLimit}.\n\n### Preise\n\nJe nach Platzierung gibt es folgende Preise und Anteile am Preisgeld:\n\n* Platz 1: ein seltenes Toufufu-Ei, eine legendäre Kiste und 15 %.\n* Platz 2: ein Toufufu-Ei, eine legendäre Kiste und 10 %.\n* Plätze 3 und 4: je ein Toufufu-Ei, eine epische Kiste und 7,5 %.\n* Plätze 5 bis 8: je eine seltene Kiste und 4 %.\n* Plätze 9 bis 16: je eine seltene Kiste und 2 %.\n* Plätze 17 bis 32: je 1 %.\n* Plätze 33 bis 48: je 0,75 %.\n* Plätze 49 bis 64: je 0,625 %.\n\n### Qualifikationsprämien\n\nWer am Ende der Qualifikation 500, 750, 1000, 1200, 1300 oder 1400 Punkte erreicht, erhält zusätzliche Belohnungen!\n\nViel Erfolg beim Turnier!"
 			},
 			"end": {
 				"title": "Ende des Inter-Dojo-Turniers!",
@@ -1271,13 +1271,13 @@
 		"name": "Benennen!",
 		"shop": "Boutique",
 		"search": "Suche",
-		"cancel": "Annuler",
-		"continue": "Continuer",
-		"create": "Créer",
-		"send": "Envoyer",
+		"cancel": "Abbrechen",
+		"continue": "Weiter",
+		"create": "Erstellen",
+		"send": "Senden",
 		"noResults": "Keine Ergebnisse",
 		"sortDinoz": "Meine Dinoz verwalten",
-		"unavailable": "Indisponible"
+		"unavailable": "Nicht verfügbar"
 	},
 	"popup": {
 		"dojoConfirmMessage": "Voulez-vous construire votre Dojo ? cela coutera 50.000 :gold: ",
@@ -1620,7 +1620,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Trop de comptes ont été créés depuis ce navigateur ce mois-ci. Veuillez réessayer le mois prochain.",
 		"Too_many_accounts_created_from_this_network_this_month": "Trop de comptes ont été créés depuis ce réseau ce mois-ci. Veuillez réessayer le mois prochain.",
 		"userNotFound": "Le joueur {userId} a été supprimé ou n'existe plus.",
-		"dinozNotFound": "Le Dinoz {{dinozId}} n'a pas été trouvé.",
+		"dinozNotFound": "Dinoz nicht gefunden.",
 		"dinozDoesNotBelongToUser": "Le Dinoz {dinozId} n'appartient pas au joueur {userId}.",
 		"invalidId": "L'id est invalide",
 		"invalidSkillId": "L'id de la compétence est invalide",
@@ -1631,7 +1631,7 @@
 		"missingIrma": "Du benötigst Tränke von Madame Irma, um diese Aktion auszuführen.",
 		"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau.",
 		"dead": "Votre Dinoz est mort.",
-		"backpackFull": "Dieser Dinoz {dinozId} hat nicht genügend freie Ausrüstungsplätze.",
+		"backpackFull": "Dieser Dinoz hat keine freien Ausrüstungsplätze mehr.",
 		"OnlyLettersAndNumbers": "Der Name deines Dinoz darf 1 bis 12 Zeichen lang sein. Erlaubt sind Buchstaben, Zahlen, Bindestriche, Apostrophe und einzelne Leerzeichen zwischen Wörtern.",
 		"tooManyActiveDinoz": "Vous avez déjà trop de Dinoz actifs.",
 		"notEnoughIngredients": "Vous n'avez pas assez d'ingrédients.",
@@ -1647,6 +1647,7 @@
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
 		"fightTooSoon": "Warte einen Moment, bevor du wieder kämpfst.",
 		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
+		"missionWaitActive": "Ein Dinoz wartet bei einer Mission. Sobald der Countdown endet, kannst du weiterziehen.",
 		"noMovement": "Aujourd'hui, le marais est complètement inondé ! Vous ne pouvez pas vous déplacer ici. Vous devez attendre demain pour sortir de ce bourbier.",
 		"cannotFollowSelf": "Un Dinoz ne peut pas se suivre lui-même.",
 		"lifeCannotExceedMaxLife": "La vie ne peut pas dépasser la vie maximale.",
@@ -6208,7 +6209,7 @@
 			}
 		},
 		"guideMichel": {
-			"name": "Leguide Michel",
+			"name": "Reiseführer Michel",
 			"dialog": {
 				"begin": "Michel raconte qu'il a été embauché par le Royaume de Dinoville pour guider les jeunes Maîtres Dinoz dans leurs aventures, mais on ne sait pas trop si c'est vrai ou s'il aime juste aider les gens qui viennent le voir... En tout cas, on peut se fier à ses conseils !",
 				"pub": "Je vois que tu as envie de parcourir le monde.\nJe te conseille d'aller au port de prêche en passant par la fontaine de jouvence en partant d'ici.\nTu entendras surement des choses intéressantes sur le monde de Dinoland...",
@@ -10478,14 +10479,14 @@
 		"already": "Une mission est déjà en cours, il vous faudra la terminer avant d'en accepter une autre.",
 		"lastDialog": "Dernière étape validée",
 		"goals": {
-			"atPlace": "Se rendre à : {place}",
-			"atHidden": "Trouver le bon lieu",
-			"talk": "Parler à {nameKey}",
+			"atPlace": "Ziel: {place}",
+			"atHidden": "Finde den richtigen Ort",
+			"talk": "Sprich mit {nameKey}",
 			"named": "{nameKey}",
-			"kill": "Tuer {current}/{count} {nameKey}",
+			"kill": "Besiege {current}/{count} {nameKey}",
 			"killAtPlace": "In {place} besiegen: {current}/{count} {nameKey}",
-			"wait": "Attendre",
-			"validate": "Retourner voir {nameKey} pour valider la mission",
+			"wait": "Warten",
+			"validate": "Kehre zu {nameKey} zurück, um die Mission abzuschließen",
 			"dig": "Graben in: {place}"
 		},
 		"validate": "Valider la mission",
@@ -10591,10 +10592,10 @@
 				"kill": "Géants Verts"
 			},
 			"kilcoq": {
-				"name": "L'exploit du mois",
-				"begin": "Uhm... J'ai encore un Golf de prévu avec le Roi le mois prochain, et figure toi qu'il veut encore entendre parler de tes exploits... Que dirais-tu d'aller tuer quelques Coqdur rapidement ? Tu seras bien récompensé !",
-				"end": "Ah ! Super ! Je vais maintenant réfléchir à rajouter un peu d'épique pour relever tout cela ! Le Roi devrait être ravi !",
-				"kill": "Coqs"
+				"name": "Die Herausforderung des Monats",
+				"begin": "Nächsten Monat spiele ich wieder Golf mit dem König. Er möchte noch mehr von deinen Heldentaten hören. Wie wäre es, wenn du ein paar Coqdurs besiegst? Ich belohne dich reichlich!",
+				"end": "Großartig! Jetzt muss ich die Geschichte nur noch ein wenig ausschmücken. Der König wird begeistert sein!",
+				"kill": "Coqdurs"
 			}
 		},
 		"shaman": {
@@ -11484,34 +11485,34 @@
 				"end": "Merci d'avoir ramené ce traître au Royaume ! Ne t'inquiete pas je sais comment je vais le faire avouer !! J'espère par contre que tu ne t'es pas trompé de personne..."
 			},
 			"mmex3": {
-				"name": "La Course-Poursuite",
-				"begin": "J'ai reçu un rapport de police comme quoi un Dinoz avait attaqué des marchands à Dinoville récemment. Pourrais-tu enquêter sur cette étrange affaire ?",
+				"name": "Die Verfolgungsjagd",
+				"begin": "Laut Polizeibericht hat vor Kurzem ein Dinoz in Dinoville Händler angegriffen. Könntest du der Sache nachgehen?",
 				"portrait": {
-					"name": "Portrait-Robot",
-					"text": "Le Portrait-Robot du Dinoz accusé d'avoir attaqué les marchands ressemble étrangement à votre Dinoz. Simple coïncidence ou complot ?"
+					"name": "Phantombild",
+					"text": "Der gesuchte Dinoz sieht deinem Dinoz verblüffend ähnlich. Zufall oder Verschwörung?"
 				},
 				"investigate": {
-					"name": "Enquêter",
+					"name": "Ermitteln",
 					"begin": "Während du nach Hinweisen suchst, entdecken einige wütende Händler deinen Dino und greifen ihn an!",
 					"win": "Das wird schwer zu erklären sein ... Vielleicht solltest du Frau X davon erzählen?"
 				},
 				"madameX": {
-					"name": "Madame X",
-					"text": ".... (vous expliquez toute l'histoire) ... Quoi ! Alors c'était vraiment ton Dinoz qu'ils recherchaient ?!? hmm... je comprends. Il va me falloir du temps pour faire enterrer cette affaire. En attendant, va te planquer aux Collines Escarpées !"
+					"name": "Frau X",
+					"text": "… (Du erzählst die ganze Geschichte.) … Was?! Sie haben wirklich deinen Dinoz gesucht? Hm, verstehe. Ich brauche Zeit, um die Sache aus der Welt zu schaffen. Versteck dich solange in den steilen Hügeln!"
 				},
 				"wait": {
-					"name": "Attendre",
-					"text": "Vous attendez que Madame X vous contacte..."
+					"name": "Warten",
+					"text": "Du wartest darauf, dass sich Frau X bei dir meldet …"
 				},
 				"messagemx": {
-					"name": "Message MX",
-					"text": "Un message signé \"MX\" vous attend, il précise juste \"Retourne à Dinoville au plus vite\""
+					"name": "Nachricht von MX",
+					"text": "Eine mit „MX“ unterzeichnete Nachricht wartet auf dich. Darin steht nur „Komm so schnell wie möglich nach Dinoville zurück!“"
 				},
 				"merchant": {
 					"name": "Händler",
-					"text": "Oh ! Alors c'est vous qui êtes le maître du fameux jumeau ?!? Ah ah ah ! C'est vrai que votre Dinoz ressemble beaucoup à celui qu'on a attrapé hier ! Mais ne vous inquiétez pas, le vrai coupable a été capturé par la Police d'Elite Royale, donc vous ne craignez plus rien !"
+					"text": "Oh! Dir gehört also der berühmte Doppelgänger? Hahaha! Dein Dinoz sieht dem, den sie gestern gefasst haben, wirklich ähnlich. Aber keine Sorge, die königliche Elitepolizei hat den wahren Täter geschnappt. Du hast nichts mehr zu befürchten!"
 				},
-				"end": "J'ai réussi à te couvrir pour cette fois, grâce à mes relations. Mais si jamais tu fais une seule fois une telle faute dans une mission, je serais obligée de te lâcher, et tu n'auras alors jamais travaillé pour moi. Capito ?"
+				"end": "Dank meiner Kontakte konnte ich dich diesmal decken. Wenn dir bei einer Mission noch einmal so ein Fehler passiert, lasse ich dich fallen. Dann hast du nie für mich gearbeitet. Verstanden?"
 			},
 			"mmex4": {
 				"name": "Les Iles c'est Kool",
@@ -12101,28 +12102,28 @@
 		},
 		"michel": {
 			"move": {
-				"name": "Découvert bucolique",
-				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parcourir les vertes contrées de notre monde, tiens-toi prêt... Essaie d'aller à l'université et parle moi là-bas !",
-				"end": "LeGuide Michel semble satisfait, il te donne une potion d'irma en cadeau, tu pourras te déplacer une fois de plus !",
+				"name": "Ein Ausflug ins Grüne",
+				"begin": "Willkommen in Dinoland! Ich zeige dir, wie du durch unser Land reist. Geh zur Universität und sprich dort mit mir!",
+				"end": "Reiseführer Michel ist zufrieden und schenkt dir einen Trank von Madame Irma. Damit kannst du dich noch einmal bewegen!",
 				"guideMichel": {
-					"text": "Bravo, tu as réussi à venir jusqu'ici, il ne te reste plus qu'à valider la mission en revenant me voir à Dinoville"
+					"text": "Bravo, du hast es geschafft! Komm zurück nach Dinoville und sprich mit mir, um die Mission abzuschließen."
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
-					"text": "Bien joué ! On peut passer à la suite."
+					"name": "Reiseführer Michel",
+					"text": "Gut gemacht! Weiter geht es."
 				}
 			},
 			"atk": {
-				"name": "Bataille dangeureuse",
-				"begin": "Tu as du combattre précédemment pour atteindre l'Université, maintenant, tu vas déclencher un combat ici-même !",
-				"kill": "Monstres sauvages",
-				"end": "Bravo, tu as battu des monstres à toi seul ! Tu feras de nombreuses rencontres lors de tes aventures, plus tu combattras, plus tu deviendras fort !"
+				"name": "Ein gefährlicher Kampf",
+				"begin": "Auf dem Weg zur Universität musstest du schon kämpfen. Jetzt wirst du hier selbst einen Kampf beginnen!",
+				"kill": "Wilde Monster",
+				"end": "Bravo, du hast die Monster ganz allein besiegt! Auf deinen Reisen wirst du noch viele treffen. Je öfter du kämpfst, desto stärker wirst du!"
 			},
 			"boutik": {
-				"name": "Prenons de l'altitude",
-				"begin": "Tu vas maintenant acheter une potion d'ange à la boutique volante, elle sert à ressuciter ton dinoz s'il vient à succomber aux blessures infligés par les monstres !\nPour ce faire, il faut que tu cliques sur le bouton \"Boutique\" en haut à gauche de l'interface, tu pourras ensuite me donner l'objet que tu auras acheté !",
-				"angel": "Potion d'Ange",
-				"end": "Félicitations ! Tu as su te servir correctement de la boutique, elle est accessible à n'importe quel endroit du jeu, n'hésite pas à l'utiliser en cas de besoin !"
+				"name": "Hoch hinaus",
+				"begin": "Kaufe jetzt einen Engelstrank in der fliegenden Boutique. Er belebt deinen Dinoz wieder, wenn er im Kampf fällt.\nKlicke dazu oben links auf „Boutique“ und bring mir anschließend den Trank!",
+				"angel": "Engelstrank",
+				"end": "Glückwunsch! Du weißt jetzt, wie die Boutique funktioniert. Du kannst sie überall im Spiel besuchen."
 			}
 		},
 		"broc": {

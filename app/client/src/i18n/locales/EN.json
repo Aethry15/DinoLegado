@@ -923,7 +923,7 @@
 			"cashPrice": ":gold: The cash prize for this tournament is {cashPrice} :gold:!!",
 			"noTeam": "You have not registered a team for this tournament."
 		},
-		"createTournamentTeam": "You do not have a team for the next tournament. The team must be made up of {team} Dinoz at maximum level {level}. Accepted Dinoz races are **{races}**. They have already been filtered for you.",
+		"createTournamentTeam": "You have no team for the next tournament. Choose exactly **{team} Dinoz** of **level {level} or lower** from at least **{racesMin} different races**. Only eligible races are shown: **{races}**.",
 		"qualification": "You have until **{qualificationEnd}** to be amongst the 64 first players in the Dojo ranking in order to qualify for the group phase of the tournament. The group phase will start at **{poolsStart}**, get ready!&&The cash prize is currently **{cashPrice}** :gold:.",
 		"pools": "The group stages are underway, and will finish on {finalsStart}. &&The cash price is now **{cashPrice}** :gold:.",
 		"finals": "And here are the long-awaited final stages && The cash price has been set at **{cashPrice}** :gold:.",
@@ -1039,7 +1039,7 @@
 			"start": {
 				"title": "New Inter Dojo Tournament",
 				"excerpt": "A new Inter-Dojo Tournament begins! Prepare your teams and fight for glory!",
-				"content": "## Tournaments\n\nThe qualifying rounds will take place until {endDate}. The team creation rules are:\n\n* Teams consist of {teamSize} members with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards will be as follows:\n\n* For 1st place, a rare Toufufu egg, a legendary box, and 15% of the cash prize.\n* For 2nd place, a Toufufu egg, a legendary box, and 10% of the cash prize.\n* For 3rd and 4th place, a Toufufu egg, an epic box, and 7.5% of the cash prize each.\n* For 5th to 8th place, a rare box and 4% of the cash prize each.\n* For 9th to 16th place, a rare box and 2% of the cash prize each.\n* For 17th to 32nd place, 1% of the cash prize each.\n* For 33rd to 48th place, 0.75% of the cash prize each.\n* For 49th to 64th place, 0.625% of the cash prize each.\n\n### Qualification Rewards\n\nDon't forget that there are rewards for players who reach the 500, 750, 1000, 1200, 1300, and 1400 point milestones at the end of the qualifying rounds!\n\nGood luck to everyone in the tournament!"
+				"content": "## Tournaments\n\nThe qualifying rounds will take place from {startDate} to {endDate}. The team creation rules are:\n\n* Teams consist of {teamSize} members with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards will be as follows:\n\n* For 1st place, a rare Toufufu egg, a legendary box, and 15% of the cash prize.\n* For 2nd place, a Toufufu egg, a legendary box, and 10% of the cash prize.\n* For 3rd and 4th place, a Toufufu egg, an epic box, and 7.5% of the cash prize each.\n* For 5th to 8th place, a rare box and 4% of the cash prize each.\n* For 9th to 16th place, a rare box and 2% of the cash prize each.\n* For 17th to 32nd place, 1% of the cash prize each.\n* For 33rd to 48th place, 0.75% of the cash prize each.\n* For 49th to 64th place, 0.625% of the cash prize each.\n\n### Qualification Rewards\n\nDon't forget that there are rewards for players who reach the 500, 750, 1000, 1200, 1300, and 1400 point milestones at the end of the qualifying rounds!\n\nGood luck to everyone in the tournament!"
 			},
 			"end": {
 				"title": "End of the Inter-Dojo Tournament!",
@@ -1645,7 +1645,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Too many accounts were created from this browser this month. Please try again next month.",
 		"Too_many_accounts_created_from_this_network_this_month": "Too many accounts were created from this network this month. Please try again next month.",
 		"userNotFound": "Player {userId} has been deleted or no longer exists.",
-		"dinozNotFound": "The Dinoz {{id}} was not found.",
+		"dinozNotFound": "Dinoz not found.",
 		"dinozDoesNotBelongToUser": "Dinoz {dinozId} doesn't belong to player {userId}.",
 		"invalidId": "id was not found.",
 		"invalidSkillId": "Skill id is invalid",
@@ -1656,7 +1656,7 @@
 		"missingIrma": "You need an Irma potion to do this action.",
 		"dinozCannotLvlUp": "The Dinoz cannot level up because it is registered to the Inter Dojo Tournament.",
 		"dead": "Your Dinoz is dead.",
-		"backpackFull": "There aren't any free space in the backpack of this dinoz.",
+		"backpackFull": "This Dinoz has no free equipment slots.",
 		"OnlyLettersAndNumbers": "Use 1 to 12 characters for your Dinoz’s name. Letters, numbers, hyphens, apostrophes and single spaces between words are allowed.",
 		"tooManyActiveDinoz": "You have too many active Dinoz.",
 		"notEnoughIngredients": "You don't have enough ingredients.",
@@ -1672,6 +1672,7 @@
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
 		"fightTooSoon": "Wait a moment before fighting again.",
 		"noFight": "Today, the swamp is surrounded by a thick fog. You won't find any monsters to fight.",
+		"missionWaitActive": "A Dinoz is waiting on a mission. You can move when the countdown ends.",
 		"noMovement": "Today, the swamp is flooded ! You can't move there. You'll have to wait tomorrow to get out of this quagmire.",
 		"cannotFollowSelf": "A Dinoz can't follow himself.",
 		"lifeCannotExceedMaxLife": "Life can't exceed maximum life.",
@@ -3464,7 +3465,7 @@
 			"advice": "**Daily Tip:**",
 			"advice_1": "Do you want to play again without having to wait for tomorrow? Madam Irma's potion is here for you!",
 			"buy": "Buy",
-			"sell": "Sell for {gold} :gold:",
+			"sell": "Sell for {sell} :gold:",
 			"title": "Merchant: ",
 			"price": "Price:",
 			"flying": {
@@ -4511,7 +4512,7 @@
 			"itemGain": "Win: **{gold}** :gold: — Total: **{total}** :gold:",
 			"unlockAt": "Available on {date}",
 			"claim": "Recover",
-			"maxDeposit": "Dépôt maximum : {gold} :gold:"
+			"maxDeposit": "Maximum deposit: {gold} :gold:"
 		}
 	},
 	"pmi": {
@@ -5534,7 +5535,7 @@
 		"woundedSoldier": {
 			"name": "Injured Soldier",
 			"dialog": {
-				"begin": "Sur le bord d'une rue, vous rencontrez un Soldat Blessé. Il a l'air vraiment mal en point, mais il est encore conscient.",
+				"begin": "You come across a wounded soldier by the roadside. He looks badly hurt, but he is still conscious.",
 				"talk": "Some.........bread .......please!",
 				"no": "You don't stop, but instead keep walking, it's dangerous to talk to strangers!",
 				"give": ".....yum.....yum...THANKS!!! I feel much better already, you're my saviour!",
@@ -10594,7 +10595,7 @@
 				"name": "Achievement of the month",
 				"begin": "I've planned another Golf party with the King next month, and he wants to hear more about your exploits .... what do you think about killing some Giant Chickens for me this time? As per usual, you will be richly rewarded!",
 				"end": "Ah! Fantastic! I'll embellish the story a bit to make it truly epic! This will surely please the King!",
-				"kill": "Giant Chicken"
+				"kill": "Giant Chickens"
 			}
 		},
 		"shaman": {
@@ -12108,7 +12109,7 @@
 					"text": "Bravo, you made it, all you need to do now is confirm that you've completed the mission by meeting me in Dinotown again"
 				},
 				"madameSeyche": {
-					"name": "Madam Squyd",
+					"name": "Michael The Guide",
 					"text": "Well played! Let's move on to the next one."
 				}
 			},

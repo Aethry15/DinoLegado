@@ -9,7 +9,8 @@ import { reactive } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import pmiMissionBookUrl from '../../src/assets/icons/pmi_mission_book.svg';
+import achievementBookUrl from '../../src/assets/achievements/pmi.webp';
+import pmiMissionBookUrl from '../../src/assets/epicRewards/collec_pmi.webp';
 import EpicRewardsCard from '../../src/components/account/EpicRewardsCard.vue';
 import PmiMissionRewards from '../../src/components/missions/PmiMissionRewards.vue';
 import PmiNavigationLink from '../../src/components/missions/PmiNavigationLink.vue';
@@ -127,7 +128,7 @@ beforeEach(() => {
 	getPmiOverview.mockReset().mockResolvedValue(fixtureGroups);
 });
 
-it('keeps PMI reward 17 in collections and presents the original PMI-FIX-01 SVG in both reward surfaces', () => {
+it('keeps PMI reward 17 in collections and presents the classic green book in both reward surfaces', () => {
 	expect(rewardList[17]).toMatchObject({ name: 'pmi', displayed: true });
 	const card = mount(EpicRewardsCard, {
 		props: { epicRewards: [Reward.PMI], isOwner: true },
@@ -137,7 +138,7 @@ it('keeps PMI reward 17 in collections and presents the original PMI-FIX-01 SVG 
 		}
 	});
 	expect(card.get('img[alt="pmi"]').attributes('src')).toBe(pmiMissionBookUrl);
-	expect(getImgURL('achievements', 'pmi')).toBe(pmiMissionBookUrl);
+	expect(getImgURL('achievements', 'pmi')).toBe(achievementBookUrl);
 	expect(getImgURL('icons', 'info_button')).not.toBe(pmiMissionBookUrl);
 });
 

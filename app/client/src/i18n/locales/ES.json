@@ -1640,7 +1640,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Se han creado demasiadas cuentas desde este navegador este mes. Vuelve a intentarlo el mes que viene.",
 		"Too_many_accounts_created_from_this_network_this_month": "Se han creado demasiadas cuentas desde esta red este mes. Vuelve a intentarlo el mes que viene.",
 		"userNotFound": "El jugador {userId} fue eliminado o ya no existe.",
-		"dinozNotFound": "No se encontró el Dino {dinozId}.",
+		"dinozNotFound": "No se encontró el Dino.",
 		"dinozDoesNotBelongToUser": "El Dino {dinozId} no pertenece al jugador {userId}.",
 		"invalidId": "El id no es válido",
 		"invalidSkillId": "El id de la competencia no es válido",
@@ -1667,6 +1667,7 @@
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
 		"fightTooSoon": "Espera un momento antes de volver a combatir.",
 		"noFight": "Hoy la marea está perdida en la bruma... Seguramente no encontrarás ningún monstruo a combatir.",
+		"missionWaitActive": "Un Dino del grupo está esperando por una misión. Podrás desplazarte cuando termine la cuenta atrás.",
 		"noMovement": "¡Hoy el pantano está totalmente inundado! No puedes desplazarte hoy. Tendrás que esperar a mañana para poder salir de este fangoso lugar.",
 		"cannotFollowSelf": "Un Dino no puede seguirse a sí mismo.",
 		"lifeCannotExceedMaxLife": "La vida no puede superar la vida máxima.",
@@ -5131,7 +5132,7 @@
 			"remaining": "Tiempo restante: {time}",
 			"instructions": "Bien. Vas a coger esta maleta negra y se la vas a llevar a mi Primo que está en la Plaza del Mercado de Dinovilla. Te dará nuevas instrucciones.",
 			"takeBriefcase": "Has cogido el maletín negro. No tienes ninguna curiosidad por saber lo que contiene.",
-			"askCousin": "Ajá, ¿de parte de mi Primo? Habrá encontrado la buena combinación... Espérame aquí bien tranquilo durante unas horas. Necesito algo de tiempo para conseguir lo que necesito introducir en el maletín de vuelta, ¿capito?",
+			"askCousin": "Ajá, ¿de parte de mi Primo? Habrá encontrado la buena combinación... Espérame aquí bien tranquilo durante unas horas. Necesito algo de tiempo para conseguir lo que necesito introducir en el maletín de vuelta, ¿capichi?",
 			"finishFirstWait": "Esperas a que el Primo esté listo.",
 			"askAgain": "Oye escúchame bien. Tenemos un problema, y la pasta no está lista todavía. Espérame un poco más para que pueda ocuparme de todo, ¿ok?",
 			"finishSecondWait": "Esperas una vez más a que el Primo esté listo.",
@@ -10594,7 +10595,7 @@
 				"name": "El desafío del mes",
 				"begin": "Ejem... El mes que viene tengo otra partida de golf con el Rey y, fíjate, quiere volver a oír hablar de tus hazañas... ¿Qué tal si vas a matar rápido a unos cuantos Gallos duros? ¡Te recompensaré bien!",
 				"end": "¡Ah! ¡Genial! Ahora pensaré cómo añadirle un toque épico para darle más emoción. ¡El Rey debería quedar encantado!",
-				"kill": "Coqs"
+				"kill": "Gallos duros"
 			}
 		},
 		"shaman": {
@@ -11511,7 +11512,7 @@
 					"name": "Mercader",
 					"text": "¡Oh! ¿¡Así que tú eres el dueño del famoso gemelo!? ¡Ja, ja, ja! Es verdad que tu Dino se parece mucho al que atrapamos ayer. Pero no te preocupes: la Policía de Élite Real ha capturado al verdadero culpable, ¡así que ya no tienes nada que temer!"
 				},
-				"end": "Esta vez he logrado cubrirte gracias a mis contactos. Pero si alguna vez vuelves a cometer un error así en una misión, tendré que dejarte tirado, y nunca habrás trabajado para mí. ¿Capito?"
+				"end": "Esta vez he logrado cubrirte gracias a mis contactos. Pero si alguna vez vuelves a cometer un error así en una misión, tendré que dejarte tirado, y nunca habrás trabajado para mí. ¿Capichi?"
 			},
 			"mmex4": {
 				"name": "Las Islas son Kool",
@@ -12108,7 +12109,7 @@
 					"text": "Bravo, has logrado llegar hasta aquí. Solo te queda validar la misión volviendo a verme en Dinovilla"
 				},
 				"madameSeyche": {
-					"name": "Señora Seyche",
+					"name": "Guía Michel",
 					"text": "¡Bien hecho! Podemos pasar a lo siguiente."
 				}
 			},

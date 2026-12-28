@@ -1039,7 +1039,7 @@
 			"start": {
 				"title": "Nouveau Tournoi inter-Dojo",
 				"excerpt": "Un nouveau Tournoi inter-Dojo commence ! Préparez vos équipes et combattez pour la gloire !",
-				"content": "## Tournois \n\nLes phases qualificatives auront lieux du {startDate} jusqu'au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu, un oeuf de Toufufu rare, une boîte légendaire, 2 Napodinos d'or et 15% du cash price.\n* Pour le deuxième, un oeuf de Toufufu, un oeuf de Toufufu rare, 1 Napodino d'or et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, un Napodino d'or et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, un oeuf de Toufufu, un Napodino d'or et 4% du cash price chacun.\n* Pour les 9 à 16ème, un oeuf de Toufufu et 2% du cash price chacun.\n* Pour les 17 à 32ème, un oeuf de Toufufu et 1% du cash price chacun.\n* Pour les 33 à 48ème, un oeuf de Toufufu et 0,75% du cash price chacun.\n* Pour les 49 à 64ème, un oeuf de Toufufu et 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les qualifications. Faites de votre mieux et vous serez récompensés par des bons du trésor, ainsi que d'autre belle surprises pour les paliers de 1000, 2000 et 2500 pointss!\n\nBon tournois à tous !"
+				"content": "## Tournois \n\nLes phases qualificatives auront lieu du {startDate} au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu, un oeuf de Toufufu rare, une boîte légendaire, 2 Napodinos d'or et 15% du cash price.\n* Pour le deuxième, un oeuf de Toufufu, un oeuf de Toufufu rare, 1 Napodino d'or et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, un Napodino d'or et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, un oeuf de Toufufu, un Napodino d'or et 4% du cash price chacun.\n* Pour les 9 à 16ème, un oeuf de Toufufu et 2% du cash price chacun.\n* Pour les 17 à 32ème, un oeuf de Toufufu et 1% du cash price chacun.\n* Pour les 33 à 48ème, un oeuf de Toufufu et 0,75% du cash price chacun.\n* Pour les 49 à 64ème, un oeuf de Toufufu et 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les qualifications. Faites de votre mieux et vous serez récompensés par des bons du trésor, ainsi que d'autre belle surprises pour les paliers de 1000, 2000 et 2500 pointss!\n\nBon tournois à tous !"
 			},
 			"end": {
 				"title": "Fin du Tournoi inter-Dojo !",
@@ -1645,7 +1645,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Trop de comptes ont été créés depuis ce navigateur ce mois-ci. Veuillez réessayer le mois prochain.",
 		"Too_many_accounts_created_from_this_network_this_month": "Trop de comptes ont été créés depuis ce réseau ce mois-ci. Veuillez réessayer le mois prochain.",
 		"userNotFound": "Le joueur {userId} a été supprimé ou n'existe plus.",
-		"dinozNotFound": "Le Dinoz {dinozId} n'a pas été trouvé.",
+		"dinozNotFound": "Dinoz introuvable.",
 		"dinozDoesNotBelongToUser": "Le Dinoz {dinozId} n'appartient pas au joueur {userId}.",
 		"invalidId": "L'id est invalide",
 		"invalidSkillId": "L'id de la compétence est invalide",
@@ -1672,6 +1672,7 @@
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
 		"fightTooSoon": "Attends un instant avant de combattre à nouveau.",
 		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
+		"missionWaitActive": "Un Dinoz doit patienter pour une mission. Tu pourras repartir à la fin du compte à rebours.",
 		"noMovement": "Aujourd'hui, le marais est complètement inondé ! Vous ne pouvez pas vous déplacer ici. Vous devez attendre demain pour sortir de ce bourbier.",
 		"cannotFollowSelf": "Un Dinoz ne peut pas se suivre lui-même.",
 		"lifeCannotExceedMaxLife": "La vie ne peut pas dépasser la vie maximale.",
@@ -11511,7 +11512,7 @@
 					"name": "Marchand",
 					"text": "Oh ! Alors c'est vous qui êtes le maître du fameux jumeau ?!? Ah ah ah ! C'est vrai que votre Dinoz ressemble beaucoup à celui qu'on a attrapé hier ! Mais ne vous inquiétez pas, le vrai coupable a été capturé par la Police d'Elite Royale, donc vous ne craignez plus rien !"
 				},
-				"end": "J'ai réussi à te couvrir pour cette fois, grâce à mes relations. Mais si jamais tu fais une seule fois une telle faute dans une mission, je serais obligée de te lâcher, et tu n'auras alors jamais travaillé pour moi. Capito ?"
+				"end": "J'ai réussi à te couvrir pour cette fois, grâce à mes relations. Mais si jamais tu fais une seule fois une telle faute dans une mission, je serais obligée de te lâcher, et tu n'auras alors jamais travaillé pour moi. Compris ?"
 			},
 			"mmex4": {
 				"name": "Les Iles c'est Kool",
@@ -12101,19 +12102,19 @@
 		},
 		"michel": {
 			"move": {
-				"name": "Découvert bucolique",
+				"name": "Découverte bucolique",
 				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parcourir les vertes contrées de notre monde, tiens-toi prêt... Essaie d'aller à l'université et parle moi là-bas !",
 				"end": "LeGuide Michel semble satisfait, il te donne une potion d'irma en cadeau, tu pourras te déplacer une fois de plus !",
 				"guideMichel": {
 					"text": "Bravo, tu as réussi à venir jusqu'ici, il ne te reste plus qu'à valider la mission en revenant me voir à Dinoville"
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
+					"name": "Leguide Michel",
 					"text": "Bien joué ! On peut passer à la suite."
 				}
 			},
 			"atk": {
-				"name": "Bataille dangeureuse",
+				"name": "Bataille dangereuse",
 				"begin": "Tu as du combattre précédemment pour atteindre l'Université, maintenant, tu vas déclencher un combat ici-même !",
 				"kill": "Monstres sauvages",
 				"end": "Bravo, tu as battu des monstres à toi seul ! Tu feras de nombreuses rencontres lors de tes aventures, plus tu combattras, plus tu deviendras fort !"
