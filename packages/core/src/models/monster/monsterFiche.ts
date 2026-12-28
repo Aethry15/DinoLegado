@@ -45,7 +45,8 @@ export type MonsterFiche = {
 	level: number;
 	zones: MapZone[];
 	places?: PlaceEnum[];
-	// Kept out of the usual draw by level: each Dinoz of at least this level may attract one, at random.
+	// Kept out of the usual draw by level: a group with a Dinoz of at least this level may meet them, never mixed
+	// with other monsters.
 	minDinozLevel?: number;
 	// The XP of this monster gets at least this zone multiplier, even where the map gives less.
 	minZoneXp?: number;
