@@ -15,4 +15,5 @@ export interface PublicGameConfig {
 	activeEvents: ActiveGameEvent[];
 	isEventLockActive: boolean;
 	clanChampionshipEnabled?: boolean;
+	clanWarEnabled?: boolean;
 }

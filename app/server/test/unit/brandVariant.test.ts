@@ -111,7 +111,8 @@ it('serves only the server-selected brand without shared caching or a client ove
 				appearance: { theme: GameTheme.CHRISTMAS },
 				activeEvents: [{ event: GameEvent.CHRISTMAS, theme: GameTheme.CHRISTMAS }],
 				isEventLockActive: false,
-				clanChampionshipEnabled: enabled
+				clanChampionshipEnabled: enabled,
+				clanWarEnabled: false
 			});
 		}
 	} finally {

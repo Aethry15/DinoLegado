@@ -465,6 +465,10 @@ function pushFightText(history: transpiled[], fightText: FightText | undefined, 
 		});
 		return;
 	}
+	if (fightText.announcerFid !== undefined) {
+		history.push({ action: DinoAction.ANNOUNCE, fid: fightText.announcerFid, message });
+		return;
+	}
 	history.push({
 		action: DinoAction.TEXT,
 		message
@@ -568,6 +572,25 @@ export function transpileFight(
 					action: DinoAction.TIMELIMIT,
 					time: step.time
 				});
+				break;
+			case 'castle':
+				history.push({
+					action: DinoAction.ADDCASTLE,
+					castle: {
+						life: step.life,
+						maxLife: step.maxLife,
+						enclos: step.cage ?? false,
+						ground: step.ground ?? 0,
+						// The player's drawings run in another order: 3 is wood, 1 copper and 2 steel.
+						armor: step.armor ? ((step.armor + 1) % 3) + 1 : 0,
+						repair: step.repair ?? 0,
+						color: 0,
+						invisible: false
+					}
+				});
+				break;
+			case 'attackCastle':
+				history.push({ action: DinoAction.ATTACKCASTLE, fid: step.fid, damages: step.damage });
 				break;
 			case 'timeOut':
 				if (timeLimit) {

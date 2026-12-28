@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import type { ClanEggWarUse } from '@dinorpg/core/models/clan/clanEgg.js';
+import type { ClanHeroicAction } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { DetailedFighter } from '@dinorpg/core/models/fight/detailedFighter.js';
 
@@ -86,6 +87,12 @@ export const CLAN_BATTLE_RULES: FightRules = {
 	clanChampionship: true
 };
 
+/** Castle assaults: every Dinoz fights with all its equipment, as in DinoRPG. */
+export const CLAN_WAR_RULES: FightRules = {
+	...STANDARD_PVP_RULES,
+	castleFight: true
+};
+
 export type ScriptedEncounter =
 	| 'kabuki_yakuzi_forges'
 	| 'kabuki_yakuzi_gorges'
@@ -114,6 +121,8 @@ export interface FightConfiguration {
 	// Fighters
 	initialDinozList: DinozToGetFighter[];
 	fighters: DetailedFighter[];
+	/** Clan war: heroic action of the castle's defenders. */
+	heroicDefence?: ClanHeroicAction;
 	/** Dynamic MT onStartFight entrance for Totem Island only. */
 	kabukiTotemOpening?: boolean;
 	// Place

@@ -35,6 +35,132 @@
 		"capacity": "Tu equipo alcanzó el límite de Dinos activos.",
 		"loadFailed": "No se pudo actualizar la tienda. Inténtalo de nuevo."
 	},
+	"clanWar": {
+		"title": "Guerra de clanes",
+		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. Pueden luchar todos los Dinos que quieras, de cualquier nivel y con todo su equipo: los objetos de un solo uso se gastan. Si atacas con un grupo de 4, 5 o 6, salen a defender otros tantos; los defensores que caen vuelven a las 12 horas. Al terminar sus guerras, una muralla en pie recupera la mitad de la vida perdida. Rechaza asaltos sin que toquen la muralla para subir la Moral: con 100, el siguiente se encontrará con una acción heroica.",
+		"none": "Todavía no hay fecha para la próxima guerra.",
+		"phase": {
+			"scheduled": "La guerra empieza en {time}",
+			"truce": "Tregua: se podrá declarar la guerra en {time}",
+			"war": "El asalto final empieza en {time}",
+			"final": "Asalto final: termina en {time}",
+			"finished": "La guerra ha terminado"
+		},
+		"time": {
+			"days": "{days} d {hours} h",
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min"
+		},
+		"life": "{life} / {max} PV",
+		"level": "Nivel {level}",
+		"castleMana": "Maná del castillo",
+		"savedMana": "Guardado por el Rey",
+		"recipe": "Receta del día",
+		"recipeDone": "Hecha. Mañana habrá otra.",
+		"convert": "Convertir (+{mana})",
+		"noCastle": "Este clan no tiene castillo.",
+		"build": "Levantar el castillo",
+		"rebuild": "En ruinas: se levanta en {time}",
+		"protected": "Protegido durante {time}",
+		"inRuins": "En ruinas",
+		"morale": "Moral: {morale} / {max}",
+		"moraleHelp": "Cada asalto rechazado sin daños en la muralla la sube 25. Al llegar a 100, los defensores harán una acción heroica.",
+		"moraleFull": "¡Los defensores harán una acción heroica en el próximo asalto!",
+		"heroic": {
+			"farewell": "Los atacantes se fueron por un agujero negro y no pueden atacar en 7 horas.",
+			"airDefence": "Los defensores volaron todo el combate, perdiendo 1 PV por turno.",
+			"bloodTaste": "Los defensores tuvieron el doble de vida.",
+			"initiative": "Un defensor actuó primero y nadie pudo esquivar sus asaltos.",
+			"poisonedArrows": "Los atacantes empezaron envenenados.",
+			"repairs": "Un goblin reparó hasta 30 PV de la muralla.",
+			"immortals": "Nada pudo herir a los defensores.",
+			"ghosts": "Los defensores fueron intangibles.",
+			"ravagers": "Salieron a defender cuatro gupiones por atacante.",
+			"braveArmor": "Los defensores tuvieron más armadura."
+		},
+		"works": {
+			"title": "Mejoras del castillo",
+			"note": "Se construyen de una en una con los ingredientes del tesoro, y se pierden si el castillo cae.",
+			"start": "Construir ({time})",
+			"ready": "Lista en {time}",
+			"armor": {
+				"1": "Tablas de Madera",
+				"2": "Placas de Cobre",
+				"3": "Placas de Acero",
+				"effect": "Cada golpe quita {life} PV menos a la muralla."
+			},
+			"swamp": {
+				"1": "Charco de agua",
+				"2": "Barro",
+				"3": "Pantano Pegajoso",
+				"effect": "Quien ataca el castillo tarda {time} más en ganar su próximo asalto."
+			},
+			"walls": {
+				"1": "Fortificación",
+				"2": "Refuerzo",
+				"3": "Parche",
+				"effect": "La muralla tiene {life} PV más."
+			},
+			"builder": {
+				"1": "Reparador Aprendiz",
+				"2": "Reparador Novato",
+				"3": "Reparador Experimentado",
+				"effect": "Repara 1 PV cada {hours} h."
+			},
+			"cage": {
+				"1": "Jaula de Gupión",
+				"2": "Jaula de Flamacha",
+				"3": "Jaula de Korgón",
+				"effect": "Un monstruo ayuda a los defensores."
+			}
+		},
+		"guards": "Defensores ({count})",
+		"moveUp": "Sacar antes a {name}",
+		"withdraw": "Retirar",
+		"defend": "Defender",
+		"defending": "Tu Dino defiende el castillo.",
+		"withdrawn": "Tu Dino dejó de defender el castillo.",
+		"bringGuard": "Lleva un Dino a {place} para defender el castillo.",
+		"lateJoin": "Te uniste al clan con la guerra empezada: podrás luchar en la próxima.",
+		"guardBlocked": {
+			"dead": "Sin vida",
+			"busy": "Ocupado"
+		},
+		"wars": "Guerras",
+		"outcome": {
+			"won": "Victoria",
+			"lost": "Derrota",
+			"held": "Los castillos resistieron",
+			"cancelled": "Interrumpida"
+		},
+		"refunded": "Interrumpida: ingredientes devueltos",
+		"raiders": "Atacantes",
+		"hidden": "Castillo sin encontrar",
+		"damage": "Daño",
+		"mana": "Maná",
+		"assaults": "Asaltos: {count}/{max}",
+		"nextAssault": "+1 en {time}",
+		"fallen": "Fuera hasta el final de esta guerra",
+		"recovers": "Vuelve a luchar en {time}",
+		"assaultWon": "{name} golpea la muralla: {damage} PV, {mana} de maná",
+		"assaultLost": "{name} no pasa de la defensa",
+		"watch": "Ver",
+		"close": "Cerrar",
+		"ranking": "Clasificación",
+		"declare": "Declarar",
+		"declareConfirm": "¿Declarar la guerra a {clan}? Durará 48 horas.",
+		"blocked": {
+			"phase": "Todavía no",
+			"sameClan": "Tu clan",
+			"ownCastle": "Tu castillo está en ruinas",
+			"rivalCastle": "En ruinas",
+			"alreadyDeclared": "Ya declaraste una guerra",
+			"rivalBusy": "Ya lo atacan",
+			"alreadyAtWar": "En guerra contigo",
+			"rivalProtected": "Protegido",
+			"rivalTooSmall": "Muy por debajo de tu maná"
+		}
+	},
 	"clanBattle": {
 		"occupied": "En este momento el Dino se encuentra en combate.",
 		"pageTitle": "DinoLegado [ Campeonato de Clanes ]",
@@ -370,6 +496,8 @@
 		"elementalMasterSphere": "El Maestro Elemental te ofrece: {sphere}",
 		"view": "Ver",
 		"bastilleDayReward": "¡Feliz Fiesta Nacional! Aquí tienes tu regalo del día:<br><br>{rewards}",
+		"clanWarDeclared": "**{clan}** declaró la guerra a tu clan.",
+		"clanCastleFallen": "**{clan}** destruyó el castillo de tu clan.",
 		"clanChampionshipReward": "¡Terminó el Campeonato de Clanes! El premio de tu clan:<br><br>{rewards}",
 		"npcMissionsCompleted": {
 			"dinoz": "¡{name} completó todas las misiones de {npc}! Recompensa: {potions} Pociones de la Bruja Lola.",
@@ -737,6 +865,7 @@
 					"DISCUSSION_DELETE_MESSAGE": "Puede eliminar mensajes del hilo de discusión",
 					"CLAN_EDIT_BANNER": "Puede cambiar el banner del Clan",
 					"CLAN_EDIT_LANG": "Puede cambiar el idioma del Clan",
+					"CLAN_WAR": "Puede dirigir la guerra de clanes",
 					"CLAN_EDIT_NAME": "Puede cambiar el nombre del Clan"
 				},
 				"nickname": "Apodo del jugador",
@@ -1452,6 +1581,42 @@
 		"resetSavingsWarning": "Perderás también tus depósitos bancarios pendientes."
 	},
 	"toast": {
+		"clanWar": {
+			"noSeason": "No hay ninguna guerra de clanes anunciada.",
+			"seasonRunning": "La guerra actual todavía no ha terminado.",
+			"closed": "La guerra de clanes no está abierta ahora.",
+			"noCastle": "El clan no tiene castillo.",
+			"alreadyBuilt": "Tu clan ya tiene castillo.",
+			"inRuins": "El castillo está en ruinas.",
+			"recipeDone": "La receta de hoy ya está hecha.",
+			"workUnderWay": "Ya hay una mejora en construcción.",
+			"workComplete": "Esa mejora ya está completa.",
+			"notEnoughIngredients": "Al tesoro del clan le faltan ingredientes.",
+			"noRight": "No tienes permiso para dirigir la guerra de tu clan.",
+			"lateJoin": "Te uniste al clan con la guerra empezada: podrás luchar en la próxima.",
+			"dinozBusy": "Hay un Dino sin vida u ocupado.",
+			"elsewhere": "El Dino tiene que estar donde se levanta el castillo.",
+			"alreadyGuard": "Este Dino ya defiende el castillo.",
+			"notGuard": "Este Dino no defiende el castillo.",
+			"guardCannotTravel": "Este Dino defiende el castillo de su clan: retíralo antes de viajar.",
+			"guardCannotAttack": "Hay un Dino que defiende tu castillo: retíralo antes de atacar.",
+			"notAtWar": "Tu clan no está en guerra con ese clan.",
+			"castleNotHere": "El castillo rival no está aquí.",
+			"fallen": "{name} cayó en esta guerra y todavía descansa.",
+			"otherSide": "{name} ya luchó por el otro clan en esta guerra.",
+			"noAssault": "{name} todavía no ha recuperado su asalto.",
+			"declaration": {
+				"phase": "Todavía no.",
+				"sameClan": "Tu clan.",
+				"ownCastle": "Tu castillo está en ruinas.",
+				"rivalCastle": "En ruinas.",
+				"alreadyDeclared": "Ya declaraste una guerra.",
+				"rivalBusy": "Ya lo atacan.",
+				"alreadyAtWar": "En guerra contigo.",
+				"rivalProtected": "Protegido.",
+				"rivalTooSmall": "Muy por debajo de tu maná."
+			}
+		},
 		"predictionClosed": "El plazo para este combate terminó. Actualiza los pronósticos.",
 		"predictionAlreadyPicked": "Ya confirmaste un pronóstico en esta ronda.",
 		"predictionOwnClan": "No puedes elegir un combate de tu propio clan.",
@@ -3989,6 +4154,7 @@
 		"confirm": {
 			"stop_concen": "Tu Dino puede intentar dejar de concentrarse en cualquier momento.",
 			"enter_portal": "Prepárate bien: ¡nadie sabe qué peligros te esperan al otro lado!",
+			"castle_attack": "Tu grupo asaltará el castillo de {clan}. ¿Quieres continuar?",
 			"tower_attack": "Para tomar el control de la Devorosa hay que combatir contra sus defensores actuales. ¿Quieres continuar?",
 			"stop_defend_tower": "Tus dinos dejarán de defender la Devorosa. ¡Otra persona podría tomar el control! ¿Seguro que quieres continuar?",
 			"stop_union": "Tu Dino puede, en todo momento, salir del grupo que quiere abrir la puerta.",
@@ -4031,6 +4197,9 @@
 			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosselave!",
 			"stop_concen": "Tu Dino puede intentar dejar de concentrarse en cualquier momento.",
 			"enter_portal": "El portal hacia el Mundo oscuro está abierto. Tu Dino ya puede cruzarlo.",
+			"castle_attack": "Asalta el castillo rival con tu grupo. No gasta tu acción del día ni la vida de tus Dinos.",
+			"castle_defend": "Pon a este Dino a defender el castillo de tu clan. No podrá viajar hasta que lo retires.",
+			"castle_sdefend": "Retira a este Dino de la defensa del castillo.",
 			"tower_attack": "Otro jugador ya controla la Devorosa. Tendrás que combatir para tomar el control y recolectar sus valiosas semillas.",
 			"tower_defend": "Ahora mismo nadie controla la Devorosa. ¡Aprovecha para tomar el control!",
 			"stop_defend_tower": "Si sueltas el control de la Devorosa, tendrás que volver a combatir para recuperarlo. ¡Y seguro que otros jugadores esperan esta oportunidad para apoderarse de ella!",
@@ -4082,6 +4251,9 @@
 			"CEF": "Centro de Entrenamiento de Fosselave",
 			"stop_concen": "Dejar de concentrarse",
 			"enter_portal": "Entrar en el Portal",
+			"castle_attack": "Atacar el castillo",
+			"castle_defend": "Defender el castillo",
+			"castle_sdefend": "Dejar de defender el castillo",
 			"tower_attack": "Controlar la Devorosa",
 			"tower_defend": "Defender la Devorosa",
 			"stop_defend_tower": "Dejar el control",
@@ -4097,6 +4269,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "¡Hasta luego!",
+			"airDefence": "¡Defensa aérea!",
+			"bloodTaste": "¡Sabor de la sangre!",
+			"initiative": "¡Iniciativa heroica!",
+			"poisonedArrows": "¡Flechas envenenadas!",
+			"repairs": "¡Reparaciones de emergencia!",
+			"immortals": "¡Soldados inmortales!",
+			"ghosts": "¡Armada fantasma!",
+			"ravagers": "¡Arrasadores!",
+			"braveArmor": "¡Armadura de los valientes!"
+		},
 		"pageName": "¡Combate!",
 		"continue": "Continuar",
 		"win": "¡**Ganas** este combate!",
@@ -4334,6 +4518,8 @@
 		},
 		"step": {
 			"capture": "**{fighter}** ha sido capturado y ha cambiado de bando.",
+			"castle": "La muralla del castillo tiene {life} / {max} PV.",
+			"attackCastle": "{name} golpea la muralla: {damage} PV.",
 			"timeLimit": "El combate durará como máximo {time} unidades de tiempo.",
 			"timeOut": "El combate terminó porque alcanzó su duración máxima.",
 			"arrive": "¡**{name}** ha llegado!",

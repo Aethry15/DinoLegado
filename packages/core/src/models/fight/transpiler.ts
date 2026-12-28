@@ -192,6 +192,25 @@ export enum NotificationList {
 
 export type transpiled =
 	| {
+			action: DinoAction.ADDCASTLE;
+			castle: {
+				life: number;
+				maxLife: number;
+				/** What the castle is fitted with: 0 or false when it has none. */
+				enclos: boolean;
+				ground: number;
+				armor: number;
+				repair: number;
+				color: number;
+				invisible: boolean;
+			};
+	  }
+	| {
+			action: DinoAction.ATTACKCASTLE;
+			fid: number;
+			damages: number;
+	  }
+	| {
 			action: DinoAction.TIMELIMIT;
 			time: number;
 	  }

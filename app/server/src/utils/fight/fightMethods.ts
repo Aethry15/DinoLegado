@@ -1137,7 +1137,9 @@ const clanShockwave = (
 	mainTarget: DetailedFighter,
 	damage: number
 ) => {
-	const targets = getOpponents(fightData, attacker).filter(opponent => opponent.id !== mainTarget.id);
+	const targets = getOpponents(fightData, attacker).filter(
+		opponent => opponent.id !== mainTarget.id && !opponent.invincible
+	);
 	if (!targets.length) return;
 	fightData.steps.push({ action: 'aura', fid: attacker.id, type: AuraFxType.Line, color: '0xFF7A1A' });
 
@@ -3953,6 +3955,7 @@ const loseHp = (
 	fx: LifeEffect,
 	by?: DetailedFighter
 ) => {
+	if (fighter.invincible) return 0;
 	let hp_lost = damage;
 	const initial_hp = fighter.hp;
 
@@ -4021,7 +4024,7 @@ export const modifyInitiative = (fighter: DetailedFighter, amount: number) => {
 	fighter.time += finalAmount;
 };
 
-const poison = (
+export const poison = (
 	fightData: DetailedFight,
 	fighter: DetailedFighter,
 	poisoner: DetailedFighter,
@@ -4448,6 +4451,7 @@ const attackTarget = (
 				? Math.round(target.maxHp * 0.05)
 				: 0;
 		if (febrezHeal > 0) damage = 0;
+		if (target.invincible) damage = 0;
 
 		if (!Number.isFinite(damage) || !Number.isFinite(target.hp)) {
 			throw new Error(
@@ -5195,6 +5199,13 @@ export const checkDeaths = (fightData: DetailedFight) => {
 					heal(fightData, fighter, 1, undefined, LifeEffect.Heal);
 					continue;
 				}
+				// Heroic action: whatever took its last life point, an immortal soldier stands.
+				if (fighter.invincible) {
+					const restored = 1 - fighter.hp;
+					fighter.hp = 1;
+					fightData.steps.push({ action: 'heal', fighter: stepFighter(fighter), hp: restored, fx: LifeEffect.Heal });
+					continue;
+				}
 				let canceledDeath = false;
 
 				// 1. SURVIE (Survival)
@@ -5412,6 +5423,11 @@ const endTurnChecks = (fightData: DetailedFight, attacker: DetailedFighter) => {
 
 	// Add the new time to the attacker
 	attacker.time += time;
+
+	// Heroic action: a defender that flies until the end pays for it each turn
+	if (attacker.tiredByFlight && attacker.hp > 0 && !attacker.escaped) {
+		loseHp(fightData, attacker, 1, LifeEffect.Normal);
+	}
 
 	// Clan Championship: count the turns played, for the guard of rank B
 	if (attacker.clanPerks) attacker.clanPerks.turnsPlayed++;

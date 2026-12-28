@@ -6,8 +6,8 @@ import {
 	getCurrentGameTheme,
 	isEventEndingInDays
 } from '../../GameEvent/Service/gameEvent.service.js';
-import { getBrandVariant } from '../Service/brandVariant.service.js';
 import gameConfig from '../game.config.js';
+import { getBrandVariant } from '../Service/brandVariant.service.js';
 
 export async function configRoutes(app: FastifyInstance) {
 	app.get('/brand', async (_request, reply): Promise<PublicBrandConfig> => {
@@ -22,7 +22,8 @@ export async function configRoutes(app: FastifyInstance) {
 			},
 			activeEvents: getActiveGameEvents(),
 			isEventLockActive: isEventEndingInDays(10),
-			clanChampionshipEnabled: gameConfig.world.clanChampionshipEnabled === true
+			clanChampionshipEnabled: gameConfig.world.clanChampionshipEnabled === true,
+			clanWarEnabled: gameConfig.world.clanWarEnabled === true
 		};
 	});
 }

@@ -28,8 +28,10 @@ import { admissionQaRoutes, officialAdmissionRoutes } from './Admission/routes.j
 import { bankRoutes } from './Bank/Routes/bank.routes.js';
 import { clanRoutes } from './Clan/Routes/clan.routes.js';
 import { clanBattleRoutes } from './Clan/Routes/clanBattle.routes.js';
+import { clanWarRoutes } from './Clan/Routes/clanWar.routes.js';
 import { CLAN_BATTLE_JOB_KEY, settleDueClanBattles } from './Clan/Service/clanBattle.service.js';
 import { advanceClanChampionships } from './Clan/Service/clanChampionship.service.js';
+import { advanceClanWar, CLAN_WAR_JOB_KEY } from './Clan/Service/clanWar.service.js';
 import { loadConfig } from './config/config.js';
 import { ACCESS_TOKEN_COOKIE } from './config/cookie.js';
 import gameConfig from './config/game.config.js';
@@ -111,6 +113,7 @@ export interface BuildServerOptions {
 async function buildServer(options: BuildServerOptions = {}) {
 	const { startBackgroundJobs = true, accountMail, staffQa, admissionQa, official } = options;
 	const clanChampionshipEnabled = gameConfig.world.clanChampionshipEnabled === true;
+	const clanWarEnabled = gameConfig.world.clanWarEnabled === true;
 	const publicBeta = Boolean(admissionQa?.publicBeta);
 	const playerOnly = publicBeta || Boolean(official);
 	if (official) {
@@ -458,6 +461,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	server.register(forcebrutRoutes, { prefix: 'api/forcebrut' });
 	server.register(clanRoutes, { prefix: 'api/clan' });
 	if (clanChampionshipEnabled) server.register(clanBattleRoutes, { prefix: 'api/clan-battle' });
+	if (clanWarEnabled) server.register(clanWarRoutes, { prefix: 'api/clan-war' });
 	server.register(devourerRoutes, { prefix: 'api/devourer' });
 	server.register(dojoRoutes, { prefix: 'api/dojo' });
 	server.register(forumRoutes, { prefix: 'api/forum', playerModeration: playerOnly });
@@ -469,7 +473,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	// 10. Scheduler
 	//------------------------------------------------------
 	if (startBackgroundJobs) {
-		await ensureJobsExist(clanChampionshipEnabled);
+		await ensureJobsExist(clanChampionshipEnabled, clanWarEnabled);
 		if (official) {
 			let pending: Promise<void> | undefined;
 			const checkNews = () => {
@@ -529,6 +533,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 						await advanceClanChampionships();
 					}
 				}),
+				...(clanWarEnabled && { [CLAN_WAR_JOB_KEY]: () => advanceClanWar() }),
 				...eventHandlers
 			},
 			server.log

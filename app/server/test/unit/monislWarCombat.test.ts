@@ -8,7 +8,7 @@ import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.j
 import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
 import { expect, it } from 'vitest';
 
-import { type DinozToGetFighter, MONSTER_FIGHT_RULES } from '../../src/utils/fight/fight.mapper.js';
+import { CLAN_WAR_RULES, type DinozToGetFighter, MONSTER_FIGHT_RULES } from '../../src/utils/fight/fight.mapper.js';
 import { activateSkill, checkDeaths, hasStatus } from '../../src/utils/fight/fightMethods.js';
 import type { DetailedFight } from '../../src/utils/fight/generateFight.js';
 import { initializeDinoz, initializeMonster } from '../../src/utils/fight/getFighters.js';
@@ -174,6 +174,18 @@ it('does not activate the detector under permanent-equipment-only rules', () => 
 	checkDeaths(fight);
 	expect(target.hp).toBe(0);
 	expect(target.itemsUsed).toEqual([]);
+});
+
+it('activates the detector in the assault of a castle', () => {
+	const source = dinoz(2, 1, [Item.SCALE]);
+	const target = dinoz(1, 0, [Item.DANGER_DETECTOR]);
+	const fight = battle([target, source]);
+	fight.rules = CLAN_WAR_RULES;
+	target.hp = 26;
+	source.hp = 0;
+	checkDeaths(fight);
+	expect(target.hp).toBe(26);
+	expect(target.itemsUsed).toEqual([Item.DANGER_DETECTOR]);
 });
 
 it('reflects a lightning attack at one opponent and gains short flames on a fire attack', () => {

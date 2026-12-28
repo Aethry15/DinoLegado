@@ -1,0 +1,1167 @@
+import {
+	CLAN_CASTLE_WORKS,
+	clanCastleArmor,
+	clanCastleSwampDelay,
+	clanCastleWorkLevel,
+	nextClanCastleWork
+} from '@dinorpg/core/models/clan/clanCastleWorks.js';
+import {
+	CLAN_FAREWELL_MS,
+	CLAN_HEROIC_REPAIRS,
+	CLAN_MORALE_MAX,
+	type ClanHeroicAction,
+	clanMoraleAfter,
+	pickClanHeroicAction
+} from '@dinorpg/core/models/clan/clanHeroics.js';
+import {
+	BARE_CLAN_CASTLE,
+	CLAN_CASTLE_LIFE,
+	CLAN_CASTLE_REBUILD_MS,
+	CLAN_WAR_ACTIVE_MS,
+	CLAN_WAR_ANNOUNCE_MS,
+	CLAN_WAR_ASSAULT_INTERVAL_MS,
+	CLAN_WAR_DURATION_MS,
+	CLAN_WAR_GUARD_RECOVERY_MS,
+	CLAN_WAR_HOLD_MANA,
+	CLAN_WAR_HOLD_MIN_ASSAULTS,
+	CLAN_WAR_MAX_ASSAULTS,
+	CLAN_WAR_RECIPE_MANA,
+	CLAN_WAR_START_ASSAULTS,
+	CLAN_WAR_START_MANA,
+	CLAN_WAR_WALL_DAMAGE,
+	clanCastleCost,
+	clanWarAssaults,
+	type ClanWarContender,
+	type ClanWarCost,
+	clanWarDay,
+	clanWarDeclarationBlock,
+	clanWarDeclarationCost,
+	clanWarLoot,
+	type ClanWarPhase,
+	clanWarPhase,
+	clanWarRecipe,
+	type ClanWarResult,
+	clanWarSeasonDates,
+	type ClanWarSide,
+	clanWarTotalMana,
+	currentOrNextClanWarSeason,
+	isClanWarDinozOut,
+	otherClanWarSide,
+	pickClanCastlePlace,
+	pickClanWarDefenders,
+	repairedClanCastleLife,
+	settleClanCastle
+} from '@dinorpg/core/models/clan/clanWar.js';
+import type {
+	ClanWarGuardBlock,
+	ClanWarMemberView,
+	ClanWarSideSummary,
+	ClanWarSummary,
+	ClanWarView
+} from '@dinorpg/core/models/clan/clanWarView.js';
+import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
+import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
+import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
+import { FightOutcome } from '@dinorpg/core/models/fight/fightResult.js';
+import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
+import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
+import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
+import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
+import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
+import type { FastifyReply, FastifyRequest } from 'fastify';
+
+import { DinozState } from '../../../../prisma/client.js';
+import type { ClanWar, ClanWarAssault, ClanWarCastle, ClanWarSeason, Prisma } from '../../../../prisma/index.js';
+import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
+import { dischargeDinozScale } from '../../Inventory/Controller/dischargeDinozScale.controller.js';
+import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDinoz.controller.js';
+import { newNotif } from '../../Notification/Service/notification.service.js';
+import { prisma } from '../../prisma.js';
+import { incrementUserStat } from '../../Stats/stats.service.js';
+import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
+import { CLAN_WAR_RULES } from '../../utils/fight/fight.mapper.js';
+import { memberHasRight } from '../Controller/memberHasRight.controller.js';
+import { clanIdParamSchema } from '../Schema/clan.schema.js';
+import {
+	clanCastleWorkSchema,
+	clanWarAttackSchema,
+	clanWarDinozSchema,
+	clanWarGuardOrderSchema,
+	clanWarRivalSchema,
+	createClanWarSeasonSchema
+} from '../Schema/clanWar.schema.js';
+
+export const CLAN_WAR_JOB_KEY = 'clan-war';
+
+type Tx = Prisma.TransactionClient;
+type Castle = ClanWarCastle & { clan: { name: string } };
+/** A season with its row locked: whoever holds it is the only one changing its castles and wars. */
+interface LockedSeason {
+	row: ClanWarSeason;
+	phase: ClanWarPhase;
+	now: Date;
+}
+
+const TRANSACTION = { maxWait: 5_000, timeout: 30_000 };
+const RECENT_WARS = 10;
+/** The monster each level of the cage keeps: it comes out to defend along with the guards. */
+const CAGE_MONSTERS = [Monster.GOUPIGNON, Monster.FLAM, Monster.KORGON];
+const UNAVAILABLE_STATES: DinozState[] = [
+	DinozState.frozen,
+	DinozState.sacrificed,
+	DinozState.selling,
+	DinozState.clinic,
+	DinozState.unfreezing,
+	DinozState.mining
+];
+const FIGHTER = {
+	items: true,
+	skills: { where: { state: { equals: true } } },
+	status: true,
+	catches: true,
+	user: { select: { id: true, name: true, cooker: true, clanId: true } }
+} as const;
+
+const isAvailable = (dinoz: { life: number; state: DinozState | null }) =>
+	dinoz.life > 0 && !(dinoz.state && UNAVAILABLE_STATES.includes(dinoz.state));
+
+const sideOf = (war: Pick<ClanWar, 'attackerClanId'>, clanId: number): ClanWarSide =>
+	war.attackerClanId === clanId ? 'attacker' : 'defender';
+const rivalOf = (war: Pick<ClanWar, 'attackerClanId' | 'defenderClanId'>, clanId: number) =>
+	war.attackerClanId === clanId ? war.defenderClanId : war.attackerClanId;
+const involving = (clanId: number) => ({ OR: [{ attackerClanId: clanId }, { defenderClanId: clanId }] });
+
+// --- Season ---------------------------------------------------------------------------------------
+
+/** The edition being played or announced; the last one played stays until the next is announced. */
+const latestSeason = (db: Pick<Tx, 'clanWarSeason'>) => db.clanWarSeason.findFirst({ orderBy: { startAt: 'desc' } });
+
+/** The castle as it is at `now`. Nothing is written: see `saveCastle`. */
+function currentCastle<T extends ClanWarCastle>(castle: T, season: ClanWarSeason, now: Date): T {
+	return settleClanCastle(castle, clanWarSeasonDates(season.startAt), now, Math.random);
+}
+
+const saveCastle = (tx: Tx, castle: ClanWarCastle) =>
+	tx.clanWarCastle.update({
+		where: { id: castle.id },
+		data: {
+			placeId: castle.placeId,
+			life: castle.life,
+			maxLife: castle.maxLife,
+			works: castle.works,
+			work: castle.work,
+			workReadyAt: castle.workReadyAt,
+			morale: castle.morale,
+			castleMana: castle.castleMana,
+			savedMana: castle.savedMana,
+			settledAt: castle.settledAt,
+			rebuildAt: castle.rebuildAt,
+			protectedUntil: castle.protectedUntil,
+			recipeDay: castle.recipeDay,
+			finalRank: castle.finalRank
+		}
+	});
+
+const finishWar = (tx: Tx, warId: number, result: ClanWarResult, finishedAt: Date) =>
+	tx.clanWar.update({ where: { id: warId }, data: { result, finishedAt } });
+
+/** A war cut short by a third clan costs nothing: whoever declared it gets its ingredients back. */
+async function cancelWar(tx: Tx, war: Pick<ClanWar, 'id' | 'attackerClanId' | 'cost'>, now: Date) {
+	await finishWar(tx, war.id, 'cancelled', now);
+	const clanId = war.attackerClanId;
+	for (const { ingredientId, quantity } of war.cost as unknown as ClanWarCost) {
+		await tx.clanIngredient.upsert({
+			where: { ingredientId_clanId: { ingredientId, clanId } },
+			create: { clanId, ingredientId, quantity },
+			update: { quantity: { increment: quantity } }
+		});
+	}
+}
+
+/** Repairs the walls still standing of these clans, unless another war goes on around them. */
+async function repairCastles(tx: Tx, season: ClanWarSeason, clanIds: number[], now: Date) {
+	for (const clanId of new Set(clanIds)) {
+		const busy = await tx.clanWar.count({ where: { seasonId: season.id, finishedAt: null, ...involving(clanId) } });
+		if (busy > 0) continue;
+		const castle = await tx.clanWarCastle.findUniqueOrThrow({
+			where: { seasonId_clanId: { seasonId: season.id, clanId } }
+		});
+		const settled = currentCastle(castle, season, now);
+		await saveCastle(tx, { ...settled, life: repairedClanCastleLife(settled) });
+	}
+}
+
+/**
+ * Locks the season and applies what fell due: castles rebuilt, wars whose time ran out and, once it is
+ * over, the final ranking. Every change of the event starts here.
+ */
+async function lockSeason(tx: Tx, now: Date): Promise<LockedSeason> {
+	const latest = await latestSeason(tx);
+	if (!latest) throw new ExpectedError('clanWar.noSeason');
+	await tx.$queryRaw`SELECT "id" FROM "ClanWarSeason" WHERE "id" = ${latest.id} FOR UPDATE`;
+	let row = await tx.clanWarSeason.findUniqueOrThrow({ where: { id: latest.id } });
+	const phase = clanWarPhase(clanWarSeasonDates(row.startAt), now);
+	if (row.finishedAt) return { row, phase, now };
+
+	const rebuilt = await tx.clanWarCastle.findMany({ where: { seasonId: row.id, rebuildAt: { lte: now } } });
+	for (const castle of rebuilt) await saveCastle(tx, currentCastle(castle, row, now));
+
+	const over = await tx.clanWar.findMany({
+		where: { seasonId: row.id, finishedAt: null, endAt: { lte: now } },
+		include: { _count: { select: { assaults: { where: { side: 'attacker' } } } } }
+	});
+	for (const war of over) {
+		if (war._count.assaults >= CLAN_WAR_HOLD_MIN_ASSAULTS) {
+			const castle = await tx.clanWarCastle.findUniqueOrThrow({
+				where: { seasonId_clanId: { seasonId: row.id, clanId: war.defenderClanId } }
+			});
+			const settled = currentCastle(castle, row, now);
+			await saveCastle(tx, { ...settled, castleMana: settled.castleMana + CLAN_WAR_HOLD_MANA });
+		}
+		await finishWar(tx, war.id, 'held', war.endAt);
+	}
+	await repairCastles(
+		tx,
+		row,
+		over.flatMap(war => [war.attackerClanId, war.defenderClanId]),
+		now
+	);
+
+	if (phase === 'finished') {
+		const castles = await tx.clanWarCastle.findMany({ where: { seasonId: row.id } });
+		const ranked = castles.map(castle => currentCastle(castle, row, now)).sort(byMana);
+		for (const [index, castle] of ranked.entries()) await saveCastle(tx, { ...castle, finalRank: index + 1 });
+		await tx.clanWarGuard.deleteMany({ where: { castle: { seasonId: row.id } } });
+		row = await tx.clanWarSeason.update({
+			where: { id: row.id },
+			data: { finishedAt: clanWarSeasonDates(row.startAt).endAt }
+		});
+	}
+	return { row, phase, now };
+}
+
+/** The most mana first; between equals, the clan that built its castle earlier. */
+const byMana = (a: ClanWarCastle, b: ClanWarCastle) => clanWarTotalMana(b) - clanWarTotalMana(a) || a.id - b.id;
+
+async function castleOf(tx: Tx, season: LockedSeason, clanId: number): Promise<Castle | null> {
+	const castle = await tx.clanWarCastle.findUnique({
+		where: { seasonId_clanId: { seasonId: season.row.id, clanId } },
+		include: { clan: { select: { name: true } } }
+	});
+	return castle && currentCastle(castle, season.row, season.now);
+}
+
+async function requireCastle(tx: Tx, season: LockedSeason, clanId: number): Promise<Castle> {
+	const castle = await castleOf(tx, season, clanId);
+	if (!castle) throw new ExpectedError('clanWar.noCastle');
+	return castle;
+}
+
+// --- Members --------------------------------------------------------------------------------------
+
+/**
+ * Members taking part in the season: those who joined before its wars began. Changing clans later is
+ * allowed, but the Dinoz stay out until the next edition.
+ */
+const fightingMember = (season: Pick<ClanWarSeason, 'startAt'>) => ({
+	dateJoin: { lt: clanWarSeasonDates(season.startAt).truceEndAt }
+});
+
+async function requireFighter(tx: Tx, season: LockedSeason, userId: string): Promise<number> {
+	const member = await tx.clanMember.findUnique({ where: { userId }, select: { clanId: true, dateJoin: true } });
+	if (!member) throw new ExpectedError('notClanMember');
+	if (member.dateJoin >= clanWarSeasonDates(season.row.startAt).truceEndAt) throw new ExpectedError('clanWar.lateJoin');
+	return member.clanId;
+}
+
+async function requireManager(userId: string): Promise<number> {
+	const member = await prisma.clanMember.findUnique({ where: { userId }, select: { clanId: true } });
+	if (!member) throw new ExpectedError('notClanMember');
+	if (!(await memberHasRight(userId, member.clanId, ClanMemberRight.CLAN_WAR))) {
+		throw new ExpectedError('clanWar.noRight');
+	}
+	return member.clanId;
+}
+
+const activeMembers = (season: Pick<ClanWarSeason, 'startAt'>, clanId: number, now: Date) => ({
+	clanId,
+	...fightingMember(season),
+	user: { lastLogin: { gte: new Date(now.getTime() - CLAN_WAR_ACTIVE_MS) } }
+});
+
+const countActive = (db: Pick<Tx, 'clanMember'>, season: Pick<ClanWarSeason, 'startAt'>, clanId: number, now: Date) =>
+	db.clanMember.count({ where: activeMembers(season, clanId, now) });
+
+async function pay(tx: Tx, clanId: number, cost: ClanWarCost) {
+	for (const { ingredientId, quantity } of cost) {
+		const { count } = await tx.clanIngredient.updateMany({
+			where: { clanId, ingredientId, quantity: { gte: quantity } },
+			data: { quantity: { decrement: quantity } }
+		});
+		if (count === 0) throw new ExpectedError('clanWar.notEnoughIngredients');
+	}
+}
+
+async function notifyClan(tx: Tx, clanId: number, type: NotificationType, clan: string) {
+	const members = await tx.clanMember.findMany({ where: { clanId }, select: { userId: true } });
+	for (const { userId } of members) await newNotif(userId, type, { clan }, tx);
+}
+
+// --- Castle and treasure --------------------------------------------------------------------------
+
+export async function buildClanCastle(req: FastifyRequest, reply: FastifyReply) {
+	const clanId = await requireManager(req.user.id);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		if (season.phase === 'scheduled' || season.phase === 'finished') throw new ExpectedError('clanWar.closed');
+		if (await castleOf(tx, season, clanId)) throw new ExpectedError('clanWar.alreadyBuilt');
+		await pay(tx, clanId, clanCastleCost(await countActive(tx, season.row, clanId, now)));
+		await tx.clanWarCastle.create({
+			data: {
+				seasonId: season.row.id,
+				clanId,
+				placeId: pickClanCastlePlace(Math.random),
+				...BARE_CLAN_CASTLE,
+				life: CLAN_CASTLE_LIFE,
+				castleMana: CLAN_WAR_START_MANA,
+				settledAt: now
+			}
+		});
+		return buildView(tx, season.row, clanId, req.user.id, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+/** The next level of a line of works, paid from the treasure. One at a time. */
+export async function startClanCastleWork(req: FastifyRequest, reply: FastifyReply) {
+	const clanId = await requireManager(req.user.id);
+	const { work } = clanCastleWorkSchema.parse(req.body);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		if (season.phase === 'scheduled' || season.phase === 'finished') throw new ExpectedError('clanWar.closed');
+		const castle = await requireCastle(tx, season, clanId);
+		if (castle.rebuildAt) throw new ExpectedError('clanWar.inRuins');
+		if (castle.work) throw new ExpectedError('clanWar.workUnderWay');
+		const next = nextClanCastleWork(castle.works, work);
+		if (!next) throw new ExpectedError('clanWar.workComplete');
+		await pay(tx, clanId, next.cost);
+		await saveCastle(tx, { ...castle, work, workReadyAt: new Date(now.getTime() + next.ms) });
+		return buildView(tx, season.row, clanId, req.user.id, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+/** Once a day, the recipe's ingredients become mana. */
+export async function convertClanWarRecipe(req: FastifyRequest, reply: FastifyReply) {
+	const clanId = await requireManager(req.user.id);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		if (season.phase === 'scheduled' || season.phase === 'finished') throw new ExpectedError('clanWar.closed');
+		const castle = await requireCastle(tx, season, clanId);
+		if (castle.rebuildAt) throw new ExpectedError('clanWar.inRuins');
+		const day = clanWarDay(now);
+		if (castle.recipeDay === day) throw new ExpectedError('clanWar.recipeDone');
+		await pay(tx, clanId, clanWarRecipe(day, await countActive(tx, season.row, clanId, now)));
+		await saveCastle(tx, { ...castle, recipeDay: day, castleMana: castle.castleMana + CLAN_WAR_RECIPE_MANA });
+		return buildView(tx, season.row, clanId, req.user.id, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+// --- Guards ---------------------------------------------------------------------------------------
+
+/** Frees the guards who are no longer at the castle or in the clan, and returns the others in order. */
+async function castleGuards(tx: Tx, castle: ClanWarCastle, season: Pick<ClanWarSeason, 'startAt'>) {
+	const present = {
+		placeId: castle.placeId,
+		user: { ClanMember: { clanId: castle.clanId, ...fightingMember(season) } }
+	};
+	await tx.clanWarGuard.deleteMany({ where: { castleId: castle.id, dinoz: { NOT: present } } });
+	return tx.clanWarGuard.findMany({
+		where: { castleId: castle.id },
+		orderBy: { position: 'asc' },
+		include: { dinoz: { select: { id: true, life: true, state: true } } }
+	});
+}
+
+export async function addCastleGuard(req: FastifyRequest, reply: FastifyReply) {
+	const userId = req.user.id;
+	const { dinozId } = clanWarDinozSchema.parse(req.body);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		if (season.phase === 'finished') throw new ExpectedError('clanWar.closed');
+		await lockUserGameplayTransaction(tx, userId);
+		const clanId = await requireFighter(tx, season, userId);
+		const castle = await requireCastle(tx, season, clanId);
+		if (castle.rebuildAt) throw new ExpectedError('clanWar.inRuins');
+		const dinoz = await tx.dinoz.findFirst({
+			where: { id: dinozId, userId },
+			select: { life: true, state: true, placeId: true }
+		});
+		if (!dinoz) throw new ExpectedError('dinozNotFound', { params: { dinozId } });
+		if (!isAvailable(dinoz)) throw new ExpectedError('clanWar.dinozBusy');
+		if (dinoz.placeId !== castle.placeId) throw new ExpectedError('clanWar.elsewhere');
+
+		const guards = await castleGuards(tx, castle, season.row);
+		if (guards.some(guard => guard.dinozId === dinozId)) throw new ExpectedError('clanWar.alreadyGuard');
+		await tx.clanWarGuard.create({
+			data: { dinozId, castleId: castle.id, position: (guards.at(-1)?.position ?? 0) + 1 }
+		});
+		return buildView(tx, season.row, clanId, userId, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+/** Any owner may withdraw a guard, even after leaving the clan or buying the Dinoz. */
+export async function removeCastleGuard(req: FastifyRequest, reply: FastifyReply) {
+	const { dinozId } = clanWarDinozSchema.parse(req.body);
+	const { count } = await prisma.clanWarGuard.deleteMany({ where: { dinozId, dinoz: { userId: req.user.id } } });
+	if (count === 0) throw new ExpectedError('clanWar.notGuard');
+	return reply.send({ success: true });
+}
+
+export async function orderCastleGuards(req: FastifyRequest, reply: FastifyReply) {
+	const clanId = await requireManager(req.user.id);
+	const { dinozIds } = clanWarGuardOrderSchema.parse(req.body);
+	await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, new Date());
+		const castle = await requireCastle(tx, season, clanId);
+		const guards = await castleGuards(tx, castle, season.row);
+		// Guards missing from the list (someone has just added one) keep their order, after the others.
+		const rank = (dinozId: number) => (dinozIds.includes(dinozId) ? dinozIds.indexOf(dinozId) : dinozIds.length);
+		const ordered = [...guards].sort((a, b) => rank(a.dinozId) - rank(b.dinozId) || a.position - b.position);
+		for (const [index, guard] of ordered.entries()) {
+			await tx.clanWarGuard.update({ where: { dinozId: guard.dinozId }, data: { position: index + 1 } });
+		}
+	}, TRANSACTION);
+	return reply.send({ success: true });
+}
+
+/** A Dinoz defending its clan's castle stays there until it is withdrawn. */
+export async function assertNotGuardingCastle(dinozIds: number[], db: Pick<Tx, 'clanWarGuard'> = prisma) {
+	const guard = await db.clanWarGuard.findFirst({ where: { dinozId: { in: dinozIds } }, select: { dinozId: true } });
+	if (guard) throw new ExpectedError('clanWar.guardCannotTravel');
+}
+
+// --- Declaring ------------------------------------------------------------------------------------
+
+const contender = (castle: ClanWarCastle, running: Pick<ClanWar, 'attackerClanId' | 'defenderClanId'>[]) =>
+	({
+		clanId: castle.clanId,
+		castleMana: castle.castleMana,
+		savedMana: castle.savedMana,
+		standing: castle.rebuildAt === null,
+		protectedUntil: castle.protectedUntil,
+		declared: running.some(war => war.attackerClanId === castle.clanId),
+		received: running.some(war => war.defenderClanId === castle.clanId)
+	}) satisfies ClanWarContender;
+
+const atWarTogether = (running: Pick<ClanWar, 'attackerClanId' | 'defenderClanId'>[], a: number, b: number) =>
+	running.some(war => [war.attackerClanId, war.defenderClanId].every(clanId => clanId === a || clanId === b));
+
+export async function declareClanWar(req: FastifyRequest, reply: FastifyReply) {
+	const clanId = await requireManager(req.user.id);
+	const { clanId: rivalId } = clanWarRivalSchema.parse(req.body);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		const castle = await requireCastle(tx, season, clanId);
+		const rival = await requireCastle(tx, season, rivalId);
+		const running = await tx.clanWar.findMany({ where: { seasonId: season.row.id, finishedAt: null } });
+		const blocked = clanWarDeclarationBlock(contender(castle, running), contender(rival, running), {
+			phase: season.phase,
+			now,
+			atWarTogether: atWarTogether(running, clanId, rivalId)
+		});
+		if (blocked) throw new ExpectedError(`clanWar.declaration.${blocked}`);
+
+		const cost = clanWarDeclarationCost(rival.castleMana, await countActive(tx, season.row, clanId, now));
+		await pay(tx, clanId, cost);
+		const end = Math.min(now.getTime() + CLAN_WAR_DURATION_MS, clanWarSeasonDates(season.row.startAt).endAt.getTime());
+		await tx.clanWar.create({
+			data: {
+				seasonId: season.row.id,
+				attackerClanId: clanId,
+				defenderClanId: rivalId,
+				cost: cost as unknown as Prisma.InputJsonValue,
+				startAt: now,
+				endAt: new Date(end)
+			}
+		});
+		await notifyClan(tx, rivalId, NotificationType.CLAN_WAR_DECLARED, castle.clan.name);
+		return buildView(tx, season.row, clanId, req.user.id, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+// --- Assaults -------------------------------------------------------------------------------------
+
+/** Attackers still on the field once the fight is over: neither fallen nor gone. */
+function standingAttackers(steps: FightStep[], survivors: number[]): number[] {
+	const gone = new Set<number>();
+	for (const step of steps) {
+		if (step.action === 'leave') gone.add(step.fighter.id);
+		if (step.action === 'arrive') gone.delete(step.fid);
+	}
+	return survivors.filter(id => !gone.has(id));
+}
+
+/** What a Dinoz uses in an assault is spent, as in any other fight; its amulets are not. */
+async function spendItems(tx: Tx, dinozId: number, itemsUsed: Item[]) {
+	for (const item of itemsUsed) {
+		const lasting = item === Item.GOLDEN_NAPODINO || item === Item.BAMBOO_FRIEND;
+		if (itemList[item].itemType === ItemType.CLASSIC && !lasting) await removeItemFromDinoz(dinozId, item, tx);
+		if (item === Item.SCALE) await dischargeDinozScale(dinozId, tx);
+	}
+}
+
+/** The leader's group assaults the castle of a clan it is at war with. */
+export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply) {
+	const userId = req.user.id;
+	const { dinozId, clanId: rivalId } = clanWarAttackSchema.parse(req.body);
+	const now = new Date();
+
+	const archiveId = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		const clanId = await requireFighter(tx, season, userId);
+		// The fight spends the equipment of the guards too: take every account, in one order.
+		const owners = await tx.clanWarGuard.findMany({
+			where: { castle: { seasonId: season.row.id, clanId: rivalId } },
+			select: { dinoz: { select: { userId: true } } }
+		});
+		const accounts = new Set([userId, ...owners.flatMap(({ dinoz }) => dinoz.userId ?? [])]);
+		for (const account of [...accounts].sort()) await lockUserGameplayTransaction(tx, account);
+		const war = await tx.clanWar.findFirst({
+			where: {
+				seasonId: season.row.id,
+				finishedAt: null,
+				OR: [
+					{ attackerClanId: clanId, defenderClanId: rivalId },
+					{ attackerClanId: rivalId, defenderClanId: clanId }
+				]
+			}
+		});
+		if (!war) throw new ExpectedError('clanWar.notAtWar');
+		// Read apart, and not with the war: dates nested in another row lose their time zone when the
+		// database does not run in UTC.
+		const fighters = await tx.clanWarDinoz.findMany({ where: { warId: war.id } });
+		const side = sideOf(war, clanId);
+		const castle = await requireCastle(tx, season, clanId);
+		const rival = await requireCastle(tx, season, rivalId);
+
+		const leader = await tx.dinoz.findFirst({
+			where: { id: dinozId, userId },
+			include: { ...FIGHTER, followers: { orderBy: { id: 'asc' }, include: FIGHTER } }
+		});
+		if (!leader) throw new ExpectedError('dinozNotFound', { params: { dinozId } });
+		if (leader.leaderId) throw new ExpectedError('notLeader', { params: { dinozId } });
+		if (leader.placeId !== rival.placeId) throw new ExpectedError('clanWar.castleNotHere');
+		const group = [leader, ...leader.followers];
+		if (!group.every(isAvailable)) throw new ExpectedError('clanWar.dinozBusy');
+		const guarding = await tx.clanWarGuard.count({ where: { dinozId: { in: group.map(dinoz => dinoz.id) } } });
+		if (guarding > 0) throw new ExpectedError('clanWar.guardCannotAttack');
+
+		const enlisted = new Map(fighters.map(row => [row.dinozId, row]));
+		/** Why a Dinoz cannot fight for a side of this war now, or null when it can. */
+		const unfit = (id: number, army: ClanWarSide): 'fallen' | 'otherSide' | null => {
+			const row = enlisted.get(id);
+			if (!row) return null;
+			if (row.side !== army) return 'otherSide';
+			return isClanWarDinozOut(row, now) ? 'fallen' : null;
+		};
+		const heldBy = (id: number) => {
+			const row = enlisted.get(id);
+			return clanWarAssaults(row?.assaults ?? CLAN_WAR_START_ASSAULTS, row?.assaultsSince ?? war.startAt, now);
+		};
+		for (const { id, name } of group) {
+			const reason = unfit(id, side);
+			if (reason) throw new ExpectedError(`clanWar.${reason}`, { params: { name } });
+			if (heldBy(id).assaults < 1) throw new ExpectedError('clanWar.noAssault', { params: { name } });
+		}
+
+		const guards = await castleGuards(tx, rival, season.row);
+		const ready = guards.filter(({ dinoz }) => isAvailable(dinoz) && !unfit(dinoz.id, otherClanWarSide(side)));
+		const chosen = pickClanWarDefenders(ready, group.length).map(guard => guard.dinozId);
+		const garrison = await tx.dinoz.findMany({ where: { id: { in: chosen } }, include: FIGHTER });
+		const defenders = chosen.flatMap(id => garrison.filter(dinoz => dinoz.id === id));
+		const [armor, swamp, builder, cage] = (['armor', 'swamp', 'builder', 'cage'] as const).map(work =>
+			clanCastleWorkLevel(rival.works, work)
+		);
+
+		// Nobody left to defend, nobody to be a hero: the morale waits.
+		const heroic =
+			rival.morale >= CLAN_MORALE_MAX && (defenders.length > 0 || cage > 0) ? pickClanHeroicAction(Math.random) : null;
+		const mended = heroic === 'repairs' ? Math.min(CLAN_HEROIC_REPAIRS, rival.maxLife - rival.life) : 0;
+
+		const fight = calculateFightBetweenPlayers(
+			CLAN_WAR_RULES,
+			group,
+			leader.user.cooker,
+			defenders,
+			defenders[0]?.user.cooker ?? false,
+			rival.placeId,
+			undefined,
+			undefined,
+			{
+				heroic,
+				monsters: CAGE_MONSTERS.slice(0, cage)
+					.slice(-1)
+					.map(monster => monsterList[monster])
+			}
+		);
+		const won = fight.outcome === FightOutcome.AttackerWin;
+		const survived = (id: number) => {
+			const fighter = [...fight.attackers, ...fight.defenders].find(result => result.dinozId === id);
+			const dinoz = [...group, ...defenders].find(candidate => candidate.id === id);
+			return Boolean(fighter && dinoz && dinoz.life > fighter.hpLost);
+		};
+
+		// The survivors strike the wall one after the other until it falls.
+		const strikers = won ? standingAttackers(fight.steps, group.map(dinoz => dinoz.id).filter(survived)) : [];
+		const strikes = strikers.flatMap(id => {
+			const items = group.find(dinoz => dinoz.id === id)!.items;
+			const ram = items.some(item => item.itemId === itemList[Item.BATTERING_RAM].itemId);
+			return ram ? [id, id] : [id];
+		});
+		const standing = rival.life + mended;
+		let life = standing;
+		const wall: FightStep[] = [];
+		for (const fid of strikes) {
+			if (life <= 0) break;
+			const damage = Math.min(CLAN_WAR_WALL_DAMAGE - clanCastleArmor(armor), life);
+			life -= damage;
+			wall.push({ action: 'attackCastle', fid, damage });
+		}
+		const damage = standing - life;
+		const fell = life <= 0;
+		const opening = fight.steps.findIndex(step => step.action === 'prepare');
+		const steps: FightStep[] = [
+			...fight.steps.slice(0, opening),
+			{
+				action: 'castle',
+				life: standing,
+				maxLife: rival.maxLife,
+				armor,
+				ground: swamp,
+				repair: heroic === 'repairs' ? 3 : builder,
+				cage: cage > 0
+			},
+			...fight.steps.slice(opening),
+			...wall
+		];
+
+		// Survivors keep the life they came with. Fallen raiders are out until this war ends; guards, for a while.
+		for (const [dinozList, fighting] of [
+			[group, side],
+			[defenders, otherClanWarSide(side)]
+		] as const) {
+			for (const dinoz of dinozList) {
+				const attacking = fighting === side;
+				const held = heldBy(dinoz.id);
+				const sentAway = attacking && heroic === 'farewell';
+				const fallen = sentAway || !survived(dinoz.id);
+				const data = {
+					assaults: held.assaults - (attacking ? 1 : 0),
+					assaultsSince: new Date(held.since.getTime() + (attacking ? clanCastleSwampDelay(swamp) : 0)),
+					fallen,
+					recoversAt:
+						fallen && (sentAway || !attacking)
+							? new Date(now.getTime() + (sentAway ? CLAN_FAREWELL_MS : CLAN_WAR_GUARD_RECOVERY_MS))
+							: null
+				};
+				const count = attacking ? { attacks: 1 } : { defences: 1 };
+				await tx.clanWarDinoz.upsert({
+					where: { warId_dinozId: { warId: war.id, dinozId: dinoz.id } },
+					create: { warId: war.id, dinozId: dinoz.id, userId: dinoz.userId, side: fighting, ...data, ...count },
+					update: { ...data, ...(attacking ? { attacks: { increment: 1 } } : { defences: { increment: 1 } }) }
+				});
+			}
+		}
+		for (const { dinozId, itemsUsed } of [...fight.attackers, ...fight.defenders]) {
+			await spendItems(tx, dinozId, itemsUsed);
+		}
+		await incrementUserStat(StatTracking.GDC_ATK, userId, 1, tx);
+		for (const defender of new Set(defenders.map(dinoz => dinoz.userId))) {
+			await incrementUserStat(StatTracking.GDC_DEF, defender, 1, tx);
+		}
+
+		const earlierVictories = await tx.clanWar.count({
+			where: {
+				seasonId: season.row.id,
+				OR: [
+					{ attackerClanId: clanId, defenderClanId: rivalId, result: 'attacker' },
+					{ attackerClanId: rivalId, defenderClanId: clanId, result: 'defender' }
+				]
+			}
+		});
+		const loot = clanWarLoot({
+			castleMana: rival.castleMana,
+			damage,
+			maxLife: rival.maxLife,
+			fell,
+			ownMana: clanWarTotalMana(castle),
+			rivalMana: clanWarTotalMana(rival),
+			earlierVictories
+		});
+		await saveCastle(tx, { ...castle, castleMana: castle.castleMana + loot.won });
+		await saveCastle(tx, {
+			...rival,
+			life,
+			morale: clanMoraleAfter(rival.morale, { damage, heroic: heroic !== null }),
+			castleMana: rival.castleMana - loot.lost,
+			...(fell
+				? { ...BARE_CLAN_CASTLE, rebuildAt: new Date(now.getTime() + CLAN_CASTLE_REBUILD_MS), protectedUntil: null }
+				: {})
+		});
+
+		const archive = await tx.fightArchive.create({
+			data: {
+				fighters: JSON.stringify(
+					fight.fighters.map(f => ({
+						id: f.id,
+						type: f.type,
+						name: f.name,
+						display: f.display,
+						attacker: f.attacker,
+						maxHp: f.maxHp,
+						startingHp: f.startingHp,
+						energy: f.energy,
+						maxEnergy: f.maxEnergy,
+						energyRecovery: f.energyRecovery,
+						dark: f.dark,
+						size: f.size,
+						entrance: f.entrance
+					}))
+				),
+				steps: JSON.stringify(steps),
+				seed: fight.seed,
+				result: won,
+				user: { connect: { id: userId } },
+				leftUser: { connect: { id: userId } },
+				...(defenders[0] ? { rightUser: { connect: { id: defenders[0].userId } } } : {}),
+				metadata: JSON.stringify({ placeId: rival.placeId, clanWarId: war.id })
+			}
+		});
+		await tx.clanWarAssault.create({
+			data: {
+				warId: war.id,
+				side,
+				archiveId: archive.id,
+				won,
+				leader: leader.name,
+				attackers: group.length,
+				defenders: defenders.length,
+				damage,
+				mana: loot.won,
+				heroic
+			}
+		});
+
+		if (fell) {
+			await tx.clanWarGuard.deleteMany({ where: { castleId: rival.id } });
+			await finishWar(tx, war.id, side, now);
+			const others = await tx.clanWar.findMany({
+				where: { seasonId: season.row.id, finishedAt: null, ...involving(rivalId) },
+				select: { id: true, attackerClanId: true, defenderClanId: true, cost: true }
+			});
+			for (const other of others) await cancelWar(tx, other, now);
+			// Every clan these wars involved, but the one whose castle has just fallen.
+			const standing = [war, ...others].map(ended => rivalOf(ended, rivalId));
+			await repairCastles(tx, season.row, standing, now);
+			await notifyClan(tx, rivalId, NotificationType.CLAN_CASTLE_FALLEN, castle.clan.name);
+		}
+		return archive.id;
+	}, TRANSACTION);
+	return reply.send({ fightArchiveId: archiveId });
+}
+
+// --- Dinoz actions --------------------------------------------------------------------------------
+
+export interface ClanWarDinozActions {
+	guarding: boolean;
+	canGuard: boolean;
+	/** Clans whose castle stands here and may be assaulted. */
+	targets: { clanId: number; name: string }[];
+}
+
+/**
+ * What a Dinoz can do about the castles where it stands. Seeing a rival castle also tells the clan
+ * where it is.
+ */
+export async function clanWarDinozActions(
+	userId: string,
+	dinoz: { id: number; placeId: number; leaderId: number | null; life: number; state: DinozState | null }
+): Promise<ClanWarDinozActions> {
+	const nothing = { guarding: false, canGuard: false, targets: [] };
+	const guard = await prisma.clanWarGuard.findUnique({ where: { dinozId: dinoz.id }, select: { dinozId: true } });
+	if (guard) return { ...nothing, guarding: true };
+	if (!isAvailable(dinoz)) return nothing;
+
+	const now = new Date();
+	const season = await latestSeason(prisma);
+	const member = await prisma.clanMember.findUnique({ where: { userId }, select: { clanId: true, dateJoin: true } });
+	if (!season || !member) return nothing;
+	const dates = clanWarSeasonDates(season.startAt);
+	if (now < season.startAt || now >= dates.endAt || member.dateJoin >= dates.truceEndAt) return nothing;
+
+	const { clanId } = member;
+	const here = await prisma.clanWarCastle.findMany({
+		where: { seasonId: season.id, placeId: dinoz.placeId, rebuildAt: null },
+		select: { clanId: true, clan: { select: { name: true } } }
+	});
+	if (here.length === 0) return nothing;
+	const names = new Map(here.map(castle => [castle.clanId, castle.clan.name]));
+	const rivals = [...names.keys()].filter(id => id !== clanId);
+	const wars = await prisma.clanWar.findMany({
+		where: {
+			seasonId: season.id,
+			finishedAt: null,
+			endAt: { gt: now },
+			OR: [
+				{ attackerClanId: clanId, defenderClanId: { in: rivals } },
+				{ defenderClanId: clanId, attackerClanId: { in: rivals } }
+			]
+		}
+	});
+	for (const war of wars) {
+		const found = sideOf(war, clanId) === 'attacker' ? 'attackerFound' : 'defenderFound';
+		if (!war[found]) await prisma.clanWar.update({ where: { id: war.id }, data: { [found]: true } });
+	}
+	return {
+		guarding: false,
+		canGuard: rivals.length < here.length,
+		targets: dinoz.leaderId
+			? []
+			: wars.map(war => ({ clanId: rivalOf(war, clanId), name: names.get(rivalOf(war, clanId))! }))
+	};
+}
+
+// --- View -----------------------------------------------------------------------------------------
+
+type Reader = Pick<
+	Tx,
+	| 'clanWarCastle'
+	| 'clanWar'
+	| 'clanWarAssault'
+	| 'clanWarDinoz'
+	| 'clanWarGuard'
+	| 'clanMember'
+	| 'clanIngredient'
+	| 'dinoz'
+>;
+
+async function buildView(
+	db: Reader,
+	season: ClanWarSeason,
+	clanId: number,
+	viewerId: string,
+	now: Date
+): Promise<ClanWarView> {
+	const dates = clanWarSeasonDates(season.startAt);
+	const phase = clanWarPhase(dates, now);
+	const viewer = await db.clanMember.findUnique({
+		where: { userId: viewerId },
+		select: { clanId: true, dateJoin: true, officer: true, rights: true, clan: { select: { leaderId: true } } }
+	});
+	const isMember = viewer?.clanId === clanId;
+	const canManage =
+		isMember &&
+		(viewer.clan.leaderId === viewerId || viewer.officer || viewer.rights.includes(ClanMemberRight.CLAN_WAR));
+
+	const rows = await db.clanWarCastle.findMany({
+		where: { seasonId: season.id },
+		include: { clan: { select: { name: true } } }
+	});
+	const castles = rows.map(castle => currentCastle(castle, season, now)).sort(byMana);
+	const castle = castles.find(row => row.clanId === clanId) ?? null;
+	const running = await db.clanWar.findMany({ where: { seasonId: season.id, finishedAt: null, endAt: { gt: now } } });
+	const active = isMember ? await countActive(db, season, clanId, now) : 0;
+
+	const wars = await db.clanWar.findMany({
+		where: { seasonId: season.id, ...involving(clanId) },
+		orderBy: [{ finishedAt: { sort: 'desc', nulls: 'first' } }, { id: 'desc' }],
+		take: RECENT_WARS,
+		include: {
+			attackerClan: { select: { name: true } },
+			defenderClan: { select: { name: true } },
+			dinoz: { select: { side: true, attacks: true } }
+		}
+	});
+	const allAssaults = await db.clanWarAssault.findMany({
+		where: { warId: { in: wars.map(war => war.id) } },
+		orderBy: { id: 'desc' }
+	});
+
+	return {
+		serverTime: now.toISOString(),
+		season: {
+			startAt: dates.startAt.toISOString(),
+			truceEndAt: dates.truceEndAt.toISOString(),
+			finalAt: dates.finalAt.toISOString(),
+			endAt: dates.endAt.toISOString(),
+			phase
+		},
+		ranking: castles.map((row, index) => ({
+			rank: row.finalRank ?? index + 1,
+			clanId: row.clanId,
+			name: row.clan.name,
+			mana: Math.floor(clanWarTotalMana(row)),
+			standing: row.rebuildAt === null,
+			...(canManage && castle && row.clanId !== clanId
+				? {
+						declaration: {
+							cost: clanWarDeclarationCost(row.castleMana, active),
+							blocked: clanWarDeclarationBlock(contender(castle, running), contender(row, running), {
+								phase,
+								now,
+								atWarTogether: atWarTogether(running, clanId, row.clanId)
+							})
+						}
+					}
+				: {})
+		})),
+		castle: castle && {
+			life: castle.life,
+			maxLife: castle.maxLife,
+			// What is left of the total, so that both amounts add up to the ranking's.
+			castleMana: Math.floor(clanWarTotalMana(castle)) - Math.floor(castle.savedMana),
+			savedMana: Math.floor(castle.savedMana),
+			rebuildAt: castle.rebuildAt?.toISOString() ?? null,
+			protectedUntil: castle.protectedUntil && castle.protectedUntil > now ? castle.protectedUntil.toISOString() : null,
+			placeId: isMember && !castle.rebuildAt ? castle.placeId : null
+		},
+		wars: wars.map((war): ClanWarSummary => {
+			const side = sideOf(war, clanId);
+			const warAssaults = allAssaults.filter(assault => assault.warId === war.id);
+			const rivalCastle = castles.find(row => row.clanId === rivalOf(war, clanId));
+			const summary = (of: ClanWarSide): ClanWarSideSummary => {
+				const assaults = warAssaults.filter(assault => assault.side === of);
+				const total = (value: (assault: ClanWarAssault) => number) =>
+					assaults.reduce((sum, assault) => sum + value(assault), 0);
+				return {
+					damage: total(assault => assault.damage),
+					mana: Math.floor(total(assault => assault.mana)),
+					dinoz: war.dinoz.filter(dinoz => dinoz.side === of && dinoz.attacks > 0).length
+				};
+			};
+			const isRunning = running.some(other => other.id === war.id);
+			const result = war.result as ClanWarResult | null;
+			const found = side === 'attacker' ? war.attackerFound : war.defenderFound;
+			return {
+				id: war.id,
+				rivalId: rivalOf(war, clanId),
+				rivalName: side === 'attacker' ? war.defenderClan.name : war.attackerClan.name,
+				declared: side === 'attacker',
+				endAt: (war.finishedAt ?? war.endAt).toISOString(),
+				outcome: isRunning
+					? 'running'
+					: result === 'attacker' || result === 'defender'
+						? result === side
+							? 'won'
+							: 'lost'
+						: (result ?? 'held'),
+				own: summary(side),
+				rival: summary(otherClanWarSide(side)),
+				...(isMember && isRunning && rivalCastle
+					? {
+							siege: {
+								castleLife: rivalCastle.life,
+								castleMaxLife: rivalCastle.maxLife,
+								placeId: found ? rivalCastle.placeId : null,
+								assaults: warAssaults.map(assault => ({
+									id: assault.id,
+									archiveId: assault.archiveId,
+									at: assault.createdAt.toISOString(),
+									own: assault.side === side,
+									won: assault.won,
+									leader: assault.leader,
+									attackers: assault.attackers,
+									defenders: assault.defenders,
+									damage: assault.damage,
+									mana: Math.floor(assault.mana),
+									heroic: assault.heroic as ClanHeroicAction | null
+								}))
+							}
+						}
+					: {})
+			};
+		}),
+		member: isMember
+			? await memberView(db, {
+					castle,
+					clanId,
+					viewerId,
+					canManage,
+					takesPart: viewer.dateJoin < dates.truceEndAt,
+					active,
+					runningIds: running.map(war => war.id),
+					now
+				})
+			: null
+	};
+}
+
+async function memberView(
+	db: Reader,
+	context: {
+		castle: ClanWarCastle | null;
+		clanId: number;
+		viewerId: string;
+		canManage: boolean;
+		takesPart: boolean;
+		active: number;
+		runningIds: number[];
+		now: Date;
+	}
+): Promise<ClanWarMemberView> {
+	const { castle, clanId, viewerId, canManage, takesPart, active, runningIds, now } = context;
+	const day = clanWarDay(now);
+	const treasure = await db.clanIngredient.findMany({
+		where: { clanId },
+		select: { ingredientId: true, quantity: true }
+	});
+	const guards = castle
+		? await db.clanWarGuard.findMany({
+				where: {
+					castleId: castle.id,
+					dinoz: { placeId: castle.placeId, user: { ClanMember: { clanId } } }
+				},
+				orderBy: { position: 'asc' },
+				include: {
+					dinoz: {
+						select: {
+							id: true,
+							name: true,
+							display: true,
+							level: true,
+							life: true,
+							maxLife: true,
+							userId: true,
+							user: { select: { name: true } }
+						}
+					}
+				}
+			})
+		: [];
+	const own = await db.dinoz.findMany({
+		where: { userId: viewerId },
+		orderBy: { id: 'asc' },
+		select: { id: true, name: true, display: true, level: true, life: true, state: true, placeId: true }
+	});
+	const fighters = await db.clanWarDinoz.findMany({
+		where: { warId: { in: runningIds }, dinoz: { userId: viewerId } },
+		orderBy: [{ warId: 'asc' }, { dinozId: 'asc' }],
+		include: { dinoz: { select: { name: true } } }
+	});
+
+	const guardBlock = (dinoz: (typeof own)[number]): ClanWarGuardBlock | undefined => {
+		if (dinoz.life <= 0) return 'dead';
+		if (!isAvailable(dinoz)) return 'busy';
+		return dinoz.placeId === castle?.placeId ? undefined : 'elsewhere';
+	};
+	return {
+		takesPart,
+		canManage,
+		castleCost: clanCastleCost(active),
+		recipe: { cost: clanWarRecipe(day, active), mana: CLAN_WAR_RECIPE_MANA, done: castle?.recipeDay === day },
+		morale: castle?.morale ?? 0,
+		works: castle
+			? CLAN_CASTLE_WORKS.map(work => ({
+					work,
+					level: clanCastleWorkLevel(castle.works, work),
+					next: nextClanCastleWork(castle.works, work),
+					readyAt: castle.work === work ? (castle.workReadyAt?.toISOString() ?? null) : null
+				}))
+			: [],
+		treasure: Object.fromEntries(treasure.map(row => [row.ingredientId, row.quantity])),
+		guards: guards.map(({ dinoz }) => ({
+			dinozId: dinoz.id,
+			name: dinoz.name,
+			display: dinoz.display,
+			level: dinoz.level,
+			life: dinoz.life,
+			maxLife: dinoz.maxLife,
+			userName: dinoz.user.name,
+			mine: dinoz.userId === viewerId
+		})),
+		candidates:
+			castle && !castle.rebuildAt && takesPart
+				? own
+						.filter(dinoz => !guards.some(guard => guard.dinozId === dinoz.id))
+						.map(dinoz => {
+							const blocked = guardBlock(dinoz);
+							return {
+								dinozId: dinoz.id,
+								name: dinoz.name,
+								display: dinoz.display,
+								level: dinoz.level,
+								...(blocked ? { blocked } : {})
+							};
+						})
+				: [],
+		fighters: fighters.map(row => {
+			const held = clanWarAssaults(row.assaults, row.assaultsSince, now);
+			const fallen = isClanWarDinozOut(row, now);
+			return {
+				warId: row.warId,
+				dinozId: row.dinozId,
+				name: row.dinoz.name,
+				fallen,
+				recoversAt: fallen ? (row.recoversAt?.toISOString() ?? null) : null,
+				assaults: held.assaults,
+				nextAt:
+					fallen || held.assaults >= CLAN_WAR_MAX_ASSAULTS
+						? null
+						: new Date(held.since.getTime() + CLAN_WAR_ASSAULT_INTERVAL_MS).toISOString()
+			};
+		})
+	};
+}
+
+/** The war tab of a clan. Null until an edition is announced. */
+export async function getClanWar(req: FastifyRequest, reply: FastifyReply) {
+	const { clanId } = clanIdParamSchema.parse(req.params);
+	const now = new Date();
+	reply.header('Cache-Control', 'private, no-store');
+	const season = await latestSeason(prisma);
+	if (!season) return reply.send({ war: null });
+	// A castle due to rise again gets its new place now, the same for everyone who looks.
+	const due = await prisma.clanWarCastle.count({ where: { seasonId: season.id, rebuildAt: { lte: now } } });
+	if (due > 0) await prisma.$transaction(tx => lockSeason(tx, now), TRANSACTION);
+	return reply.send({ war: await buildView(prisma, season, clanId, req.user.id, now) });
+}
+
+// --- Scheduled ------------------------------------------------------------------------------------
+
+/** Every minute: applies what fell due and, when its time comes, announces the next edition of the calendar. */
+export async function advanceClanWar(now = new Date()) {
+	const latest = await latestSeason(prisma);
+	if (latest && !latest.finishedAt) {
+		await prisma.$transaction(tx => lockSeason(tx, now), TRANSACTION);
+		return;
+	}
+	const { startAt } = currentOrNextClanWarSeason(now);
+	const wait = startAt.getTime() - now.getTime();
+	// A season already begun is not opened halfway through: it waits for the next one.
+	if (wait > 0 && wait <= CLAN_WAR_ANNOUNCE_MS)
+		await prisma.clanWarSeason.createMany({ data: { startAt }, skipDuplicates: true });
+}
+
+/** Admin: announces an edition outside the calendar, such as the first one. */
+export async function createClanWarSeason(req: FastifyRequest, reply: FastifyReply) {
+	const { startAt } = createClanWarSeasonSchema.parse(req.body);
+	const now = new Date();
+	const season = await prisma.$transaction(async tx => {
+		const latest = await latestSeason(tx);
+		if (latest && !latest.finishedAt) {
+			if (latest.startAt <= now) throw new ExpectedError('clanWar.seasonRunning');
+			return tx.clanWarSeason.update({ where: { id: latest.id }, data: { startAt } });
+		}
+		return tx.clanWarSeason.create({ data: { startAt } });
+	}, TRANSACTION);
+	return reply.send({ id: season.id, startAt: season.startAt });
+}
