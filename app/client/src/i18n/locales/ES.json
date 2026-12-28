@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerra de clanes",
-		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. Pueden luchar todos los Dinos que quieras, de cualquier nivel y con todo su equipo: los objetos de un solo uso se gastan. Si atacas con un grupo de 4, 5 o 6, salen a defender otros tantos; los defensores que caen vuelven a las 12 horas. Al terminar sus guerras, una muralla en pie recupera la mitad de la vida perdida.",
+		"help": "Cada clan levanta un castillo que produce maná. Asalta los castillos rivales para llevarte el suyo: gana el clan que termina con más maná. Pueden luchar todos los Dinos que quieras, de cualquier nivel y con todo su equipo: los objetos de un solo uso se gastan. Si atacas con un grupo de 4, 5 o 6, salen a defender otros tantos; los defensores que caen vuelven a las 12 horas. Al terminar sus guerras, una muralla en pie recupera la mitad de la vida perdida. Rechaza asaltos sin que toquen la muralla para subir la Moral: con 100, el siguiente se encontrará con una acción heroica.",
 		"none": "Todavía no hay fecha para la próxima guerra.",
 		"phase": {
 			"scheduled": "La guerra empieza en {time}",
@@ -45,6 +45,21 @@
 		"rebuild": "En ruinas: se levanta en {time}",
 		"protected": "Protegido durante {time}",
 		"inRuins": "En ruinas",
+		"morale": "Moral: {morale} / {max}",
+		"moraleHelp": "Cada asalto rechazado sin daños en la muralla la sube 25. Al llegar a 100, los defensores harán una acción heroica.",
+		"moraleFull": "¡Los defensores harán una acción heroica en el próximo asalto!",
+		"heroic": {
+			"farewell": "Los atacantes se fueron por un agujero negro y no pueden atacar en 7 horas.",
+			"airDefence": "Los defensores volaron todo el combate, perdiendo 1 PV por turno.",
+			"bloodTaste": "Los defensores tuvieron el doble de vida.",
+			"initiative": "Un defensor actuó primero y nadie pudo esquivar sus asaltos.",
+			"poisonedArrows": "Los atacantes empezaron envenenados.",
+			"repairs": "Un goblin reparó hasta 30 PV de la muralla.",
+			"immortals": "Nada pudo herir a los defensores.",
+			"ghosts": "Los defensores fueron intangibles.",
+			"ravagers": "Salieron a defender cuatro gupiones por atacante.",
+			"braveArmor": "Los defensores tuvieron más armadura."
+		},
 		"works": {
 			"title": "Mejoras del castillo",
 			"note": "Se construyen de una en una con los ingredientes del tesoro, y se pierden si el castillo cae.",
@@ -4189,6 +4204,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "¡Hasta luego!",
+			"airDefence": "¡Defensa aérea!",
+			"bloodTaste": "¡Sabor de la sangre!",
+			"initiative": "¡Iniciativa heroica!",
+			"poisonedArrows": "¡Flechas envenenadas!",
+			"repairs": "¡Reparaciones de emergencia!",
+			"immortals": "¡Soldados inmortales!",
+			"ghosts": "¡Armada fantasma!",
+			"ravagers": "¡Arrasadores!",
+			"braveArmor": "¡Armadura de los valientes!"
+		},
 		"pageName": "¡Combate!",
 		"continue": "Continuar",
 		"win": "¡**Ganas** este combate!",

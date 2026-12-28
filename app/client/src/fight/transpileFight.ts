@@ -459,6 +459,10 @@ function pushFightText(history: transpiled[], fightText: FightText | undefined, 
 		});
 		return;
 	}
+	if (fightText.announcerFid !== undefined) {
+		history.push({ action: DinoAction.ANNOUNCE, fid: fightText.announcerFid, message });
+		return;
+	}
 	history.push({
 		action: DinoAction.TEXT,
 		message

@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import type { ClanEggWarUse } from '@dinorpg/core/models/clan/clanEgg.js';
+import type { ClanHeroicAction } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { DetailedFighter } from '@dinorpg/core/models/fight/detailedFighter.js';
 
@@ -120,6 +121,8 @@ export interface FightConfiguration {
 	// Fighters
 	initialDinozList: DinozToGetFighter[];
 	fighters: DetailedFighter[];
+	/** Clan war: heroic action of the castle's defenders. */
+	heroicDefence?: ClanHeroicAction;
 	/** Dynamic MT onStartFight entrance for Totem Island only. */
 	kabukiTotemOpening?: boolean;
 	// Place

@@ -4200,6 +4200,8 @@ model ClanWarCastle {
   works          String[]  @default([])
   work           String?   @db.VarChar(16)
   workReadyAt    DateTime? @db.Timestamptz(3)
+  // Rises with each assault driven back: at 100 the next one meets a heroic action.
+  morale         Int       @default(0)
   finalRank      Int?
   createdAt      DateTime  @default(now()) @db.Timestamptz(3)
 
@@ -4291,6 +4293,8 @@ model ClanWarAssault {
   // Life points taken off the castle and mana won with them.
   damage    Int
   mana      Float
+  // Heroic action of the defenders.
+  heroic    String?     @db.VarChar(16)
   createdAt DateTime    @default(now()) @db.Timestamptz(3)
 
   war ClanWar @relation(fields: [warId], references: [id], onDelete: Cascade)

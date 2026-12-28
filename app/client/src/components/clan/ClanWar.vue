@@ -16,6 +16,13 @@
 						<i :style="{ width: `${(100 * war.castle.life) / war.castle.maxLife}%` }" />
 						<span>{{ lifeText(war.castle.life, war.castle.maxLife) }}</span>
 					</div>
+					<template v-if="member && playing && !war.castle.rebuildAt">
+						<div class="life morale" role="img" :aria-label="moraleText">
+							<i :style="{ width: `${(100 * member.morale) / moraleMax}%` }" />
+							<span>{{ moraleText }}</span>
+						</div>
+						<small>{{ $t(member.morale < moraleMax ? 'clanWar.moraleHelp' : 'clanWar.moraleFull') }}</small>
+					</template>
 					<p v-if="war.castle.placeId" class="place">{{ placeName(war.castle.placeId) }}</p>
 					<p v-if="war.castle.rebuildAt" class="alert">
 						<ClanBattleCountdown :until="war.castle.rebuildAt" :clockOffset="clockOffset" :format="rebuildText" />
@@ -252,6 +259,9 @@
 										mana: assault.mana
 									})
 								}}
+								<strong v-if="assault.heroic" class="heroic">
+									{{ $t(`fight.heroic.${assault.heroic}`) }} {{ $t(`clanWar.heroic.${assault.heroic}`) }}
+								</strong>
 							</span>
 							<button class="link" type="button" @click="watching = assault.archiveId">
 								{{ $t('clanWar.watch') }}
@@ -314,6 +324,7 @@ import {
 	clanCastleBuilderHours,
 	clanCastleSwampDelay
 } from '@dinorpg/core/models/clan/clanCastleWorks.js';
+import { CLAN_MORALE_MAX } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { CLAN_WAR_MAX_ASSAULTS, type ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
@@ -362,6 +373,10 @@ export default defineComponent({
 			if (!this.war) return null;
 			const { phase, startAt, truceEndAt, finalAt, endAt } = this.war.season;
 			return { scheduled: startAt, truce: truceEndAt, war: finalAt, final: endAt, finished: null }[phase];
+		},
+		moraleMax: () => CLAN_MORALE_MAX,
+		moraleText(): string {
+			return this.$t('clanWar.morale', { morale: this.member?.morale ?? 0, max: CLAN_MORALE_MAX });
 		},
 		/** Only one work at a time. */
 		building(): boolean {
@@ -611,6 +626,12 @@ h4 {
 	}
 	&.rival i {
 		background: linear-gradient(#f3a05a, #d4622a 60%, #a8421a);
+	}
+	&.morale {
+		margin: 6px 0 2px;
+	}
+	&.morale i {
+		background: linear-gradient(#ffe08a, #e9ab22 60%, #b97c0c);
 	}
 }
 .mana {

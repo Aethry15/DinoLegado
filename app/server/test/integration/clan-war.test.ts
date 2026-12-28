@@ -219,6 +219,71 @@ describe('works of the castle', () => {
 	});
 });
 
+describe('morale', () => {
+	/** A war where the rival's castle has a strong guard, and weak raiders of the other clan stand before it. */
+	async function besieged(morale: number, raiders: number) {
+		const { own, rival } = await warOf();
+		const { placeId } = await castleOf(rival.id);
+		const guard = await createTestDinoz({ userId: rival.leader, placeId, ...strong });
+		await call(addCastleGuard, rival.leader, { dinozId: guard.id });
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { morale } });
+		const group = [];
+		for (let i = 0; i < raiders; i++) group.push(await createTestDinoz({ userId: own.leader, placeId, life: 10 }));
+		const attack = (dinozId: number) => call(attackClanCastle, own.leader, { dinozId, clanId: rival.id });
+		return { own, rival, placeId, group, attack };
+	}
+
+	it('rises with each assault driven back, then sends the next raiders away for 7 hours', async () => {
+		const { own, rival, group, attack } = await besieged(50, 3);
+		await attack(group[0].id);
+		expect((await view(rival.leader, rival.id)).member?.morale).toBe(75);
+		await attack(group[1].id);
+		expect((await view(rival.leader, rival.id)).member?.morale).toBe(100);
+		expect(await prisma.clanWarAssault.count({ where: { heroic: null } })).toBe(2);
+
+		vi.spyOn(Math, 'random').mockReturnValue(0);
+		await attack(group[2].id).finally(() => vi.mocked(Math.random).mockRestore());
+		const assault = await prisma.clanWarAssault.findFirstOrThrow({ orderBy: { id: 'desc' } });
+		expect(assault).toMatchObject({ heroic: 'farewell', won: false, damage: 0 });
+		expect(await castleOf(rival.id)).toMatchObject({ morale: 0, life: 300 });
+		const seen = await view(own.leader, own.id);
+		expect(seen.wars[0].siege?.assaults[0].heroic).toBe('farewell');
+		const sent = seen.member?.fighters.find(({ dinozId }) => dinozId === group[2].id);
+		expect(sent).toMatchObject({ fallen: true, recoversAt: new Date(START.getTime() + 56 * HOUR).toISOString() });
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: group[2].id } })).life).toBe(10);
+		at(56);
+		await attack(group[2].id);
+		expect((await castleOf(rival.id)).morale).toBe(25);
+	});
+
+	it('brings a goblin that repairs the wall, and is lost with the castle', async () => {
+		const { own, rival, placeId, attack } = await besieged(100, 0);
+		await prisma.clanWarGuard.deleteMany();
+		const guard = await createTestDinoz({ userId: rival.leader, placeId, life: 1 });
+		await call(addCastleGuard, rival.leader, { dinozId: guard.id });
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 100 } });
+		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
+		vi.spyOn(Math, 'random').mockReturnValue(0.55);
+		await attack(raider.id).finally(() => vi.mocked(Math.random).mockRestore());
+		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: 'repairs', damage: 6 });
+		expect(await castleOf(rival.id)).toMatchObject({ life: 124, morale: 0 });
+
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 5, morale: 75 } });
+		await prisma.clanWarDinoz.updateMany({ data: { assaults: 1 } });
+		await attack(raider.id);
+		expect(await castleOf(rival.id)).toMatchObject({ life: 0, morale: 0 });
+	});
+
+	it('waits while the castle has nobody to be a hero', async () => {
+		const { own, rival, placeId, attack } = await besieged(100, 0);
+		await prisma.clanWarGuard.deleteMany();
+		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
+		await attack(raider.id);
+		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: null, damage: 6 });
+		expect((await castleOf(rival.id)).morale).toBe(100);
+	});
+});
+
 describe('guards', () => {
 	it('come from the castle and stay there', async () => {
 		at(1);

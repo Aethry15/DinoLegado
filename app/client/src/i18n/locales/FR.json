@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Guerre des clans",
-		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; les défenseurs qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue.",
+		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; les défenseurs qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue. Repousse des assauts sans que la muraille soit touchée pour augmenter le Moral : à 100, le suivant se heurte à une action héroïque.",
 		"none": "La prochaine guerre n'a pas encore de date.",
 		"phase": {
 			"scheduled": "La guerre commence dans {time}",
@@ -45,6 +45,21 @@
 		"rebuild": "En ruines : relevé dans {time}",
 		"protected": "Protégé pendant {time}",
 		"inRuins": "En ruines",
+		"morale": "Moral : {morale} / {max}",
+		"moraleHelp": "Chaque assaut repoussé sans dégâts à la muraille l'augmente de 25. À 100, les défenseurs accompliront une action héroïque.",
+		"moraleFull": "Les défenseurs accompliront une action héroïque au prochain assaut !",
+		"heroic": {
+			"farewell": "Les attaquants sont partis dans un trou noir et ne peuvent plus attaquer pendant 7 heures.",
+			"airDefence": "Les défenseurs ont volé tout le combat, en perdant 1 PV par tour.",
+			"bloodTaste": "Les défenseurs ont eu le double de vie.",
+			"initiative": "Un défenseur a agi en premier et personne n'a pu esquiver ses assauts.",
+			"poisonedArrows": "Les attaquants ont commencé empoisonnés.",
+			"repairs": "Un gobelin a réparé jusqu'à 30 PV de la muraille.",
+			"immortals": "Rien n'a pu blesser les défenseurs.",
+			"ghosts": "Les défenseurs ont été intangibles.",
+			"ravagers": "Quatre goupignons par attaquant sont sortis défendre.",
+			"braveArmor": "Les défenseurs ont eu plus d'armure."
+		},
 		"works": {
 			"title": "Améliorations du château",
 			"note": "Elles se construisent une par une avec les ingrédients du trésor, et sont perdues si le château tombe.",
@@ -4188,6 +4203,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "Au revoir !",
+			"airDefence": "Défense aérienne !",
+			"bloodTaste": "Goût du sang !",
+			"initiative": "Initiative héroïque !",
+			"poisonedArrows": "Flèches empoisonnées !",
+			"repairs": "Réparations d'urgence !",
+			"immortals": "Soldats immortels !",
+			"ghosts": "Armée fantôme !",
+			"ravagers": "Ravageurs !",
+			"braveArmor": "Armure des braves !"
+		},
 		"pageName": "Combat !",
 		"continue": "Continuer",
 		"win": "Vous **remportez** ce combat !",

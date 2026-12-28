@@ -64,12 +64,13 @@ export function clanWarPhase(season: ClanWarSeasonDates, now: Date): ClanWarPhas
 // --- Castle -----------------------------------------------------------------------------------------
 
 export const CLAN_CASTLE_LIFE = 300;
-/** A castle just built, and what is left of one that falls: no works, neither finished nor under way. */
+/** A castle just built, and what is left of one that falls: no works, finished or under way, and no morale. */
 export const BARE_CLAN_CASTLE = {
 	maxLife: CLAN_CASTLE_LIFE,
 	works: [] as string[],
 	work: null,
-	workReadyAt: null
+	workReadyAt: null,
+	morale: 0
 };
 /** A fallen castle rises again on its own, somewhere else, and is then left in peace for a while. */
 export const CLAN_CASTLE_REBUILD_MS = 10 * HOUR;

@@ -1,4 +1,5 @@
 import type { ClanCastleWork } from './clanCastleWorks.js';
+import type { ClanHeroicAction } from './clanHeroics.js';
 import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarPhase } from './clanWar.js';
 
 /** The war tab of a clan's page, as sent by the server. Dates are ISO strings. */
@@ -61,6 +62,8 @@ export interface ClanWarAssaultView {
 	defenders: number;
 	damage: number;
 	mana: number;
+	/** Heroic action the defenders carried out. */
+	heroic: ClanHeroicAction | null;
 }
 
 export interface ClanWarSummary {
@@ -108,6 +111,8 @@ export interface ClanWarMemberView {
 	canManage: boolean;
 	castleCost: ClanWarCost;
 	recipe: { cost: ClanWarCost; mana: number; done: boolean };
+	/** Morale of the castle's defenders, out of 100. */
+	morale: number;
 	/** Works of the castle, one row for each line. */
 	works: ClanCastleWorkView[];
 	/** Ingredients the clan holds, by id. */

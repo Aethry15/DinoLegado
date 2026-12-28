@@ -6,6 +6,14 @@ import {
 	nextClanCastleWork
 } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import {
+	CLAN_FAREWELL_MS,
+	CLAN_HEROIC_REPAIRS,
+	CLAN_MORALE_MAX,
+	type ClanHeroicAction,
+	clanMoraleAfter,
+	pickClanHeroicAction
+} from '@dinorpg/core/models/clan/clanHeroics.js';
+import {
 	BARE_CLAN_CASTLE,
 	CLAN_CASTLE_LIFE,
 	CLAN_CASTLE_REBUILD_MS,
@@ -143,6 +151,7 @@ const saveCastle = (tx: Tx, castle: ClanWarCastle) =>
 			works: castle.works,
 			work: castle.work,
 			workReadyAt: castle.workReadyAt,
+			morale: castle.morale,
 			castleMana: castle.castleMana,
 			savedMana: castle.savedMana,
 			settledAt: castle.settledAt,
@@ -583,6 +592,11 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			clanCastleWorkLevel(rival.works, work)
 		);
 
+		// Nobody left to defend, nobody to be a hero: the morale waits.
+		const heroic =
+			rival.morale >= CLAN_MORALE_MAX && (defenders.length > 0 || cage > 0) ? pickClanHeroicAction(Math.random) : null;
+		const mended = heroic === 'repairs' ? Math.min(CLAN_HEROIC_REPAIRS, rival.maxLife - rival.life) : 0;
+
 		const fight = calculateFightBetweenPlayers(
 			CLAN_WAR_RULES,
 			group,
@@ -592,9 +606,12 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			rival.placeId,
 			undefined,
 			undefined,
-			CAGE_MONSTERS.slice(0, cage)
-				.slice(-1)
-				.map(monster => monsterList[monster])
+			{
+				heroic,
+				monsters: CAGE_MONSTERS.slice(0, cage)
+					.slice(-1)
+					.map(monster => monsterList[monster])
+			}
 		);
 		const won = fight.outcome === FightOutcome.AttackerWin;
 		const survived = (id: number) => {
@@ -610,7 +627,8 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			const ram = items.some(item => item.itemId === itemList[Item.BATTERING_RAM].itemId);
 			return ram ? [id, id] : [id];
 		});
-		let life = rival.life;
+		const standing = rival.life + mended;
+		let life = standing;
 		const wall: FightStep[] = [];
 		for (const fid of strikes) {
 			if (life <= 0) break;
@@ -618,18 +636,18 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			life -= damage;
 			wall.push({ action: 'attackCastle', fid, damage });
 		}
-		const damage = rival.life - life;
+		const damage = standing - life;
 		const fell = life <= 0;
 		const opening = fight.steps.findIndex(step => step.action === 'prepare');
 		const steps: FightStep[] = [
 			...fight.steps.slice(0, opening),
 			{
 				action: 'castle',
-				life: rival.life,
+				life: standing,
 				maxLife: rival.maxLife,
 				armor,
 				ground: swamp,
-				repair: builder,
+				repair: heroic === 'repairs' ? 3 : builder,
 				cage: cage > 0
 			},
 			...fight.steps.slice(opening),
@@ -644,12 +662,16 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			for (const dinoz of dinozList) {
 				const attacking = fighting === side;
 				const held = heldBy(dinoz.id);
-				const fallen = !survived(dinoz.id);
+				const sentAway = attacking && heroic === 'farewell';
+				const fallen = sentAway || !survived(dinoz.id);
 				const data = {
 					assaults: held.assaults - (attacking ? 1 : 0),
 					assaultsSince: new Date(held.since.getTime() + (attacking ? clanCastleSwampDelay(swamp) : 0)),
 					fallen,
-					recoversAt: fallen && !attacking ? new Date(now.getTime() + CLAN_WAR_GUARD_RECOVERY_MS) : null
+					recoversAt:
+						fallen && (sentAway || !attacking)
+							? new Date(now.getTime() + (sentAway ? CLAN_FAREWELL_MS : CLAN_WAR_GUARD_RECOVERY_MS))
+							: null
 				};
 				const count = attacking ? { attacks: 1 } : { defences: 1 };
 				await tx.clanWarDinoz.upsert({
@@ -689,6 +711,7 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 		await saveCastle(tx, {
 			...rival,
 			life,
+			morale: clanMoraleAfter(rival.morale, { damage, heroic: heroic !== null }),
 			castleMana: rival.castleMana - loot.lost,
 			...(fell
 				? { ...BARE_CLAN_CASTLE, rebuildAt: new Date(now.getTime() + CLAN_CASTLE_REBUILD_MS), protectedUntil: null }
@@ -733,7 +756,8 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 				attackers: group.length,
 				defenders: defenders.length,
 				damage,
-				mana: loot.won
+				mana: loot.won,
+				heroic
 			}
 		});
 
@@ -958,7 +982,8 @@ async function buildView(
 									attackers: assault.attackers,
 									defenders: assault.defenders,
 									damage: assault.damage,
-									mana: Math.floor(assault.mana)
+									mana: Math.floor(assault.mana),
+									heroic: assault.heroic as ClanHeroicAction | null
 								}))
 							}
 						}
@@ -1043,6 +1068,7 @@ async function memberView(
 		canManage,
 		castleCost: clanCastleCost(active),
 		recipe: { cost: clanWarRecipe(day, active), mana: CLAN_WAR_RECIPE_MANA, done: castle?.recipeDay === day },
+		morale: castle?.morale ?? 0,
 		works: castle
 			? CLAN_CASTLE_WORKS.map(work => ({
 					work,

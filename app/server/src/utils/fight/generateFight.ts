@@ -54,6 +54,7 @@ import {
 	updateStat
 } from './fightMethods.js';
 import { initializeMonster } from './getFighters.js';
+import { startHeroicDefence } from './heroicDefence.js';
 import {
 	finishIgorKabukiCoralFight,
 	releaseIgorKabukiCompanions,
@@ -141,6 +142,10 @@ const clanPerksUsed = (dinoz: DetailedFighter) =>
 	dinoz.clanPerks && (dinoz.clanPerks.revived || dinoz.clanPerks.shielded)
 		? { clanPerksUsed: { revive: dinoz.clanPerks.revived, shield: dinoz.clanPerks.shielded } }
 		: {};
+
+/** Life points of its own a Dinoz lost: those a heroic action lent it go first. */
+const lifeLost = ({ startingHp, hp, bonusLife = 0 }: DetailedFighter) =>
+	Math.max(0, startingHp - bonusLife - Math.max(hp, 0));
 
 const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: SeededRandom): FightProcessResult => {
 	const seedForDiagnostics = config.privateFightSeed ? {} : { seed: config.seed };
@@ -352,6 +357,8 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	if (config.scriptedEncounter === 'kabuki_igor_corail') {
 		releaseIgorKabukiCompanions(fightData, reservedIgorCompanions, updateStat);
 	}
+
+	if (config.heroicDefence) startHeroicDefence(fightData, config.heroicDefence);
 
 	// Order a first time fighters by initiative (random if equal)
 	orderFighters(fightData);
@@ -642,7 +649,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		.map(dinoz => ({
 			userId: dinoz.userId,
 			dinozId: dinoz.id,
-			hpLost: dinoz.startingHp - Math.max(dinoz.hp, 0),
+			hpLost: lifeLost(dinoz),
 			itemsUsed: dinoz.itemsUsed,
 			goldLost: fightData.fighters
 				.filter(fighter => !fighter.attacker && fighter.goldStolen?.[dinoz.id])
@@ -656,7 +663,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		.map(dinoz => ({
 			userId: dinoz.userId,
 			dinozId: dinoz.id,
-			hpLost: dinoz.startingHp - Math.max(dinoz.hp, 0),
+			hpLost: lifeLost(dinoz),
 			itemsUsed: dinoz.itemsUsed,
 			goldLost: 0,
 			statusGained: dinoz.permanentStatusGained,

@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clankrieg",
-		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; gefallene Verteidiger sind nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück.",
+		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; gefallene Verteidiger sind nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück. Wehre Angriffe ab, ohne dass die Mauer berührt wird, um die Moral zu erhöhen: Bei 100 trifft der nächste auf eine Heldentat.",
 		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
 		"phase": {
 			"scheduled": "Der Krieg beginnt in {time}",
@@ -45,6 +45,21 @@
 		"rebuild": "In Trümmern: steht wieder in {time}",
 		"protected": "Geschützt für {time}",
 		"inRuins": "In Trümmern",
+		"morale": "Moral: {morale} / {max}",
+		"moraleHelp": "Jeder abgewehrte Angriff ohne Schaden an der Mauer erhöht sie um 25. Bei 100 vollbringen die Verteidiger eine Heldentat.",
+		"moraleFull": "Die Verteidiger vollbringen beim nächsten Angriff eine Heldentat!",
+		"heroic": {
+			"farewell": "Die Angreifer verschwanden in einem Schwarzen Loch und können 7 Stunden lang nicht angreifen.",
+			"airDefence": "Die Verteidiger flogen den ganzen Kampf über und verloren 1 LP pro Zug.",
+			"bloodTaste": "Die Verteidiger hatten doppelt so viel Leben.",
+			"initiative": "Ein Verteidiger handelte zuerst, und niemand konnte seinen Angriffen ausweichen.",
+			"poisonedArrows": "Die Angreifer waren von Anfang an vergiftet.",
+			"repairs": "Ein Goblin reparierte bis zu 30 LP der Mauer.",
+			"immortals": "Nichts konnte die Verteidiger verletzen.",
+			"ghosts": "Die Verteidiger waren unantastbar.",
+			"ravagers": "Vier Gupignons pro Angreifer kamen zur Verteidigung heraus.",
+			"braveArmor": "Die Verteidiger hatten mehr Rüstung."
+		},
 		"works": {
 			"title": "Ausbau der Burg",
 			"note": "Es wird immer nur ein Ausbau mit den Zutaten des Schatzes errichtet; fällt die Burg, sind alle verloren.",
@@ -4076,6 +4091,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "Auf Wiedersehen!",
+			"airDefence": "Luftverteidigung!",
+			"bloodTaste": "Blutdurst!",
+			"initiative": "Heldenhafte Initiative!",
+			"poisonedArrows": "Vergiftete Pfeile!",
+			"repairs": "Notreparaturen!",
+			"immortals": "Unsterbliche Soldaten!",
+			"ghosts": "Geisterarmee!",
+			"ravagers": "Verwüster!",
+			"braveArmor": "Rüstung der Tapferen!"
+		},
 		"pageName": "Kampf!",
 		"continue": "Weiter",
 		"win": "Du hast diesen Kampf **gewonnen**!",

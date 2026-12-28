@@ -19,7 +19,7 @@
 	},
 	"clanWar": {
 		"title": "Clan war",
-		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight, with all their equipment: single-use items are spent. Attack with a group of 4, 5 or 6 and as many come out to defend; defenders that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost.",
+		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight, with all their equipment: single-use items are spent. Attack with a group of 4, 5 or 6 and as many come out to defend; defenders that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost. Drive assaults back without the wall being touched to raise the Morale: at 100, the next one meets a heroic action.",
 		"none": "The next war has no date yet.",
 		"phase": {
 			"scheduled": "The war starts in {time}",
@@ -45,6 +45,21 @@
 		"rebuild": "In ruins: rises again in {time}",
 		"protected": "Protected for {time}",
 		"inRuins": "In ruins",
+		"morale": "Morale: {morale} / {max}",
+		"moraleHelp": "Each assault driven back with the wall unharmed raises it by 25. At 100, the defenders will carry out a heroic action.",
+		"moraleFull": "The defenders will carry out a heroic action in the next assault!",
+		"heroic": {
+			"farewell": "The attackers left through a black hole and cannot attack for 7 hours.",
+			"airDefence": "The defenders flew throughout the fight, losing 1 HP a turn.",
+			"bloodTaste": "The defenders had twice their life.",
+			"initiative": "One defender acted first and nobody could dodge its assaults.",
+			"poisonedArrows": "The attackers started out poisoned.",
+			"repairs": "A goblin repaired up to 30 HP of the wall.",
+			"immortals": "Nothing could hurt the defenders.",
+			"ghosts": "The defenders were intangible.",
+			"ravagers": "Four smashrooms for each attacker came out to defend.",
+			"braveArmor": "The defenders had more armor."
+		},
 		"works": {
 			"title": "Castle improvements",
 			"note": "They are built one at a time with the treasure's ingredients, and lost if the castle falls.",
@@ -4169,6 +4184,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "Farewell!",
+			"airDefence": "Air defence!",
+			"bloodTaste": "Taste of blood!",
+			"initiative": "Heroic initiative!",
+			"poisonedArrows": "Poisoned arrows!",
+			"repairs": "Emergency repairs!",
+			"immortals": "Immortal soldiers!",
+			"ghosts": "Ghost army!",
+			"ravagers": "Ravagers!",
+			"braveArmor": "Armor of the brave!"
+		},
 		"pageName": "Fight!",
 		"continue": "Continue",
 		"win": "You **win** this fight!",

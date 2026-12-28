@@ -44,6 +44,7 @@ const fighterRecap = shape({
 const fightText = (value: unknown): boolean =>
 	isRecord(value) &&
 	isString(value.text) &&
+	(value.announcerFid === undefined || isId(value.announcerFid)) &&
 	(value.type === 'message' || value.type === 'announce' || (value.type === 'talk' && isId(value.speakerFid)));
 
 const preparedFighter = shape({ fid: isId, statusList: list(isString) });

@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { CLAN_RAVAGERS_PER_ATTACKER, type ClanHeroicAction } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { DinozItems } from '@dinorpg/core/models/dinoz/dinozItems.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
@@ -445,7 +446,7 @@ export function calculateFightVsMonsters(
  * - stats are enabled
  *
  * The monsters are considered the defending team and in case of draw, the monsters (defenders) are considered as winners.
- * `monstersB` fight along with the defenders.
+ * `castle` is what a clan's castle adds to its defenders: monsters, and the heroic action they carry out.
  *
  * @returns FightProcessResult
  **/
@@ -458,7 +459,7 @@ export function calculateFightBetweenPlayers(
 	place: PlaceEnum,
 	timeout?: number,
 	seed?: string,
-	monstersB: MonsterFiche[] = []
+	castle: { monsters?: MonsterFiche[]; heroic?: ClanHeroicAction | null } = {}
 ): FightProcessResult {
 	const rng_seed = seed ?? generateString(20);
 	const rng = createXorShift32(hashStringToInt(rng_seed));
@@ -497,7 +498,12 @@ export function calculateFightBetweenPlayers(
 		},
 		{
 			dinozList: preparedTeamB,
-			monsterList: monstersB
+			monsterList: [
+				...(castle.monsters ?? []),
+				...(castle.heroic === 'ravagers'
+					? Array.from({ length: CLAN_RAVAGERS_PER_ATTACKER * teamA.length }, () => monsterList[Monster.GOUPIGNON])
+					: [])
+			]
 		},
 		place,
 		rng,
@@ -513,6 +519,8 @@ export function calculateFightBetweenPlayers(
 
 		// Timeout
 		timeout: timeout ?? 1000,
+
+		heroicDefence: castle.heroic ?? undefined,
 
 		// PvP may never use capture, irrespective of the caller's other options.
 		rules: { ...rules, canUseCapture: false },

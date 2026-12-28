@@ -110,6 +110,11 @@ export interface DetailedFighter {
 	cancelArmor: boolean;
 	// Cancel dodge
 	cancelAssaultDodge: boolean;
+	// Heroic actions of a castle's defenders: nothing hurts it, it loses 1 life point each turn it plays, and
+	// life points given for this fight only, which are not its own to lose
+	invincible?: boolean;
+	tiredByFlight?: boolean;
+	bonusLife?: number;
 	// Survival
 	canSurvive?: boolean;
 	canPhoenix?: boolean;
