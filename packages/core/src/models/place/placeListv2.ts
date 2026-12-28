@@ -674,7 +674,12 @@ export const placeListv2 = definePlaces({
 			{ target: PlaceEnum.PORTAIL },
 			{ target: PlaceEnum.TOUR_SOMBRE },
 			{ target: PlaceEnum.RETOUR_SURFACE },
-			{ target: PlaceEnum.DARK_FAKE, condition: 'curmission(ouestu)|curmission(lumi)|curmission(truci2)|fx(morsso)' }
+			{
+				target: PlaceEnum.DARK_FAKE,
+				// The Captain's island objectives include arrival, dialogue and combat after re-entry.
+				condition:
+					'curmission(ouestu)|curmission(lumi)|curmission(truci2)|fx(morsso)|curmission(roie,2)|curmission(roie,3)|curmission(roif,6)|curmission(roif,7)|curmission(roif,8)'
+			}
 		],
 		background: 's_dkChutes'
 	},
