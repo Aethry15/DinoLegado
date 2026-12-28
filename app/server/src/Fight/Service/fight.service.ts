@@ -1078,8 +1078,9 @@ function getMonsterActiveEvent(monster: MonsterFiche, activeEvents: ActiveGameEv
 	return activeEvents.find(activeEvent => monster.events?.includes(activeEvent.event));
 }
 
-/** Chance that a Dinoz of their level attracts a Dark Dinoz to an encounter. */
-const DARK_DINOZ_CHANCE = 0.5;
+/** Chance that an encounter of a group with a Dinoz of their level is with Dark Dinoz. */
+const DARK_DINOZ_CHANCE = 0.7;
+const MAX_DARK_DINOZ = 2;
 
 /**
  * @summary Return a list of monsters to fight
@@ -1181,7 +1182,7 @@ export async function generateMonsterList(
 		if (dungeonRoster !== null) {
 			return dungeonRoster.has(getMonsterKeyById(monster.id) ?? '');
 		}
-		// The Dark Dinoz are attracted one by one, below: by level they would hide the other monsters.
+		// The Dark Dinoz have encounters of their own, below: by level they would hide the other monsters.
 		if (monster.minDinozLevel) {
 			return false;
 		}
@@ -1314,17 +1315,20 @@ export async function generateMonsterList(
 	if (ml.length === 0) {
 		return monsterArray;
 	}
-	// Each Dinoz of their level, leader or follower, attracts a Dark Dinoz in half of the encounters.
-	// The whole group fights it, and the usual monsters fill the rest.
-	if (dungeonRoster === null) {
-		const darkDinoz = Object.values(monsterList).filter(m => m.minDinozLevel && monsterLivesAt(m, place));
-		for (const { level } of team) {
-			if (monsterLevel >= teamPowerLevel) break;
-			const attracted = darkDinoz.filter(monster => level >= monster.minDinozLevel!);
-			if (attracted.length === 0 || Math.random() >= DARK_DINOZ_CHANCE) continue;
-			const { monster } = weightedRandom(attracted.map(monster => ({ monster, odds: monster.odds })));
-			monsterLevel += monster.level;
-			monsterArray.push(monster);
+	// One Dinoz of their level, leader or follower, is enough to meet the Dark Dinoz. They only come with others of
+	// their kind, drawn one by one up to the level of the group, as in the original (`groups="1:0:0"`): one for a
+	// Dinoz alone, two for a group. A monster that a mission forces here is never replaced nor mixed with them.
+	if (dungeonRoster === null && monsterArray.length === 0) {
+		const darkDinoz = Object.values(monsterList)
+			.filter(m => m.minDinozLevel && greatestFighterLevel >= m.minDinozLevel && monsterLivesAt(m, place))
+			.map(monster => ({ monster, odds: monster.odds }));
+		if (darkDinoz.length > 0 && Math.random() < DARK_DINOZ_CHANCE) {
+			while (monsterLevel < teamPowerLevel && monsterArray.length < MAX_DARK_DINOZ) {
+				const { monster } = weightedRandom(darkDinoz);
+				monsterLevel += monster.level + mdelta;
+				monsterArray.push(monster);
+			}
+			return monsterArray;
 		}
 	}
 	const initialCount = monsterArray.length;
