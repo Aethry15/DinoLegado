@@ -9,6 +9,10 @@ import { extractBlocks } from '../../src/components/clan/clanEditable';
 import { richTextEditorEmoteButtons as groups } from '../../src/components/richTextEditor/RichTextEditorConfig';
 import ES from '../../src/i18n/locales/ES.json';
 describe('clan guide editing', () => {
+	it('provides a local image for every selectable forum icon', () => {
+		for (const group of groups)
+			for (const key of Object.values(group.emoteEnum)) expect(group.iconEnum[key], key).toBeTruthy();
+	});
 	it('keeps inline photos and all forum icon families across edits', async () => {
 		const runs = [
 			{ text: 'Inicio' },
