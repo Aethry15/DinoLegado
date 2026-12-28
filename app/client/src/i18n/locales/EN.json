@@ -4549,6 +4549,350 @@
 		}
 	},
 	"npc": {
+		"joujou": {
+			"names": {
+				"papy": "Grandpa Joe",
+				"baofan": "Bao's Fan",
+				"baobob": "Bao Bob",
+				"baobabe": "Bao Babe",
+				"tourist_grill": "Grilled Tourist",
+				"al_zaimeur": "Al Zaimeur",
+				"dian": "Dian Korgsey",
+				"trader": "Jerome K.",
+				"hogan": "Rocky Outpost",
+				"eugene": "Professeur Eugene"
+			},
+			"s0": {
+				"dialog": {
+					"jouetPerdu": "I am that, I'm shattered. Al has gotten this idea into his head that he wants to find all his childhood toys, and we've now been frantically searching for them for several days now. I had completely forgotten this, but quite a number of years ago I had a car boot sale and most of them disappeared. Now it's impossible to get our hands on them. Maybe you could help us out if you have the time?",
+					"questionok": "Excellent! I reckon the best place to start is if you help me to find his GameBoy, if we can find that he'll most likely hide in his room and play with it constantly for weeks!",
+					"questionko": "You skip out of sight: Clap, Toe, Stand, Snap, Step, Step, Stomp, Stamp, Stomp, Spank,Chug,Brush, Brush, Leap, Heel, Dig, Slide, Pull back, Pick, Scuffle and you finish by switching to the balls! You're finally ready for your class, but you look ridiculous in those huge clogs...",
+					"feminin": "Erm what? I don't know what you mean - I didn't say anything...",
+					"mouais": "So are you going to help us find this thing or not?",
+					"gameboy": "(Sighs....) Yes, of course!! You can arrange it all with Al, yes? You might want to try looking for a young child who might have found it already. Good luck then, and thanks for your help."
+				},
+				"choice": {
+					"jouetPerdu": "You look tired!",
+					"questionko": "Ah... bad timing, I've got... a erm a tap dancing class in 30 minutes!",
+					"questionok": "I've always enjoyed hunting for lost objects.",
+					"gameboy": "OK, game on! If I get my hands on it can I play with it a bit too?",
+					"feminin": "Erm... are you sure you don't want to rephrase that?",
+					"mouais": "Ah ok! (yeah... we all heard you)"
+				}
+			},
+			"s1": {
+				"dialog": {
+					"gameboy1": "Hum... Errr... no, sorry, you know my only Hero is Bao Bob! I train all day, I have no time for kids' stuff."
+				},
+				"choice": {
+					"gameboy1": "You don't happen to know where I might find an old GameBoy which belonged to Grandpa Joe's son?"
+				}
+			},
+			"s2": {
+				"dialog": {
+					"gameboy": "Oh, don't even talk to me about it young Dinoz master, that infernal machine will cost me all my young disciples. You are aware of the choice that faces our young ones? Either work hard to become a reknowned Dinoz Master, or, instantly become a super hero, but only in the world according to that little picture box... Ah yes, I don't know much about that machine, but you can talk to my young disciple, he's got one.",
+					"ahbon": "Ahahahah, his training! I really need some new ideas for exercises for tomorrow. If you manage to wrestle that machine from his grasp, I'd be ever so grateful. One thing is certain, when I was a disciple, my master would never have accepted that... we're too relaxed these days."
+				},
+				"choice": {
+					"gameboy": "You haven't heard anyone talking about a GameBoy have you?",
+					"ahbon": "Really? He told me that what with all his training, he didn't have time to play with such things."
+				}
+			},
+			"s3": {
+				"dialog": {
+					"gameboy2": "What? But... erm no - not at all. I'm... just keeping it as a souvenir! It's a cracking piece of equipment! I won it in a massive fight, I took on 25 MONSTERS, and saved the lives of 12 PEOPLE. One of the people I rescued gave it to me to thank me because he was blown away by my skills.",
+					"end_rien": "You leave without the console. Where else in Dinoland might I find one though? Maybe I should insist...",
+					"gameboy2_2": "Ah... erm... you've already heard that story?",
+					"gameboy2_3": "(Unlucky!) But it's just that... pfff... I want to keep the GameBoy, I love playing it...",
+					"gameboy2_4": "Yeah, maybe... However, that'd need to be something much cooler (I'm not sure you'll be able to find that though... haha).",
+					"gameboy2_5": "You set off in search of something cool..."
+				},
+				"choice": {
+					"gameboy2": "So, instead of training, you sit around playing the GameBoy?",
+					"gameboy2_1": "Wow!! Impressive. I understand you want to hang on to it. I guess Al is out of luck.",
+					"gameboy2_2": "Ah? I thought it was Bao Bob who saved all those people that day.",
+					"gameboy2_3": "Yes, I read the DailyDino archives the last time I was at Grandpa Joe's place.",
+					"gameboy2_4": "I understand. However, maybe we could do some kind of exchange for something that you'd like to have even more?",
+					"gameboy2_5": "OK, I'll see what I can come up with."
+				}
+			},
+			"s4": {
+				"dialog": {
+					"begin": "Good day young Dinoz master. I hear you're looking for something special? Would you care to tell me why you're in search of such a thing?",
+					"fanbao": "Ah I understand better now. So you need something he deems really valuable, and there's not much that'll impress him more than something belonging to his hero. Unfortunately I don't have anything i can give you. I'm really sorry...",
+					"mince": "You leave empty-handed, wondering what manner of object could possibly have as much value to the young pupil as something belonging to his hero?",
+					"photo": "A photo? How on earth could that be of interest to him?",
+					"fan": "...... No, I'm sorry, there's nothing I can do for you! (No, but!)",
+					"belle": "Oh but that's adooooooorable!! Listen, I know that a tourist came to photograph the Venerable, but he got roasted before he managed to take the picture. maybe we could ask him to do that?",
+					"allons": "What.. huh? wha...? No. Leave me alone. You and your innocent-civilian-toasting, fire-breathing boyfriend... Hhhheeeeeeeeellllllppppp!!!!",
+					"demande": "Don't be afraid, we don't mean you any harm. For the last time, it was an accident... the Venerable had a cough!",
+					"demande2": "Stop following me! You want a photo? OK, *CLIC*, take that and leave me alone... Aaaaahhhhhhh.....!!!!",
+					"ramasser": "The tourist took a photo while running and threw it on the ground. She's not very well framed, but a true fan will appreciate the unofficial feel...",
+					"merci": "Miss Bao is disappointed to see that the photo isn't that great. You thank her and head over to Bao's young student hoping this will be enough to persuade him."
+				},
+				"choice": {
+					"fanbao": "As a favour to a friend, I need to recover a something quite prized by Bao's fan.",
+					"mince": "Ah well... Thanks anyway!",
+					"photo": "What if we took a photo of you two?",
+					"belle": "Because you're beautiful!",
+					"fan": "You know what fans are like... If it has something to do with their idol, they'll go for pretty much anything.",
+					"allons": "We can give it a go!",
+					"demande": "No no, we don't mean you any harm! We just want a photo of Miss Bao!",
+					"demande2": "Stop running away! (it's tiring...)",
+					"ramasser": "Pick up the photo.",
+					"merci": "Continue"
+				}
+			},
+			"s5": {
+				"dialog": {
+					"gameboy3": "But... That's Bao's sister! That's awesome, I don't have a close up photo of her! WOW, she is too hot, I want to marry her. Better still, I'd then be in the same family as Bao Bob!",
+					"gameboy3_1": "Here, take my GameBoy, I want that photo bad, for the bank!",
+					"gameboy3_2": "You have obtained the GameBoy which belonged to Al during his childhood."
+				},
+				"choice": {
+					"gameboy3": "I've got an offer for you! (Show him the photo)",
+					"gameboy3_1": "....",
+					"gameboy3_2": "Hand over the photo and take the console."
+				}
+			},
+			"s6": {
+				"dialog": {
+					"merci": "Well done! How did you manage that? No, actually, keep it a secret. Al will be over the moon!",
+					"tickets": "I believe you. Here, take this as a thankyou for finding his GameBoy. Make sure to come back and see us later, there are plenty other things we'd like you to find.",
+					"cadeau": "Grandpa Joe has given you 3 Tac Tickets, which allow you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"merci": "Give him the GameBoy.",
+					"tickets": "No problem, but it wasn't easy I can tell you.",
+					"cadeau": "OK, I'll think about it.",
+					"jouer": "Hey, wait! i want to play!"
+				}
+			},
+			"s7": {
+				"dialog": {
+					"hochet": "Yep! I'm looking for my wooden rattle. It's an old rattle I had when I was a baby, but it is kinda, well... my lucky charm in fact. If you've got no tap-dancing classes today, maybe you can help us? Ask Grandpa Joe, I know he knows something.",
+					"bye": "You leave, somewhat shamefully... You really must think up a better excuse next time!",
+					"hochet_1": "I remember that a young girl had it. Not for a child though - for a baby Korgon I think. I don't know what happened to that little girl over all this time, but if you ever manage to find her, there's a chance she'll still have it.",
+					"hochet_3": "Excellent. Good luck and thanks again for helping us!"
+				},
+				"choice": {
+					"hochet": "Looking for another antiquated trinket are we Al?",
+					"hochet_1": "Sure, why not. I'll go see him.",
+					"hochet_2": "I would love to, but baby stories... scare me!",
+					"hochet_3": "I have an idea..."
+				}
+			},
+			"s8": {
+				"dialog": {
+					"hochet_4": "That, my friend, is an interesting question. Nobody has ever asked me that before. Well, it all started during my childhood, I found a baby Korgon abandonned by its family. I bottle-fed it for the first few weeks, but he quickly got too excited. It was then that I found an old baby's rattle and I don't know why, but the sound immediately seemed to calm it down. Since then, it's been my weapon of choice for taming Korgons.",
+					"hochet_5": "Oh heavens no, I have a rake of them at the camp, just in case. After a few months, they generally eat the rattles. The rattles they make nowadays however, they don't take much punishment, much more than a minor munch and they're mincemeat. Having said that the first rattle I ever had, despite being well chewed, didn't end up in a stomach.",
+					"hochet_6": "OK look, you can borrow it, but I should warn you, it's in a pretty bad state. As long as you won't give it to a child, you can take it with you! Why you would want an old thing like this though, I'll never know...",
+					"hochet_7": "You set off with your well-chewed wooden toy, uncertain as to whether this is what Al would have been expecting..."
+				},
+				"choice": {
+					"hochet_4": "How do you manage to tame Korgons?",
+					"hochet_5": "Ah. So do you only have one rattle?",
+					"hochet_6": "Oh, do you still have the old rattle? Could I borrow it?",
+					"hochet_7": "It's a long story, but trust me - I have a use for it. Thanks!"
+				}
+			},
+			"s9": {
+				"dialog": {
+					"hochet_9": "OHHHHH!!! My rattle! It's a miracle, who would have thought we'd be able to ever get this back. It feels great to get this stuff back. Thanks a million my friend, these souvenirs are really bringing back my childhood memories.",
+					"hochet_10": "Is it really his rattle? I need to change my glasses. By way of a thank you, please take this Tac Ticket, I hope you find something you like in the garden. We'll go and check what's still missing. Come back later, we're almost certainly going to need your help!",
+					"hochet_11": "Grandpa Joe has given you one Tac Ticket, which allows you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"hochet_9": "Show him the rattle.",
+					"hochet_10": "Continue.",
+					"hochet_11": "Thanks a lot!"
+				}
+			},
+			"s10": {
+				"dialog": {
+					"robot": "Thanks for asking, you know I'm always in the search of my son's old toys! As soon as i told him that you were happy to help us, he's been going on and on about finding one of his figurines... I don't really know which one he's talking about, he had so many toys. That'll teach me to spoil him so much...",
+					"anorak": "I want Anorak, my super destroyer robot! With his lightning foot, he kicked the butts of all the evil caushemeshiens! I'm sure I lost him somewhere, he'll be buried, that's for sure! However, I must admit, I took him everywhere with me, he was my favourite! To be honest, he could be pretty much anywhere... but if you manage to find him, I'd be really grateful!",
+					"go": "You set off in search of Anorak the robot... good luck."
+				},
+				"choice": {
+					"robot": "Anything I can help you with?",
+					"anorak": "Get the details from Al.",
+					"go": "OK, I'm on it!"
+				}
+			},
+			"s12": {
+				"dialog": {
+					"trouve": "Bravo, you've found Al's robot... Between you and me, he's been unbearable lately, I actually wonder if finding it was really the best thing that could have happened...",
+					"youpi": "In any case, you deserve a reward for your good work! Here are two Tac Tickets to let you go searching in my garden!",
+					"end": "Grandpa Joe has given you 2 Tac Tickets, which allow you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"trouve": "Look what I've found!",
+					"youpi": "...",
+					"end": "Thanks a lot!"
+				}
+			},
+			"s13": {
+				"dialog": {
+					"walk": "It's good of you to ask, I do actually, I'm looking for my son's old walkman, I gave him it before our trip to the Steppes, but I can't seem to find it... Could you perhaps give me some help?",
+					"end": "You set out on your quest for the walkman! (Do these things even exist any more?)"
+				},
+				"choice": {
+					"walk": "Are you looking for something?",
+					"end": "No problem!"
+				}
+			},
+			"s15": {
+				"dialog": {
+					"begin": "Leave me alone.... I want to die.....",
+					"affaire": "Wait, don't leave like that, just because I'm 36 stories underground it doesn't mean I don't have a good deal for you...",
+					"troc": "I'd like to sell you an antique that I found when I was searching around the steppes. It's such a rare object that I really can't bear to be separated from it... unless you're particularly persuasive!",
+					"use1": "It looks to me like you're not taking me seriously. Worse luck for you, another Dinoz master will surely be wiser than you!",
+					"use2": "It's an interesting offer, but I hesitate... Well alright then, enough dithering - let's do it!",
+					"use3": "Hmmm, a generous offer! I can tell that you really want it, but I don't trust you, offering that amount of money, it's surely counterfeit money! So beat it, I see chiselers like you every morning... in the mirror.",
+					"end": "Jerome K. gives you the antique, which almost certainly doesn't work any more."
+				},
+				"choice": {
+					"affaire": "OK, fair enough...",
+					"troc": "A good deal you say?",
+					"use1": "Offer 100 gold pieces.",
+					"use2": "Offer 1 000 gold pieces.",
+					"use3": "Offer 100 000 gold pieces.",
+					"end": "Give 1 000 gold pieces."
+				}
+			},
+			"s16": {
+				"dialog": {
+					"hi": "Hey youngster, I was waiting for you.",
+					"walk": "Ha, sorry, I'm trying to be more wise, so I'm teaching myself to speak like my father! What brings you here this fine day?",
+					"joie": "What, MY Walkman?... My old walkman that I lost over 5 years ago? The one that is so worn out that the cassette is permanently stuck? The one that only works if you keep your finger pressed on the button while it plays?......Meh, whatever, I don't need it anymore.",
+					"bof": "OK listen, I'm happy to swap you it for one of the old man's tickets, I pinched one from him while he was sleeping! Haha, did you know there are more and more people coming to search his garden? Mountains out of molehills right enough!",
+					"end": "Al has given you one Tac Ticket, which allows you to search Grandpa Joe's garden for hidden objects..."
+				},
+				"choice": {
+					"hi": "Hi Al!",
+					"walk": "Who do you think you are, Grandpa Joe?",
+					"joie": "I found your walkman!",
+					"bof": "But I went to some length to get it...",
+					"end": "Sorry, that's partially my fault..."
+				}
+			},
+			"s17": {
+				"dialog": {
+					"pink": "To tell the truth, there's still somethig missing, but I can't tell you what it is, I'm too embarrassed.",
+					"honte": "All that I can tell you is that it's pink, that it means a lot to me, and that I had to leave it behind when I wanted to start adventuring.",
+					"end": "You set off, somewhat fed up... you don't even know what you're supposed to be looking for..."
+				},
+				"choice": {
+					"pink": "So have you got all your toys back yet?",
+					"honte": "So how do you propose I find the thing then?",
+					"end": "Pretty much mission impossible then..."
+				}
+			},
+			"s18": {
+				"dialog": {
+					"rose": "Woahahaha, I don't know what you're talking about, little guy!",
+					"grill": "WOAHAHAHAHA... HA....HA.... you saw it?",
+					"vu": "Woahaha...ahem... hum... well it looks like I have nothing left to hide... OK, I'll let you have it, but if you tell anyone, I'll put up a wanted poster with your name on it!",
+					"end": "You have obtained a, could this be Al's mysterious object?"
+				},
+				"choice": {
+					"rose": "What's that pink thing behind you?",
+					"grill": "I'm talking about the pink bear on your bookshelf!",
+					"vu": "It's not all I see!",
+					"end": "My lips are sealed!"
+				}
+			},
+			"s19": {
+				"dialog": {
+					"ours": "Ha, my teddy bear! My faithful travel buddy and lifelong friend! Your fur is still as pink as ever I see... That's why I liked you so much...",
+					"tx": "Thankyou, you succeeded, despite my giving you hardly any information whatsoever! I spoke to Grandpa Joe about it, he should give you an impressive reward!",
+					"suite": "You found the last of my son's lost toys, I'm ever so grateful to you, he should calm down a little now, at least until his next tantrum... To thank you, please accept these two Tac Tickets. I'm sure you'll find something!",
+					"end": "Grandpa Joe has given you 2 Tac Tickets, which allow you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"ours": "Show the teddy bear to Al.",
+					"tx": "Continue.",
+					"suite": "Go and see Grandpa Joe.",
+					"end": "Well, his toys are certainly well travelled if nothing else..."
+				}
+			},
+			"s20": {
+				"dialog": {
+					"diplome": "No, you've already helped us enough, I feel better, with memories of my childhood filling my head... It's a delight! Having some of my own belongings in my house feels good. However, Grandpa Joe would like to display my university diploma, I've never had the chance to go and collect it. So there you go, if you have half an hour to kill, perhaps you could go and pick it up for me?",
+					"diplome_1": "You set off in no rush, after all, it's more fun to hit giant chickens and other monsters than talk to white-shirted intellectuals who talk in code the whole time.",
+					"diplome_2": "You head for the university in search of the diploma. You wonder what kind of diploma it is though..."
+				},
+				"choice": {
+					"diplome": "Is there anything I can do for you?",
+					"diplome_1": "In truth I don't like going there, i don't understand their gibberish...",
+					"diplome_2": "Ok, sure - the university couldn't be much closer."
+				}
+			},
+			"s21": {
+				"dialog": {
+					"diplome1": "So you want to try your luck again... aren't you brave! OK, concentrate, there's nothing all that complicated.",
+					"diplome2": "So you want to try your luck again... aren't you brave! I'm sorry, but you'll have to wait a while. Make the most of it and really think about the wording, I'm sure you'll get there in the end.",
+					"diplome": "Let me think, Al Zaimeur... Al Zaimeur, that name rings a bell... Ah yes! A model student, top of his class, curious about everything, loved anything Dinozotic, a true genius in fact!",
+					"diplome_1": "Humm... Ah? Ahah yes, you're right enough, I got confused there. Oh yes, yes, Al Zaimeur, a pretty noisy student, a rabble rouser and generally unfortunate type... During his first year exams, a paper from the fourth year exams slipped into the stack for his class. Of course it ended up on his desk..",
+					"diplome_3": "You see that's the thing. Even though it seems impossible, he passed it! In fact he got a distinction! A straight up, 'according to Hoyle', miracle. So what with this mistake and a little bit of luck, he became the youngest graduate of Dinoville University. It was in the summer following the exam that he disappeared...",
+					"diplome_4": "Trust me, nobody here believed it either. Some still doubt his remarkable achievement. That's why we agreed upon a procedure which must be carried out before he can receive his diploma.",
+					"diplome_5": "Exactly. A question that only someone of graduate level could answer! If he responds correctly, it means that he didn't cheat, and he'll be able to collect his diploma.",
+					"diplome_6": "Ah, I see. Well then I propose the same task for you. The conditions have to be satisfied for access to the diploma to be given. If Al sent you, he must believe in you, so all we require from you is the correct response to this question.",
+					"diplome_7": "I understand, but I have no choice. The procedure must be followed if you want to get your hands on the diploma. Shall we proceed?",
+					"diplome_8": "The procedure as it stands means that access will be blocked for 24h. Thus, you can only give one answer per day. At the beginning, we would imprison those getting the answer wrong, but the king of Dinoville relaxed the requirements of the procedure.",
+					"diplome_10": "Here it is: Two Dinoz masters meet in a tournament. They haven't faced each other in a long time. One announces to his opponent that he has 3 Dinoz. Curious, the other asks for their ages, in order to estimate their strength. The first master responds as follows: *If you multiple their 3 ages, you get 36...* The other, perplexed, retorts: *I can't work out their ages with such little information...*",
+					"diplome_10_suite": "The master tells him: *The sum of their ages is equal to the participant number of your biggest Dinoz.* The other looks at him and declares: *No, I still can't determine their ages!!!* The man looks his friend in the eye and says: *My oldest Dinoz has no teeth anymore...!!* His opponent's face lights up and he says: *I've got it... this will be an awesome battle!* What are the ages of his 3 Dinoz?",
+					"youfail": "Let's see............ It seems you're not a real scientist, maybe it's time to dust off your calculator. Come back and try again tomorrow!",
+					"success": "Congratulations! For several years now this riddle has been waiting for an academic like you to come along. you have fulfilled the requirements of the procedure, so you will now be able to collect Al's diploma. Give him my regards.",
+					"success2": "You have obtained Al's university diploma. Take it to him forthwith!"
+				},
+				"choice": {
+					"diplome": "Do you still have Al Zaimeur's diploma?",
+					"diplome1": "Can I try the riddle again?",
+					"diplome2": "Can I try the riddle again?",
+					"diplome_1": "Hmmm you're sure? Al Zaimeur, Grandpa Joe's son?",
+					"diplome_3": "Nightmare! I imagine he failed that exam then.",
+					"diplome_4": "Wow... Al plays his cards close to his chest.",
+					"diplome_5": "A procedure?",
+					"diplome_6": "OK, but I have to collect his diploma, as a favour to him.",
+					"diplome_7": "But I have no interest in playing guessing games.",
+					"diplome_8": "And if I get it wrong?",
+					"diplome_9": "OK, give me the question! I'm ready.",
+					"diplome_10": "Well in any case it looks like I have no choice...",
+					"diplome_10_suite": "Next",
+					"diplome_11": "There are 3 of them!!",
+					"diplome_12": "Can you repeat the question???",
+					"diplome_13": "Euh... 1 year, 1 year and 36 years?",
+					"diplome_14": "Euh... 1 year, 2 years and 18 years?",
+					"diplome_15": "The Battle of Hastings!!!",
+					"diplome_16": "Euh... 1 year, 6 years and 6 years?",
+					"diplome_17": "42! (no, that's the answer to another, far less important, riddle...)",
+					"diplome_18": "Hmm... 2 years, 2 years and 9 years?",
+					"diplome_19": "In any case, he's going to kick some butt!",
+					"diplome_20": "Hmm... 2 years, 3 years and 6 years?",
+					"diplome_21": "I know! 1 year, 3 years and 12 years?",
+					"diplome_22": "Hmm... 1 year, 4 years and 9 years?",
+					"diplome_23": "I reckon: 3 years, 3 years and 4 years?",
+					"diplome_24": "The Battle of Hastings!",
+					"success2": "OK, thankyou!"
+				}
+			},
+			"s23": {
+				"dialog": {
+					"diplome": "Awesome! My university diploma! It's fantastic, don't you think?",
+					"diplome_2": "I'm so happy to finally see my son's diploma, I'm so proud! Incredible, isn't it young Dinoz master, he's the youngest-ever graduate of Dinotown University. Once more, your help has been invaluable, take these 3 Tac Tickets, I hope they're lucky for you.",
+					"diplome_3": "You have obtained 3 Tac Tickets, which allow you to search his garden for hidden objects...",
+					"end": "Your time here is done, you've found all of Al's lost toys, but feel free to come back anytime you wish, mi casa es su casa!"
+				},
+				"choice": {
+					"diplome": "Give him the diploma",
+					"diplome_2": "Yes, it's awesome...",
+					"diplome_3": "Thank you!",
+					"end": "So what's next?"
+				}
+			}
+		},
 		"clinic": {
 			"name": "Anna Tomie",
 			"nurseName": "Nurse",
@@ -12908,6 +13252,12 @@
 		"surgeryVerifying": "The surgery wait is over. Checking the new appearance…"
 	},
 	"scenarios": {
+		"joujou": {
+			"name": "Lost objects",
+			"texts": {
+				"robot": "You dug up Al’s robot! Take it to Grandpa Joe."
+			}
+		},
 		"clinik": {
 			"name": "Dinoland Clinic"
 		},
