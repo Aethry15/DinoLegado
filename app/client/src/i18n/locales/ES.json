@@ -16,7 +16,7 @@
 		"sacrificeWait": "Recuperaste a este Dino hace menos de 48 horas. Todavía no puedes volver a venderlo.",
 		"cannotSacrifice": "Libera al Dino de grupos, equipo y actividades antes de venderlo.",
 		"unknownPrice": "Todavía no hay un precio para este nivel.",
-		"ticketCapacity": "La venta superaría el límite de 8.000 Bonos Demonio.",
+		"ticketCapacity": "La venta superaría el límite de 12.000 Bonos Demonio.",
 		"tradeChanged": "La oferta de intercambio cambió. Actualiza los datos e inténtalo de nuevo.",
 		"details": "Detalles",
 		"hideDetails": "Ocultar detalles",
@@ -1967,6 +1967,13 @@
 			"triceragnon": "Tricerithumps"
 		},
 		"description": {
+			"winks_demon": "Variante demoníaca de la raza Winks. Los Winks tienen poderes extraños. Son los únicos Dinos capaces de efectuar mutaciones temporales o definitivas. Han desarrollado con el tiempo una verdadera ciencia, transmitida de generación en generación.",
+			"gorilloz_demon": "Variante demoníaca de la raza Gorilos. Los Gorilos son los Guardianes de los grandes bosques y junglas de Dinoland y, en particular, de la Jungla de Grumhel. Son fuertes, feroces y rara vez se dejan ver. Protegen sus territorios de toda agresión intrusa. Los Gorilos viven en perfecta armonía con la naturaleza y, detrás de su aspecto duro, esconden una gran inteligencia y dulzura.",
+			"wanwan_demon": "Variante demoníaca de la raza Wanwan. En el pasado fueron los mejores amigos del hombre, pero tras una lenta evolución, ahora los Wanwan han vuelto al estado salvaje. Son dinos muy vivaces, capaces de realizar ataques muy rápidos con sus afilados dientes. El pelaje de los Wanwan es conductor de electricidad, lo que les permite almacenar rayos y descargarlos a voluntad.",
+			"pigmou_demon": "Variante demoníaca de la raza Pigmou. Los Pigmous son pequeños animales feroces y testarudos. Tienen una extraordinaria fuerza, por lo que son difíciles de controlar. Una vez aprenden a respetar a su Maestro, siempre estarán ahí para defenderlo.",
+			"planaille_demon": "Variante demoníaca de la raza Planeala. Los Planealas son Dinos voladores. Su cuerpo tiene pequeños receptores y sus músculos les permiten controlar de manera casi perfecta cada centímetro de sus alas. Estas últimas les permiten manipular y amplificar el viento y la electricidad, lo que hace de ellos auténticas armas letales. No están dotados de una gran inteligencia por lo que son fácilmente controlables por su Maestro.",
+			"moueffe_demon": "Variante demoníaca de la raza Moueffe. Los Moueffes son descendientes lejanos de los Dragones. Esta raza, muy orgullosa, tiene, como sus ascendientes, una gran afinidad al fuego, una piel dura y resistente, y un gran sentido del combate.",
+			"kabuki_demon": "Variante demoníaca de la raza Kabuki. Originarios de las montañas de Caushemesh, los Kabukis son muy escasos en la región del Reino de Dinovilla. Se dice que hay un pequeño grupo de Kabukis que viven aislados en una isla hacia el sur. ¡Lo que sí está claro es que son unos luchadores muy temidos!",
 			"winks": "Los Winks tienen poderes extraños. Son los únicos Dinos capaces de efectuar mutaciones temporales o definitivas. Han desarrollado con el tiempo una verdadera ciencia, transmitida de generación en generación.",
 			"sirain": "Los Sirains son los maestros de las Islas Atlanteidas. Tienen un buen sentido táctico y saben guardar una visión clara del combate en todo momento así como explotar las debilidades de sus adversarios.",
 			"castivore": "Cubiertos por grandes cantidades de pelo, los Castivores son herbívoros tranquilos. A pesar de tener unas patas muy cortas, son muy ágiles y rápidos corriendo. Son fieles animales de compañía de los Maestros y rara vez causan problemas (excepto cuando mudan el pelaje).",
@@ -4504,6 +4511,10 @@
 		}
 	},
 	"pmi": {
+		"dinos": "Dinos",
+		"missions": "Misiones",
+		"total": "Total",
+		"intro": "Accedes a este módulo de gestión gracias al objeto {book}. Aquí puedes seguir las misiones de cada Dino.",
 		"title": "Pequeño Misionero Ilustrado",
 		"navigation": "Misiones de mis Dinos",
 		"openDinozMenu": "Abrir el menú de mis Dinos",

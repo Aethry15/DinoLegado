@@ -16,7 +16,7 @@
 		"sacrificeWait": "You recovered this Dino less than 48 hours ago. You cannot sell it again yet.",
 		"cannotSacrifice": "Remove the Dino from groups and activities and unequip its items before selling it.",
 		"unknownPrice": "There is no price for this level yet.",
-		"ticketCapacity": "This sale would exceed the 8,000 Demon Token limit.",
+		"ticketCapacity": "This sale would exceed the 12,000 Demon Token limit.",
 		"tradeChanged": "This trade has changed. Refresh and try again.",
 		"details": "Details",
 		"hideDetails": "Hide details",
@@ -1967,6 +1967,13 @@
 			"triceragnon": "Tricerithumps"
 		},
 		"description": {
+			"winks_demon": "Demon variant of the Winks breed. Winks have strange powers. They are rare Dinoz who can mutate, both temporarily and permanently. They have developed in time a veritable science, passed from generation to generation.",
+			"gorilloz_demon": "Demon variant of the Gorilloz breed. Gorilloz are guardians of Dinoland's large forests, especially the Grumhel Forest. Although they are strong and ferocious, they rarely show themselves unless they must protect their territory from intruders. Gorilloz are at one with nature, and behind their stern looks they are very intelligent Dinoz.",
+			"wanwan_demon": "Demon variant of the Wanwan breed. Wanwan were once considered man's best friend, before they returned to the wild. Wanwan are vivacious, able to make multi-assaults, and their long, sharp teeth are deadly. Their fur conducts electricity, enabling them to store lightning and discharge when they choose.",
+			"pigmou_demon": "Demon variant of the Softpig breed. Softpigs are small animals, renowned for their ferocity and stubbornness. They only understand those more powerful than themselves. For this reason they are notoriously hard to tame, but once a Master has established his authority, they will defend him without fail.",
+			"planaille_demon": "Demon variant of the Glidwings breed. Glidwings are strange flying Dinoz. Their body contains many small receptors and muscles perfectly accustomed to control every inch of their wings. This enables them to manipulate and amplify wind and electricity, which they can use as powerful weapons. Although it must be said that they are not very intelligent and are easily controlled by a Master.",
+			"moueffe_demon": "Demon variant of the Moueffe breed. Moueffes are distant cousins of Dragons, and are proud of it. They love fire, have a tough and resistant hide, plus an outstanding sense of combat.",
+			"kabuki_demon": "Demon variant of the Kabuki breed. Natives of the Caushemesh mountains, only a few Kakubis can be found in Dinotown Kingdom. People say that a small group of them exist, living isolated on a Southern island. In any case, they are fierce fighters !",
 			"winks": "Winks have strange powers. They are rare Dinoz who can mutate, both temporarily and permanently. They have developed in time a veritable science, passed from generation to generation.",
 			"sirain": "Sirains are masters of the Atlanteid Islands. They have good tactical knowledge and always keep cool head in battle. Due to these skills, they can expose their opponents' weaknesses.",
 			"castivore": "Covered in thick hair, Castivorous are peaceful herbivores. Despite their small legs they are very agile and can run quite fast. They are loyal companions to their masters and don't cause any trouble, except when they shed their thick coat of fur.",
@@ -4504,6 +4511,10 @@
 		}
 	},
 	"pmi": {
+		"dinos": "Dinoz",
+		"missions": "Missions",
+		"total": "Total",
+		"intro": "With {book}, you can track the missions of each of your Dinoz.",
 		"title": "Illustrated Mission Guidebook",
 		"navigation": "My Dinoz’s quests",
 		"openDinozMenu": "Open my Dinoz menu",

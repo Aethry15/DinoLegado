@@ -1328,7 +1328,7 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		canBeUsedNow: false,
 		itemType: ItemType.CLASSIC,
 		isRare: false,
-		maxQuantity: 8000,
+		maxQuantity: 12_000,
 		sellable: false,
 		price: 0,
 		display: 'demtix'

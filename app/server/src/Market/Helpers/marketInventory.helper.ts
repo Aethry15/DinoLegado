@@ -1,6 +1,6 @@
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
-import { itemList } from '@dinorpg/core/models/items/itemList.js';
+import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
@@ -42,6 +42,7 @@ function getItemMaxQuantity(shopKeeper: boolean, itemId: number) {
 	if (!item) {
 		throw new ExpectedError(`Item ${itemId} does not exist`);
 	}
+	if (item.itemId === Item.DEMON_TICKET) return item.maxQuantity;
 	if (shopKeeper && item.itemType !== ItemType.MAGICAL) {
 		return Math.round(item.maxQuantity * 1.5);
 	}

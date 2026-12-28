@@ -16,7 +16,7 @@
 		"sacrificeWait": "Tu as récupéré ce Dinoz il y a moins de 48 heures. Tu ne peux pas encore le revendre.",
 		"cannotSacrifice": "Retire le Dinoz de ses groupes et activités, puis déséquipe ses objets avant de le vendre.",
 		"unknownPrice": "Aucun prix n’est disponible pour ce niveau.",
-		"ticketCapacity": "Cette vente dépasserait le plafond de 8 000 Tickets Démon.",
+		"ticketCapacity": "Cette vente dépasserait le plafond de 12 000 Tickets Démon.",
 		"tradeChanged": "Cet échange a changé. Actualise les données et réessaie.",
 		"details": "Détails",
 		"hideDetails": "Masquer les détails",
@@ -1967,6 +1967,13 @@
 			"triceragnon": "Tricéragnon"
 		},
 		"description": {
+			"winks_demon": "Variante démoniaque de la race Winks. Les Winks ont d'étranges pouvoirs. Ils sont les rares Dinoz à pouvoir effectuer des mutations temporaires ou définitives. Ils ont développé avec le temps une véritable science, transmise de génération en génération.",
+			"gorilloz_demon": "Variante démoniaque de la race Gorilloz. Les Gorilloz sont les Gardiens des grandes forêts de Dinoland, et en particulier de la Forêt de Grumhel. Ils sont forts, féroces, se montrent rarement et protègent toute altération de leurs territoires par des intrus. Les Gorilloz vivent en parfaite harmonie avec la nature, et derrière leurs visages durs sont doués d'une grande intelligence.",
+			"wanwan_demon": "Variante démoniaque de la race Wanwan. Jadis le meilleur ami de l’Homme, les Wanwan ont muté peu à peu et sont revenus à l’état sauvage. Ce sont des Dinoz très vifs, capables de mener de nombreuses attaques rapides, et dont les longues dents pointues sont redoutées. Leur pelage est conducteur d’électricité, ce qui leur permet de stocker la foudre puis de la décharger à volonté.",
+			"pigmou_demon": "Variante démoniaque de la race Pigmou. Les Pigmous sont de petits animaux féroces et têtus. Ils ne comprennent qu’une seule chose : une force supérieure à la leur. Ils sont donc difficiles à dresser, mais une fois la supériorité du Maître établie, ils vont alors le défendre sans faillir.",
+			"planaille_demon": "Variante démoniaque de la race Planaille. Les Planailles sont d’étranges Dinoz volants. Leur corps est muni d’un grand nombre de petits récepteurs et de muscles leur permettant de contrôler de façon quasi-parfaite chaque centimètre de leurs ailes. Ces dernières leurs permettent de manipuler et d’amplifier le vent et l’électricité, pour en faire des armes redoutables. Ils ne sont pas doués d'une grande intelligence et sont facilement contrôlables par un Maître.",
+			"moueffe_demon": "Variante démoniaque de la race Moueffe. Les Moueffes sont de lointains descendants des Dragons, et ils en sont très fiers. Ils ont conservés d’eux une grande affinité avec le feu, une peau dure et résistante, ainsi qu’un sens du combat hors pair.",
+			"kabuki_demon": "Variante démoniaque de la race Kabuki. Originaire des montagnes de Caushemesh, on ne trouve que très peu de Kabuki dans le Royaume de Dinoville. On raconte pourtant qu'il en existerait un petit groupe, vivant isolé sur une île au Sud... En tout cas, ce sont des combattants redoutables !",
 			"winks": "Les Winks ont d'étranges pouvoirs. Ils sont les rares Dinoz à pouvoir effectuer des mutations temporaires ou définitives. Ils ont développé avec le temps une véritable science, transmise de génération en génération.",
 			"sirain": "Les Sirains sont les maîtres des Îles Altantéinées. Ils ont un assez bon sens tactique et savent garder une vision claire du combat à tout moment et exploiter les faiblesses de leurs adversaires.",
 			"castivore": "Couverts de grandes quantités de poils, les Castivores sont de paisibles herbivores. Malgré leurs courtes pattes, leur vitesse de course est très rapide et ils sont dotés d'une grande agilité. Ce sont des fidèles compagnons des Maîtres, qui ne causent pas trop de soucis hormis côté nettoyage quand ils renouvellent leurs poils.",
@@ -4504,6 +4511,10 @@
 		}
 	},
 	"pmi": {
+		"dinos": "Dinoz",
+		"missions": "Missions",
+		"total": "Total",
+		"intro": "Grâce à l’objet {book}, tu peux suivre les missions de chacun de tes Dinoz.",
 		"title": "Petit Missionnaire Illustré",
 		"navigation": "Missions de mes Dinoz",
 		"openDinozMenu": "Ouvrir le menu de mes Dinoz",

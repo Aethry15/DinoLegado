@@ -114,6 +114,7 @@ function getDialogItemMaxQuantity(context: DialogContext, itemId: number) {
 		}
 		return MERGUEZ_DEFAULT_MAX_QUANTITY; // 20
 	}
+	if (item.itemId === Item.DEMON_TICKET) return item.maxQuantity;
 	if (context.user.shopKeeper && item.itemType !== ItemType.MAGICAL) {
 		return Math.round(item.maxQuantity * 1.5);
 	}
