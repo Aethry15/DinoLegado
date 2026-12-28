@@ -41,6 +41,11 @@ const firstDinoz = {
 	name: 'Amatista',
 	display: 'first-display',
 	frozen: false,
+	catalogTotal: 110,
+	progress: [
+		{ npcNameKey: 'pmi.back', completed: 1, total: 3 },
+		{ npcNameKey: 'pmi.view', completed: 1, total: 5 }
+	],
 	counts: { completed: 2, inProgress: 1, available: 2, total: 5 }
 };
 const secondDinoz = {
@@ -48,6 +53,8 @@ const secondDinoz = {
 	name: 'Obsidiana',
 	display: 'second-display',
 	frozen: true,
+	catalogTotal: 110,
+	progress: [],
 	counts: { completed: 1, inProgress: 0, available: 2, total: 3 }
 };
 const overview: PmiMissionAccountOverview = {
@@ -165,6 +172,8 @@ it('displays dynamic counts and distinct detail and profile routes including the
 	expect(page.get('[data-testid="pmi-overview"]').text()).toContain('3 de 8');
 	const [first, second] = page.findAll('[data-testid="pmi-dinoz-row"]');
 	expect(first.text()).toContain('2 de 5');
+	expect(first.findAll('li').map(item => item.text())).toEqual(['1/5 Ver', '1/3 Volver a mis Dinos', 'Total: 2/110']);
+	expect(second.findAll('li').map(item => item.text())).toEqual(['Total: 1/110']);
 	expect(second.text()).toContain('1 de 3');
 	expect(second.text()).toContain('Congelado');
 	expect(second.get('[data-thumbnail]').attributes()).toMatchObject({

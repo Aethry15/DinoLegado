@@ -42,9 +42,9 @@ import * as trainingMilestone from '../../src/Scenario/Service/monislTrainingMil
 import buildServer from '../../src/server.js';
 import { checkDialogCondition } from '../../src/utils/conditions/checkDialogCondition.js';
 import { withUserGameplayTransaction } from '../../src/utils/database/userGameplayLock.js';
+import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
-import { createAuthCookie, createTestUser } from '../helpers/auth.js';
 
 const feature = vi.hoisted(() => ({ monisl: true }));
 vi.mock(import('../../src/config/game.config.js'), async original => {
@@ -428,8 +428,11 @@ it('serves only owned Dinoz with PMI and limits rewards to visible completed mis
 it('serves a private global PMI for the current session and counts only its authorized detail rows', async () => {
 	const a = await story(16, grotox, [access]);
 	const frozen = await dinoz(a.user, PlaceEnum.DINOVILLE, []);
+	const sacrificed = await dinoz(a.user, PlaceEnum.DINOVILLE, []);
+	await prisma.dinoz.update({ where: { id: sacrificed.id }, data: { state: DinozState.sacrificed } });
+	await prisma.dinozMissions.create({ data: { dinozId: sacrificed.id, missionKey: 'rodriz', isCompleted: true } });
 	const foreign = await story(16, grotox, [access]);
-	await prisma.dinoz.update({ where: { id: frozen.id }, data: { state: DinozState.frozen } });
+	await prisma.dinoz.update({ where: { id: frozen.id }, data: { state: DinozState.frozen, order: -1 } });
 	await prisma.dinozMissions.createMany({
 		data: [
 			{ dinozId: frozen.id, missionKey: 'rodriz', isCompleted: true },
@@ -451,7 +454,9 @@ it('serves a private global PMI for the current session and counts only its auth
 		{ id: frozen.id, frozen: true }
 	]);
 	for (const row of global.dinoz) {
-		expect(Object.keys(row).sort()).toEqual(['counts', 'display', 'frozen', 'id', 'name']);
+		expect(Object.keys(row).sort()).toEqual(['catalogTotal', 'counts', 'display', 'frozen', 'id', 'name', 'progress']);
+		expect(row.progress.reduce((sum, g) => sum + g.completed, 0)).toBe(row.counts.completed);
+		expect(row.catalogTotal).toBeGreaterThanOrEqual(row.counts.total);
 		const detailResponse = await pmiDinoz(a, row.id);
 		expect(detailResponse.headers['cache-control']).toBe('private, no-store');
 		const detail = json<PmiMissionGroup[]>(detailResponse);
@@ -464,6 +469,7 @@ it('serves a private global PMI for the current session and counts only its auth
 			available: missions.filter(mission => mission.status === 'AVAILABLE').length
 		});
 	}
+	expect((await pmiDinoz(a, sacrificed.id)).statusCode).toBe(403);
 	expect(global.counts.completed).toBe(1);
 	expect(global.counts.total).toBe(global.dinoz.reduce((total, row) => total + row.counts.total, 0));
 	expect(json<PmiMissionAccountOverview>(await pmiAccount(foreign)).dinoz.map(row => row.id)).toEqual([foreign.id]);

@@ -1,6 +1,6 @@
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
-import { Item } from '@dinorpg/core/models/items/itemList.js';
+import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import type { DemonShopInventory, DemonShopRecovery } from '@dinorpg/core/models/shop/demonShop.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
@@ -9,6 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import gameConfig from '../../src/config/game.config.js';
 import { getActiveDinozCount } from '../../src/Dinoz/Controller/getActiveDinoz.js';
+import { getItemMaxQuantity } from '../../src/Inventory/Service/getAllItemsData.service.js';
 import { prisma } from '../../src/prisma.js';
 import { updatePoints } from '../../src/Ranking/Controller/updatePoints.js';
 import buildServer from '../../src/server.js';
@@ -323,12 +324,23 @@ describe('Demon shop sacrifices', () => {
 		expect((await prisma.userItems.findUnique({ where: walletKey(player.user.id) }))?.quantity ?? 0).toBe(0);
 	});
 
+	it.each([
+		[7593, 8113],
+		[11480, 12000]
+	])('credits a level 48 sale from %i to %i', async (start, end) => {
+		const player = await fixture(48, start);
+		for (const shopKeeper of [true, false])
+			expect(getItemMaxQuantity({ shopKeeper, rewards: [] }, itemList[Item.DEMON_TICKET])).toBe(12000);
+		const response = await player.action('sacrifice', quote(0, 520));
+		expect(response.statusCode, response.body).toBe(200);
+		expect((await prisma.userItems.findUniqueOrThrow({ where: walletKey(player.user.id) })).quantity).toBe(end);
+	});
 	it('rejects a sale that exceeds the ticket cap or has no verified price', async () => {
-		const full = await fixture(10, 7990);
+		const full = await fixture(10, 11_987);
 		const missing = await fixture(71);
 		expect((await full.action('sacrifice', quote(0))).statusCode).toBe(400);
 		expect((await missing.action('sacrifice', quote(0))).statusCode).toBe(400);
-		expect((await prisma.userItems.findUniqueOrThrow({ where: walletKey(full.user.id) })).quantity).toBe(7990);
+		expect((await prisma.userItems.findUniqueOrThrow({ where: walletKey(full.user.id) })).quantity).toBe(11_987);
 		expect(await prisma.demonShopSacrifice.count()).toBe(0);
 		expect(await prisma.dinoz.count({ where: { state: 'sacrificed' } })).toBe(0);
 		expect(await prisma.ranking.findUnique({ where: { userId: full.user.id } })).toMatchObject({
