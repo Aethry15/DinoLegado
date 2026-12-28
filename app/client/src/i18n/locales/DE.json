@@ -3217,8 +3217,8 @@
 			"fleuve": "Jumin-Fluss",
 			"camp": "Lager Korgon",
 			"jungle": "Wilder Dschungel",
-			"garde": "Blacksylva Tür",
-			"gostep": "Pass durch die Blacksylva Tür",
+			"garde": "Tor von Blacksylva",
+			"gostep": "Durch das Tor von Blacksylva gehen",
 			"goorg": "Zurück zu den tiefen Schluchten",
 			"gochut": "Zurück zu den Falls",
 			"gogrum": "Gehen Sie vorbei an den Falls",
@@ -3246,7 +3246,7 @@
 			"portal": "Der Weg zum himmlischen Tempel",
 			"gocol": "Klettern Sie hinunter zu den Precipitous Hills",
 			"bslt": "Basalthänge",
-			"forges": "Schmieden des großen All-Hot",
+			"forges": "Schmieden des Großen All-Hot",
 			"rashpk": "Ashpouk Ruinen",
 			"fosslv": "Lavagrube",
 			"vener": "Ehrwürdiges Versteck",
@@ -3261,7 +3261,7 @@
 			"scross": "Nomadenkreuzung",
 			"svillg": "Rokky-Außenposten",
 			"sking": "Zitadelle des Königs",
-			"spylon": "Lodestone-Pylone",
+			"spylon": "Magnetsteinpylone",
 			"slake": "Pfeifen Syphon",
 			"scanyo": "Neerhel-Wege",
 			"stowr1": "Verschlingerin des Ostens",
@@ -3283,8 +3283,8 @@
 			"isnow2": "Gefrorener Wald",
 			"imont": "Heiliger Berg von Everwest",
 			"ihaut": "Gipfel von Everwest",
-			"voie": "Chemin vers l'Observatoire",
-			"observ": "Beobachtung",
+			"voie": "Weg zum Observatorium",
+			"observ": "Observatorium",
 			"egout": "Palastkanalisationen",
 			"ilac": "Nirwanafälle",
 			"ilac2": "Westflügel des Drachen",
@@ -3292,7 +3292,7 @@
 			"ville1": "Luxuriöses Viertel",
 			"ville2": "Adamenviertel",
 			"sommet": "Weg zum Palast",
-			"palais": "Archdorogon Palast",
+			"palais": "Palast des Erzdorogons",
 			"mport": "Monsterhafen",
 			"mfoutp": "Vorposten der Frutox",
 			"mfpalc": "Grotox-Palast",
@@ -4713,11 +4713,11 @@
 			"name": "Professor Eugène",
 			"dialog": {
 				"begin": "Einmal in der Universitätsbibliothek, Sie treffen den berühmten Professor Eugene. Er ist bekannt für sein Interesse an Dinoz-Meister. Er stellt Ihnen oft viele Fragen im Austausch für nützliche Techniken für Ihre Dinoz, zusammen mit anderen wichtigen Informationen über Dinoland.",
-				"talk": "Hallo junger Dinoz Meister. Also, Wie läuft alles? Ich erinnere mich, als ich in deinem Alter war, Ich bin durch ganz Dinoland gelaufen! Zögere nicht, zurückzukommen, wenn du Hilfe oder Hinweise auf eines der Geheimnisse willst, die dich faszinieren. && Darüber hinaus kann ich deinem Dinoz einige sehr nützliche Techniken beibringen. Ich kann dieses Angebot nur machen, wenn Ihr Dinoz fertig ist. Meine Lektionen sind sehr gefährlich und können tödlich sein, wenn Ihr Dinoz nicht bereit ist.",
+				"talk": "Hallo, junger Dinoz-Meister! Wie läuft’s? Als ich so alt war wie du, bin ich zu Fuß durch ganz Dinoland gezogen! Wenn du Hilfe brauchst oder einem Geheimnis auf der Spur bist, komm ruhig wieder und frag mich.<br>Ich kann deinem Dinoz auch ein paar nützliche Techniken beibringen. Allerdings erst, wenn er so weit ist. Mein Unterricht ist gefährlich. Ein unvorbereiteter Dinoz könnte dabei sogar ums Leben kommen.",
 				"question": "Ah, ich l-o-v-e Fragen! Was willst du wissen, junger zahmer?.",
-				"dinoville": "Das Königreich Dinoville wurde während der Antike viele Male zerstört und wieder aufgebaut. Heute, Es ist ein zivilisierter und sich entwickelnder Ort, im Vergleich zu seiner wilden Umgebung. Das ist der Grund, warum Dinoville ein perfekter Ort für einen jungen Dinoz-Meister wie Sie ist! & & Achten Sie darauf, Ihren Dinoz gut zu trainieren, bevor Sie sich in andere Regionen von Dinoland wagen, da die Monster weitaus gefährlicher sind!",
-				"atlante": "Vor langer Zeit, Es gab eine Insel im Süden von Dinoland namens Jazz-Insel.&& Jazz-Inseln wurden durch einen Unterwasserausbruch in die Luft gesprengt und landeten auf dem Plateau eines Vulkangipfels 100 Meter in der Luft. Jedoch Nach und nach wurde der Gipfel von den Wellen erodiert, bis Jazz Island in den Ozean stürzte. einen massiven Tsunami verursachte, der eine Hälfte von Dinoland auslöschte und dabei die meisten alten menschlichen Zivilisationen zerstörte. Nach vielen Jahrhunderten, Die Dinge beginnen wieder normal zu werden, aber ein großer Teil von Dinoland ist immer noch wild und gefährlich. Wie auch immer, die Atlanteiden-Inseln sind Fragmente von Jazz-Insel. & & Leute sagen, dass nur Sticky Swamp in seinem natürlichen Zustand bleibt.",
-				"gtc": "Hey junger Dinoz Meister, Siehst du das kleine Dreieck da oben? Es ist eigentlich ein riesiger Vulkan namens Big All-Hot. Ich rate Ihnen, dorthin zu gehen, Sie können einige wirklich leckere Merguez essen, Sie sind immer perfekt gegrillt. && Als ich jünger war, Ich studierte die Ruinen der alten Zivilisationen. Wussten Sie, dass vor Tausenden von Jahren auf der Spitze des großen All-Hot, Es gab eine ganze Zivilisation namens Ashpouk? Und eines Tages, Boom! Der Vulkan brach aus und die gesamte Zivilisation wurde zerstört! Traurig, nicht wahr? && Auf jeden Fall rate ich dir, die Ruinen auszugraben. Vielleicht finden Sie dort einige alte Relikte und vergessen Sie nicht, den Merguez zu probieren.",
+				"dinoville": "In der Antike wurde das Königreich Dinoville immer wieder zerstört und neu aufgebaut. Heute geht es hier im Vergleich zur Wildnis ringsum recht gesittet zu. Genau der richtige Ort für einen jungen Dinoz-Meister wie dich!<br>Trainiere deinen Dinoz gründlich, bevor du dich in andere Gegenden Dinolands wagst. Dort sind die Monster viel gefährlicher!",
+				"atlante": "Vor langer Zeit lag südlich von Dinoland die Insel Jazz. Ein Vulkanausbruch unter Wasser hatte sie auf die Spitze eines gewaltigen Felsens gehoben, hoch über den Meeresspiegel.<br>Doch die Wellen nagten unaufhörlich am Fels. Als er schließlich nachgab, stürzte die Insel ins Meer. Eine gewaltige Flutwelle verschlang weite Teile Dinolands und löschte fast alle alten menschlichen Kulturen aus. Erst jetzt, Jahrhunderte später, kehrt langsam wieder Leben in die Gegend zurück. Vielerorts ist es aber immer noch wild und gefährlich.<br>Wo war ich? Ach ja, die Atlantischen Inseln! Das sind die Überreste der Insel Jazz. Nur der Klebrige Sumpf soll noch genauso aussehen wie damals.",
+				"gtc": "Na, junger Dinoz-Meister, siehst du das kleine Dreieck da oben? Das ist in Wirklichkeit ein riesiger Vulkan, der Große All-Hot. Fahr unbedingt mal hin! Nirgendwo sonst bekommst du so köstliche Merguez. Immer auf den Punkt gegrillt!<br>Als ich jünger war, habe ich die Ruinen alter Kulturen erforscht. Wusstest du, dass vor Jahrtausenden ein ganzes Volk auf dem Gipfel lebte? Die Ashpouk! Und eines Tages … bumm! Der Vulkan brach aus und ihre ganze Kultur ging unter. Traurig, nicht wahr?<br>Grab doch mal in den Ruinen. Vielleicht findest du ein paar alte Schätze. Und vergiss die Merguez nicht!",
 				"gant": "Der Zors Handschuh ist ein sehr seltenes Element! Die Leute sagen, dass der Zors Glove in den Mutant Falls verwendet werden muss, um Zugang zum Grumhel Forest zu erhalten, aber niemand weiß, wie man ihn benutzt.",
 				"stone": "Ohhhhh hhh !!! Aber hier ist etwas sehr Interessantes, es scheint mir, dass es ... uhmmuhu ... Ich bin mir nicht sicher... (er starrt auf den Stein)... Kannst du mir diesen Stein zeigen, dass ich ihn ein wenig untersuche?",
 				"stone_yes": "Ooooooohhhhh! Ja ... Es ist genau das, was ich dachte ... Schau! (er reinigt den Stein vorsichtig) ... es ist ein Ashpouk Totem! Es ist sehr wertvoll ... kümmere dich darum!",
@@ -5341,7 +5341,7 @@
 				"talk": "Ich habe gerade einige Zeit in der Relative Zero Cave verbracht ... wussten Sie, wie komplex das Eis im Inneren ist? Es besteht aus 3% Feststoffstickstoff, einer seltenen Zutat, die die Temperatur stabil hält.",
 				"next": "Das bedeutet, dass das Eis nicht auftaut, sogar im Sommer, wenn Magma langsam die Höhle hinunter fließt. Solid Nitrogenious widerspricht allen Regeln der Thermodynamik, deshalb ist es für die Universitätsprofessoren so verwirrend.",
 				"prof": "Yup! Einige Intellektuelle, wie der berühmte Professor Eugene eine Theorie aufgestellt haben, die die Existenz von Solid Nitrogenious erklärt. Es ist äußerst kompliziert, da man berücksichtigen muss, dass das Universum aus 4,24 Dimensionen besteht: 3 Dimensionen für die normale Welt und 1,24 Dimensionen, die nur von Solid Nitrogenious verwendet werden.",
-				"theo": "Verrückt, oder? Aber diese Theorie ist sehr nützlich. Es kann verwendet werden, um die Siedetemperatur eines Archelions vorherzusagen. Sein Hauptfehler ist, dass es die Existenz einer parallelen dunklen Welt zu Dinoland voraussagt ... die wissenschaftliche Gemeinschaft glaubt, dass Professor Eugene falsch ist, da es einfach nicht möglich ist, dass ein Ort wie dieser existiert. Nun, zumindest nach Professor Stinstansteins Theorie.",
+				"theo": "Verrückt, oder? Dabei ist diese Theorie ausgesprochen nützlich. Mit ihr lässt sich zum Beispiel der Siedepunkt eines Archélions berechnen! Sie hat nur einen Haken. Ihr zufolge müsste es parallel zu Dinoland eine Schattenwelt geben … Deshalb hält die Fachwelt Professor Eugènes Theorie für falsch. So einen Ort kann es schließlich gar nicht geben. Jedenfalls nicht nach der Theorie von Professor Stinstanstein.",
 				"ok": "Auf jeden Fall ist das Eis hier fantastisch! Hier, nehmen Sie dieses kleine Stück, halten Sie es mit Ihnen, um sich zu erfrischen, wenn Sie heiß sind!"
 			},
 			"choice": {
@@ -5410,7 +5410,7 @@
 				"vener": "Uhmm ... ? Der Ehrwürdige? ... Er ist ein echter Grouch... er hat mich gestern fast gegessen, nur weil er gesagt hat, dass ich nervig bin und seinen Schlaf störte. WAS?! Sie möchten wirklich den Ehrwürdigen besuchen? Bah ... tu, was du willst ... nimm den Weg rechts von den Schmieden, und er ist geradeaus.",
 				"force": "Stark? Wer? Der Ehrwürdige? Ja, er ist stark. Er wird als die häufigste Todesursache für Touristen aufgeführt, kurz vor Herzinfarkten, die durch unseren Goblin Merguez verursacht werden ... Ha ha, diese Touristen sind so heikel!",
 				"merci": "Sehen Sie, Kumpel... nächster...",
-				"souvenir": "Einige Souvenirs? ... Bah ... Ich habe hier einen Haufen Beschwörungsseiten, Aber ich weiß nicht, ob Sie sich für sie interessieren... Ich kann Ihnen auch ein Autogramm geben, wenn Sie möchten, Ich unterschreibe es mit meinem richtigen Namen, Bomer Boof... Interessiert? Nein? Ich hätte nicht gedacht, dass du es sein würdest, nicht viele leute sind es. Wenn du wirklich nach Souvenirs suchst, solltest du in die Schmieden gehen ... es gibt dort viel Kampfausrüstung ... vielleicht findest du etwas Interessantes.",
+				"souvenir": "Ein Andenken? Hm … Hier liegt noch ein ganzer Stapel alter Zaubersprüche herum. Ob dich das interessiert? Ich könnte dir auch ein Autogramm geben. Sogar mit meinem richtigen Namen, Bomer Boof … Na? Nein? Hab ich mir schon gedacht. Will kaum jemand. Wenn du wirklich etwas mitnehmen möchtest, schau doch mal bei den Schmieden vorbei. Dort gibt es jede Menge Ausrüstung für den Kampf. Vielleicht ist ja etwas für dich dabei.",
 				"more": "Uhmm... Wenn Ihr Dinoz damit einverstanden ist, ein paar Missionen für mich zu erfüllen, werde ich ihm meinen Strategieführer anvertrauen. Es ist sehr nützlich...",
 				"accept": "Abgemacht …",
 				"missions": "(kommt bald)"
@@ -6305,7 +6305,7 @@
 					"pop": "Im Westen, über den klebrigen Sumpf!\n Pass auf, hier ist ein weiteres Monster aus der dunklen Welt!",
 					"fight": "Kämpfen",
 					"fightWin": "Gut gespielt, erinnerst du mich an mein jüngeres Ich...\n Obwohl wir ehrlich sind, bin ich nicht so alt wie papy joe , kennst du ihn.",
-					"papy": "Er ist ein Ex-Champion von Anguilloz Surfen und berüchtigter Womanizer, das einzige Andenken, an dem er sich von seinen glorreichen Tagen hält, sind seine Brille.\n Vor 40 Jahren versprach er, sich nie wieder zu rasieren, nachdem er (nach der Legende) gewettet hatte, dass er ein Haar aus der Nase ziehen konnte, ohne zu weinen ... und verlor.\n Er ist immer noch so etwas wie eine lokale berühmtheit und ein typ, den sie auf jeden fall kennenlernen und regelmäßig besuchen sollten. Er ist hier irgendwie eine große sache.",
+					"papy": "Früher war er Meister im Anguilloz-Surfen und ein berüchtigter Herzensbrecher. Aus seinen glorreichen Tagen ist ihm nur die Brille geblieben.\nVor 40 Jahren schwor er, sich nie wieder zu rasieren. Der Legende nach hatte er gewettet, er könne sich ein Nasenhaar ausreißen, ohne dass ihm die Tränen kommen. Tja, er hat verloren.\nIn Dinoville ist er immer noch eine Berühmtheit. Lern ihn ruhig kennen und schau öfter mal bei ihm vorbei. Er kann dir bestimmt weiterhelfen.",
 					"papy2": "Lasst uns in Bewegung bleiben, wir sind fast da!"
 				},
 				"choice": {
@@ -6318,7 +6318,7 @@
 			"swamp": {
 				"dialog": {
 					"begin": "Ich sehe, dass du mich genau beobachtest, du musst ein paar fragen darüber haben, wie die kämpfe funktionieren, ja.",
-					"baston": "Jeder Angriff, der von Ihrem Dinoz gestartet wird, verursacht elementaren Schaden, und bei jeder Runde ändert sich das Element, also wenn Ihr Dinoz im Feuer stark ist, wird er beim ersten Angriff mit maximaler Kraft zuschlagen.\n Feuer, Holz, Wasser, Blitze und schließlich Luft, durch alle Elemente, so ist es normal, dass Ihre Dinoz Angriffe in der Stärke variieren.\n Nur Monster, die keine elementaren Angriffe einsetzen, werden immer mit der gleichen Kraft zuschlagen.",
+					"baston": "Bei jedem Angriff setzt dein Dinoz ein Element ein. In jeder Runde kommt das nächste an die Reihe. Ist Feuer sein stärkstes Element, schlägt er gleich beim ersten Angriff am härtesten zu.\nDie Reihenfolge ist immer dieselbe: Feuer, Holz, Wasser, Blitz und zuletzt Luft. Deshalb richten seine Angriffe unterschiedlich viel Schaden an.\nNur Monster, die ohne Elemente angreifen, schlagen immer gleich stark zu.",
 					"battle": "OK, jetzt wissen Sie, wie es funktioniert, versuchen Sie, den dunklen Dinoz hinter Ihnen zu besiegen ...",
 					"fight": "Kämpfen",
 					"fightWin": "Haha, mach dir keine Sorgen, ich bin hier, um sicherzustellen, dass dir nichts Schlimmes passiert!\n Wenn du zu Dinoville zurückkommst, schlage ich vor, dass du Meister Zen siehst.",
@@ -8091,8 +8091,8 @@
 					"begin": "Mandragore ist wieder zurück zu Hause... Ganz entspannt hat er es sich in einem Sessel gemütlich gemacht und nippt an einem Cocktail nach eigenem Rezept...",
 					"forme": "Mir geht's gut, danke der Nachfrage. Ich habe mich schön entspannt. ...bis du hier aufgetaucht bist.",
 					"rebirth": "Das ist großartig! Du warst an der Spitze deines Spiels in einem deiner Leben...",
-					"rebirth2": "Ja, junger Meister. Du hast nicht geglaubt, dass die Perfektion eines Dino am Ende seines ersten Lebens aufhörte, oder?\n\nDie Perfektion und die Kraft unseres Dinoz wird durch Arbeit, aber auch durch Erfahrung erworben. Was ist besser als die Erfahrung eines Lebens?\n\nEines der Privilegien derjenigen, die die ultimative Ebene erreicht haben, ist, noch mächtiger als zuvor wiedergeboren zu werden und die Erfahrungen zu erleben, um ihre Fähigkeiten wirklich zu perfektionieren.\n\nAber das... das ist nur für die tapfersten Männer!\n\n_(Es tut mir leid, was?) Oh ja! Natürlich, oder die mutigste der Frauen! Bild der Rede, die Sie sehen ... _",
-					"rebirth3": "Ja, ... Das Prinzip ist einfach, wenn Ihr Dino eine vernichtende Niederlage erleidet und sich bei 0HP befindet, werden Sie ihn nicht nur mit einem Trank retten, sondern ihm die Möglichkeit geben, einen neuen Weg im Leben neu zu entdecken.\n\nEs ist irgendwie wie Reinkarnation, aber viel mächtiger, weil dein Dino einen Teil des Wissens aus seinem früheren Leben behalten wird.\n\nAber es ist schon lange her, dass ich mich für solche Dinge interessiere, ich bin wirklich zu alt für solche Dinge...",
+					"rebirth2": "Ja, junger Meister. Du hast doch nicht etwa geglaubt, dass ein Dinoz am Ende seines ersten Lebens schon alles erreicht hat?\n\nEin Dinoz wird durch harte Arbeit stärker, aber auch durch Erfahrung. Und was könnte wertvoller sein als die Erfahrung eines ganzen Lebens?\n\nWer die höchste Stufe erreicht hat, darf noch einmal von vorn anfangen. Bei seiner Wiedergeburt ist der Dinoz stärker als zuvor und kann seine Fähigkeiten in einem neuen Leben weiter verfeinern.\n\nAber das … das ist nur etwas für die mutigsten Männer!\n\n_(Wie bitte? Ja, natürlich auch für die mutigsten Frauen! Das sagt man doch nur so …)_",
+					"rebirth3": "Ja, mein Lieber … Im Grunde ist es ganz einfach. Wenn dein Dinoz einen Kampf verliert und keine Lebenspunkte mehr hat, holst du ihn diesmal nicht mit einem Trank zurück. Stattdessen lässt du ihn seinen eigenen Weg zurück ins Leben finden.\n\nDas ist so ähnlich wie die Reinkarnation. Die Wiedergeburt ist aber viel mächtiger, denn dein Dinoz behält einen Teil seines früheren Wissens.\n\nAch, wie lange ist es her, dass ich mich mit solchen Dingen beschäftigt habe! Für derartige Abenteuer bin ich inzwischen zu alt …",
 					"rebirth4": "Ich sehe, dass Sie jetzt vielleicht nicht bereit sind, aber es ist der logische nächste Schritt in der Verfolgung der Perfektion für Ihre Dinoz.\n\nNun, all dieses Reden macht mich durstig ... Ich bin ein bisschen aus der Praxis, wie es scheint. In diesem Sinne, geh raus hier!",
 					"rebirth5": "Es ist Zeit zu gehen, aber dieses \"Rebirth\" -Geschäft scheint interessant zu sein ... Was könnte das für Ihren Dinoz bedeuten?",
 					"orbe": "Diesen schwarzen Orb, den ich in den Magnetischen Höhlen gefunden habe?\n\nDen benutze ich als Bowlingkugel. Ich will mich einfach nicht davon trennen.\n\nWas würdest du schon damit anstellen? Du hast gerade mal einen Bruchteil der Monster gesehen, die sich in dunklen Welt herumtreiben. An dem Tag, an dem du entspannt durch Caushemesh schlenderst... Dann werde ich dir den Orb leihen...\n\nYeah, das wird eine bemerkenswerte Bowlingpartie werden!",
@@ -8240,7 +8240,7 @@
 				"dialog": {
 					"id": "Erm, Hi. Was ist los?\n\nNebel deckt die Schritte ab, die Sie sagen?\n\nDas ist lustig, ich habe gerade eine Maschine erfunden, um Wolken zu machen und sie auf meinem Gemüsefeld regnen zu lassen. Willst du, dass ich dir erzähle, wie es...",
 					"mais": "Das ist eine Schande, schau, du drückest diesen Knopf hier und FROMPPP! Eine Wolke kommt heraus.\n\n...\n\nWozu schaust du mich so an?",
-					"doute": "...\n\nWas? Nein! Natürlich nicht!\n\nObwohl..., ähm..., obwohl ich denke, wenn die Maschine gestaut...\n\nDu denkst, dass der Nebel ganz Dinoland bedecken könnte? Das ist ernst! Glücklicherweise kann ich die Maschine umkehren, was sie in eine Nebelpumpe verwandeln würde! Allerdings muss ich es dort installieren!\n\nDann brauchen wir etwas Hilfe, wir brauchen ein ernsthaftes Backup, wenn wir all diesen Nebel aufsaugen wollen!",
+					"doute": "…\n\nWas? Nein! Natürlich nicht!\n\nObwohl … äh … wenn die Maschine klemmt …\n\nDu meinst, der Nebel könnte ganz Dinoland einhüllen? Das wäre übel! Zum Glück kann ich die Maschine rückwärts laufen lassen. Dann saugt sie den Nebel ein! Ich müsste sie allerdings direkt dort aufstellen.\n\nUnd dafür brauchen wir Hilfe. Eine ganze Menge Hilfe sogar, wenn wir den ganzen Nebel absaugen wollen!",
 					"engin": "Ich stehe direkt hinter dir!\n\n(...Wenn ich es gewusst hätte, hätte ich es nicht über Nacht laufen lassen ...)",
 					"fin": "Klutz hat sich nach vorne aufgemacht und die Maschine getragen. Alles, was er tun muss, ist, in die Steppen zurückzukehren und sie einzuschalten. Arbeit erledigt."
 				},
@@ -8342,7 +8342,7 @@
 				"dialog": {
 					"begin": "Lieber Freund! Wie geht es dir?\n\nDu siehst niedergeschlagen aus, um es gelinde auszudrücken...",
 					"recharge": "Ist das alles?\n\nMach dir keine Sorgen, warte nur hundert Jahre oder so und es wird so gut wie neu sein!",
-					"else": "Ihr Dinoz Meister seid heutzutage alle so ungeduldig...\n\nDas Leben ist ein langer und kurvenreicher Weg, die im Laufe der Jahre auf den tückischen Weg des Lernens führt, auf und über den Klippenspaziergang der Erfahrung, Zurück auf der Straße der Enttäuschung auf der Autobahn der Selbstentdeckung. Von dort aus geht es links in den Korridor der Unsicherheit, über die Brücke der Gleichgültigkeit, entlang der Autobahn der Empathie, auf die Allee der Freude an der Kreuzung 42 und bevor Sie es wissen, junge Dinoz Meister, sind Sie auf dem Weg zu Weisheit und Erleuchtung.",
+					"else": "Ihr Dinoz-Meister habt es heutzutage alle so eilig …\n\nDas Leben ist ein langer, kurvenreicher Weg. Erst geht es den steilen Pfad des Lernens hinauf, dann am Abgrund der Erfahrung entlang und über die Straße der Enttäuschung zurück auf die Autobahn der Selbsterkenntnis. Dort biegst du links in den Gang der Ungewissheit ein, überquerst die Brücke der Gleichgültigkeit und folgst der Schnellstraße des Mitgefühls. An der Ausfahrt 42 nimmst du die Allee der Freude. Und ehe du dich versiehst, junger Meister, bist du auf dem besten Weg zur Weisheit und Erleuchtung.",
 					"ben": "Du verprügelst dich über nichts, die Scherbe ist nicht vollständig entladen.\n\nDer Beweis ist da, um zu sehen. Wenn die Scherbe dich nicht beschützt hätte, wärst du unter Wasser gelandet!",
 					"action": "Es gibt einen Weg, aber warum sind Sie so entschlossen, nach Caushemesh zu gehen?\n\nBist du sicher, dass du das nötige Level hast, um in dieses grausame, ferne Land zu gehen?",
 					"baston": "In diesem Fall, erlauben Sie mir, Ihre Bereitschaft zu testen.\n\nWir haben einen Rocky aus der Dunklen Welt gefangen genommen und versuchen, ihn vor seinem schrecklichen Fluch zu retten. Wenn Sie es schaffen, es zu besiegen, finden wir einen Weg, um Ihre Lodestone-Scherbe für Sie aufzuladen.",
@@ -8364,7 +8364,7 @@
 			"kingPylons": {
 				"dialog": {
 					"begin": "Sie müssen einen Weg finden, um die Lodestone-Scherbe aufzuladen.\n\nEs wird sehr schwierig sein, das zu tun. Selbst wenn Sie es angesichts des Zustands des Tores zu Caushemesh ein wenig aufladen können, wird es wahrscheinlich danach einige brutale Gewalt erfordern. Für diesen Teil wirst du Hilfe brauchen.",
-					"how": "Zuerst sollten Sie zu den Lodestone-Pylonen gehen und die Lodestonescherbe dort für mindestens einen Tag lassen, um ihm Zeit zu geben, sich ein wenig aufzuladen.\n\nDann sollst du zu den Toren von Caushemesh gehen, Verwenden Sie die wenig Energie, die darin enthalten ist, um die Türen zu zwingen, sich ein wenig zu öffnen. Du brauchst Hilfe von all deinen Clanmitgliedern, um die Türen so weit zu zwingen, dass du und dein Dinoz die geheimnisvolle Welt betreten können.",
+					"how": "Geh zuerst zu den Magnetsteinpylonen und lass den Magnetsteinsplitter mindestens einen Tag lang dort liegen. So kann er sich ein wenig aufladen.\n\nGeh dann zu den Toren von Caushemesh. Mit der gespeicherten Energie kannst du das Schloss entriegeln. Um die Tore so weit aufzuschieben, dass du mit deinem Dinoz hindurchpasst, brauchst du allerdings die Hilfe anderer Dinoz-Meister.",
 					"pylone": "Ja. Ich denke. Sei jetzt auf deinem Weg.\n\nDas Glück bevorzugt den tapferen, Dinoz Meister."
 				},
 				"choice": {
@@ -8436,9 +8436,9 @@
 			"lechton": {
 				"dialog": {
 					"ville": "...Shhh ... Machen Sie weniger Lärm!\n\nDu weißt, dass du ein Wahnsinniger bist, oder? Du wirst die Kolossi anziehen, wenn du so weiterschreist.",
-					"titan": "Ja, die Kolossi, welche Welt bist du abgefallen, als du nicht wusstest, dass die Kolossen die Gesetze über Caushemesh machen!\n\nIch weiß, dass du nicht von hier bist, weil ich dich noch nie im unterirdischen Laden unter der Akropolis gesehen habe.\n\nSeit der Katastrophe in der Extraktionsanlage wagt es niemand, sein Zuhause zu verlassen.\n\nWir sind gezwungen, in unseren eigenen Häusern eingesperrt zu leben, ohne Hoffnung, jemals das Leben so zu sehen, wie es vorher in unserer schönen Akropolis war ...",
+					"titan": "Natürlich die Kolosse! Von welchem Stern kommst du denn, dass du nicht weißt, wer hier in Caushemesh das Sagen hat?\n\nDu bist bestimmt nicht von hier. Bei der Ausgabe der Vorräte unter der Akropolis habe ich dich jedenfalls noch nie gesehen.\n\nSeit dem Unglück in der Förderanlage traut sich niemand mehr vor die Tür.\n\nWir sitzen in unseren eigenen Häusern fest. Ob wir wohl je wieder so unbeschwert wie früher durch die Straßen unserer schönen Akropolis gehen können?",
 					"peur": "Alle Caushemesh-Leute haben diese Geschichte gehört!\n\nVor langer, langer Zeit verwandelte eine Explosion Caushemesh in ein gigantisches Meer aus Äther, ich weiß nicht, welche Art von Experimenten unsere Meister versuchten, aber etwas ging schief ...\n\nSeitdem haben gigantische Monster über uns geherrscht, und jeder lebt im Versteck in permanentem Terror.",
-					"heros": "Es ist völliges Chaos, wir haben seit einigen Jahren kein Wort aus dem Palast.\n\nAuf jeden Fall war das Leben auf Caushemesh nie einfach. Früher waren wir Regeln von unseren Meistern, und jetzt sind sie nicht mehr hier, die Monster haben übernommen ...\n\nWir können nicht einmal fliehen, die Tore von Caushemesh sind so lange verschlossen, wir können uns nicht einmal erinnern, was auf der anderen Seite existiert ...",
+					"heros": "Hier herrscht das reinste Chaos. Seit Jahren haben wir nichts mehr aus dem Palast gehört.\n\nLeicht hatten wir es in Caushemesh noch nie. Früher bestimmten unsere Meister über uns, und seit sie verschwunden sind, haben die Monster das Sagen …\n\nWir können nicht einmal fliehen. Die Tore von Caushemesh sind schon so lange verschlossen, dass wir gar nicht mehr wissen, was auf der anderen Seite liegt …",
 					"door": "Sind die Tore offen? Das ist unglaublich! Bist du aus einer anderen Welt gekommen?\n\nVielleicht bist du derjenige, der uns von diesen Monstern befreien wird!\n\nWenn das der Fall ist, könnte ich Sie vielleicht um Hilfe bitten?",
 					"notache": "Es tut mir leid, dass ich Sie mit meinem Geschichtenerzählen verzögert habe, ich wünsche Ihnen alles Gute und viel Glück, wenn Sie zufällig auf einen Koloss stoßen.",
 					"tache": "Vielen Dank.\n\nIch kann meine Tochter nicht finden, sie ging, um etwas Medizin für mich auf der Akropolis zu finden, aber sie war seit Tagen nicht mehr zu Hause. Ich bitte dich, könntest du sie nach Hause bringen? Ich mache mir immer so große Sorgen um sie.",
@@ -8521,12 +8521,12 @@
 					"mdone": "Haha, du bist es... Du hast mir schon mit ein paar Aufgaben geholfen... Als Dankeschön, ich werde kurz mit Ihnen sprechen.\n\nStellen Sie Ihre Fragen jedoch schnell, damit wir das überstehen können und dass ich zu meiner Siesta zurückkehren kann!",
 					"story": "Sofia, der emotional verwirrte Wächter, ist bereit, einige Ihrer Fragen zu beantworten, nutzen Sie diese Gelegenheit, um das Geheimnis um die Länder von Caushemesh zu beleuchten.",
 					"cata": "Hmmm, ich würde es dir gerne sagen. Schau mich nicht so an - es ist nicht meine Schuld!\n\nViele Jahre lang befanden sich die Meister von Caushemesh im Krieg mit der himmlischen Insel Nimbao.\n\nSie bauten ein geheimes Labor, das ihre Leute in extrem mächtige Monster verwandelte, um die Dorogons zu bekämpfen.\n\nSie verschwanden nach der Katastrophe, die die Türen zur dunklen Welt öffnete.",
-					"ether": "Die Narren wollten die unendlichen Ressourcen der dunklen Welt ausbeuten, indem sie ein Portal zwischen den beiden Welten schufen.\n\nOffensichtlich war ihr Ehrgeiz, ihr Untergang zu sein, da sie die dunklen Mächte nicht meistern konnten ...\n\nEine beispiellose Explosion, die das Laboratorium zerstörte, weitete den Durchbruch in die dunkle Welt aus und entlud den Äthersee auf Caushemesh.\n\nSeitdem ist die Erde verschlungen worden, nur ein paar Inseln, die in der Leere hängen, wobei der Äther die Struktur des Gesteins verändert.",
-					"colosse": "Die Monster, hoch auf Äther, zerstörten die Installationen, die den Äther aus dem Bruch herauszogen und entkamen.\n\nSie durchstreifen jetzt die Wildnis, ich sehe sie von Zeit zu Zeit, aber sie haben gelernt, mich zu meiden. Ich mag es nicht, gestört zu sein, wenn ich einkaufen gehe.\n\nDa du die Tore geöffnet hast, würde es mich nicht überraschen, wenn sie Caushemesh verlassen haben.\n\nIronischerweise erinnerten sich die Meister von Caushemesh in ihrem Wahnsinn am wenigsten daran, die Tore zu schließen, um Dinoland vor der Landkarte zu bewahren!",
+					"ether": "Diese Narren wollten die unerschöpflichen Vorräte der Schattenwelt anzapfen. Dafür öffneten sie ein Portal zwischen unseren beiden Welten.\n\nIhr Ehrgeiz wurde ihnen zum Verhängnis. Die dunklen Kräfte ließen sich einfach nicht bändigen …\n\nEine gewaltige Explosion riss das Labor in Stücke. Der Spalt zur Schattenwelt klaffte immer weiter auf und der ganze Äthersee ergoss sich über Caushemesh.\n\nDas Land versank in den Fluten. Nur ein paar Inseln schweben noch im Nichts. Der Äther hat sogar die Beschaffenheit des Gesteins verändert.",
+					"colosse": "Im Ätherrausch haben die Monster die Anlage zerstört, mit der die Meister den Äther aus dem Riss gewannen. Dann sind sie ausgebrochen.\n\nSeitdem streifen sie durch die Wildnis. Ab und zu sehe ich sie noch, aber inzwischen gehen sie mir aus dem Weg. Ich lasse mich eben ungern beim Einkaufen stören.\n\nJetzt, wo du die Tore geöffnet hast, würde es mich nicht wundern, wenn sie Caushemesh schon verlassen hätten.\n\nAusgerechnet die Meister von Caushemesh hatten bei all ihrem Irrsinn noch daran gedacht, die Tore zu schließen. Damit haben sie wohl verhindert, dass ganz Dinoland von der Landkarte gefegt wurde!",
 					"sofia": "Nach der großen Explosion öffneten sich verschiedene Schluchten und Spalten im ganzen Dinoland.\n\nEin altersschwacher Rat hat willkürlich die mächtigsten Leute in Dinoland benannt und ihnen die wenig beneidenswerte Aufgabe übertragen, die Verstöße zu schützen.\n\nOh, halt, das erinnert mich - sie haben mir diesen Job gegeben ... Keine Sorge, das habe ich schon eine Weile nicht mehr gemacht...",
 					"palais": "OK dann, da ich eine Weile auf Caushemesh verbringen sollte und der Palast leer war. Ich habe es zu meinem Zuhause gemacht.\n\nDas sind nicht die Pseudo-Meister von Caushemesh, sie sind völlig verschwunden...",
 					"brume": "Der Nebel, der sich in die Steppen ausbreitete, kam vom Technodome, was seltsam ist, weil dort keine Seele lebte, als ich das letzte Mal genug Freizeit hatte, um dort eine Reise zu unternehmen.\n\nWas geistesgestört noch immer in den Ruinen verborgen ist... Offensichtlich ist Caushemesh voll von Wahnsinnigen und Inkompetenten.",
-					"maitre": "Seit dem Fall von Jazz Island glauben die alten Caushemeshiens, dass der Rest der Welt sie hasst.\n\nEin verrückter haufen paranoide loons, wenn du mich fragst.\n\nWie auch immer, Ich würde mich wundern, wenn es noch Lebende gibt, Und sie werden dann auch ihren Thron zurückerobern. Wenn du mehr wissen willst, solltest du weiter in die Monsterfabrik gehen. Sie werden bald selbst sehen, dass es kein Ferienort ist ...",
+					"maitre": "Das waren die ersten Bewohner von Caushemesh. Nach dem Untergang der Insel Jazz glaubten sie, die ganze Welt hätte sich gegen sie verschworen.\n\nEin Haufen Verfolgungswahnsinniger, wenn du mich fragst …\n\nIch bezweifle, dass noch einer von ihnen lebt. Sonst hätte er längst den Thron zurückgefordert. Wenn du mehr wissen willst, sieh dich in der Monsterfabrik um. Du wirst schnell merken, dass man dort besser keinen Urlaub macht …",
 					"fin": "Ich habe Ihnen nichts mehr zu sagen.\n\nLass mich jetzt, dieses Gespräch hat mich erschöpft.",
 					"avant": "Wenn Sie mehr wissen wollen, müssen Sie einen der Meister von Caushemesh finden. Für die Extraktionsanlage..."
 				},
@@ -8554,7 +8554,7 @@
 					"fou": "Wandernde Augen, Sprachverlust, murmelnder Gobbledygook...\n\nSag mir nicht, dass du reinem Äther ausgesetzt warst!",
 					"ether": "BRAAAAAK!",
 					"ben": "Ingested könnte besser geeignet sein...\n\nWas machst du jetzt?\n\n...Sie verwenden die Extraktionsmaschine, um den Äther zu verdampfen und ihn als Nebel nach Dinoland zu verbreiten?\n\nWow, selbst als Wahnsinniger hast du immer noch diese schelmische Seite ...\n\nDas heißt, ich bin mir nicht sicher, ob viele Leute mit Ihrer Arbeit dort glücklich sein werden ...",
-					"war": "Ok, was soll ich jetzt tun? Ich kann mir vorstellen, dass du der einzige Überlebende bist? Wem soll ich meinen Bericht vorlegen...\n\nAber... Eine Minute... Wenn es auch niemanden gibt, der meinen Bericht einreicht ... das muss bedeuten, dass ich frei bin!\n\nMeine Mission ist vorbei und ich werde meine Meister nie wieder auf dem Rücken haben!\n\nToll, ich gehe zurück zu Dinoville, finde mich einen kleinen Ort am Meer, es wird perfekt sein!\n\nYouhouuu!",
+					"war": "Und was mache ich jetzt? Du bist wohl der Einzige, der überlebt hat. Wem soll ich denn jetzt Bericht erstatten?\n\nMoment mal … Wenn niemand mehr da ist, dem ich Bericht erstatten muss … dann bin ich ja frei!\n\nMein Auftrag ist erledigt und meine Meister sitzen mir nie wieder im Nacken!\n\nGroßartig! Ich gehe zurück nach Dinoville und suche mir ein gemütliches Plätzchen am Meer. Das wird herrlich!\n\nJuhuuu!",
 					"fight": "Der Caushemesh-Master kehrt zur Maschine zurück und erhöht die Leistung von Ätherwolken! Er muss gestoppt werden!"
 				},
 				"choice": {
@@ -8582,7 +8582,7 @@
 				"dialog": {
 					"master": "Haha, gute Riddance...\n\nIch werde Ihnen jedoch nicht gratulieren, da Sie einen weiteren Koloss aus Caushemesh fliehen ließen ...\n\nSie wollen wahrscheinlich wiedergutmachen für Ihre Dummheit!",
 					"tout": "Stillschweigen!\n\nIch befehle Ihnen, die 3 Kolossen aufzuspüren, die nach Dinoland geflohen sind.\n\nJetzt! Tun Sie es!",
-					"colosse": "Natürlich kannst du nichts alleine machen!\n\nDer Serpether ernährt sich vom Äther, den Sie wahrscheinlich selbst erraten haben könnten, was bedeutet, dass er auf Caushemesh bleiben muss.\n\nDer Behemonk wurde gerade gesehen, wie er in Richtung der Steppen floh, Sie werden ihn wahrscheinlich dort finden.\n\nLas, aber nicht zuletzt, das Erzlion muss zu seinen Wurzeln zurückgekehrt sein, wenn du die Welt kennst, in der du gut lebst, wirst du wissen, wovon ich rede ...\n\nJetzt los! Beende deine Mission!\n\nUnd lass mich in Frieden...",
+					"colosse": "Geht denn gar nichts ohne mich?\n\nSerpether ernährt sich von Äther. Darauf hättest du auch selbst kommen können. Er muss also noch in Caushemesh sein.\n\nBehemotin wurde auf der Flucht in Richtung der Steppen gesehen. Dort solltest du nach ihm suchen.\n\nUnd Archélion ist bestimmt zu seinen Wurzeln zurückgekehrt. Wenn du dich in dieser Welt ein bisschen auskennst, weißt du, was ich meine …\n\nJetzt los! Erledige deinen Auftrag!\n\nUnd lass mich in Ruhe …",
 					"autaf": "Du hast dich auf die Suche nach den Kolossen gemacht, du wirst viel Geduld brauchen, um sie zu besiegen. Sie sind schwer zu finden und sie bleiben nie lange am selben Ort ..."
 				},
 				"choice": {
@@ -8872,7 +8872,7 @@
 					"got2": "Der unnachgiebige Amazonas ist jetzt gelangweilt von dir, sie hat nur Augen für das Juwel, das du ihr gegeben hast. Sie müssen nun den anderen Amazon davon überzeugen, Sie in den Palast zu lassen.",
 					"got3": "Der unnachgiebige Amazonas ist jetzt gelangweilt von dir, sie hat nur Augen für das Juwel, das du ihr gegeben hast. Sie müssen nun den anderen Amazon davon überzeugen, Sie in den Palast zu lassen.",
 					"cadeau": "Also hast du den anderen Wächter getroffen und du stehst immer noch...\n\nDu solltest dich glücklich schätzen!\n\nSie sagen, sie sei die mächtigste Zauberin in ganz Dinoland. Wenn ich also du wäre, würde ich vorsichtig um sie herumgehen.",
-					"easy": "Im Ernst, du bist ein echter Schmerz.\n\nAber zumindest bist du nicht völlig verrückt. In der tat scheint es, dass sie die beste person ist, um sie zu beraten.\n\nHören Sie zu. Hier ist, was wir tun werden. Ich werde Ihnen eine kurze Liste von Missionen geben, die Sie ausführen müssen, und ich werde ihr kleine Geschenke von Ihnen geben, während wir weitermachen.\n\nMit etwas Glück wird sie dann mit dir sprechen wollen...!",
+					"easy": "Du kannst einem wirklich auf die Nerven gehen!\n\nAber ganz unrecht hast du nicht. Wenn dir jemand weiterhelfen kann, dann sie.\n\nHör zu, wir machen es so. Ich gebe dir eine kleine Liste mit Aufträgen. Die Geschenke, die du mir dabei bringst, überreiche ich ihr nach und nach in deinem Namen.\n\nMit ein bisschen Glück empfängt sie dich dann …!",
 					"comin": "Oh gute Trauer, du irritierst dich.\n\nSie können deutlich sehen, welche Tür für Sie offen liegt, also warum meine Zeit damit verschwenden, mich danach zu fragen.\n\nBZZZZ!"
 				},
 				"choice": {
@@ -8922,10 +8922,10 @@
 					"mais": "Raus aus meinen Augen sofort!",
 					"ouille": "Aber...\n\nWas ist passiert, Masters?\n\nAlles hat sich seit dem letzten Mal, als ich hier war, so sehr verändert, dass ich nicht einmal mein eigenes Land erkenne!\n\nIch bin geschockt!\n\nIch muss meine Meister finden!",
 					"pouf": "Auch du, überlasse mich meinem Geschäft und verschwinden!\n\nWenn Sie mir etwas Interessantes zu sagen haben, bin ich bereit, es zu hören.\n\nBis dahin, aus meinen Augen!",
-					"niveau": "Ich kann sehen, dass wir in deinem gegenwärtigen Zustand nicht sehr weit kommen werden, und es scheint, dass es viele Monde sein werden, bevor wir etwas dagegen tun können ...\n\nOK, ich kann Ihren Dinoz von seinem aktuellen Limit befreien, aber seien Sie sicher, dass Sie dies tun möchten, da diese Entscheidung dauerhaft ist!\n\nSobald ich den Limit-Break durchführe, kannst du dich bis Level 60 entwickeln!",
-					"yes": "Lassen Sie es so sein!\n\n_(Sofia springt in einer Bewegung auf und konzentriert ihre Energie... sie projiziert eine intensive Explosion auf deinen Dinoz!) _(Durch den Schmerz kannst du eine Transformation sehen, die stattfindet.) Es entwickelt sich neue Stärke, die Ihrem Dinoz bei den noch zu bewältigenden Herausforderungen gut dienen wird!\n\nIch habe die grenzen entfernt, die deine dinoz daran hinderten, sich zu entwickeln. Diese Begrenzung wurde vor langer Zeit auferlegt, um zu vermeiden, dass die Länder mit super-powered Dinoz überbevölkert werden.\n\n_(Dein Dinoz hat sich geändert, er kann jetzt über seine vorherigen Grenzen hinausgehen). Wie wird es sich entwickeln?",
-					"ether": "Es wird sterben, sicher... Wenn sie jedoch für kurze Zeit dem Äther ausgesetzt sind, können sie neue Fähigkeiten erlernen, die sie viel stärker machen!\n\nAber seien Sie sich dessen bewusst, Nachdem dies geschehen ist, Der Dinoz kann nicht mehr auf die alten Fähigkeiten zugreifen, so dass Sie nicht mehr in der Lage sind, zurückzugehen und fehlende Fähigkeiten weiter unten zu lernen ... bevor Sie Ihren Dinoz dem Äther aussetzen, stellen Sie sicher, dass Sie Ihre Dinoz-Fähigkeiten optimiert haben ...",
-					"newskill": "Lassen Sie es so sein!\n\n_(Sofia produziert einen Bottich Äther und stürzt deinen Dinoz hinein!)_(Nicht allzu beeindruckt von dieser Wendung der Ereignisse, dein Dinoz springt geradeaus und fängt an zu schmollen...)_\n\nDa hast du es ... dein Dinoz wird sich allmählich der Auswirkungen dessen bewusst werden, was wir gerade getan haben.\n\n_(Sie schauen sich Ihren Dinoz genau an, seine Pupille ist grüner als zuvor). Was hält seine Zukunft bereit?",
+					"niveau": "Ich sehe schon, mit deiner jetzigen Stufe kommst du nicht weit. Und wenn ich darauf warte, dass du hier für Ordnung sorgst, ziehen noch viele Monde ins Land …\n\nAlso gut. Ich kann die Stufengrenze deines Dinoz aufheben. Überleg es dir vorher gut, denn diese Entscheidung lässt sich nicht rückgängig machen!\n\nSobald ich die Grenze durchbrochen habe, kann dein Dinoz bis auf Stufe 60 aufsteigen!",
+					"yes": "So sei es!\n\n_(Sofia springt auf, bündelt ihre Energie und schleudert sie mit voller Wucht auf deinen Dinoz!)_ _(Dein Dinoz windet sich vor Schmerz. Sein Körper verändert sich. Eine neue Kraft erwacht in ihm, die er für die kommenden Prüfungen gut gebrauchen kann.)_\n\nDas war’s. Dein Dinoz kann jetzt höhere Stufen erreichen. Die Grenze wurde vor langer Zeit eingeführt, damit Dinoland nicht von übermächtigen Dinoz überrannt wird.\n\n_(Dein Dinoz hat sich verändert. Er kann jetzt noch stärker werden. Wie wird er sich wohl entwickeln?)_",
+					"ether": "Dann stirbt dein Dinoz, ganz bestimmt … Setzt du ihn dem Äther aber nur für kurze Zeit aus, kann er neue Fähigkeiten erlernen, die ihn viel stärker machen!\n\nDoch Vorsicht! Danach hast du keinen Zugriff mehr auf den alten Fähigkeitenbaum. Was dein Dinoz dort noch nicht gelernt hat, kann er später nicht mehr nachholen. Überleg dir also gut, ob er schon alle Fähigkeiten hat, die du dir für ihn wünschst, bevor du ihn dem Äther aussetzt.",
+					"newskill": "So sei es!\n\n_(Sofia lässt einen Bottich voller Äther bringen und taucht deinen Dinoz mit einem Ruck hinein!)_ _(Als er wieder auftaucht, funkeln seine Augen wild. Die grobe Behandlung hat ihm offenbar gar nicht gefallen …)_\n\nGeschafft. Dein Dinoz wird bald verstehen, wozu dieses Ritual gut war.\n\n_(Du trittst näher und siehst deinen Dinoz erstaunt an. Seine Pupillen sind grüner als zuvor. Was ist da in ihm vorgegangen?)_",
 					"no": "Ok, wenn du deine meinung änderst, komm zurück und sieh mich.\n\nDu kannst jeden deiner anderen Level 50 Dinoz mitbringen, um mich zu sehen, und wir werden ihnen auch helfen.",
 					"no2": "Ok, wenn du deine meinung änderst, komm zurück und sieh mich.\n\nDu kannst jeden deiner anderen Level 50 Dinoz mitbringen, um mich zu sehen, und wir werden ihnen auch helfen."
 				},
@@ -8958,10 +8958,10 @@
 					"troph": "Slurpp...\n\nCaushemesh fürchtet nichts...\n\nIch habe die mädchen dafür verantwortlich gemacht, den bruch in die dunkle welt zu bewachen.\n\nWenn es irgendwelche Probleme gibt, schicke ich einfach meinen Mann, um meine Arbeit für mich zu erledigen.",
 					"palais": "Da ist sowieso nichts von Interesse... Außer vielleicht für ein Objekt.\n\nHumm... Ich habe wirklich keine Lust, es zu bekommen ... Hör zu, ich werde es dir geben, ich brauche es auf keinen Fall, nicht jetzt habe ich die echte, hehe ...\n\nNimm es als belohnung für die suche nach meinem ehemann.",
 					"retour": "Lassen Sie mich jetzt, ich habe dringende Angelegenheiten zu kümmern ...\n\n...\n\nMandrakins!!!! Komm her und massiere mich...\n\nJETZT!",
-					"niveau": "Ich kann sehen, dass wir in deinem gegenwärtigen Zustand nicht sehr weit kommen werden, und es scheint, dass es viele Monde sein werden, bevor wir etwas dagegen tun können ...\n\nOK, ich kann Ihren Dinoz von seinem aktuellen Limit befreien, aber seien Sie sicher, dass Sie dies tun möchten, da diese Entscheidung dauerhaft ist!\n\nSobald ich den Limit-Break durchführe, kannst du dich bis Level 60 entwickeln!",
-					"yes": "Lassen Sie es so sein!\n\n_(Sofia springt in einer Bewegung auf und konzentriert ihre Energie... sie projiziert eine intensive Explosion auf deinen Dinoz!) _(Durch den Schmerz kannst du eine Transformation sehen, die stattfindet.) Es entwickelt sich neue Stärke, die Ihrem Dinoz bei den noch zu bewältigenden Herausforderungen gut dienen wird!\n\nIch habe die grenzen entfernt, die deine dinoz daran hinderten, sich zu entwickeln. Diese Begrenzung wurde vor langer Zeit auferlegt, um zu vermeiden, dass die Länder mit super-powered Dinoz überbevölkert werden.\n\n_(Dein Dinoz hat sich geändert, er kann jetzt über seine vorherigen Grenzen hinausgehen). Wie wird es sich entwickeln?",
-					"ether": "Es wird sterben, sicher... Wenn sie jedoch für kurze Zeit dem Äther ausgesetzt sind, können sie neue Fähigkeiten erlernen, die sie viel stärker machen!\n\nAber seien Sie sich dessen bewusst, Nachdem dies geschehen ist, Der Dinoz kann nicht mehr auf die alten Fähigkeiten zugreifen, so dass Sie nicht mehr in der Lage sind, zurückzugehen und fehlende Fähigkeiten weiter unten zu lernen ... bevor Sie Ihren Dinoz dem Äther aussetzen, stellen Sie sicher, dass Sie Ihre Dinoz-Fähigkeiten optimiert haben ...",
-					"newskill": "Lassen Sie es so sein!\n\n_(Sofia springt in einer Bewegung auf und konzentriert ihre Energie... sie projiziert eine intensive Explosion auf deinen Dinoz!) _(Durch den Schmerz kannst du eine Transformation sehen, die stattfindet.) Es entwickelt sich neue Stärke, die Ihrem Dinoz bei den noch zu bewältigenden Herausforderungen gut dienen wird!\n\nIch habe die grenzen entfernt, die deine dinoz daran hinderten, sich zu entwickeln. Diese Begrenzung wurde vor langer Zeit auferlegt, um zu vermeiden, dass die Länder mit super-powered Dinoz überbevölkert werden.\n\n_(Dein Dinoz hat sich geändert, er kann jetzt über seine vorherigen Grenzen hinausgehen). Wie wird es sich entwickeln?",
+					"niveau": "Ich sehe schon, mit deiner jetzigen Stufe kommst du nicht weit. Und wenn ich darauf warte, dass du hier für Ordnung sorgst, ziehen noch viele Monde ins Land …\n\nAlso gut. Ich kann die Stufengrenze deines Dinoz aufheben. Überleg es dir vorher gut, denn diese Entscheidung lässt sich nicht rückgängig machen!\n\nSobald ich die Grenze durchbrochen habe, kann dein Dinoz bis auf Stufe 60 aufsteigen!",
+					"yes": "So sei es!\n\n_(Sofia springt auf, bündelt ihre Energie und schleudert sie mit voller Wucht auf deinen Dinoz!)_ _(Dein Dinoz windet sich vor Schmerz. Sein Körper verändert sich. Eine neue Kraft erwacht in ihm, die er für die kommenden Prüfungen gut gebrauchen kann.)_\n\nDas war’s. Dein Dinoz kann jetzt höhere Stufen erreichen. Die Grenze wurde vor langer Zeit eingeführt, damit Dinoland nicht von übermächtigen Dinoz überrannt wird.\n\n_(Dein Dinoz hat sich verändert. Er kann jetzt noch stärker werden. Wie wird er sich wohl entwickeln?)_",
+					"ether": "Dann stirbt dein Dinoz, ganz bestimmt … Setzt du ihn dem Äther aber nur für kurze Zeit aus, kann er neue Fähigkeiten erlernen, die ihn viel stärker machen!\n\nDoch Vorsicht! Danach hast du keinen Zugriff mehr auf den alten Fähigkeitenbaum. Was dein Dinoz dort noch nicht gelernt hat, kann er später nicht mehr nachholen. Überleg dir also gut, ob er schon alle Fähigkeiten hat, die du dir für ihn wünschst, bevor du ihn dem Äther aussetzt.",
+					"newskill": "So sei es!\n\n_(Sofia lässt einen Bottich voller Äther bringen und taucht deinen Dinoz mit einem Ruck hinein!)_ _(Als er wieder auftaucht, funkeln seine Augen wild. Die grobe Behandlung hat ihm offenbar gar nicht gefallen …)_\n\nGeschafft. Dein Dinoz wird bald verstehen, wozu dieses Ritual gut war.\n\n_(Du trittst näher und siehst deinen Dinoz erstaunt an. Seine Pupillen sind grüner als zuvor. Was ist da in ihm vorgegangen?)_",
 					"no": "Ok, wenn du deine meinung änderst, komm zurück und sieh mich.\n\nDu kannst jeden deiner anderen Level 50 Dinoz mitbringen, um mich zu sehen, und wir werden ihnen auch helfen.",
 					"no2": "Ok, wenn du deine meinung änderst, komm zurück und sieh mich.\n\nDu kannst jeden deiner anderen Level 50 Dinoz mitbringen, um mich zu sehen, und wir werden ihnen auch helfen."
 				},
@@ -9435,7 +9435,7 @@
 			"shaman": {
 				"dialog": {
 					"potion": "Oh mein Lieber... sei ruhig, Freund, das Meer brennt nicht...\n\nWir sehen den König heutzutage nicht sehr oft, genießt er sich in seinem Schloss?\n\nKlingt, als wäre es heutzutage ein ziemlicher ort, um zu sein, was mit all dem mana, das ihr produziert.",
-					"trankil": "Ist es immer noch dieses glühende Flechtenmaterial, das um das Schloss herum sprießt?\n\nPersönlich finde ich es nicht so überraschend ... Mana ist nicht genau wie eine schlechte Lösung, aber wie die meisten guten Ausrüstung, wenn Sie es missbrauchen, vermasselt es Ihr gesamtes Ökosystem Mann ...\n\nIch weiß nicht wirklich, womit der König spielt, aber weißt du was, er muss wissen, was er tut, es gibt viele Boffins da drüben ...",
+					"trankil": "Geht es schon wieder um die leuchtenden Flechten, die überall rund ums Schloss sprießen?\n\nAlso, mich wundert das kein bisschen … Gegen Mana ist ja erst mal nichts einzuwenden. Aber wenn du es damit übertreibst, bringst du das ganze Ökosystem durcheinander, Mann!\n\nKeine Ahnung, was der König da treibt. Na ja, er wird schon wissen, was er tut. Da drüben laufen schließlich genug schlaue Köpfe herum …",
 					"alors": "Nun, schauen Sie. Der Trank ist nicht so schwer zuzubereiten, aber er braucht ein gutes Shakeup, wenn Sie wissen, was ich meine.\n\n...\n\nNein, du weißt nicht, was ich meine, oder?\n\nOk, der ehrwürdige ist anscheinend die katze, die du sehen musst, also gebe ich dir den trank und du kannst mit ihm diskutieren.\n\nWenn du ihn schon einmal besiegt hast, sollte es kein Problem für dich sein.",
 					"remede": "Sie erhalten einen Trank, der eine blaue Flamme enthält, er muss wirklich gut geschüttelt werden, denken Sie daran!"
 				},
@@ -9844,84 +9844,84 @@
 		"fmedal": {
 			"pistache": {
 				"dialog": {
-					"begin": "Ich bin Erzdorogon!\n\nAlso gut, was mache ich nun........\n\nDieses Projekt mit dem Schokoladen-Schwimmbad... Wie ist da eigentlich der Stand?",
-					"bored": "Wir sind immer noch ziemlich gelangweilt, Menthos langweilt mich zu Tränen mit meinen Hausaufgaben blablabla blablabLA ...\n\nPff, ich bin jung, gerade erst vierundfünfzig geworden. Ich brauche Abenteuer, Freiheit, Exotik!",
-					"caush": "Es ist wahr, dass Sie viel gereist sind, seit wir uns das letzte Mal getroffen haben, aber Sie müssen wissen, dass ich von der Spitze der himmlischen Insel aus so ziemlich alles sehen kann, was in Dinoland vor sich geht.\n\nIch konnte sehen, dass du viel Spaß ohne mich hattest! Ich ärgere mich nicht, es ist meine Schuld, ich stecke hier auf meinem Thron fest ... Schnuppern ...",
-					"dos": "Ich habe Ihnen das nicht gesagt, aber dieser Thron ist grauenhaft, das Mindeste, was sie hätten tun können, wäre, etwas Moos aus dem Gruhmel-Wald hinzuzufügen.\n\nDenkst du, du könntest etwas finden, um mich von diesen testzeiten abzubringen?.",
-					"biblio": "Perfekt. Ich lade Sie mit der Mission, mir sofort ein Abenteuer zu finden und so schnell wie möglich zurückzukehren ...\n\nBevor ich an Langeweile sterbe!",
-					"wtf": "Bitte, ich bitte Sie, gehen Sie in die Dinoville Bibliothek!"
+					"begin": "Jetzt bin ich Erzdorogon!\nUnd … was mache ich jetzt?\n\nWas ist eigentlich aus den Plänen für das Schokoladenschwimmbad geworden?",
+					"bored": "Mir ist langweilig. Und Menthos lässt mich einfach nicht in Ruhe …\n\nPff, ich bin doch noch jung! Gerade mal vierundvierzig! Ich brauche Abenteuer, Aufregung, Freiheit!",
+					"caush": "Ich weiß, dass du in letzter Zeit viel unterwegs warst. Von hier oben auf der Himmelsinsel aus kann ich alles sehen, was in Dinoland passiert.\n\nDu hast dich ja prächtig amüsiert, ganz ohne mich! Und ich … ich komme nicht einmal von diesem Thron herunter. Schnief …",
+					"dos": "Auf diesem Thron tut mir langsam der Rücken weh. Man hat mir ein Kissen aus dem Latex des Grumhel-Dschungels empfohlen, aber ich konnte noch keins auftreiben.\n\nWeißt du vielleicht etwas, das mich von den Schmerzen ablenkt?",
+					"biblio": "Perfekt! Hier ist dein Auftrag. Such mir sofort ein Abenteuer und komm so schnell wie möglich zurück …\n\n… bevor ich vor Langeweile sterbe!",
+					"wtf": "Bitte, ich flehe dich an! Geh in die Bibliothek von Dinoville!"
 				},
 				"choice": {
-					"bored": "Wie geht es unserem neuen Archdorogon?",
-					"caush": "Ich kann Ihnen von Caushemesh erzählen ...",
-					"dos": "Rückenprobleme? Warum danke, ich würde einige lieben!",
-					"biblio": "Es muss einige interessante Geschichten aus der Geschichte in der Bibliothek Dinoville geben.",
-					"wtf": "Ja, den ganzen Tag sitzen muss ein harter Gig sein!"
+					"bored": "Wie geht es unserem neuen Erzdorogon?",
+					"caush": "Ich könnte dir von Caushemesh erzählen …",
+					"dos": "Ach, der liebe Rücken!",
+					"biblio": "In der Bibliothek von Dinoville gibt es bestimmt spannende Geschichten.",
+					"wtf": "Den ganzen Tag auf dem Thron zu sitzen, muss ja furchtbar anstrengend sein!"
 				}
 			},
 			"profBook": {
 				"dialog": {
-					"legend": "Es ist nicht so, dass es an Geschichtsbüchern in der Universität mangelt, überhaupt nicht, aber Sie und Ihre Dinoz-Meisterkollegen haben die Länge und Breite des bekannten Universums durchsucht ...\n\nIch würde Ihnen auch nicht raten, weiter zu gehen, die Kälte wird Sie an Ort und Stelle einfrieren.",
-					"book": "Je peux te proposer la légende du poisson carré, elle est pas decongelé celle là !\n\n...\n\nAttend ne part pas ! J'en ai encore plein.\nRegarde, j'ai même les pérégrinations d'un vieux dorogon !",
-					"old": "Et bien accroche toi, celui là serait de la génération du premier Archidorogon !\n\nC'est tout ce que j'ai pu traduire, il faudrait demander à un expert dans le language des dorogons pour connaître la suite.",
-					"doro": "Bon, tu peux emprunter ce livre, mais si tu pouvais le rendre avec sa traduction, je te serais reconnaissant, et ça me permettrait de justifier son abscence au grand conseil de dinoville.\n\nCeux là quand ils s'y mettent, impossible d'obtenir quoi que ce soit d'eux... Ils arriveraient même à faire perdre patience à un dorogon.\n\nNächster Schritt: bring das Buch zum Weisen Menthos, in den Palast des Erzdorogons."
+					"legend": "Wissenschaftliche Bücher haben wir hier in Hülle und Fülle. Aber Märchen und Legenden … Hm, davon habe ich leider keins mehr.\n\nDas Buch gibt es aber, mein Junge. Vielleicht findest du es anderswo. Für so etwas hast du doch ein Händchen!",
+					"book": "Du hast einen scharfen Blick, Dinoz-Meister. Mal sehen … Ich könnte dir „Ein roter Hai hat mich gefressen“ anbieten. Eine Sammlung unvollendeter Geschichten. Ihre Verfasser wurden alle gefressen. Vielleicht doch etwas zu dramatisch …\n\n…\n\nWarte, geh noch nicht! Ich habe noch ein anderes Buch.\nHier, „Die Wanderungen eines alten Dorogons“.",
+					"old": "Dann halt dich fest! Dieses Exemplar stammt aus der allerersten Generation. Eine echte Seltenheit!\n\nDas Wenige, was ich übersetzen konnte, deutet auf ein außergewöhnliches Ereignis hin. Um mehr zu erfahren, müssten wir jemanden fragen, der die Sprache der Dorogons beherrscht.",
+					"doro": "Na gut, du kannst dir das Buch ausleihen. Wenn du es mir zusammen mit einer Übersetzung zurückbringen könntest, wäre ich dir sehr dankbar. Dann könnte ich dem Rat von Dinoville wenigstens erklären, warum es so lange gefehlt hat.\n\nDie Ratsmitglieder sind ziemlich misstrauisch. Da geht man Ärger besser aus dem Weg.\n\nNächster Schritt: Bring das Buch dem Weisen Menthos im Palast des Erzdorogons."
 				},
 				"choice": {
-					"legend": "Je cherche un livre sur les contres et légendes de dinoland !",
+					"legend": "Ich suche ein Buch mit Geschichten und Legenden aus Dinoland!",
 					"book": "Nicht einmal eine kleine Legende oder so etwas?",
 					"old": "Dorogons sind alle alt!",
-					"doro": "Ich kenne nur die Person dafür!"
+					"doro": "Ich weiß genau, wen ich fragen muss!"
 				}
 			},
 			"menthosPalace": {
 				"dialog": {
-					"biblio": "I have nothing here to help you with, but if you meet me at the Observatory, I will definitely be able to help.\n\nNächster Schritt: suche den Weisen Menthos im Observatorium."
+					"biblio": "Hier fehlen mir die nötigen Hilfsmittel. Komm doch zu mir ins Labor, dann versuche ich es.\n\nNächster Schritt: Suche den Weisen Menthos im Observatorium auf."
 				},
 				"choice": {
-					"biblio": "Ich brauche dich, um mich zu lehren!"
+					"biblio": "Ich brauche deine Hilfe und dein Wissen!"
 				}
 			},
 			"menthosBook": {
 				"dialog": {
-					"ques5": "Zeig mir dieses Buch...\n\nWow, ich habe dich endlich wieder gefunden!\n\nMandragore lieh sich dieses Buch vor etwa fünfzig Jahren, aber er gab es nie zurück!",
-					"alors": "C'est la deuxième partie des tribulations du premier sage dorogon, l'honorable Rhubarbapapa.\n\nOn dit qu'il aurait parcouru le monde durant toute sa vie, qu'il aurait répertorié toutes les formes de vie primitives de cette époque !",
-					"ermite": "Denkst du nicht?\n\nEr hat es geschafft, eine phänomenale Menge an Informationen während seines langen Lebens zu erwerben, es versteht sich von selbst, dass ich gerne in seine Fußstapfen treten würde.\n\nWenn er nur noch da wäre. Er könnte sein Wissen an uns weitergeben.",
-					"livre": "Let's see...\n\nThe first one talked about his travels and the first part of his life, the second could talk abou the later stages of his existence.\n\nIf you leave me a few hours, I should be able to decipher the rest of the book and find out what became of him.\n\nNächster Schritt: komm in 1 Stunde zum Observatorium zurück."
+					"ques5": "Zeig mir mal das Buch …\n\nDa bist du ja endlich wieder!\n\nMandragore hat sich dieses Buch vor ungefähr fünfzig Jahren ausgeliehen und nie zurückgegeben!",
+					"alors": "Das ist der zweite Band der Erinnerungen des ersten weisen Dorogons, des ehrwürdigen Rhubarbapapa.\n\nMan erzählt sich, dass er sein ganzes Leben lang durch die Welt gereist ist, um alle ursprünglichen Lebensformen zu erfassen.",
+					"ermite": "Beeindruckend, nicht wahr?\n\nEr hat unglaublich viel Wissen zusammengetragen. Wie du siehst, trete ich in seine Fußstapfen.\n\nStell dir nur vor, was wir alles von ihm lernen könnten, wenn er hier wäre!",
+					"livre": "Lass mal sehen …\n\nIm ersten Band ging es um seine Jugend und seine Reisen. Der zweite handelt von seinen erstaunlichen Entdeckungen.\n\nLass mir das Buch eine Weile hier. Vielleicht kann ich den Text entziffern und herausfinden, was aus ihm geworden ist.\n\nNächster Schritt: Kehre in 1 Stunde zum Observatorium zurück."
 				},
 				"choice": {
-					"ques5": "Dieses Buch ist im alten Dorogon geschrieben!",
+					"ques5": "Dieses Buch ist auf Altdorogonisch geschrieben!",
 					"alors": "Worum geht es in dem Buch?",
 					"ermite": "Es ist unglaublich!",
-					"livre": "Was sagt das zweite Buch?"
+					"livre": "Und was steht in dem Buch?"
 				}
 			},
 			"menthosTranslated": {
 				"dialog": {
-					"missing": "Je viens de finir de traduire une partie du livre, je me suis arraché les cornes pour avoir quelque chose le plus complet possible.\n\nJ'ai appris qu'il serait l'un de ceux qui aurait limité la croissance des dinoz pour éviter une surpopulation de cette faune trop dangeureuse pour la race naissante des hommes.\n\nIntéressant n'est ce pas ?",
+					"missing": "Ich habe gerade einen Teil des Buches übersetzt. Du wirst nicht glauben, was ich dabei herausgefunden habe!\n\nEr gehörte zu denen, die der Entwicklung der Dinoz Grenzen gesetzt haben. Sie fürchteten, dass zu viele mächtige wilde Kreaturen das Gleichgewicht der Natur gefährden würden.\n\nHöchst interessant.",
 					"omg": "Der letzte Teil ist besonders interessant. Er hat herausgefunden, wie man Erinnerungen in einem Stein speichert, der den Geist eines Menschen aufnehmen kann, dessen Energie mit der Erde im Einklang ist.\n\nStell dir vor, wir könnten herausfinden, wo er seinen Geist aufbewahrt hat!\n\nSeit meinem ersten Lebensjahrhundert war ich nicht mehr so aufgeregt!",
-					"roche": "Hélas, le dernier chapitre parle juste d'un portail menant vers un temple secret. Sans doute, l'endroit où il repose maintenant.\n\nIl manque la toute dernière page, quelqu'un la visiblement déchirée.\n\nNous étions si près du but...\n\nJe te donne la traduction en attendant, tu pourras la donner à l'université de Dinoville."
+					"roche": "Leider ist im letzten Kapitel nur von einem Portal die Rede, das zu einem geheimen Tempel führt. Vielleicht ist er dort. Aber der Tempel ist auf keiner Karte verzeichnet.\n\nEine Seite fehlt. Jemand muss sie herausgerissen haben, um das Geheimnis zu bewahren.\n\nWir waren so nah dran …\n\nHier, nimm erst einmal die Übersetzung mit. Dann kannst du sie zur Universität von Dinoville bringen."
 				},
 				"choice": {
-					"missing": "Haben Sie schon von Rhubabao'riley gehört?",
-					"omg": "Begrenzt die Dinoz-Power ... schau!",
-					"roche": "Es gibt keinen Hinweis darauf, wo es sein könnte?"
+					"missing": "Hast du schon vom Weisen Rhubarbapapa gehört?",
+					"omg": "Die Entwicklung der Dinoz einschränken … Er muss sehr mächtig sein!",
+					"roche": "Gibt es denn keinen Hinweis darauf, wo er sein könnte?"
 				}
 			},
 			"profPage": {
 				"dialog": {
-					"page": "Ich sehe, dass der weise Dorogon seine Hände am Original behalten wollte, was verständlich ist.",
-					"part": "Sie können die letzte Person fragen, die es geliehen hat ...\n\nMal sehen... es sieht so aus, als wäre es kein anderer als Bao Bob.",
-					"bao": "It's time to find out more about this elusive missing page.\n\nNächster Schritt: sprich mit Herrn Bao Bob, in seinem Haus."
+					"page": "Jetzt verstehe ich, warum der weise Dorogon das Original behalten wollte.",
+					"part": "Frag doch denjenigen, der es zuletzt ausgeliehen hat.\n\nMal sehen … Das war niemand Geringeres als Bao Bob!",
+					"bao": "Zeit, herauszufinden, was aus der fehlenden Seite geworden ist.\n\nNächster Schritt: Sprich mit Herrn Bao Bob in seinem Haus."
 				},
 				"choice": {
 					"page": "Hier ist die Übersetzung des Buches.",
 					"part": "Es fehlt eine Seite!",
-					"bao": "Baobob, Mandragore, dieses Buch birgt Geheimnisse, die es noch zu entdecken gilt!"
+					"bao": "Bao Bob, Mandragore … Dieses Buch birgt so manches Geheimnis!"
 				}
 			},
 			"mandraDenies": {
 				"dialog": {
-					"missing": "....\n\n...........\n\nIch weiß nicht, wovon du sprichst.\n\nGeh weg, sei weg mit dir!"
+					"missing": "…\n\n…\n\nIch weiß nicht, wovon du redest.\n\nGeh weg! Los, verschwinde!"
 				},
 				"choice": {
 					"missing": "Ich suche die fehlende Seite."
@@ -9930,83 +9930,83 @@
 			"bobPage": {
 				"dialog": {
 					"envol": "....\n\n...........\n\nHaha, suchen wir nicht alle nach etwas in diesem Leben?",
-					"tous": "Hast du das Buch an Menthos den Weisen zurückgegeben?\nDu bist verrückt, vertrau mir, Mandragore wird wütend sein!",
+					"tous": "Du hast Menthos dem Weisen das Buch zurückgegeben? Bist du verrückt? Mandragore wird vor Wut kochen!",
 					"why": "Er hat die Seite verloren...",
-					"hasard": "Ich nehme an, Sie suchen nach der Seite, damit Sie die Lage des himmlischen Tempels entdecken können.\n\nSie sollten wissen, dass vor zwanzig Jahren, kurz bevor ich ein Wächter wurde, auch ich versuchte, das Geheimnis des Buches aufzudecken.\n\nIch konnte es nicht lesen, aber mein Meister gab mir einen kurzen Lebenslauf der Geschichte, es stellt sich heraus, dass er während seiner Lehre von einem alten Archidorogon von dem Buch gehört hat.",
-					"isee": "Toi qui peut encore parcourir le monde, tu peux surement retrouver la trace de cette page, ou du moins des informations menant au portail sacré.",
-					"hopenot": "You must gather as much information as possible if you want to know what was written on the missing page. Good luck!\n\nNächster Schritt: geh zurück zu Mandragore, in seine Villa."
+					"hasard": "Ich nehme an, du suchst die fehlende Seite, um herauszufinden, wo der Himmelstempel liegt.\n\nVor zwanzig Jahren, kurz bevor ich Wächter wurde, habe ich selbst versucht, das Geheimnis dieses Buches zu lüften.\n\nLesen konnte ich es zwar nicht, aber mein Meister hat mir die Geschichte in groben Zügen erzählt. Während seiner Lehrzeit hatte ihm ein alter Erzdorogon von dem Buch berichtet.",
+					"isee": "Du bist dafür bekannt, selbst die kniffligsten Rätsel zu lösen. Bestimmt kannst du etwas über dieses heilige Portal herausfinden.",
+					"hopenot": "Viel Glück!\n\nNächster Schritt: Besuche Mandragore wieder in seiner Villa."
 				},
 				"choice": {
 					"envol": "Ich suche die fehlende Seite.",
-					"tous": "Hören Sie auf, die Frage abzulenken, Menthos der Weise braucht es!",
+					"tous": "Weich mir nicht aus! Menthos der Weise braucht die Seite!",
 					"why": "Was hat das mit Mandragore zu tun?",
 					"hasard": "Zufällig...",
-					"isee": "Also bin ich auch festgefahren?",
+					"isee": "Dann komme ich also auch nicht weiter?",
 					"hopenot": "Ich werde das Portal finden!"
 				}
 			},
 			"mandraCocktail": {
 				"dialog": {
 					"missing": "....\n\n...........\n\nIch weiß nicht, wovon du sprichst...",
-					"rep1": "Ich muss meine Einkaufsliste auf der Rückseite geschrieben haben ...\n\nIch benutze dafür seit fünfzig Jahren Papier...",
-					"rep2": "HA, HA, HA! Du bist urkomisch, Dinoz-Meister!\n\nSchließen Sie die Augen...\n\nVielleicht wissen Sie das nicht, aber er ist seit mehreren Dutzend Jahren blind!",
-					"next2": "Sie unterschätzen den jungen Dorogons Dinoz Meister!\n\nIn seinem Alter werden die Augen nutzlos, er kann den Inhalt eines Textes spüren und ihn direkt in eine andere Sprache transkribieren.\n\nEr hat den Status von Wise Dorogon nicht usurpiert!",
-					"rep3": "Viele schöne Dinge, wenn Sie wissen müssen, 1 oz pulverisierter Ingwer, 1/4 Tequila und 3/4 gewürzter Rum, mit ein wenig Chili-Pfeffer für Flair!\n\nIch erinnere mich, dass ich Bao einen schmecken ließ... hahaha, Bao...\nEr hätte vorsichtiger mit seinem Teppich sein sollen!",
-					"next3": "Möchten Sie es ausprobieren?\n\nPassen Sie jedoch auf, es ist nicht für Amateure, einige Leute, die es versuchen, landen in der Klinik von Dinoland!\n\nIch bin nicht verantwortlich für das Ergebnis, Sie tun dies auf eigene Gefahr.",
-					"nouch": "HAHAHA, dachte ich so...\n\nDu bist die Bluse eines großen Mädchens, wie Bao...huhu.",
-					"ouch": "Ich sehe, du bist entweder mutig oder selbstmörderisch ,.\n\nBist du sicher, dass du weißt, was du tust?",
-					"sur": "Vous buvez cul sec (c'est le mieux à faire dans ces cas là) la large rasade que Mandragore vous a servi.\nSoudain, tout devient noir, vous tombez dans les vapes.\n\nNächster Schritt: geh zurück zur Villa von Mandragore.",
-					"rep4": "Das ist verrückt teuer, vielleicht, wenn du die Geldstrafe anstelle von mir bezahlt hast, würde ich dir eher sagen, woran ich mich erinnere ...",
-					"next4": "HA, HA, HA!\n\nAlso junger Dinoz-Meister, bist du in deinem eigenen Spiel geschlagen worden?\n\nSie wissen so gut wie ich, dass Dorogons nicht an Gold interessiert sind, also ist es unmöglich, dass ich ihnen Geld schulde."
+					"rep1": "Was weiß ich? Vielleicht habe ich meinen Einkaufszettel auf die Rückseite geschrieben …\n\nIch kritzle seit Jahren auf jeden Fetzen Papier, der mir in die Finger kommt. Was glaubst du denn?",
+					"rep2": "HAHAHA! Du bist mir ja ein Spaßvogel, Dinoz-Meister!\n\nEin Auge zudrücken …\n\nWeißt du denn nicht, dass er schon seit Jahrzehnten blind ist?",
+					"next2": "Du unterschätzt die Dorogons, junger Meister!\n\nIn seinem Alter braucht er keine Augen mehr. Er kann den Sinn eines Textes erfassen und ihn gleich in die Umgangssprache übertragen.\n\nEr ist schließlich nicht umsonst ein weiser Dorogon!",
+					"rep3": "Da kommt einiges rein, wenn du es genau wissen willst: 1 Prise gemahlener Ingwer, 1/4 Tequila und 3/4 gereifter Rum. Und eine Chilischote zur Zierde!\n\nIch weiß noch, wie ich Bao davon probieren ließ … Hahaha, der gute Bao …\nDu hättest hinterher den Teppich sehen sollen!",
+					"next3": "Möchtest du probieren?\n\nAber Vorsicht, das ist nichts für schwache Nerven! So mancher ist danach in der Klinik von Dinoland gelandet.\n\nIch übernehme keine Verantwortung für die Folgen.",
+					"nouch": "HAHAHA, ich hab’s gewusst …\n\nDu verträgst genauso wenig wie Bao … Hihi!",
+					"ouch": "Du bist entweder sehr mutig oder lebensmüde …\n\nWeißt du wirklich, was du da tust?",
+					"sur": "Du kippst den Cocktail, den Mandragore dir serviert hat, in einem Zug hinunter.\nPlötzlich wird dir schwarz vor Augen und du verlierst das Bewusstsein.\n\nNächster Schritt: Kehre zu Mandragores Villa zurück.",
+					"rep4": "Ganz schön teuer! Wenn du die Strafe für mich bezahlst, fällt mir vielleicht wieder ein, was mit der Seite passiert ist …",
+					"next4": "HAHAHA!\n\nArmer Dinoz-Meister! Bist du auf deinen eigenen Trick hereingefallen?\n\nKeine Sorge, Dorogons interessieren sich nicht für Gold. Wie sollte ich ihnen da Geld schulden?"
 				},
 				"choice": {
-					"missing": "Ich gab das Buch dem Weisen zurück...",
-					"rep1": "Es fehlt eine Seite, was hast du damit gemacht?",
-					"rep2": "Der Weise hat versprochen, ein Auge zuzudrücken, wenn Sie ihm sagen, was Sie damit gemacht haben.",
+					"missing": "Ich habe dem Weisen das Buch zurückgegeben …",
+					"rep1": "Eine Seite fehlt. Was hast du damit gemacht?",
+					"rep2": "Der Weise will ein Auge zudrücken, wenn du ihm sagst, was du mit der Seite gemacht hast.",
 					"rep3": "Was ist in deinem Cocktail?",
-					"rep4": "Die verspäteten Rückgabegebühren am Observatorium sind auf 1 Million Goldstücke gestiegen.",
-					"next2": "Unmöglich, wie liest und übersetzt er dann Bücher?",
-					"next3": "Es ist ein bisschen wie Wake the Dead, wenn ich ehrlich bin ...",
+					"rep4": "Das Observatorium verlangt eine Million Goldmünzen Strafe für das beschädigte Buch.",
+					"next2": "Unmöglich! Wie kann er dann Bücher lesen und übersetzen?",
+					"next3": "Damit könnte man ja Tote aufwecken …",
 					"ouch": "Warum nicht!",
 					"nouch": "Nein danke...",
 					"sur": "Ich weiß, was ich tue!",
-					"pasur": "Erm... Endlich...",
-					"next4": "Hmmm... nun ja... Eine Million Goldmünzen..."
+					"pasur": "Äh … Wenn ich es mir recht überlege …",
+					"next4": "Hm … Also gut … Eine Million Goldmünzen …"
 				}
 			},
 			"nurse": {
 				"dialog": {
-					"cuite": "Je vous ai trouvé ce matin dans le caniveau près de la clinique, c'est un de vos dinoz qui vous a trainé là.\n\nJ'ai du vous mettre sous surveillance quelque temps, vous étiez un peu pâle, c'est passé après deux petits lavements d'estomac...",
+					"cuite": "Ich habe dich heute Morgen am Bach bei der Klinik gefunden. Einer deiner Dinoz hatte dich dorthin geschleppt.\n\nDu bist ja ganz blass! Ich behalte dich eine Weile zur Beobachtung hier. Eine Magenspülung könnte helfen …",
 					"back": "Vielleicht solltest du beim nächsten Mal vorsichtiger sein.",
-					"go": "Es ist Zeit, Mandragore zu sehen!\nEr wird nicht so leicht davonkommen!"
+					"go": "Zeit, Mandragore einen Besuch abzustatten! So leicht kommt er mir nicht davon!"
 				},
 				"choice": {
 					"cuite": "Wo bin ich?",
-					"back": "Ha ok, danke dann.",
+					"back": "Ach so, na dann danke.",
 					"go": "Es war für einen guten Zweck... Zumindest hoffe ich es."
 				}
 			},
 			"mandraKey": {
 				"dialog": {
-					"dur": "Ich sehe also...\n\nNun, dann scheint es, dass du aus stärkerem zeug gemacht bist, vielleicht hast du das zeug, um ihn zu treffen.",
-					"medal": "OK, hier ist, was ich erinnere mich...\n\nNicht weit von hier gibt es einen Ort, einen Ort, an dem ein Portal geöffnet werden kann.\n\nIch habe es einmal geschafft, dieses Portal zu öffnen, ich wurde nicht weit von Nimbao auf eine kleine schwimmende Insel teleportiert.\n\nWenn du es dort schaffst, wirst du den himmlischen Tempel finden, das ist alles, was ich dir zu sagen habe.",
-					"info": "Leider kann ich Ihnen nicht helfen, die genaue Lage des Portals variiert je nach Nähe von Nimbao.\n\nDamals war es genau in der Mitte des Kraters bei Big All Hot, ich werde Ihnen nicht einmal den Albtraum erzählen, den ich dort hatte.\n\nSie müssen den neuen Standort selbst finden ... und Sie brauchen natürlich auch den Schlüssel!",
-					"courage": "Evidemment, pour empêcher le commun des mortels de troubler l'esprit qui habite les lieux.\n\nLe problème, c'est que cette clé, le médaillon à trois yeux, a été fragmenté en 7 parties. Suite à mon retour du temple, je l'admet.",
-					"arf": "Ces parties de médaillon ont été dissiminés dans tout dinoland, il faut creuser à la pelle un peu partout et avec un peu de chance tu trouveras ces fragments.\n\nUne fois que tu auras reconstitué ce médaillon, je te conseille de l'amener aux forges du Grand Tout Chaud. Tu n'auras plus qu'à tester le médaillon pour ouvrir le portail.\n\nBien, maintenant que tout est dit, tu peux me laisser tranquille, j'ai des choses à faire moi.\n\n...\n\nPoupougne, t'étais parti où, et elles sont où mes économies ?",
-					"tapluska": "it's time to hunt these fragments down. Mandragore was crystal clear, he doesn't want to be disturbed again, I'll need to roll up my sleeves and search on my own.\n\nNächster Schritt: sammle die 7 Fragmente, indem du mit einer Schaufel gräbst. Frag den Weisen Menthos, Herrn Bao Bob, Sofia, den Korallenbergmann, den König von Dinoville und Gulom, wo du suchen sollst. Das Grab des Erzdorogons liegt bei: Porte de Sylvenoire. Das siebte Fragment glänzt bei: Chutes du Nirvana."
+					"dur": "So ist das also …\n\nDu bist offenbar aus härterem Holz geschnitzt, als ich dachte. Vielleicht bist du doch bereit, ihm zu begegnen.",
+					"medal": "Hör gut zu …\n\nGanz in der Nähe gibt es ein Portal.\n\nWenn du es öffnest, bringt es dich auf eine kleine schwebende Insel weit weg von Nimbao.\n\nDort findest du den Himmelstempel. Mehr verrate ich dir nicht.",
+					"info": "Genau kann ich dir das nicht sagen. Die Lage des Portals ändert sich mit der Entfernung zu Nimbao.\n\nDamals lag es mitten im Krater des Großen All-Hot. Frag lieber nicht, wie schwer es war, da hinzukommen!\n\nDu musst selbst herausfinden, wo es jetzt ist. Und natürlich brauchst du einen Schlüssel!",
+					"courage": "Natürlich. Schließlich soll nicht jeder neugierige Tollpatsch – du weißt schon, wen ich meine – die Ruhe des Geistes stören, der dort wohnt.\n\nDas Problem ist nur, dass der Schlüssel, das Medaillon mit den 3 Augen, in 7 Stücke zerbrochen ist. Das ist, wie ich zugeben muss, bei meinem letzten Gang durch das Portal passiert.",
+					"arf": "Die Bruchstücke des Medaillons sind über ganz Dinoland verstreut. Wenn du lange genug gräbst, findest du sie vielleicht.\n\nSobald du alle beisammen hast, bringst du sie am besten zu den Schmieden des Großen All-Hot. Danach musst du den Schlüssel nur noch ausprobieren.\n\nSo, jetzt weißt du alles. Und nun lass mich bitte in Ruhe. Ich habe zu tun.",
+					"tapluska": "Zeit, die Bruchstücke zu suchen. Mandragore hat unmissverständlich klargemacht, dass er nicht mehr gestört werden will. Da hilft nur eins: die Ärmel hochkrempeln und losziehen!\n\nNächster Schritt: Grabe mit einer Schaufel alle 7 Bruchstücke aus. Frag den Weisen Menthos, Herrn Bao Bob, Sofia, den Korallenbergmann, den König von Dinoville und Gulom nach Hinweisen. Das Grab des Erzdorogons liegt am Tor von Blacksylva. Das siebte Bruchstück funkelt bei den Nirwanafällen."
 				},
 				"choice": {
 					"dur": "Ich habe überlebt!",
-					"medal": "Kennen Sie ihn?",
+					"medal": "Kennst du ihn?",
 					"info": "Und das Portal?",
 					"courage": "Gibt es einen Schlüssel?",
-					"arf": "Zertrümmert in 7 Stücke?",
-					"tapluska": "OK, vielleicht gehe ich dann"
+					"arf": "In sieben Stücke zerschlagen?",
+					"tapluska": "Gut, dann mache ich mich wohl auf den Weg."
 				}
 			},
 			"mandraReminder": {
 				"dialog": {
-					"dur": "Sobald Sie das Medaillon wieder aufgebaut haben, empfehle ich Ihnen, es zu den Schmieden im großen All Hot zu bringen. Dann müssen Sie nur noch das Medaillon testen, um zu sehen, ob es das Portal tatsächlich öffnet."
+					"dur": "Wenn du alle Bruchstücke hast, bring sie zu den Schmieden des Großen All-Hot. Dort kann man sie wieder zusammensetzen. Versuch dann, das Portal mit dem Medaillon zu öffnen."
 				},
 				"choice": {
 					"dur": "Was mache ich mit den Fragmenten?"
@@ -10014,57 +10014,57 @@
 			},
 			"menthosHint": {
 				"dialog": {
-					"fragment": "Sie haben also von der fehlenden letzten Seite gehört ...\n\nEin Portal zum himmlischen Tempel, das mit einem Schlüssel in Form eines Medaillons erreicht wird.\n\nInteressant...",
-					"ou": "Leider würde ich es überhaupt nicht wissen...\n\nIm Allgemeinen gehe ich in Fällen wie diesen oft zum Grab der Vorfahren von Archdorogon.\n\nViel Glück bei deiner Suche, ich hoffe, du findest, was du brauchst.",
-					"goforit": "Hoffen wir, dass der Rat hilft, und jetzt müssen wir die 7 Medaillonfragmente finden."
+					"fragment": "Du hast also von der fehlenden letzten Seite gehört …\n\nEin Portal zum Himmelstempel, das sich mit einem Medaillon als Schlüssel öffnen lässt …\n\nInteressant …",
+					"ou": "Nein, ich habe leider keine Ahnung …\n\nWenn ich nicht weiterweiß, gehe ich zum Grab des Erzdorogons und meditiere dort.\n\nViel Glück bei deiner Suche! Mach’s gut.",
+					"goforit": "Hoffentlich hilft mir dieser Rat weiter. Jetzt muss ich die sieben Bruchstücke des Medaillons finden."
 				},
 				"choice": {
-					"fragment": "Sprechen Sie mit ihm über das Medaillon.",
-					"ou": "Du würdest nicht wissen, wohin ich gehen würde, um nach so etwas zu graben, oder?",
+					"fragment": "Ihn auf das Medaillon ansprechen",
+					"ou": "Weißt du zufällig, wo ich danach graben könnte?",
 					"goforit": "Vielen Dank für alles."
 				}
 			},
 			"bobHint": {
 				"dialog": {
-					"picole": "Nun, es sieht so aus, als ob Sie die Cocktail-Challenge annehmen durften?\n\nHa ha ha, ich erinnere mich gut daran!\n\nSie suchen also nach dem Portalschlüssel...\n\nIch schein mich zu erinnern, einen damals gefunden zu haben, aber ich kann mich nicht erinnern, wo ich ihn hingestellt habe.\n\nDu wirst ohne meine Hilfe bei diesem auskommen müssen.",
-					"creuse": "Hoffen wir, dass der Rat hilft, und jetzt müssen wir die 7 Medaillonfragmente finden."
+					"picole": "Ach, du hast den Cocktail also auch probiert?\n\nHahaha, das weckt Erinnerungen!\n\nUnd jetzt suchst du den Schlüssel zum Portal …\n\nIch glaube, vor langer Zeit hatte ich mal ein Stück davon. Leider ist es mir wieder abhandengekommen.\n\nIch fürchte, da kann ich dir nicht weiterhelfen.",
+					"creuse": "Hoffentlich hilft mir dieser Rat weiter. Jetzt muss ich die sieben Bruchstücke des Medaillons finden."
 				},
 				"choice": {
-					"picole": "Sprechen Sie mit ihm über das Medaillon.",
+					"picole": "Ihn auf das Medaillon ansprechen",
 					"creuse": "Danke trotzdem."
 				}
 			},
 			"sofiaHint": {
 				"dialog": {
-					"stuff": "......\n\n.............\n\n...Hören Sie hier, kleiner Kerl - auch ich suche etwas. Frieden und Ruhe, wenn du es wissen musst.\n\nSchau, du kannst gehen und in den Pyramiden suchen, wenn du willst, aber hör auf, meinen Kopf darüber zu knipsen, oder du wirst auf dem Grund des Ozeans in Dino Jones 'Schlosser landen.",
-					"dsl": "Es ist Zeit für einen scharfen Ausgang, Betonstiefel und der Meeresboden werden mir nicht helfen, die 7 Medaillonfragmente zu finden ..."
+					"stuff": "…\n\n…\n\nHör mal, Kleiner. Ich suche auch etwas. Meine Ruhe. Verstehst du, was ich meine?\n\nDurchwühl von mir aus die ganze Pyramide. Aber hör auf, mir in den Ohren zu liegen, wenn du nicht auf dem Meeresgrund landen willst.",
+					"dsl": "Nichts wie weg hier! Mit Beton an den Füßen finde ich am Meeresgrund bestimmt keine sieben Bruchstücke …"
 				},
 				"choice": {
-					"stuff": "Entschuldigen Sie, ich suche nach Medaillon-Fragmenten...",
-					"dsl": "Sorry, Miss..."
+					"stuff": "Entschuldige, ich suche die Bruchstücke eines Medaillons …",
+					"dsl": "Entschuldige bitte …"
 				}
 			},
 			"minerHint": {
 				"dialog": {
-					"medal": "Eh whatnow? Ich sehe die ganze Zeit glänzende Dinge!\n\nWenn Sie hier herum graben tho, werden Sie einige finden!"
+					"medal": "Hä? Wie bitte? Hier glitzert doch ständig irgendwas!\n\nGrab einfach ein bisschen, dann findest du bestimmt was!"
 				},
 				"choice": {
-					"medal": "Du hast hier nichts glänzendes rundes gesehen, oder?"
+					"medal": "Hast du hier zufällig etwas Rundes gesehen, das glänzt?"
 				}
 			},
 			"kingHint": {
 				"dialog": {
-					"roi": "In welcher Weise? Sie suchen nach einem Fragment eines Medaillons, das einen Weg zu einem vergessenen Tempel öffnet, den Sie sagen?\n\nOh oh, klingt ziemlich aufregend für mich!\n\nSie können gehen und die Gewölbe durchsuchen, wenn Sie genug herum graben, werden Sie sicherlich finden, was Sie suchen!",
+					"roi": "Wie bitte? Du suchst das Bruchstück eines Medaillons, mit dem du ein Portal zu einem verschollenen Tempel öffnen kannst?\n\nHohoho! Was für eine herrliche Geschichte!\n\nSieh dich ruhig in der Schatzkammer um. Vielleicht wirst du dort fündig!",
 					"tresor": "Mal sehen, was wir hier ausgraben können..."
 				},
 				"choice": {
-					"roi": "Majestät, ich brauche deine Hilfe!",
-					"tresor": "Vielen Dank für Ihre Majestät!"
+					"roi": "Majestät, ich brauche Eure Hilfe!",
+					"tresor": "Vielen Dank, Majestät!"
 				}
 			},
 			"gulomHint": {
 				"dialog": {
-					"medal": "Fragst du mich, ob ich hier etwas glänzendes gesehen habe?\n\nHast du vergessen, dass ich nicht sehen kann?\n\nObwohl, wenn Sie nach etwas suchen, wird es nicht viel kosten, einen Blick um den Turm zu nehmen. Im Allgemeinen endet alles, was an der Oberfläche herumhängt, früher oder später in der Verletzung."
+					"medal": "Ob ich hier etwas Glänzendes habe?\n\nSelbst wenn ich es hätte, würde ich es dir nicht geben!\n\nVersuch dein Glück im Turm. Was hier so auf dem Boden herumliegt, landet früher oder später dort."
 				},
 				"choice": {
 					"medal": "Ich suche ein glänzendes Objekt."
@@ -10072,145 +10072,145 @@
 			},
 			"forge": {
 				"dialog": {
-					"medal": "Hey kleiner Kerl, brauchst du etwas Ambosszeit?\n\nKeine Sorge, mit genügend Zeit und ein paar Goldmünzen kann ich so ziemlich alles schmieden.\n\nHaben Sie alle Fragmente des Objekts, das Sie fälschen möchten?",
-					"frag": "Perfekt!\n\nAlles, was bleibt, ist die kleine Frage der Zahlung, die für diesen Job 10.000 Goldmünzen ist ... Was sagen Sie dazu?",
-					"nosou": "Komm mit vollen Taschen zurück, kleiner Freund, wir verschwenden hier Zeit!",
-					"sou": "perfect, you're some kid!\n\nCome back in a few hours and your medallion will be ready!\n\nNächster Schritt: komm in 3 Stunden zu den Schmieden zurück.",
-					"begin": "Sie gehen in die Lavapit-Schmieden. Es ist hier genauso heiß wie im Krater von Big All Hot.\nHier wird nichts geschaffen, alles wird transformiert, mit einem massiven Hammer!"
+					"medal": "Na, mein Junge, hast du etwas zum Zusammenschweißen? Da bist du bei uns genau richtig!\n\nFür ein paar Goldmünzen schweißen wir dir alles zusammen.\n\nHast du die Teile dabei?",
+					"frag": "Perfekt!\n\nBleibt nur noch die Kleinigkeit mit der Bezahlung. Die Arbeit kostet dich 10.000 Goldmünzen. Was sagst du dazu?",
+					"nosou": "Komm mit vollen Taschen wieder, Kleiner! Wir haben keine Zeit zu verlieren.",
+					"sou": "Ausgezeichnet!\n\nIn ein paar Stunden kannst du dein Medaillon abholen.\n\nNächster Schritt: Kehre in 3 Stunden zu den Schmieden zurück.",
+					"begin": "Du betrittst die Schmiede der Lavagrube. Hier ist es genauso heiß wie in den Kratern des Großen All-Hot.\nHier wird nichts erschaffen, nur umgeformt. Und zwar mit kräftigen Hammerschlägen!"
 				},
 				"choice": {
-					"medal": "Hallo, ich möchte ein Objekt neu schmieden!",
+					"medal": "Hallo! Ich möchte etwas neu schmieden lassen.",
 					"frag": "Natürlich habe ich alle Fragmente!",
-					"nofrag": "Ich habe sie noch nicht gefunden.",
-					"sou": "Ich habe 10.000 Goldmünzen hier!",
+					"nofrag": "Ich habe noch nicht alle gefunden.",
+					"sou": "Hier sind die 10.000 Goldmünzen!",
 					"nosou": "Ich komme später zurück."
 				}
 			},
 			"forgeDone": {
 				"dialog": {
-					"medal": "le voilà, on en a pris soin, on peut voir qu'il émet une lueur pas commune !\n\nChais pas où t'as trouvé ça, mais fait gaffe que ca te pète pas à la gueule mon gars.\n\nAllez, je retourne bosser moi...\n\nIl faut maintenant trouver le lieu et la manière pour utiliser cet objet...\n\nNächster Schritt: zeig Herrn Bao Bob das Medaillon."
+					"medal": "Hier, bitte! Ich habe mir richtig Mühe gegeben. Sieh nur, wie es schimmert!\n\nKeine Ahnung, wo du das gefunden hast, aber pass auf, dass es dir nicht um die Ohren fliegt, mein Junge.\n\nIch muss zurück an die Arbeit …\n\nJetzt musst du nur noch herausfinden, wo und wie du das Medaillon benutzen kannst.\n\nNächster Schritt: Zeig Herrn Bao Bob das Medaillon."
 				},
 				"choice": {
-					"medal": "Wie kommt das Medaillon daher?"
+					"medal": "Wie weit bist du mit dem Medaillon?"
 				}
 			},
 			"bobRitual": {
 				"dialog": {
-					"sang": "Nun, dinoz master, du hast es weiter gemacht als ich.\n\nWissen Sie, wie man es benutzt?",
-					"how": "Dans les légendes d'antant, il fallait faire un sacrifice et verser le sang d'un dinoz sur le médaillon pour activer son pouvoir.\n\nSerais tu prêt à sacrifier ton dinoz le plus puissant pour voir ce temple ?\n\nIl faut que l'âme du dinoz soit puissante ! Ca ne peut marcher qu'avec un dinoz vaillant que tu as élevé avec soin et patience.",
-					"yes": "Ich sehe, du bist bereit für alles, aber du musst dir bewusst sein, dass du deinen Dinoz nie wieder sehen wirst ...\n\n...\n\nSehr gut dann. Ich werde den Dinoz auswählen, den ich für den mächtigsten halte, und die Opferriten für dich durchführen.\n\nSie müssen versuchen, das Portal an mehreren Orten zu öffnen, wenn Sie mehr als 5 Mal falsch liegen, müssen Sie einen anderen Dinoz opfern.\n\nBist du noch zuversichtlich?",
-					"no": "Kommen Sie zurück und sehen Sie mich, wenn Sie bereit sind, den ganzen Weg damit zu gehen.",
-					"ready": "Nun gut, ich sehe, Sie sind wirklich entschlossen. Es gibt kein Zurück mehr, lass uns das machen...\n\n...............\n\n...........\n\n.....\n\n...\n\n..",
-					"noo": "Zu spät. Sie können jetzt einen neuen Dinoz rekrutieren, nachdem Sie ......\n\n.............\n\n....\n\nHAHAHAHAHA, du solltest dein Gesicht sehen!\n\nIch scherze, haha, als würde ich tatsächlich deinen dinoz opfern, das ist nicht das mittelalter.\n\nHast du gedacht, ich wäre eine Art Monster oder so?",
-					"vin": "Haha, ich ärgere mich nur, mach dir keine Sorgen, wir werden eine viel weniger blutrünstige Lösung finden.\n\nLegenden sprechen von blutroter Flüssigkeit, aber nicht speziell von Blut, vielleicht können Sie etwas Ähnliches finden, das den Trick machen sollte.\n\nViel Glück!",
-					"find": "You set off, happy to have avoided the ultimate sacrifice. you just need to find something to fool the medallion now...\n\nNächster Schritt: kauf Rotwein auf der Dinoplaza und finde den Ort, an dem du ihn über das Medaillon gießen musst."
+					"sang": "Tja, Dinoz-Meister, du bist weiter gekommen als ich.\n\nWeißt du auch, wie man den Schlüssel benutzt?",
+					"how": "Die alten Legenden erzählen von einem Opfer. Um die Kraft des Medaillons zu wecken, musste man das Blut eines Dinoz darüber vergießen.\n\nWärst du bereit, einen deiner Dinoz zu opfern, um zum Himmelstempel zu gelangen?\n\nDer Dinoz muss eine starke Seele haben! Es funktioniert nur mit einem tapferen Dinoz, den du mit viel Geduld und Hingabe großgezogen hast.",
+					"yes": "Du scheinst wirklich zu allem bereit zu sein. Aber denk daran, dass du deinen Dinoz nie wiedersehen wirst …\n\n…\n\nAlso gut. Ich werde deinen tapfersten Dinoz auswählen und das Opferritual für dich vollziehen.\n\nDu wirst an verschiedenen Orten versuchen müssen, das Portal zu öffnen. Wenn du mehr als 5 Mal danebenliegst, musst du einen weiteren Dinoz opfern.\n\nBist du dir wirklich sicher?",
+					"no": "Komm wieder, wenn du bereit bist, den ganzen Weg zu gehen.",
+					"ready": "Na gut, du scheinst wirklich entschlossen zu sein. Jetzt gibt es kein Zurück mehr. Fangen wir an …\n\n…\n\n…\n\n…",
+					"noo": "Zu spät, dein Dinoz ist schon to…\n\n…\n\n…\n\nHAHAHAHA! Du solltest mal dein Gesicht sehen!\n\nDas war doch nur ein Scherz! Als ob ich so etwas tun würde. Die Zeiten sind längst vorbei!\n\nHältst du mich etwa für ein Monster?",
+					"vin": "Haha, keine Sorge! Wir finden schon eine weniger blutige Lösung.\n\nIn den Legenden ist von einer roten Flüssigkeit die Rede. Das muss ja nicht unbedingt Blut sein. Such etwas, das ähnlich aussieht. Das klappt bestimmt.\n\nBaos Ehrenwort!",
+					"find": "Erleichtert ziehst du weiter. Zum Glück musstest du keinen deiner Dinoz opfern! Jetzt brauchst du nur noch etwas, womit du das Medaillon überlisten kannst …\n\nNächster Schritt: Kauf auf der Dinoplaza Rotwein und finde heraus, wo du ihn über das Medaillon gießen musst."
 				},
 				"choice": {
 					"sang": "Ich habe den Schlüssel gefunden!",
-					"how": "Nun, eigentlich, nein..",
-					"yes": "Ich bin entschlossen",
+					"how": "Na ja, eigentlich nicht …",
+					"yes": "Ich bin fest entschlossen.",
 					"no": "Das kann ich nicht.",
-					"ready": "...I... Ich akzeptiere.",
+					"ready": "… Ich … ich bin einverstanden.",
 					"noready": "Ich bin nicht bereit, dieses Opfer zu bringen.",
 					"noo": "Nein, mein Dinoz!",
-					"vin": "...huh?",
+					"vin": "… Wie bitte?",
 					"find": "Blutrote Flüssigkeit..."
 				}
 			},
 			"wineSeller": {
 				"dialog": {
-					"begin": "Guten Tag!\n\nWat kann ich für Sie an diesem schönen Tag tun?",
-					"vin": "Yeesss, Sir ist nicht allzu besorgt über die Qualität des Produkts dann ...\nIn diesem Fall werde ich versuchen, Ihnen eine Flasche Cru de Dinoville zu finden, die hier irgendwo sein sollte.",
-					"rouge": "Ich kann jedoch keinen Abfall tolerieren, daher können Sie nur einen nach dem anderen nehmen.",
-					"out": "Sie gehen mit einer Flasche Dinoville Wein, jetzt müssen Sie nur den richtigen Ort finden, um es zu gießen."
+					"begin": "Guten Tag!\n\nWas kann ich an diesem schönen Tag für Sie tun?",
+					"vin": "Aha, der Herr legt also weniger Wert auf die Qualität … Dann hätte ich vielleicht noch eine Flasche Cru de Dinoville für Sie. Die muss hier irgendwo sein.",
+					"rouge": "Aber ich dulde keine Verschwendung. Sie bekommen immer nur eine Flasche auf einmal.",
+					"out": "Du gehst mit einer Flasche Wein aus Dinoville davon. Jetzt musst du nur noch den richtigen Ort finden, um ihn auszugießen."
 				},
 				"choice": {
-					"vin": "Ich brauche etwas schweres Rot, das Flecken macht.",
-					"rouge": "Perfekt, ich nehme es.",
-					"out": "Kein problem, ich komme zurück, wenn es sein muss."
+					"vin": "Ich brauche einen kräftigen Rotwein, der ordentlich Flecken macht.",
+					"rouge": "Perfekt, den nehme ich.",
+					"out": "Kein Problem. Wenn nötig, komme ich wieder."
 				}
 			},
 			"pourRight": {
 				"dialog": {
-					"begin": "Eine riesige Fläche der Erde ist nicht weit von der Grenzwache zu sehen, vielleicht ist das ein guter Ort, um das Medaillon auszuprobieren.",
-					"nosearch": "Du gehst, das ist eindeutig nicht der richtige Ort.",
-					"search": "Sie gießen den Inhalt der Flasche auf das 3-Augen-Medaillon...",
-					"so": "Soudain, une énergie fabuleuse émane du médaillon.\nVous le posez à plat. Un faisceau lumineux augmente de volume jusqu'à former une colonne de lumière.\nUn pentacle se dessine sur le sol. Loin dans le ciel, vous apercevez Nimbao...\nLes nuages se sont dissipés. Une nouvelle zone est sûrement accessible.\nHélas, le faisceau n'est pas assez puissant pour transporter quelqu'un jusqu'au cieux.\n\nNächster Schritt: bitte Broc in seiner Werkstatt, dich im Flying Brocky mitzunehmen."
+					"begin": "Vom Grenzposten aus siehst du eine weite, offene Fläche. Vielleicht ist das der richtige Ort, um das Medaillon zu aktivieren und das Portal zu öffnen.",
+					"nosearch": "Du gehst weiter. Das ist eindeutig der falsche Ort.",
+					"search": "Du gießt den Inhalt der Flasche über das Medaillon mit den drei Augen …",
+					"so": "Plötzlich strömt gewaltige Energie aus dem Medaillon. Lichtstrahlen kreuzen sich und vereinen sich zu einer mächtigen Säule.\nAuf dem Boden zeichnet sich ein fünfzackiger Stern ab. Hoch oben am Himmel erkennst du Nimbao …\nDie Wolken reißen auf und geben den Blick auf ein unbekanntes Gebiet frei. Leider reicht die Kraft der Lichtsäule bei deinem Gewicht nicht ganz aus, um dich in den Himmel zu befördern.\n\nNächster Schritt: Bitte Broc in seiner Werkstatt, dich mit dem Flying Brocky mitzunehmen."
 				},
 				"choice": {
 					"search": "Wein auf das Medaillon gießen",
-					"nosearch": "Gießen Sie keinen Wein auf das Medaillon",
+					"nosearch": "Den Wein behalten",
 					"so": "...."
 				}
 			},
 			"pourWrong": {
 				"dialog": {
-					"begin": "Dieser Ort scheint ideal für einen Ort der Portalöffnung zu sein ...",
-					"nosearch": "Du gehst, das ist eindeutig nicht der richtige Ort.",
-					"search": "Sie gießen den Inhalt der Flasche auf das 3-Augen-Medaillon...",
-					"so": "Aber nichts passiert. Sie müssen zum Weinhändler zurückkehren, um eine weitere Flasche zu holen und woanders zu versuchen."
+					"begin": "Hier könnte ich das Portal öffnen …",
+					"nosearch": "Du gehst weiter. Das ist eindeutig der falsche Ort.",
+					"search": "Du gießt den Inhalt der Flasche über das Medaillon mit den drei Augen …",
+					"so": "Nichts geschieht. Du musst dir beim Weinhändler eine neue Flasche holen und es woanders versuchen."
 				},
 				"choice": {
 					"search": "Wein auf das Medaillon gießen",
-					"nosearch": "Gießen Sie keinen Wein auf das Medaillon",
+					"nosearch": "Den Wein behalten",
 					"so": "...."
 				}
 			},
 			"broc": {
 				"dialog": {
-					"travel": "Neue Orte zum Erkunden?\n\nKein Problem, der Flying Klutzo 5 hat sich mehr als einmal bewährt!\n\nUnd das ist zum Teil Ihnen zu verdanken, also halten Sie sich fest - wir gehen, wenn Sie bereit sind!",
-					"payahoo": "C'est toi qui voit\n\nJe reste dans le coin si tu as besoin de moi.",
-					"yahoo": "Der Flying Klutzo 5 hebt wie ein Schuss ab, wir sind unterwegs, um den neu geteilten Himmel von Nimbao zu erkunden!"
+					"travel": "Neuland erkunden?\n\nKein Problem! Mein Flying Brocky 5 hat schon oft bewiesen, dass er genau die richtige Maschine dafür ist!\n\nUnd daran hast du deinen Anteil. Also schnall dich gut an, es geht los!",
+					"payahoo": "Das entscheidest du.\n\nWenn du mich brauchst, bin ich hier.",
+					"yahoo": "Der Flying Brocky 5 schießt in die Höhe. Auf geht’s zu den unerforschten Weiten über Nimbao!"
 				},
 				"choice": {
-					"travel": "Es gibt neue Dinge, die auf Nimbao passieren, Klutz!",
-					"payahoo": "Halten Sie eine Minute, geben Sie mir eine Chance, mich vorzubereiten.",
-					"yahoo": "Lasst uns das machen!"
+					"travel": "Broc, auf Nimbao gibt es etwas Neues!",
+					"payahoo": "Warte kurz, ich muss mich noch vorbereiten.",
+					"yahoo": "Los geht’s!"
 				}
 			},
 			"templeArrival": {
 				"dialog": {
-					"begin": "Sie sind auf dem neu exponierten Teil der Insel angekommen.\n\nEs sieht schön aus, aber es schickt mir Schauer über den Rücken, ich gehe zurück in die Werkstatt.\n\nLass mich wissen, wie du weiterkommst, ja?\n\nSeeya!!",
-					"tchao": "Klutz geht wieder in den Himmel und lässt Sie auf der Insel allein."
+					"begin": "Da wären wir! Diesen Teil der Insel kennen wir noch gar nicht.\n\nSieht hübsch aus, aber mir läuft es eiskalt den Rücken hinunter. Ich fliege lieber zurück in die Werkstatt.\n\nDu erzählst mir doch nachher, wie es hier war, oder?\n\nBis bald!",
+					"tchao": "Broc fliegt nach Hause und lässt dich auf der einsamen Insel zurück."
 				},
 				"choice": {
-					"tchao": "Danke Klutz!"
+					"tchao": "Danke, Broc!"
 				}
 			},
 			"mandraAfter": {
 				"dialog": {
-					"lvlup": "Ich hatte bemerkt, dass sich dein Dinoz entwickelt hatte ...\n\nDer Tag wird kommen, an dem ich dich als meinen Gleichen betrachten werde...\n\nIn der Zwischenzeit, wenn es dir nichts ausmacht, mir ein Bier zu holen!"
+					"lvlup": "Wie ich sehe, hat sich dein Dinoz weiterentwickelt …\n\nEines Tages werde ich dich vielleicht als meinesgleichen betrachten …\n\n… Bis dahin kannst du mir erst mal ein Bier holen!"
 				},
 				"choice": {
-					"lvlup": "Ich sah den Weisen aus dem himmlischen Tempel."
+					"lvlup": "Ich habe den Weisen aus dem Himmelstempel gesehen."
 				}
 			},
 			"bobAfter": {
 				"dialog": {
-					"lvlup": "Du hast also Erfolg mit deiner Suche...\n\nHerzlichen Glückwunsch, du wirst immer mächtiger. Bald werde ich nicht mehr auf dem gleichen Niveau sein wie du.\n\nIch muss wieder ins Training gehen...\n\nSie suchen nicht zufällig einen schlecht bezahlten Job, wie die Bewachung der Atlanteiden?\n\nEs ist kein harter Job, du musst nur den ganzen Tag hier bleiben und die Mutant Falls sehen. Schnupfen...",
-					"run": "Du lässt Bao schnell in Ruhe\nAm besten, ihn auf seine eigenen geräte zu verlassen, scheint es."
+					"lvlup": "Du hast es tatsächlich geschafft!\n\nWir sind stolz auf dich. Du wirst immer stärker. Bald kann ich nicht mehr mit dir mithalten …\n\nIch sollte wohl selbst mal wieder trainieren.\n\nSag mal, hättest du nicht Lust, meinen Posten als Wächter zu übernehmen?\n\nSo schwer ist das gar nicht. Ein bisschen hin und her laufen und nach dem Rechten sehen … Schnief …",
+					"run": "Du lässt Bao lieber in Ruhe. Offenbar ist es besser, ihn sich selbst zu überlassen."
 				},
 				"choice": {
-					"lvlup": "Ich sah den Weisen aus dem himmlischen Tempel.",
-					"run": "Euh ... nein danke, großzügiges Angebot!"
+					"lvlup": "Ich habe den Weisen aus dem Himmelstempel gesehen.",
+					"run": "Äh … Danke für das großzügige Angebot, aber lieber nicht!"
 				}
 			},
 			"rhubarbeAwaken": {
 				"dialog": {
-					"begin": "Das Innere des Tempels scheint verlassen zu sein\nUnsterbliche Flammen knistern vor einem riesigen Grabstein.\nEs gibt keine Seele, die sie... Plötzlich hörst du eine Stimme.",
-					"ohe": "Whooo daaaares, um meine ewige Ruhe zu unterbrechen?",
-					"nolvl": "Du bist meiner Zeit im Moment unwürdig.\nRetuen, sobald Ihr Dinoz durchgebrochen ist, um sein wahres Potenzial zu erreichen ...",
-					"lvl": "Naja, dann komm näher...\n\nHab keine Angst...",
-					"yo": "...\n\nUnd du, wer würdest du sein?\n\n...\n\nIch sehe, dass du vieles erreicht hast, dass du zahlreiche Orte erkundet hast.\n\nDeine Dinoz sind zugegebenermaßen mächtig, aber sie haben ihr wahres Potenzial noch nicht erreicht...\n\nIch suppoooooose, Sie sind hierher gekommen, um ihr Limit zu erhöhen ...",
-					"limite": "Ich zweifle nicht an Ihren Absichten, aber Sie sind nicht die Ersten, die mich besuchen.\n\nIch kann dich stärker machen, aber du musst bereit sein, den Preis zu zahlen.\n\nErstens müssen Sie mir zeigen, dass Sie mächtig genug sind.\n\nReichen deine Fähigkeiten aus, um mich zu besiegen?",
-					"nofight": "Kommen Sie zurück und sehen Sie mich, wenn Sie bereit sind.",
-					"fight": "Bien... Sie haben sich als würdig erwiesen.\n\nDie Einleitung kann beginnen..."
+					"begin": "Der Tempel wirkt verlassen. Vor einem riesigen Grabstein knistern ewige Flammen. Keine Menschenseele ist zu sehen … Da hörst du plötzlich eine Stimme.",
+					"ohe": "Weeer waaagt es, meine ewige Ruhe zu stören?",
+					"nolvl": "Du bist noch nicht würdig, vor mich zu treten. Komm wieder, wenn einer deiner Dinoz sein volles Potenzial erreicht hat …",
+					"lvl": "Na gut, dann komm näher …\n\nHab keine Angst …",
+					"yo": "…\n\nUnd wer bist du?\n\n…\n\nHm. Du hast schon viel vollbracht und bist weit herumgekommen.\n\nDeine Dinoz sind stark, aber sie haben ihr volles Potenzial noch nicht ausgeschöpft …\n\nIch nehme an, deshalb bist du hier …",
+					"limite": "Das dachte ich mir. Du bist nicht der Erste, der deshalb zu mir kommt.\n\nIch kann dich stärker machen.\n\nAber zuerst musst du mir zeigen, dass du es verdient hast.\n\nBist du stark genug, um mich zu besiegen?",
+					"nofight": "Komm wieder, wenn du bereit bist.",
+					"fight": "Gut … Du hast dich als würdig erwiesen.\n\nDie Einweihung kann beginnen."
 				},
 				"choice": {
 					"ohe": "Wer hat das gesagt?",
-					"nolvl": "Erm, ich!",
-					"lvl": "Das werde ich sein...?",
-					"yo": "Bist du Sage Rhubabao'riley?",
+					"nolvl": "Ähm, ich!",
+					"lvl": "Äh … ich vielleicht?",
+					"yo": "Bist du der Weise Rhubarbapapa?",
 					"limite": "Ich will mächtiger sein!",
 					"fight": "Ja!",
 					"nofight": "Ich glaube nicht."
@@ -10218,42 +10218,42 @@
 			},
 			"rhubarbeMissions": {
 				"dialog": {
-					"begin": "Das Skelett eines Dorogons ist vor Ihnen im Felsen gefangen.\nEin Geist lebt immer noch in dir, seine Augen beobachten dich aufmerksam.",
-					"yo": ".... Wenn Sie die Grenzen Ihres Dinoz überschreiten möchten, müssen Sie sich der Initiation unterziehen.\n\nBist du bereit?",
+					"begin": "Vor dir steckt das Skelett eines Dorogons im Fels. Ein Geist wohnt noch immer darin. Seine Augen verfolgen jede deiner Bewegungen.",
+					"yo": "Wenn dein Dinoz seine Grenzen überwinden soll, muss er sich der Einweihung unterziehen.\n\nBist du bereit?",
 					"mission": "Missionen ansehen"
 				},
 				"choice": {
-					"yo": "Sage Rhubabao'riley?",
-					"mission": "Show-Missionen"
+					"yo": "Weiser Rhubarbapapa?",
+					"mission": "Missionen ansehen"
 				}
 			},
 			"rhubarbeLimit": {
 				"dialog": {
-					"begin": "Dein Dinoz ist während der gesamten Initiation erfolgreich am Leben geblieben. Ich gratuliere Ihnen, dass Sie ihn auf diesem Weg geführt haben.\n\nMit Ihrer Zustimmung werde ich nun fortfahren, die Höchstgrenze zu erhöhen.",
-					"non": "Sehr gut, komm zurück, um mich zu sehen, wenn du bereit bist.",
-					"oui": "Lassen Sie es so sein!\n\nLassen Sie diesen Dinoz sein potenzielles Talent freisetzen. Möge es die Fesseln brechen, mit denen es all die Jahre verflucht war!",
-					"up": "(Der Geist des Weisen tritt in den Dinoz ein ...) Ein heller Blitz erscheint...\nDein Dinoz ist befreit, eine Aura, die von innen ausgeht. Wenn seine Grenzen wieder einmal gebrochen sind, wer weiß, wie es sich entwickeln wird?\n\nIhr Dinoz kann jetzt weit über seine aktuellen Fähigkeiten hinausgehen. Nutze diese neue Kraft sorgfältig.\nVersuchen Sie, sich nicht von Ihrem Basiskriegerinstinkt ablenken zu lassen.",
-					"notyet": "Leider befindet sich Ihr Dinoz nicht auf einem Niveau, auf dem eine zweite Grenzpause durchgeführt werden kann.\n\nKommen Sie zurück und sehen Sie mich, wenn der Dinoz nicht weiter vorrücken kann!"
+					"begin": "Dein Dinoz hat seine Einweihung vollendet. Du hast gut daran getan, ihn auf diesen Weg zu führen.\n\nJetzt werde ich seine Stufengrenze anheben.",
+					"non": "Also gut. Komm wieder, wenn du bereit bist.",
+					"oui": "So sei es!\n\nMöge dieser Dinoz sein verborgenes Potenzial entfalten und die Fesseln sprengen, die ihn all die Jahre gebunden haben!",
+					"up": "_(Der Geist des Weisen fährt in deinen Dinoz. Ein greller Blitz zuckt auf.)_\n_(Eine Aura umgibt deinen Dinoz. Wieder hat er eine Grenze durchbrochen. Wie wird er sich nun entwickeln?)_\n\nDein Dinoz kann von heute an über sich hinauswachsen. Setze seine neue Kraft mit Bedacht ein.\nLass dir den Erfolg nicht zu Kopf steigen. Hilf den jungen Meistern, die noch am Anfang stehen.",
+					"notyet": "Leider sind deine Dinoz noch nicht stark genug, um die zweite Stufengrenze zu durchbrechen.\n\nKomm wieder, wenn dein Dinoz seine Höchststufe erreicht hat!"
 				},
 				"choice": {
 					"oui": "Mein Dinoz ist bereit!",
-					"non": "Warten Sie bitte eine Minute.",
+					"non": "Warte bitte einen Augenblick.",
 					"notyet": "Mein Dinoz ist bereit!",
-					"up": "Lasst uns das machen!"
+					"up": "Los geht’s!"
 				}
 			},
 			"rhubarbeDone": {
 				"dialog": {
-					"begin": "Das Skelett eines Dorogons ist vor Ihnen im Felsen gefangen.\nEin Geist lebt immer noch in dir, seine Augen beobachten dich aufmerksam.",
-					"yo": "Es scheint, als ob ich dir nicht mehr nütze, dinoz master.\n\nKommen sie zurück und sehen sie mich, wenn sie einen anderen dinoz haben, der noch nicht seine zweite grenzpause durchlaufen hat."
+					"begin": "Vor dir steckt das Skelett eines Dorogons im Fels. Ein Geist wohnt noch immer darin. Seine Augen verfolgen jede deiner Bewegungen.",
+					"yo": "Für dich kann ich im Moment nichts mehr tun, Dinoz-Meister.\n\nKomm wieder, wenn du einen anderen Dinoz hast, der seine zweite Stufengrenze noch nicht durchbrochen hat."
 				},
 				"choice": {
-					"yo": "Sage Rhubabao'riley?"
+					"yo": "Weiser Rhubarbapapa?"
 				}
 			},
 			"menthosTooEarly": {
 				"dialog": {
-					"wait": "Ich entziffere den Text noch, altes Dorogonisch liest sich nicht so schnell...\n\nKomm später wieder."
+					"wait": "Ich bin noch dabei, den Text zu entziffern. Altdorogonisch liest sich nicht so schnell …\n\nKomm später wieder."
 				},
 				"choice": {
 					"wait": "Bist du mit der Übersetzung fertig?"
@@ -10273,9 +10273,9 @@
 				"mandragore": "Mandragore",
 				"sofia": "Sofia",
 				"wineSeller": "Sommelier",
-				"useWine": "Verwenden Sie den Wein",
+				"useWine": "Wein verwenden",
 				"unknown": "...",
-				"rhubarbe": "Sage Rhubabao'riley"
+				"rhubarbe": "Der Weise Rhubarbapapa"
 			}
 		}
 	},
@@ -10627,7 +10627,7 @@
 			},
 			"init2": {
 				"name": "Der Archelionscarer",
-				"begin": "Hmmm, Diese Archelion Merguez packen wirklich einen Schlag! Nun, da ich weiß, dass du kompetent bist, Wenn Sie mir noch einen Gefallen tun, gebe ich Ihnen meinen Strategieführer. Das Big All-Hot ist eine ideale Umgebung für Archelions aller Größen. Wildtiere, Sehr trocken und ständig ausbrechend! Aber wir müssen uns von ihnen fernhalten, solange wir leben wollen, sonst werden sie uns zum Abendessen essen. Ich möchte, dass du mir eine Archelion-Scarecrow machst! Es braucht einige scharfe Krallen.",
+				"begin": "Hmmm, diese Archélion-Würstchen haben es wirklich in sich! Du hast mir gezeigt, was du kannst. Tu mir noch einen letzten Gefallen, dann überlasse ich dir meinen Strategieführer. Der Große All-Hot ist ein Paradies für Archélions aller Größen. Wild, staubtrocken und ständig bricht irgendwo etwas aus! Wenn wir nicht als Mittagessen enden wollen, müssen wir uns die Biester vom Leib halten. Bau mir doch eine Art Vogelscheuche für Archélions! Dafür brauche ich scharfe Klauen.",
 				"kill": {
 					"barche": "Archélion-Baby",
 					"wave": "Monster"
@@ -10673,7 +10673,7 @@
 			},
 			"barbec": {
 				"name": "Der verrückte Barbecue",
-				"begin": "Es scheint, dass ein bestimmter Merguez-Verkäufer in den Ashpouk-Ruinen ein spezielles Brennmittel verwendet, das den Zustrom von Flammen verursacht hat. Es muss etwas getan werden! Jedoch Wir können diesen armen Kaufmann nicht davon abhalten, seinen Job zu machen, Wir werden eine subtilere Lösung finden müssen. Beginnen Sie mit dem Sammeln einiger Zutaten: einem trockenen Ast, einer Dorogon-Skala und einem Stück gelbem Basalt. Mischen Sie diese Zutaten und mahlen Sie sie zu einem Pulver, dann werfen Sie es auf den Grill!",
+				"begin": "Der Merguez-Verkäufer in den Ashpouk-Ruinen benutzt wohl einen besonderen Brennstoff. Deshalb wimmelt es in der Gegend plötzlich von Flämmchen. Wir müssen etwas unternehmen! Wir können dem armen Mann aber schlecht das Grillen verbieten. Da müssen wir geschickter vorgehen. Besorg dir einen trockenen Ast, eine Dorogon-Schuppe und ein Stück gelben Basalt. Zermahle alles zu einem feinen Pulver, misch es gut durch und streu es auf den Grill!",
 				"branch": {
 					"name": "Nimm einen Branch auf",
 					"text": "Sie finden die erste Zutat auf dem Boden: ein ausgetrockneter (oder sogar verkohlter) Baumzweig."
@@ -11326,7 +11326,7 @@
 		"skully": {
 			"skul1": {
 				"name": "Informations Préliminaires",
-				"begin": "Vor Jahren, als wir zusammenlebten, Moulder war von meinem Fluch betroffen. Er vergaß mich sofort. Es ist nicht meine Schuld, Ich habe keine Möglichkeit, den Fluch zu kontrollieren. Nachdem er mich vergessen hatte, bewegte sich Moulder weit, weit weg, der Rüpel! Ich bin mir sicher, dass er immer noch Kontakt zu seinem Neffen Little Joe hat. Geh und sieh ihn, achte darauf, mich auf dem Laufenden zu halten!",
+				"begin": "Vor Jahren, als wir noch zusammenlebten, traf mein Fluch auch Mouldeur. Von einem Augenblick auf den anderen hatte er mich vergessen! Ich konnte doch nichts dafür. Ich habe keine Macht über diesen Fluch. Und dann ist er auch noch weit weggezogen, der Schuft! Mit seinem Neffen, dem kleinen José, hat er bestimmt noch Kontakt. Geh zu ihm und lass mich wissen, was du herausfindest!",
 				"papyJoe": {
 					"name": "Opa Little Joe",
 					"text": "Onkel Moulder? Es ist schon lange her, dass ich von ihm gehört habe. Wenn Sie mehr wissen wollen, bringen Sie mir drei Goblin Merguez aus dem Big All-Hot!",
