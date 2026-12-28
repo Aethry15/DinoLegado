@@ -516,6 +516,13 @@ const routes: RouteRecord[] = [
 				component: () => import('../components/dojo/DojoSimulation.vue'),
 				meta: { auth: true }
 			},
+			// A replay is available to signed-in spectators even if they haven't built a Dojo.
+			{
+				path: '/dojo/share/:archive',
+				name: 'ShareFight',
+				component: () => import('../components/dojo/ShareFight.vue'),
+				meta: { auth: true }
+			},
 			{
 				path: '/dojo',
 				name: 'DojoPage',
@@ -537,11 +544,6 @@ const routes: RouteRecord[] = [
 						name: 'DojoTest',
 						component: () => import('../components/dojo/DojoTest.vue'),
 						meta: { auth: true }
-					},
-					{
-						path: '/dojo/share/:archive',
-						name: 'ShareFight',
-						component: () => import('../components/dojo/ShareFight.vue')
 					},
 					{
 						path: 'history',
