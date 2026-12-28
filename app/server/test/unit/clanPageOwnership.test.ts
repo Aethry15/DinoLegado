@@ -1,10 +1,19 @@
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { deleteClanPage, updateClanPage } from '../../src/Clan/Service/clanPage.service.js';
+import sharp from 'sharp';
+import { encodeClanContent, validClanContent } from '@dinorpg/core/models/clan/pageDocument.js';
+import { isMember } from '../../src/Clan/Controller/isMember.controller.js';
+import {
+	getClanPage,
+	validateGuidePhotos,
+	deleteClanPage,
+	updateClanPage
+} from '../../src/Clan/Service/clanPage.service.js';
 
 const mocks = vi.hoisted(() => ({
 	memberHasRight: vi.fn(),
+	findUnique: vi.fn(),
 	findFirst: vi.fn(),
 	update: vi.fn(),
 	deleteMany: vi.fn()
@@ -12,7 +21,12 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../src/prisma.js', () => ({
 	prisma: {
-		clanPage: { findFirst: mocks.findFirst, update: mocks.update, deleteMany: mocks.deleteMany }
+		clanPage: {
+			findUnique: mocks.findUnique,
+			findFirst: mocks.findFirst,
+			update: mocks.update,
+			deleteMany: mocks.deleteMany
+		}
 	}
 }));
 vi.mock('../../src/Clan/Controller/memberHasRight.controller.js', () => ({
@@ -109,5 +123,36 @@ describe('clan pages can only be managed inside their own clan', () => {
 			'Cannot delete home page'
 		);
 		expect(mocks.deleteMany).not.toHaveBeenCalled();
+	});
+});
+
+describe('illustrated guides', () => {
+	const guide = (photo: string, n = 1) =>
+		encodeClanContent([
+			{ runs: [{ text: '', icon: '3:fire' }, ...Array.from({ length: n }, () => ({ text: '', photo }))] }
+		]);
+	it('allows ten images, rejects eleven, foreign URLs and malformed images', async () => {
+		const data = await sharp({ create: { width: 60, height: 50, channels: 3, background: 'red' } })
+			.webp()
+			.toBuffer();
+		const photo = 'data:image/webp;base64,' + data.toString('base64');
+		expect(validClanContent(guide(photo, 10))).toBe(true);
+		await expect(validateGuidePhotos(guide(photo, 10))).resolves.toBeUndefined();
+		expect(validClanContent(guide(photo, 11))).toBe(false);
+		expect(validClanContent(guide('https://example.org/x'))).toBe(false);
+		expect(validClanContent(guide('data:image/svg+xml;base64,AA=='))).toBe(false);
+		await expect(validateGuidePhotos(guide('data:image/webp;base64,AA=='))).rejects.toThrow();
+	});
+	it('denies a non-member access to private images', async () => {
+		mocks.findUnique.mockResolvedValue({
+			id: 1,
+			clanId: 1,
+			public: false,
+			content: guide('data:image/jpeg;base64,AA==')
+		});
+		vi.mocked(isMember).mockResolvedValue(false);
+		const res = reply();
+		await expect(getClanPage(deleteRequest({ pageId: '1' }), res)).rejects.toThrow('Access denied');
+		expect(res.send).not.toHaveBeenCalled();
 	});
 });

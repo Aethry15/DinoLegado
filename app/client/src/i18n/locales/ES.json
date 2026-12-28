@@ -698,6 +698,10 @@
 				"limit": "Reduce el formato o el texto (máximo 5.000 caracteres).",
 				"left": "Alinear a la izquierda",
 				"clear": "Quitar formato",
+				"photo": "Insertar imagen",
+				"icons": "Iconos",
+				"compress": "Comprimiendo imagen…",
+				"photoError": "No se pudo insertar la imagen. Usa PNG, JPG, WebP o GIF de hasta 10 MB y 32 megapíxeles.",
 				"unlink": "Quitar enlace",
 				"confirm": "Vas a abrir un enlace a {domain}. ¿Continuar?"
 			},
