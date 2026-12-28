@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
@@ -76,6 +78,39 @@ async function fixture(level = 10, quantity = 0) {
 }
 
 describe('Demon shop sacrifices', () => {
+	it.each([
+		[RaceEnum.MOUEFFE_DEMON, 600],
+		[RaceEnum.PLANAILLE_DEMON, 700],
+		[RaceEnum.KABUKI_DEMON, 800]
+	])('requires Belius both to see and to buy race %i', async (raceId, price) => {
+		const sql = readFileSync('prisma/migrations/20261212000000_demon_shop_race_profiles/migration.sql', 'utf8');
+		await prisma.demonShopProfile.deleteMany();
+		await prisma.$executeRawUnsafe(sql.slice(sql.indexOf('INSERT INTO')));
+		const player = await fixture(10, 3500);
+		const trophy = { userId: player.user.id, rewardId: Reward.BELIUS };
+		const readShop = async () => (await player.read()).json<DemonShopInventory>();
+		const buy = (id: number) =>
+			server.inject({ method: 'POST', url: player.url + '/buy/' + id, headers: { cookie: player.cookie } });
+		const ordinary = await readShop();
+		expect(ordinary.offers).toHaveLength(6);
+		expect(ordinary.offers.every(o => [4, 6, 16, 18].includes(o.raceId))).toBe(true);
+		// Limit the fixture to five profiles so the random draw must include the target.
+		await prisma.demonShopProfile.deleteMany({ where: { enabled: false, raceId: { not: raceId } } });
+		await prisma.userRewards.create({ data: trophy });
+		await prisma.demonShopOffer.deleteMany({ where: { userId: player.user.id } });
+		const special = (await readShop()).offers.find(o => o.raceId === raceId)!;
+		expect(special.price).toBe(price);
+		await prisma.userRewards.delete({ where: { rewardId_userId: trophy } });
+		expect((await buy(special.id)).statusCode).toBe(404);
+		expect((await prisma.userItems.findUniqueOrThrow({ where: walletKey(player.user.id) })).quantity).toBe(3500);
+		await prisma.userRewards.create({ data: trophy });
+		expect((await buy(special.id)).statusCode).toBe(200);
+		const after = await readShop();
+		expect(after.tickets).toBe(3500 - price);
+		expect(after.offers).toHaveLength(6);
+		expect(after.offers.some(o => o.raceId === raceId)).toBe(true);
+	});
+
 	it('rotates all six once per purchase, rejects stale slots and keeps retries free', async () => {
 		const player = await fixture(10, 3500);
 		const readShop = async () => (await player.read()).json<DemonShopInventory>();
