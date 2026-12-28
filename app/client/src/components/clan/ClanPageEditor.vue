@@ -20,6 +20,29 @@
 				value="#873412"
 				@change="apply('foreColor', ($event.target as HTMLInputElement).value)"
 			/>
+			<input ref="fileInput" hidden type="file" accept="image/jpeg,image/png,image/webp,image/gif" @change="upload" />
+			<button
+				type="button"
+				@mousedown.prevent
+				:disabled="busy || photos >= clanPhotoLimit"
+				@click="
+					remember();
+					fileInput?.click();
+				"
+			>
+				{{ label('photo') }} ({{ photos }}/{{ clanPhotoLimit }})
+			</button>
+			<button
+				type="button"
+				@mousedown.prevent
+				:aria-expanded="icons"
+				@click="
+					remember();
+					icons = !icons;
+				"
+			>
+				{{ label('icons') }}
+			</button>
 			<button type="button" @mousedown.prevent @click="showLink">{{ label('link') }}</button>
 			<button type="button" @mousedown.prevent @click="apply('unlink')">{{ label('unlink') }}</button>
 			<button
@@ -33,6 +56,32 @@
 				{{ label('preview') }}
 			</button>
 		</div>
+		<section v-if="icons" class="tools palette" :aria-label="label('icons')">
+			<button
+				v-for="(group, i) in groups"
+				:key="i"
+				type="button"
+				@mousedown.prevent
+				:aria-pressed="i === tab"
+				@click="tab = i"
+			>
+				<img :src="group.icon" :alt="label('icons') + ' ' + (i + 1)" />
+			</button>
+			<div class="choices">
+				<button
+					v-for="key in Object.values(groups[tab].emoteEnum)"
+					:key="key"
+					type="button"
+					@mousedown.prevent
+					:title="key"
+					@click="insertMedia(undefined, tab + ':' + key)"
+				>
+					<img :src="groups[tab].iconEnum[key]" :alt="key" />
+				</button>
+			</div>
+		</section>
+		<small v-if="busy" role="status">{{ label('compress') }}</small>
+		<small v-if="photoError" role="alert">{{ label('photoError') }}</small>
 		<div v-if="linkOpen" class="tools" @keydown.esc.prevent="closeLink">
 			<input
 				ref="addressInput"
@@ -50,7 +99,7 @@
 		<div
 			ref="surface"
 			class="sheet"
-			contenteditable="true"
+			:contenteditable="!busy"
 			role="textbox"
 			aria-multiline="true"
 			:aria-label="$t('clan.clanPages.creation.content')"
@@ -74,13 +123,17 @@
 import { ref, nextTick, watch, h, render } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
+	clanPhotoLimit,
+	clanPhotoSize,
+	isClanPhoto,
 	clanLink,
 	readClanContent,
 	encodeClanContent,
 	validClanContent,
 	clanText
 } from '@dinorpg/core/models/clan/pageDocument.js';
-import ClanPageText, { renderBlocks } from './ClanPageText';
+import { richTextEditorEmoteButtons as groups } from '../richTextEditor/RichTextEditorConfig';
+import ClanPageText, { guideMedia, renderBlocks } from './ClanPageText';
 import { extractBlocks } from './clanEditable';
 const props = defineProps<{ modelValue: string }>();
 const emit = defineEmits<{ 'update:modelValue': [value: string]; validity: [ok: boolean] }>();
@@ -102,6 +155,76 @@ const address = ref(''),
 	linkOpen = ref(false),
 	valid = ref(true),
 	count = ref(0);
+const fileInput = ref<HTMLInputElement>(),
+	photos = ref(0),
+	busy = ref(false),
+	photoError = ref(false),
+	icons = ref(false),
+	tab = ref(0);
+
+function insertMedia(photo?: string, icon?: string) {
+	const media = guideMedia(photo, icon);
+	if (!media || !surface.value) return;
+	const temp = document.createElement('div');
+	render(media, temp);
+	const node = temp.firstChild!;
+	const sel = restore(),
+		range = sel.getRangeAt(0);
+	range.deleteContents();
+	range.insertNode(node);
+	range.setStartAfter(node);
+	range.collapse(true);
+	sel.removeAllRanges();
+	sel.addRange(range);
+	icons.value = false;
+	sync();
+}
+
+async function upload() {
+	const input = fileInput.value!,
+		file = input.files?.[0];
+	input.value = '';
+	if (!file || busy.value || photos.value >= clanPhotoLimit) return;
+	photoError.value = false;
+	busy.value = true;
+	emit('validity', false);
+	const url = URL.createObjectURL(file);
+	try {
+		if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type) || file.size > 10485760)
+			throw new Error();
+		const img = new Image();
+		img.src = url;
+		await img.decode();
+		if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > 32000000) throw new Error();
+		const canvas = document.createElement('canvas');
+		let scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+		for (let i = 0; i < 9; i++) {
+			canvas.width = Math.max(1, Math.floor(img.naturalWidth * scale));
+			canvas.height = Math.max(1, Math.floor(img.naturalHeight * scale));
+			const ctx = canvas.getContext('2d')!;
+			ctx.fillStyle = '#fff';
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+			const quality = i === 0 ? 0.9 : 0.8;
+			let data = canvas.toDataURL('image/webp', quality);
+			if (!data.startsWith('data:image/webp;')) data = canvas.toDataURL('image/jpeg', quality);
+			if (data.length <= clanPhotoSize && isClanPhoto(data)) {
+				busy.value = false;
+				await nextTick();
+				insertMedia(data);
+				return;
+			}
+			scale *= 0.82;
+		}
+		throw new Error();
+	} catch {
+		photoError.value = true;
+	} finally {
+		URL.revokeObjectURL(url);
+		busy.value = false;
+		emit('validity', valid.value);
+	}
+}
 let saved: Range | undefined, last: string | undefined;
 watch(
 	[surface, () => props.modelValue],
@@ -112,6 +235,7 @@ watch(
 		render(h('div', renderBlocks(blocks)), temp);
 		el.replaceChildren(...Array.from(temp.firstElementChild!.childNodes));
 		count.value = clanText(blocks).length;
+		photos.value = el.querySelectorAll('[data-clan-photo]').length;
 		last = value;
 		saved = undefined;
 		valid.value = true;
@@ -135,11 +259,12 @@ function restore() {
 	return sel;
 }
 function sync() {
+	photos.value = surface.value!.querySelectorAll('[data-clan-photo]').length;
 	const blocks = extractBlocks(surface.value!);
 	const value = encodeClanContent(blocks);
 	count.value = clanText(blocks).length;
 	valid.value = validClanContent(value);
-	emit('validity', valid.value);
+	emit('validity', valid.value && !busy.value);
 	if (valid.value) {
 		last = value;
 		emit('update:modelValue', value);
@@ -234,6 +359,31 @@ function insertLink() {
 .tools button:hover,
 .tools button[aria-pressed='true'] {
 	background: #ffe07b;
+}
+.palette button {
+	width: 34px;
+	height: 34px;
+	padding: 3px;
+	display: grid;
+	place-items: center;
+}
+.palette img {
+	max-width: 23px;
+	max-height: 23px;
+}
+.choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 3px;
+	width: 100%;
+	max-height: 165px;
+	overflow: auto;
+	border-top: 1px solid #ffedc2;
+	padding-top: 5px;
+}
+.tools button:disabled {
+	cursor: default;
+	opacity: 0.65;
 }
 .sheet {
 	padding: 10px;

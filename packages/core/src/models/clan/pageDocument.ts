@@ -6,10 +6,29 @@ declare const URL: new (value: string) => {
 	hostname: string;
 	href: string;
 };
-export type ClanRun = { text: string; b?: true; i?: true; u?: true; color?: string; href?: string };
+export type ClanRun = {
+	text: string;
+	photo?: string;
+	icon?: string;
+	b?: true;
+	i?: true;
+	u?: true;
+	color?: string;
+	href?: string;
+};
 export type ClanBlock = { center?: true; runs: ClanRun[] };
 export const clanPrefix = 'DLCLAN:1:';
-export const clanMaxSize = 64000;
+export const clanPhotoLimit = 10;
+export const clanPhotoSize = 80000;
+export const clanMaxSize = 64000 + clanPhotoLimit * clanPhotoSize;
+
+export function isClanPhoto(photo: unknown): photo is string {
+	return (
+		typeof photo === 'string' &&
+		photo.length <= clanPhotoSize &&
+		/^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)
+	);
+}
 
 export function clanLink(value: unknown): string | null {
 	if (
@@ -35,14 +54,16 @@ function record(value: unknown, keys: string[]): value is Record<string, unknown
 	);
 }
 export function clanText(blocks: ClanBlock[]) {
-	return blocks.map(block => block.runs.map(r => r.text).join('')).join('\n');
+	return blocks.map(block => block.runs.map(r => (r.icon ? '\uFFFC' : r.text)).join('')).join('\n');
 }
 export function parseClanDocument(value: string): ClanBlock[] | null {
 	if (!value.startsWith(clanPrefix) || value.length > clanMaxSize) return null;
 	try {
 		const blocks: unknown = JSON.parse(value.slice(clanPrefix.length));
 		if (!Array.isArray(blocks) || blocks.length === 0 || blocks.length > 5001) return null;
-		let length = blocks.length - 1;
+		let length = blocks.length - 1,
+			photos = 0,
+			markup = value.length;
 		for (const block of blocks) {
 			if (
 				!record(block, ['center', 'runs']) ||
@@ -51,6 +72,20 @@ export function parseClanDocument(value: string): ClanBlock[] | null {
 			)
 				return null;
 			for (const run of block.runs) {
+				if (record(run, ['text', 'photo']) && run.text === '' && isClanPhoto(run.photo)) {
+					if (++photos > clanPhotoLimit) return null;
+					markup -= run.photo.length;
+					continue;
+				}
+				if (
+					record(run, ['text', 'icon']) &&
+					run.text === '' &&
+					typeof run.icon === 'string' &&
+					/^[0-6]:[a-zA-Z0-9_-]{1,100}$/.test(run.icon)
+				) {
+					if (++length > 5000) return null;
+					continue;
+				}
 				if (
 					!record(run, ['text', 'b', 'i', 'u', 'color', 'href']) ||
 					typeof run.text !== 'string' ||
@@ -65,7 +100,7 @@ export function parseClanDocument(value: string): ClanBlock[] | null {
 				if (length > 5000) return null;
 			}
 		}
-		return blocks as ClanBlock[];
+		return markup <= 64000 ? (blocks as ClanBlock[]) : null;
 	} catch {
 		return null;
 	}

@@ -1,3 +1,5 @@
+import { parseClanDocument } from '@dinorpg/core/models/clan/pageDocument.js';
+import sharp from 'sharp';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
@@ -11,6 +13,32 @@ import {
 	pageIdParamSchema,
 	updateClanPageSchema
 } from '../Schema/clan.schema.js';
+
+// Images stay in the permission-checked page document, with no public asset URL.
+export async function validateGuidePhotos(content: string) {
+	const blocks = parseClanDocument(content);
+	if (!blocks) return;
+	for (const block of blocks)
+		for (const { photo } of block.runs) {
+			if (!photo) continue;
+			try {
+				const input = Buffer.from(photo.slice(photo.indexOf(',') + 1), 'base64');
+				const image = sharp(input, { limitInputPixels: 1440000, failOn: 'warning' });
+				const meta = await image.metadata();
+				if (
+					!['webp', 'jpeg'].includes(meta.format) ||
+					!photo.startsWith('data:image/' + meta.format + ';') ||
+					(meta.pages ?? 1) !== 1 ||
+					meta.width > 1200 ||
+					meta.height > 1200
+				)
+					throw new Error();
+				await image.raw().toBuffer();
+			} catch {
+				throw new ExpectedError('Invalid guide image');
+			}
+		}
+}
 
 export async function getClanPage(req: FastifyRequest, reply: FastifyReply) {
 	const params = pageIdParamSchema.parse(req.params);
@@ -33,6 +61,7 @@ export async function getClanPage(req: FastifyRequest, reply: FastifyReply) {
 			throw new ExpectedError('Access denied');
 		}
 	}
+	reply.header('Cache-Control', 'private, no-store');
 	return reply.send(page);
 }
 
@@ -42,6 +71,7 @@ export async function createClanPage(req: FastifyRequest, reply: FastifyReply) {
 	if (!(await memberHasRight(req.user.id, body.clanId, ClanMemberRight.PAGE_MANAGE))) {
 		throw new ExpectedError('Permission denied');
 	}
+	await validateGuidePhotos(body.content);
 	const newPage = await prisma.clanPage.create({
 		data: {
 			name: body.name,
@@ -80,6 +110,7 @@ export async function updateClanPage(req: FastifyRequest, reply: FastifyReply) {
 	}
 	await findClanOwnedPage(clanId, pageId);
 
+	await validateGuidePhotos(body.content);
 	const updatedPage = await prisma.clanPage.update({
 		where: { id: pageId, clanId: clanId },
 		data: {
@@ -114,6 +145,7 @@ export async function getClanPages(req: FastifyRequest, reply: FastifyReply) {
 	const isUserMember = await isMember(req.user.id, clanId);
 
 	const pages = await prisma.clanPage.findMany({
+		select: { id: true, clanId: true, public: true, home: true, name: true },
 		where: {
 			clanId: clanId,
 			...(isUserMember ? {} : { public: true })
