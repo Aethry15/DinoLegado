@@ -196,6 +196,8 @@ export interface FightProcessResult {
 	/** Lethal damage to Grotox in his palace. The encounter ends before he dies. */
 	grotoxDefeated?: true;
 	monislOutpostExpelled?: true;
+	/** Life Biosha had left: his life goes on from one fight to the next. */
+	bioshaHpLeft?: number;
 	// Seed used for the fight
 	seed: string;
 	// Outcome of the fight

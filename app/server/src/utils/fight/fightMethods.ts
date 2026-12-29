@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { BIOSHA_PERCENT_LIFE } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import {
 	CLAN_EGG_LIFE_STEAL_ALLIES,
 	CLAN_EGG_LIFE_STEAL_SELF,
@@ -1210,7 +1211,9 @@ const checkReinforcementBan = (fightData: DetailedFight, invocation: DetailedFig
 const strikeWithLightning = (fightData: DetailedFight, caster: DetailedFighter) => {
 	getFighters(fightData).forEach(f => {
 		if (hasStatus(f, FightStatus.LIGHTNING_STRUCK) && f.hp > 0) {
-			loseHp(fightData, f, Math.ceil(f.hp * 0.05), LifeEffect.Skull, caster);
+			// Biosha keeps the life of a whole server: a share of it would be worth many attacks.
+			const life = f.monsterId === Boss.BIOSHA ? Math.min(f.hp, BIOSHA_PERCENT_LIFE) : f.hp;
+			loseHp(fightData, f, Math.ceil(life * 0.05), LifeEffect.Skull, caster);
 		}
 	});
 };
@@ -2912,6 +2915,8 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 			);
 			break;
 		case Skill.M_VENERABLE:
+		// Biosha has the strength of the Venerable, with a drawing of his own.
+		case Skill.M_BIOSHA_BINARY:
 			attackAllOpponents(
 				fightData,
 				fighter,

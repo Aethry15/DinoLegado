@@ -380,7 +380,8 @@
 			"saved": "{name} finished {shifts} shift(s) in the mine ({zone}). Stored so far: {loot}.",
 			"paid": "{name} left the mine ({zone}) and got: {loot}.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
-		}
+		},
+		"bioshaReward": "Biosha has fallen! This is the prize for the whole server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Login",
@@ -598,6 +599,7 @@
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
 		"mine": "DinoLegado [ Mine ]",
+		"biosha": "DinoLegado [ Bioshas Atack ]",
 		"itinerant": "DinoLegado [ Travelling Merchant ]"
 	},
 	"adminPage": {
@@ -1759,6 +1761,17 @@
 				"skill": "Your Dinoz has no skill to gather in that area."
 			}
 		},
+		"biosha": {
+			"notActive": "The battle against Biosha is not under way.",
+			"defeated": "Biosha has already fallen.",
+			"tooSoon": "It has not been 5 minutes since your last attack on Biosha.",
+			"alreadyAttacking": "Your last attack is still waiting for its turn.",
+			"queueFull": "Too many players are attacking Biosha. Try again in a few seconds.",
+			"wrongPlace": "Your Dinoz must be in Forcebrut to face Biosha.",
+			"followsLeader": "Your Dinoz is following another one. Attack with the leader of the group.",
+			"unavailableDinoz": "Your Dinoz is busy and cannot fight right now.",
+			"costChanged": "The actions of your Dinoz have changed. Check what it costs now and attack again."
+		},
 		"noShop": "The shop is unavailable.",
 		"error": "Something went wrong.",
 		"maxParticipantInThread": "This conversation has reached its participant limit."
@@ -1796,7 +1809,8 @@
 			"event": "Event",
 			"eventPlayers": "Event - Players",
 			"eventClans": "Event - Clans",
-			"monsterHunt": "Monster Hunt"
+			"monsterHunt": "Monster Hunt",
+			"biosha": "Biosha"
 		},
 		"th": {
 			"pos": "Pos.",
@@ -2360,7 +2374,8 @@
 			"DemyomAttack": "Psychic Attack",
 			"DemyomHeal": "",
 			"FrukopterFlight": "Flight",
-			"VegetoxDefender": "Defend"
+			"VegetoxDefender": "Defend",
+			"BioshaBinary": "Binary burst"
 		},
 		"description": {
 			"GriffesEnflammees": "Increase the strength of all Fire **assaults** by 7",
@@ -4063,7 +4078,8 @@
 			"sneak": "Cross the area without being seen by Grizorg's guards.",
 			"stop_union": "Your Dinoz is waiting for reinforcements in front of the gate of Caushemesh. It takes 14 Dinoz to break it down.",
 			"enter_door": "14 Dinoz have gathered to break down the gate leading to Caushemesh!",
-			"mine": "Send your Dinoz to gather on its own for 24-hour shifts, or see how its shift is going."
+			"mine": "Send your Dinoz to gather on its own for 24-hour shifts, or see how its shift is going.",
+			"biosha": "Biosha is waiting in Forcebrut. Attack him with your group before he destroys DinoLegado."
 		},
 		"name": {
 			"fight": "Fight",
@@ -4114,6 +4130,7 @@
 			"stop_union": "Leave the formation",
 			"enter_door": "Go through the gate",
 			"mine": "Mine",
+			"biosha": "Face Biosha",
 			"mission": "Mission"
 		}
 	},
@@ -4334,6 +4351,7 @@
 			"upgrd": "Summit Guardian",
 			"updwn": "Lower Guardian",
 			"rhubar": "Spirit of Rhubabao'riley",
+			"biosha": "Biosha",
 			"vol1": "Merguez Thief"
 		},
 		"status": {
@@ -13878,6 +13896,53 @@
 		"pages": "{n} page | {n} pages",
 		"home": "Guide home page",
 		"news": "What’s new"
+	},
+	"biosha": {
+		"title": "Bioshas Atack",
+		"life": "Biosha's life",
+		"timeLeft": "He will destroy the server in",
+		"defeated": "Biosha has fallen. Aethry and Freenzy are free.",
+		"finisher": "Final blow: {name}.",
+		"escaped": "Time is up and Biosha fled.",
+		"attack": "Attack Biosha",
+		"nextAttack": "You can attack again in {time}.",
+		"waiting": "Waiting for your turn…",
+		"result": "You took {damage} life from Biosha.",
+		"finalBlow": "The final blow was yours! Biosha has fallen.",
+		"mine": "You are number {position} with {damage} damage.",
+		"back": "Back to Biosha",
+		"skip": "See the result",
+		"ranking": "Most damage dealt",
+		"damage": "Damage",
+		"attacks": "Attacks",
+		"best": "Best attack",
+		"fighters": "Players who have attacked him: {count}",
+		"empty": "Nobody has attacked him yet. Be the first.",
+		"notStarted": "There is no battle against Biosha right now.",
+		"rules": "The whole server fights the same Biosha and his life never recovers. You can attack him every 5 minutes, as many times as you want. Each attack spends one action of every Dinoz in your group, or a Madam Irma's Potion if it has none left, and gives gold, experience and, 15% of the time, a rank egg: up to 3 per account in the whole event. The gold comes out ×10 more often than in other fights. Your Dinoz lose no life, but the items they use are spent.",
+		"portrait": "Biosha, with half of his face made of metal and a red eye",
+		"boss": "Biosha with the body of a robot spider",
+		"taunts": {
+			"updates": "We are working hard on big updates every 6 months",
+			"programmers": "We are real programmers",
+			"beta": "Our beta, because of the pandemic",
+			"reset": "I know you have level 50 dinos but we will reset it anyway!",
+			"stolen": "all of you have been playing on a stolen project",
+			"reward": "If you go back to Ethernal I will reward you with a great reward of a thousand gold and 10 lolas!"
+		},
+		"actionSpent": "This attack spends the action of your Dinoz. | This attack spends one action of each of your {dinoz} Dinoz.",
+		"potionsSpent": "This attack spends 1 Madam Irma's Potion. You have {stock}. | This attack spends {potions} Madam Irma's Potions. You have {stock}.",
+		"potionsMissing": "Your Dinoz has no actions: you need 1 Madam Irma's Potion and have {stock}. | Your Dinoz have no actions: you need {potions} Madam Irma's Potions and have {stock}.",
+		"reward": "You earned {gold} gold and {xp} experience.",
+		"eggFound": "You found a rank {rank} egg! That makes {found} of {max}.",
+		"levelUp": "A Dinoz is ready to level up!",
+		"rankEgg": "Random rank egg, from F to SSS",
+		"prizes": "Prize for everyone if Biosha falls",
+		"news": {
+			"countdown": "The server will fall in",
+			"over": "Biosha's deadline is over",
+			"link": "See Biosha"
+		}
 	},
 	"adminNews": {
 		"previewPollTitle": "Poll",

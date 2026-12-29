@@ -368,6 +368,7 @@ export enum Skill {
 	M_GRIZOU = 99949, // noted as "grizou" in MT's code, used by various monsters and bosses
 	M_TOWER_GUARDIAN = 99950,
 	M_MOUKTIZ_SUMMON = 99951, // noted as "mosqui" in MT's code, second event of Mouktiz: summons a Minimouk (minim2)
+	M_BIOSHA_BINARY = 99952, // not in MT's code: Biosha, the boss of Bioshas Atack
 	// SPECIAL SKILLS
 	CATCH = 999999
 }
@@ -5280,6 +5281,21 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isSphereSkill: false
 	},
 	// Note: name on MT's code is frutox
+	[Skill.M_BIOSHA_BINARY]: {
+		id: Skill.M_BIOSHA_BINARY,
+		name: 'BioshaBinary',
+		type: SkillType.A,
+		energy: Energy.E20,
+		element: [ElementType.VOID],
+		activatable: false,
+		unlockedFrom: [],
+		isBaseSkill: false,
+		isSphereSkill: false,
+		priority: 1,
+		probability: 100,
+		visualEffect: SkillVisualEffect.PROJECTILE,
+		fx: 'binary'
+	},
 	[Skill.M_MOUKTIZ_SUMMON]: {
 		// MT: _mosqui -> second f.addEvent(5, 30, ...) calling m.addMonster(minim2) with the default 20 energy cost
 		id: Skill.M_MOUKTIZ_SUMMON,
