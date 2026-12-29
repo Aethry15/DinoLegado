@@ -56,7 +56,7 @@ const code = [
 	'[ OK ] admins/freenzy .... LOCKED',
 	'[ .. ] biosha.exe ....... @ forcebrut',
 	'42 49 4F 53 48 41 // JA JA JA JA',
-	'$ shutdown --dinolegado --in 48h_'
+	`$ shutdown --dinolegado --in ${BIOSHA_DURATION_MS / 3_600_000}h_`
 ];
 </script>
 

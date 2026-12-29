@@ -1,4 +1,5 @@
 import { BANK_EXCHANGE_RATE_JOB_KEY } from '@dinorpg/core/models/bank/constants.js';
+import { BIOSHA_START_AT } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { GAME_RULES_ACCEPTANCE_REQUIRED_CODE, GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
 import { GAME_LOG_MAINTENANCE_JOB_KEY } from '@dinorpg/core/models/gamelog/constants.js';
 import { MARKET_EXPIRATION_JOB_KEY } from '@dinorpg/core/models/market/constants.js';
@@ -473,10 +474,10 @@ async function buildServer(options: BuildServerOptions = {}) {
 	// 10. Scheduler
 	//------------------------------------------------------
 	if (startBackgroundJobs) {
-		const bioshaStart = readBioshaStart(process.env.BIOSHA_START_AT);
+		const bioshaStart = readBioshaStart(process.env.BIOSHA_START_AT?.trim() || BIOSHA_START_AT);
 		if (process.env.BIOSHA_START_AT?.trim() && !bioshaStart)
 			server.log.error(
-				'BIOSHA_START_AT is not a date with its time zone (2026-12-28T18:00:00-05:00): the event stays off'
+				'BIOSHA_START_AT is not a date with its time zone (2026-12-29T19:00:00-05:00): the event stays off'
 			);
 		await ensureJobsExist(clanChampionshipEnabled, bioshaStart);
 		if (official) {

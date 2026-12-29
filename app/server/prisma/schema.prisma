@@ -2823,7 +2823,7 @@ model DevourerAttackReset {
 
 
 
-// «The Avengers, Bioshasday»: one Biosha for the whole server, with one life bar.
+// «Bioshas Atack»: one Biosha for the whole server, with one life bar.
 model BioshaEvent {
   id Int @id @default(autoincrement())
 
@@ -2858,6 +2858,8 @@ model BioshaFighter {
   damage     Int @default(0)
   attacks    Int @default(0)
   bestAttack Int @default(0)
+  // Rank eggs found in the attacks: they have a limit for the whole event.
+  eggs       Int @default(0)
 
   // Last attack: the next one has to wait.
   attackedAt DateTime? @db.Timestamptz(3)

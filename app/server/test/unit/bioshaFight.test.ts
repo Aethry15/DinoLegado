@@ -1,10 +1,14 @@
 import {
 	BIOSHA_DURATION_MS,
 	BIOSHA_FIGHT_TIMEOUT,
+	BIOSHA_MAX_EGGS,
 	BIOSHA_MAX_HP,
+	BIOSHA_START_AT,
 	BIOSHA_TAUNTS,
+	bioshaLife,
 	bioshaNextAttack,
-	bioshaStatus
+	bioshaStatus,
+	rollBioshaEgg
 } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
@@ -71,7 +75,7 @@ describe('Biosha in combat', () => {
 			noMove
 		});
 		expect(stats(bossList[Boss.BIOSHA])).toEqual({ ...stats(bossList[Boss.VENERABLE]), bonus_defense: 80 });
-		expect(bossList[Boss.BIOSHA].hp).toBe(100_000);
+		expect(bossList[Boss.BIOSHA].hp).toBe(300_000);
 		const [his, venerable] = [Skill.M_BIOSHA_BINARY, Skill.M_VENERABLE].map(skill => skillList[skill]);
 		for (const key of ['energy', 'element', 'priority', 'probability', 'type'] as const)
 			expect(his[key]).toEqual(venerable[key]);
@@ -139,10 +143,11 @@ describe('the time of the event', () => {
 		expect(bioshaNextAttack(attackedAt, new Date('2026-12-28T23:05:00Z'))).toBeNull();
 	});
 
-	it('ends when his life or the 48 hours do', () => {
-		const startAt = new Date('2026-12-28T23:00:00Z');
+	it('goes from December 30 to the end of Sunday, January 3, or until his life ends', () => {
+		const startAt = readBioshaStart(BIOSHA_START_AT)!;
+		expect(startAt.toISOString()).toBe('2026-12-30T00:00:00.000Z');
 		const event = { hp: 10, endAt: new Date(startAt.getTime() + BIOSHA_DURATION_MS) };
-		expect(event.endAt.toISOString()).toBe('2026-12-30T23:00:00.000Z');
+		expect(event.endAt.toISOString()).toBe('2027-01-04T00:00:00.000Z');
 		expect(bioshaStatus(event, startAt)).toBe('active');
 		expect(bioshaStatus(event, event.endAt)).toBe('escaped');
 		expect(bioshaStatus({ ...event, hp: 0 }, event.endAt)).toBe('defeated');
@@ -156,26 +161,52 @@ describe('the time of the event', () => {
 		['28/12/2026', null],
 		['2026-13-45T10:00:00Z', null],
 		['', null],
+		['off', null],
 		[undefined, null]
 	])('reads the start date %s', (value, expected) => {
 		expect(readBioshaStart(value)?.toISOString() ?? null).toBe(expected);
 	});
 });
 
+describe('the bar of his life', () => {
+	it('goes from full to empty, and is never empty while he stands', () => {
+		const life = (hp: number) => bioshaLife({ hp, maxHp: BIOSHA_MAX_HP });
+		expect([BIOSHA_MAX_HP, BIOSHA_MAX_HP / 2, 1, 0].map(life)).toEqual([100, 50, 0.5, 0]);
+	});
+});
+
+describe('the rank egg of an attack', () => {
+	it('comes 15 times out of 100, and never once the account has three', () => {
+		expect(rollBioshaEgg(0, () => 0.1499)).toBe('F');
+		expect(rollBioshaEgg(0, () => 0.15)).toBeNull();
+		expect(rollBioshaEgg(BIOSHA_MAX_EGGS - 1, () => 0)).toBe('F');
+		expect(rollBioshaEgg(BIOSHA_MAX_EGGS, () => 0)).toBeNull();
+		const found = Array.from({ length: 20_000 }, () => rollBioshaEgg(0)).filter(Boolean).length;
+		expect(found / 20_000).toBeGreaterThan(0.13);
+		expect(found / 20_000).toBeLessThan(0.17);
+	});
+});
+
 describe('news of the event', () => {
 	it('names the admins in the four languages, and the prize for everyone only if he falls', () => {
+		const lastDay = {
+			ES: 'el domingo 3 de enero.',
+			EN: 'on Sunday 3 January.',
+			FR: 'le dimanche 3 janvier.',
+			DE: 'am Sonntag, 3. Januar, zerstören.'
+		};
 		for (const lang of ['ES', 'EN', 'FR', 'DE'] as const) {
-			const [title, content] = bioshaHackCopy(lang);
-			expect(title).toBe('The Avengers, Bioshasday');
-			for (const words of ['Aethry', 'Freenzy', 'Ethernal', '48']) expect(content).toContain(words);
+			const [title, content] = bioshaHackCopy(lang, new Date('2027-01-04T00:00:00Z'));
+			expect(title).toBe('Bioshas Atack');
+			for (const words of ['Aethry', 'Freenzy', 'Ethernal', lastDay[lang]]) expect(content).toContain(words);
 			// His life and the ranking are only seen when facing him.
-			expect(content).not.toMatch(/50.?000|ranking|clasificaci|classement|rangliste/i);
-			const ending = { hpLeft: 0, finisher: 'Ana', fighters: 12, top: [{ position: 1, name: 'Ana', damage: 900 }] };
+			expect(content).not.toMatch(/[35]0.?000|ranking|clasificaci|classement|rangliste/i);
+			const ending = { finisher: 'Ana', fighters: 12, top: [{ position: 1, name: 'Ana', damage: 900 }] };
 			const prize = /servidor y llega|whole server|tout le serveur|ganzen Server/;
 			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toContain('- 1. Ana: 900');
 			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toMatch(prize);
-			expect(bioshaEndCopy(lang, { ...ending, defeated: false, hpLeft: 7 })[1]).not.toMatch(prize);
-			expect(bioshaEndCopy(lang, { ...ending, defeated: false, hpLeft: 7 })[1]).not.toContain('Ana.');
+			expect(bioshaEndCopy(lang, { ...ending, defeated: false })[1]).not.toMatch(prize);
+			expect(bioshaEndCopy(lang, { ...ending, defeated: false })[1]).not.toContain('Ana.');
 		}
 	});
 });

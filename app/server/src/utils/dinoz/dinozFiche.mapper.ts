@@ -1,3 +1,4 @@
+import { isDojoActive } from '@dinorpg/core/models/dojo/availability.js';
 import { isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { Condition } from '@dinorpg/core/models/conditions/conditions.js';
 import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/defaultConditionKeyMaps.js';
@@ -31,6 +32,7 @@ import {
 	UserRewards
 } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
+import { isPartyWaitingForMission } from '../../Mission/Service/missionMovement.js';
 import { getMissionDefinitionByKey } from '../../Mission/Controller/mission.registry.js';
 import { resolveDisplayedMissionGoal } from '../../Mission/Service/missionCurrent.service.js';
 import { buildConditionContext } from '../conditions/buildConditionContext.js';
@@ -149,7 +151,7 @@ export const toDinozFiche = (
 				}
 			: {}),
 		borderPlace:
-			dinoz.state !== null || !dinoz.fight || dinoz.leaderId
+			dinoz.state !== null || !dinoz.fight || dinoz.leaderId || isPartyWaitingForMission(user.dinoz, dinoz.id)
 				? []
 				: actualPlace(dinoz)
 						.moves.filter(move => {
@@ -219,6 +221,7 @@ export const toDinozPublicFiche = (
 		id: dinoz.id,
 		name: dinoz.name,
 		display: dinoz.display,
+		isDojoActive: isDojoActive(dinoz.state),
 		isFrozen: dinoz.state === DinozState.frozen,
 		level: dinoz.level,
 		life: dinoz.life,

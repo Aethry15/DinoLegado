@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import { dinozIdParamsSchema } from '../../Dinoz/Schema/dinoz.schema.js';
 import { prisma } from '../../prisma.js';
-import { getBiosha } from '../Service/bioshaEvent.service.js';
+import { getBiosha, getBioshaClock } from '../Service/bioshaEvent.service.js';
 import { attackBiosha } from '../Service/bioshaFight.service.js';
 
 /** With a Dinoz, the answer also says what its attack costs. */
@@ -18,6 +18,7 @@ export async function bioshaRoutes(app: FastifyInstance) {
 		(req: FastifyRequest<{ Querystring: z.infer<typeof dinozQuery> }>) =>
 			getBiosha(req.user.id, new Date(), prisma, req.query.dinozId)
 	);
+	app.get('/clock', { preHandler: app.authenticate, schema: { tags: ['Biosha'] } }, () => getBioshaClock());
 	app.post(
 		'/fight/:id',
 		{

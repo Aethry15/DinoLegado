@@ -3,6 +3,8 @@ import {
 	BIOSHA_MAX_HP,
 	BIOSHA_RANKING_SIZE,
 	type BioshaAttackCost,
+	type BioshaClock,
+	bioshaLife,
 	bioshaNextAttack,
 	type BioshaRankingEntry,
 	type BioshaResponse,
@@ -49,6 +51,12 @@ export function currentBioshaEvent(db: Pick<Tx, 'bioshaEvent'>, now: Date) {
 export async function isBioshaActive(now = new Date()): Promise<boolean> {
 	const event = await currentBioshaEvent(prisma, now);
 	return !!event && bioshaStatus(event, now) === 'active';
+}
+
+/** For the banner every page has: light, because every player asks for it once a minute. */
+export async function getBioshaClock(now = new Date()): Promise<BioshaClock> {
+	const event = await currentBioshaEvent(prisma, now);
+	return { endAt: event && bioshaStatus(event, now) === 'active' ? event.endAt.toISOString() : null };
 }
 
 /** Most damage first. With the same damage, whoever reached it first goes ahead. */
@@ -111,8 +119,7 @@ export async function getBiosha(
 		event: {
 			id: event.id,
 			status,
-			hp: event.hp,
-			maxHp: event.maxHp,
+			life: bioshaLife(event),
 			startAt: event.startAt.toISOString(),
 			endAt: event.endAt.toISOString(),
 			defeatedAt: event.defeatedAt?.toISOString() ?? null,
@@ -124,6 +131,7 @@ export async function getBiosha(
 			damage: record?.damage ?? 0,
 			attacks: record?.attacks ?? 0,
 			bestAttack: record?.bestAttack ?? 0,
+			eggs: record?.eggs ?? 0,
 			position
 		},
 		ranking,
@@ -144,7 +152,6 @@ export async function closeBioshaEvent(tx: Tx, eventId: number, now: Date) {
 		event.id,
 		{
 			defeated: status === 'defeated',
-			hpLeft: event.hp,
 			finisher: event.finisher?.name ?? null,
 			fighters: await tx.bioshaFighter.count({ where: { eventId, attacks: { gt: 0 } } }),
 			top: await bioshaRanking(tx, eventId, 10)
@@ -157,7 +164,7 @@ export async function closeBioshaEvent(tx: Tx, eventId: number, now: Date) {
 
 /**
  * Starts the event at the configured time, with Biosha's news, and closes the ones that are over. It never
- * starts one whose two days have already gone by, nor a second one on top of another.
+ * starts one whose days have already gone by, nor a second one on top of another.
  */
 export async function advanceBioshaEvent(startAt: Date | null, now = new Date()) {
 	let started = false;
@@ -169,7 +176,7 @@ export async function advanceBioshaEvent(startAt: Date | null, now = new Date())
 			const event = await tx.bioshaEvent.create({
 				data: { startAt, endAt, maxHp: BIOSHA_MAX_HP, hp: BIOSHA_MAX_HP }
 			});
-			await publishBioshaHackNews(tx, event.id, startAt);
+			await publishBioshaHackNews(tx, event.id, startAt, endAt);
 			return true;
 		});
 	}

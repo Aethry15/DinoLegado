@@ -5,8 +5,10 @@ import {
 	BIOSHA_XP_MULTIPLIER,
 	type BioshaAttackResult,
 	bioshaNextAttack,
-	bioshaStatus
+	bioshaStatus,
+	rollBioshaEgg
 } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { CLAN_EGG_ITEM_IDS } from '@dinorpg/core/models/clan/clanEgg.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { FightOutcome, type FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 import { Boss, bossList } from '@dinorpg/core/models/monster/bossList.js';
@@ -15,6 +17,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { calculateFightVsMonsters, rewardSpecialFightVsMonstersTx } from '../../Fight/Service/fight.service.js';
+import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { bioshaPosition, closeBioshaEvent, currentBioshaEvent } from './bioshaEvent.service.js';
 import { bioshaTurns } from './bioshaQueue.js';
@@ -34,6 +37,7 @@ const isFree = (dinoz: FightData['dinoz'][number]) =>
  * One attack of a player on Biosha, with the group of the Dinoz, when its turn comes. The life he loses comes off the bar the
  * whole server shares. The Dinoz keep the life they came with, but each one spends an action or a potion of
  * the Bruja Lola, and the attack pays three times the XP of an ordinary fight that was won, and somewhat more gold.
+ * It may also bring a rank egg.
  */
 export function attackBiosha(
 	userId: string,
@@ -127,12 +131,25 @@ function fightBiosha(
 			where: { id: event.id },
 			data: { hp, ...(defeated ? { defeatedAt: now, finisherId: userId } : {}) }
 		});
+		const eggRank = rollBioshaEgg(record?.eggs ?? 0);
+		if (eggRank) await addItemToInventory(userId, CLAN_EGG_ITEM_IDS[eggRank], 1, tx);
+		const eggs = eggRank ? 1 : 0;
 		const saved = await tx.bioshaFighter.upsert({
 			where: fighterKey,
-			create: { eventId: event.id, userId, damage, attacks: 1, bestAttack: damage, attackedAt: now, damageAt: now },
+			create: {
+				eventId: event.id,
+				userId,
+				damage,
+				attacks: 1,
+				bestAttack: damage,
+				eggs,
+				attackedAt: now,
+				damageAt: now
+			},
 			update: {
 				damage: { increment: damage },
 				attacks: { increment: 1 },
+				eggs: { increment: eggs },
 				attackedAt: now,
 				bestAttack: Math.max(record?.bestAttack ?? 0, damage),
 				...(damage ? { damageAt: now } : {})
@@ -153,11 +170,11 @@ function fightBiosha(
 			place: PlaceEnum.FORCEBRUT,
 			biosha: {
 				damage,
-				hp,
-				maxHp: event.maxHp,
 				totalDamage: saved.damage,
 				position: await bioshaPosition(tx, event.id, userId),
-				defeated
+				defeated,
+				eggRank,
+				eggs: saved.eggs
 			}
 		};
 	});

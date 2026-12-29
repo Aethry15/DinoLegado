@@ -16,6 +16,10 @@
 				<p v-if="result.defeated">{{ t('biosha.finalBlow') }}</p>
 				<p>{{ t('biosha.mine', { position: result.position, damage: format(result.totalDamage) }) }}</p>
 				<p>{{ t('biosha.reward', { gold: format(reward.gold), xp: format(reward.xp) }) }}</p>
+				<p v-if="result.eggRank" class="biosha-result__egg">
+					<img :src="getImgURL('item', `item_clan_egg_${result.eggRank.toLowerCase()}`)" alt="" />
+					{{ t('biosha.eggFound', { rank: result.eggRank, found: result.eggs, max: BIOSHA_MAX_EGGS }) }}
+				</p>
 				<p v-if="reward.levelUp">{{ t('biosha.levelUp') }}</p>
 				<DZButton @click="back">{{ t('biosha.back') }}</DZButton>
 			</template>
@@ -57,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BioshaAttackResult } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { BIOSHA_MAX_EGGS, type BioshaAttackResult } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
 import { computed, defineAsyncComponent, nextTick, ref, shallowRef, useTemplateRef } from 'vue';
@@ -226,6 +230,18 @@ function back() {
 
 	p {
 		margin: 0;
+	}
+}
+.biosha-result__egg {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	font-weight: bold;
+
+	img {
+		width: auto;
+		height: 32px;
 	}
 }
 .biosha-result__damage {

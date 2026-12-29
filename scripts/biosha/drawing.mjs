@@ -1,4 +1,4 @@
-// The drawings of Biosha, the boss of «The Avengers, Bioshasday». After changing them, run
+// The drawings of Biosha, the boss of «Bioshas Atack». After changing them, run
 // scripts/render-biosha.mjs. Each part keeps its own coordinates and the point it turns around.
 //
 // Drawn like the original monsters: three-quarter view facing left, thin outlines in a dark tone of

@@ -29,13 +29,13 @@ import {
 import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 
 export async function ensureJobsExist(clanChampionshipEnabled = false, bioshaStart: Date | null = null) {
-	// The Avengers, Bioshasday: with a start date, or until the last one is closed and its prizes are given.
+	// Bioshas Atack: with a start date, or until the last one is closed and its prizes are given.
 	if (bioshaStart || (await prisma.bioshaEvent.count({ where: { rewardedAt: null } }))) {
 		await prisma.jobDefinition.upsert({
 			where: { key: BIOSHA_EVENT_JOB_KEY },
 			create: {
 				key: BIOSHA_EVENT_JOB_KEY,
-				name: 'The Avengers, Bioshasday: start, news, ending and prizes',
+				name: 'Bioshas Atack: start, news, ending and prizes',
 				type: 'INTERVAL',
 				timezone: 'UTC',
 				intervalMs: 60_000,

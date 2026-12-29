@@ -14,6 +14,7 @@ export interface OfficialNewsItem {
 	content: string;
 	publishedAt: string;
 	thumbnail?: 'founder-gem' | 'clan-championship' | null;
+	coverRevision?: number | null;
 	imageVersion?: string | null;
 	poll: {
 		id: number;
@@ -38,6 +39,9 @@ export const NewsService = {
 		return api.get<PublicNewsListItem[]>(`/news/page/${page}`, {
 			params: { lang }
 		});
+	},
+	getCoverUrl(id: number, v: number) {
+		return API_BASE + '/news/' + id + '/cover?v=' + v;
 	},
 	getImageUrl(newsId: number, version?: string): string {
 		const url = `${API_BASE}/news/${newsId}/image`;

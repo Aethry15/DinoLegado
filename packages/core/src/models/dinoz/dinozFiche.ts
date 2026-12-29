@@ -24,6 +24,12 @@ import { DinozStatusDTO } from './dinozStatus.js';
 /** Applies to new names only. Existing Dinoz keep their full names. */
 export const DINOZ_NAME_MAX_LENGTH = 12;
 
+export interface ScenarioWait {
+	key: 'alzaim' | 'fmedal' | 'caush' | 'kabuki' | 'nimba2' | 'mbegin' | 'mayinca' | 'frutox' | 'vegetox';
+	waitUntilMs: number;
+	serverNowMs?: number;
+}
+
 // This is the model to use to communicate with the front
 export interface DinozFiche {
 	id: number;
@@ -33,6 +39,7 @@ export interface DinozFiche {
 	clanEggRank?: ClanEggRank;
 	state: DinozState | null;
 	level: number;
+	scenarioWaits?: ScenarioWait[];
 	currentMission?: DinozCurrentMission | null;
 	leaderId: number | null;
 	followers: Pick<DinozFiche, 'id' | 'fight' | 'remaining' | 'gather' | 'name'>[];
@@ -113,6 +120,7 @@ export interface DinozPublicFiche {
 	name: string;
 	display: string;
 	isFrozen: boolean;
+	isDojoActive?: boolean;
 	life: number;
 	maxLife: number;
 	level: number;

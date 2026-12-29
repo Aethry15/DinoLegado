@@ -1,12 +1,14 @@
 /**
- * The Avengers, Bioshasday: one Biosha for the whole server, attacked once every five minutes by each
+ * Bioshas Atack: one Biosha for the whole server, attacked once every five minutes by each
  * player, the prize for everyone if he falls, and the news that open and close the event.
  */
 import {
 	BIOSHA_ATTACK_WAIT_MS,
 	BIOSHA_DURATION_MS,
+	BIOSHA_MAX_EGGS,
 	BIOSHA_MAX_HP,
 	type BioshaAttackResult,
+	type BioshaClock,
 	type BioshaResponse
 } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { CLAN_EGG_ITEM_IDS } from '@dinorpg/core/models/clan/clanEgg.js';
@@ -36,6 +38,7 @@ vi.mock('@dinorpg/core/models/biosha/bioshaEvent.js', async original => ({
 }));
 
 const HOUR = 3_600_000;
+const DURATION_HOURS = BIOSHA_DURATION_MS / HOUR;
 let server: FastifyInstance;
 
 // These two tables of the news are made by hand on the real server: no migration creates them.
@@ -140,7 +143,13 @@ describe('attacks on Biosha', () => {
 		});
 		const { hp } = await prisma.bioshaEvent.findUniqueOrThrow({ where: { id: event.id } });
 		expect(hp).toBe(BIOSHA_MAX_HP - fight.biosha.damage);
-		expect(fight.biosha).toMatchObject({ hp, position: 1, totalDamage: fight.biosha.damage });
+		expect(hp).toBeGreaterThan(0);
+		expect(fight.biosha).toMatchObject({ position: 1, totalDamage: fight.biosha.damage });
+		// The page draws his bar, but nobody is told how many points it is.
+		const { event: seen } = await player.see();
+		expect(seen?.life).toBe(Math.ceil((200 * hp) / BIOSHA_MAX_HP) / 2);
+		expect(seen).not.toHaveProperty('hp');
+		expect(seen).not.toHaveProperty('maxHp');
 		const after = await prisma.dinoz.findUniqueOrThrow({ where: { id: player.leader.id } });
 		expect(after).toMatchObject({ life: before.life, experience: before.experience + fight.xpEarned, fight: false });
 		expect(await potionsOf(player.user.id)).toBe(50);
@@ -297,6 +306,35 @@ describe('attacks on Biosha', () => {
 		expect(ranking.map(row => row.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
 	});
 
+	it('brings a rank egg 15 % of the time, three at most for each account in the whole event', async () => {
+		const event = await openEvent();
+		const player = await newPlayer({ nbrUpFire: 9, nbrUpWood: 9, nbrUpWater: 9, nbrUpLightning: 9, nbrUpAir: 9 });
+		const eggs = async () =>
+			(
+				await prisma.userItems.aggregate({
+					where: { userId: player.user.id, itemId: { in: Object.values(CLAN_EGG_ITEM_IDS) } },
+					_sum: { quantity: true }
+				})
+			)._sum.quantity ?? 0;
+		let found = 0;
+		for (let attack = 0; attack < 200 && found < BIOSHA_MAX_EGGS; attack++) {
+			await prisma.dinoz.update({ where: { id: player.leader.id }, data: { fight: true } });
+			const { biosha } = await player.hit();
+			if (biosha.eggRank) found++;
+			expect(biosha.eggs).toBe(found);
+		}
+		expect(found).toBe(BIOSHA_MAX_EGGS);
+		expect(await eggs()).toBe(BIOSHA_MAX_EGGS);
+		expect((await player.see()).player).toMatchObject({ eggs: BIOSHA_MAX_EGGS });
+		// As if luck never failed: there are no more, with any Dinoz.
+		const luck = vi.spyOn(Math, 'random').mockReturnValue(0.01);
+		await prisma.dinoz.update({ where: { id: player.leader.id }, data: { fight: true } });
+		const last = await player.hit().finally(() => luck.mockRestore());
+		expect(last.biosha).toMatchObject({ eggRank: null, eggs: BIOSHA_MAX_EGGS });
+		expect(await eggs()).toBe(BIOSHA_MAX_EGGS);
+		expect((await prisma.bioshaEvent.findUniqueOrThrow({ where: { id: event.id } })).hp).toBeGreaterThan(0);
+	}, 60_000);
+
 	it('refuses who cannot fight, without spending the attack', async () => {
 		const player = await newPlayer();
 		expect((await player.attack()).json()).toMatchObject({ code: 'biosha.notActive' });
@@ -309,6 +347,19 @@ describe('attacks on Biosha', () => {
 		expect(await prisma.bioshaFighter.count()).toBe(0);
 		expect(await potionsOf(away.user.id)).toBe(50);
 		expect(await prisma.dinoz.count({ where: { fight: false } })).toBe(0);
+	});
+
+	it('tells every page until when he is around, and nothing once he falls', async () => {
+		const { user } = await newPlayer();
+		const cookie = await createFixturePlayerSession(user.id);
+		const clock = async () =>
+			(await server.inject({ method: 'GET', url: '/api/biosha/clock', headers: { cookie } })).json<BioshaClock>();
+		expect(await clock()).toEqual({ endAt: null });
+		const event = await openEvent();
+		expect(await clock()).toEqual({ endAt: event.endAt.toISOString() });
+		await prisma.bioshaEvent.update({ where: { id: event.id }, data: { hp: 0 } });
+		expect(await clock()).toEqual({ endAt: null });
+		expect((await server.inject({ method: 'GET', url: '/api/biosha/clock' })).statusCode).toBe(401);
 	});
 
 	it('shows the action only in Fuerzabruta and only while he is there', async () => {
@@ -355,19 +406,19 @@ describe('the end of Biosha', () => {
 		expect(news[0].content).toContain('El premio es para todo el servidor');
 		// Closing again changes nothing.
 		expect(await advanceBioshaEvent(null)).toEqual({ started: false, closed: 0 });
-		expect((await players[0].see()).event).toMatchObject({ status: 'defeated', hp: 0 });
+		expect((await players[0].see()).event).toMatchObject({ status: 'defeated', life: 0 });
 	});
 
-	it('escapes when the 48 hours go by, and nobody can attack him any more', async () => {
-		const event = await openEvent({ hoursAgo: 49, hp: 12_345 });
+	it('escapes when his time goes by, and nobody can attack him any more', async () => {
+		const event = await openEvent({ hoursAgo: DURATION_HOURS + 1, hp: 12_345 });
 		const player = await newPlayer();
 		expect((await player.attack()).json()).toMatchObject({ code: 'biosha.notActive' });
 		expect(await advanceBioshaEvent(event.startAt)).toEqual({ started: false, closed: 1 });
 		const [article] = await listOfficialNews(1, 'ES', []);
 		expect(article).toMatchObject({ type: 'biosha_end', title: 'Biosha huye y DinoLegado sigue en pie' });
-		expect(article.content).toMatch(/12.?345 puntos de vida/);
+		expect(article.content).not.toMatch(/\d/);
 		expect(article.content).not.toContain('premio');
-		expect((await player.see()).event).toMatchObject({ status: 'escaped', hp: 12_345 });
+		expect((await player.see()).event).toMatchObject({ status: 'escaped', life: 4.5 });
 	});
 });
 
@@ -381,6 +432,8 @@ describe('the prize for the whole server', () => {
 	it('is the same for everyone when he falls, once, whether they attacked him or not', async () => {
 		const event = await openEvent({ hp: 1 });
 		const player = await newPlayer();
+		// Their last blow brings no egg of its own: only the one of the prize is counted.
+		await prisma.bioshaFighter.create({ data: { eventId: event.id, userId: player.user.id, eggs: BIOSHA_MAX_EGGS } });
 		const others = await Promise.all(Array.from({ length: 6 }, () => createTestUser()));
 		const everyone = [player.user, ...others];
 		const { tickets } = await prizes(others[0].id);
@@ -423,7 +476,7 @@ describe('the prize for the whole server', () => {
 	});
 
 	it('is for nobody if he escapes', async () => {
-		await openEvent({ hoursAgo: 49, hp: 5 });
+		await openEvent({ hoursAgo: DURATION_HOURS + 1, hp: 5 });
 		const { id } = await createTestUser();
 		await advanceBioshaEvent(null);
 		expect(await rewardBioshaPlayers()).toBe(0);
@@ -447,16 +500,15 @@ describe('the start of the event', () => {
 		expect(await prisma.bioshaEvent.count()).toBe(1);
 		expect((await getBiosha(userId, at(1))).event).toMatchObject({
 			status: 'active',
-			hp: 100_000,
-			maxHp: 100_000,
-			endAt: at(48).toISOString()
+			life: 100,
+			endAt: at(DURATION_HOURS).toISOString()
 		});
 		const translations = await prisma.newsTranslation.findMany({ orderBy: { lang: 'asc' } });
 		expect(translations.map(text => text.lang).sort()).toEqual(['DE', 'EN', 'ES', 'FR']);
 	});
 
-	it('does not start once its two days are over', async () => {
-		expect(await advanceBioshaEvent(startAt, at(48))).toEqual({ started: false, closed: 0 });
+	it('does not start once its days are over', async () => {
+		expect(await advanceBioshaEvent(startAt, at(DURATION_HOURS))).toEqual({ started: false, closed: 0 });
 		expect(await prisma.bioshaEvent.count()).toBe(0);
 	});
 
@@ -465,12 +517,12 @@ describe('the start of the event', () => {
 		const started = new Date(Date.now() - HOUR);
 		await advanceBioshaEvent(started);
 		const [article] = await listOfficialNews(1, 'ES', []);
-		expect(article).toMatchObject({ type: 'biosha_hack', title: 'The Avengers, Bioshasday' });
+		expect(article).toMatchObject({ type: 'biosha_hack', title: 'Bioshas Atack' });
 		for (const words of [
 			'Aethry y Freenzy',
 			'Ethernal',
 			'Fuerzabruta',
-			'48 horas',
+			'lo destruiré el ',
 			'inevitable',
 			'cada 5 minutos, todas las veces que quieran'
 		])

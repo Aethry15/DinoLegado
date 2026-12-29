@@ -1,18 +1,17 @@
 <template>
 	<div class="biosha-life">
-		<p class="biosha-life__label">
+		<p>
 			<strong>{{ t('biosha.life') }}</strong>
-			<span>{{ t('biosha.lifeValue', { hp: format(event.hp), max: format(event.maxHp) }) }}</span>
 		</p>
 		<div
 			class="biosha-life__bar"
 			role="progressbar"
 			:aria-label="t('biosha.life')"
 			aria-valuemin="0"
-			:aria-valuemax="event.maxHp"
-			:aria-valuenow="event.hp"
+			aria-valuemax="100"
+			:aria-valuenow="event.life"
 		>
-			<span :style="{ width: `${share}%` }" />
+			<span :style="{ width: `${event.life}%` }" />
 		</div>
 		<p class="biosha-life__state">
 			<template v-if="event.status === 'defeated'">
@@ -20,7 +19,7 @@
 				<strong v-if="event.finisher">{{ t('biosha.finisher', { name: event.finisher.name }) }}</strong>
 			</template>
 			<template v-else-if="event.status === 'escaped' || !left">
-				{{ t('biosha.escaped', { hp: format(event.hp) }) }}
+				{{ t('biosha.escaped') }}
 			</template>
 			<template v-else>
 				{{ t('biosha.timeLeft') }} <strong class="biosha-life__clock" role="timer">{{ text }}</strong>
@@ -31,16 +30,12 @@
 
 <script setup lang="ts">
 import type { BioshaEventState } from '@dinorpg/core/models/biosha/bioshaEvent.js';
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useBioshaClock } from '../../utils/biosha/useBioshaClock';
 
 const props = defineProps<{ event: BioshaEventState }>();
-const { t, locale } = useI18n({ useScope: 'global' });
-const format = (value: number) => value.toLocaleString(locale.value);
-/** While he has any life left, a sliver of the bar is always seen. */
-const share = computed(() => (props.event.hp ? Math.max(0.6, (100 * props.event.hp) / props.event.maxHp) : 0));
+const { t } = useI18n({ useScope: 'global' });
 const { left, text } = useBioshaClock(() => props.event.endAt);
 </script>
 
@@ -54,13 +49,6 @@ const { left, text } = useBioshaClock(() => props.event.endAt);
 	p {
 		margin: 0;
 	}
-}
-.biosha-life__label {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 2px 12px;
-	font-variant-numeric: tabular-nums;
 }
 .biosha-life__bar {
 	box-sizing: border-box;

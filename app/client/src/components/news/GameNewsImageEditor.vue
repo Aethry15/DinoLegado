@@ -1,5 +1,5 @@
 <template>
-	<fieldset class="news-image-editor">
+	<fieldset class="news-image-editor" :class="{ wide: cover }">
 		<legend>{{ words.image }}</legend>
 		<img v-if="preview || storedImage" class="news-image-editor__preview" :src="preview || storedImage" alt="" />
 		<label>
@@ -7,12 +7,12 @@
 			<input
 				type="file"
 				accept="image/png,image/jpeg,image/webp"
-				aria-describedby="game-news-image-formats"
+				:aria-describedby="hint"
 				:disabled="busy"
 				@change="selectImage"
 			/>
 		</label>
-		<small id="game-news-image-formats">{{ words.formats }}</small>
+		<small :id="hint">{{ words.formats }}</small>
 		<p v-if="invalid" role="alert">{{ words.invalid }}</p>
 		<button v-if="selectedFile" type="button" :disabled="busy" @click="emit('save', selectedFile)">
 			{{ words.save }}
@@ -24,7 +24,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-defineProps<{ storedImage?: string; busy: boolean }>();
+const props = defineProps<{ cover?: boolean; storedImage?: string; busy: boolean }>();
 const emit = defineEmits<{ save: [file: File] }>();
 const { locale } = useI18n();
 const labels = {
@@ -61,7 +61,21 @@ const labels = {
 		invalid: 'Wähle eine PNG-, JPEG- oder WebP-Datei bis 1 MB.'
 	}
 };
-const words = computed(() => labels[locale.value.toUpperCase() as keyof typeof labels] ?? labels.EN);
+
+const hint = computed(() => (props.cover ? 'news-cover-formats' : 'game-news-image-formats'));
+const covers = {
+	ES: ['Portada del campeonato', 'Cambiar portada', 'Guardar portada'],
+	EN: ['Championship banner', 'Change banner', 'Save banner'],
+	DE: ['Titelbild der Meisterschaft', 'Titelbild ändern', 'Titelbild speichern'],
+	FR: ['Bannière du championnat', 'Changer la bannière', 'Enregistrer la bannière']
+};
+const words = computed(() => {
+	const lang = locale.value.toUpperCase() as keyof typeof labels;
+	const base = labels[lang] ?? labels.EN;
+	const [image, replace, save] = covers[lang] ?? covers.EN;
+	return props.cover ? { ...base, image, replace, save, formats: base.formats + ' 1036 × 520 px' } : base;
+});
+
 const selectedFile = ref<File>();
 const preview = ref('');
 const invalid = ref(false);
@@ -105,5 +119,10 @@ onBeforeUnmount(() => {
 	border: 1px solid #b17b42;
 	background: #63351e;
 	object-fit: contain;
+}
+.wide .news-image-editor__preview {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1036/520;
 }
 </style>

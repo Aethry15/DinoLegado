@@ -191,6 +191,30 @@ export async function digWithDinoz(userId: string, dinozId: number): Promise<Dig
 	if (!treasure && activeDinoz.placeId === PlaceEnum.MINES_DE_CORAIL) {
 		throw new ExpectedError('shovelMine');
 	}
+	// Al no recuerda el lugar. La primera excavación ordinaria libre de otros objetivos da el robot.
+	if (!treasure && player.scenarios.some(s => s.scenarioKey === 'joujou' && s.progression === 11)) {
+		return prisma.$transaction(async tx => {
+			const claimed = await tx.userScenario.updateMany({
+				where: { userId, scenarioKey: 'joujou', progression: 11 },
+				data: { progression: 12 }
+			});
+			if (claimed.count !== 1) throw new ExpectedError('dialogNotAvailable');
+			if (await breakShovel(activeDinoz.id, statusIds, tx)) {
+				await incrementUserStat(StatTracking.BROKEN_SHOVEL, userId, 1, tx);
+			}
+			return {
+				treasureId: 'joujou_robot',
+				rewards: [
+					{
+						type: 'scenario' as const,
+						scenarioKey: 'joujou',
+						progression: 12,
+						messageKey: 'scenarios.joujou.texts.robot'
+					}
+				]
+			};
+		});
+	}
 	if (treasure?.id === 'fourth_star') {
 		return prisma.$transaction(async tx => {
 			const claimed = await advanceStarScenarioWithRewardTx(tx, {

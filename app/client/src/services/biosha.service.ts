@@ -1,6 +1,7 @@
 import {
 	BIOSHA_QUEUE_SIZE,
 	type BioshaAttackResult,
+	type BioshaClock,
 	type BioshaResponse
 } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
@@ -11,6 +12,10 @@ export const BioshaService = {
 	/** With a Dinoz, the answer also says what its attack costs. */
 	get(dinozId?: number): Promise<BioshaResponse> {
 		return api.get<BioshaResponse>(dinozId ? `/biosha?dinozId=${dinozId}` : '/biosha');
+	},
+	/** Until when he is around, or null if he is not. */
+	clock(): Promise<BioshaClock> {
+		return api.get<BioshaClock>('/biosha/clock');
 	},
 	attack(dinozId: number, potions: number): Promise<FightResult & { biosha: BioshaAttackResult }> {
 		return api.post<FightResult & { biosha: BioshaAttackResult }>(

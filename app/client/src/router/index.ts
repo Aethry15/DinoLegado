@@ -796,7 +796,9 @@ const router = createRouter({
 	history: createWebHistory(),
 	// @ts-ignore
 	routes,
-	scrollBehavior(_to, _from, savedPosition) {
+	scrollBehavior(to, _from, savedPosition) {
+		// The news page takes the player to the one of the link.
+		if (to.name === 'NewsPage' && to.hash) return false;
 		if (!isMobileViewport()) {
 			return savedPosition ?? false;
 		}

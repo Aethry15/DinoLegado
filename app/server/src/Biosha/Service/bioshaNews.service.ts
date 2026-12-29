@@ -8,7 +8,7 @@ type Tx = Prisma.TransactionClient;
 type Copy = [title: string, content: string];
 
 /**
- * The two news of «The Avengers, Bioshasday»: the one Biosha writes when he takes the server and the one
+ * The two news of «Bioshas Atack»: the one Biosha writes when he takes the server and the one
  * that tells how it ended. They live in the automatic news namespace and always show in the official news,
  * whatever the automatic sources the server enables.
  */
@@ -22,19 +22,21 @@ const number = (lang: EditorialLanguage, value: number) => value.toLocaleString(
 
 export interface BioshaEnding {
 	defeated: boolean;
-	hpLeft: number;
 	finisher: string | null;
 	fighters: number;
 	top: Pick<BioshaRankingEntry, 'position' | 'name' | 'damage'>[];
 }
 
 /** Written by Biosha himself, from the first word to the last. His life and the ranking are seen when facing him. */
-export function bioshaHackCopy(lang: EditorialLanguage): Copy {
+export function bioshaHackCopy(lang: EditorialLanguage, endAt: Date): Copy {
+	const lastDay = new Date(endAt.getTime() - 1)
+		.toLocaleDateString(locales[lang], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+		.replace(',', lang === 'DE' ? ',' : '');
 	const texts: Record<EditorialLanguage, Copy> = {
 		ES: [
-			'The Avengers, Bioshasday',
+			'Bioshas Atack',
 			[
-				'JA JA JA JA. Soy Biosha. He tomado el servidor y lo destruiré en las próximas 48 horas.',
+				`JA JA JA JA. Soy Biosha. He tomado el servidor y lo destruiré el ${lastDay}.`,
 				'',
 				'Tengo secuestrados a sus 2 admins, Aethry y Freenzy. Nadie va a venir a salvarlos.',
 				'',
@@ -48,9 +50,9 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 			].join('\n')
 		],
 		EN: [
-			'The Avengers, Bioshasday',
+			'Bioshas Atack',
 			[
-				'HA HA HA HA. I am Biosha. I have taken the server and I will destroy it within the next 48 hours.',
+				`HA HA HA HA. I am Biosha. I have taken the server and I will destroy it on ${lastDay}.`,
 				'',
 				'I have kidnapped your 2 admins, Aethry and Freenzy. Nobody is coming to save them.',
 				'',
@@ -64,9 +66,9 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 			].join('\n')
 		],
 		FR: [
-			'The Avengers, Bioshasday',
+			'Bioshas Atack',
 			[
-				'HA HA HA HA. Je suis Biosha. J’ai pris le serveur et je le détruirai dans les prochaines 48 heures.',
+				`HA HA HA HA. Je suis Biosha. J’ai pris le serveur et je le détruirai le ${lastDay}.`,
 				'',
 				'J’ai enlevé vos 2 admins, Aethry et Freenzy. Personne ne viendra les sauver.',
 				'',
@@ -80,9 +82,9 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 			].join('\n')
 		],
 		DE: [
-			'The Avengers, Bioshasday',
+			'Bioshas Atack',
 			[
-				'HA HA HA HA. Ich bin Biosha. Ich habe den Server übernommen und werde ihn in den nächsten 48 Stunden zerstören.',
+				`HA HA HA HA. Ich bin Biosha. Ich habe den Server übernommen und werde ihn am ${lastDay}, zerstören.`,
 				'',
 				'Ich habe eure 2 Admins entführt, Aethry und Freenzy. Niemand wird sie retten.',
 				'',
@@ -102,27 +104,26 @@ export function bioshaHackCopy(lang: EditorialLanguage): Copy {
 export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Copy {
 	const { defeated, finisher } = ending;
 	const fighters = number(lang, ending.fighters);
-	const hp = number(lang, ending.hpLeft);
 	const top = ending.top.map(({ position, name, damage }) => `- ${position}. ${name}: ${number(lang, damage)}`);
 	const texts = {
 		ES: {
 			title: defeated ? '¡Biosha ha caído! DinoLegado está a salvo' : 'Biosha huye y DinoLegado sigue en pie',
 			intro: defeated
 				? `Entre ${fighters} jugadores le quitaron toda la vida a Biosha. Aethry y Freenzy están libres y el servidor vuelve a ser de todos.`
-				: `Pasaron las 48 horas y Biosha no pudo destruir nada. Le quedaban ${hp} puntos de vida: soltó a Aethry y Freenzy y escapó de Fuerzabruta.`,
+				: `Se acabó el plazo y Biosha no pudo destruir nada. Soltó a Aethry y Freenzy y escapó de Fuerzabruta.`,
 			finisher: `El golpe final fue de ${finisher}.`,
 			heading: 'Los que más daño le hicieron',
-			outro: '¡Gracias a todos los que resistieron en The Avengers, Bioshasday!',
+			outro: '¡Gracias a todos los que resistieron en Bioshas Atack!',
 			prize: 'El premio es para todo el servidor y llega a cada jugador en unos minutos.'
 		},
 		EN: {
 			title: defeated ? 'Biosha has fallen! DinoLegado is safe' : 'Biosha flees and DinoLegado still stands',
 			intro: defeated
 				? `Together, ${fighters} players took all of Biosha's life. Aethry and Freenzy are free and the server belongs to everyone again.`
-				: `The 48 hours went by and Biosha could not destroy anything. He had ${hp} life left: he let Aethry and Freenzy go and fled from Forcebrut.`,
+				: `Time ran out and Biosha could not destroy anything. He let Aethry and Freenzy go and fled from Forcebrut.`,
 			finisher: `The final blow came from ${finisher}.`,
 			heading: 'Most damage dealt',
-			outro: 'Thank you to everyone who resisted in The Avengers, Bioshasday!',
+			outro: 'Thank you to everyone who resisted in Bioshas Atack!',
 			prize: 'The prize is for the whole server and reaches each player in a few minutes.'
 		},
 		FR: {
@@ -131,20 +132,20 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: 'Biosha s’enfuit et DinoLegado tient toujours debout',
 			intro: defeated
 				? `À ${fighters} joueurs, vous avez pris toute la vie de Biosha. Aethry et Freenzy sont libres et le serveur est de nouveau à tous.`
-				: `Les 48 heures sont passées et Biosha n’a rien pu détruire. Il lui restait ${hp} points de vie : il a relâché Aethry et Freenzy et s’est enfui de Forcebrut.`,
+				: `Le délai est écoulé et Biosha n’a rien pu détruire. Il a relâché Aethry et Freenzy et s’est enfui de Forcebrut.`,
 			finisher: `Le coup final a été porté par ${finisher}.`,
 			heading: 'Le plus de dégâts infligés',
-			outro: 'Merci à tous ceux qui ont résisté lors de The Avengers, Bioshasday !',
+			outro: 'Merci à tous ceux qui ont résisté lors de Bioshas Atack !',
 			prize: 'La récompense est pour tout le serveur et arrive chez chaque joueur dans quelques minutes.'
 		},
 		DE: {
 			title: defeated ? 'Biosha ist gefallen! DinoLegado ist gerettet' : 'Biosha flieht und DinoLegado steht noch',
 			intro: defeated
 				? `Gemeinsam haben ${fighters} Spieler Biosha das ganze Leben genommen. Aethry und Freenzy sind frei und der Server gehört wieder allen.`
-				: `Die 48 Stunden sind vorbei und Biosha konnte nichts zerstören. Er hatte noch ${hp} Lebenspunkte: Er ließ Aethry und Freenzy frei und floh aus Forcebrut.`,
+				: `Die Frist ist abgelaufen und Biosha konnte nichts zerstören. Er ließ Aethry und Freenzy frei und floh aus Forcebrut.`,
 			finisher: `Der letzte Schlag kam von ${finisher}.`,
 			heading: 'Der meiste Schaden',
-			outro: 'Danke an alle, die bei The Avengers, Bioshasday Widerstand geleistet haben!',
+			outro: 'Danke an alle, die bei Bioshas Atack Widerstand geleistet haben!',
 			prize: 'Der Preis ist für den ganzen Server und erreicht jeden Spieler in ein paar Minuten.'
 		}
 	}[lang];
@@ -181,8 +182,8 @@ async function publish(
 	return true;
 }
 
-export function publishBioshaHackNews(tx: Tx, eventId: number, startAt: Date) {
-	return publish(tx, `${slugPrefix}hack-${eventId}`, 'biosha_hack', startAt, bioshaHackCopy);
+export function publishBioshaHackNews(tx: Tx, eventId: number, startAt: Date, endAt: Date) {
+	return publish(tx, `${slugPrefix}hack-${eventId}`, 'biosha_hack', startAt, lang => bioshaHackCopy(lang, endAt));
 }
 
 export function publishBioshaEndNews(tx: Tx, eventId: number, ending: BioshaEnding, endedAt: Date) {

@@ -1,12 +1,13 @@
 /**
- * The screens of The Avengers, Bioshasday: the hacked news, the page of Biosha and its texts in the four languages.
+ * The screens of Bioshas Atack: the hacked news, the page of Biosha and its texts in the four languages.
  */
 import type { BioshaResponse } from '@dinorpg/core/models/biosha/bioshaEvent.js';
-import { BIOSHA_TAUNTS } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { BIOSHA_DURATION_MS, BIOSHA_TAUNTS } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 
+import BioshaBanner from '../../src/components/biosha/BioshaBanner.vue';
 import HackedNews from '../../src/components/biosha/HackedNews.vue';
 import DE from '../../src/i18n/locales/DE.json';
 import EN from '../../src/i18n/locales/EN.json';
@@ -15,7 +16,7 @@ import FR from '../../src/i18n/locales/FR.json';
 import BioshaPage from '../../src/pages/BioshaPage.vue';
 import { clockText } from '../../src/utils/biosha/useBioshaClock';
 
-const service = vi.hoisted(() => ({ get: vi.fn(), attack: vi.fn() }));
+const service = vi.hoisted(() => ({ get: vi.fn(), attack: vi.fn(), clock: vi.fn() }));
 const user = vi.hoisted(() => ({ isLogged: true, id: 'me' }));
 const handle = vi.hoisted(() => vi.fn());
 vi.mock('../../src/services/biosha.service', () => ({ BioshaService: service }));
@@ -52,8 +53,7 @@ const response = (event: object | null = {}, player: object = {}, cost: object =
 		event: event && {
 			id: 1,
 			status: 'active',
-			hp: 19_580,
-			maxHp: 50_000,
+			life: 39.5,
 			startAt: new Date(now.getTime() - 3 * HOUR).toISOString(),
 			endAt: new Date(now.getTime() + 45 * HOUR).toISOString(),
 			defeatedAt: null,
@@ -107,19 +107,22 @@ describe('the hacked news', () => {
 	it('shows the codes, the countdown and every word of Biosha, without his life or the ranking', async () => {
 		const wrapper = open();
 		expect(wrapper.find('.hacked__code').text()).toContain('admins/aethry ..... LOCKED');
-		expect(wrapper.find('.hacked__clock').text()).toContain('47:00:00');
+		expect(wrapper.find('.hacked__clock').text()).toContain('119:00:00');
 		expect(wrapper.findAll('.hacked__text').map(text => text.text())).toEqual([
 			'JA JA JA JA. Soy Biosha.',
 			'Ni así me van a despeinar.'
 		]);
-		expect(wrapper.text()).not.toMatch(/ranking|clasificaci|vida|50.?000/i);
+		expect(wrapper.text()).not.toMatch(/ranking|clasificaci|vida|[35]0.?000/i);
 		await vi.advanceTimersByTimeAsync(1000);
-		expect(wrapper.find('.hacked__clock').text()).toContain('46:59:59');
+		expect(wrapper.find('.hacked__clock').text()).toContain('118:59:59');
 		wrapper.unmount();
 	});
 
 	it('stops the countdown when the time is up or Biosha has already fallen', () => {
-		for (const wrapper of [open({ publishedAt: new Date(now.getTime() - 49 * HOUR) }), open({ over: true })]) {
+		for (const wrapper of [
+			open({ publishedAt: new Date(now.getTime() - BIOSHA_DURATION_MS - HOUR) }),
+			open({ over: true })
+		]) {
 			expect(wrapper.find('.hacked__clock').text()).toBe('El plazo de Biosha ha terminado');
 			wrapper.unmount();
 		}
@@ -132,12 +135,52 @@ describe('the hacked news', () => {
 	});
 });
 
+describe('the banner of every page', () => {
+	const open = async (endAt: string | null) => {
+		service.clock.mockResolvedValue({ endAt });
+		const wrapper = mount(BioshaBanner, { global: global() });
+		await flushPromises();
+		return wrapper;
+	};
+
+	it('has the title and the time left, and leads to the news of Biosha', async () => {
+		const wrapper = await open(new Date(now.getTime() + 100 * HOUR).toISOString());
+		expect(wrapper.text()).toContain('Bioshas Atack');
+		expect(wrapper.find('[role=timer]').text()).toBe('100:00:00');
+		expect(wrapper.findComponent(RouterLinkStub).props('to')).toEqual({ name: 'NewsPage', hash: '#biosha' });
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(wrapper.find('[role=timer]').text()).toBe('99:59:59');
+		// He falls: a minute later it is gone.
+		service.clock.mockResolvedValue({ endAt: null });
+		await vi.advanceTimersByTimeAsync(60_000);
+		await flushPromises();
+		expect(wrapper.find('[role=timer]').exists()).toBe(false);
+		wrapper.unmount();
+	});
+
+	it('comes out on its own when the event starts, and stays hidden if the server does not answer', async () => {
+		const wrapper = await open(null);
+		expect(wrapper.findComponent(RouterLinkStub).exists()).toBe(false);
+		service.clock.mockRejectedValue(new Error('down'));
+		await vi.advanceTimersByTimeAsync(60_000);
+		await flushPromises();
+		expect(wrapper.findComponent(RouterLinkStub).exists()).toBe(false);
+		service.clock.mockResolvedValue({ endAt: new Date(Date.now() + HOUR).toISOString() });
+		await vi.advanceTimersByTimeAsync(60_000);
+		await flushPromises();
+		expect(wrapper.find('[role=timer]').text()).toBe('00:59:00');
+		wrapper.unmount();
+	});
+});
+
 describe('the page of Biosha', () => {
 	it('shows his life, the time left and who hits him hardest', async () => {
 		const wrapper = await openPage();
-		expect(wrapper.find('h1').text()).toBe('The Avengers, Bioshasday');
-		expect(wrapper.find('[role=progressbar]').attributes('aria-valuenow')).toBe('19580');
+		expect(wrapper.find('h1').text()).toBe('Bioshas Atack');
+		expect(wrapper.find('[role=progressbar]').attributes('aria-valuenow')).toBe('39.5');
 		expect(wrapper.find('[role=timer]').text()).toBe('45:00:00');
+		// The bar is all they see of his life.
+		expect(wrapper.find('.biosha-life').text().replace('45:00:00', '')).not.toMatch(/\d/);
 		expect(wrapper.find('.biosha__attack').text()).toBe('Atacar a Biosha');
 		expect(wrapper.text()).toContain('cada 5 minutos, todas las veces que quieras');
 		expect(wrapper.find('.biosha-board__me').text()).toContain('Yo');
@@ -155,11 +198,11 @@ describe('the page of Biosha', () => {
 			levelUp: true,
 			biosha: {
 				damage: 379,
-				hp: 19_201,
-				maxHp: 50_000,
 				totalDamage: 1716,
 				position: 2,
-				defeated: false
+				defeated: false,
+				eggRank: 'S',
+				eggs: 2
 			}
 		});
 		const button = wrapper.find('.biosha__attack');
@@ -176,6 +219,7 @@ describe('the page of Biosha', () => {
 		const result = wrapper.find('.biosha-result').text();
 		expect(result).toContain('Le quitaste 379 puntos de vida a Biosha.');
 		expect(result).toMatch(/Ganaste 6.?100 de oro y 159 de experiencia\./);
+		expect(result).toContain('¡Encontraste un huevo de rango S! Llevas 2 de 3.');
 		expect(result).toContain('¡Hay un Dino listo para subir de nivel!');
 		await wrapper.find('.biosha-result button').trigger('click');
 		expect(wrapper.find('.fight').exists()).toBe(false);
@@ -233,7 +277,7 @@ describe('the page of Biosha', () => {
 	it('looks again at Biosha when an attack is refused', async () => {
 		const wrapper = await openPage();
 		service.attack.mockRejectedValue(new Error('biosha.defeated'));
-		service.get.mockResolvedValue(response({ status: 'defeated', hp: 0, finisher: { id: 'other', name: 'Rival' } }));
+		service.get.mockResolvedValue(response({ status: 'defeated', life: 0, finisher: { id: 'other', name: 'Rival' } }));
 		await wrapper.find('.biosha__attack').trigger('click');
 		await flushPromises();
 		expect(handle).toHaveBeenCalledTimes(1);
@@ -245,10 +289,10 @@ describe('the page of Biosha', () => {
 
 	it('refreshes the shared life every 30 seconds, and stays quiet without an event', async () => {
 		const wrapper = await openPage();
-		service.get.mockResolvedValue(response({ hp: 100 }));
+		service.get.mockResolvedValue(response({ life: 12 }));
 		await vi.advanceTimersByTimeAsync(30_000);
 		await flushPromises();
-		expect(wrapper.find('[role=progressbar]').attributes('aria-valuenow')).toBe('100');
+		expect(wrapper.find('[role=progressbar]').attributes('aria-valuenow')).toBe('12');
 		wrapper.unmount();
 		const empty = await openPage(response(null));
 		expect(empty.text()).toContain('No hay ninguna batalla contra Biosha en este momento.');
@@ -266,7 +310,7 @@ describe('the texts', () => {
 		for (const locale of [ES, EN, FR, DE]) {
 			expect(keys(locale.biosha)).toEqual(keys(ES.biosha));
 			expect(keys(locale.toast.biosha)).toEqual(keys(ES.toast.biosha));
-			expect(locale.biosha.title).toBe('The Avengers, Bioshasday');
+			expect(locale.biosha.title).toBe('Bioshas Atack');
 			expect(locale.pageTitle.biosha).toContain(locale.biosha.title);
 			expect(locale.action.name.biosha && locale.action.description.biosha).toBeTruthy();
 			expect(locale.fight.monster.biosha).toBe('Biosha');

@@ -1,4 +1,4 @@
--- «The Avengers, Bioshasday»: the two news of the event, his shared life and what each player took off it.
+-- «Bioshas Atack»: the two news of the event, his shared life and what each player took off it.
 ALTER TYPE "NewsType" ADD VALUE IF NOT EXISTS 'biosha_hack';
 ALTER TYPE "NewsType" ADD VALUE IF NOT EXISTS 'biosha_end';
 
@@ -24,12 +24,13 @@ CREATE TABLE "biosha_fighter" (
 	"damage" INTEGER NOT NULL DEFAULT 0,
 	"attacks" INTEGER NOT NULL DEFAULT 0,
 	"bestAttack" INTEGER NOT NULL DEFAULT 0,
+	"eggs" INTEGER NOT NULL DEFAULT 0,
 	"attackedAt" TIMESTAMPTZ(3),
 	"damageAt" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	"rewardedAt" TIMESTAMPTZ(3),
 
 	CONSTRAINT "biosha_fighter_pkey" PRIMARY KEY ("eventId", "userId"),
-	CONSTRAINT "biosha_fighter_counts_check" CHECK ("damage" >= 0 AND "attacks" >= 0)
+	CONSTRAINT "biosha_fighter_counts_check" CHECK ("damage" >= 0 AND "attacks" >= 0 AND "eggs" >= 0)
 );
 
 CREATE UNIQUE INDEX "biosha_event_startAt_key" ON "biosha_event"("startAt");

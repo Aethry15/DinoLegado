@@ -368,7 +368,7 @@ export enum Skill {
 	M_GRIZOU = 99949, // noted as "grizou" in MT's code, used by various monsters and bosses
 	M_TOWER_GUARDIAN = 99950,
 	M_MOUKTIZ_SUMMON = 99951, // noted as "mosqui" in MT's code, second event of Mouktiz: summons a Minimouk (minim2)
-	M_BIOSHA_BINARY = 99952, // not in MT's code: Biosha, the boss of The Avengers, Bioshasday
+	M_BIOSHA_BINARY = 99952, // not in MT's code: Biosha, the boss of Bioshas Atack
 	// SPECIAL SKILLS
 	CATCH = 999999
 }

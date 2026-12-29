@@ -465,7 +465,7 @@ export async function getAvailableActions(
 	if (dinoz.placeId === PlaceEnum.FORCEBRUT && dinoz.status.some(s => s.statusId === DinozStatusId.TOURNA)) {
 		availableActions.push(actionList[Action.FB_TOURNAMENT]);
 	}
-	// The Avengers, Bioshasday: Biosha waits in Fuerzabruta while he has life and time left.
+	// Bioshas Atack: Biosha waits in Fuerzabruta while he has life and time left.
 	if (dinoz.placeId === PlaceEnum.FORCEBRUT && !dinoz.leaderId && (await isBioshaActive())) {
 		availableActions.push(actionList[Action.BIOSHA]);
 	}

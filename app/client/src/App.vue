@@ -1,5 +1,6 @@
 <template>
 	<TopBar />
+	<BioshaBanner v-if="player.isLogged" />
 	<Spinner />
 	<HundredAccountsGift />
 	<div id="dynamic">
@@ -19,6 +20,7 @@ import { defineComponent } from 'vue';
 
 import HundredAccountsGift from './components/modal/HundredAccountsGift.vue';
 import TopBar from './components/tools/TopBar.vue';
+import BioshaBanner from './components/biosha/BioshaBanner.vue';
 import Footer from './components/common/Footer.vue';
 import AuthMenu from './components/tools/AuthMenu.vue';
 import UserMenu from './components/tools/UserMenu.vue';
@@ -27,11 +29,13 @@ import Toast from './components/utils/Toast.vue';
 import Messaging from './components/modal/Messaging.vue';
 import Spinner from './components/utils/Spinner.vue';
 import PocketGuide from './components/pocketGuide/PocketGuide.vue';
+import { userStore } from './store/userStore';
 
 export default defineComponent({
 	name: 'App',
 	components: {
 		TopBar,
+		BioshaBanner,
 		HundredAccountsGift,
 		LeftUserMenu,
 		AuthMenu,
@@ -41,6 +45,9 @@ export default defineComponent({
 		Toast,
 		Spinner,
 		PocketGuide
+	},
+	setup() {
+		return { player: userStore() };
 	},
 	mounted() {
 		const authToast = sessionStorage.getItem('authToast');

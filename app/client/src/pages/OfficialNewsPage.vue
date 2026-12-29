@@ -15,6 +15,7 @@
 			v-for="article in articles"
 			:key="article.id"
 			class="official-news__article"
+			:data-news="article.type"
 			:class="{ 'official-news__article--hacked': article.type === 'biosha_hack' }"
 		>
 			<header class="official-news__header">
@@ -83,9 +84,9 @@
 			</p>
 			<div v-if="expanded.has(article.id)" :id="`official-news-content-${article.id}`" class="official-news__content">
 				<img
-					v-if="article.thumbnail === 'clan-championship'"
+					v-if="article.coverRevision || article.thumbnail === 'clan-championship'"
 					class="official-news__picture"
-					:src="clanChampionship"
+					:src="article.coverRevision ? NewsService.getCoverUrl(article.id, article.coverRevision) : clanChampionship"
 					alt=""
 					width="1036"
 					height="520"
@@ -161,8 +162,9 @@
 
 <script setup lang="ts">
 import type { Language } from '@dinorpg/core/models/config/language.js';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 
 import bioshaEnd from '../assets/news/biosha_end.webp';
 import bioshaHack from '../assets/news/biosha_hack.webp';
@@ -174,6 +176,7 @@ import GameNewsEditor from '../components/news/GameNewsEditor.vue';
 import clanChampionship from '../assets/news/clan_championship.webp';
 import { NewsService, type OfficialNewsItem } from '../services/news.service';
 import { userStore } from '../store/userStore';
+import { BIOSHA_NEWS_HASH, showBioshaNews } from '../utils/biosha/bioshaNews';
 import { forumTopicPath, parseOfficialNewsContent } from '../utils/officialNewsContent';
 
 const reactionMessages = {
@@ -240,6 +243,17 @@ function newsBlocks(article: OfficialNewsItem) {
 }
 const structuredContent = computed(() => new Map(articles.value.map(article => [article.id, newsBlocks(article)])));
 
+const route = useRoute();
+/** The banner of the event brings the player here. */
+async function openBioshaNews() {
+	const news = route.hash === BIOSHA_NEWS_HASH && articles.value.find(article => article.type === 'biosha_hack');
+	if (!news) return;
+	expanded.value.add(news.id);
+	await nextTick();
+	showBioshaNews();
+}
+watch(() => route.hash, openBioshaNews);
+
 function load(nextPage: number) {
 	pendingPage = fetchPage(nextPage);
 }
@@ -254,6 +268,7 @@ async function fetchPage(nextPage: number) {
 		const seen = new Set(articles.value.map(article => article.id));
 		articles.value = nextPage === 1 ? batch : [...articles.value, ...batch.filter(article => !seen.has(article.id))];
 		if (nextPage === 1) expanded.value = new Set(batch.length ? [batch[0].id] : []);
+		await openBioshaNews();
 		page.value = nextPage;
 		more.value = batch.length === 10;
 	} catch {
@@ -392,6 +407,8 @@ watch(
 }
 // The news Biosha wrote: the frame turns green and the title slips in two colours.
 .official-news__article--hacked {
+	/* Under the bar that stays at the top. */
+	scroll-margin-top: 48px;
 	border-color: #2f8f4a;
 	background: linear-gradient(112deg, #0d2415, #08160d 75%, #050d08);
 	box-shadow:
@@ -655,6 +672,9 @@ watch(
 }
 .official-news button:not(:disabled):hover {
 	background: #552a15;
+}
+.official-news .official-news__article--hacked button.official-news__toggle:hover {
+	background: transparent;
 }
 .official-news button[aria-pressed='true'] {
 	border-color: var(--news-gold);

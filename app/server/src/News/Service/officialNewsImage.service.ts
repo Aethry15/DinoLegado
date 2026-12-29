@@ -7,7 +7,7 @@ export const uploadedNewsImageJoin = Prisma.sql`
 	LEFT JOIN public.game_news_image uploaded ON uploaded."newsId" = n.id
 `;
 
-export async function normalizeNewsImage(input: Buffer) {
+export async function normalizeNewsImage(input: Buffer, cover = false) {
 	const png = input.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));
 	const jpeg = input.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex'));
 	const webp = input.toString('ascii', 0, 4) === 'RIFF' && input.toString('ascii', 8, 12) === 'WEBP';
@@ -26,7 +26,7 @@ export async function normalizeNewsImage(input: Buffer) {
 		}
 		const output = await image
 			.rotate()
-			.resize({ width: 240, height: 240, fit: 'inside', withoutEnlargement: true })
+			.resize({ width: cover ? 1036 : 240, height: cover ? 520 : 240, fit: 'inside', withoutEnlargement: true })
 			.webp({ quality: 80 })
 			.toBuffer();
 		return output.length <= newsImageByteLimit ? output : null;

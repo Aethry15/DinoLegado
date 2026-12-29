@@ -2,7 +2,7 @@ import { bioshaDrawings } from './bioshaDrawings';
 import { BIOSHA_PARTS, bioshaAnimations } from './bioshaMovement';
 
 /**
- * Biosha, the boss of «The Avengers, Bioshasday», does not exist in the animation package. He is added
+ * Biosha, the boss of «Bioshas Atack», does not exist in the animation package. He is added
  * to its monsters when it loads, without changing the package: `new smonster({ type: 'biosha' })` draws him
  * on the pages and in the fights like any other.
  */

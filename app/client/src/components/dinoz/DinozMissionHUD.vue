@@ -187,9 +187,9 @@ export default defineComponent({
 		getKillTargetNames(goal: Extract<MissionGoal, { type: 'KILL' }>): string {
 			const monsterKeys = goal.kill.monsterKeys ?? [];
 			if (monsterKeys.length === 0) {
-				return this.$t('dinozMissions.goal.kill').toString();
+				return this.$t('missions.goals.killUnknown').toString();
 			}
-			const names = [...new Set(monsterKeys.map(monsterKey => this.$t(`monster.name.${monsterKey}`).toString()))];
+			const names = [...new Set(monsterKeys.map(monsterKey => this.$t(`fight.monster.${monsterKey}`).toString()))];
 			return names.join(', ');
 		},
 		areGoalsEquivalent(left: MissionGoal, right: MissionGoal): boolean {

@@ -1,12 +1,15 @@
+import { type ClanEggRank, drawClanEggRank } from '../clan/clanEgg.js';
 import { Item } from '../items/itemList.js';
 
 /**
- * «The Avengers, Bioshasday»: a two-day community event. One single Biosha for the whole server, in
+ * «Bioshas Atack»: a five-day community event. One single Biosha for the whole server, in
  * Fuerzabruta. Every player takes life off the same bar, once every five minutes, and he never recovers it.
  * If he falls in time, every player of the server gets the same prize.
  */
-export const BIOSHA_MAX_HP = 100_000;
-export const BIOSHA_DURATION_MS = 2 * 24 * 60 * 60 * 1000;
+export const BIOSHA_MAX_HP = 300_000;
+/** When it starts, unless the server says otherwise in BIOSHA_START_AT. It ends with Sunday, January 3. */
+export const BIOSHA_START_AT = '2026-12-30T00:00:00Z';
+export const BIOSHA_DURATION_MS = 5 * 24 * 60 * 60 * 1000;
 /** From one attack of a player to the next one, whichever Dinoz they send. */
 export const BIOSHA_ATTACK_WAIT_MS = 5 * 60 * 1000;
 /** The attacks of the whole server go one by one, and start at least this far from each other. */
@@ -23,6 +26,9 @@ export const BIOSHA_FIGHT_TIMEOUT = 120;
 export const BIOSHA_PERCENT_LIFE = 1_000;
 /** Chance, in percent, of the gold of an attack being ten times as much. In an ordinary fight it is under 1. */
 export const BIOSHA_GOLD_JACKPOT = 10;
+/** Chance of finding a rank egg in each attack, and how many an account can find in the whole event. */
+export const BIOSHA_EGG_CHANCE = 0.15;
+export const BIOSHA_MAX_EGGS = 3;
 /** Players shown in the ranking. */
 export const BIOSHA_RANKING_SIZE = 100;
 
@@ -58,8 +64,8 @@ export interface BioshaRankingEntry {
 export interface BioshaEventState {
 	id: number;
 	status: BioshaStatus;
-	hp: number;
-	maxHp: number;
+	/** Share of his life that is left, from 0 to 100. How many points it is, no player is told. */
+	life: number;
 	startAt: string;
 	endAt: string;
 	defeatedAt: string | null;
@@ -75,6 +81,8 @@ export interface BioshaPlayerState {
 	damage: number;
 	attacks: number;
 	bestAttack: number;
+	/** Rank eggs found so far in their attacks. */
+	eggs: number;
 	position: number | null;
 }
 
@@ -88,6 +96,11 @@ export interface BioshaAttackCost {
 	stock: number;
 }
 
+/** Until when he can be attacked, or null if he cannot. */
+export interface BioshaClock {
+	endAt: string | null;
+}
+
 export interface BioshaResponse {
 	event: BioshaEventState | null;
 	player: BioshaPlayerState | null;
@@ -99,16 +112,28 @@ export interface BioshaResponse {
 export interface BioshaAttackResult {
 	/** Life taken from Biosha in this attack. */
 	damage: number;
-	hp: number;
-	maxHp: number;
 	totalDamage: number;
 	position: number;
 	defeated: boolean;
+	/** Rank of the egg found in this attack, if there was one. */
+	eggRank: ClanEggRank | null;
+	/** Rank eggs the account has found in the event, this one included. */
+	eggs: number;
+}
+
+/** Share of the life left, for the bar: in half points, and never empty while he stands. */
+export function bioshaLife({ hp, maxHp }: { hp: number; maxHp: number }): number {
+	return Math.ceil((200 * hp) / maxHp) / 2;
 }
 
 export function bioshaStatus(event: { hp: number; endAt: Date }, now: Date): BioshaStatus {
 	if (event.hp <= 0) return 'defeated';
 	return now < event.endAt ? 'active' : 'escaped';
+}
+
+/** The rank egg an attack brings, or null. None once the account has found all it can. */
+export function rollBioshaEgg(found: number, random: () => number = Math.random): ClanEggRank | null {
+	return found < BIOSHA_MAX_EGGS && random() < BIOSHA_EGG_CHANCE ? drawClanEggRank(random) : null;
 }
 
 /** When a player who attacked at `attackedAt` can do it again, or null if they already can. */

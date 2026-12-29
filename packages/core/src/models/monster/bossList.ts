@@ -90,7 +90,7 @@ export enum Boss {
 	BELIUS_2 = 'BELIUS_2',
 	TAURUS_2 = 'TAURUS_2',
 	RHUBARBAPAPA = 'RHUBARBAPAPA',
-	// The Avengers, Bioshasday
+	// Bioshas Atack
 	BIOSHA = 'BIOSHA'
 }
 
@@ -1818,7 +1818,7 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		canBeCaptured: false
 	},
 	/**
-	 * Biosha, el jefe del evento «The Avengers, Bioshasday». Su vida es una sola para todo el servidor:
+	 * Biosha, el jefe del evento «Bioshas Atack». Su vida es una sola para todo el servidor:
 	 * cada ataque empieza con la que le queda (`hp`) sobre la total (`maxHp`). Las demás estadísticas son las
 	 * del Venerable, con algo más de defensa, y su Ráfaga binaria pega como el ataque de este.
 	 */

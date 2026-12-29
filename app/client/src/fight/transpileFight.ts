@@ -250,6 +250,7 @@ export function environmentFxType(environment: number): SkillFxType | undefined 
 }
 
 export function resolveSkillVisualEffect(skillId: number) {
+	if (skillId === Skill.LANCER_DE_ROCHE) return SkillVisualEffect.PROJECTILE;
 	if (skillId === Skill.M_AIR_BLADE) return SkillVisualEffect.MISTRAL;
 	if (skillId === Skill.M_TORNADO) return SkillVisualEffect.TORNADE;
 	return Object.values(skillList).find(skill => skill.id === skillId)?.visualEffect ?? SkillVisualEffect.TODO; // Default to TODO
@@ -1165,7 +1166,7 @@ export function transpileFight(
 								radius: skill?.radius,
 								power: skill?.power,
 								type: skill?.fxType,
-								fx: skill?.fx,
+								fx: step.skill === Skill.LANCER_DE_ROCHE ? 'rocher' : skill?.fx,
 								anim: skill?.anim
 							}
 						});

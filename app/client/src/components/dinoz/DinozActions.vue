@@ -53,6 +53,7 @@
 				:help="clinicSecondsLeft === null || clinicSecondsLeft === 0"
 			/>
 			<DZDisclaimer v-if="dinozInDungeon" :content="$t('action.description.dungeon_status')" help />
+			<ScenarioWaits v-if="dinoz.scenarioWaits?.length" :waits="dinoz.scenarioWaits" @expired="refreshDinoz()" />
 			<template v-for="didi in dinozFullParty" :key="didi.id">
 				<DinozMissionHUD
 					v-if="!dinozInDungeon && didi.currentMission"
@@ -327,6 +328,7 @@ import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { defineComponent, type PropType } from 'vue';
 import DZFollow from '../utils/DZFollow.vue';
+import ScenarioWaits from './ScenarioWaits.vue';
 import DinozMissionHUD from './DinozMissionHUD.vue';
 import Resurrect from '../modal/ResurrectModal.vue';
 import Reincarnate from '../modal/ReincarnateModal.vue';
@@ -407,6 +409,7 @@ export default defineComponent({
 	},
 	components: {
 		Resurrect,
+		ScenarioWaits,
 		DinozMissionHUD,
 		MissionTalkModal,
 		MissionRewardModal,
@@ -602,9 +605,9 @@ export default defineComponent({
 				case 'ACTION':
 					return this.$t(goal.descriptionKey).toString();
 				case 'FIGHT':
-					return this.$t('missions.actions.fight').toString();
+					return this.$t('action.name.fight').toString();
 				case 'WAIT':
-					return this.$t('action.description.wait').toString();
+					return this.$t('missions.goals.wait').toString();
 				case 'VALIDATE':
 					return this.$t('missions.goals.validate', {
 						nameKey: this.$t(goal.nameKey).toString()

@@ -177,7 +177,7 @@ export const monsterKeys = [
 	'tauru2',
 	// Templo Celeste
 	'rhubar',
-	// The Avengers, Bioshasday
+	// Bioshas Atack
 	'biosha'
 ] as const;
 

@@ -16,6 +16,6 @@ export enum NotificationType {
 	NPC_MISSIONS_COMPLETED = 'npcMissionsCompleted',
 	/** Jornadas de la mina cobradas: oro e ingredientes. */
 	MINE_SHIFT = 'mineShift',
-	/** Prizes of the ranking of The Avengers, Bioshasday. */
+	/** Prizes of the ranking of Bioshas Atack. */
 	BIOSHA_REWARD = 'bioshaReward'
 }
