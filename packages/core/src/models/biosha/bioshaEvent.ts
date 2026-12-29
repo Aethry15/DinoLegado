@@ -43,7 +43,7 @@ export interface BioshaPrize {
 /** The same prize for every player of the server, only if Biosha falls. Only the rank of the egg changes. */
 export const BIOSHA_PRIZE: BioshaPrize = {
 	items: [
-		{ item: Item.CHRISTMAS_EGG, quantity: 1 },
+		{ item: Item.KABUKI_EGG, quantity: 1 },
 		{ item: Item.CHRISTMAS_TICKET, quantity: 10 }
 	],
 	tickets: 50,
