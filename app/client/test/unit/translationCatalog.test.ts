@@ -40,13 +40,23 @@ const missionKeys = Object.entries(flatten(missionList))
 for (const [language, messages] of Object.entries({ es, en, fr, de })) {
 	describe(language + ' • catálogo del juego', () => {
 		const catalog = flatten(messages);
-		it('conserva claves y variables y solo deja en silencio la curación de Demyom', () => {
-			expect(catalog['skill.name.DemyomHeal']).toBe('');
+		it('conserva claves, variables y silencios de la versión oficial', () => {
+			// The three Nimbao placeholders are part of the locked quest catalog.
+			expect(
+				Object.keys(catalog)
+					.filter(key => catalog[key] === '')
+					.sort()
+			).toEqual([
+				'npc.nimbao.broc_workshop.dialog.missions',
+				'npc.nimbao.chenShop.dialog.missions',
+				'npc.nimbao.filouBase.dialog.view',
+				'skill.name.DemyomHeal'
+			]);
 			expect(Object.keys(catalog).sort()).toEqual(Object.keys(reference).sort());
 			expect(
 				Object.keys(catalog).filter(
 					k =>
-						(k !== 'skill.name.DemyomHeal' && !catalog[k].trim()) ||
+						(catalog[k] !== '' && !catalog[k].trim()) ||
 						variables(catalog[k]) !== variables(reference[k]) ||
 						catalog[k].includes('\uFFFD')
 				)
