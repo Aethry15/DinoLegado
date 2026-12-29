@@ -1,3 +1,4 @@
+import { isDojoActive } from '@dinorpg/core/models/dojo/availability.js';
 import { isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { Condition } from '@dinorpg/core/models/conditions/conditions.js';
 import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/defaultConditionKeyMaps.js';
@@ -219,6 +220,7 @@ export const toDinozPublicFiche = (
 		id: dinoz.id,
 		name: dinoz.name,
 		display: dinoz.display,
+		isDojoActive: isDojoActive(dinoz.state),
 		isFrozen: dinoz.state === DinozState.frozen,
 		level: dinoz.level,
 		life: dinoz.life,

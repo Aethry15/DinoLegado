@@ -113,6 +113,7 @@ export interface DinozPublicFiche {
 	name: string;
 	display: string;
 	isFrozen: boolean;
+	isDojoActive?: boolean;
 	life: number;
 	maxLife: number;
 	level: number;
