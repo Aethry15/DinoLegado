@@ -424,7 +424,7 @@ describe('the end of Biosha', () => {
 
 describe('the prize for the whole server', () => {
 	const prizes = async (userId: string) => ({
-		egg: await held(userId, itemList[Item.CHRISTMAS_EGG].itemId),
+		egg: await held(userId, itemList[Item.KABUKI_EGG].itemId),
 		christmas: await held(userId, itemList[Item.CHRISTMAS_TICKET].itemId),
 		tickets: await wallet(userId, 'TREASURE_TICKET')
 	});
@@ -456,6 +456,7 @@ describe('the prize for the whole server', () => {
 				select: { itemId: true, quantity: true }
 			});
 		for (const { id } of everyone) {
+			expect(await held(id, itemList[Item.CHRISTMAS_EGG].itemId)).toBe(0);
 			expect(await prizes(id)).toEqual({ egg: 1, christmas: 10, tickets: tickets + 50 });
 			// One egg of a rank each, the one their notice says.
 			const eggs = await rankEggs(id);
