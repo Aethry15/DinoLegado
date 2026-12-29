@@ -40,6 +40,7 @@ import {
 } from './intro.dialog.js';
 import { invocationDialogs } from './invoc.dialog.js';
 import { jeromeKDinovilleDialog, jeromeKSteppesDialog } from './jeromeTrader.dialog.js';
+import { joujouDialogs } from './joujou.dialog.js';
 import { jovebozeDialog, jovebozeIslandDialog } from './joveboze.dialog.js';
 import { kingDialogs } from './king.dialog.js';
 import { madameXDialog } from './madameX.dialog.js';
@@ -226,6 +227,7 @@ export const dialogDefinitions = [
 	...kingDialogs,
 	...alzaimDialogs,
 	...alzaimMissionDialogs,
+	...joujouDialogs,
 	// El medallón de tres ojos, el Templo Celeste y Rhubarbapapa (fmedal)
 	...fmedalDialogs
 ];

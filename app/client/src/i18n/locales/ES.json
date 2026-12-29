@@ -4566,6 +4566,350 @@
 		}
 	},
 	"npc": {
+		"joujou": {
+			"names": {
+				"papy": "Papy José",
+				"baofan": "Fan de Bao",
+				"baobob": "Señor Bao Bob",
+				"baobabe": "Señorita Bao",
+				"tourist_grill": "Turista chamuscado",
+				"al_zaimeur": "Al Zeimuera",
+				"dian": "Dian Korgsey",
+				"trader": "Jerónimo K.",
+				"hogan": "Oficina de investigaciones",
+				"eugene": "Profesor Eugenio"
+			},
+			"s0": {
+				"dialog": {
+					"jouetPerdu": "Así es, joven, estoy agotado. A Al le ha dado por ponerse a buscar sus juguetes de infancia, y ya hace varios días que buscamos sin descanso. Lo había olvidado totalmente, pero hace años hice un pequeño rastro y vendí muchos objetos. ¿Quizás tengas tiempo para ayudarnos?",
+					"questionok": "Estupendo. Pienso que lo mejor es que empecemos por la GameBoy. Eso le tranquilizará por una semana.",
+					"questionko": "Te marchas dando saltitos: Izquierda-derecha-izquierda-pausa y derecha-izquierda-derecha-pausa... ¡y terminas con un maravilloso paso de 180º! Al fin estás listo para tu curso, pero te sientes ridículo con tanto saltito, pasito para adelante y pasito para atrás...",
+					"feminin": "¿No lo sabes? ¡Es un emisor de ondas diseñado para manipular a las masas y extenderse por todo el mundo!",
+					"mouais": "¿Entonces nos ayudarás?",
+					"gameboy": "(Suspiro...) Ponte de acuerdo con Al, ¿de acuerdo? Para encontrar la Game Boy, busca a un joven que pueda habérsela quedado. Buena suerte."
+				},
+				"choice": {
+					"jouetPerdu": "¡Pareces cansado!",
+					"questionko": "Uy, uy, me viene fatal. Tengo clases de salsa en 30 minutos.",
+					"questionok": "Siempre me ha gustado partir a la búsqueda de objetos perdidos.",
+					"gameboy": "Claro que te ayudaré. Ahora mismo empiezo.",
+					"feminin": "Ejem... esto... ¿qué es una Game Boy?",
+					"mouais": "Ah, sí. Eso. Es verdad. Creo que ya sé a qué te refieres..."
+				}
+			},
+			"s1": {
+				"dialog": {
+					"gameboy1": "Hum... no, lo siento. Ya sabes que mi único héroe es el señor Bao. Me entreno durante todo el día y no tengo tiempo para esas cosas de niños."
+				},
+				"choice": {
+					"gameboy1": "¿Sabes dónde podría encontrar una vieja Game Boy?"
+				}
+			},
+			"s2": {
+				"dialog": {
+					"gameboy": "Ah. Ni me hables de eso, Maestro de Dinos. Esa máquina echa a perder a todos mis jóvenes discípulos. ¿Te das cuenta de lo que se exige a los jóvenes, hoy en día? Trabajar duro para convertirse en un gran maestro de renombre, o pasar a ser un super héroe a través de esta cajita con imágenes.... En fin. Respondo a tu pregunta: sí, conozco muy bien esta máquina. Habla con mi joven discípulo. Posee una de esas.",
+					"ahbon": "¡Ja, ja, ja! ¡¿Su entrenamiento?! Si consigues que se deshaga de esa máquina, te lo agradeceré. Seguro que en mis tiempos de entrenamiento en el que yo mismo era discípulo, mi maestro no habría aceptado eso... hoy en día nadie hace esfuerzos."
+				},
+				"choice": {
+					"gameboy": "¿Te suena de algo haber visto o oído hablar de una Game Boy?",
+					"ahbon": "¿Ah, sí? Pues me dijo que con el entrenamiento no tiene tiempo para esas cosas."
+				}
+			},
+			"s3": {
+				"dialog": {
+					"gameboy2": "¿Qué? Pero... qué va, para nada. Solo la guardo... como recuerdo. Es un bello objeto, ¿no lo ves? La gané en un combate en el que me enfrenté a 25 MONSTRUOS y salvé la vida de 12 PERSONAS. Uno de los rescatados me la dio como muestra de gratitud y de admiración por mi talento.",
+					"end_rien": "Te vas sin la consola. ¿En qué otro lugar podrías encontrar una Game Boy? Habrá que insistir...",
+					"gameboy2_2": "Ah... esto.. ¿ya habías oído hablar de esta historia?",
+					"gameboy2_3": "(¡Mala suerte!) Pffff, es que, me gustaría quedármela. Me lo paso muy bien jugando a la consola.",
+					"gameboy2_4": "Ppssí... quizás. Pero tendría que ser un objeto aún más importante (y no estoy seguro de que encuentres algo, ji, ji).",
+					"gameboy2_5": "Te marchas a la búsqueda de un objeto valioso para hacer el intercambio..."
+				},
+				"choice": {
+					"gameboy2": "Ya, ya... ¿entonces juegas a la Game Boy en vez de entrenarte?",
+					"gameboy2_1": "¡Waah! Impresionante. Entiendo que quieras guardarla. Al puede ir olvidándose.",
+					"gameboy2_2": "¿Cómo? Pensaba que era Don Bao quien había salvado a esa gente.",
+					"gameboy2_3": "Sí, lo leí en el Diario Dino la última vez en casa de Papy Jose.",
+					"gameboy2_4": "Lo entiendo. ¿Quizás podríamos hacer un intercambio con otra cosa que te interese más?",
+					"gameboy2_5": "De acuerdo. Voy a ver si encuentro algo."
+				}
+			},
+			"s4": {
+				"dialog": {
+					"begin": "Hola, joven Maestro. ¿Buscas un objeto personal de Bao? ¿Puedo saber por qué buscas un objeto así?",
+					"fanbao": "Ajá, entiendo. Necesitas un objeto de valor para él, y no hay nada más importante que un objeto personal de su héroe. Lo siento pero no tengo nada que ofrecerte...",
+					"mince": "Te marchas con las manos vacías. ¿Qué tipo de objeto podría ser más importante para el joven alumno que un objeto personal de su héroe?",
+					"photo": "¿Una foto mía? ¿Y por qué podría interesarle eso?",
+					"fan": "... No, lo siento. ¡No puedo hacer nada por ti!",
+					"belle": "Oh, ¡eres adorable! Escúchame bien. Una vez un turista vino a hacerle una foto al Venerable pero se tostó antes de poder hacer su foto. ¿Quizás podamos pedirle que haga la foto?",
+					"allons": "¿Qué? ¿Cómo? No, no. Dejadme tranquilo tú y tu amiguito que escupe fuego a los turistas inocentes. ¡¡Socorro!!",
+					"demande": "No tengas miedo, no queremos hacerte daño. Por última vez, fue un accidente. ¡El Venerable estaba resfriado!",
+					"demande2": "Deja de seguirme. ¿Queréis una foto? Toma, *CLIC*. Cogedla y marchaos.... ¡¡¡Aaaaahhhhhhh.....!!!",
+					"ramasser": "El turista ha tomado la foto y la ha tirado al suelo. No parece muy bien encuadrada, pero debería satisfacer a un auténtico fan.",
+					"merci": "La Señorita Bao está decepcionada por la foto. Te da las gracias y te diriges a ver al joven alumno. ¡Esperemos que esto le convenza!"
+				},
+				"choice": {
+					"fanbao": "Para hacerle un favor a un amigo. Necesito un objeto que solo el Fan de Don Bao Bob tiene.",
+					"mince": "Vaya... ¡gracias de todos modos!",
+					"photo": "Mmmmm... ¿y si hiciéramos una foto de ti?",
+					"belle": "¡Porque eres bonita!",
+					"fan": "Los fans aceptan lo que sea con tal de que tenga algo que ver con su ídolo.",
+					"allons": "¡Allá voy!",
+					"demande": "No, no. ¡No queremos hacerte daño! Sólo queremos hacerle una foto a la Señorita Bao.",
+					"demande2": "¡Parad de correr así (esto cansa...)!",
+					"ramasser": "Coger la foto.",
+					"merci": "Continuar"
+				}
+			},
+			"s5": {
+				"dialog": {
+					"gameboy3": "Pero... ¡es la hermana del Don Bao! ¡Genial! ¡No había conseguido hacerle una foto de tan cerca! ¡Ah! Es muy bonita, me gustaría casarme con ella. ¡Además así sería de la familia de Don Bao Bob!",
+					"gameboy3_1": "Toma, aquí tienes mi Game Boy. ¡Me encanta esta foto! ¡Para la colección!",
+					"gameboy3_2": "Obtienes la Game Boy que perteneció a Al durante su juventud."
+				},
+				"choice": {
+					"gameboy3": "¡Tengo una oferta que proponerte! (Enseñarle la foto).",
+					"gameboy3_1": "...",
+					"gameboy3_2": "Darle la foto y coger la consola."
+				}
+			},
+			"s6": {
+				"dialog": {
+					"merci": "¡Eres genial! ¿Cómo lo has hecho? No, guarda tus secretos. ¡Gracias, Al se pondrá super contento!",
+					"tickets": "Seguro que no. Ten, aquí tienes un regalo para agradecerte por tu ayuda. Vuelve más tarde, tenemos mas objetos que encontrar.",
+					"cadeau": "Papy Jose te da 3 Tickets taque:. Estos tickets te permiten excavar en su jardín para encontrar tesoros enterrados..."
+				},
+				"choice": {
+					"merci": "Darle la Game Boy.",
+					"tickets": "De nada. ¡No ha sido fácil!",
+					"cadeau": "De acuerdo.",
+					"jouer": "Eh, ¡espera! ¡quiero jugar!"
+				}
+			},
+			"s7": {
+				"dialog": {
+					"hochet": "Sí. Estoy buscando mi sonajero de madera. Lo usaba cuando era un bebé... pero en realidad es mi amuleto. Si no tienes tu curso de salsa hoy... ¿podrías ayudarnos? Pregunta a Papy Jose, creo que podrá darte información.",
+					"bye": "Te vas de manera un poco cobarde... ¡Habrá que encontrar una excusa mejor la próxima vez!",
+					"hochet_1": "Recuerdo que se lo llevó una chica joven. Pero no era para un bebé, no. Era para un cachorro de Korgon, creo. No sé qué ha sido de esta chica desde entonces. Si la encuentras, quizás pueda ayudarte.",
+					"hochet_3": "Muy bien entonces, ¡buena suerte y gracias de nuevo!"
+				},
+				"choice": {
+					"hochet": "¿De nuevo tras la búsqueda de un objeto antiguo?",
+					"hochet_1": "Sí, por qué no. Voy a verlo.",
+					"hochet_2": "Ah, lo haría encantado, pero las historias de bebés me dan miedo...",
+					"hochet_3": "Creo que sé dónde ir."
+				}
+			},
+			"s8": {
+				"dialog": {
+					"hochet_4": "Ajá, es una pregunta interesante. Nunca antes me habían preguntado esto. El origen de todo está en mi infancia. En aquel entonces recogí un bebé korgón abandonado por su familia. Lo alimenté con un biberón durante los primeros años y pronto pasó a ser muy vivo y agitado. Entonces encontré un antiguo sonajero para niños y por una razón que desconozco, el ruidito enseguida le calmó. Desde entonces es la técnica que utilizo para domesticar a los korgones.",
+					"hochet_5": "Por supuesto que no. Tengo muchos en el almacén del campamento, nunca se sabe. Desde los primeros meses comenzaron a devorarlos. Estos nuevos modelos que utilizo no resisten bien. Algunos mordiscos y enseguida se los tragan. Sin embargo, ese viejo sonajero, aunque está bien usado y dañado, nunca terminó en la barriga de un korgón.",
+					"hochet_6": "Mmmm, por qué no, pero te advierto de que se encuentra en un estado lamentable. Si no es para un bebé, ¡entonces te lo puedes llevar! Qué idea tan rara de querer llevarse un objeto así...",
+					"hochet_7": "Te marchas con este trozo de madera mordisqueado,. Veremos si es lo que se esperaba Al..."
+				},
+				"choice": {
+					"hochet_4": "¿Cómo domesticaste a tus korgones?",
+					"hochet_5": "¿Este sonajero es el único que tienes?",
+					"hochet_6": "Entonces, ¿sigues teniendo el sonajero? ¿Me lo puedes prestar?",
+					"hochet_7": "Es una larga historia, pero créeme, ¡me será muy útil! ¡Gracias!"
+				}
+			},
+			"s9": {
+				"dialog": {
+					"hochet_9": "¡¡¡OHHHHH!!! ¡Mi sonajero! Es un milagro. ¿Quién habría pensado que era posible encontrarlo? Qué felicidad encontrar mis objetos de infancia. Mil gracias, amigo.",
+					"hochet_10": "¿Eso es el sonajero? Tengo que ponerme las gafas. Para agradecerte, te doy un Ticket Taque. Espero que esto te permita encontrar lo que quieres en el jardín. Vamos a ver qué nos falta. Ven más tarde, ¡seguro que necesitaremos tu ayuda!",
+					"hochet_11": "Papy Jose te ha dado 1 Ticket taque,. Este ticket permite excavar en su jardín para buscar tesoros enterrados."
+				},
+				"choice": {
+					"hochet_9": "Enseñarle el sonajero.",
+					"hochet_10": "Continuar.",
+					"hochet_11": "¡Gracias!"
+				}
+			},
+			"s10": {
+				"dialog": {
+					"robot": "Gracias, ya sabes que sigo buscando los juguetes de infancia de mi hijo. Desde que le dije que nos ayudarías, se ha vuelto loco para que le encontremos una de sus figuritas... No sé de cuál me habla, porque le regalé muchas. Eso me enseñará a no mimarle más.",
+					"anorak": "¡Quiero mi super robot destructor Anorak! Con su fulguro-pie, ¡destruía a todos los malos de Caushemesh! Estoy seguro de que lo perdí en algún lugar. Debe de estar enterrado, ¡seguro! Aunque este juguete lo llevé conmigo a todas partes, así que no puedo decirte un lugar exacto donde buscarlo... Si lo encuentras, ¡estaré muy contento!",
+					"go": "Te alejas a la búsqueda del robot... buena suerte."
+				},
+				"choice": {
+					"robot": "¿Qué puedo hacer por ti?",
+					"anorak": "Pedir información a Al.",
+					"go": "¡No tengo otra opción!"
+				}
+			},
+			"s12": {
+				"dialog": {
+					"trouve": "Muy bien. Encontraste la figurita de Al... Que quede entre nosotros. Se está volviendo insoportable. Me pregunto si buscar este objeto era realmente una buena idea.",
+					"youpi": "Sea lo que sea, ¡te mereces una muestra de agradecimiento por tu esfuerzo! Aquí tienes 2 tickets taque para excavar en mi jardín.",
+					"end": "Papy Jose te ofrece 2 Tickets taque:. Este ticket permite excavar en su jardín para buscar tesoros enterrados."
+				},
+				"choice": {
+					"trouve": "¡Aquí lo tengo!",
+					"youpi": "...",
+					"end": "¡Muchas gracias!"
+				}
+			},
+			"s13": {
+				"dialog": {
+					"walk": "Sí, busco el antiguo walkman de mi hijo. Se lo ofrecí para el viaje a las Estepas. ¿Me puedes ayudar?",
+					"end": "Te marchas en busca de un walkman (¿pero este objeto existe todavía?)."
+				},
+				"choice": {
+					"walk": "¿Buscas algo?",
+					"end": "Claro, sin problema."
+				}
+			},
+			"s15": {
+				"dialog": {
+					"begin": "Déjame... quiero morir...",
+					"affaire": "Espera, tampoco te vayas así. No es porque esté aquí aislado que no tenga nada que ofrecerte.",
+					"troc": "Te propongo un intercambio. Te ofrezco un objeto antiguo que encontré curioseando por las Estepas (sí, no tenía nada mejor que hacer). Es un objeto taaaaaan exclusivo, que no podría separarme de él... ¡a menos que seas persuasivo!",
+					"use1": "No me estás tomando en serio, parece ser. Peor para ti. ¡Otro maestro será más listo que tú!",
+					"use2": "Es una oferta interesante. Estoy dudando... Bueno, de acuerdo, estoy demasiado perturbado. ¡Acepto!",
+					"use3": "Hum, ¡eres generoso! Veo que deseas este objeto, pero no confío en ti. ¿Por qué ofrecer tanto dinero? ¡Seguro que es dinero negro! Vete de aquí y búscate a otros que hagan trapicheos de tu estilo, uno de esos me cruzo yo todas las mañana delante de mi espejo.",
+					"end": "Jerómino K. te ofrece el objeto antiguo. Parece un viejo walkman roto."
+				},
+				"choice": {
+					"affaire": "Vale, te dejo.",
+					"troc": "¿Ofrecer qué?",
+					"use1": "Ofrecer 100 monedas de oro.",
+					"use2": "Ofrecer 1.000 monedas de oro.",
+					"use3": "Ofrecer 100.000 monedas de oro.",
+					"end": "Dar 1.000 monedas de oro."
+				}
+			},
+			"s16": {
+				"dialog": {
+					"hi": "Hola chico, te esperaba.",
+					"walk": "Ah, perdón, intento hacerme el sabio. ¡Así me entreno para hablar como mi padre! ¿Qué te trae por aquí?",
+					"joie": "¿Cómo, mi walkman? ¿Mi viejo walkman que perdí hace lo menos 5 años? ¿Ese tan usado que el cassette se quedó atascado en el interior? ¿Ese que funciona solo si se le deja el dedo puesto en el play?... mmmm, la verdad, no lo necesito.",
+					"bof": "Mira, te lo cambio por un ticket de mi padre. ¡Se lo cogí mientras dormía! Ja, ja. ¿Sabías que cada vez hay más gente que viene a excavar a su jardín? ¡Esto parece el paraíso de los topos!",
+					"end": "Al te ofrece 1 Ticket taque:. Este ticket permite excavar en su jardín para buscar tesoros enterrados."
+				},
+				"choice": {
+					"hi": "¡Hola!",
+					"walk": "¿Te crees Papy Jose?",
+					"joie": "¡He encontrado tu walkman!",
+					"bof": "Vaya, con todo lo que me he esforzado.",
+					"end": "Ups, lo siento. Es un poco culpa mía."
+				}
+			},
+			"s17": {
+				"dialog": {
+					"pink": "En realidad, todavía me falta una cosa. Pero me da vergüenza decir el qué.",
+					"honte": "Todo lo que te puedo decir es que es rosa y que me siento muy atado a este objeto. Creo que lo perdí al comienzo de mis aventuras.",
+					"end": "Te alejas triste... No sabes ni lo que buscas."
+				},
+				"choice": {
+					"pink": "¿Ya tienes todos tus juguetes?",
+					"honte": "¿Pero cómo hago entonces para encontrarlo?",
+					"end": "Esto es misión imposible."
+				}
+			},
+			"s18": {
+				"dialog": {
+					"rose": "Ñiaa, ñiaaa. ¡No sé de qué me hablas!",
+					"grill": "Ñiiiaaaa, ñiaaaa... ¿lo has visto?",
+					"vu": "Ñia, ñia... cof, cof. Hum. Supongo que ya es tarde y no puedo esconder nada... Te lo doy. Pero... ¡como se lo digas a alguien, daré una orden de búsqueda y captura contra ti!",
+					"end": "Recibes un osito rosa de peluche. ¿Será esto el objeto misterioso de Al?"
+				},
+				"choice": {
+					"rose": "¿Qué es eso rosa detrás de ti?",
+					"grill": "¡Pues de ese osito de la estantería!",
+					"vu": "Claro, ¡no veo más que eso!",
+					"end": "¡Guardaré el secreto hasta la tumba!"
+				}
+			},
+			"s19": {
+				"dialog": {
+					"ours": "Ah, ¡mi oso de peluche! Mi fiel compañero de viaje, ¡mi amigo de toda la vida! Tu pelaje sigue tan rosa como lo fue siempre... ¡ahí radica todo tu encanto!",
+					"tx": "Gracias por haberlo conseguido, ¡a pesar de la poca información que te di! Ve a ver a Papy Jose. ¡Te dará una recompensa!",
+					"suite": "Has encontrado el último de los objetos perdidos de mi hijo. Muchas gracias. Así se quedará tranquilo. Al menos hasta el próximo capricho... Aquí tienes 2 tickets taque. ¡Seguro que algo bueno te saldrá!",
+					"end": "Papy Jose te ofrece los 2 tickets taque:. Estos tickets permiten excavar en su jardín para buscar tesoros enterrados."
+				},
+				"choice": {
+					"ours": "Enseñarle el peluche a Al.",
+					"tx": "Continuar.",
+					"suite": "Ir a ver a Papy Jose.",
+					"end": "Se puede decir que los merezco..."
+				}
+			},
+			"s20": {
+				"dialog": {
+					"diplome": "No, ya nos has ayudado bastante. Estoy mucho mejor, gracias a estos recuerdos de infancia. Por cierto a Papy Jose le gustaría recuperar mi diploma universitario. Si tienes un ratito quizás puedas ir a buscarlo.",
+					"diplome_1": "Te alejas tranquilamente. Tampoco te pierdes nada. Mejor luchar contra un coqdur u otros monstruos que charlar con esos intelectuales de camisa blanca que hablan tan raro...",
+					"diplome_2": "Te diriges a la Universidad para buscar el diploma. ¿Pero un diploma de qué en realidad?"
+				},
+				"choice": {
+					"diplome": "¿Qué puedo hacer por ti?",
+					"diplome_1": "No me gusta ir a la universidad, todavía no he entendido el interés.",
+					"diplome_2": "Bueno, está aquí cerca. Voy a pasarme."
+				}
+			},
+			"s21": {
+				"dialog": {
+					"diplome1": "Vienes a probar tu suerte, ¡eres valiente! Concéntrate. No es nada complicado.",
+					"diplome2": "Vienes a probar tu suerte, ¡eres valiente! Lo siento, debes esperar un poco. Aprovecha para pensar en el enunciado. Estoy seguro de que puedes lograrlo.",
+					"diplome": "Déjame reflexionar, Al Zeimuera... Al Zeimuera. Me suena... ¡Ah, sí! Un alumno modelo, primero de su clase, siempre muy curioso en todo, apasionado de la dinozótica, ¡un genio!",
+					"diplome_1": "Humm... ¿Ah? Ah, sí. Me equivocaba. Puf, ya recuerdo. Se trataba de un alumno ruidoso, agitador, etc. Pero una vez, en un examen, una copia de un examen del año siguiente se coló entre las copias normales. Fue a él a quien le tocó esa copia del año siguiente.",
+					"diplome_3": "Ahí es donde llegan las complicaciones. Algo que parecía imposible, sucedió: aprobó el examen, incluso con una mención especial. Un auténtico milagro. Fue gracias a este error y su buena suerte que se convirtió en el diplomado más joven de la historia de la Universidad. El verano siguiente, Al desapareció...",
+					"diplome_4": "De todos modos, nadie en la Universidad creyó que pudiera aprobar el examen. Siguen las dudas sobre la credibilidad de su aprobado. Por eso hemos convenido un procedimiento para que pueda recuperar su diploma.",
+					"diplome_5": "Así es. Una pregunta que solo una persona diplomada podría responder. Si responde correctamente, significa que no ha hecho trampa y que realmente mereció su diploma.",
+					"diplome_6": "Ya veo. Pues hagamos lo siguiente: tenemos que pasar el procedimiento para tener acceso al documento. Si Al te envía, es que confía en ti. Por ello es suficiente con que respondas correctamente a esta pregunta.",
+					"diplome_7": "Sí, entiendo. Pero no tengo otra opción. Tenemos que pasar el procedimiento para poder darte el diploma. ¿Vamos allá?",
+					"diplome_8": "El procidimiento exige que el acceso esté bloqueado durante 24h. Una sola respuesta es posible. Al principio pensamos en meter a la persona en la cárcel como castigo a una respuesta errónea, pero el Rey de Dinovilla alegó en contra.",
+					"diplome_10": "Aquí tienes: Dos Maestros de Dinos se enfrentan en un Torneo. Hace mucho que no han tenido ocasión de enfrentarse. Uno anuncia a su adversario que tiene 3 Dinos. Curioso, el otro le pregunta sus edades, para estimar su fuerza. El primer Maestro le responde: *Si multiplicamos sus 3 edades, obtenemos 36...* El otro, perplejo, responde: *No puedo determinar sus edades con tan poca información.*",
+					"diplome_10_suite": "Entonces, el maestro de Dino le dice: *La suma de sus edades es igual al número de participante de tu Dino más fuerte.* El otro le mira y dice: *No, ¡sigo sin poder determinar sus edades!* El Maestro mira a su amigo a los ojos y dice: *¡¡A mi Dino más viejo no le quedan dientes...!!* La cara de su adversario se ensombrece y dice: *¡Ya sé!... ¡El combate va a ser duro!* ¿Cuál es la edad de sus 3 Dinos?",
+					"youfail": "Veamos... Es un hecho que no eres un verdadero científico. Quizás deberías plantearte sacar tu calculadora y quitarle un poco el polvo. ¡Vuelve mañana!",
+					"success": "¡Enhorabuena! Hacía años que este enigma esperaba su respuesta en nuestra universidad. Ya puedes llevarte el diploma. Envíale saludos a Al de mi parte.",
+					"success2": "Obtienes el diploma universitario de Al: ¡Ve a llevárselo!"
+				},
+				"choice": {
+					"diplome": "¿No tendrías el diploma de Al Zeimuera?",
+					"diplome1": "¿Puedo intentarlo de nuevo?",
+					"diplome2": "¿Puedo intentarlo de nuevo?",
+					"diplome_1": "Hmmm, ¿estás seguro? Al Zeimuera, ¿el hijo de Papy Jose?",
+					"diplome_3": "¡Vaya! Entonces suspendió.",
+					"diplome_4": "Parece que quiso esconderse, entonces.",
+					"diplome_5": "¿Un procedimiento?",
+					"diplome_6": "Está bien. Pero soy yo quien estoy buscando su diploma, no él, para hacerle un favor.",
+					"diplome_7": "No tengo ganas de jugar a las adivinanzas contigo.",
+					"diplome_8": "¿Y si me equivoco?",
+					"diplome_9": "Venga, ¡dime la pregunta! ¡Estoy listo!",
+					"diplome_10": "De todos modos, no tengo otra opción...",
+					"diplome_10_suite": "Continuación.",
+					"diplome_11": "¡¡Son 3!!",
+					"diplome_12": "¿Puedes repetir la pregunta?",
+					"diplome_13": "Heu... 1 año. 1 año y 36 años.",
+					"diplome_14": "Heu... 1 año, 2 años y 18 años.",
+					"diplome_15": "¡Estefanía de Mónaco!",
+					"diplome_16": "Heu... 1 año, 6 años y 6 años.",
+					"diplome_17": "¡Blanco! (Ay no, es la respuesta a otro enigma...)",
+					"diplome_18": "Heu... 2 años, 2 años y 9 años.",
+					"diplome_19": "Da igual, ¡de todos modos se lo va a cargar!",
+					"diplome_20": "Heu... 2 años, 3 años y 6 años.",
+					"diplome_21": "¡Ya sé! 1 año, 3 años y 12 años.",
+					"diplome_22": "Heu... 1 año, 4 años y 9 años.",
+					"diplome_23": "Yo diría: 3 años, 3 años y 4 años.",
+					"diplome_24": "¡Elefante!",
+					"success2": "Muy bien, ¡gracias!"
+				}
+			},
+			"s23": {
+				"dialog": {
+					"diplome": "¡Estupendo! Mi diploma. Qué bonito es, ¿no te parece?",
+					"diplome_2": "Qué alegría ver el diploma de mi hijo. ¡Qué orgulloso estoy! ¿Te das cuenta? Es el diplomado más joven de la Universidad de Dinovilla. De nuevo tu ayuda ha sido indispensable. Te doy 3 Tickets Taque, espero que tengas suerte.",
+					"diplome_3": "Obtienes 3 Tickets taque:. Estos tickets permiten excavar en su jardín para buscar tesoros enterrados.",
+					"end": "Se acabó. ¡Hemos reunido los objetos de Al! Pasa a vernos cuando quieras, ¡eres bienvenido!"
+				},
+				"choice": {
+					"diplome": "(Darle el diploma)",
+					"diplome_2": "Sí, sí que lo es...",
+					"diplome_3": "¡Muchas gracias!",
+					"end": "¿y ahora?"
+				}
+			}
+		},
 		"clinic": {
 			"name": "Ana Tomía",
 			"nurseName": "Enfermera",
@@ -12936,6 +13280,12 @@
 		"vegetox": "Audiencia Vegetox"
 	},
 	"scenarios": {
+		"joujou": {
+			"name": "Objetos perdidos",
+			"texts": {
+				"robot": "¡Has desenterrado el robot Anorak de Al! Llévaselo a Papy José."
+			}
+		},
 		"clinik": {
 			"name": "Clínica de Dinoland"
 		},

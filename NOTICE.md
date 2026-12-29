@@ -81,3 +81,11 @@ a Flash Player emulator developed by the Ruffle contributors.
 Ruffle remains licensed under its own license terms and is not relicensed
 under the GNU Affero General Public License applicable to DinoRPG
 Remastered source code.
+
+## Objetos perdidos (joujou)
+
+DinoLegado adapts Motion Twin's DinoRPG dialogue and scenario texts from
+[WebGamesArchives](https://github.com/motion-twin/WebGamesArchives/tree/8b8e2f20/DinoRPG/xml)
+(ES, EN, FR and DE) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Changes include converting Flash markup to localized text, separating choices
+and labeling an empty continuation link. The adapted texts retain that license.

@@ -369,6 +369,13 @@ export async function selectDialogLink(params: SelectDialogLinkParams): Promise<
 		if (postFightState !== true) {
 			await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now);
 		}
+		// The player may have moved since opening a lost-object conversation (including an injected one).
+		if (
+			(dialog.id.startsWith('joujou_') || params.linkId.startsWith('joujou_')) &&
+			currentContext.dinoz.placeId !== dialog.place
+		) {
+			throw new ExpectedError('dialogNotAvailable');
+		}
 		const selectedLink = getDialogLink(dialog, params.linkId);
 		ensurePhaseContainsLink(currentPhase, selectedLink.id, dialog.id);
 		if (selectedLink.cond && !checkDialogCondition(selectedLink.cond, currentContext)) {

@@ -81,6 +81,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'mine',
 				'alzaim',
 				'malzaim',
+				'jouetperdu',
 				'fmedal',
 				// Cine Paradino: el único camino al Puesto de Guardia y al Castillo de Dinovilla.
 				'cinema'
@@ -131,6 +132,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 				'mine',
 				'alzaim',
 				'malzaim',
+				'jouetperdu',
 				'fmedal',
 				// Cine Paradino: el único camino al Puesto de Guardia y al Castillo de Dinovilla.
 				'cinema'
