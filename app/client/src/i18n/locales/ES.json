@@ -7074,7 +7074,7 @@
 			"broc_workshop": {
 				"dialog": {
 					"begin": "Broc, inventor fuera de serie a tu servicio. ¿Qué puedo hacer por ti?",
-					"missions": "Ver misiones",
+					"missions": "",
 					"voyage": "¡Pues soy la persona ideal para ese tipo de misiones! Aquí puedes ver mi digno invento, \"El Flying Broky 5\", ¡que espera impacientemente su primer vuelo!",
 					"gloups": "Sí... digamos que... las versiones anteriores de los Flying Brokys no tuvieron mucha suerte en su camino hacia las nubes.",
 					"go": "De todos modos, si no estás satisfecho, ¡te devolvemos tu dinero! Bueno, como el transporte es gratis, no devuelvo nada. Pero eso no importa ahora.\n\nNecesito un modo de resucitar a esta pobre máquina. ¡Se requiere una energía rayo para cargar sus baterías!\n\nTeniendo eso, ¡cuando tú digas!",
@@ -7279,7 +7279,7 @@
 			"chenShop": {
 				"dialog": {
 					"begin": "¡Hola hola, viajero! Creo y vendo objetos muy útiles para enfrentar a los monstruos que aparecerán en tu camino.\n\nAcabo de abrir mi tienda, ¡pasa cuando quieras! Te aseguro que encontrarás cosas muy interesantes.",
-					"missions": "Ver misiones"
+					"missions": ""
 				},
 				"choice": {
 					"missions": "Consultar la lista de misiones"
@@ -7293,7 +7293,7 @@
 					"yes": "Je, je (genial, un cliente)... ¡tengo algunos! Mira, parecen verdaderos, ¿a que sí? Te los vendo por un precio muy bueno. Con los impuestos incluidos por supuesto... tengo que alimentar a mis 7 hijos, ¿sabes?",
 					"convert": "No hay problema, veo que tienes una autorización del Rey para este tipo de negocios. Pero, ehhh, solo puedo intercambiar algunos bonos, sino, tu sabes, no tendré suficiente para todos...",
 					"convert2": "Lo siento muchacho, pero estos bonos son para los Maestros con ciertos privilegios.... Porque, ..., estoy muy solicitado últimamente...",
-					"view": "Mirar"
+					"view": ""
 				},
 				"choice": {
 					"listen": "Acercarse",

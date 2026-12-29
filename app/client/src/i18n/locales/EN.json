@@ -7074,7 +7074,7 @@
 			"broc_workshop": {
 				"dialog": {
 					"begin": "Klutz, perpetually perplexed inventor, at your service, what can I do for you?",
-					"missions": "View missions",
+					"missions": "",
 					"voyage": "I am just the man for the job! Take a look at my trusty charger \"Flying Klutzo 5\" which patiently awaits its maiden voyage!",
 					"gloups": "Let's just say that the previous Klutzos will will never get the chance to fly in the clouds!",
 					"go": "In any case, It's a 100% satisfaction or your money back kind of deal! As the trip is gratis, I wouldn't owe you a penny, but I guess that's not really the point.\n\nI just need to find a way to breathe life into the poor beast. She needs some lightning energy, just to fill her batteries to the gunnels!\n\nThen she's ready to go when you are!",
@@ -7279,7 +7279,7 @@
 			"chenShop": {
 				"dialog": {
 					"begin": "Greetings traveller. I make and sell useful objects which will help you fight the various monsters you will meet on your journey.\n\nMy shop has just opened, you should take a look! I'm sure you'll find something of interest.",
-					"missions": "View missions"
+					"missions": ""
 				},
 				"choice": {
 					"missions": "View Mission List"
@@ -7293,7 +7293,7 @@
 					"yes": "Aha! (Yes! A buyer!)... Lucky for you then that I've got some! Look, in perfect condition aren't they, just like the real ones! I'll sell them to you for a good price! Taxes included of course ... I have to feed my seven children, I'm sure you understand man....",
 					"convert": "No problem, I see you have the King's authority to engage in this kind of transaction. I can only exchange a few notes for you, otherwise people would think me scrupulous... eh, I mean no, then there wouldn't be enough for everyone else.",
 					"convert2": "Sorry my friend, I have to keep these ones for privileged masters.... I mean, ..., I'm in demand around here I'll have you know!",
-					"view": "Look"
+					"view": ""
 				},
 				"choice": {
 					"listen": "Approach the man",
@@ -8394,7 +8394,7 @@
 				"dialog": {
 					"begin": "You find yourself facing a gigantic gate. Nothing has changed since your last visit, the gates are still seized, the sand being carried in the wind claws at your face and those of your Dinoz. What's going to happen when you use the lodestone...",
 					"nouvre": "Maybe it's best to wait a while and not do anything stupid...",
-					"ouvre": "You grab the shard and feel its power. The grinding of a huge mechanism echoes across the desert. The entire façade shakes and the heavy doors sink a few centimetres into the ground…",
+					"ouvre": "You grab the shard, and you begin to feel the power. Grating noise from a huge mechanism echoes through the desert, the whole facade of the structure begins tio shake. Les portes s'enfoncent lourdement de quelques centimètres...",
 					"clan": "Everything suddenly halts, the noise dies away, and the gates seize... The power of the lodestone has been exhausted.",
 					"force": "The lodestone will be of no more use to you now. Even if you were to recharge it again, it's unlikely that it would store enough energy to move a structure of this magnitude."
 				},
