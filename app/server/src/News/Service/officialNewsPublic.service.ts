@@ -111,7 +111,7 @@ export function setOfficialNewsLike(newsId: number, userId: string, liked: boole
 		const [article] = await tx.$queryRaw<{ id: number }[]>`
 			SELECT n.id FROM news n LEFT JOIN "OfficialNews" o ON n.id = o."newsId"
 			WHERE n.id = ${newsId} AND n."isPublished" AND n."publishedAt" <= clock_timestamp() AT TIME ZONE 'UTC'
-			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)})
+			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter})
 			FOR SHARE OF n`;
 		if (!article) return null;
 
