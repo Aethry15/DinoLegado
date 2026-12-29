@@ -15,7 +15,7 @@
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import { useI18n } from 'vue-i18n';
 
-import book from '../../assets/icons/pmi_mission_book.svg';
+import book from '../../assets/epicRewards/collec_pmi.webp';
 import { userStore } from '../../store/userStore.js';
 
 defineProps<{ placement: 'desktop' | 'mobile' }>();

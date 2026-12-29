@@ -597,7 +597,8 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Foro ]",
 		"missions": "Misiones",
-		"mine": "DinoLegado [ Mina ]"
+		"mine": "DinoLegado [ Mina ]",
+		"itinerant": "DinoLegado [ Mercader ambulante ]"
 	},
 	"adminPage": {
 		"news": {
@@ -1101,7 +1102,8 @@
 				"excerpt": "¡Los monstruos oscuros han sido repelidos! Descubre a los tres mejores cazadores de esta edición.",
 				"content": "¡La Cacería de Monstruos ha terminado oficialmente!\n\nGracias al esfuerzo de los maestros Dinos, la invasión de los monstruos oscuros ha sido repelida. Las recompensas finales de la clasificación se han repartido a los jugadores correspondientes.\n\n### Top 3 de cazadores\n\n**Posición — Maestro — Puntos — Objetos**\n\n{topPlayers}\n\n¡Felicidades a todos los participantes y gracias por defender Dinoland!\n\n[Ver la clasificación completa]({rankingUrl})"
 			}
-		}
+		},
+		"noTranslation": "Traducción no disponible."
 	},
 	"newsPage": {
 		"qaWelcome": {
@@ -1260,7 +1262,8 @@
 			"subscription": "No se pudo cambiar el seguimiento de este tema.",
 			"restoreMessage": "No se pudo restaurar este mensaje.",
 			"deleteTopic": "No se pudo borrar el tema.",
-			"moderateMessage": "No se pudo moderar este mensaje."
+			"moderateMessage": "No se pudo moderar este mensaje.",
+			"deleteMessage": "No se pudo eliminar el mensaje."
 		}
 	},
 	"button": {
@@ -1641,7 +1644,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Se han creado demasiadas cuentas desde este navegador este mes. Vuelve a intentarlo el mes que viene.",
 		"Too_many_accounts_created_from_this_network_this_month": "Se han creado demasiadas cuentas desde esta red este mes. Vuelve a intentarlo el mes que viene.",
 		"userNotFound": "El jugador {userId} fue eliminado o ya no existe.",
-		"dinozNotFound": "No se encontró el Dino {dinozId}.",
+		"dinozNotFound": "No se encontró el Dino.",
 		"dinozDoesNotBelongToUser": "El Dino {dinozId} no pertenece al jugador {userId}.",
 		"invalidId": "El id no es válido",
 		"invalidSkillId": "El id de la competencia no es válido",
@@ -1669,6 +1672,7 @@
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
 		"fightTooSoon": "Espera un momento antes de volver a combatir.",
 		"noFight": "Hoy la marea está perdida en la bruma... Seguramente no encontrarás ningún monstruo a combatir.",
+		"missionWaitActive": "Un Dino del grupo está esperando por una misión. Podrás desplazarte cuando termine la cuenta atrás.",
 		"noMovement": "¡Hoy el pantano está totalmente inundado! No puedes desplazarte hoy. Tendrás que esperar a mañana para poder salir de este fangoso lugar.",
 		"cannotFollowSelf": "Un Dino no puede seguirse a sí mismo.",
 		"lifeCannotExceedMaxLife": "La vida no puede superar la vida máxima.",
@@ -1754,7 +1758,10 @@
 				"quest": "Tu cuenta no ha terminado la búsqueda de esa zona.",
 				"skill": "Tu Dino no tiene ninguna habilidad para recolectar en esa zona."
 			}
-		}
+		},
+		"noShop": "La tienda no está disponible.",
+		"error": "Se ha producido un error.",
+		"maxParticipantInThread": "Has alcanzado el límite de participantes en esta conversación."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -2326,7 +2333,7 @@
 			"Immaterial": "Intangible",
 			"Flight": "Vuelo",
 			"Capture": "Captura",
-			"Venerable": "",
+			"Venerable": "Ataque del Venerable",
 			"Renforts": "Refuerzos",
 			"Resistance": "Resistencia",
 			"ElementalDisciple": "Discípulo elemental",
@@ -2348,7 +2355,7 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Intangibilidad",
 			"HealGroup": "Curación de grupo",
-			"Grizou": "",
+			"Grizou": "Explosión de grisú",
 			"AllForOne": "Todos juntos",
 			"DemyomAttack": "Ataque Psiónico",
 			"DemyomHeal": "",
@@ -4106,7 +4113,8 @@
 			"sneak": "Infiltrarse",
 			"stop_union": "Salir de las filas",
 			"enter_door": "Atravesar la puerta",
-			"mine": "Mina"
+			"mine": "Mina",
+			"mission": "Misión"
 		}
 	},
 	"fight": {
@@ -4920,7 +4928,7 @@
 				"services": {
 					"liste": "¿Aún tienes tiempo? Tengo algunas misiones para que la clínica siga funcionando.",
 					"quit": "Te marchas antes de que Anna te encargue más trabajo.",
-					"go": "",
+					"go": "Continuar",
 					"begin": "¡Hola, Maestro Dino! Puedo curar por completo a uno de tus Dinos. Déjamelo durante una hora. Este servicio gratuito se puede utilizar una vez cada 20 horas.",
 					"soinok": "¡Ya está! Vuelve dentro de una hora y estará como nuevo.",
 					"soinok2": "¡Hola de nuevo! Espero que la espera no haya sido demasiado larga.",
@@ -5265,7 +5273,7 @@
 				"ok": "NO LE OIGO, ¡¡CADETE!!",
 				"yes3": "Bien, bien. ¡EN GUARDIA! ¡Y no te muevas hasta mi vuelta!",
 				"missionsBegin": "¡EN GUARDIA! CADETE, no te despistes, ¡escucha mis instrucciones!",
-				"missions": "",
+				"missions": "Ver misiones",
 				"gloveBegin": "¡ANDA MIRA! Hola, ¡CADETE! ¿ALGUNA NOVEDAD?"
 			},
 			"monisl_antraxov_glove": {
@@ -5477,7 +5485,7 @@
 			"remaining": "Tiempo restante: {time}",
 			"instructions": "Bien. Vas a coger esta maleta negra y se la vas a llevar a mi Primo que está en la Plaza del Mercado de Dinovilla. Te dará nuevas instrucciones.",
 			"takeBriefcase": "Has cogido el maletín negro. No tienes ninguna curiosidad por saber lo que contiene.",
-			"askCousin": "Ajá, ¿de parte de mi Primo? Habrá encontrado la buena combinación... Espérame aquí bien tranquilo durante unas horas. Necesito algo de tiempo para conseguir lo que necesito introducir en el maletín de vuelta, ¿capito?",
+			"askCousin": "Ajá, ¿de parte de mi Primo? Habrá encontrado la buena combinación... Espérame aquí bien tranquilo durante unas horas. Necesito algo de tiempo para conseguir lo que necesito introducir en el maletín de vuelta, ¿capichi?",
 			"finishFirstWait": "Esperas a que el Primo esté listo.",
 			"askAgain": "Oye escúchame bien. Tenemos un problema, y la pasta no está lista todavía. Espérame un poco más para que pueda ocuparme de todo, ¿ok?",
 			"finishSecondWait": "Esperas una vez más a que el Primo esté listo.",
@@ -6613,7 +6621,7 @@
 					"explo": "¿Oh, eso?\nSolo es la brecha de las cataratas mutantes, que ha saltado...\n¡Ah, pero por cierto, se supone que soy yo quien vigila esa brecha!\nNi tiempo para un traguito, qué pena. Me acordaré de mi maestro, de él y de su regalo envenenado...",
 					"fightWin": "Esto es un fastidio: se supone que los monstruos oscuros no son tan poderosos...\nEspero que ninguno de los antiguos haya decidido meter las narices en nuestro mundo, sería gravísimo...",
 					"fin": "¡Adelante! Te llevaré a las islas atlanteínas: ¡verás cómo les pateamos el trasero a los monstruos por aquí!",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"poivrot": "¡Quiero ser el maestro dino más poderoso!",
@@ -6644,7 +6652,7 @@
 					"fightWin": "Bien hecho, me recuerdas a mi primera juventud...\nBueno, todavía no soy tan viejo como Papy José... ¿Lo conoces?",
 					"papy": "Es un antiguo campeón de surf sobre Anguilloz y un gran seductor de damas; de aquel glorioso pasado solo conserva las gafas.\nHace 40 años prometió no volver a afeitarse nunca, una decisión forzada, porque según la leyenda perdió una apuesta: arrancarse un pelo de la nariz sin llorar.\nAun así, sigue siendo un personaje importante de Dinovilla y te será útil consultarlo a menudo.",
 					"papy2": "Sigamos nuestro viaje, ¡ya casi hemos llegado!",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"pop": "¿Por dónde tenemos que pasar?",
@@ -6661,7 +6669,7 @@
 					"fightWin": "¡Jaja, menos mal que estoy aquí!\nCuando vuelvas a Dinovilla, te aconsejo que vayas a ver al Maestro Zenit.",
 					"zenith": "Un personaje con un estilo de vestir todavía más extraño que su horrible costumbre de beber brebajes de hojas en infusión...\nHeredó de su madre una técnica marcial dolorosa, sí, pero *única*: ¡la *capilotracción*!\nIntenta promover entre los maestros Dinos el arte y el rigor del entrenamiento de combate, y te ayudará a crear tu Dojo.",
 					"zenith2": "Sigamos nuestro camino.",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"baston": "¡Mi dino no siempre golpea con la misma fuerza!",
@@ -6692,7 +6700,7 @@
 					"fightWin": "Cof... Gruf...\nNo creas que te has librado del gran Taurus, el Moueffe infernal. Volveré... y entonces...\nVuestro mundo se hundirá en una pesadilla permanente.\nPor ahora me retiro...",
 					"ouf": "¡Hasta nunca!...\nTodavía te queda mucho camino por recorrer, pero algún día, no lo dudo, serás más fuerte que yo,\ny entonces serás tú quien salve el mundo de Dinoland. Mientras tanto, ¡hazte más fuerte!",
 					"move": "Te desplomas, agotado por tantos combates. Don Bao Bob te lleva hasta Dinovilla.\nTodo ha vuelto a ser como antes, como si no hubiera pasado nada...",
-					"fight": ""
+					"fight": "Combatir"
 				},
 				"choice": {
 					"taurus": "¡No puedo moverme, su fuerza es demasiado aplastante!",
@@ -10558,7 +10566,7 @@
 				"dialog": {
 					"begin": "Un esqueleto de dorogón se impone ante ti.\nHabitado aún por un espíritu, sus ojos te observan con atención.",
 					"yo": "Si quieres romper los límites de tus Dinos, deberás recibir mi iniciación.\n\n¿Estás listo?",
-					"mission": ""
+					"mission": "Ver misiones"
 				},
 				"choice": {
 					"yo": "¿Sabio Rhubarbapapa?",
@@ -10635,7 +10643,7 @@
 				"species": {
 					"ecu": "Ecurenne",
 					"groms": "Gromster",
-					"grom2": "Gromster rose",
+					"grom2": "Gromster rosa",
 					"lapouf": "Lapouf"
 				}
 			},
@@ -10832,7 +10840,8 @@
 			"killAtPlace": "Derrotar en {place}: {current}/{count} {nameKey}",
 			"wait": "Esperar",
 			"validate": "Volver a ver a {nameKey} para validar la misión",
-			"dig": "Excavar en: {place}"
+			"dig": "Excavar en: {place}",
+			"killUnknown": "Monstruos"
 		},
 		"validate": "Validar la misión",
 		"papy": {
@@ -10940,7 +10949,7 @@
 				"name": "El desafío del mes",
 				"begin": "Ejem... El mes que viene tengo otra partida de golf con el Rey y, fíjate, quiere volver a oír hablar de tus hazañas... ¿Qué tal si vas a matar rápido a unos cuantos Gallos duros? ¡Te recompensaré bien!",
 				"end": "¡Ah! ¡Genial! Ahora pensaré cómo añadirle un toque épico para darle más emoción. ¡El Rey debería quedar encantado!",
-				"kill": "Coqs"
+				"kill": "Gallos duros"
 			}
 		},
 		"shaman": {
@@ -11857,7 +11866,7 @@
 					"name": "Mercader",
 					"text": "¡Oh! ¿¡Así que tú eres el dueño del famoso gemelo!? ¡Ja, ja, ja! Es verdad que tu Dino se parece mucho al que atrapamos ayer. Pero no te preocupes: la Policía de Élite Real ha capturado al verdadero culpable, ¡así que ya no tienes nada que temer!"
 				},
-				"end": "Esta vez he logrado cubrirte gracias a mis contactos. Pero si alguna vez vuelves a cometer un error así en una misión, tendré que dejarte tirado, y nunca habrás trabajado para mí. ¿Capito?"
+				"end": "Esta vez he logrado cubrirte gracias a mis contactos. Pero si alguna vez vuelves a cometer un error así en una misión, tendré que dejarte tirado, y nunca habrás trabajado para mí. ¿Capichi?"
 			},
 			"mmex4": {
 				"name": "Las Islas son Kool",
@@ -12454,7 +12463,7 @@
 					"text": "Bravo, has logrado llegar hasta aquí. Solo te queda validar la misión volviendo a verme en Dinovilla"
 				},
 				"madameSeyche": {
-					"name": "Señora Seyche",
+					"name": "Guía Michel",
 					"text": "¡Bien hecho! Podemos pasar a lo siguiente."
 				}
 			},
@@ -12617,7 +12626,7 @@
 				},
 				"killFish": "Piranta o Kazkadine",
 				"killAnguil": "Anguilloz",
-				"killCobra": "Cobrasero",
+				"killCobra": "Cobraseros",
 				"rasca": {
 					"name": "Combatir contra las Rascafandras"
 				}
@@ -13509,7 +13518,7 @@
 			},
 			"baobob": {
 				"title": "Sigue a Don Bao Bob",
-				"begin": "",
+				"begin": "Sigue a Don Bao Bob.",
 				"end": "Sigue a Don Bao Bob en esta nueva aventura: seguro que te enseñará muchas cosas...",
 				"helpers": {
 					"intro4": "¡Es aquí!",
@@ -13870,5 +13879,9 @@
 		"pages": "{n} página | {n} páginas",
 		"home": "Portada de la guía",
 		"news": "Qué hay de nuevo"
+	},
+	"adminNews": {
+		"previewPollTitle": "Encuesta",
+		"emptyPollOption": "Opción sin texto"
 	}
 }

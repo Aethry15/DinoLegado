@@ -605,9 +605,9 @@ export default defineComponent({
 				case 'ACTION':
 					return this.$t(goal.descriptionKey).toString();
 				case 'FIGHT':
-					return this.$t('missions.actions.fight').toString();
+					return this.$t('action.name.fight').toString();
 				case 'WAIT':
-					return this.$t('action.description.wait').toString();
+					return this.$t('missions.goals.wait').toString();
 				case 'VALIDATE':
 					return this.$t('missions.goals.validate', {
 						nameKey: this.$t(goal.nameKey).toString()

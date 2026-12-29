@@ -289,7 +289,7 @@
 					<div v-if="resolveItem(selectedItem).itemType === 'magical'" class="objValue">
 						{{ formatContent($t(`shop.item.price`)) }}
 						<img :src="getImgURL('item', 'item_golden_napodino')" alt="napodino" />
-						{{ formatContent($t(`item.name.golden_napodino`)) }}
+						{{ formatContent($t(`items.name.golden_napodino`)) }}
 						x {{ selectedItem.price }}
 					</div>
 					<div
