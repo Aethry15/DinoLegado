@@ -27,6 +27,7 @@ type EditorArticle = {
 	category: string;
 	isPublished: boolean;
 	publishedAt: Date | null;
+	coverRevision?: number | null;
 	hasImage: boolean;
 	translations: { lang: string; title: string; content: string }[];
 	poll: { endAt: string; editable: boolean; options: Partial<Record<EditorialLanguage, string>>[] } | null;
@@ -90,7 +91,7 @@ export async function gameNewsEditorRoutes(app: FastifyInstance, { sources }: { 
 		const [article] = await prisma.$queryRaw<EditorArticle[]>`
 				SELECT n.id, n.slug, n."isPublished", n."publishedAt", COALESCE(o.category, 'event') AS category,
 					COALESCE(o.revision, r.revision, 0) AS revision,
-					(uploaded.digest IS NOT NULL OR (${officialNewsThumbnail}) IS NOT NULL) AS "hasImage",
+					CASE WHEN ${clanChampionshipNewsFilter} THEN COALESCE((SELECT revision FROM public.game_news_cover WHERE "newsId"=n.id),0) END AS "coverRevision", (uploaded.digest IS NOT NULL OR (${officialNewsThumbnail}) IS NOT NULL) AS "hasImage",
 					COALESCE((SELECT jsonb_agg(jsonb_build_object('lang', t.lang, 'title', t.title, 'content', t.content))
 						FROM public.news_translations t WHERE t."newsId" = n.id), '[]'::jsonb) AS translations,
 					(SELECT jsonb_build_object(
@@ -146,30 +147,46 @@ export async function gameNewsEditorRoutes(app: FastifyInstance, { sources }: { 
 		}
 	);
 
-	routes.put(
-		'/articles/:id/image',
-		{
-			...secured,
-			config: { rateLimit: { max: 12, timeWindow: '1 minute' } },
-			schema: { params: z.object({ id: pathId }), querystring: z.object({ revision: expectedRevision }) }
-		},
-		async (req, reply) => {
-			if (!(await allowed(req.user.id))) return reply.code(403).send();
-			const { id } = req.params;
-			if (!(await editable(id))) return reply.code(404).send();
-			if (!req.isMultipart()) return reply.code(415).send();
-			const part = await req.file({ limits: { files: 1, parts: 1, fileSize: newsImageByteLimit } });
-			if (!part) return reply.code(400).send();
-			const input = await part.toBuffer();
-			if (part.file.truncated) return reply.code(413).send();
-			if (part.fieldname !== 'image') return reply.code(400).send();
-			const normalized = await normalizeNewsImage(input);
-			if (!normalized) return reply.code(415).send();
-			const [result] = await prisma.$queryRaw<{ change: { id: number; revision: number } | null }[]>`
-			SELECT public.attach_game_news_image(${req.user.id}::uuid, ${id}::integer,
+	for (const kind of ['image', 'cover'] as const)
+		routes.put(
+			'/articles/:id/' + kind,
+			{
+				...secured,
+				config: { rateLimit: { max: 12, timeWindow: '1 minute' } },
+				schema: { params: z.object({ id: pathId }), querystring: z.object({ revision: expectedRevision }) }
+			},
+			async (req, reply) => {
+				if (!(await allowed(req.user.id))) return reply.code(403).send();
+				const { id } = req.params;
+				if (!(await editable(id))) return reply.code(404).send();
+				if (!req.isMultipart()) return reply.code(415).send();
+				const part = await req.file({ limits: { files: 1, parts: 1, fileSize: newsImageByteLimit } });
+				if (!part) return reply.code(400).send();
+				const input = await part.toBuffer();
+				if (part.file.truncated) return reply.code(413).send();
+				if (part.fieldname !== 'image') return reply.code(400).send();
+				const normalized = await normalizeNewsImage(input, kind === 'cover');
+				if (!normalized) return reply.code(415).send();
+				if (kind === 'cover') {
+					const [row] = await prisma.$queryRaw<{ revision: number }[]>`
+ INSERT INTO public.game_news_cover ("newsId",image,revision,"updatedBy")
+ SELECT n.id, ${normalized}::bytea, 1, ${req.user.id}::uuid FROM public.news n
+ WHERE n.id=${id} AND ${clanChampionshipNewsFilter} AND n."isPublished"
+ AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
+ AND EXISTS (SELECT FROM public.game_administrator WHERE "playerId"=${req.user.id}::uuid)
+ AND (${req.query.revision}::integer=0 OR EXISTS(SELECT FROM public.game_news_cover WHERE "newsId"=n.id))
+ ON CONFLICT ("newsId") DO UPDATE SET image=EXCLUDED.image, revision=game_news_cover.revision+1,
+ "updatedBy"=EXCLUDED."updatedBy","updatedAt"=now()
+ WHERE game_news_cover.revision=${req.query.revision}
+ RETURNING revision`;
+					if (!row) return reply.code(409).send();
+					return row;
+				}
+				const [result] = await prisma.$queryRaw<{ change: { id: number; revision: number } | null }[]>`
+   SELECT public.attach_game_news_image(${req.user.id}::uuid, ${id}::integer,
 				${req.query.revision}::integer, ${normalized}::bytea) AS change`;
-			if (!result.change) return reply.code(409).send();
-			return result.change;
-		}
-	);
+				if (!result.change) return reply.code(409).send();
+				return result.change;
+			}
+		);
 }

@@ -68,9 +68,9 @@
 			</p>
 			<div v-if="expanded.has(article.id)" :id="`official-news-content-${article.id}`" class="official-news__content">
 				<img
-					v-if="article.thumbnail === 'clan-championship'"
+					v-if="article.coverRevision || article.thumbnail === 'clan-championship'"
 					class="official-news__picture"
-					:src="clanChampionship"
+					:src="article.coverRevision ? NewsService.getCoverUrl(article.id, article.coverRevision) : clanChampionship"
 					alt=""
 					width="1036"
 					height="520"

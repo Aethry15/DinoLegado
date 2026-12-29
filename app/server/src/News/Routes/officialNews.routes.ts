@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { editorialLanguage } from '../Schema/officialNews.schema.js';
 import type { OfficialEventSources } from '../Service/officialEventNews.catalog.js';
 import {
+	getPublicNewsCover,
 	getPublicNewsImage,
 	listOfficialNews,
 	setOfficialNewsLike,
@@ -28,6 +29,12 @@ export async function officialNewsRoutes(app: FastifyInstance, { sources }: { so
 			return listOfficialNews(page, lang, sources, req.user?.id);
 		}
 	);
+	routes.get('/:id/cover', { schema: { params: z.object({ id: pathId }) } }, async (req, reply) => {
+		reply.header('Cache-Control', 'no-store');
+		const image = await getPublicNewsCover(req.params.id);
+		if (!image) return reply.code(404).send();
+		return reply.type('image/webp').header('X-Content-Type-Options', 'nosniff').send(Buffer.from(image));
+	});
 	routes.get('/:id/image', { schema: { params: z.object({ id: pathId }) } }, async (req, reply) => {
 		reply.header('Cache-Control', 'no-store');
 		const contents = await getPublicNewsImage(req.params.id, sources);

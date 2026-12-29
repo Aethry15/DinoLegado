@@ -19,6 +19,7 @@ type Published = {
 	likes: number;
 	likedByMe: boolean;
 	thumbnail: OfficialNewsThumbnail | null;
+	coverRevision: number | null;
 	imageVersion: string | null;
 };
 const GUEST_VOTER = '00000000-0000-0000-0000-000000000000';
@@ -34,7 +35,8 @@ export function listOfficialNews(
 			const articles = await tx.$queryRaw<Published[]>`
 			SELECT n.id, n.type, n."createdAt", COALESCE(o.category, 'event') AS category, t.title, t.content, n."publishedAt",
 				CASE WHEN o."newsId" IS NOT NULL OR ${clanChampionshipNewsFilter} THEN (${officialNewsThumbnail}) END AS thumbnail,
-				encode(uploaded.digest, 'hex') AS "imageVersion",
+				(SELECT revision FROM public.game_news_cover WHERE "newsId" = n.id) AS "coverRevision",
+ encode(uploaded.digest, 'hex') AS "imageVersion",
 				(SELECT count(*)::int FROM news_likes l WHERE l."newsId" = n.id) AS likes,
 				EXISTS (SELECT 1 FROM news_likes l WHERE l."newsId" = n.id AND l."userId" = ${userId ?? null}::uuid) AS "likedByMe"
 			FROM news n LEFT JOIN "OfficialNews" o ON n.id = o."newsId"
@@ -154,4 +156,12 @@ export function voteOfficialNews(
 		});
 		return true;
 	});
+}
+
+export async function getPublicNewsCover(id: number) {
+	const [row] = await prisma.$queryRaw<{ image: Uint8Array }[]>`
+ SELECT c.image FROM public.news n JOIN public.game_news_cover c ON c."newsId" = n.id
+ WHERE n.id = ${id} AND n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
+ AND ${clanChampionshipNewsFilter}`;
+	return row?.image;
 }
