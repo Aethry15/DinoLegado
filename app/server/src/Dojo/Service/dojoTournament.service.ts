@@ -12,12 +12,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import { dojoUnavailableStates } from '@dinorpg/core/models/dojo/availability.js';
 import { PublicMetada, PublicTournament, TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import { DinozState } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import TournamentManager from '../../utils/tournamentManager.js';
@@ -134,10 +134,7 @@ export async function createTournamentTeam(req: FastifyRequest, reply: FastifyRe
 			where: {
 				id: { in: teamIds },
 				userId,
-				OR: [
-					{ state: null },
-					{ state: { notIn: [DinozState.frozen, DinozState.sacrificed, DinozState.selling, DinozState.unfreezing] } }
-				]
+				OR: [{ state: null }, { state: { notIn: dojoUnavailableStates } }]
 			},
 			select: { id: true }
 		});

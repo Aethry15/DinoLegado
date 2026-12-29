@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import { dojoUnavailableStates } from '@dinorpg/core/models/dojo/availability.js';
 import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { Challenge, parseChallenge } from '@dinorpg/core/models/dojo/challenge.js';
 import {
@@ -27,7 +28,7 @@ import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import { DinozState, Prisma } from '../../../../prisma/index.js';
+import { Prisma } from '../../../../prisma/index.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
 import { prisma } from '../../prisma.js';
 import { addTreasureTicket, removeMoneyTx } from '../../User/Controller/money.controller.js';
@@ -354,10 +355,7 @@ export async function createMyTeam(req: FastifyRequest, reply: FastifyReply) {
 			where: {
 				id: { in: body.team },
 				userId,
-				OR: [
-					{ state: null },
-					{ state: { notIn: [DinozState.frozen, DinozState.sacrificed, DinozState.selling, DinozState.unfreezing] } }
-				]
+				OR: [{ state: null }, { state: { notIn: dojoUnavailableStates } }]
 			},
 			select: { id: true }
 		});

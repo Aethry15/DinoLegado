@@ -74,6 +74,28 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
 
+describe('Lanzarroca', () => {
+	it.each([1, 15, 108, 0, null])('plays one rock with the server result %s', damages => {
+		setActivePinia(createPinia());
+		const enemy = recap({
+			id: -1,
+			name: 'goupignon',
+			attacker: false,
+			type: FighterType.MONSTER,
+			display: 'goupignon'
+		});
+		const steps: FightStep[] = [
+			{ action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [{ fid: -1, statusList: [] }] },
+			{ action: 'skillAnnounce', fid: 1, skill: Skill.LANCER_DE_ROCHE },
+			{ action: 'skillActivate', fid: 1, skill: Skill.LANCER_DE_ROCHE, targets: [{ tid: -1, damages }] }
+		];
+		const history = transpileFight([recap(), enemy], steps, t, true);
+		expect(history?.filter(step => step.action === DinoAction.SKILL)).toMatchObject([
+			{ skill: SkillVisualEffect.PROJECTILE, details: { fid: 1, fx: 'rocher', targets: [{ id: -1, life: damages }] } }
+		]);
+	});
+});
+
 describe('Rapacarapace attacks', () => {
 	it.each(Object.entries({ ES, EN, DE, FR }))('names the attacker and spell in both views (%s)', (locale, messages) => {
 		setActivePinia(createPinia());

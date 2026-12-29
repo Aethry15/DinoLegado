@@ -1326,6 +1326,7 @@
 			"explanation": "You can reincarnate your Dinoz and change its destiny:",
 			"list2": "All its levels will be randomized again."
 		},
+		"quota": "Special reincarnations remaining on your account: {remaining} of {limit}.",
 		"renacerWarning": "Use special reincarnation for {price} gold? Each Dinoz can use it only once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},
@@ -1670,6 +1671,7 @@
 		"tooManyMagicItemEquiped": "Your Dinoz cannot equip more magical items.",
 		"notEnoughItems": "You don't have enough of this item.",
 		"notEnoughMoney": "You don't have enough gold.",
+		"specialReincarnationLimit": "Your account has reached the special reincarnation limit.",
 		"renacerPriceChanged": "Reload to confirm the special reincarnation price.",
 		"maxQuantityInventory": "You already too many of this item in your inventory.",
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
@@ -12930,6 +12932,17 @@
 		"ready": "Your Dinoz is ready to leave the clinic! Refreshing its details.",
 		"surgeryWaiting": "Your Dinoz is undergoing cosmetic surgery. It will be available in {time}.",
 		"surgeryVerifying": "The surgery wait is over. Checking the new appearance…"
+	},
+	"scenarioWait": {
+		"alzaim": "Mahamuti",
+		"fmedal": "Medallion",
+		"caush": "Caushemesh",
+		"kabuki": "Kabuki",
+		"nimba2": "Nimbao · Quetzu",
+		"mbegin": "Strange man",
+		"mayinca": "Mayinca",
+		"frutox": "Frutox audience",
+		"vegetox": "Vegetox audience"
 	},
 	"scenarios": {
 		"clinik": {

@@ -1326,6 +1326,7 @@
 			"explanation": "Puedes reencarnar a tu Dino cambiando su destino:",
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
+		"quota": "Especiales disponibles en tu cuenta: {remaining} de {limit}.",
 		"renacerWarning": "¿Quieres usar la reencarnación especial por {price} monedas de oro? Solo se puede usar una vez por Dino.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
 	},
@@ -1665,6 +1666,7 @@
 		"tooManyMagicItemEquiped": "Tu Dino no puede equiparse con más objetos mágicos.",
 		"notEnoughItems": "No tienes suficiente cantidad de este objeto.",
 		"notEnoughMoney": "No tienes suficiente oro.",
+		"specialReincarnationLimit": "Tu cuenta ya alcanzó el límite de reencarnaciones especiales.",
 		"renacerPriceChanged": "Recarga la página para confirmar el precio de la reencarnación especial.",
 		"maxQuantityInventory": "Ya tienes lo máximo permitido de este objeto en tu inventario",
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
@@ -12930,6 +12932,17 @@
 		"ready": "¡Tu Dino ha terminado en la clínica! Actualizando sus datos.",
 		"surgeryWaiting": "Tu Dino se está sometiendo a una cirugía estética. Estará disponible en {time}.",
 		"surgeryVerifying": "El tiempo de la operación ha terminado. Comprobando su nueva apariencia…"
+	},
+	"scenarioWait": {
+		"alzaim": "Mahamuti",
+		"fmedal": "Medallón",
+		"caush": "Caushemesh",
+		"kabuki": "Kabuki",
+		"nimba2": "Nimbao · Quetzu",
+		"mbegin": "Hombre raro",
+		"mayinca": "Mayinca",
+		"frutox": "Audiencia Frutox",
+		"vegetox": "Audiencia Vegetox"
 	},
 	"scenarios": {
 		"clinik": {

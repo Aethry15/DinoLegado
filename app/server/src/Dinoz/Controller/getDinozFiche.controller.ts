@@ -8,6 +8,7 @@ export async function getDinozFicheRequest(dinozId: number, userId: string, clie
 		where: { id: userId },
 		select: {
 			id: true,
+			role: true,
 			monislDungeonCompletions: { select: { dungeonId: true } },
 			wallets: {
 				where: { type: 'GOLD' },

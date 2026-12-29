@@ -1326,6 +1326,7 @@
 			"explanation": "Vous pouvez réincarner votre Dinoz en changeant sa destinée :",
 			"list2": "Tous ses niveaux seront à nouveau aléatoires"
 		},
+		"quota": "Réincarnations spéciales restantes sur votre compte : {remaining} sur {limit}.",
 		"renacerWarning": "Utiliser la réincarnation spéciale pour {price} pièces d’or ? Une seule fois par Dinoz.",
 		"finalWarning": "Voulez-vous vraiment réincarner ce Dinoz ? \nAttention, un Dinoz ne peut être réincarné qu'une seule fois !"
 	},
@@ -1670,6 +1671,7 @@
 		"tooManyMagicItemEquiped": "Ce dinoz ne peut pas équiper autant d'objets magiques.",
 		"notEnoughItems": "Vous n'avez pas la quantité attendue pour l'item requis.",
 		"notEnoughMoney": "Vous n'avez pas assez d'or.",
+		"specialReincarnationLimit": "Votre compte a atteint la limite de réincarnations spéciales.",
 		"renacerPriceChanged": "Rechargez la page pour confirmer le prix de la réincarnation spéciale.",
 		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
@@ -12930,6 +12932,17 @@
 		"ready": "Le passage à la clinique est terminé ! Actualisation de votre Dinoz.",
 		"surgeryWaiting": "Votre Dinoz subit une chirurgie esthétique. Il sera disponible dans {time}.",
 		"surgeryVerifying": "Le délai de chirurgie est écoulé. Vérification de la nouvelle apparence en cours…"
+	},
+	"scenarioWait": {
+		"alzaim": "Mahamuti",
+		"fmedal": "Médaillon",
+		"caush": "Caushemesh",
+		"kabuki": "Kabuki",
+		"nimba2": "Nimbao · Quetzu",
+		"mbegin": "Homme étrange",
+		"mayinca": "Mayinca",
+		"frutox": "Audience Frutox",
+		"vegetox": "Audience Végétox"
 	},
 	"scenarios": {
 		"clinik": {
