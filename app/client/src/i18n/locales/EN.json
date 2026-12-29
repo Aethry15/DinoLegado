@@ -1,4 +1,22 @@
 {
+	"forumPoll": {
+		"create": "Create poll",
+		"question": "Question",
+		"option": "Option",
+		"add": "Add option",
+		"remove": "Remove last option",
+		"days": "Duration in days (1–30)",
+		"publish": "Publish poll",
+		"cancel": "Cancel",
+		"total": "Total votes",
+		"ends": "Closes",
+		"closed": "Poll closed",
+		"mine": "Your vote",
+		"vote": "Vote",
+		"login": "Sign in to vote.",
+		"invalid": "Enter a question and distinct options without leaving blanks.",
+		"error": "Could not save. Check your permissions and try again."
+	},
 	"demonShop": {
 		"life": "Health {life}/{max}",
 		"offersTab": "Offers",

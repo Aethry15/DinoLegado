@@ -1,4 +1,22 @@
 {
+	"forumPoll": {
+		"create": "Umfrage erstellen",
+		"question": "Frage",
+		"option": "Option",
+		"add": "Option hinzufügen",
+		"remove": "Letzte Option entfernen",
+		"days": "Dauer in Tagen (1–30)",
+		"publish": "Umfrage veröffentlichen",
+		"cancel": "Abbrechen",
+		"total": "Stimmen insgesamt",
+		"ends": "Ende",
+		"closed": "Umfrage geschlossen",
+		"mine": "Deine Stimme",
+		"vote": "Abstimmen",
+		"login": "Melde dich zum Abstimmen an.",
+		"invalid": "Gib eine Frage und unterschiedliche Optionen ein. Fülle alle Felder aus.",
+		"error": "Speichern fehlgeschlagen. Prüfe deine Berechtigungen und versuche es erneut."
+	},
 	"demonShop": {
 		"life": "Leben {life}/{max}",
 		"offersTab": "Angebote",

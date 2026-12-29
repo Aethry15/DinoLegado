@@ -1,4 +1,22 @@
 {
+	"forumPoll": {
+		"create": "Crear encuesta",
+		"question": "Pregunta",
+		"option": "Opción",
+		"add": "Añadir opción",
+		"remove": "Quitar última opción",
+		"days": "Duración en días (1–30)",
+		"publish": "Publicar encuesta",
+		"cancel": "Cancelar",
+		"total": "Votos totales",
+		"ends": "Cierre",
+		"closed": "Encuesta cerrada",
+		"mine": "Tu voto",
+		"vote": "Votar",
+		"login": "Inicia sesión para votar.",
+		"invalid": "Escribe una pregunta y opciones distintas sin dejar campos vacíos.",
+		"error": "No se pudo guardar. Comprueba tus permisos y vuelve a intentarlo."
+	},
 	"demonShop": {
 		"life": "Vida {life}/{max}",
 		"offersTab": "Ofertas",
