@@ -12922,6 +12922,17 @@
 		"surgeryWaiting": "Dein Dinoz wird kosmetisch operiert. Er ist in {time} wieder verfügbar.",
 		"surgeryVerifying": "Die Wartezeit der Operation ist abgelaufen. Das neue Aussehen wird überprüft…"
 	},
+	"scenarioWait": {
+		"alzaim": "Mahamuti",
+		"fmedal": "Medaillon",
+		"caush": "Caushemesh",
+		"kabuki": "Kabuki",
+		"nimba2": "Nimbao · Quetzu",
+		"mbegin": "Seltsamer Mann",
+		"mayinca": "Mayinca",
+		"frutox": "Frutox-Audienz",
+		"vegetox": "Vegetox-Audienz"
+	},
 	"scenarios": {
 		"clinik": {
 			"name": "Klinik von Dinoland"
