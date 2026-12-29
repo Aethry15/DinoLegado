@@ -1,4 +1,22 @@
 {
+	"forumPoll": {
+		"create": "Créer un sondage",
+		"question": "Question",
+		"option": "Choix",
+		"add": "Ajouter un choix",
+		"remove": "Retirer le dernier choix",
+		"days": "Durée en jours (1–30)",
+		"publish": "Publier le sondage",
+		"cancel": "Annuler",
+		"total": "Total des votes",
+		"ends": "Fin",
+		"closed": "Sondage fermé",
+		"mine": "Votre vote",
+		"vote": "Voter",
+		"login": "Connectez-vous pour voter.",
+		"invalid": "Saisissez une question et des choix distincts sans laisser de champ vide.",
+		"error": "Échec de l’enregistrement. Vérifiez vos droits et réessayez."
+	},
 	"demonShop": {
 		"life": "Vie {life}/{max}",
 		"offersTab": "Offres",
