@@ -11,8 +11,8 @@ export type MiniSpriteOptions = {
 };
 
 type DrawnDinoz = {
-	toRawImage(callback: (frame: string) => void, width: number, height: number): void;
-	toRawAnimation(callback: (frames: string[]) => void, width: number, height: number): void;
+	toRawImage(callback: (frame: string) => void, width: number, height: number, x: number, y: number): void;
+	toRawAnimation(callback: (frames: string[]) => void, width: number, height: number, x: number, y: number): void;
 	destroy(options: { children: boolean }): void;
 	onExtractError?: (error: unknown) => void;
 };
@@ -45,8 +45,15 @@ export function miniSprite(options: MiniSpriteOptions, preview = false): Promise
 	return sprite;
 }
 
+// Quetzu (I) needs room above its crest. Move the capture area up, leaving the sprite at its original scale.
+function frameOffsetY(display: string, scale: number): number {
+	return display.startsWith('I') ? -Math.round(5 * scale) : 0;
+}
+
 function spriteKey({ display, width, height, flip, scale, still }: MiniSpriteOptions): string {
-	return [display, width, height, flip, scale, still].join('|');
+	const key = [display, width, height, flip, scale, still].join('|');
+	const offset = frameOffsetY(display, scale);
+	return offset ? `${key}|y=${offset}` : key;
 }
 
 /**
@@ -131,8 +138,9 @@ function draw(
 		};
 		// Called by the package (see patches/) when it could not draw it.
 		dinoz.onExtractError = reject;
-		if (still) dinoz.toRawImage(frame => receive([frame]), width, height);
-		else dinoz.toRawAnimation(receive, width, height);
+		const y = frameOffsetY(display, scale);
+		if (still) dinoz.toRawImage(frame => receive([frame]), width, height, 0, y);
+		else dinoz.toRawAnimation(receive, width, height, 0, y);
 	});
 }
 
