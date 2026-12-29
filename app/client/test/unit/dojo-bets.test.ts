@@ -9,7 +9,7 @@ vi.mock('../../src/utils/errorHandler', () => ({ errorHandler: { handle: vi.fn()
 vi.mock('../../src/utils/getImgURL', () => ({ getImgURL: () => '' }));
 vi.mock('../../src/store/userStore', () => ({ userStore: () => ({ setGold: vi.fn() }) }));
 vi.mock('../../src/services/bank.service', () => ({
-	BankService: { dojoBets: vi.fn(), betDojo: vi.fn(), predictions: vi.fn(), predict: vi.fn() }
+	BankService: { dojoBets: vi.fn(), betDojo: vi.fn(), predictions: vi.fn(), predict: vi.fn(), claimPrediction: vi.fn() }
 }));
 it('requires explicit confirmation of a master and never posts a clan prediction', async () => {
 	const board = {
@@ -247,7 +247,7 @@ it.each(['cdc', 'dojo'])('shows predictions only during an active %s event', asy
 		vi.useRealTimers();
 	}
 });
-it('keeps prize collection available after the last event without showing the prediction tab', async () => {
+it('keeps prize collection available after the last event in both conversion and the CDC tab', async () => {
 	vi.mocked(BankService.predictions).mockResolvedValue({
 		...closed,
 		history: [
@@ -268,9 +268,37 @@ it('keeps prize collection available after the last event without showing the pr
 	const wrapper = mountBank();
 	try {
 		await flushPromises();
-		expect(wrapper.findAll('.onglets li')).toHaveLength(2);
+		expect(wrapper.findAll('.onglets li')).toHaveLength(3);
 		expect(wrapper.get('.record').text()).toContain('cdcPick.collect');
-		expect(wrapper.find('.pickLink,.events,.empty,.reload').exists()).toBe(false);
+		await wrapper.findAll('.onglets button')[2].trigger('click');
+		await flushPromises();
+		expect(wrapper.get('.events button').text()).toBe('CDC');
+		expect(wrapper.find('.pair,.pickLink,.empty,.reload').exists()).toBe(false);
+		vi.mocked(BankService.claimPrediction).mockRejectedValueOnce(new Error('predictionFull'));
+		await wrapper.get('.record button').trigger('click');
+		await flushPromises();
+		expect(wrapper.get('.record').text()).toContain('cdcPick.collect');
+		const first = (await BankService.predictions()).history[0];
+		vi.mocked(BankService.claimPrediction).mockResolvedValueOnce({
+			...closed,
+			history: [
+				{ ...first, status: 'claimed' },
+				{ ...first, matchId: 3, round: 2 }
+			]
+		});
+		await wrapper.get('.record button').trigger('click');
+		await flushPromises();
+		expect(wrapper.findAll('.record')).toHaveLength(1);
+		vi.mocked(BankService.claimPrediction).mockResolvedValueOnce({
+			...closed,
+			history: [{ ...first, status: 'claimed' }]
+		});
+		await wrapper.get('.record button').trigger('click');
+		await flushPromises();
+		expect(BankService.claimPrediction).toHaveBeenLastCalledWith(3);
+		expect(wrapper.findAll('.onglets li')).toHaveLength(2);
+		expect(wrapper.find('.exchange').exists()).toBe(true);
+		expect(wrapper.find('.record').exists()).toBe(false);
 	} finally {
 		wrapper.unmount();
 	}

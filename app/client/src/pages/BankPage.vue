@@ -35,7 +35,7 @@
 					{{ $t('bank.tabs.savings') }}
 				</button>
 			</li>
-			<li v-if="hasEvent" :class="{ active: tabSelected === 3 }">
+			<li v-if="showPredictions" :class="{ active: tabSelected === 3 }">
 				<button type="button" :aria-pressed="tabSelected === 3" @click="tabSelected = 3">
 					{{ $t('cdcPick.tab') }}
 				</button>
@@ -46,16 +46,19 @@
 		</template>
 		<BankTreasureTicketExchange v-if="tabSelected === 1" />
 		<BankSavings v-if="tabSelected === 2" />
-		<template v-if="hasEvent && tabSelected === 3">
+		<template v-if="showPredictions && tabSelected === 3">
 			<div class="events" role="group" :aria-label="$t('cdcPick.tab')">
-				<button v-if="active.cdc" type="button" :aria-pressed="eventKey === 'cdc'" @click="eventKey = 'cdc'">
-					CDC
-				</button>
+				<button v-if="showCdc" type="button" :aria-pressed="eventKey === 'cdc'" @click="eventKey = 'cdc'">CDC</button>
 				<button v-if="active.dojo" type="button" :aria-pressed="eventKey === 'dojo'" @click="eventKey = 'dojo'">
 					Inter-Dojo
 				</button>
 			</div>
-			<BankPredictions @board="updateBoard" :key="eventKey" :dojo="eventKey === 'dojo'" />
+			<BankPredictions
+				@board="updateBoard"
+				:key="eventKey"
+				:dojo="eventKey === 'dojo'"
+				:rewards-only="!active[eventKey]"
+			/>
 		</template>
 	</div>
 </template>
@@ -94,6 +97,12 @@ export default defineComponent({
 		hasEvent(): boolean {
 			return this.active.cdc || this.active.dojo;
 		},
+		showCdc(): boolean {
+			return this.active.cdc || this.won.cdc;
+		},
+		showPredictions(): boolean {
+			return this.showCdc || this.active.dojo;
+		},
 		rewards() {
 			return events.filter(key => !this.active[key] && this.won[key]);
 		}
@@ -103,8 +112,9 @@ export default defineComponent({
 			this.revision[key]++;
 			this.active[key] = !!board.round;
 			this.won[key] = board.history.some(row => row.status === 'won');
-			if (!this.hasEvent && this.tabSelected === 3) this.tabSelected = 1;
-			if (this.hasEvent && !this.active[this.eventKey]) this.eventKey = this.active.cdc ? 'cdc' : 'dojo';
+			if (!this.showPredictions && this.tabSelected === 3) this.tabSelected = 1;
+			if (this.eventKey === 'cdc' && !this.showCdc && this.active.dojo) this.eventKey = 'dojo';
+			if (this.eventKey === 'dojo' && !this.active.dojo) this.eventKey = 'cdc';
 		},
 		async checkEvents() {
 			if (this.checking || document.hidden) return;
