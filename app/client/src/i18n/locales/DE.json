@@ -1323,6 +1323,7 @@
 			"explanation": "Vous pouvez réincarner votre Dinoz en changeant sa destinée :",
 			"list2": "Tous ses niveaux seront à nouveau aléatoires"
 		},
+		"quota": "Spezielle Reinkarnationen für dein Konto übrig: {remaining} von {limit}.",
 		"renacerWarning": "Spezielle Reinkarnation für {price} Gold nutzen? Nur einmal pro Dinoz möglich.",
 		"finalWarning": "Voulez-vous vraiment réincarner ce Dinoz ? \nAttention, un Dinoz ne peut être réincarné qu'une seule fois !"
 	},
@@ -1642,6 +1643,7 @@
 		"tooManyMagicItemEquiped": "Ce dinoz ne peut pas équiper autant d'objets magiques.",
 		"notEnoughItems": "Vous n'avez pas la quantité attendue pour l'item requis.",
 		"notEnoughMoney": "Vous n'avez pas assez d'or.",
+		"specialReincarnationLimit": "Dein Konto hat das Limit für spezielle Reinkarnationen erreicht.",
 		"renacerPriceChanged": "Lade die Seite neu, um den Preis der speziellen Reinkarnation zu bestätigen.",
 		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
 		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",

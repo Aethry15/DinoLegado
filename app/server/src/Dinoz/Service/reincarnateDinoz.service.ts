@@ -1,7 +1,11 @@
 import { clanEggLifeBonus, demonBaseRaceSkills } from '@dinorpg/core/models/clan/clanEgg.js';
-import { canReincarnate, reincarnationMark } from '@dinorpg/core/models/dinoz/reincarnation.js';
+import {
+	canReincarnate,
+	getSpecialReincarnationPrice,
+	reincarnationMark,
+	remainingSpecialReincarnations
+} from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
-import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
@@ -76,7 +80,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	assertDinozAvailable(currentState?.state);
 	await assertDinozNotConcentratingTx(tx, dinozId);
 	const kind = keepSeed ? 'special' : 'reincarnation';
-	if (!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) || !canReincarnate(dinoz)) {
+	if (!dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) || !canReincarnate(dinoz, kind)) {
 		throw new ExpectedError('reincarnationNotPossible', {
 			params: {
 				id: dinozId
@@ -89,21 +93,19 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 			where: { id: authed.id },
 			select: { keepSeedReincarnationCount: true }
 		});
-		const price = getRenacerPrice(user.keepSeedReincarnationCount);
+		if (!remainingSpecialReincarnations(user.keepSeedReincarnationCount)) {
+			throw new ExpectedError('specialReincarnationLimit', { statusCode: 409 });
+		}
+		const price = getSpecialReincarnationPrice(user.keepSeedReincarnationCount);
 		if (req.body?.expectedPrice !== price) {
 			throw new ExpectedError('renacerPriceChanged', { statusCode: 409 });
 		}
-		await removeMoney(authed.id, price, tx);
-		await tx.user.update({
-			where: {
-				id: authed.id
-			},
-			data: {
-				keepSeedReincarnationCount: {
-					increment: 1
-				}
-			}
+		const reserved = await tx.user.updateMany({
+			where: { id: authed.id, keepSeedReincarnationCount: user.keepSeedReincarnationCount },
+			data: { keepSeedReincarnationCount: { increment: 1 } }
 		});
+		if (reserved.count !== 1) throw new ExpectedError('renacerPriceChanged', { statusCode: 409 });
+		await removeMoney(authed.id, price, tx);
 	} else {
 		await tx.user.update({
 			where: {
