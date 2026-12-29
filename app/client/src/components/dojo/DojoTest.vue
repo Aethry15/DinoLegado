@@ -95,7 +95,7 @@ import type { DinozDojoFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
 import type { FighterRecap, FullFightStats } from '@dinorpg/core/models/fight/fightResult.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
-import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
+import { isDojoActive } from '@dinorpg/core/models/dojo/availability.js';
 
 export default defineComponent({
 	name: 'ChallengeFriend',
@@ -154,7 +154,7 @@ export default defineComponent({
 			try {
 				const player = await UserService.getPublicProfile(playerId);
 				this.opponentDinoz = player.dinoz
-					.filter(d => !d.isFrozen)
+					.filter(d => d.isDojoActive === true)
 					.map(d => {
 						return {
 							id: d.id,
@@ -237,7 +237,7 @@ export default defineComponent({
 	},
 	async mounted() {
 		this.myDinoz = dinozStore()
-			.getDinozList.filter(d => d.state !== DINOZ_STATE.frozen)
+			.getDinozList.filter(d => isDojoActive(d.state))
 			.map(d => {
 				return {
 					id: d.id,
