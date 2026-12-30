@@ -1,6 +1,9 @@
 User-agent: *
 Disallow: /
 Allow: /$
+Allow: /primeros-pasos.html$
+Allow: /guia-de-dinos.html$
+Allow: /clanes.html$
 Allow: /robots.txt$
 Allow: /sitemap.xml$
 Allow: /assets/

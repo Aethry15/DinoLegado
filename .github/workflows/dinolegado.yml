@@ -50,7 +50,9 @@ jobs:
           pnpm install --frozen-lockfile
       - name: Verificar identidad y créditos de DinoLegado
         if: matrix.task == 'build'
-        run: node scripts/check-brand.mjs
+        run: |
+          node scripts/check-brand.mjs
+          node scripts/check-search.mjs --source
       - name: Verificar búsquedas protegidas
         if: matrix.task == 'build'
         run: node scripts/bloqueo-busquedas.mjs comprobar
