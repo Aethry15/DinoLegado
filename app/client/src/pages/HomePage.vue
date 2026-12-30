@@ -1,5 +1,5 @@
 <template>
-	<TitleHeader :title="$t('pageTitle.default')" />
+	<TitleHeader title="DinoLegado – La aventura de DinoRPG continúa" />
 	<div class="homepage">
 		<div class="homepage-container">
 			<!-- The banner with what is drawn on it; its white bottom is cut just below the fight. -->

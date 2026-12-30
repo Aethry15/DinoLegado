@@ -29,6 +29,7 @@ async function setup() {
 	});
 	await flushPromises();
 	return {
+		rows: wrapper.findAll('.item'),
 		inputs: wrapper.findAll<HTMLInputElement>('input.count'),
 		price: wrapper.get<HTMLInputElement>('.price'),
 		submit: wrapper.get('button')
@@ -72,4 +73,22 @@ it('checks stock, five slots, clearing, keyboard arrows and recalculation', asyn
 	expect(price.element.value).toBe(String(before + 100));
 	await inputs[6].trigger('keydown', { key: 'ArrowDown' });
 	expect(price.element.value).toBe(String(before));
+});
+
+it('selects full ingredient stock only on decrement from zero and respects the five slots', async () => {
+	const { inputs, rows } = await setup();
+	const down = () => inputs[0].trigger('keydown', { key: 'ArrowDown' });
+	await inputs[0].setValue('1');
+	await down();
+	expect(inputs[0].element.value).toBe('');
+	await down();
+	expect(inputs[0].element.value).toBe('3000');
+	await down();
+	expect(inputs[0].element.value).toBe('2999');
+	await inputs[6].trigger('keydown', { key: 'ArrowDown' });
+	expect(inputs[6].element.value).toBe('');
+	for (let i = 1; i <= 5; i++) {
+		await rows[i].findAll('tippy-stub')[2].trigger('click');
+		expect(inputs[i].element.value).toBe(i < 5 ? '3000' : '');
+	}
 });
