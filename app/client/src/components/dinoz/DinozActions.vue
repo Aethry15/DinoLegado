@@ -339,6 +339,7 @@ import { ClanService } from '../../services/clan.service.js';
 import { dinozStore } from '../../store/dinozStore';
 import { sessionStore } from '../../store/sessionStore';
 import { userStore } from '../../store/userStore';
+import { rewardIdByKey } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
 import { errorHandler } from '../../utils/errorHandler';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import { GatherType } from '@dinorpg/core/models/enums/GatherType.js';
@@ -1557,6 +1558,14 @@ export default defineComponent({
 		}
 	},
 	watch: {
+		// What the mission just gave the account counts at once, such as Bao Bob's jersey in the swamp.
+		missionReward(modal: MissionInteractionRewardModal | null) {
+			for (const reward of modal?.rewards ?? []) {
+				if (reward.type !== 'COLLECTION') continue;
+				const rewardId = rewardIdByKey[reward.collectionKey];
+				if (rewardId !== undefined) this.uStore.addReward(rewardId);
+			}
+		},
 		dinoz: {
 			handler(newVal, oldVal) {
 				if (newVal?.id !== oldVal?.id) {

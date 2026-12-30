@@ -121,7 +121,7 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 	}
 	// If dinoz leaves the map, replace by the good place
 	const finalPlace = desiredPlace.gotoPlaceId ?? desiredPlace.placeId;
-	if (currentPlace.placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampMovementBlocked(towerTx ?? prisma))) {
+	if (currentPlace.placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampMovementBlocked(user, towerTx ?? prisma))) {
 		throw new ExpectedError('noMovement', { params: { placeName: currentPlace.name } });
 	}
 	if (desiredPlace.placeId === PlaceEnum.TOUR_SOMBRE_ENTREE) {

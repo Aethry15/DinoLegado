@@ -15,6 +15,7 @@ import { GatherType } from '../enums/GatherType.js';
 import { GroundEnum } from '../enums/GroundEnum.js';
 import { MapZone } from '../enums/MapZone.js';
 import { PlaceEnum } from '../enums/PlaceEnum.js';
+import { Reward } from '../rewards/rewardList.js';
 import { MAGNETITE_SCENARIO_KEY, MagnetiteProgression } from '../scenarios/data/magnetiteScenario.js';
 import { definePlaces } from './definePlaces.js';
 import { PlaceDefinitionInput } from './placeDefinition.js';
@@ -23,6 +24,8 @@ import { PlaceDefinitionInput } from './placeDefinition.js';
 export const SWAMP_FLOODED_DAYS = [4, 6];
 /** Sticky Swamp - No fights on Wednesday and Sunday. */
 export const SWAMP_FOG_DAYS = [0, 3];
+/** Sticky Swamp - Bao Bob's yellow jersey (his last mission): its account moves and fights there every day. */
+export const SWAMP_FREE_REWARD = Reward.TOUR;
 
 export const placeListv2 = definePlaces({
 	[PlaceEnum.ANYWHERE]: {
