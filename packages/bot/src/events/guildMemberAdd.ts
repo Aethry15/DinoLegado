@@ -48,7 +48,7 @@ export default function registerGuildMemberAddEvent(client: Client) {
 					`Tu commences ton aventure au rang : **Joueur Débutant 🥚**.\n` +
 					`Explore, discute, gagne de l'XP et deviens un véritable **Maître Dinoz** ! 🐉`
 			)
-			.setFooter({ text: 'DinoRPG Remastered — Aventure et Exploration' })
+			.setFooter({ text: 'DinoLegado — Aventure et Exploration' })
 			.setTimestamp();
 
 		await channel.send({ embeds: [embed] });

@@ -1,7 +1,8 @@
 # Contributing / Contribution
 
-First off, thank you for considering contributing to **DinoRPG Remastered**! 🦖  
-Merci de votre intérêt pour contribuer à **DinoRPG Remastered** !
+First off, thank you for considering contributing to **DinoLegado**! 🦖
+
+Merci de votre intérêt pour contribuer à **DinoLegado** !
 
 This document explains the workflow used in this repository.
 Ce document explique le workflow utilisé dans ce dépôt.
@@ -123,7 +124,7 @@ When merging Pull Requests we prefer squash commits to keep the Git history clea
 
 # Contribution
 
-Merci de vouloir contribuer à DinoRPG Remastered ! 🦖
+Merci de vouloir contribuer à DinoLegado ! 🦖
 
 Avant d’apporter des modifications importantes, merci d’ouvrir une issue GitHub ou d’en discuter sur Discord afin de vérifier que la modification correspond bien aux besoins du projet.
 
