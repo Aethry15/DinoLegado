@@ -4171,6 +4171,7 @@
 			"open": "Look up receipt"
 		},
 		"playerRecovery": {
+			"replayFailed": "The Dojo replay could not be displayed.",
 			"receiptReview": "The result could not be verified. This lookup neither starts nor settles a fight.",
 			"error": "The battle animation could not load. You can view the summary.",
 			"retry": "Retry the animation",

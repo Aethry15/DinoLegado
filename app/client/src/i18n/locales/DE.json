@@ -4171,6 +4171,7 @@
 			"open": "Beleg abrufen"
 		},
 		"playerRecovery": {
+			"replayFailed": "Die Dojo-Wiederholung konnte nicht angezeigt werden.",
 			"receiptReview": "Das Ergebnis konnte nicht bestätigt werden. Diese Abfrage startet keinen Kampf und rechnet keinen ab.",
 			"error": "Die Kampfanimation konnte nicht geladen werden. Du kannst die Zusammenfassung ansehen.",
 			"retry": "Animation erneut laden",

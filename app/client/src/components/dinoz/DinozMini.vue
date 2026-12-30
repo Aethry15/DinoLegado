@@ -17,7 +17,7 @@
 			v-if="frames.length > 0"
 			:key="frames.length"
 			class="DinoRPG-Animation"
-			:class="{ still: frames.length === 1 }"
+			:class="{ still: frames.length === 1, compactQuetzu: display.startsWith('I') && height < 69 * scale }"
 		>
 			<img v-for="(frame, index) in frames" :key="index" :src="frame" alt="" draggable="false" />
 		</div>
@@ -135,6 +135,12 @@ export default defineComponent({
 		animation-timing-function: steps(v-bind('frames.length'));
 		animation-iteration-count: infinite;
 		margin-top: 5px;
+		&.compactQuetzu {
+			margin-top: 0;
+			img {
+				object-fit: contain;
+			}
+		}
 		img {
 			flex: none;
 			width: v-bind('styleVars.width');
