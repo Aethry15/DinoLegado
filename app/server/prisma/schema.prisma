@@ -2335,6 +2335,8 @@ model TournamentTeam {
 
   teamCount         Int            @default(1)
 
+  representative    Json?          // First selected Dino at registration, null for legacy teams
+
   Tournament        Tournament?    @relation(fields: [tournamentId], references: [id])
 
   tournamentId      String?        @db.Uuid
