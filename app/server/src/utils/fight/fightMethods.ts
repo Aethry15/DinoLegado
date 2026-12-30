@@ -2927,6 +2927,28 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 				skill.id
 			);
 			break;
+		case Skill.M_BIOSHA_REBOOT:
+			attackAllOpponents(
+				fightData,
+				fighter,
+				[
+					[ElementType.WOOD, 60],
+					[ElementType.FIRE, 60]
+				],
+				skill.id
+			);
+			break;
+		case Skill.M_BIOSHA_VIRUS:
+			attackAllOpponents(
+				fightData,
+				fighter,
+				[
+					[ElementType.LIGHTNING, 60],
+					[ElementType.WATER, 60]
+				],
+				skill.id
+			);
+			break;
 		case Skill.M_GRIZOU: {
 			attackAllOpponents(fightData, fighter, [[ElementType.VOID, fighter.stats.base[ElementType.VOID]]], skill.id);
 			break;
@@ -3958,6 +3980,7 @@ const loseHp = (
 	fx: LifeEffect,
 	by?: DetailedFighter
 ) => {
+	if (fighter.damageTaken) damage *= fighter.damageTaken;
 	let hp_lost = damage;
 	const initial_hp = fighter.hp;
 
@@ -4453,6 +4476,8 @@ const attackTarget = (
 				? Math.round(target.maxHp * 0.05)
 				: 0;
 		if (febrezHeal > 0) damage = 0;
+
+		if (target.damageTaken) damage *= target.damageTaken;
 
 		if (!Number.isFinite(damage) || !Number.isFinite(target.hp)) {
 			throw new Error(

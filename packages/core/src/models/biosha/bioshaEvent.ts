@@ -29,6 +29,13 @@ export const BIOSHA_GOLD_JACKPOT = 10;
 /** Chance of finding a rank egg in each attack, and how many an account can find in the whole event. */
 export const BIOSHA_EGG_CHANCE = 0.15;
 export const BIOSHA_MAX_EGGS = 3;
+/** Share of his life at which he starts his final phase: another look, two attacks more and better pay. */
+export const BIOSHA_FINAL_PHASE_LIFE = 0.1;
+/** What the gold and the XP of an attack are multiplied by in the final phase. */
+export const BIOSHA_FINAL_PHASE_REWARD = 1.2;
+/** Before the event ends, he takes this many times the damage for this long. */
+export const BIOSHA_WEAK_DAMAGE = 2;
+export const BIOSHA_WEAK_MS = 2 * 24 * 60 * 60 * 1000;
 /** Players shown in the ranking. */
 export const BIOSHA_RANKING_SIZE = 100;
 
@@ -73,6 +80,7 @@ export interface BioshaEventState {
 	finisher: { userId: string; name: string } | null;
 	/** Players who attacked him at least once. */
 	fighters: number;
+	finalPhase: boolean;
 }
 
 export interface BioshaPlayerState {
@@ -99,6 +107,7 @@ export interface BioshaAttackCost {
 /** Until when he can be attacked, or null if he cannot. */
 export interface BioshaClock {
 	endAt: string | null;
+	finalPhase: boolean;
 }
 
 export interface BioshaResponse {
@@ -129,6 +138,17 @@ export function bioshaLife({ hp, maxHp }: { hp: number; maxHp: number }): number
 export function bioshaStatus(event: { hp: number; endAt: Date }, now: Date): BioshaStatus {
 	if (event.hp <= 0) return 'defeated';
 	return now < event.endAt ? 'active' : 'escaped';
+}
+
+/** Whether so little life is left that he is in his final phase. */
+export function bioshaFinalPhase({ hp, maxHp }: { hp: number; maxHp: number }): boolean {
+	return hp > 0 && hp <= maxHp * BIOSHA_FINAL_PHASE_LIFE;
+}
+
+/** Whether these are the last days of the event, when he takes twice the damage. */
+export function bioshaWeak(endAt: Date | string, now: Date): boolean {
+	const left = new Date(endAt).getTime() - now.getTime();
+	return left > 0 && left <= BIOSHA_WEAK_MS;
 }
 
 /** The rank egg an attack brings, or null. None once the account has found all it can. */

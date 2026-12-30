@@ -113,6 +113,9 @@ export function pose(p: Pose = {}): Frame {
 	const waist = at([-24, -74]);
 	const onTorso = (point: Point) => turn([waist[0] + point[0], waist[1] + point[1]], waist, lean);
 	frame.torso = place(...waist, lean);
+	// Only in the final phase: they rise and fall with the claw.
+	frame.bladeFar = place(...at([72, -84]), tilt + torso + 0.42 - 0.22 * arm - 0.4 * tail);
+	frame.blade = place(...at([40, -84]), tilt + torso + 0.04 - 0.3 * arm + 0.4 * tail);
 	frame.sleeve = place(...onTorso([-26, -48]), lean + 0.85 + sleeve);
 	const shoulder = onTorso([29, -49]);
 	const armAngle = lean - 0.05 + arm;
@@ -406,9 +409,13 @@ export const bioshaAnimations: Record<string, BioshaAnimation> = {
 	}
 };
 
+/** The parts he only has in the final phase. */
+export const RAGE_PARTS: readonly string[] = ['bladeFar', 'blade'];
+
 /** His parts from back to front, with the drawing each one uses. */
 export const BIOSHA_PARTS = [
 	['shadow', 'shadow'],
+	['bladeFar', 'bladeFar'],
 	['sleeve', 'sleeve'],
 	['farFrontShin', 'shinFar'],
 	['farFrontThigh', 'thighFar'],
@@ -417,6 +424,7 @@ export const BIOSHA_PARTS = [
 	['farBackShin', 'shinFar'],
 	['farBackThigh', 'thighFar'],
 	['abdomen', 'abdomen'],
+	['blade', 'blade'],
 	['torso', 'torso'],
 	['coreGlow', 'glow'],
 	['chassis', 'chassis'],

@@ -27,7 +27,15 @@
 	</div>
 	<template v-else-if="state?.event">
 		<div class="biosha">
-			<img class="biosha__boss" :src="boss" :alt="t('biosha.boss')" width="520" height="473" />
+			<img
+				v-if="state.event.finalPhase"
+				class="biosha__boss"
+				:src="bossRage"
+				:alt="t('biosha.bossRage')"
+				width="560"
+				height="602"
+			/>
+			<img v-else class="biosha__boss" :src="boss" :alt="t('biosha.boss')" width="520" height="473" />
 			<div class="biosha__panel">
 				<BioshaLife :event="state.event" />
 				<template v-if="state.event.status === 'active' && state.player">
@@ -70,6 +78,7 @@ import { useRoute } from 'vue-router';
 import { useToast } from 'vue-toast-notification';
 
 import boss from '../assets/biosha/boss.webp';
+import bossRage from '../assets/biosha/boss_rage.webp';
 import BioshaBoard from '../components/biosha/BioshaBoard.vue';
 import BioshaLife from '../components/biosha/BioshaLife.vue';
 import BioshaPrizes from '../components/biosha/BioshaPrizes.vue';

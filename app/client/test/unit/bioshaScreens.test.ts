@@ -136,8 +136,8 @@ describe('the hacked news', () => {
 });
 
 describe('the banner of every page', () => {
-	const open = async (endAt: string | null) => {
-		service.clock.mockResolvedValue({ endAt });
+	const open = async (endAt: string | null, finalPhase = false) => {
+		service.clock.mockResolvedValue({ endAt, finalPhase });
 		const wrapper = mount(BioshaBanner, { global: global() });
 		await flushPromises();
 		return wrapper;
@@ -156,6 +156,22 @@ describe('the banner of every page', () => {
 		await flushPromises();
 		expect(wrapper.find('[role=timer]').exists()).toBe(false);
 		wrapper.unmount();
+	});
+
+	it('announces the double damage and the final phase, and says when each one is on', async () => {
+		const calm = await open(new Date(now.getTime() + 48 * HOUR + 1000).toISOString());
+		expect(calm.text()).toContain('Los 2 últimos días recibe el doble de daño');
+		expect(calm.text()).toContain('Con el 10 % de su vida empieza su fase final');
+		expect(calm.find('.biosha-banner__on').exists()).toBe(false);
+		// The last two days start while the page is open.
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(calm.findAll('.biosha-banner__on').map(note => note.text())).toEqual(['¡Recibe el doble de daño!']);
+		calm.unmount();
+		const final = await open(new Date(now.getTime() + 60 * HOUR).toISOString(), true);
+		expect(final.findAll('.biosha-banner__on').map(note => note.text())).toEqual([
+			'¡Fase final! +20 % de oro y experiencia'
+		]);
+		final.unmount();
 	});
 
 	it('comes out on its own when the event starts, and stays hidden if the server does not answer', async () => {
@@ -185,6 +201,20 @@ describe('the page of Biosha', () => {
 		expect(wrapper.text()).toContain('cada 5 minutos, todas las veces que quieras');
 		expect(wrapper.find('.biosha-board__me').text()).toContain('Yo');
 		wrapper.unmount();
+	});
+
+	it('shows his other look in the final phase, and the double damage only in the last two days', async () => {
+		const calm = await openPage(response({ endAt: new Date(now.getTime() + 60 * HOUR).toISOString() }));
+		expect(calm.find('.biosha__boss').attributes('alt')).toBe(ES.biosha.boss);
+		expect(calm.find('.biosha-life__note').exists()).toBe(false);
+		calm.unmount();
+		const final = await openPage(response({ life: 9.5, finalPhase: true }));
+		expect(final.find('.biosha__boss').attributes('alt')).toBe(ES.biosha.bossRage);
+		expect(final.findAll('.biosha-life__note').map(note => note.text())).toEqual([
+			ES.biosha.finalNow,
+			ES.biosha.weakNow
+		]);
+		final.unmount();
 	});
 
 	it('attacks once with the Dino of the page, and lets the player skip to the result', async () => {
@@ -315,7 +345,8 @@ describe('the texts', () => {
 			expect(locale.action.name.biosha && locale.action.description.biosha).toBeTruthy();
 			expect(locale.fight.monster.biosha).toBe('Biosha');
 			expect(Object.keys(locale.biosha.taunts)).toEqual([...BIOSHA_TAUNTS]);
-			expect(locale.skill.name.BioshaBinary).toBeTruthy();
+			const { BioshaBinary, BioshaReboot, BioshaVirus } = locale.skill.name;
+			expect(new Set([BioshaBinary, BioshaReboot, BioshaVirus]).size).toBe(3);
 			expect(locale.notifications.bioshaReward).toContain('{rewards}');
 		}
 	});

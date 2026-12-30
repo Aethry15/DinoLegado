@@ -55,6 +55,8 @@ export type MonsterFiche = {
 	// Its first assault that lands takes at least min to max points whatever the defense of the target, but this
 	// guaranteed damage never goes over maxShare of its full life.
 	firstBlow?: Readonly<{ min: number; max: number; maxShare: number }>;
+	// All the damage it takes is multiplied by this.
+	damageTaken?: number;
 	special?: boolean;
 	skills?: Skill[];
 	canBeCaptured: boolean;
