@@ -4622,7 +4622,7 @@
 				"dian": "Dian Korgsey",
 				"trader": "Jerome K.",
 				"hogan": "Rocky Outpost",
-				"eugene": "Professeur Eugene"
+				"eugene": "Professor Eugene"
 			},
 			"s0": {
 				"dialog": {
@@ -4902,10 +4902,10 @@
 					"diplome_5": "Exactly. A question that only someone of graduate level could answer! If he responds correctly, it means that he didn't cheat, and he'll be able to collect his diploma.",
 					"diplome_6": "Ah, I see. Well then I propose the same task for you. The conditions have to be satisfied for access to the diploma to be given. If Al sent you, he must believe in you, so all we require from you is the correct response to this question.",
 					"diplome_7": "I understand, but I have no choice. The procedure must be followed if you want to get your hands on the diploma. Shall we proceed?",
-					"diplome_8": "The procedure as it stands means that access will be blocked for 24h. Thus, you can only give one answer per day. At the beginning, we would imprison those getting the answer wrong, but the king of Dinoville relaxed the requirements of the procedure.",
+					"diplome_8": "If you answer incorrectly, you must wait 20 hours before trying again. We used to put people in prison for getting it wrong, but the King of Dinoville decided to make the punishment less severe.",
 					"diplome_10": "Here it is: Two Dinoz masters meet in a tournament. They haven't faced each other in a long time. One announces to his opponent that he has 3 Dinoz. Curious, the other asks for their ages, in order to estimate their strength. The first master responds as follows: *If you multiple their 3 ages, you get 36...* The other, perplexed, retorts: *I can't work out their ages with such little information...*",
 					"diplome_10_suite": "The master tells him: *The sum of their ages is equal to the participant number of your biggest Dinoz.* The other looks at him and declares: *No, I still can't determine their ages!!!* The man looks his friend in the eye and says: *My oldest Dinoz has no teeth anymore...!!* His opponent's face lights up and he says: *I've got it... this will be an awesome battle!* What are the ages of his 3 Dinoz?",
-					"youfail": "Let's see............ It seems you're not a real scientist, maybe it's time to dust off your calculator. Come back and try again tomorrow!",
+					"youfail": "Let’s see... You might want to dust off your calculator. Come back in 20 hours and try again!",
 					"success": "Congratulations! For several years now this riddle has been waiting for an academic like you to come along. you have fulfilled the requirements of the procedure, so you will now be able to collect Al's diploma. Give him my regards.",
 					"success2": "You have obtained Al's university diploma. Take it to him forthwith!"
 				},
@@ -6640,7 +6640,7 @@
 		"intro": {
 			"names": {
 				"barPatron": "Barprop",
-				"baoBobFormal": "M. Baobob",
+				"baoBobFormal": "Mr. Baobob",
 				"baoBob": "Baobob",
 				"taurus": "Taurus",
 				"unknown": "???"
@@ -11812,7 +11812,7 @@
 					"text": "I'm sorry but following recent fraudulent transactions, I no longer accept gold coins as payment for my shrimp. You'll have to bring me 3 Treasury Notes...",
 					"text2": "Thanks, here are your shrimp! Bon appetit!"
 				},
-				"giveTreasureTickets": "Donner 3 Bons du Trésor",
+				"giveTreasureTickets": "Hand over 3 Treasury Bonds",
 				"shamanMou": {
 					"text": "Some Napalm? Mmmm ... you'll need to make a mixture of half-lava, half-flamelets. We have loads of lava here, so all you need to get are 5 boxes of Flamelets in order to prepare the mixture.",
 					"text2": "Glou glou! Here you are, some low density Napalm is ready and waiting for you."
@@ -12904,7 +12904,7 @@
 					"text": "You are now officially doing someone else's job. Really, this is becoming a habit..."
 				},
 				"guard2": {
-					"name": "Remonter la garde",
+					"name": "Stand guard again",
 					"text": "You are now officially doing someone else's job. Thankfully the changing of the guard is imminent! Or at least you hope so..."
 				},
 				"guardFight": {
@@ -12982,7 +12982,7 @@
 				}
 			},
 			"lumi": {
-				"name": "Lumièreeee",
+				"name": "Liiiight!",
 				"begin": "This darkness is consuming me, and my master won't be able to come back if he can't see the way. I need to light three beacons: at the foot of the Dark Tower, at the Portal and on the Island of the Damned. One Fire Energy in each place will do.",
 				"end": "Look! The three lights are shining in the dark! If my master is still alive, he will see them and find his way back. You have done more than I could hope... Talk to me before you leave, I have something for you.",
 				"tower": {
@@ -13141,7 +13141,7 @@
 				"begin": "My ectoplasmiic energy is weakening by the century now, I can't convey any wisdom any more...<br>As you have travelled beyond the Steppes, could you bring me back some ether, that substance lets me recharge my batteries.",
 				"end": "That should allow me to keep going for a while longer. Thank you kindly. You may select your reward from the treasure room.",
 				"extract": {
-					"name": "Utiliser l'extracteur",
+					"name": "Use the extractor",
 					"text": "You begin extracting some ether."
 				},
 				"serpe": {
