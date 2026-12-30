@@ -6,7 +6,7 @@ const send = vi.hoisted(() => vi.fn());
 vi.mock('../../src/services', () => ({
 	InventoryService: {
 		getAllIngredientsData: async () => [1, 2, 3, 4, 5, 6].map(id => ({ id, quantity: 3000 })),
-		getAllItemsData: async () => [{ id: 7, quantity: 10 }]
+		getAllItemsData: async () => [{ id: 7, quantity: 10 }, { id: 92, quantity: 3 }]
 	}
 }));
 vi.mock('../../src/services/market.service', () => ({ MarketService: { createOffer: send } }));
@@ -16,7 +16,10 @@ vi.mock('../../src/store/dinozStore', () => ({
 vi.mock('../../src/utils/errorHandler', () => ({ errorHandler: { handle: vi.fn() } }));
 vi.mock('../../src/utils/formatText', () => ({ formatText: (s: string) => s }));
 vi.mock('@dinorpg/core/models/items/itemList.js', () => ({
-	itemList: { 7: { name: 'example', price: 100, itemId: 7 } }
+	itemList: {
+		7: { name: 'example', price: 100, itemId: 7 },
+		92: { name: 'kabuki_egg', price: 500, itemId: 92 }
+	}
 }));
 vi.mock('../../src/components/utils/DZDisclaimer.vue', () => ({ default: { template: '<span/>' } }));
 async function setup() {
@@ -85,10 +88,19 @@ it('selects full ingredient stock only on decrement from zero and respects the f
 	expect(inputs[0].element.value).toBe('3000');
 	await down();
 	expect(inputs[0].element.value).toBe('2999');
-	await inputs[6].trigger('keydown', { key: 'ArrowDown' });
-	expect(inputs[6].element.value).toBe('');
 	for (let i = 1; i <= 5; i++) {
 		await rows[i].findAll('tippy-stub')[2].trigger('click');
 		expect(inputs[i].element.value).toBe(i < 5 ? '3000' : '');
 	}
+});
+it('selects the full stock for objects and eggs without submitting the sale', async () => {
+	send.mockClear();
+	const { inputs, rows } = await setup();
+	await inputs[6].trigger('keydown', { key: 'ArrowDown' });
+	expect(inputs[6].element.value).toBe('10');
+	await rows[7].findAll('tippy-stub')[2].trigger('click');
+	expect(inputs[7].element.value).toBe('3');
+	await inputs[7].trigger('keydown', { key: 'ArrowDown' });
+	expect(inputs[7].element.value).toBe('2');
+	expect(send).not.toHaveBeenCalled();
 });
