@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a new feature for DinoRPG Remastered
+about: Suggest a new feature for DinoLegado
 title: '[Feature] '
 labels: feature
 assignees: ''

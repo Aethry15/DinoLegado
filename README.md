@@ -1,15 +1,15 @@
-# 🦖 DinoRPG Remastered
+# 🦖 DinoLegado
 
-DinoRPG Remastered is an open-source recreation and modernization of the classic browser game **DinoRPG** originally created by **Motion Twin**.
+DinoLegado is an open-source recreation and modernization of the classic browser game **DinoRPG** originally created by **Motion Twin**.
 
 > This project is an independent fan project and is not affiliated with Motion Twin and Eternaltwin.
 
-DinoRPG Remastered est une recréation open-source et une modernisation du jeu navigateur **DinoRPG** créé à l’origine par **Motion Twin**.
+DinoLegado est une recréation open-source et une modernisation du jeu navigateur **DinoRPG** créé à l’origine par **Motion Twin**.
 
 > Ce projet est un projet de fans indépendant et n’est affilié ni à Motion Twin ni à Eternaltwin.
 
 🌍 Original game: [Motion Twin](https://motiontwin.com/)  
-🦖 Project repository: https://github.com/DinoCore-Labs/DinoRPG-Remastered
+🦖 Project repository: https://github.com/Aethry15/DinoLegado
 
 ## Table of Contents / Table des matières
 
@@ -23,7 +23,7 @@ DinoRPG Remastered est une recréation open-source et une modernisation du jeu n
 
 ## About the project
 
-DinoRPG Remastered is a community-driven project that aims to recreate the original DinoRPG experience while modernizing the technology behind it.
+DinoLegado is a community-driven project that aims to recreate the original DinoRPG experience while modernizing the technology behind it.
 
 The goal of this project is to:
 
@@ -42,7 +42,7 @@ Official website of Motion Twin: [Motion Twin](https://motiontwin.com/)
 
 ## À propos du projet
 
-DinoRPG Remastered est un projet communautaire visant à recréer l'expérience originale du jeu navigateur DinoRPG tout en modernisant sa technologie.
+DinoLegado est un projet communautaire visant à recréer l'expérience originale du jeu navigateur DinoRPG tout en modernisant sa technologie.
 
 Les objectifs du projet sont :
 
@@ -107,9 +107,9 @@ Package partagé contenant les **types, modèles et logique du jeu** utilisés p
 ### 1 — Clone the repository
 
 ```bash
-git clone https://github.com/DinoCore-Labs/DinoRPG-Remastered.git
+git clone https://github.com/Aethry15/DinoLegado.git
 
-cd DinoRPG-Remastered
+cd DinoLegado
 ```
 
 ### 2 — Install dependencies
@@ -160,9 +160,9 @@ http://localhost:8080
 ### 1 — Cloner le dépôt
 
 ```bash
-git clone https://github.com/DinoCore-Labs/DinoRPG-Remastered.git
+git clone https://github.com/Aethry15/DinoLegado.git
 
-cd DinoRPG-Remastered
+cd DinoLegado
 ```
 
 ### 2 — Installer les dépendances

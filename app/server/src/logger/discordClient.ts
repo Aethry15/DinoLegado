@@ -160,7 +160,7 @@ export class NetworkDiscordClient implements DiscordClient {
 			.setColor(0xff0000)
 			.setTitle(formatEmbedTitle(title))
 			.setAuthor({
-				name: `DinoRPG Remastered - ${this.#environment}`,
+				name: `DinoLegado - ${this.#environment}`,
 				iconURL: new URL('/favicon.png', this.#server).toString()
 			})
 			.setDescription(formatEmbedDescription(`\`\`\`\n${normalizedError.stack ?? normalizedError.message}\n\`\`\``))
