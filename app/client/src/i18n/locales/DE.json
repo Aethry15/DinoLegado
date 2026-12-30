@@ -4259,7 +4259,7 @@
 			"pign2": "Dimitri Pignight",
 			"korven": "Rachsüchtiger Korgon",
 			"kvenbs": "Maskierter Korgon",
-			"megoup": "Mégapignon Sombre",
+			"megoup": "Dunkler Mégapignon",
 			"darkg2": "Dunkler Goupignon",
 			"pirao2": "Pirhan-os",
 			"garouz": "Garouzore",
@@ -4274,7 +4274,7 @@
 			"cactus": "Kaktuz",
 			"brig1": "Bandit Zaxa",
 			"brig2": "Bandit Emema",
-			"brig3": "Brigand Mattmût",
+			"brig3": "Räuber Mattmût",
 			"wteam1": "[TW]Zerstörer",
 			"wteam2": "[TW]Nightmare",
 			"wteam3": "[TW]Donner",
@@ -4304,7 +4304,7 @@
 			"mimic": "Mimic",
 			"earth2": "Beinelementar",
 			"marca2": "Marcanglier",
-			"megou2": "Mégapignon Sombre",
+			"megou2": "Dunkler Mégapignon",
 			"megaw2": "Megawolf",
 			"pirao3": "Pirhan-os",
 			"garou2": "Garouzore",
@@ -4613,345 +4613,345 @@
 	"npc": {
 		"joujou": {
 			"names": {
-				"papy": "Papy Joe",
-				"baofan": "Fan de Bao",
-				"baobob": "M. Bao Bob",
-				"baobabe": "Mademoiselle Bao",
-				"tourist_grill": "Touriste Grillé",
+				"papy": "Opa Joe",
+				"baofan": "Bao-Fan",
+				"baobob": "Herr Bao Bob",
+				"baobabe": "Fräulein Bao",
+				"tourist_grill": "Gegrillter Tourist",
 				"al_zaimeur": "Al Zaimeur",
 				"dian": "Dian Korgsey",
 				"trader": "Jérôme K.",
-				"hogan": "Bureau des requêtes",
-				"eugene": "Professeur Eugene"
+				"hogan": "Auftragsbüro",
+				"eugene": "Professor Eugene"
 			},
 			"s0": {
 				"dialog": {
-					"jouetPerdu": "Oui mon petit, je suis épuisé. Al s'est dernièrement mis en tête de retrouver ses jouets de gamin, et là cela fait des jours que nous les cherchons désespérement. J'avais totalement oublié ça, mais il y a pas mal d'années j'avais fait un vide-grenier et beaucoup de ces objets sont partis, et maintenant impossible de remettre la main dessus. Peut-être pourrais tu nous aider si tu as le temps?",
-					"questionok": "Super! Je pense que le mieux est de m'aider à retrouver son GameBoy, ça devrait l'occuper et le calmer une bonne semaine si on le retrouve!",
-					"questionko": "Vous partez en sautillant : Clap, Toe, Stand, Snap, Step, Step, Stomp, Stamp, Stomp, Spank,Chug,Brush, Brush, Leep, Heel, Dig, Slide, Pull back, Pick, Scuffle et vous finissez par un superbe Ball change! Vous êtes fin prêt pour votre cours, mais vous êtes ridicule avec ces gros sabots aux pieds...",
-					"feminin": "Oui, c'est écrit en masculin dans le manuel, mais tu ne l'as jamais lu, n'est-ce pas?",
-					"mouais": "Alors tu peux nous aider à retrouver cet objet?",
-					"gameboy": "(Soupirs....) Oui bien sûr!! Tu t'arrangeras avec Al pour ça d'accord? Pour retrouver cet objet, recherche un jeune qui pourrait l'avoir récupéré. Allez bon courage et merci de ton aide."
+					"jouetPerdu": "Ja, mein Kind, ich bin völlig erschöpft. Al hat sich in den Kopf gesetzt, sein altes Spielzeug wiederzufinden. Seit Tagen suchen wir verzweifelt danach. Ich hatte ganz vergessen, dass ich vor Jahren auf einem Flohmarkt viele seiner Sachen verkauft habe. Jetzt sind sie wie vom Erdboden verschluckt. Könntest du uns helfen, wenn du Zeit hast?",
+					"questionok": "Prima! Am besten suchen wir zuerst seinen Game Boy. Wenn wir den finden, ist Al bestimmt eine Woche lang beschäftigt und gibt Ruhe!",
+					"questionko": "Du hüpfst davon. Clap, Toe, Stand, Snap, Step, Step, Stomp, Stamp, Stomp, Spank, Chug, Brush, Brush, Leap, Heel, Dig, Slide, Pull Back, Pick, Scuffle und zum Abschluss ein prächtiger Ball Change! Du bist bestens für den Tanzkurs gerüstet. Mit diesen klobigen Holzschuhen siehst du allerdings ziemlich albern aus ...",
+					"feminin": "Ja, so steht es in der Anleitung. Aber die hast du wohl nie gelesen, was?",
+					"mouais": "Hilfst du uns also, das Ding wiederzufinden?",
+					"gameboy": "(Seufz ...) Ja, natürlich! Das klärst du dann mit Al, abgemacht? Such am besten nach einem jungen Menschen, der das Gerät bekommen haben könnte. Viel Glück und danke für deine Hilfe!"
 				},
 				"choice": {
-					"jouetPerdu": "Vous semblez fâtigué!",
-					"questionko": "Alala... ça tombe mal, j'ai... un cours de claquette dans 30 minutes!",
-					"questionok": "J'ai toujours aimé partir à la recherche d'objets perdus.",
-					"gameboy": "Allez c'est parti! Je pourrai y jouer un peu moi aussi si je la retrouve?",
-					"feminin": "Heu... on dit pas SA GameBoy plutôt?",
-					"mouais": "Ah d'accord! (mouais... j'irai vérifier ça quand même)"
+					"jouetPerdu": "Ihr seht müde aus!",
+					"questionko": "Oje, ganz schlecht, ich habe in 30 Minuten ... Steptanzunterricht!",
+					"questionok": "Ich habe schon immer gern nach verlorenen Gegenständen gesucht.",
+					"gameboy": "Dann mal los! Darf ich auch mal spielen, wenn ich ihn finde?",
+					"feminin": "Äh ... schreibt man Game Boy wirklich getrennt?",
+					"mouais": "Ach so! (Na ja ... das schaue ich lieber noch mal nach.)"
 				}
 			},
 			"s1": {
 				"dialog": {
-					"gameboy1": "Hum... Heu... non désolé, tu sais mon seul héro c'est M. Bao! Je m'entraîne toute la journée, j'ai pas le temps pour ces trucs de gosses."
+					"gameboy1": "Hm ... Äh ... nein, tut mir leid. Mein einziger Held ist Herr Bao! Ich trainiere den ganzen Tag. Für so einen Kinderkram habe ich keine Zeit."
 				},
 				"choice": {
-					"gameboy1": "Tu ne sais pas où je pourrais trouver une vieille GameBoy qui appartenait au fils de Papy Joe?"
+					"gameboy1": "Weißt du, wo ich einen alten Game Boy finden könnte, der mal Opa Joes Sohn gehört hat?"
 				}
 			},
 			"s2": {
 				"dialog": {
-					"gameboy": "Oh, ne m'en parle pas jeune Maître Dinoz, cette machine va finir par me faire perdre tous mes jeunes disciples. Tu te rends compte du choix que l'on demande à nos jeunes? Soit travailler dur pour devenir un jour un maître reconnu, ou bien, être directement un super-héros mais au travers de cette boîte à images... Donc oui, je ne connais que trop bien cette machine, tu peux en parler à mon jeune disciple, il en possède un modèle.",
-					"ahbon": "Ahahahah, son entraînement! Voilà qui me donne des idées d'excercices pour demain. Et si tu arrives à le débarrasser de cette machine, je t'en serai reconnaissant. C'est sûr que du temps où j'étais moi-même disciple, mon maître n'aurait pas accepté ça... on se relâche de nos jours."
+					"gameboy": "Ach, hör mir bloß auf, junger Dino-Meister! Dieses Gerät kostet mich noch alle meine Schüler. Überleg dir mal, vor welcher Wahl die jungen Leute stehen! Entweder arbeiten sie hart, um eines Tages anerkannte Meister zu werden, oder sie sind dank dieser Flimmerkiste sofort Superhelden ... Ja, ich kenne dieses Ding nur allzu gut. Frag meinen jungen Schüler. Er hat so eins.",
+					"ahbon": "Hahaha, sein Training! Da fallen mir gleich ein paar Übungen für morgen ein. Wenn du ihm das Ding abnehmen könntest, wäre ich dir dankbar. Als ich noch Schüler war, hätte mein Meister so etwas nie geduldet ... Heute lässt man viel zu viel durchgehen."
 				},
 				"choice": {
-					"gameboy": "Vous n'auriez pas entendu parler d'une GameBoy?",
-					"ahbon": "Ah bon? il m'a dit qu'avec son entraînement il n'a pas le temps d'en avoir."
+					"gameboy": "Habt Ihr zufällig etwas von einem Game Boy gehört?",
+					"ahbon": "Ach ja? Mir hat er gesagt, vor lauter Training hätte er gar keine Zeit dafür."
 				}
 			},
 			"s3": {
 				"dialog": {
-					"gameboy2": "Quoi? Mais... heu non pas du tout. Je... la garde juste en souvenir! C'est un bel objet tu te rends compte? Et je l'ai gagné lors d'un grand combat où j'ai affronté 25 MONSTRES et sauvé la vie de 12 PERSONNES. Un des rescapés me l'a offerte pour me remercier tellement il avait été ébahie par un tel talent.",
-					"end_rien": "Vous partez sans la console. Mais, où trouver une autre console ailleurs dans Dinoland? Peut être vaut-il mieux insister...",
-					"gameboy2_2": "Ah... heu.. tu as entendu parler de cette histoire?",
-					"gameboy2_3": "(Pas de bol!) Mais c'est que... pfff... je veux la garder moi cette GameBoy, je m'amuse comme un fou avec...",
-					"gameboy2_4": "Moui, peut être... Mais cela devra être un objet encore plus important (je suis pas sûr que tu trouveras ça....hihi).",
-					"gameboy2_5": "Vous partez en quête d'un objet à échanger..."
+					"gameboy2": "Was? Aber ... äh, überhaupt nicht! Ich ... behalte ihn nur als Andenken! Sieh ihn dir an, ist er nicht schön? Ich habe ihn in einem großen Kampf gewonnen. Ich habe gegen 25 MONSTER gekämpft und 12 MENSCHEN gerettet! Einer der Geretteten war von meinem Talent so beeindruckt, dass er ihn mir zum Dank geschenkt hat.",
+					"end_rien": "Du gehst ohne die Konsole. Aber wo in Dinoland sollst du eine zweite finden? Vielleicht solltest du lieber noch mal nachhaken ...",
+					"gameboy2_2": "Ach ... äh ... du kennst die Geschichte?",
+					"gameboy2_3": "(So ein Pech!) Aber ... puh ... ich will den Game Boy behalten! Das Spielen macht so viel Spaß ...",
+					"gameboy2_4": "Na ja, vielleicht ... Aber es müsste etwas sein, das mir noch mehr bedeutet. (Als ob du so was finden würdest ... hihi.)",
+					"gameboy2_5": "Du machst dich auf die Suche nach einem Tauschgegenstand ..."
 				},
 				"choice": {
-					"gameboy2": "Alors, comme ça on joue à la GameBoy plutôt que de s'entraîner?",
-					"gameboy2_1": "Woah!! Impresionnant. Je comprend que tu veuilles la garder. Tant pis pour Al.",
-					"gameboy2_2": "Ah? Je croyais que c'était M. Bao qui avait sauvé tous ces gens ce jour-là.",
-					"gameboy2_3": "Oui, en lisant les archives du DailyDino la dernière fois chez Papy Joe.",
-					"gameboy2_4": "Je comprend. Mais on pourrait peut être faire un échange avec quelque chose d'autre que tu aimerais avoir encore plus?",
-					"gameboy2_5": "D'accord, je vais voir si je trouve quelque chose."
+					"gameboy2": "Aha, du spielst also lieber Game Boy, statt zu trainieren?",
+					"gameboy2_1": "Wow! Beeindruckend. Ich verstehe, dass du ihn behalten willst. Pech für Al.",
+					"gameboy2_2": "Ach? Ich dachte, Herr Bao hätte damals all diese Leute gerettet.",
+					"gameboy2_3": "Ja, ich habe neulich bei Opa Joe im Archiv des DailyDino davon gelesen.",
+					"gameboy2_4": "Verstehe. Wie wäre es mit einem Tausch? Vielleicht gibt es etwas, das du noch lieber hättest?",
+					"gameboy2_5": "Abgemacht. Ich sehe mal, was ich finden kann."
 				}
 			},
 			"s4": {
 				"dialog": {
-					"begin": "Bonjour jeune Maître Dinoz. Tu cherches un objet personnel de Bao? Est-ce que je peux savoir pourquoi recherches-tu un tel objet?",
-					"fanbao": "Ah je comprends mieux. Il te faut donc un objet de valeur à ses yeux, et qu'y a t'il de plus important qu'on objet personnel de son héros. Mais malheureusement, je n'ai aucun objet à te donner. Je suis vraiment désolée...",
-					"mince": "Vous partez sans rien obtenir, mais quel type d'objet pourrait bien avoir plus d'importance aux yeux du jeune élève qu'un objet personnel de son héros?",
-					"photo": "Une photo? Mais voyons comment cela pourrait-il bien l'intéresser?",
-					"fan": "...... Non je suis désolée, je ne peux rien pour toi! (Non mais!)",
-					"belle": "Oh mais c'est adoooraaaaable!! Ecoute, je sais qu'un touriste était venu photographier le Vénérale mais il s'est fait rôtir avant de pouvoir faire sa photo. Peut-être pourrions nous lui demander de la faire?",
-					"allons": "Que.. hein? quoi..? Non laissez moi tranquille vous et votre copain qui crache du feu sur les touristes innocents... Au seeccoouurrsss!!!!",
-					"demande": "Oui n'ayez pas peur, on ne vous veut aucun mal. Pour la dernière fois, c'était juste un accident... le Vénérable était enrhumé!",
-					"demande2": "Arrêtez de me suivre! Vous voulez une photo? Tenez, *CLIC*, prenez celle-ci et laissez moi tranquille... Aaaaahhhhhhh.....!!!!",
-					"ramasser": "Le touriste a pris une photo en courant et l'a jetée au sol. Elle ne semble pas très bien cadrée, mais un vrai fan devrait reconnaître l'air de famille.",
-					"merci": "Mlle Bao est déçue de voir que la photo est râtée. Vous la remerciez et vous dirigez vers le jeune élève de Bao en espérant que cela suffira à le convaincre."
+					"begin": "Guten Tag, junger Dino-Meister. Du suchst einen persönlichen Gegenstand von Bao? Darf ich fragen, wozu?",
+					"fanbao": "Jetzt verstehe ich! Du brauchst etwas, das ihm viel bedeutet. Und was könnte ihm mehr bedeuten als ein persönlicher Gegenstand seines Helden? Leider habe ich nichts, was ich dir geben könnte. Es tut mir wirklich leid ...",
+					"mince": "Du gehst mit leeren Händen. Was könnte dem jungen Schüler mehr bedeuten als ein persönlicher Gegenstand seines Helden?",
+					"photo": "Ein Foto? Warum sollte ihn denn ein Foto von mir interessieren?",
+					"fan": "... Nein, tut mir leid, da kann ich dir nicht helfen! (Also wirklich!)",
+					"belle": "Ach, wie süüüß! Hör mal, ein Tourist wollte den Ehrwürdigen fotografieren, aber er wurde geröstet, bevor er abdrücken konnte. Vielleicht könnten wir ihn bitten, das Foto zu machen?",
+					"allons": "Wa ... wie bitte? Was ...? Lasst mich in Ruhe, ihr und euer Freund, der unschuldige Touristen mit Feuer bespuckt ... Hiiilfe!!!!",
+					"demande": "Keine Angst, wir tun Ihnen nichts. Das letzte Mal war wirklich ein Unfall ... Der Ehrwürdige war erkältet!",
+					"demande2": "Hört auf, mir nachzulaufen! Ihr wollt ein Foto? Hier, *KLICK*, nehmt das und lasst mich in Ruhe ... Aaaaaah!!!!",
+					"ramasser": "Der Tourist hat im Laufen ein Foto geschossen und es auf den Boden geworfen. Der Bildausschnitt ist nicht gerade gelungen, aber ein echter Fan dürfte die Familienähnlichkeit erkennen.",
+					"merci": "Fräulein Bao ist enttäuscht, dass das Foto misslungen ist. Du bedankst dich und gehst zu Baos jungem Schüler. Hoffentlich reicht das Foto, um ihn zu überzeugen."
 				},
 				"choice": {
-					"fanbao": "Pour rendre service à un ami, je dois récupérer un objet auprès du fan de M. Bao.",
-					"mince": "Mince... Merci quand même!",
-					"photo": "Et si on faisait une photo de vous?",
-					"belle": "Parce que vous êtes belle!",
-					"fan": "Vous savez les fans... ils acceptent n'importe quoi du moment que ça concerne leur idôle.",
-					"allons": "Allons-y!",
-					"demande": "Non non, on ne vous veut aucun mal! Nous voulons juste une photo de Mlle Bao!",
-					"demande2": "Arrêtez de courir comme ça! (c'est fatiguant...)",
-					"ramasser": "Ramasser la photo.",
+					"fanbao": "Ich möchte einem Freund helfen und brauche dafür etwas, das der Fan von Herrn Bao hat.",
+					"mince": "Schade ... Trotzdem vielen Dank!",
+					"photo": "Wie wäre es mit einem Foto von Euch?",
+					"belle": "Weil Ihr schön seid!",
+					"fan": "Ihr kennt doch die Fans ... Die nehmen alles, was mit ihrem Idol zu tun hat.",
+					"allons": "Los geht’s!",
+					"demande": "Nein, nein, wir tun Ihnen nichts! Wir wollen nur ein Foto von Fräulein Bao!",
+					"demande2": "Laufen Sie doch nicht so schnell! (Ist das anstrengend ...)",
+					"ramasser": "Das Foto aufheben.",
 					"merci": "Weiter"
 				}
 			},
 			"s5": {
 				"dialog": {
-					"gameboy3": "Mais... C'est la soeur de M. Bao! Trop cool, j'ai pas encore de photo d'elle d'aussi près! WOW, elle est trop belle, je veux l'épouser. Comme ça en plus je serai de la même famille que M. Bao!",
-					"gameboy3_1": "Tiens, voilà ma GameBoy, je la veux trop cette photo, pour la collec'!",
-					"gameboy3_2": "Vous obtenez la GameBoy ayant appartenu à Al durant sa jeunesse."
+					"gameboy3": "Aber ... das ist ja die Schwester von Herrn Bao! Wie cool! So eine Nahaufnahme von ihr habe ich noch gar nicht! WOW, sie ist so schön! Ich will sie heiraten. Dann gehöre ich sogar zur Familie von Herrn Bao!",
+					"gameboy3_1": "Hier, nimm meinen Game Boy. Ich brauche das Foto unbedingt für meine Sammlung!",
+					"gameboy3_2": "Du erhältst den Game Boy, mit dem Al als Kind gespielt hat."
 				},
 				"choice": {
-					"gameboy3": "J'ai un marché à te proposer! (Lui montrer la photo)",
+					"gameboy3": "Ich habe dir einen Tausch vorzuschlagen! (Das Foto zeigen)",
 					"gameboy3_1": "....",
-					"gameboy3_2": "Donner la photo et prendre la console."
+					"gameboy3_2": "Das Foto geben und die Konsole nehmen."
 				}
 			},
 			"s6": {
 				"dialog": {
-					"merci": "Tu es fantastique! Comment as tu fais? Non, garde tes secrets après tout. Al va être ravi!",
-					"tickets": "Je me doute bien. Tiens voici une récompense pour nous avoir aidé à retrouver ce GameBoy. Et pense à revenir nous voir plus tard, on a encore d'autres objets que nous aimerions retrouver.",
-					"cadeau": "Papy Joe vous a remis 3 Tickets taque, ces tickets permettent de creuser dans son jardin à la recherche de trésors enfouis..."
+					"merci": "Du bist unglaublich! Wie hast du das geschafft? Ach, behalt deine Geheimnisse ruhig für dich. Al wird sich riesig freuen!",
+					"tickets": "Das glaube ich dir. Hier ist deine Belohnung dafür, dass du den Game Boy wiedergefunden hast. Komm später wieder vorbei. Wir vermissen noch ein paar andere Sachen.",
+					"cadeau": "Opa Joe gibt dir 3 Tac-Tickets. Damit kannst du in seinem Garten nach vergrabenen Schätzen graben ..."
 				},
 				"choice": {
-					"merci": "Lui donner la GameBoy.",
-					"tickets": "De rien, mais ça n'a pas été facile.",
-					"cadeau": "D'accord j'y penserai.",
-					"jouer": "Hey attend, je veux jouer moi!"
+					"merci": "Ihm den Game Boy geben.",
+					"tickets": "Gern geschehen, aber leicht war es nicht.",
+					"cadeau": "Gut, ich denke daran.",
+					"jouer": "He, warte! Ich will auch spielen!"
 				}
 			},
 			"s7": {
 				"dialog": {
-					"hochet": "Oui, je suis à la recherche de mon hochet en bois. C'est un vieux truc dont je me servais étant bébé, mais c'est un peu... comme mon porte-bonheur en fait. Si tu n'as pas de cours de claquettes aujourd'hui, peut-être peux tu nous aider? Demande à Papy Joe, je crois qu'il sait quelque chose.",
-					"bye": "Vous partez un peu lâchement... Faudra voir à trouver une meilleure excuse la prochaine fois!",
-					"hochet_1": "Je me souviens qu'une jeune fille l'a récupéré, pas pour un enfant mais pour un jeune Korgon il me semble. Je ne sais pas ce que cette gamine est devenue depuis tout ce temps, mais si jamais tu la retrouves, elle l'aura peut-être conservé.",
-					"hochet_3": "Parfait, bon courage et merci encore pour ton aide!"
+					"hochet": "Ja, ich suche meine Holzrassel. Als Baby habe ich damit gespielt. Sie ist so etwas wie ... mein Glücksbringer. Falls du heute keinen Steptanzunterricht hast, hilfst du uns vielleicht? Frag Opa Joe, ich glaube, er weiß etwas.",
+					"bye": "Du machst dich etwas feige aus dem Staub ... Nächstes Mal brauchst du eine bessere Ausrede!",
+					"hochet_1": "Ich erinnere mich, dass ein Mädchen sie mitgenommen hat. Nicht für ein Kind, sondern für einen jungen Korgon, glaube ich. Ich weiß nicht, was aus ihr geworden ist. Aber wenn du sie findest, hat sie die Rassel vielleicht noch.",
+					"hochet_3": "Wunderbar, viel Glück und nochmals danke für deine Hilfe!"
 				},
 				"choice": {
-					"hochet": "Encore à la recherche d'un vieil objet?",
-					"hochet_1": "Oui pourquoi pas, je vais le voir.",
-					"hochet_2": "Ce serait avec plaisir, mais les histoires de bébés, ça me fait peur...",
-					"hochet_3": "J'ai ma petite idée."
+					"hochet": "Suchst du schon wieder ein altes Spielzeug?",
+					"hochet_1": "Ja, warum nicht? Ich gehe zu ihm.",
+					"hochet_2": "Ich würde ja gern, aber alles, was mit Babys zu tun hat, macht mir Angst ...",
+					"hochet_3": "Ich habe da so eine Idee."
 				}
 			},
 			"s8": {
 				"dialog": {
-					"hochet_4": "Ah en voilà une question intéressante, personne ne m'avait demandé jusqu'alors. En fait c'est venu durant mon enfance, j'avais récupéré un bébé Korgon abandonné par sa famille. Je l'ai nourris avec un biberon pendant les premières semaines, puis il est vite devenu trop agîté. Et c'est là que j'ai trouvé un vieil hochet pour enfant et je ne sais pourquoi ce bruit l'a immédiatement calmé. Depuis c'est la technique que j'utilise pour dresser les Korgons.",
-					"hochet_5": "Oulala non bien entendu, j'en ai tout un stock au camp, au cas ou. Dès leurs premiers mois, ils commencent à le dévorer. Ces nouveaux modèles ne tiennent pas le choc, quelques coups de crocs et il sont avalés. Alors que le tout premier hochet que j'avais récupéré, il est certes bien âbimé, mais il n'a pas finit dans un estomac.",
-					"hochet_6": "Et bien écoutez, pourquoi pas, mais il est en piteux état je vous préviens. Si ce n'est pas pour donner à un enfant, vous pouvez repartir avec! Mais quelle idée de vouloir récupérer un vieil objet comme celui-ci...",
-					"hochet_7": "Vous repartez avec ce vieux bout de bois mordillé de partout, pas sûr que ce soit ce à quoi s'attend Al..."
+					"hochet_4": "Interessante Frage! Das hat mich noch nie jemand gefragt. Als Kind fand ich ein Korgonbaby, das seine Familie verlassen hatte. In den ersten Wochen gab ich ihm die Flasche, doch bald wurde es sehr unruhig. Dann fand ich eine alte Babyrassel. Ich weiß nicht warum, aber das Geräusch beruhigte es sofort. Seitdem zähme ich Korgons mit dieser Methode.",
+					"hochet_5": "Aber nein! Ich habe im Lager einen ganzen Vorrat, nur für den Fall. Schon nach wenigen Monaten fangen sie an, die Rasseln aufzufressen. Die neuen Modelle halten nichts aus. Ein paar Bisse und schon sind sie verschluckt! Meine allererste Rassel hat zwar einiges abbekommen, ist aber wenigstens in keinem Magen gelandet.",
+					"hochet_6": "Na gut, warum nicht? Aber ich warne dich, sie ist in einem erbärmlichen Zustand. Wenn du sie keinem Kind geben willst, kannst du sie mitnehmen! Wie kommt man nur auf die Idee, so ein altes Ding haben zu wollen?",
+					"hochet_7": "Du ziehst mit einem rundum zerknabberten Stück Holz davon. Ob Al sich das wohl so vorgestellt hat?"
 				},
 				"choice": {
-					"hochet_4": "Comment avez-vous apprivoisé les Korgons?",
-					"hochet_5": "Ah. Mais ce hochet c'est le seul que vous avez?",
-					"hochet_6": "Oh, vous avez toujours ce vieil hochet? Je peux vous l'emprunter?",
-					"hochet_7": "C'est une longue histoire, mais il me sera utile. Merci!"
+					"hochet_4": "Wie habt Ihr die Korgons gezähmt?",
+					"hochet_5": "Ach so. Ist das Eure einzige Rassel?",
+					"hochet_6": "Ihr habt die alte Rassel noch? Darf ich sie mir ausleihen?",
+					"hochet_7": "Das ist eine lange Geschichte, aber ich kann sie gut gebrauchen. Danke!"
 				}
 			},
 			"s9": {
 				"dialog": {
-					"hochet_9": "OHHHHH!!! Mon hochet! Mais c'est un miracle, qui aurait pensé pouvoir le retrouver un jour. Quel bonheur de retrouver tous ces vieux objets. Merci mille fois mon ami, j'ai plein de souvenirs de mon enfance qui me reviennent.",
-					"hochet_10": "c'est bien son hochet? Il faut que je change mes lunettes. Et bien pour te remercier, je te donne un Ticket Taque, j'espère que cela te permettra de trouver ce que tu cherches dans le jardin. Nous allons voir ce qu'il nous manque, reviens plus tard, nous aurons sûrement encore besoin de toi!",
-					"hochet_11": "Papy Joe vous a remis 1 Ticket taque, ce ticket permet de creuser dans son jardin à la recherche de trésors enfouis..."
+					"hochet_9": "OHHHH! Meine Rassel! Ein Wunder! Wer hätte gedacht, dass wir sie je wiederfinden? Wie schön, all diese alten Dinge wiederzusehen. Tausend Dank, mein Freund! So viele Kindheitserinnerungen kommen wieder hoch.",
+					"hochet_10": "Das ist wirklich seine Rassel? Ich brauche wohl eine neue Brille. Zum Dank bekommst du ein Tac-Ticket. Hoffentlich findest du damit im Garten, was du suchst. Wir schauen mal, was noch fehlt. Komm später wieder, wir brauchen bestimmt noch deine Hilfe!",
+					"hochet_11": "Opa Joe gibt dir 1 Tac-Ticket. Damit kannst du in seinem Garten nach vergrabenen Schätzen graben ..."
 				},
 				"choice": {
-					"hochet_9": "Lui montrer le Hochet.",
-					"hochet_10": "Continuer.",
-					"hochet_11": "Merci beaucoup!"
+					"hochet_9": "Ihm die Rassel zeigen.",
+					"hochet_10": "Weiter.",
+					"hochet_11": "Vielen Dank!"
 				}
 			},
 			"s10": {
 				"dialog": {
-					"robot": "C'est gentil de proposer, tu sais que je suis toujours à la recherche des jouets de mon fils! Depuis que je lui ai dit que tu voulais bien nous apporter ton aide, il fait des pieds et des mains pour qu'on lui retrouve une de ces figurines... Je ne sais pas trop de quoi il veut parler, je lui ai offert tellement de jouets. Ca m'apprendra à trop le gâter...",
-					"anorak": "Je veux mon super robot destructeur Anorak! Avec son fulguro-pied, il bottait les fesses de tous les méchants caushemeshiens! Je suis sûr de l'avoir perdu quelque part, il doit être enterré, c'est sûr! Bon par contre, je t'avouerai que je l'ai trimballé partout celui-là, c'était mon préféré! Du coup, je ne peux pas te conseiller un endroit exact où chercher... Mais si tu le trouves, je serai hyper content!",
-					"go": "Vous vous éloignez en quête d'une figurine de robot...bon courage."
+					"robot": "Nett, dass du fragst! Ich suche immer noch das Spielzeug meines Sohnes. Seit ich ihm von deiner Hilfe erzählt habe, liegt er mir pausenlos wegen einer seiner Figuren in den Ohren ... Ich weiß gar nicht, welche er meint. Ich habe ihm so viel Spielzeug geschenkt. Das kommt davon, wenn man ihn so verwöhnt ...",
+					"anorak": "Ich will meinen Superzerstörungsroboter Anorak! Mit seinem Blitzfuß hat er allen Bösewichten aus Caushemesh in den Hintern getreten! Ich muss ihn irgendwo verloren haben. Bestimmt ist er vergraben! Allerdings habe ich ihn überallhin mitgeschleppt. Er war mein Liebling! Wo genau du suchen musst, kann ich dir leider nicht sagen ... Aber wenn du ihn findest, freue ich mich riesig!",
+					"go": "Du machst dich auf die Suche nach einer Roboterfigur ... Viel Glück!"
 				},
 				"choice": {
-					"robot": "Je peux faire quelque chose pour vous?",
-					"anorak": "Demander des renseignements à Al.",
-					"go": "Pas le choix, j'y vais!"
+					"robot": "Kann ich etwas für Euch tun?",
+					"anorak": "Al nach Einzelheiten fragen.",
+					"go": "Mir bleibt wohl nichts anderes übrig. Ich gehe!"
 				}
 			},
 			"s12": {
 				"dialog": {
-					"trouve": "Bravo, tu as trouvé la figurine d'Al... Entre nous, il devenait vraiment insupportable, je me demande si l'avoir retrouvé était la meilleure chose qu'il me soit arrivé...",
-					"youpi": "Quoiqu'il en soit, tu mérites une récompense pour l'effort que tu as fait! Je te donne deux tickets taque pour fouiller dans mon jardin!",
-					"end": "Papy Joe vous a remis 2 Tickets taque, ces tickets permettent de creuser dans son jardin à la recherche de trésors enfouis..."
+					"trouve": "Bravo, du hast Als Figur gefunden! Unter uns, er wurde langsam wirklich unerträglich. Ich frage mich, ob es so eine gute Idee war, ihn wiederzufinden ...",
+					"youpi": "Auf jeden Fall hast du dir für deine Mühe eine Belohnung verdient! Hier sind zwei Tac-Tickets für die Schatzsuche in meinem Garten!",
+					"end": "Opa Joe gibt dir 2 Tac-Tickets. Damit kannst du in seinem Garten nach vergrabenen Schätzen graben ..."
 				},
 				"choice": {
-					"trouve": "Et voilà le travail!",
+					"trouve": "Und da ist sie!",
 					"youpi": "....",
-					"end": "Merci beaucoup!"
+					"end": "Vielen Dank!"
 				}
 			},
 			"s13": {
 				"dialog": {
-					"walk": "Tu es gentil de me demander, effectivement, je cherche le vieux baladeur de mon fils, Je lui avais offert pour notre voyage aux steppes, mais je n'arrive plus à mettre la main dessus... Pourrais-tu me donner un coup de main?",
-					"end": "Vous partez en quête d'un walkman! (mais cet objet existe t'il encore?)"
+					"walk": "Nett, dass du fragst! Ich suche den alten Walkman meines Sohnes. Ich habe ihn ihm für unsere Reise in die Steppe geschenkt, aber jetzt finde ich ihn nicht mehr ... Kannst du mir helfen?",
+					"end": "Du machst dich auf die Suche nach einem Walkman! (Gibt es die überhaupt noch?)"
 				},
 				"choice": {
-					"walk": "Vous cherchez quelque chose?",
-					"end": "Pas de problème!"
+					"walk": "Sucht Ihr etwas?",
+					"end": "Kein Problem!"
 				}
 			},
 			"s15": {
 				"dialog": {
-					"begin": "Laisse moi.... je veux mourir.....",
-					"affaire": "Attends, ne pars pas comme ça, ce n'est pas parce que je suis au 36ème sous-sol que je n'ai pas une bonne affaire à te proposer...",
-					"troc": "Je te propose de te vendre un objet antique que j'ai trouvé en fouillant le confin des steppes. Mais c'est un objet tellement rare, je ne pourrais pas m'en séparer... à moins que tu ne sois persuasif!",
-					"use1": "Tu ne me prends pas au sérieux à ce que je vois. Tant pis pour toi, un autre maître dinoz sera plus avisé que toi!",
-					"use2": "C'est une offre intéressante, j'hésite... Bon allez assez tergiversé, j'accepte!",
-					"use3": "Hum, tu es très généreux! Je vois que tu tiens absolument à avoir cet objet, mais je ne te fais pas confiance, proposer autant d'argent, c'est sûrement de l'argent noirci! Allez disparaît, des magouilleurs dans ton genre, j'en croise tous les matins devant mon miroir.",
-					"end": "Jerôme K. vous remet l'objet antique, qui se trouve être un vieux walkman qui ne marche sûrement plus."
+					"begin": "Lass mich allein ... Ich will sterben ...",
+					"affaire": "Warte, lauf nicht gleich weg! Nur weil ich am Tiefpunkt angelangt bin, heißt das nicht, dass ich kein gutes Geschäft für dich hätte ...",
+					"troc": "Ich möchte dir eine Antiquität verkaufen, die ich am äußersten Rand der Steppe gefunden habe. Aber sie ist so selten, dass ich mich kaum davon trennen kann ... Es sei denn, du überzeugst mich!",
+					"use1": "Du nimmst mich wohl nicht ernst. Pech für dich! Ein anderer Dino-Meister wird klüger sein.",
+					"use2": "Ein interessantes Angebot. Ich weiß nicht recht ... Ach, genug gezögert, ich nehme an!",
+					"use3": "Hm, sehr großzügig! Du willst das Ding offenbar unbedingt haben. Aber ich traue dir nicht. Wer so viel bietet, hat bestimmt Schwarzgeld! Verschwinde! Gauner wie dich sehe ich jeden Morgen im Spiegel.",
+					"end": "Jérôme K. reicht dir die Antiquität. Es ist ein alter Walkman, der wahrscheinlich längst kaputt ist."
 				},
 				"choice": {
-					"affaire": "d'accord, je te laisse...",
-					"troc": "Une bonne affaire?",
-					"use1": "Proposer 100 pièces d'or.",
-					"use2": "Proposer 1 000 pièces d'or.",
-					"use3": "Proposer 100 000 pièces d'or.",
-					"end": "Donner 1 000 pièces d'or."
+					"affaire": "Na gut, ich lasse dich allein ...",
+					"troc": "Ein gutes Geschäft?",
+					"use1": "100 Goldmünzen anbieten.",
+					"use2": "1 000 Goldmünzen anbieten.",
+					"use3": "100 000 Goldmünzen anbieten.",
+					"end": "1 000 Goldmünzen bezahlen."
 				}
 			},
 			"s16": {
 				"dialog": {
-					"hi": "Salut petit gars je t'attendais.",
-					"walk": "ha, désolé, j'essaie d'être plus sage, alors je m'entraîne à parler comme mon père! Qu'est ce qui t'amène aujourd'hui?",
-					"joie": "Quoi, Mon Walkman?... Mon vieux walkman que j'ai perdu depuis au moins 5 ans? Celui qui est tellement usé que la cassette à l'intérieur ne ressort plus? Celui qui ne marche que si on laisse le doigt sur le bouton pendant la lecture?......Bof, je n'en ai plus besoin.",
-					"bof": "Bon écoute, je veux bien te l'échanger contre un ticket du vieux, je lui en ai piqué un pendant qu'il dormait! Haha, tu savais qu'il y a de plus en plus de monde que vient creuser dans son jardin... On dirait une vraie taupinière!",
-					"end": "Al vous a remis 1 Ticket taque, ce ticket permet de creuser dans le jardin de Papy Joe à la recherche de trésors enfouis..."
+					"hi": "Hallo, mein Junge, ich habe schon auf dich gewartet.",
+					"walk": "Ach, entschuldige. Ich versuche, etwas weiser zu wirken, also übe ich, wie mein Vater zu reden! Was führt dich heute zu mir?",
+					"joie": "Was, mein Walkman? Der alte Walkman, den ich vor mindestens fünf Jahren verloren habe? Der, der so abgenutzt ist, dass die Kassette feststeckt? Der nur spielt, wenn man die Taste gedrückt hält? ... Ach, den brauche ich nicht mehr.",
+					"bof": "Weißt du was? Ich tausche ihn gegen ein Ticket vom Alten. Ich habe ihm eins stibitzt, als er schlief! Haha! Wusstest du, dass immer mehr Leute in seinem Garten graben? Es sieht dort aus wie auf einem Feld voller Maulwurfshügel!",
+					"end": "Al gibt dir 1 Tac-Ticket. Damit kannst du in Opa Joes Garten nach vergrabenen Schätzen graben ..."
 				},
 				"choice": {
-					"hi": "Salut Al!",
-					"walk": "Tu te prends pour Papy Joe?",
-					"joie": "J'ai retrouvé ton walkman!",
-					"bof": "Mais je me suis donné du mal...",
-					"end": "Désolé, c'est en partie ma faute..."
+					"hi": "Hallo Al!",
+					"walk": "Hältst du dich für Opa Joe?",
+					"joie": "Ich habe deinen Walkman gefunden!",
+					"bof": "Aber ich habe mir solche Mühe gegeben ...",
+					"end": "Tut mir leid, daran bin ich wohl mit schuld ..."
 				}
 			},
 			"s17": {
 				"dialog": {
-					"pink": "A vrai dire, il me manque quelque chose, mais je ne peux pas te dire quoi, j'ai trop honte.",
-					"honte": "Tout ce que je peux te dire c'est que c'est rose, que j'y tiens beaucoup, et que j'ai dû m'en séparer au début de mes péripéties.",
-					"end": "Vous vous éloignez un peu dépité... vous ne savez même pas ce que vous cherchez..."
+					"pink": "Eigentlich fehlt mir noch etwas, aber ich kann dir nicht sagen, was. Das ist mir zu peinlich.",
+					"honte": "Ich verrate nur so viel. Es ist rosa, es bedeutet mir sehr viel und ich musste mich gleich zu Beginn meiner Abenteuer davon trennen.",
+					"end": "Etwas ratlos ziehst du davon ... Du weißt nicht einmal, wonach du suchst ..."
 				},
 				"choice": {
-					"pink": "Alors tu as retrouvé tous tes jouets?",
-					"honte": "Mais comment je vais faire pour retrouver cet objet?",
-					"end": "Mission impossible en gros..."
+					"pink": "Hast du jetzt alle deine Spielsachen wieder?",
+					"honte": "Wie soll ich das Ding denn finden?",
+					"end": "Also ein Ding der Unmöglichkeit ..."
 				}
 			},
 			"s18": {
 				"dialog": {
-					"rose": "Gyahahaha, je ne vois pas de quoi tu parles, petit!",
-					"grill": "GYAHAHAHAHA... HA....HA.... tu l'as vu?",
-					"vu": "Gyahaha...keuf keuf... hum... je suppose que je ne peux plus rien te cacher... Bon je te le donne, et fais attention, si tu le répètes à qui que ce soit, je posterai une photo d'avis de recherche à ton nom!",
-					"end": "Vous recevez une peluche d'ours rose, s'agirait-il de l'objet mystère d'Al?"
+					"rose": "Gyahahaha, ich weiß gar nicht, wovon du redest, Kleiner!",
+					"grill": "GYAHAHAHAHA ... HA ... HA ... Du hast ihn gesehen?",
+					"vu": "Gyahaha ... hust, hust ... Hm ... Dir kann ich wohl nichts mehr verheimlichen. Na gut, du bekommst ihn. Aber wehe, du erzählst jemandem davon! Dann hänge ich einen Steckbrief mit deinem Foto und deinem Namen auf!",
+					"end": "Du bekommst einen rosa Teddybären. Ist das der geheimnisvolle Gegenstand, den Al vermisst?"
 				},
 				"choice": {
-					"rose": "C'est quoi cette chose rose derrière vous?",
-					"grill": "Je parle de cet ours rose sur votre étagère!",
-					"vu": "Je ne vois que ça!",
-					"end": "Je serai muet comme une tombe!"
+					"rose": "Was ist das für ein rosa Ding hinter Euch?",
+					"grill": "Ich meine den rosa Bären auf Eurem Regal!",
+					"vu": "Den kann man gar nicht übersehen!",
+					"end": "Ich schweige wie ein Grab!"
 				}
 			},
 			"s19": {
 				"dialog": {
-					"ours": "Ha, mon ours en peluche! Mon fidèle partenaire de voyage, mon ami pour la vie! Ton pelage est toujours aussi rose à ce que je vois... Enfin, c'est ce qui fait ton charme...",
-					"tx": "Merci à toi, tu as réussi, malgré le peu d'information que je t'avais donné! J'ai vu avec Papy Joe, il devrait te donner une jolie récompense!",
-					"suite": "Tu as trouvé le dernier des jouets perdus de mon fils, je t'en suis très reconnaissant, il va se tenir un peu plus tranquille, au moins jusqu'à son prochain caprice... Pour te remercier, je te donne deux tickets taque, je suis sûr que tu vas finir par trouver quelque chose!",
-					"end": "Papy Joe vous a remis 2 Tickets taque, ces tickets permettent de creuser dans son jardin à la recherche de trésors enfouis..."
+					"ours": "Ah, mein Teddybär! Mein treuer Reisegefährte, mein Freund fürs Leben! Dein Fell ist immer noch so rosa wie früher ... Aber genau das macht dich ja so liebenswert ...",
+					"tx": "Danke! Du hast ihn gefunden, obwohl ich dir kaum etwas verraten habe! Ich habe mit Opa Joe gesprochen. Er hat eine schöne Belohnung für dich!",
+					"suite": "Du hast das letzte verlorene Spielzeug meines Sohnes gefunden! Ich bin dir sehr dankbar. Jetzt gibt er wohl eine Weile Ruhe, zumindest bis ihm wieder etwas einfällt ... Zum Dank bekommst du zwei Tac-Tickets. Bestimmt findest du bald etwas!",
+					"end": "Opa Joe gibt dir 2 Tac-Tickets. Damit kannst du in seinem Garten nach vergrabenen Schätzen graben ..."
 				},
 				"choice": {
-					"ours": "Montrer la peluche à Al.",
-					"tx": "Continuer.",
-					"suite": "Aller voir Papy Joe.",
-					"end": "On peut dire que ces objets ont fait du voyage..."
+					"ours": "Al den Teddybären zeigen.",
+					"tx": "Weiter.",
+					"suite": "Opa Joe besuchen.",
+					"end": "Die Sachen haben ja eine ganz schöne Reise hinter sich ..."
 				}
 			},
 			"s20": {
 				"dialog": {
-					"diplome": "Non, tu nous as bien aidé déjà, je me sens mieux, des souvenirs d'enfance plein la tête... Un régal! Avoir quelques objets personnels dans sa maison ça fait du bien. D'ailleurs Papy Joe aimerait afficher mon diplôme universitaire, je n'ai jamais eu l'occasion d'aller le récupérer. Et bien voilà, si tu as une petite demi-heure, tu peux peut-être aller me le récupérer?",
-					"diplome_1": "Vous vous éloignez tranquillement, après tout c'est quand même plus sympa de taper sur du coqdur et autres montres que parler à ces intellectuels en blouse blanche qui parlent en langage codé.",
-					"diplome_2": "Vous vous dirigez vers l'Université pour aller chercher ce diplôme. Mais un diplôme de quoi au fait?"
+					"diplome": "Nein, du hast uns schon so viel geholfen. Mir geht es besser, und mein Kopf ist voller schöner Kindheitserinnerungen! Es tut gut, ein paar persönliche Dinge zu Hause zu haben. Übrigens würde Opa Joe gern mein Universitätsdiplom aufhängen. Ich bin nie dazu gekommen, es abzuholen. Wenn du eine halbe Stunde Zeit hast, könntest du es vielleicht für mich holen?",
+					"diplome_1": "Gemächlich ziehst du davon. Gegen Kampfhähne und andere Monster zu kämpfen macht sowieso mehr Spaß, als sich mit diesen Gelehrten in weißen Kitteln zu unterhalten. Die sprechen doch in Rätseln!",
+					"diplome_2": "Du gehst zur Universität, um das Diplom abzuholen. Aber in welchem Fach hat Al eigentlich seinen Abschluss gemacht?"
 				},
 				"choice": {
-					"diplome": "Est-ce que je peux faire quelque chose pour toi?",
-					"diplome_1": "En fait j'aime pas aller là bas, je ne comprends pas leur charabia...",
-					"diplome_2": "Ok d'accord, c'est vrai que c'est juste à côté."
+					"diplome": "Kann ich etwas für dich tun?",
+					"diplome_1": "Ich gehe da nicht gern hin. Ich verstehe ihr Fachchinesisch nicht ...",
+					"diplome_2": "Na gut, es ist ja gleich nebenan."
 				}
 			},
 			"s21": {
 				"dialog": {
-					"diplome1": "Tu viens tenter ta chance à nouveau, voilà qui est courageux. Allez, concentre toi, il n'y a rien de bien compliqué voyons.",
-					"diplome2": "Tu viens tenter ta chance à nouveau, voilà qui est courageux. Mais désolé, tu dois attendre encore un peu, profites en pour bien réfléchir à l'énoncé, je suis sûr que tu peux en venir à bout.",
-					"diplome": "Laisse-moi réfléchir, Al Zaimeur... Al Zaimeur, ce nom me dit quelque chose... Ah oui! Un élève modèle, premier de sa classe, toujours curieux de tout, passionné de dinozotique, un vrai génie!",
-					"diplome_1": "Humm... Ah? Ahah oui en effet, je me trompe d'élève. Oulala, oui, Al Zaimeur, un élève plutôt bruyant, agitateur et malchanceux qui plus est... Une année pour un examen, le sujet d'un examen d'années supérieures s'est glissé parmi les sujets de sa classe. Bien entendu c'est tombé sur lui..",
-					"diplome_3": "C'est là que ça se complique. Alors que cela semblait impossible, il l'a réussi! Et il a même obtenu une mention! Un véritable miracle. Du coup avec cette erreur et ce coup de chance, il est devenu le plus jeune diplômé Univertitaire de Dinoville. C'est l'été suivant cet examen qu'il a disparu...",
-					"diplome_4": "Personne n'y a cru ici aussi, rassure-toi. Il plane toujours un doute sur sa véritable réussite. C'est pour cela que nous avions convenu d'une procédure pour qu'il puisse récupérer son diplôme.",
-					"diplome_5": "Tout à fait. Une question que seule une personne du niveau du diplômé pourrait répondre! Ainsi s'il répond correctement, c'est qu'il n'a pas triché et il peut obtenir son diplôme.",
-					"diplome_6": "D'accord je vois. Et bien écoute je te propose de faire ainsi. Nous il nous faut valider la procédure afin d'avoir accès au document. Si Al t'envoie c'est qu'il a confiance en toi, il suffit donc que tu répondes correctement à cette question.",
-					"diplome_7": "Oui je comprends, mais je n'ai pas le choix, il faut absolument valider la procédure pour que je puisse te donner le diplôme. On y va?",
-					"diplome_8": "Et bien la procédure en place veut que l'accès soit bloqué durant 24h. Une seule réponse possible par jour donc. Au début on voulait mettre cette personne en prison, mais le Roi de Dinoville a allégé les procédures et les peines encourues.",
-					"diplome_10": "La voici: Deux maîtres dinoz se rencontrent dans un tournoi, ils ne se sont pas affrontés depuis très longtemps. L'un annonce à son adversaire qu'il a désormais 3 Dinoz. Curieux, l'autre lui demande leurs âges, afin d'estimer leur force. Le premier maître Dinoz lui répond ainsi: *Si on multiplie leurs 3 âges, on obtient 36...* L'autre, perplexe, lui rétorque: *Je ne peux pas déterminer leurs âges avec si peu d'information...*",
-					"diplome_10_suite": "Alors le maître dinoz lui dit : *La somme de leurs âges est égale au numéro de participant de ton plus gros Dinoz.* L'autre regarde et déclare : *Non, je ne peux toujours pas déterminer leurs âges!!!* Alors, l'homme regarde son ami dans les yeux et dit : *Mon plus vieux Dinoz n'a plus aucunes dents....!!* Le visage de son adversaire s'assombrit alors et il s'écrie : *J'ai trouvé!.... le combat va être rude alors!* Quel est donc l'âge de ses 3 dinoz.",
-					"youfail": "Voyons voir............ Oh vous n'êtes pas un vrai scientifique, il serait peut-être temps d'enlever la poussière qu'il y a sur votre calculette. Revenez essayer demain!",
-					"success": "Félicitations! Cela fait des années que cette énigme attendait un universitaire de votre niveau. Voilà, vous avez bien rempli la procédure, vous pouvez donc récupérer le diplôme d'Al. Passez-lui mes amitiés.",
-					"success2": "Vous obtenez le diplôme Universitaire de Al. Allez vite le lui apporter!"
+					"diplome1": "Du willst es noch einmal versuchen? Das nenne ich mutig! Konzentriere dich. So schwierig ist es gar nicht.",
+					"diplome2": "Du willst es noch einmal versuchen? Das nenne ich mutig! Leider musst du noch ein wenig warten. Denk in Ruhe über die Aufgabe nach. Ich bin sicher, du schaffst das.",
+					"diplome": "Lass mich überlegen. Al Zaimeur ... Al Zaimeur, der Name sagt mir etwas ... Ach ja! Ein Musterschüler, Klassenbester, immer neugierig und begeistert von der Dinowissenschaft. Ein echtes Genie!",
+					"diplome_1": "Hm ... Ach so! Da verwechsle ich ihn mit einem anderen Schüler. Al Zaimeur, natürlich! Ein lauter Unruhestifter und noch dazu ein Pechvogel ... Einmal geriet ein Prüfungsbogen aus einem höheren Jahrgang zwischen die Aufgaben seiner Klasse. Und wer bekam ihn? Natürlich Al ...",
+					"diplome_3": "Jetzt wird es interessant. Obwohl es unmöglich schien, bestand er die Prüfung! Sogar mit Auszeichnung! Ein echtes Wunder. Durch dieses Versehen und mit einer gehörigen Portion Glück wurde er der jüngste Absolvent der Universität von Dinoville. Im Sommer darauf verschwand er ...",
+					"diplome_4": "Keine Sorge, hier hat das auch niemand geglaubt. Wir zweifeln bis heute daran, dass er die Prüfung ehrlich bestanden hat. Deshalb haben wir für die Herausgabe seines Diploms ein Verfahren festgelegt.",
+					"diplome_5": "Genau. Es gibt eine Frage, die nur jemand mit den Kenntnissen eines Absolventen beantworten kann. Beantwortet er sie richtig, hat er nicht geschummelt und bekommt sein Diplom.",
+					"diplome_6": "Verstehe. Dann schlage ich Folgendes vor. Wir müssen das Verfahren abschließen, bevor wir an die Urkunde kommen. Wenn Al dich schickt, vertraut er dir. Es reicht also, wenn du die Frage richtig beantwortest.",
+					"diplome_7": "Ich verstehe dich, aber ich habe keine Wahl. Ohne diese Prüfung kann ich dir das Diplom nicht aushändigen. Wollen wir anfangen?",
+					"diplome_8": "Bei einer falschen Antwort musst du 20 Stunden warten, bevor du es erneut versuchen kannst. Ursprünglich wollten wir den Kandidaten ins Gefängnis stecken, doch der König von Dinoville hat die Vorschriften gelockert und die Strafen gemildert.",
+					"diplome_10": "Hier ist die Frage. Zwei Dino-Meister treffen bei einem Turnier aufeinander. Ihr letzter Kampf liegt lange zurück. Der eine erzählt, dass er inzwischen drei Dinos hat. Um ihre Stärke einzuschätzen, fragt sein Gegner nach ihrem Alter. Der erste Meister antwortet: *Multipliziert man ihre drei Altersangaben, ergibt das 36 ...* Der andere erwidert ratlos: *Mit so wenigen Informationen kann ich ihr Alter nicht bestimmen ...*",
+					"diplome_10_suite": "Darauf sagt der erste Meister: *Die Summe ihrer Altersangaben entspricht der Startnummer deines größten Dinos.* Der andere schaut nach und sagt: *Nein, ich weiß immer noch nicht, wie alt sie sind!* Da sieht ihm sein Freund in die Augen und sagt: *Mein ältester Dino hat keinen einzigen Zahn mehr!* Die Miene seines Gegners verdüstert sich und er ruft: *Jetzt weiß ich es! Das wird ein harter Kampf!* Wie alt sind die drei Dinos?",
+					"youfail": "Mal sehen ... Ein echter Wissenschaftler bist du wohl nicht. Vielleicht solltest du deinen Taschenrechner mal abstauben. Versuch es nach der Wartezeit noch einmal!",
+					"success": "Herzlichen Glückwunsch! Seit Jahren wartet dieses Rätsel auf einen Gelehrten deines Formats. Du hast die Prüfung bestanden und kannst Als Diplom mitnehmen. Grüß ihn herzlich von mir!",
+					"success2": "Du erhältst Als Universitätsdiplom. Bring es ihm schnell!"
 				},
 				"choice": {
-					"diplome": "Auriez-vous encore le diplôme d'Al Zaimeur?",
-					"diplome1": "Je peux essayer à nouveau l'énigme?",
-					"diplome2": "Je peux essayer à nouveau l'énigme?",
-					"diplome_1": "Hmmm vous êtes sûr? Al Zaimeur, le fils de Papy Joe?",
-					"diplome_3": "Dur! J'imagine qu'il a donc échoué à cet examen.",
-					"diplome_4": "Mince... Al cache bien son jeu.",
-					"diplome_5": "Une procédure?",
-					"diplome_6": "Oui d'accord, mais c'est moi qui doit récupérer son diplôme, pour lui rendre service.",
-					"diplome_7": "Mais j'ai pas envie de jouer aux devinettes moi.",
-					"diplome_8": "Et si je me trompe?",
-					"diplome_9": "Allez envoyez moi la question! Je suis en forme.",
-					"diplome_10": "Bon je crois que je n'ai pas le choix de toute façon...",
-					"diplome_10_suite": "Suite",
-					"diplome_11": "Il sont 3!!",
-					"diplome_12": "Vous pouvez répéter la question???",
-					"diplome_13": "Heu... 1 an, 1 an et 36 ans?",
-					"diplome_14": "Heu... 1 an, 2 ans et 18 ans?",
+					"diplome": "Habt Ihr noch das Diplom von Al Zaimeur?",
+					"diplome1": "Darf ich das Rätsel noch einmal versuchen?",
+					"diplome2": "Darf ich das Rätsel noch einmal versuchen?",
+					"diplome_1": "Hm, seid Ihr sicher? Al Zaimeur, der Sohn von Opa Joe?",
+					"diplome_3": "Wie gemein! Dann ist er bestimmt durchgefallen.",
+					"diplome_4": "Donnerwetter ... Das hätte ich Al nicht zugetraut.",
+					"diplome_5": "Ein Verfahren?",
+					"diplome_6": "Verstehe, aber ich soll das Diplom für ihn abholen. Ich tue ihm nur einen Gefallen.",
+					"diplome_7": "Ich habe aber keine Lust auf Ratespiele.",
+					"diplome_8": "Und wenn ich falsch antworte?",
+					"diplome_9": "Nur her mit der Frage! Ich bin heute in Bestform.",
+					"diplome_10": "Mir bleibt wohl sowieso keine Wahl ...",
+					"diplome_10_suite": "Weiter",
+					"diplome_11": "Es sind drei!",
+					"diplome_12": "Könnt Ihr die Frage wiederholen?",
+					"diplome_13": "Äh ... 1 Jahr, 1 Jahr und 36 Jahre?",
+					"diplome_14": "Äh ... 1 Jahr, 2 Jahre und 18 Jahre?",
 					"diplome_15": "Stéphanie de Mocano!!!",
-					"diplome_16": "Heu... 1 an, 6 ans et 6 ans?",
-					"diplome_17": "Blanc! (non ca c'est la réponse à une autre énigme...)",
-					"diplome_18": "Heu... 2 ans, 2 ans et 9 ans?",
-					"diplome_19": "De toute façon, il va lui péter la gueule!",
-					"diplome_20": "Heu... 2 ans, 3 ans et 6 ans?",
-					"diplome_21": "Je sais! 1 an, 3 ans et 12 ans?",
-					"diplome_22": "Heu... 1 an, 4 ans et 9 ans?",
-					"diplome_23": "Je dirais : 3 ans, 3 ans et 4 ans?",
+					"diplome_16": "Äh ... 1 Jahr, 6 Jahre und 6 Jahre?",
+					"diplome_17": "Weiß! (Nein, das war die Antwort auf ein anderes Rätsel ...)",
+					"diplome_18": "Äh ... 2 Jahre, 2 Jahre und 9 Jahre?",
+					"diplome_19": "Der macht ihn doch sowieso fertig!",
+					"diplome_20": "Äh ... 2 Jahre, 3 Jahre und 6 Jahre?",
+					"diplome_21": "Ich weiß es! 1 Jahr, 3 Jahre und 12 Jahre?",
+					"diplome_22": "Äh ... 1 Jahr, 4 Jahre und 9 Jahre?",
+					"diplome_23": "Ich würde sagen, 3 Jahre, 3 Jahre und 4 Jahre?",
 					"diplome_24": "Kamoulox!",
-					"success2": "D'accord, merci!"
+					"success2": "Gut, danke!"
 				}
 			},
 			"s23": {
 				"dialog": {
-					"diplome": "Génial! Mon diplôme Universitaire! C'est la classe tu trouves pas?",
-					"diplome_2": "Ca me fait vraiment plaisir de voir le diplôme de mon fils, quelle fierté! Tu te rends compte jeune maître Dinoz, le plus jeune diplômé Universitaire de Dinoville. Une nouvelle fois, ton aide nous a été précieuse, je te donne ces 3 Tickets Taque, en espérant qu'ils t'apportent de la chance.",
-					"diplome_3": "Vous obtenez 3 Tickets taque, ces tickets permettent de creuser dans son jardin à la recherche de trésors enfouis...",
-					"end": "C'est fini, nous avons rassemblé toutes les affaires d'Al, mais surtout n'hésite pas à revenir nous voir quand tu veux, tu es ici chez toi!"
+					"diplome": "Genial! Mein Universitätsdiplom! Das macht doch was her, oder?",
+					"diplome_2": "Wie schön, das Diplom meines Sohnes zu sehen! Ich bin so stolz! Stell dir vor, junger Dino-Meister, der jüngste Absolvent der Universität von Dinoville! Wieder einmal war deine Hilfe unbezahlbar. Hier sind 3 Tac-Tickets. Hoffentlich bringen sie dir Glück!",
+					"diplome_3": "Du erhältst 3 Tac-Tickets. Damit kannst du in Opa Joes Garten nach vergrabenen Schätzen graben ...",
+					"end": "Geschafft! Wir haben alle Sachen von Al wieder beisammen. Komm jederzeit vorbei. Hier bist du zu Hause!"
 				},
 				"choice": {
-					"diplome": "(Lui donner le diplôme)",
-					"diplome_2": "Si si, c'est trop la classe...",
-					"diplome_3": "Merci beaucoup!",
-					"end": "Et maintenant?"
+					"diplome": "(Ihm das Diplom geben)",
+					"diplome_2": "Ja, wirklich beeindruckend ...",
+					"diplome_3": "Vielen Dank!",
+					"end": "Und jetzt?"
 				}
 			}
 		},
@@ -5692,7 +5692,7 @@
 			}
 		},
 		"speleleologue": {
-			"name": "Spélélélologue",
+			"name": "Höööhlenforscher",
 			"dialog": {
 				"begin": "Ein kürzliches Erdbeben hat die Felswand geknackt. Ein eiskalter Wind weht in deine Richtung und du bemerkst einen fremden Mann, der in der Nähe steht und den Riss inspiziert.",
 				"talk": "Pheewww!! Sehen Sie diesen Riss? Es öffnet sich in eine riesige Höhle, es ist eiskalt im Inneren! Hey! Seien Sie vorsichtig! Wenn Ihr Dinoz in die Höhle eintritt, wird er sofort eingefroren!",
@@ -5859,7 +5859,7 @@
 				"qual2": "Es ist wahrscheinlich ein Umhang von schlechter Qualität...",
 				"caush": "Caushemesh?",
 				"ether": "Äther?",
-				"next": "Et...",
+				"next": "Und ...",
 				"next2": "(...)",
 				"more": "...",
 				"mission": "Akzeptieren Sie die Mission",
@@ -5872,53 +5872,53 @@
 			}
 		},
 		"venerable": {
-			"name": "Le Vénérable",
+			"name": "Der Ehrwürdige",
 			"intro": {
 				"dialog": {
-					"begin": "GWWWWWWWWAAAAAAARGGGGGGGHHHHHH !!!! Qui oooose venir me dérangerrr pendannt ma siiiessteee ?????",
-					"bye": "Vous avez raison, il y a des fois dans la vie ou il vaut mieux prendre son courage à deux mains et effectuer une retraite stratégique en vitesse, et si possible sans se faire voir...",
-					"moi": "UUUHMMMM ?? Et que me veux-tu au juste ??? Tu as intérêt à avoir une bonne raison, sinon je vais faire GRILLER ton Dinoz pour mon PETIT DEJEUNER !!!",
-					"korgon": "UHHMM ??? un KORGON, dis-tu ??? Où ça, Où ça ? Tu m'as donné faim !!",
-					"next1": "OOhhh ! Quel DOOMMMAAGGE !! Ca doit être ENERVANT alors ! Je comprends je comprends ! Dans ma jeunesse, j'ai souvent laissé échapper quelques petits déjeuners comme ça. Maintenant je les GRILLE directement, comme ça ils n'ont pas le temps de s'enfuir !",
-					"fight": "GROOOOAAARRH !!! Tu as GAGNE pour cette FOIS ! MAIS nous nous REVERRONS !",
-					"moi2": "UHMMMM ? Oui, bon, je me rappelle de ton Dinoz. Qu'est-ce que tu me veux encore ?",
-					"question": "Alors, mangeur de Korgon, est-ce que je peux GRILLER quelque chose pour toi ? Ou autre chose ? N'en demande pas trop, car sinon je te DECOUPE en petits morceaux croustillants qui seront parfaits pour mon PETIT DEJEUNER !!!",
-					"force": "UHHMM ??? Plus FORT tu dis ? BON... alors suis mon conseil : va voir le SHAMAN de Fosselave, il t'aidera à GRILLER tes ennemis !",
-					"fight2": "UHMM... J'ai une petite FAIM... que dirais-tu de remettre cela à plus tard ???"
+					"begin": "GWWWWAAAAARGHHHH!!!! Wer waaagt es, mich bei meinem Mittagsschlaaaf zu stöööören?!",
+					"bye": "Du hast recht. Manchmal muss man all seinen Mut zusammennehmen und schleunigst den strategischen Rückzug antreten. Am besten, ohne dass es jemand merkt ...",
+					"moi": "HMMMM?! Was willst du denn von mir? Hoffentlich hast du einen guten Grund, sonst GRILLE ich deinen Dino zum FRÜHSTÜCK!!!",
+					"korgon": "HMMM?! Ein KORGON, sagst du? Wo denn? Wo denn? Jetzt habe ich Hunger!",
+					"next1": "Ohhh! Wie SCHAAADE! Das muss ja ÄRGERLICH sein! Ich verstehe, ich verstehe! Als ich jung war, ist mir auch so manches Frühstück entwischt. Jetzt GRILLE ich es sofort. Dann hat es keine Zeit mehr wegzulaufen!",
+					"fight": "GROOOAAARRR!!! Diesmal hast du GEWONNEN! ABER wir sehen uns WIEDER!",
+					"moi2": "HMMM? Ja, ich erinnere mich an deinen Dino. Was willst du denn jetzt schon wieder?",
+					"question": "Na, Korgonfresser, soll ich etwas für dich GRILLEN? Oder willst du etwas anderes? Verlang nicht zu viel, sonst SCHNEIDE ich dich in kleine knusprige Stückchen. Genau richtig für mein FRÜHSTÜCK!!!",
+					"force": "HMMM?! STÄRKER, sagst du? GUT ... Dann hör auf meinen Rat. Geh zum SCHAMANEN in der Lavagrube. Er hilft dir dabei, deine Feinde zu GRILLEN!",
+					"fight2": "HMMM ... Ich habe ein bisschen HUNGER ... Wie wäre es, wenn wir das auf später verschieben?"
 				},
 				"choice": {
-					"moi": "Euh... C'est moi !",
-					"moi2": "Euh... C'est moi ?",
-					"bye": "Partir discrètement",
-					"perdu": "Je me suis perdu en venant ici et...",
-					"chasse": "Je suis un Grand Chasseur de Dorogon, et je viens vous défier !",
-					"deal": "J'ai une affaire EN OR a vous proposer !",
-					"korgon": "Je courrais après un Korgon et...",
-					"auto": "Pourrais-je avoir un autographe ?",
-					"next0": "Je l'ai attrapé",
-					"next1": "Il m'a échappé",
-					"next2": "C'est efficace...",
-					"question": "Euh...",
-					"force": "J'aimerais que mon Dinoz soit plus fort !",
-					"fight": "Je vais vous ECRASER !",
-					"fight2": "Je vais vous ECRASER !"
+					"moi": "Ähm ... ich bin’s!",
+					"moi2": "Ähm ... ich bin’s?",
+					"bye": "Sich leise davonschleichen",
+					"perdu": "Ich habe mich auf dem Weg hierher verirrt und ...",
+					"chasse": "Ich bin ein großer Dorogonjäger und fordere Euch heraus!",
+					"deal": "Ich habe ein GOLDWERTES Angebot für Euch!",
+					"korgon": "Ich war hinter einem Korgon her und ...",
+					"auto": "Könnte ich ein Autogramm bekommen?",
+					"next0": "Ich habe ihn gefangen.",
+					"next1": "Er ist mir entwischt.",
+					"next2": "Das ist wirksam ...",
+					"question": "Ähm ...",
+					"force": "Mein Dino soll stärker werden!",
+					"fight": "Ich werde Euch ZERMALMEN!",
+					"fight2": "Ich werde Euch ZERMALMEN!"
 				}
 			},
 			"hurt": {
 				"dialog": {
-					"begin": "GRRrrrr....Grouph...Bouarkkk.....J'attends toujours ton aide. Je compte sur toi.",
-					"ok": "Vous partez, bien décidé à sauver le vénérable.",
-					"ko": "Très bien, prépare toi !",
-					"force2": "UHHMM ??? Plus FORT tu dis ? BON... alors suis mon conseil : va voir le SHAMAN de Fosselave, il t'aidera à GRILLER tes ennemis !",
-					"comb": "Bien joué, tu es prêt à aller défier les Dorogons de Nimbao.",
-					"ko2": "Tu es déjà prêt à aller défier les Dorogons de Nimbao. Bon courage !"
+					"begin": "Grrr ... Grumpf ... Bäh ... Ich warte immer noch auf deine Hilfe. Ich zähle auf dich.",
+					"ok": "Du brichst auf, fest entschlossen, den Ehrwürdigen zu retten.",
+					"ko": "Sehr gut, mach dich bereit!",
+					"force2": "HMMM?! STÄRKER, sagst du? GUT ... Dann hör auf meinen Rat. Geh zum SCHAMANEN in der Lavagrube. Er hilft dir dabei, deine Feinde zu GRILLEN!",
+					"comb": "Gut gemacht! Jetzt kannst du die Dorogons von Nimbao herausfordern.",
+					"ko2": "Du bist schon bereit, die Dorogons von Nimbao herauszufordern. Viel Glück!"
 				},
 				"choice": {
-					"ok": "Vous pouvez compter sur moi !",
-					"ko": "J'ai besoin de m'entraîner !",
-					"ko2": "J'ai besoin de m'entraîner.",
-					"force2": "J'aimerais que mon Dinoz soit plus fort !",
-					"comb": "En avant !"
+					"ok": "Ihr könnt auf mich zählen!",
+					"ko": "Ich muss trainieren!",
+					"ko2": "Ich muss trainieren.",
+					"force2": "Mein Dino soll stärker werden!",
+					"comb": "Auf geht’s!"
 				}
 			}
 		},
@@ -6050,7 +6050,7 @@
 				"fear": "Ah ... hast du Angst? Willst du nicht alleine in den Dschungel?",
 				"whynot": "Warum bist du dann nicht in den Dschungel gekommen?",
 				"explore": "Kann ich dir helfen, wenn du willst?",
-				"other": "J'ai d'autres questions...",
+				"other": "Ich habe noch andere Fragen ...",
 				"problem": "Oh, my! Was ist mit dir passiert?",
 				"curesearch": "Mal sehen..."
 			}
@@ -6129,12 +6129,12 @@
 			},
 			"choice": {
 				"you": "Bist du Moulder?",
-				"explain": "Ah... Et ?",
+				"explain": "Ach ... und?",
 				"other": "Und die andere Erklärung?",
 				"ok": "...",
 				"ok2": "Was, du auch!",
 				"skully": "Skully sucht überall nach dir...",
-				"exp": "(Expliquer toute l'histoire)",
+				"exp": "(Die ganze Geschichte erzählen)",
 				"end": "Erwähnen Sie es nicht, Sie sind willkommen ..."
 			}
 		},
@@ -6168,7 +6168,7 @@
 				"double3": "!!!",
 				"learn": "Wie lerne ich es?",
 				"already": "Wie lerne ich es?",
-				"learn1": "Et ?",
+				"learn1": "Und?",
 				"learn2": "Ah ??",
 				"learn3": "Eh???",
 				"learn4": "Oh !",
@@ -6287,7 +6287,7 @@
 				"star": "Sterne?",
 				"how": "Und wie finde ich diese Sterne?",
 				"ah": "\"Ah\" ?",
-				"et": "Et ?",
+				"et": "Und?",
 				"listen": "Hören",
 				"end": "...",
 				"giveStars": "Hand über die 7 Sterne",
@@ -6447,7 +6447,7 @@
 					"events": "Was ist passiert?",
 					"magnet": "Magnetstein?",
 					"magnet2": "...",
-					"events2": "Et ?",
+					"events2": "Und?",
 					"again": "Kannst du es für mich wiederholen?",
 					"me": "Was hat das mit mir zu tun?",
 					"team": "Team-W?",
@@ -9198,28 +9198,28 @@
 			},
 			"villeLechton": {
 				"dialog": {
-					"begin": "L'acropole est silencieuse. Les portes et fenêtres de chaque habitat sont condamnées. Il règne une atmosphère lourde sur la ville. Vous sentez malgré tout des regards hostiles sur vous. Vous distinguez un homme d'âge mûr se cachant dans une ruelle sombre, apeuré, il n'ose pas venir vers vous."
+					"begin": "Die Akropolis liegt still da. Alle Türen und Fenster sind verbarrikadiert. Über der Stadt liegt eine bedrückende Stille. Trotzdem spürst du feindselige Blicke. In einer dunklen Gasse entdeckst du einen Mann mittleren Alters. Er hat zu viel Angst, um sich dir zu nähern."
 				},
 				"choice": {}
 			},
 			"villeAgathe": {
 				"dialog": {
-					"begin": "La fillette que vous avez sauvé reste auprès de son grand-père, elle vous salue de la main mais ne veut surtout pas se montrer. Il va vous falloir encore un peu de temps avant de pouvoir pleinement discuter avec les autochtones de cette ville."
+					"begin": "Das Mädchen, das du gerettet hast, bleibt bei seinem Großvater. Es winkt dir zu, möchte aber auf keinen Fall gesehen werden. Es wird wohl noch etwas dauern, bis du dich in Ruhe mit den Bewohnern der Stadt unterhalten kannst."
 				},
 				"choice": {}
 			},
 			"villeLechtonAfter": {
 				"dialog": {
-					"begin": "L'acropole a retrouvé ses couleurs, les habitants commencent petit à petit à sortir de chez eux. Même si une génération entière passée à se cacher ne peut être balayé en si peu de temps. Le vieil homme reste méfiant, mais vous salue tout de même.",
-					"salut": "Oui, nous ne te remercierons jamais assez pour ce que tu as fait pour nous tous. Les cicatrices du passé vont mettre du temps à se refermer, mais nous avons regagné l'espoir qui nous permettra de reconstruire notre pays."
+					"begin": "Die Akropolis blüht wieder auf. Nach und nach wagen sich die Bewohner aus ihren Häusern. Doch eine ganze Generation hat sich versteckt, das vergisst man nicht so schnell. Der alte Mann ist immer noch misstrauisch, grüßt dich aber trotzdem.",
+					"salut": "Ja, wir können dir gar nicht genug dafür danken, was du für uns alle getan hast. Die Wunden der Vergangenheit brauchen Zeit zum Heilen. Aber wir haben wieder Hoffnung und können unser Land wieder aufbauen."
 				},
 				"choice": {
-					"salut": "Tout va pour le mieux ?"
+					"salut": "Ist alles in Ordnung?"
 				}
 			},
 			"villeAgatheAfter": {
 				"dialog": {
-					"begin": "La jeune fille a retrouvé son sourire. Elle ne fait plus attention à vous et joue avec les autres enfants sur la place de l'acropole. Le danger semble lointain quand on assiste à ce genre de scène."
+					"begin": "Das Mädchen lächelt wieder. Es beachtet dich gar nicht mehr und spielt mit den anderen Kindern auf dem Platz der Akropolis. Bei diesem Anblick scheint die Gefahr ganz weit weg."
 				},
 				"choice": {}
 			},
@@ -9293,74 +9293,74 @@
 			},
 			"sofia": {
 				"dialog": {
-					"begin": "Au fur et à mesure que vous vous enfoncez dans le palais, une onde maléfique de plus en plus forte se fait sentir, une atmoshpère à vous glacer le sang... et des hurlements insoutenables, que peut-il bien y avoir au fond de ce palais ? Un ogre ?",
-					"rah": "Rahhhh...\n\nGrrrr, mais qu'est ce qui m'a fichu des empotés pareil !\n\nOù est mon alcool préféré, je viens de me réveiller et je n'ai pas ce que je veux, c'est intolérable ! Inacceptable ! Inconcevable !",
-					"dsl": "SILENCE !",
-					"pardon": "Et en plus je suis décoiffée, j'ai horreur qu'on me voit dans cet état, qui vous a laisser entrer, mais qui m'a fichu des incapables pareilles !\n\nJe dois tout faire toute seule ici !\n\n...\n\nJ'ai la flemme de vous botter moi-même les fesses.\n\nAlors je ne ferai rien, mais ne vous avisez pas de me déranger ou même de me parler.",
-					"norod": "Il vaut mieux la laisser tranquille pour le moment. Et attendre un éventuel moment où elle serait de meilleure humeur... Mission impossible ?",
-					"rod": "Alors que vous vous apprétiez à rebrousser chemin, des bruits de pas se font bruyamment entendre dans le couloir menant vers la salle du trône.",
-					"tg": "Maîtres, Maîtres !\n\nJe suis enfin de retour !\n\nMaaaaaaaaaîtres !",
-					"oups": "SILENCE !",
-					"degage": "Mais..., c'est moi votre fidèle serviteur Rodrigo Tortilla !\n\nVous ne me reconnaissez pas ?...\n\nMais au fait, qui êtes vous ?",
-					"mais": "Disparait de ma vue à présent !",
-					"ouille": "Mais...\n\nQue sont devenu mes maîtres ?\n\nTout a tellement changé depuis la dernière fois, je ne reconnais plus mon pays !\n\nJe suis choqué !\n\nIl faut que je retrouve mes maîtres !",
-					"pouf": "Toi aussi, laisse moi à mes affaires et disparaît !\n\nQuand tu auras quelque chose d'intéressant à me dire, je serai disposée à t'écouter.\n\nEn attendant, hors de ma vue !",
-					"niveau": "C'est bien vrai qu'avec ton niveau actuel, tu ne vas pas aller très loin, et je sens que je vais devoir attendre des lunes pour que tu remettes les choses en ordre...\n\nBon, je suis capable de briser la limite du niveau maximal de ton dinoz, mais prend garde, cette décision est IRREVOCABLE !\n\nUne fois la limite brisée, tu pourras évoluer jusqu'au niveau 60 !",
-					"yes": "Qu'il en soit ainsi !\n\n_(Sofia se lève d'un seul coup, concentre son énergie... et projette une décharge intense sur votre dinoz !)_ _(Au travers de sa souffrance, son organisme réagit. Il développe une nouvelle force, capable de surmonter les dures épreuves qui lui feront face !)_\n\nBien, j'ai levé le seau qui empêchait ton dinoz d'évoluer. Cette sécurité avait été apposée il y a longtemps pour éviter une surpopulation de dinoz aussi puissant...\n\n_(Votre dinoz a changé, il peut dorénavant dépasser ses limites, comment va t'il évoluer ?)_",
-					"ether": "Il en mourra sûrement... Cependant, s'il est exposé un temps très court à l'éther, il pourrait développer de nouvelles compétences qui le rendrait surement plus fort !\n\nMais attention, tu n'aurais plus accès à l'ancien arbre de compétences, tu ne pourrais donc pas apprendre les dernières compétences qu'il te manquait... Avant d'exposer ton dinoz à l'ether, sois sûr de bien avoir optimisé son choix de compétences...",
-					"newskill": "Qu'il en soit ainsi !\n\n_(Sofia fait amener une cuve remplie d'ether, et y plonge votre dinoz d'un coup !)_ _(Peu content d'être malmené, votre dinoz en ressort très vite en boudant...)_\n\nVoilà, ton dinoz va petit à petit comprendre la portée de cet acte quand il gagnera des niveaux supplémentaires.\n\n_(Vous regardez votre dinoz avec interrogation, sa pupille est plus verte qu'avant. Que vous réserve-t'il ?)_",
-					"no": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant atteint le niveau 50.",
-					"no2": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant dépassé le niveau 50."
+					"begin": "Je tiefer du in den Palast vordringst, desto stärker spürst du eine finstere Macht. Dir gefriert das Blut in den Adern ... Dazu diese unerträglichen Schreie! Was lauert da hinten im Palast? Ein Oger?",
+					"rah": "Rahhhh ...\n\nGrrrr, wer hat mir bloß solche Trottel geschickt?!\n\nWo ist mein Lieblingsschnaps? Kaum bin ich wach, bekomme ich schon nicht, was ich will. Unerträglich! Unannehmbar! Unfassbar!",
+					"dsl": "RUHE!",
+					"pardon": "Und dann sitzen meine Haare auch noch völlig schief! Ich hasse es, wenn man mich so sieht. Wer hat euch reingelassen? Wo kommen bloß all diese Versager her?!\n\nHier muss ich wirklich alles selbst machen!\n\n...\n\nIch bin zu faul, euch persönlich in den Hintern zu treten.\n\nAlso tue ich gar nichts. Aber wagt es ja nicht, mich zu stören oder auch nur anzusprechen.",
+					"norod": "Lass sie vorerst lieber in Ruhe. Vielleicht ist sie irgendwann besser gelaunt ... Ob du das noch erlebst?",
+					"rod": "Gerade willst du umkehren, da hallen laute Schritte durch den Gang zum Thronsaal.",
+					"tg": "Meister, Meister!\n\nEndlich bin ich zurück!\n\nMeeeeeeister!",
+					"oups": "RUHE!",
+					"degage": "Aber ... ich bin es doch, euer treuer Diener Rodrigo Tortilla!\n\nErkennt ihr mich nicht? ...\n\nMoment mal, wer seid ihr eigentlich?",
+					"mais": "Geh mir aus den Augen!",
+					"ouille": "Aber ...\n\nWas ist aus meinen Meistern geworden?\n\nSeit meinem letzten Besuch hat sich alles verändert. Ich erkenne mein eigenes Land nicht wieder!\n\nWas für ein Schock!\n\nIch muss meine Meister finden!",
+					"pouf": "Und du, lass mich in Ruhe und verschwinde!\n\nWenn du mir etwas Interessantes zu erzählen hast, höre ich dir gerne zu.\n\nBis dahin geh mir aus den Augen!",
+					"niveau": "Mit deiner jetzigen Stufe kommst du wirklich nicht weit. Bis du hier wieder Ordnung geschaffen hast, vergehen bestimmt noch viele Monde ...\n\nIch kann die Stufengrenze deines Dinos aufheben. Aber Vorsicht, diese Entscheidung ist UNWIDERRUFLICH!\n\nDanach kann dein Dino bis auf Stufe 60 aufsteigen!",
+					"yes": "So sei es!\n\n_(Sofia springt auf, bündelt ihre Energie ... und schleudert deinem Dino einen gewaltigen Energiestoß entgegen!)_ _(Trotz der Schmerzen regt sich in seinem Körper eine neue Kraft. Mit ihr kann er die harten Prüfungen meistern, die ihn erwarten!)_\n\nGut, ich habe das Siegel gelöst, das deinen Dino am Aufsteigen gehindert hat. Vor langer Zeit wurde es angebracht, damit es nicht zu viele derart mächtige Dinos gibt ...\n\n_(Dein Dino hat sich verändert. Jetzt kann er seine Grenzen überwinden. Wie wird er sich wohl entwickeln?)_",
+					"ether": "Er würde vermutlich sterben ... Wenn er dem Äther aber nur ganz kurz ausgesetzt ist, könnte er neue Fähigkeiten entwickeln und noch stärker werden!\n\nDoch Vorsicht! Der alte Fähigkeitenbaum wäre dann für ihn gesperrt. Die Fähigkeiten, die ihm dort noch fehlen, könnte er nicht mehr erlernen. Überlege dir also vor dem Ätherbad gut, ob du mit seiner Auswahl zufrieden bist ...",
+					"newskill": "So sei es!\n\n_(Sofia lässt eine Wanne voller Äther bringen und taucht deinen Dino kurzerhand hinein!)_ _(Dein Dino ist über diese Behandlung gar nicht erfreut und steigt schmollend wieder heraus ...)_\n\nMit jedem weiteren Stufenaufstieg wird dein Dino besser verstehen, was dieses Bad bewirkt hat.\n\n_(Du siehst deinen Dino fragend an. Seine Pupillen sind grüner als zuvor. Was wird er wohl noch für dich bereithalten?)_",
+					"no": "Gut, wenn du es dir anders überlegst, komm wieder.\n\nDu kannst auch mit jedem anderen deiner Dinos zu mir kommen, der Stufe 50 erreicht hat.",
+					"no2": "Gut, wenn du es dir anders überlegst, komm wieder.\n\nDu kannst auch mit jedem anderen deiner Dinos zu mir kommen, der über Stufe 50 ist."
 				},
 				"choice": {
-					"rah": "Gloups...",
-					"niveau": "Pourriez vous rendre mon dinoz plus fort ?",
-					"ether": "Que se passerait-t'il si mon dinoz tombait dans le lac d'éther ?",
-					"dsl": "Euh, excusez moi...?",
-					"pardon": "...pardon, désolé...!",
-					"norod": "Bien Madame !",
-					"rod": "Bien Madame !",
-					"tg": "Ohoh c'est pas bon ça...",
-					"oups": "Oulala, on est mal...",
-					"degage": "C'était couru d'avance...",
-					"mais": "Je le plains déjà !",
+					"rah": "Schluck ...",
+					"niveau": "Könntet Ihr meinen Dino stärker machen?",
+					"ether": "Was würde passieren, wenn mein Dino in den Äthersee fiele?",
+					"dsl": "Ähm, entschuldigt bitte ...?",
+					"pardon": "... Verzeihung, tut mir leid ...!",
+					"norod": "Jawohl, gnädige Frau!",
+					"rod": "Jawohl, gnädige Frau!",
+					"tg": "Oh oh, das sieht nicht gut aus ...",
+					"oups": "Oje, jetzt stecken wir in der Klemme ...",
+					"degage": "Das war ja abzusehen ...",
+					"mais": "Er tut mir jetzt schon leid!",
 					"ouille": "...",
-					"pouf": "Bon débarras...",
-					"yes": "Je suis sûr de moi, mon dinoz veut évoluer !",
-					"no": "Non merci, mon dinoz n'a pas besoin de surpasser le niveau 50 !",
-					"newskill": "Je suis sûr de moi, mon dinoz veut apprendre de nouvelles compétences !",
-					"no2": "Non merci, mon dinoz préfère continuer d'apprendre les anciennes compétences !"
+					"pouf": "Endlich sind wir ihn los ...",
+					"yes": "Ich bin mir sicher, mein Dino will weiter aufsteigen!",
+					"no": "Nein danke, mein Dino braucht keine höhere Stufe als 50!",
+					"newskill": "Ich bin mir sicher, mein Dino will neue Fähigkeiten erlernen!",
+					"no2": "Nein danke, mein Dino möchte lieber weiter die alten Fähigkeiten erlernen!"
 				}
 			},
 			"sofiaVilla": {
 				"dialog": {
-					"begin": "Allongée sur le transat de Mandragore, Sofia sirote un cocktail. Elle profite allégrement du soleil et se laisse bronzer sur la plage...",
-					"slurp": "Slurpp....",
-					"nouvelle": "Sluuuuuuuuurpp....\n\nCa va pas trop mal, j'étais plutôt tranquille avant que tu n'arrives.\n\nSi tu allais jouer ailleurs ?\n\nSlurpp....\n\nEt ne dérange pas mon mari, je ne voudrais pas que tu lui donnes des idées suspectes...",
-					"bien": "Il vaut mieux la laisser tranquille, si même Mandragore n'ose pas la contrarier, alors qui serait assez fou pour le faire...?",
-					"troph": "Slurpp....\n\nCaushemesh ne craint rien...\n\nJ'ai chargé les filles de surveiller la brêche du monde sombre.\n\nEn cas de problème, j'enverrai mon mari faire mon boulot.",
-					"palais": "Il n'y a rien d'intéressant de toute façon là-bas... Hormis peut-être un objet.\n\nHumm... Je n'ai pas envie d'aller le chercher... Ecoute, je te le donne, je n'en ai plus besoin de toute façon, maintenant que j'ai le vrai, héhé...\n\nPrend le donc en guise de récompense pour avoir retrouvé mon mari.",
-					"retour": "Maintenant laisse moi, j'ai des affaires urgentes à traiter...\n\n...\n\nMandrachou !!!! Viens me masser...\n\nVITE !",
-					"niveau": "C'est bien vrai qu'avec ton niveau actuel, tu ne vas pas aller très loin...\n\nBon, je suis capable de briser la limite du niveau maximal de ton dinoz, mais prend garde, cette décision est IRREVOCABLE !\n\nUne fois la limite brisée, tu pourras évoluer jusqu'au niveau 60 !",
-					"yes": "Qu'il en soit ainsi !\n\n_(Sofia se lève d'un seul coup, concentre son énergie... et projette une décharge intense sur votre dinoz !)_ _(Au travers de sa souffrance, son organisme réagit. Il développe une nouvelle force, capable de surmonter les dures épreuves qui lui feront face !)_\n\nBien, j'ai levé le seau qui empêchait ton dinoz d'évoluer. Cette sécurité avait été apposée il y a longtemps pour éviter une surpopulation de dinoz aussi puissant...\n\n_(Votre dinoz a changé, il peut dorénavant dépasser ses limites, comment va t'il évoluer ? )_",
-					"ether": "Oula, il en mourra sûrement... Cependant, s'il est exposé un temps très court à l'éther, il pourrait développer de nouvelles compétences qui le rendrait surement plus fort !\n\nMais attention, tu n'aurais plus accès à l'ancien arbre de compétences, tu ne pourrais donc pas apprendre les dernières compétences qu'il te manquait... Avant d'exposer ton dinoz à l'ether, sois sûr de bien avoir optimisé son choix de compétences...",
-					"newskill": "Qu'il en soit ainsi !\n\n_(Sofia fait amener une cuve remplie d'ether, et y plonge votre dinoz d'un coup !)_ _(Peu content d'être malmené, votre dinoz en ressort très vite en boudant...)_\n\nVoilà, ton dinoz va petit à petit comprendre la portée de cet acte quand il gagnera des niveaux supplémentaires.\n\n_(Vous regardez votre dinoz avec interrogation, sa pupille est plus verte qu'avant. Que vous réserve-t'il ?)_",
-					"no": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant atteint le niveau 50.",
-					"no2": "Bien, si tu changes d'avis, tu peux revenir me voir.\n\nTu peux aussi venir me voir avec n'importe lequel de tes dinoz ayant dépassé le niveau 50."
+					"begin": "Sofia liegt auf Mandragores Liegestuhl und schlürft einen Cocktail. Sie genießt die Sonne und lässt sich am Strand bräunen ...",
+					"slurp": "Schlürf ...",
+					"nouvelle": "Schlüüüürf ...\n\nGanz gut. Bevor du kamst, hatte ich hier meine Ruhe.\n\nWie wäre es, wenn du woanders spielen gehst?\n\nSchlürf ...\n\nUnd lass meinen Mann in Ruhe. Bring ihn bloß nicht auf dumme Gedanken ...",
+					"bien": "Lass sie lieber in Ruhe. Wenn selbst Mandragore ihr nicht zu widersprechen wagt, wer wäre dann so verrückt?",
+					"troph": "Schlürf ...\n\nCaushemesh ist sicher ...\n\nIch habe den Mädchen aufgetragen, den Riss zur Schattenwelt zu bewachen.\n\nFalls es Probleme gibt, schicke ich meinen Mann. Der kann die Arbeit für mich erledigen.",
+					"palais": "Dort gibt es sowieso nichts Interessantes ... Bis auf einen Gegenstand vielleicht.\n\nHm ... Ich habe keine Lust, ihn zu holen ... Weißt du was? Ich schenke ihn dir. Jetzt, wo ich das Original habe, brauche ich ihn sowieso nicht mehr, hehe ...\n\nNimm ihn als Belohnung dafür, dass du meinen Mann gefunden hast.",
+					"retour": "Und jetzt lass mich allein. Ich habe dringend etwas zu erledigen ...\n\n...\n\nMandra-Schatz!!!! Komm und massier mich ...\n\nSOFORT!",
+					"niveau": "Mit deiner jetzigen Stufe kommst du wirklich nicht weit ...\n\nIch kann die Stufengrenze deines Dinos aufheben. Aber Vorsicht, diese Entscheidung ist UNWIDERRUFLICH!\n\nDanach kann dein Dino bis auf Stufe 60 aufsteigen!",
+					"yes": "So sei es!\n\n_(Sofia springt auf, bündelt ihre Energie ... und schleudert deinem Dino einen gewaltigen Energiestoß entgegen!)_ _(Trotz der Schmerzen regt sich in seinem Körper eine neue Kraft. Mit ihr kann er die harten Prüfungen meistern, die ihn erwarten!)_\n\nGut, ich habe das Siegel gelöst, das deinen Dino am Aufsteigen gehindert hat. Vor langer Zeit wurde es angebracht, damit es nicht zu viele derart mächtige Dinos gibt ...\n\n_(Dein Dino hat sich verändert. Jetzt kann er seine Grenzen überwinden. Wie wird er sich wohl entwickeln?)_",
+					"ether": "Oje, er würde vermutlich sterben ... Wenn er dem Äther aber nur ganz kurz ausgesetzt ist, könnte er neue Fähigkeiten entwickeln und noch stärker werden!\n\nDoch Vorsicht! Der alte Fähigkeitenbaum wäre dann für ihn gesperrt. Die Fähigkeiten, die ihm dort noch fehlen, könnte er nicht mehr erlernen. Überlege dir also vor dem Ätherbad gut, ob du mit seiner Auswahl zufrieden bist ...",
+					"newskill": "So sei es!\n\n_(Sofia lässt eine Wanne voller Äther bringen und taucht deinen Dino kurzerhand hinein!)_ _(Dein Dino ist über diese Behandlung gar nicht erfreut und steigt schmollend wieder heraus ...)_\n\nMit jedem weiteren Stufenaufstieg wird dein Dino besser verstehen, was dieses Bad bewirkt hat.\n\n_(Du siehst deinen Dino fragend an. Seine Pupillen sind grüner als zuvor. Was wird er wohl noch für dich bereithalten?)_",
+					"no": "Gut, wenn du es dir anders überlegst, komm wieder.\n\nDu kannst auch mit jedem anderen deiner Dinos zu mir kommen, der Stufe 50 erreicht hat.",
+					"no2": "Gut, wenn du es dir anders überlegst, komm wieder.\n\nDu kannst auch mit jedem anderen deiner Dinos zu mir kommen, der über Stufe 50 ist."
 				},
 				"choice": {
-					"slurp": "Bonjour !",
-					"nouvelle": "Tout va bien ?",
-					"troph": "Et Caushemesh ?",
-					"bien": "Euh... Bien sûr...",
-					"palais": "Et le palais ?",
-					"retour": "euh merci ?",
-					"niveau": "Pourriez vous rendre mon dinoz plus fort ?",
-					"ether": "Je ferais bien tremper mon dinoz dans de l'éther !",
-					"yes": "Je suis sûr de moi, mon dinoz veut évoluer !",
-					"no": "Non merci, mon dinoz n'a pas besoin de surpasser le niveau 50 !",
-					"newskill": "Je suis sûr de moi, mon dinoz veut apprendre de nouvelles compétences !",
-					"no2": "Non merci, mon dinoz préfère continuer d'apprendre les anciennes compétences !"
+					"slurp": "Hallo!",
+					"nouvelle": "Geht es Euch gut?",
+					"troph": "Und Caushemesh?",
+					"bien": "Ähm ... natürlich ...",
+					"palais": "Und der Palast?",
+					"retour": "Äh, danke?",
+					"niveau": "Könntet Ihr meinen Dino stärker machen?",
+					"ether": "Ich würde meinen Dino gern in Äther baden!",
+					"yes": "Ich bin mir sicher, mein Dino will weiter aufsteigen!",
+					"no": "Nein danke, mein Dino braucht keine höhere Stufe als 50!",
+					"newskill": "Ich bin mir sicher, mein Dino will neue Fähigkeiten erlernen!",
+					"no2": "Nein danke, mein Dino möchte lieber weiter die alten Fähigkeiten erlernen!"
 				}
 			},
 			"enteredDoor": "Dein Dinoz has opened the door... what mysteries are to be found behind it?"
@@ -10994,7 +10994,7 @@
 				"name": "Der Prozess",
 				"begin": "Yo... Also, für den Strategieführer müssen Sie es übersetzen ... in den Ashpouk-Ruinen. Sie sollten dazu in der Lage sein.",
 				"inspect": {
-					"name": "Examiner les inscriptions",
+					"name": "Die Inschriften untersuchen",
 					"text": "Hmmm ... verstehst du etwas? Ich nicht. Wenn wir nur ein Wörterbuch hätten, wäre es einfach!"
 				},
 				"dictionary": {
@@ -11003,7 +11003,7 @@
 					"text": "Sie finden ein altes, mit Schimmel bedecktes Wörterbuch in den Bibliotheksregalen. Es trägt den Titel \"Ashpouk-Dinozish, Little Lamousse Edition\"."
 				},
 				"decipher": {
-					"name": "Déchiffrer les inscriptions",
+					"name": "Die Inschriften entziffern",
 					"text": "Du fängst an, die geheimnisvollen Ashpouk-Inschriften zu entschlüsseln. Nach vielen Stunden harter Arbeit verstehst du endlich alles: Es scheint, als wäre es ein altes Rezept."
 				},
 				"end": "Mmmm ... Es sieht aus wie ein Rezept ... der berühmte legendäre Archelion Merguez. Kühl ... Ich werde sofort kochen. Herzlichen Glückwunsch zur Übersetzung, Sie sind wirklich qualifiziert."
@@ -11410,7 +11410,7 @@
 				},
 				"kill": "Monster",
 				"branches": {
-					"name": "Prendre quelques branches",
+					"name": "Ein paar Äste sammeln",
 					"description": "Besser, nicht zu lange hier zu bleiben: Sie schneiden ein paar Äste ab und entfernen sich schnell vom Baum."
 				}
 			},
@@ -11484,7 +11484,7 @@
 					"title": "Finde einen hohen Platz"
 				},
 				"findBat": {
-					"title": "Retrouver la Fauve-Souris"
+					"title": "Die Wildfledermaus finden"
 				},
 				"back": {
 					"title": "Zurück zu den Haunted Hills"
@@ -11708,7 +11708,7 @@
 		},
 		"skully": {
 			"skul1": {
-				"name": "Informations Préliminaires",
+				"name": "Erste Informationen",
 				"begin": "Vor Jahren, als wir noch zusammenlebten, traf mein Fluch auch Mouldeur. Von einem Augenblick auf den anderen hatte er mich vergessen! Ich konnte doch nichts dafür. Ich habe keine Macht über diesen Fluch. Und dann ist er auch noch weit weggezogen, der Schuft! Mit seinem Neffen, dem kleinen José, hat er bestimmt noch Kontakt. Geh zu ihm und lass mich wissen, was du herausfindest!",
 				"papyJoe": {
 					"name": "Opa Little Joe",
@@ -12298,7 +12298,7 @@
 				"name": "Wurmmittel",
 				"begin": "« Die East Carapaths Company sucht einen Wartungsarbeiter, der sich um ihre öffentlichen Straßen kümmert.» Kontaktieren Sie Supervisor Yousshoud Go'qwuik auf der Baustelle Crakling Frontier für weitere Informationen. »",
 				"fadoua": {
-					"name": "Contremaître Fadoua Al-Hépluvit",
+					"name": "Vorarbeiter Fadoua Al-Hépluvit",
 					"startText": "Sie sind dort! Was machst du auf meiner Baustelle ohne Schutzhelm?!",
 					"briefingText": "Sie sind der Wartungsarbeiter? Nun ja. Wir haben einige Probleme im Norden mit Earthwork-Angriffen auf dem Weg zu den Lodestone-Pylonen. Willst du mir einen Gefallen tun? Geh und säubere den Bereich.",
 					"endText": "Eine Matriarchin... das ist kein gutes Zeichen. Ich hoffe, dass Ihre Intervention die Situation beruhigt hat ... vorerst. Vielen Dank für Ihre Hilfe!"
@@ -12821,20 +12821,20 @@
 				"wineMerchant": "Weinhändler"
 			},
 			"gift1": {
-				"name": "Premier geste",
+				"name": "Erster Gefallen",
 				"begin": "Der Ätherbrunnen lockt viele Monster an. Der Palast bezieht einen Großteil seiner Energie aus diesem Brunnen. Könntest du die Monster vertreiben, die sich dort herumtreiben?<br>Bei der Gelegenheit könntest du auch die Pumpe wieder in Gang setzen, die Äther in Energie umwandelt.",
-				"end": "Bien, le jacuzzi va pouvoir fonctionner encore quelques jours. Merci !",
+				"end": "Gut, jetzt läuft der Whirlpool wieder ein paar Tage. Danke!",
 				"pump": {
-					"name": "Réactionner la pompe",
-					"text": "Il vous faut un certain temps pour réenclencher le mécanisme. Espérons que cette action n'attire pas de monstres trop puissants..."
+					"name": "Die Pumpe wieder einschalten",
+					"text": "Es dauert eine Weile, bis der Mechanismus wieder läuft. Hoffentlich lockt das keine allzu starken Monster an ..."
 				},
 				"kill1": "Groulem oder Rokking",
 				"kill2": "Groulem oder Rokking"
 			},
 			"gift2": {
-				"name": "Second geste",
+				"name": "Zweiter Gefallen",
 				"begin": "Die dunklen Dinos aus dem Technodom machen uns jeden Tag das Leben schwer. Aufhalten können wir die Invasion nicht, aber zum Glück können sie nicht alle auf einmal kommen!<br>Wenn du ein paar von ihnen besiegst, haben wir genug Zeit für einen Einkaufsbummel auf der Akropolis.",
-				"end": "Parfait, nous n'avons pas eu de visite de monstres aujourd'hui !",
+				"end": "Perfekt, heute hat uns kein einziges Monster besucht!",
 				"kill1": "Dark Pteroz oder Dark Hippoclamp",
 				"kill2": "Dark Rocky oder Dark Gorilloz",
 				"winks": {
@@ -12844,19 +12844,19 @@
 			"gift3": {
 				"name": "Troisème geste",
 				"begin": "Wir haben ein bisschen Zeit, aber die verbringen wir lieber im Whirlpool.<br>Könntest du für uns einkaufen gehen? Da du ja von weit her kommst, könntest du uns etwas vom Großen All-Hot mitbringen? Und Wein aus Dinoville. Ich schreibe dir am besten eine Liste.<br>Es wäre toll, wenn du dich beeilen könntest!",
-				"end": "Tu as tout ramené, je te félicite. D'ailleurs, j'ai oublié de te donner l'argent pour payer toutes ces marchandises !... Voilà pour toi, tu peux garder la monnaie.",
+				"end": "Du hast alles mitgebracht, alle Achtung! Mir fällt gerade ein, dass ich dir gar kein Geld für die Einkäufe gegeben habe! Hier, den Rest kannst du behalten.",
 				"sort": {
-					"name": "Trier les objets",
-					"text": "Vous prenez votre mal en patience, les objets vont du simple peigne au pagne de luxe... Qui a vraiment besoin de toutes ces affaires ?"
+					"name": "Die Einkäufe sortieren",
+					"text": "Du übst dich in Geduld. Vom einfachen Kamm bis zum edlen Lendenschurz ist alles dabei ... Wer braucht denn so viel Zeug?"
 				},
 				"acrop": {
-					"text": "Bonjour, vous venez prendre la commande quotidienne du palais ? Ca fera 2000 pièces d'or !"
+					"text": "Guten Tag! Holst du die tägliche Bestellung für den Palast ab? Das macht 2000 Goldmünzen!"
 				},
 				"fosse": {
-					"text": "Bonjour, montrez moi cette liste... He bien, il y aura pour 4000 pièces d'or !"
+					"text": "Hallo, zeig mir mal die Liste ... Das macht dann 4000 Goldmünzen!"
 				},
 				"wine": {
-					"text": "Bonjour, vous voulez du bon vin ? Voyons voir, oh un choix remarquable, vous avez un goût exquis... Il y en aura pour 5000 pièces d'or !"
+					"text": "Guten Tag! Du suchst einen guten Wein? Lass mal sehen ... Eine ausgezeichnete Wahl, du hast einen erlesenen Geschmack! Das macht 5000 Goldmünzen!"
 				},
 				"pay1": {
 					"name": "2000 Goldmünzen bezahlen"
@@ -12869,52 +12869,52 @@
 				}
 			},
 			"gift4": {
-				"name": "Quatrième geste",
+				"name": "Vierter Gefallen",
 				"begin": "Wir haben ein äußerst dringendes Problem. Die Batterie für die Poolheizung ist leer!<br>Wir müssen unbedingt etwas tun! Wir zählen auf dich. Hol die Batterie und finde einen Ort, an dem du sie mit Strom aufladen kannst.",
-				"end": "Merci, tu as rechargé la piscine, maintenant il ne reste plus qu'à aller y faire un tour !",
+				"end": "Danke, die Poolheizung hat wieder Strom. Jetzt müssen wir nur noch baden gehen!",
 				"take": {
-					"name": "Extraire la pile",
-					"text": "Vous prélevez la pile de la piscine, vous avez bien entendu soigneusement évité de vous faire remarquer par la gardienne."
+					"name": "Die Batterie ausbauen",
+					"text": "Du baust die Batterie der Poolheizung aus. Natürlich hast du darauf geachtet, dass die Wächterin dich nicht bemerkt."
 				},
 				"charge1": {
-					"name": "Laisser la pile se charger",
-					"text": "De la même manière que la magnétite, rien ne vaut un petit orage électromagnétique pour recharger une pile en fin de vie !"
+					"name": "Die Batterie aufladen lassen",
+					"text": "Wie beim Magnetit geht nichts über ein kleines elektromagnetisches Gewitter, um eine fast leere Batterie wieder aufzuladen!"
 				},
 				"charge2": {
-					"name": "Laisser la pile se charger à nouveau",
-					"text": "De la même manière que la magnétite, rien ne vaut un petit orage électromagnétique pour recharger une pile en fin de vie !"
+					"name": "Die Batterie erneut aufladen lassen",
+					"text": "Wie beim Magnetit geht nichts über ein kleines elektromagnetisches Gewitter, um eine fast leere Batterie wieder aufzuladen!"
 				},
 				"put": {
-					"name": "Remettre la pile",
-					"text": "Vous remettez la pile de la piscine dans le générateur d'eau chaude."
+					"name": "Die Batterie wieder einsetzen",
+					"text": "Du setzt die Batterie wieder in den Warmwassergenerator des Pools ein."
 				},
 				"protect": {
-					"name": "Protéger la pile",
+					"name": "Die Batterie schützen",
 					"begin": "Gib uns das glänzende Ding da, aber ein bisschen plötzlich!",
 					"win": "Diese Räuber werden dich in nächster Zeit wohl in Ruhe lassen.",
 					"lose": "Ach, das ist doch nur wertloser Plunder. Lassen wir diesen Verlierer hier und suchen uns einen anderen Auftrag!"
 				}
 			},
 			"gift5": {
-				"name": "Cinquième geste",
+				"name": "Fünfter Gefallen",
 				"begin": "Wir kommen überhaupt nicht dazu, mal kurz in den Pool zu springen. Könntest du uns ein paar Stunden vertreten, damit wir uns ein bisschen entspannen können?",
-				"end": "Ha, ce bain a été raffraîchissant, tu pourrais nous remplacer plus souvent ?",
+				"end": "Ah, das Bad war erfrischend! Könntest du uns öfter vertreten?",
 				"guard1": {
-					"name": "Monter la garde",
-					"text": "Vous voilà en train de faire le boulot d'un autre. Décidemment, ça devient une habitude..."
+					"name": "Wache halten",
+					"text": "Schon wieder erledigst du die Arbeit anderer Leute. Das wird langsam zur Gewohnheit ..."
 				},
 				"guard2": {
-					"name": "Remonter la garde",
-					"text": "Vous voilà de nouveau en train de faire le boulot d'un autre. Heureusement la relève est bientôt là ! Du moins, vous l'espérez..."
+					"name": "Erneut Wache halten",
+					"text": "Wieder einmal machst du die Arbeit anderer. Zum Glück kommt bald die Ablösung! Hoffst du jedenfalls ..."
 				},
 				"guardFight": {
-					"name": "Faire le boulot de garde..."
+					"name": "Den Wachdienst übernehmen ..."
 				}
 			},
 			"gifta": {
-				"name": "Sixième geste",
+				"name": "Sechster Gefallen",
 				"begin": "Wir brauchen ein paar Zutaten für ein Elixier, das für unser Überleben unerlässlich ist!<br>Einige davon musst du in unserer Welt suchen. Äthersporen und radioaktive Steine gibt es nur in Caushemesh.",
-				"end": "Ha parfait, grâce à toi, nous avons retrouver de quoi faire le parfum spécial de Caushemesh. Impossible d'imaginer se lever le matin sans cette petite coquetterie !",
+				"end": "Perfekt! Dank dir haben wir wieder alles für das besondere Parfüm von Caushemesh. Morgens ohne diesen kleinen Luxus aufstehen? Undenkbar!",
 				"orchid": {
 					"name": "1 × Orchidée Fantasque geben"
 				},

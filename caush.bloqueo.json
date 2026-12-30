@@ -169,9 +169,9 @@
 		"EN:fight.monster.mandra": "78777521fd5b028814f077ffe51a5a5b2144a7b98df6fb0f2c2054d870107492",
 		"EN:fight.monster.sofia": "a8d9b113f8941a569ea4142d11463f03c3381b45a9cd8be363a5e46309609be6",
 		"EN:fight.monster.belius": "8794d3f3b5c42690ee2df27381bb66631668e397975498a8464e90f45472121c",
-		"DE:npc.caush": "ab3965d18cfe9972db42c6be088e96ba641b03c3db2b5bab561daba3f3dbca3a",
+		"DE:npc.caush": "84a15d7f9e6f7135354d926c1b9483a750f4da3c059d4a4e2a5555b27278d110",
 		"DE:npc.amazon": "47d7a3cc48a9fafc47f48a38cef41862b1bbb840ad6a00a82d9a3164812b1aa3",
-		"DE:missions.amazon": "fa7e5b5543c61e94ed861fcfd6dda95bd25f967fe4acdab84bf4b13327ea204f",
+		"DE:missions.amazon": "5d89ba4ddb5c418cfc97b853b036d5bd3cc74dba5eebc3ec74051209fa34802a",
 		"DE:scenarios.caush": "6ab72eaba2c00548879dd0628571f8ca04e0b5714c78fcfde706f674c4649acc",
 		"DE:notifications.sofiaEther": "13fad3199681c2cb3ef4c270da50fce5eccf5bd1fdeacc2b85c6746a02e4fd7c",
 		"DE:toast.caushUnionStopped": "f0dbd81aa05f235888488931e2b01c42c7cee97c2266eb211a124042ddb8e6a5",
@@ -238,6 +238,15 @@
 			"motivo": "Errores de traduccion",
 			"cambios": [
 				"modificado: DE:missions.amazon"
+			]
+		},
+		{
+			"fecha": "2026-12-30T18:30:50.866Z",
+			"autor": "Aethry15",
+			"motivo": "CORRECCIONES",
+			"cambios": [
+				"modificado: DE:missions.amazon",
+				"modificado: DE:npc.caush"
 			]
 		}
 	]
