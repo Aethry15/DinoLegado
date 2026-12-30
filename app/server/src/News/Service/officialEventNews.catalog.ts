@@ -1,3 +1,4 @@
+import { christmasStart, christmasEnd } from './christmasCopy.js';
 import { z } from 'zod';
 
 import type { EditorialLanguage } from '../Schema/officialNews.schema.js';
@@ -24,22 +25,12 @@ export const eventAnnouncements = {
 	'christmas-start': {
 		source: 'christmas',
 		type: 'event_christmas',
-		copy: {
-			ES: ['Comienza el evento de Navidad', 'Ya está disponible el evento navideño de DinoLegado.'],
-			EN: ['The Christmas event begins', 'The DinoLegado Christmas event is now available.'],
-			FR: ['L’événement de Noël commence', 'L’événement de Noël de DinoLegado est désormais disponible.'],
-			DE: ['Das Weihnachtsevent beginnt', 'Das Weihnachtsevent von DinoLegado ist jetzt verfügbar.']
-		}
+		copy: christmasStart
 	},
 	'christmas-end': {
 		source: 'christmas',
 		type: 'event_christmas',
-		copy: {
-			ES: ['Termina el evento de Navidad', 'Gracias por participar en el evento navideño de DinoLegado.'],
-			EN: ['The Christmas event ends', 'Thank you for taking part in the DinoLegado Christmas event.'],
-			FR: ['Fin de l’événement de Noël', 'Merci d’avoir participé à l’événement de Noël de DinoLegado.'],
-			DE: ['Das Weihnachtsevent endet', 'Danke für eure Teilnahme am Weihnachtsevent von DinoLegado.']
-		}
+		copy: christmasEnd
 	},
 	'easter-start': {
 		source: 'easter',

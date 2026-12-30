@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import type { NewsType } from '@dinorpg/core/models/news/news.js';
 
 import { bioshaNewsFilter } from '../../Biosha/Service/bioshaNews.service.js';
@@ -9,7 +11,19 @@ import { officialEventNewsFilter } from './officialEventNews.service.js';
 import { uploadedNewsImageJoin } from './officialNewsImage.service.js';
 import { type OfficialNewsThumbnail, officialNewsThumbnail } from './officialNewsThumbnail.js';
 
+const christmasImages = {
+	start: '51a253d7bc616c4c21d4e07f513d4e6a4e8bbe3fc16a969b6d38848a58300f45',
+	end: '2198fb62cf7cf5476f0a8e19e3428c499f20aded65cb8041abfe62835f459397'
+} as const;
+
+export function christmasImage(type: string, slug: string) {
+	if (type !== 'event_christmas') return null;
+	const phase = /^official-event-christmas-(start|end)-[0-9]{4}$/.exec(slug)?.[1];
+	return phase === 'start' || phase === 'end' ? { phase, digest: christmasImages[phase] } : null;
+}
+
 type Published = {
+	slug: string;
 	id: number;
 	type: NewsType;
 	createdAt: Date;
@@ -32,9 +46,9 @@ export function listOfficialNews(
 	userId?: string
 ) {
 	return prisma.$transaction(
-		async tx => {
+		async (tx) => {
 			const articles = await tx.$queryRaw<Published[]>`
-			SELECT n.id, n.type, n."createdAt", COALESCE(o.category, 'event') AS category, t.title, t.content, n."publishedAt",
+			SELECT n.id, n.slug, n.type, n."createdAt", COALESCE(o.category, 'event') AS category, t.title, t.content, n."publishedAt",
 				CASE WHEN o."newsId" IS NOT NULL OR ${clanChampionshipNewsFilter} THEN (${officialNewsThumbnail}) END AS thumbnail,
 				(SELECT revision FROM public.game_news_cover WHERE "newsId" = n.id) AS "coverRevision",
  encode(uploaded.digest, 'hex') AS "imageVersion",
@@ -54,7 +68,7 @@ export function listOfficialNews(
 			LIMIT 10 OFFSET ${(page - 1) * 10}`;
 			if (!articles.length) return [];
 			const polls = await tx.poll.findMany({
-				where: { newsId: { in: articles.map(article => article.id) } },
+				where: { newsId: { in: articles.map((article) => article.id) } },
 				select: {
 					id: true,
 					newsId: true,
@@ -73,15 +87,15 @@ export function listOfficialNews(
 			});
 			const byArticle = new Map(
 				polls
-					.filter(poll => poll.options.length >= 2 && poll.options.every(option => option.translations.length))
-					.map(poll => [
+					.filter((poll) => poll.options.length >= 2 && poll.options.every((option) => option.translations.length))
+					.map((poll) => [
 						poll.newsId,
 						{
 							id: poll.id,
 							endAt: poll.endAt,
 							isActive: poll.isActive && poll.endAt > new Date(),
 							myVoteOptionId: poll.votes[0]?.pollOptionId ?? null,
-							options: poll.options.map(option => ({
+							options: poll.options.map((option) => ({
 								id: option.id,
 								label: option.translations[0].label,
 								votes: option._count.votes
@@ -89,8 +103,9 @@ export function listOfficialNews(
 						}
 					])
 			);
-			return articles.map(article => ({
+			return articles.map(({ slug, ...article }) => ({
 				...article,
+				imageVersion: article.imageVersion ?? christmasImage(article.type, slug)?.digest ?? null,
 				poll: byArticle.get(article.id) ?? null
 			}));
 		},
@@ -99,18 +114,26 @@ export function listOfficialNews(
 }
 
 export async function getPublicNewsImage(id: number, sources: OfficialEventSources) {
-	const [article] = await prisma.$queryRaw<{ image: Uint8Array }[]>`
-		SELECT uploaded.image FROM public.news n LEFT JOIN public."OfficialNews" o ON o."newsId" = n.id
+	const [article] = await prisma.$queryRaw<{ image: Uint8Array | null; slug: string; type: string }[]>`
+		SELECT n.slug, n.type, uploaded.image FROM public.news n LEFT JOIN public."OfficialNews" o ON o."newsId" = n.id
 		${uploadedNewsImageJoin}
 		WHERE n.id = ${id} AND n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
-		AND uploaded.digest IS NOT NULL
+		AND (uploaded.digest IS NOT NULL OR n.type = 'event_christmas')
 		AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter})
 	`;
-	return article?.image;
+	if (!article || article.image) return article?.image;
+	const fallback = christmasImage(article.type, article.slug);
+	if (!fallback) return undefined;
+	const image = await readFile(
+		new URL(`../../../../client/src/assets/news/christmas-${fallback.phase}.webp`, import.meta.url)
+	);
+	if (createHash('sha256').update(image).digest('hex') !== fallback.digest)
+		throw new Error('Invalid Christmas thumbnail');
+	return image;
 }
 
 export function setOfficialNewsLike(newsId: number, userId: string, liked: boolean, sources: OfficialEventSources) {
-	return prisma.$transaction(async tx => {
+	return prisma.$transaction(async (tx) => {
 		const [article] = await tx.$queryRaw<{ id: number }[]>`
 			SELECT n.id FROM news n LEFT JOIN "OfficialNews" o ON n.id = o."newsId"
 			WHERE n.id = ${newsId} AND n."isPublished" AND n."publishedAt" <= clock_timestamp() AT TIME ZONE 'UTC'
@@ -135,7 +158,7 @@ export function voteOfficialNews(
 	lang: EditorialLanguage,
 	sources: OfficialEventSources = []
 ) {
-	return prisma.$transaction(async tx => {
+	return prisma.$transaction(async (tx) => {
 		const [article] = await tx.$queryRaw<{ id: number }[]>`
 			SELECT n.id FROM polls p JOIN news n ON n.id = p."newsId" LEFT JOIN "OfficialNews" o ON o."newsId" = n.id
 			WHERE p.id = ${pollId} AND n."isPublished" AND n."publishedAt" <= clock_timestamp() AT TIME ZONE 'UTC'
