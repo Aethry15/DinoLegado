@@ -1,4 +1,14 @@
 User-agent: *
-Allow: /
+Disallow: /
+Allow: /$
+Allow: /robots.txt$
+Allow: /sitemap.xml$
+Allow: /assets/
+Allow: /brand/
+Allow: /img/
+Allow: /ruffle/
+Allow: /drpg.png
+Allow: /favicon.ico
+Allow: /manifest.json
 
-Sitemap: https://dinorpg.fr/sitemap.xml
+Sitemap: https://www.dinolegado.com/sitemap.xml
