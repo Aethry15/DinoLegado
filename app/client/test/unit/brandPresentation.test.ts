@@ -208,7 +208,7 @@ it('keeps the classic mark and original menu actions and restores the home tab t
 	// Signing in lives in the top bar: the home menu only links to public pages.
 	expect(home.get('.homepage-menu').text()).toContain(es.homepage.news);
 	expect(home.get('.homepage-menu').text()).not.toContain(es.homepage.connexion);
-	expect(document.title).toBe(es.pageTitle.default);
+	expect(document.title).toBe('DinoLegado – La aventura de DinoRPG continúa');
 	expect(endpoints).not.toHaveBeenCalled();
 });
 
