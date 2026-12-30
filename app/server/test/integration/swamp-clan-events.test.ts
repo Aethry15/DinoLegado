@@ -1,5 +1,10 @@
+import { randomUUID } from 'node:crypto';
+
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
+import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
+import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -13,6 +18,7 @@ import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
 
 const floodedDay = new Date(2026, 11, 17, 12);
+const foggyDay = new Date(2026, 11, 16, 12);
 const at = (seconds: number) => new Date(floodedDay.getTime() + seconds * 1_000);
 const swamp = PlaceEnum.MARAIS_COLLANT;
 const exit = PlaceEnum.CHUTES_MUTANTES;
@@ -22,6 +28,7 @@ let server: FastifyInstance;
 beforeAll(async () => {
 	gameConfig.world.clanChampionshipEnabled = true;
 	gameConfig.world.disableSwampMovementBlock = false;
+	gameConfig.world.disableSwampFightRules = true;
 	server = await buildServer({ startBackgroundJobs: false });
 	await server.ready();
 });
@@ -40,12 +47,13 @@ afterAll(async () => {
 	await server.close();
 });
 
-async function swimmer() {
+async function swimmer({ jersey = false, placeId = swamp }: { jersey?: boolean; placeId?: PlaceEnum } = {}) {
 	const user = await createTestUser({ withTutorial: false });
+	if (jersey) await prisma.userRewards.create({ data: { userId: user.id, rewardId: Reward.TOUR } });
 	const dinoz = await createTestDinoz({
 		userId: user.id,
 		canRename: false,
-		placeId: swamp,
+		placeId,
 		level: 40,
 		life: 10_000,
 		maxLife: 10_000,
@@ -58,6 +66,15 @@ async function swimmer() {
 	const token = await prisma.$transaction(tx => createAccountSessionTx(tx, user.id));
 	const cookies = { [ACCESS_TOKEN_COOKIE]: token };
 	return {
+		dinozId: dinoz.id,
+		userId: user.id,
+		fight: () =>
+			server.inject({
+				method: 'PUT',
+				url: `/api/fight/${dinoz.id}`,
+				cookies,
+				payload: { dinozId: dinoz.id, operationId: randomUUID() }
+			}),
 		place: async () => (await prisma.dinoz.findUniqueOrThrow({ where: { id: dinoz.id } })).placeId,
 		movementBlocked: async () => {
 			const response = await server.inject({ method: 'GET', url: '/api/dinoz/fiche/' + dinoz.id, cookies });
@@ -146,5 +163,54 @@ describe('Sticky Swamp during clan events', () => {
 	it('preserves normal passage on a day without flooding even with no clan events', async () => {
 		vi.setSystemTime(new Date(2026, 11, 18, 12));
 		await assertPassage(await swimmer());
+	});
+});
+
+describe("Bao Bob's yellow jersey in the Sticky Swamp", () => {
+	const monsters = (body: FightResult) => body.fighters.filter(fighter => fighter.type === FighterType.MONSTER).length;
+
+	it('frees every Dinoz of its account on a flooded day, alone or in a group, and nobody else', async () => {
+		await assertBlocked(await swimmer());
+
+		const player = await swimmer({ jersey: true });
+		const follower = await createTestDinoz({
+			userId: player.userId,
+			canRename: false,
+			placeId: swamp,
+			level: 40,
+			life: 10_000,
+			maxLife: 10_000
+		});
+		await prisma.dinoz.update({ where: { id: follower.id }, data: { leaderId: player.dinozId } });
+		await assertPassage(player);
+		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: follower.id } })).placeId).toBe(exit);
+	});
+
+	it('still asks for what each way out needs', async () => {
+		const gated = await (await swimmer({ jersey: true })).move(PlaceEnum.MINES_DE_CORAIL);
+		expect(gated.statusCode, gated.body).toBe(400);
+		expect(gated.json()).toMatchObject({ code: 'missingStatus' });
+	});
+
+	it('finds monsters to fight on a foggy day, where the others find none', async () => {
+		vi.setSystemTime(foggyDay);
+		const refused = await (await swimmer()).fight();
+		expect(refused.statusCode, refused.body).toBe(400);
+		expect(refused.json()).toMatchObject({ code: 'noFight' });
+
+		const fought = await (await swimmer({ jersey: true })).fight();
+		expect(fought.statusCode, fought.body).toBe(200);
+		expect(monsters(fought.json<FightResult>())).toBeGreaterThan(0);
+	});
+
+	it('meets monsters when it walks into the fog, where the others meet none', async () => {
+		vi.setSystemTime(foggyDay);
+		const quiet = await (await swimmer({ placeId: exit })).move(swamp);
+		expect(quiet.statusCode, quiet.body).toBe(200);
+		expect(monsters(quiet.json<FightResult>())).toBe(0);
+
+		const met = await (await swimmer({ placeId: exit, jersey: true })).move(swamp);
+		expect(met.statusCode, met.body).toBe(200);
+		expect(monsters(met.json<FightResult>())).toBeGreaterThan(0);
 	});
 });

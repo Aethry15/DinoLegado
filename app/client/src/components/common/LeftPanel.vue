@@ -72,6 +72,7 @@
 <script lang="ts">
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { getClinicDisplayPlaceKey } from '@dinorpg/core/models/place/clinicPlace.js';
+import { SWAMP_FREE_REWARD } from '@dinorpg/core/models/place/placeListv2.js';
 import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
 import { defineComponent } from 'vue';
 
@@ -198,7 +199,8 @@ export default defineComponent({
 		getPlaceImage(place: string | null) {
 			if (!place) return;
 			const today = this.changeTimezone(new Date(), 'GMT').getDay();
-			if (place === 'marais' && !(today === 1 || today === 2 || today === 5)) {
+			const swampClear = today === 1 || today === 2 || today === 5 || this.user.hasReward(SWAMP_FREE_REWARD);
+			if (place === 'marais' && !swampClear) {
 				return new URL(`/src/assets/place/marais_fog.webp`, import.meta.url).toString();
 			}
 			// El taller destruido de Broc no tiene ilustración propia: usa la del taller.

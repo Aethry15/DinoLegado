@@ -35,7 +35,7 @@ import { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
-import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
+import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { CAUSH_COLOSSUS_VICTORIES, caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
 import { CAUSH_SCENARIO_KEY } from '@dinorpg/core/models/scenarios/data/caushScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -53,6 +53,7 @@ import { createCatch, removeCatch, updateCatch } from '../../Dinoz/Controller/di
 import { addStatusToDinoz, removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
 import { updateDinoz, useStoredAction } from '../../Dinoz/Controller/updateDinoz.controller.js';
+import { isSwampFightBlocked, type SwampVisitor } from '../../Dinoz/Service/swampMovement.service.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { boostChristmasEncounter } from '../../Events/Service/christmasEncounter.service.js';
 import { atChristmasPace } from '../../Events/Service/christmasFightPace.service.js';
@@ -174,12 +175,7 @@ async function readDirectFight(userId: string, dinozId: number, tx?: Prisma.Tran
 	if (!active) throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	if (tx) await assertDinozNotConcentratingTx(tx, dinozId);
 	else await assertDinozNotConcentrating(dinozId);
-	if (
-		gameConfig.world.disableSwampFightRules &&
-		SWAMP_FOG_DAYS.includes(new Date().getDay()) &&
-		active.placeId === PlaceEnum.MARAIS_COLLANT
-	)
-		throw new ExpectedError('noFight');
+	if (isSwampFightBlocked(user, active.placeId)) throw new ExpectedError('noFight');
 	if (active.canRename) throw new ExpectedError('Dinoz has to be named.');
 	if (active.state !== null) throw new ExpectedError('Dinoz is not able to fight.');
 	const unavailable = user.dinoz.filter(dinoz => dinoz.life <= 0 || dinoz.state !== null);
@@ -334,18 +330,13 @@ export async function fightMonstersAtPlace(
 	placeId: PlaceEnum,
 	user: Pick<User, 'id' | 'teacher' | 'cooker'> & { clanId?: number | null } & {
 		items: { itemId: number; quantity: number }[];
-	},
+	} & SwampVisitor,
 	options: FightMonstersAtPlaceOptions = {},
 	tx?: Prisma.TransactionClient
 ) {
-	const dayOfWeek = new Date().getDay();
 	let monsters = await generateMonsterList(team, placeId, options.missionSourceDinozId, undefined, tx);
 	// Marais Collant - No fights days.
-	if (
-		gameConfig.world.disableSwampFightRules &&
-		SWAMP_FOG_DAYS.includes(dayOfWeek) &&
-		placeId === PlaceEnum.MARAIS_COLLANT
-	) {
+	if (isSwampFightBlocked(user, placeId)) {
 		monsters = [];
 	}
 	// Caushemesh 28 a 30: uno de cada ocho combates en la zona de un Coloso es contra él, a solas.

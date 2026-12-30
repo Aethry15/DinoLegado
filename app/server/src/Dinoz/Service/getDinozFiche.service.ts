@@ -115,7 +115,7 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 		ret.actions = [];
 		return reply.send(ret);
 	}
-	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) ret.swampMovementBlocked = await isSwampMovementBlocked();
+	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) ret.swampMovementBlocked = await isSwampMovementBlocked(playerData);
 	ret.actions = await getAvailableActions({ ...myDinoz, tournament: ret.tournament }, playerData);
 	// Les actions de chantier ne doivent pas être proposées à l'intérieur d'un donjon
 	// ni pendant une concentration (dont la liste d'actions est exclusive).
