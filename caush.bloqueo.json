@@ -171,7 +171,7 @@
 		"EN:fight.monster.belius": "8794d3f3b5c42690ee2df27381bb66631668e397975498a8464e90f45472121c",
 		"DE:npc.caush": "ab3965d18cfe9972db42c6be088e96ba641b03c3db2b5bab561daba3f3dbca3a",
 		"DE:npc.amazon": "47d7a3cc48a9fafc47f48a38cef41862b1bbb840ad6a00a82d9a3164812b1aa3",
-		"DE:missions.amazon": "82d72a9e921a67d2eb343419f0bd63af18fa31694b932d25be433c8657c0f1bb",
+		"DE:missions.amazon": "fa7e5b5543c61e94ed861fcfd6dda95bd25f967fe4acdab84bf4b13327ea204f",
 		"DE:scenarios.caush": "6ab72eaba2c00548879dd0628571f8ca04e0b5714c78fcfde706f674c4649acc",
 		"DE:notifications.sofiaEther": "13fad3199681c2cb3ef4c270da50fce5eccf5bd1fdeacc2b85c6746a02e4fd7c",
 		"DE:toast.caushUnionStopped": "f0dbd81aa05f235888488931e2b01c42c7cee97c2266eb211a124042ddb8e6a5",
@@ -230,6 +230,14 @@
 			"motivo": "Ajuste de Belius 2 y Taurus 2",
 			"cambios": [
 				"modificado: packages/core/test/unit/caushBelius.test.ts"
+			]
+		},
+		{
+			"fecha": "2026-12-30T17:52:28.360Z",
+			"autor": "Aethry15",
+			"motivo": "Errores de traduccion",
+			"cambios": [
+				"modificado: DE:missions.amazon"
 			]
 		}
 	]

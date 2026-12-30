@@ -696,17 +696,22 @@ describe('Fight scene margins', () => {
 	});
 });
 
-describe('Yakuzi fight dialogue', () => {
+describe('Yakuzi and Igor fight dialogue', () => {
 	it.each(Object.entries({ DE, EN, ES, FR }))('localizes new and saved lines in %s', (locale, messages) => {
 		const i18n = createI18n({ legacy: false, locale, messages: { [locale]: messages }, fallbackLocale: false });
 		const translate = (key: string) => i18n.global.t(key);
 		for (const [original, key] of [
+			["A l'attaque mes Dinoz adorés !", 'scenarios.kabuki.texts.igorCharge'],
+			[
+				"Après vous avoir écrasé, Igor s'éloigne accompagné de ses fidèles Dinoz, en direction de l'Ile du Totem...",
+				'scenarios.kabuki.texts.igorDeparture'
+			],
 			["Profitant d'un instant d'inattention, Yakuzi se relève et s'enfuit !", 'scenarios.kabuki.texts.yakuziRun'],
 			["A l'aide !!!!", 'scenarios.kabuki.texts.kabukiDefend'],
 			['Mais quel était donc cet étrange dinoz ?!?', 'scenarios.kabuki.texts.strangeDinoz']
 		]) {
 			expect(i18n.global.te(key)).toBe(true);
-			const talk = key.endsWith('.kabukiDefend');
+			const talk = key.endsWith('.kabukiDefend') || key.endsWith('.igorCharge');
 			for (const text of [original, key]) {
 				const line: FightStep = {
 					action: 'fightText',
