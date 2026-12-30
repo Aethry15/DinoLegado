@@ -1,3 +1,5 @@
+import { portraitClip } from './portraitClip.ts';
+import { animationRendererFallback } from './animationRendererFallback.ts';
 import { animationLocales } from './animationLocales.ts';
 import { dojoChampion } from './dojoChampion.ts';
 import vue from '@vitejs/plugin-vue';
@@ -10,7 +12,7 @@ const STATIC_DIR = 'public';
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd());
 	return {
-		plugins: [animationLocales(), dojoChampion(), stripAnimationFonts(), vue(), VueDevTools()],
+		plugins: [portraitClip(), animationRendererFallback(), animationLocales(), dojoChampion(), stripAnimationFonts(), vue(), VueDevTools()],
 		publicDir: STATIC_DIR,
 		server: {
 			port: 8080,

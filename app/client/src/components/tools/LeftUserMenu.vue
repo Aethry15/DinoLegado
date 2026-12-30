@@ -104,7 +104,13 @@
 						exhausted: dinoz.remaining === 0 && !dinoz.fight
 					}"
 				>
-					<DinozMini class="display" :display="dinoz.display" :key="`${dinoz.id}-${dinoz.display}`" />
+					<DinozMini
+						class="display"
+						:class="{ 'quetzu-frame': dinoz.display.startsWith('I') }"
+						:height="dinoz.display.startsWith('I') ? 69 : 55"
+						:display="dinoz.display"
+						:key="`${dinoz.id}-${dinoz.display}`"
+					/>
 					<div class="dinozName">
 						<p
 							:class="{
@@ -562,6 +568,10 @@ export default defineComponent({
 		.display {
 			margin-top: 15px;
 			margin-bottom: -20px;
+			// Extend the capture above the crest while keeping the feet and row in place.
+			&.quetzu-frame {
+				margin-top: 1px;
+			}
 		}
 		.dinozName {
 			place-self: center;

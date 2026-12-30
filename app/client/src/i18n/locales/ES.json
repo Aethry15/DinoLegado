@@ -4171,6 +4171,7 @@
 			"open": "Consultar recibo"
 		},
 		"playerRecovery": {
+			"replayFailed": "No se pudo mostrar la repetición del Dojo.",
 			"receiptReview": "No se pudo verificar el resultado. Esta consulta no inicia ni liquida un combate.",
 			"error": "No se pudo cargar la animación del combate. Puedes consultar el resumen.",
 			"retry": "Reintentar la animación",

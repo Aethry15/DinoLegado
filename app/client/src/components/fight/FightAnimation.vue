@@ -3,6 +3,7 @@
 </template>
 
 <script lang="ts">
+import { loadFightModule } from '../../fight/loadFightModule.js';
 import { sceneLanguage } from '../../fight/sceneLanguage.js';
 import { talkWhileFighting } from '../../fight/talkWhileFighting.js';
 import { defineComponent, markRaw, toRaw, type PropType } from 'vue';
@@ -37,7 +38,7 @@ export default defineComponent({
 	},
 	emits: {
 		animationEnded: () => true,
-		animationFailed: (_error: unknown) => true
+		animationFailed: (_error: unknown, _stage: 'load' | 'mount') => true
 	},
 	methods: {
 		releaseAnimation(): void {
@@ -52,12 +53,16 @@ export default defineComponent({
 	},
 	async mounted() {
 		const container = this.$refs.container as HTMLDivElement | undefined;
+		let stage: 'load' | 'mount' = 'mount';
 		try {
 			if (!container || !this.fight.history?.length) {
 				throw new Error('The animation requires a container and a replay history');
 			}
-			const [animations] = await Promise.all([loadAnimations(), ensureAnimationFonts()]);
-			if (!container.isConnected) return;
+			stage = 'load';
+			const isActive = () => this.$refs.container === container && container.isConnected;
+			const [animations] = await Promise.all([loadFightModule(loadAnimations, isActive), ensureAnimationFonts()]);
+			if (!animations || !isActive()) return;
+			stage = 'mount';
 			const loadedFight = markRaw(
 				new animations.Fight({
 					...toRaw(this.fight),
@@ -77,7 +82,7 @@ export default defineComponent({
 		} catch (error) {
 			this.releaseAnimation();
 			container?.replaceChildren();
-			this.$emit('animationFailed', error);
+			if (this.$refs.container === container) this.$emit('animationFailed', error, stage);
 		}
 	},
 	beforeUnmount() {

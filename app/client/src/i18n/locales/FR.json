@@ -4171,6 +4171,7 @@
 			"open": "Consulter le reçu"
 		},
 		"playerRecovery": {
+			"replayFailed": "Impossible d’afficher la rediffusion du Dojo.",
 			"receiptReview": "Le résultat n’a pas pu être vérifié. Cette consultation ne lance ni ne règle un combat.",
 			"error": "Impossible de charger l’animation du combat. Tu peux consulter le résumé.",
 			"retry": "Relancer l’animation",

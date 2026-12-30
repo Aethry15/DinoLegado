@@ -45,15 +45,22 @@ export function miniSprite(options: MiniSpriteOptions, preview = false): Promise
 	return sprite;
 }
 
-// Quetzu (I) needs room above its crest. Move the capture area up, leaving the sprite at its original scale.
-function frameOffsetY(display: string, scale: number): number {
-	return display.startsWith('I') ? -Math.round(5 * scale) : 0;
+// Capture the entire idle cycle. Tall Quetzus need room above the crest,
+// even when the destination is a 50px tournament tile. Keep the CDC's tall
+// frame unchanged because the board uses the feet to anchor its pieces.
+export function miniFrame({ display, width, height, scale }: MiniSpriteOptions) {
+	if (!display.startsWith('I')) return { width, height, y: 0 };
+	const h = height / scale;
+	return {
+		width: Math.max(width, Math.ceil(55 * scale)),
+		height: Math.max(height, Math.ceil(59 * scale)),
+		y: -Math.round((h >= 80 ? 5 : h >= 69 ? 12 : 16) * scale)
+	};
 }
 
 function spriteKey({ display, width, height, flip, scale, still }: MiniSpriteOptions): string {
 	const key = [display, width, height, flip, scale, still].join('|');
-	const offset = frameOffsetY(display, scale);
-	return offset ? `${key}|y=${offset}` : key;
+	return display.startsWith('I') ? key + '|quetzu-full-1' : key;
 }
 
 /**
@@ -120,8 +127,10 @@ function drawNext() {
 
 function draw(
 	sdino: SmallDinoz['sdino'],
-	{ display, width, height, flip, scale, still }: MiniSpriteOptions
+	options: MiniSpriteOptions
 ): Promise<string[]> {
+	const { display, flip, scale, still } = options;
+	const { width, height, y } = miniFrame(options);
 	return new Promise<string[]>((resolve, reject) => {
 		const dinoz = new sdino({
 			data: display,
@@ -138,7 +147,6 @@ function draw(
 		};
 		// Called by the package (see patches/) when it could not draw it.
 		dinoz.onExtractError = reject;
-		const y = frameOffsetY(display, scale);
 		if (still) dinoz.toRawImage(frame => receive([frame]), width, height, 0, y);
 		else dinoz.toRawAnimation(receive, width, height, 0, y);
 	});
