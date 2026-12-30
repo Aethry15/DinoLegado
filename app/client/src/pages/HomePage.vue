@@ -1,5 +1,5 @@
 <template>
-	<TitleHeader title="DinoLegado – La aventura de DinoRPG continúa" />
+	<TitleHeader title="DinoLegado – La aventura de DinoRPG en español" />
 	<div class="homepage">
 		<div class="homepage-container">
 			<!-- The banner with what is drawn on it; its white bottom is cut just below the fight. -->
@@ -47,6 +47,15 @@
 				</figure>
 			</div>
 		</div>
+		<section v-if="$i18n.locale.toLowerCase().startsWith('es')" class="welcome-guide">
+			<h1>DinoLegado, una aventura para fans de DinoRPG en español</h1>
+			<p>Explora Dinoland, entrena a tus Dinos y compite con tu clan en este juego de rol gratuito.</p>
+			<nav aria-label="Guías de DinoLegado">
+				<a href="/primeros-pasos.html">Primeros pasos</a>
+				<a href="/guia-de-dinos.html">Guía de Dinos</a>
+				<a href="/clanes.html">Clanes y torneos</a>
+			</nav>
+		</section>
 	</div>
 </template>
 
@@ -305,5 +314,19 @@ export default defineComponent({
 		margin-top: 33.333333%;
 		gap: 16px;
 	}
+}
+.welcome-guide {
+	position: relative;
+	margin: 12px auto;
+	max-width: 680px;
+	padding: 18px;
+	text-align: center;
+	color: #60260f;
+	background: #fff3dc;
+	border-block: 1px solid #d49954;
+	h1 { font-size: 16px; margin: 0; }
+	p { line-height: 1.5; }
+	nav { display: flex; flex-wrap: wrap; gap: 12px 22px; justify-content: center; }
+	a { color: #833311; font-weight: bold; text-decoration: underline; }
 }
 </style>
