@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"build": "vue-tsc -b && vite build",
+		"build": "vue-tsc -b && vite build && node scripts/check-built-locales.mjs",
 		"preview": "vite preview",
 		"guia:indice": "node --experimental-strip-types scripts/actualizar-indice-guia.mjs",
 		"test:unit": "vitest run --passWithNoTests",
