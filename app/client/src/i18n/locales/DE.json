@@ -12822,7 +12822,7 @@
 			},
 			"gift1": {
 				"name": "Premier geste",
-				"begin": "Le puit d'éther attire beaucoup de monstres. Le palais est en grande partie alimenté en énergie par ce puits. Pourrais tu supprimer les quelques monstres qui se balladent autour ?<br>Tu en profiteras pour réactionner la pompe qui permet d'extraire l'éther et de la convertir en énergie.",
+				"begin": "Der Ätherbrunnen lockt viele Monster an. Der Palast bezieht einen Großteil seiner Energie aus diesem Brunnen. Könntest du die Monster vertreiben, die sich dort herumtreiben?<br>Bei der Gelegenheit könntest du auch die Pumpe wieder in Gang setzen, die Äther in Energie umwandelt.",
 				"end": "Bien, le jacuzzi va pouvoir fonctionner encore quelques jours. Merci !",
 				"pump": {
 					"name": "Réactionner la pompe",
@@ -12833,7 +12833,7 @@
 			},
 			"gift2": {
 				"name": "Second geste",
-				"begin": "Les dinoz sombres provenant du technodôme continue de venir troubler notre quotidien. Il est impossible de stopper l'invasion de ces dinoz, mais heureusement, ils ne peuvent arriver en masse.<br>Si tu en supprimes quelques uns, nous aurions suffisamment de temps pour aller faire du shopping à l'acropole.",
+				"begin": "Die dunklen Dinos aus dem Technodom machen uns jeden Tag das Leben schwer. Aufhalten können wir die Invasion nicht, aber zum Glück können sie nicht alle auf einmal kommen!<br>Wenn du ein paar von ihnen besiegst, haben wir genug Zeit für einen Einkaufsbummel auf der Akropolis.",
 				"end": "Parfait, nous n'avons pas eu de visite de monstres aujourd'hui !",
 				"kill1": "Dark Pteroz oder Dark Hippoclamp",
 				"kill2": "Dark Rocky oder Dark Gorilloz",
@@ -12843,7 +12843,7 @@
 			},
 			"gift3": {
 				"name": "Troisème geste",
-				"begin": "Nous avons un peu de temps, mais nous préférons aller dans le jacuzzi.<br>Peux tu aller faire des courses pour nous ? Tiens d'ailleurs vu que tu viens de loin, peux tu nous rapporter des objets du Grand Tout Chaud ? Et un peu de vin de Dinoville. Je te fais une liste.<br>Et dépêche toi s'il te plaît !",
+				"begin": "Wir haben ein bisschen Zeit, aber die verbringen wir lieber im Whirlpool.<br>Könntest du für uns einkaufen gehen? Da du ja von weit her kommst, könntest du uns etwas vom Großen All-Hot mitbringen? Und Wein aus Dinoville. Ich schreibe dir am besten eine Liste.<br>Es wäre toll, wenn du dich beeilen könntest!",
 				"end": "Tu as tout ramené, je te félicite. D'ailleurs, j'ai oublié de te donner l'argent pour payer toutes ces marchandises !... Voilà pour toi, tu peux garder la monnaie.",
 				"sort": {
 					"name": "Trier les objets",
@@ -12870,7 +12870,7 @@
 			},
 			"gift4": {
 				"name": "Quatrième geste",
-				"begin": "Nous avons un gros problème urgentissime à traiter. La pile qui permettait de faire chauffer l'eau de la piscine est tombée à plat !<br>Il faut absolument faire quelque chose ! Nous comptons sur toi pour aller la chercher, et trouver un endroit pour la recharger en énergie électrique.",
+				"begin": "Wir haben ein äußerst dringendes Problem. Die Batterie für die Poolheizung ist leer!<br>Wir müssen unbedingt etwas tun! Wir zählen auf dich. Hol die Batterie und finde einen Ort, an dem du sie mit Strom aufladen kannst.",
 				"end": "Merci, tu as rechargé la piscine, maintenant il ne reste plus qu'à aller y faire un tour !",
 				"take": {
 					"name": "Extraire la pile",
@@ -12890,14 +12890,14 @@
 				},
 				"protect": {
 					"name": "Protéger la pile",
-					"begin": "Donne nous cet objet brillant, et plus vite que ça !",
-					"win": "Ces brigands ne risqueront plus de vous embêter dans les jours prochains.",
-					"lose": "Bah, c'est une babiole sans importance. Laissons ce loser et allons chercher un autre travail !"
+					"begin": "Gib uns das glänzende Ding da, aber ein bisschen plötzlich!",
+					"win": "Diese Räuber werden dich in nächster Zeit wohl in Ruhe lassen.",
+					"lose": "Ach, das ist doch nur wertloser Plunder. Lassen wir diesen Verlierer hier und suchen uns einen anderen Auftrag!"
 				}
 			},
 			"gift5": {
 				"name": "Cinquième geste",
-				"begin": "Nous n'avons absolument pas le temps d'aller piquer une tête dans la piscine, peux tu rester à notre place pendant quelques heures, histoire qu'on ait le temps de se prelasser ?",
+				"begin": "Wir kommen überhaupt nicht dazu, mal kurz in den Pool zu springen. Könntest du uns ein paar Stunden vertreten, damit wir uns ein bisschen entspannen können?",
 				"end": "Ha, ce bain a été raffraîchissant, tu pourrais nous remplacer plus souvent ?",
 				"guard1": {
 					"name": "Monter la garde",
@@ -12913,7 +12913,7 @@
 			},
 			"gifta": {
 				"name": "Sixième geste",
-				"begin": "Nous avons besoin de quelques ingrédients pour confectionner un elixir indispensable à notre survie !<br>Parmi ces ingrédients, il te faudra chercher dans notre monde. Il n'y a qu'à Caushemesh que l'on trouve des spores éthérals et des roches radio-actives.",
+				"begin": "Wir brauchen ein paar Zutaten für ein Elixier, das für unser Überleben unerlässlich ist!<br>Einige davon musst du in unserer Welt suchen. Äthersporen und radioaktive Steine gibt es nur in Caushemesh.",
 				"end": "Ha parfait, grâce à toi, nous avons retrouver de quoi faire le parfum spécial de Caushemesh. Impossible d'imaginer se lever le matin sans cette petite coquetterie !",
 				"orchid": {
 					"name": "1 × Orchidée Fantasque geben"
@@ -13414,6 +13414,8 @@
 				"totemLost": "Wie erwartet verirrt sich dein Dinoz auf dem Weg zur Toteminsel. Yakuzi und seine beiden Kabukis kommen zur Hilfe!",
 				"totemFinalStart": "Endlich erreichst du die Toteminsel ... aber was geschieht hier?",
 				"totemFinalEnd": "Du hast Igor und seine Gefolgsleute besiegt und die Kabuki-Aura zurückerhalten!",
+				"igorCharge": "Auf zum Angriff, meine geliebten Dinos!",
+				"igorDeparture": "Nachdem Igor dich besiegt hat, zieht er mit seinen treuen Dinos zur Toteminsel weiter ...",
 				"igorFinalTalk": "WIE BITTE?? WIE zum Teufel konntest du mir bis hierher ohne Kabuki-Aura folgen?!?",
 				"igorFinalAttack": "Aaaannngriiifff!!!",
 				"kabukiDefend": "Hilfe!",
