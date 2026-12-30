@@ -1,17 +1,32 @@
 import { bioshaDrawings } from './bioshaDrawings';
-import { BIOSHA_PARTS, bioshaAnimations } from './bioshaMovement';
+import { BIOSHA_PARTS, bioshaAnimations, RAGE_PARTS } from './bioshaMovement';
+import { bioshaRageDrawings } from './bioshaRageDrawings';
 
 /**
  * Biosha, the boss of «Bioshas Atack», does not exist in the animation package. He is added
  * to its monsters when it loads, without changing the package: `new smonster({ type: 'biosha' })` draws him
- * on the pages and in the fights like any other.
+ * on the pages and in the fights like any other. In his final phase he is another monster, with other drawings.
  */
 export const BIOSHA_TYPE = 'biosha';
+export const BIOSHA_RAGE_TYPE = 'biosha_rage';
 
-const SCALE = 0.8;
-/** The package measures its monsters in units of 29 × 39 pixels. */
-const WIDTH = (260 * SCALE) / 29;
-const HEIGHT = (215 * SCALE) / 39;
+const FORMS = {
+	[BIOSHA_TYPE]: {
+		drawings: bioshaDrawings as Record<string, Drawing>,
+		parts: BIOSHA_PARTS.filter(([name]) => !RAGE_PARTS.includes(name)),
+		scale: 0.8,
+		width: 260
+	},
+	[BIOSHA_RAGE_TYPE]: {
+		drawings: { ...bioshaDrawings, ...bioshaRageDrawings } as Record<string, Drawing>,
+		parts: BIOSHA_PARTS,
+		scale: 0.84,
+		// Narrower than he is: the scene keeps this much ground under him, and his blades would not fit in it.
+		width: 140
+	}
+};
+type Drawing = (typeof bioshaDrawings)['head'];
+const formOf = (type: string) => (Object.hasOwn(FORMS, type) ? FORMS[type as keyof typeof FORMS] : undefined);
 
 interface MonsterOwner {
 	_castShadow?: boolean;
@@ -41,15 +56,22 @@ export function installBiosha(animations: { smonster?: { prototype: object } }):
 
 	const init = owner.init;
 	owner.init = function (this: MonsterOwner, type: string, pflag = false, scale = 1) {
-		if (type !== BIOSHA_TYPE) return init.call(this, type, pflag, scale);
+		const form = formOf(type);
+		if (!form) return init.call(this, type, pflag, scale);
 		const parts = Object.fromEntries(
-			BIOSHA_PARTS.filter(([name]) => name !== 'shadow' || this._castShadow).map(([name, drawing]) => [
-				name,
-				[{ ref: bioshaDrawings[drawing] }]
-			])
+			form.parts
+				.filter(([name]) => name !== 'shadow' || this._castShadow)
+				.map(([name, drawing]) => [name, [{ ref: form.drawings[drawing] }]])
 		);
-		this._monsterInfos = { name: BIOSHA_TYPE, width: WIDTH, height: HEIGHT, parts, animations: bioshaAnimations };
-		this.setBodyTransforms([{ a: SCALE, d: SCALE }], []);
+		this._monsterInfos = {
+			name: type,
+			// The package measures its monsters in units of 29 × 39 pixels.
+			width: (form.width * form.scale) / 29,
+			height: (215 * form.scale) / 39,
+			parts,
+			animations: bioshaAnimations
+		};
+		this.setBodyTransforms([{ a: form.scale, d: form.scale }], []);
 		this.loadAnimation({ parts, animation: bioshaAnimations.stand }, scale);
 		this.setAnimations(bioshaAnimations);
 		this.playAnim('stand');

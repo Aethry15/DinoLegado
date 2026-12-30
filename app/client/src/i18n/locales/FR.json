@@ -2392,7 +2392,9 @@
 			"DemyomHeal": "",
 			"FrukopterFlight": "Envol",
 			"VegetoxDefender": "Repousse",
-			"BioshaBinary": "Rafale binaire"
+			"BioshaBinary": "Rafale binaire",
+			"BioshaReboot": "Redémarrage forcé",
+			"BioshaVirus": "Nuée de virus"
 		},
 		"description": {
 			"GriffesEnflammees": "Augmente la puissance de tous les **assauts** de Feu de 7",
@@ -13936,9 +13938,14 @@
 		"fighters": "Joueurs qui l’ont attaqué : {count}",
 		"empty": "Personne ne l’a encore attaqué. Soyez le premier.",
 		"notStarted": "Il n’y a pas de bataille contre Biosha en ce moment.",
-		"rules": "Tout le serveur combat le même Biosha et sa vie ne remonte jamais. Tu peux l’attaquer toutes les 5 minutes, autant de fois que tu veux. Chaque attaque dépense une action de chaque Dinoz de ton groupe, ou une Potion de Madame Irma s’il n’en a plus, et rapporte de l’or, de l’expérience et, 15 % du temps, un œuf de rang : jusqu’à 3 par compte pendant tout l’événement. L’or sort ×10 plus souvent que dans les autres combats. Tes Dinoz ne perdent pas de vie, mais les objets utilisés sont dépensés.",
+		"rules": "Tout le serveur combat le même Biosha et sa vie ne remonte jamais. Tu peux l’attaquer toutes les 5 minutes, autant de fois que tu veux. Chaque attaque dépense une action de chaque Dinoz de ton groupe, ou une Potion de Madame Irma s’il n’en a plus, et rapporte de l’or, de l’expérience et, 15 % du temps, un œuf de rang : jusqu’à 3 par compte pendant tout l’événement. L’or sort ×10 plus souvent que dans les autres combats. Tes Dinoz ne perdent pas de vie, mais les objets utilisés sont dépensés. À 10 % de sa vie commence sa phase finale : il a 2 nouvelles attaques et chaque attaque rapporte 20 % d’or et d’expérience en plus. Les 2 derniers jours de l’événement, il subit le double de dégâts.",
 		"portrait": "Biosha, avec la moitié du visage en métal et un œil rouge",
 		"boss": "Biosha avec un corps d’araignée robot",
+		"bossRage": "Biosha enragé, en acier brûlé, avec deux pinces et deux lames dans le dos",
+		"weakSoon": "Les 2 derniers jours, il subit le double de dégâts",
+		"weakNow": "Il subit le double de dégâts !",
+		"finalSoon": "Sa phase finale commence à 10 % de vie",
+		"finalNow": "Phase finale ! +20 % d’or et d’expérience",
 		"taunts": {
 			"updates": "On travaille dur sur de grosses mises à jour tous les 6 mois",
 			"programmers": "Nous, on est de vrais programmeurs",

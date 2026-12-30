@@ -213,6 +213,41 @@ describe('attacks on Biosha', () => {
 		});
 	});
 
+	it('pays 20 % more from a tenth of his life on, with his other look', async () => {
+		const event = await openEvent({ hp: BIOSHA_MAX_HP / 2 });
+		const player = await newPlayer();
+		// The luck of the gold is the same in both attacks: neither the lowest nor the highest.
+		const luck = vi.spyOn(Math, 'random').mockReturnValue(0.5);
+		try {
+			const normal = await player.hit();
+			expect((await player.see()).event).toMatchObject({ finalPhase: false });
+			await prisma.bioshaEvent.update({ where: { id: event.id }, data: { hp: BIOSHA_MAX_HP / 10 } });
+			await prisma.dinoz.update({ where: { id: player.leader.id }, data: { experience: 0 } });
+			const final = await player.hit();
+			expect((await player.see()).event).toMatchObject({ finalPhase: true });
+			expect(final.xpEarned / normal.xpEarned).toBeCloseTo(1.2, 1);
+			expect(final.goldEarned / normal.goldEarned).toBeCloseTo(1.2, 2);
+			const look = (fight: FightResult) => fight.fighters.find(fighter => fighter.name === 'biosha')?.display;
+			expect([look(normal), look(final)]).toEqual(['', 'biosha_rage']);
+		} finally {
+			luck.mockRestore();
+		}
+	});
+
+	it('takes off the shared life twice the damage in the last two days', async () => {
+		await openEvent({ hoursAgo: DURATION_HOURS - 47 });
+		const player = await newPlayer();
+		const { biosha, history, fighters } = await player.hit();
+		const boss = fighters.find(fighter => fighter.name === 'biosha')!;
+		expect(biosha.damage).toBeGreaterThan(0);
+		expect(biosha.damage % 2).toBe(0);
+		const blows = history.flatMap(step =>
+			step.action === 'hit' && step.target.id === boss.id && step.damage ? [step.damage] : []
+		);
+		expect(blows.length).toBeGreaterThan(0);
+		expect(blows.every(damage => damage % 2 === 0)).toBe(true);
+	});
+
 	it('fights with the followers of the Dinoz', async () => {
 		await openEvent();
 		const player = await newPlayer();
@@ -354,11 +389,13 @@ describe('attacks on Biosha', () => {
 		const cookie = await createFixturePlayerSession(user.id);
 		const clock = async () =>
 			(await server.inject({ method: 'GET', url: '/api/biosha/clock', headers: { cookie } })).json<BioshaClock>();
-		expect(await clock()).toEqual({ endAt: null });
+		expect(await clock()).toEqual({ endAt: null, finalPhase: false });
 		const event = await openEvent();
-		expect(await clock()).toEqual({ endAt: event.endAt.toISOString() });
+		expect(await clock()).toEqual({ endAt: event.endAt.toISOString(), finalPhase: false });
+		await prisma.bioshaEvent.update({ where: { id: event.id }, data: { hp: BIOSHA_MAX_HP / 10 } });
+		expect(await clock()).toEqual({ endAt: event.endAt.toISOString(), finalPhase: true });
 		await prisma.bioshaEvent.update({ where: { id: event.id }, data: { hp: 0 } });
-		expect(await clock()).toEqual({ endAt: null });
+		expect(await clock()).toEqual({ endAt: null, finalPhase: false });
 		expect((await server.inject({ method: 'GET', url: '/api/biosha/clock' })).statusCode).toBe(401);
 	});
 

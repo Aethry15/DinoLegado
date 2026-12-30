@@ -5,6 +5,7 @@ import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import { type FightStep, LeaveAnimation, type StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
 import {
+	FighterProperty,
 	AuraFxType,
 	DinoAction,
 	FinishState,
@@ -195,6 +196,27 @@ describe('Karinbao and roaming Colossi', () => {
 
 	it('keeps the usual victory exit in other encounters', () => {
 		expect(transpileFight([], [], t, true)?.at(-1)).toMatchObject({ left: FinishState.RUN });
+	});
+});
+
+describe('Biosha in his final phase', () => {
+	it.each([
+		['biosha_rage', { x: 285, y: 262 }, true],
+		['', {}, false]
+	])('stands in front, whole and still, only with his other look (%s)', (display, place, fixed) => {
+		setActivePinia(createPinia());
+		const boss = recap({ id: -1, name: 'biosha', attacker: false, type: FighterType.BOSS, display });
+		const steps: FightStep[] = [
+			{ action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [{ fid: -1, statusList: [] }] }
+		];
+		const added = transpileFight([recap(), boss], steps, t, true)?.flatMap(step =>
+			step.action === DinoAction.ADD ? [step.fighter] : []
+		);
+		const biosha = added?.find(fighter => fighter.fid === -1);
+		expect({ x: biosha?.x, y: biosha?.y }).toEqual({ x: undefined, y: undefined, ...place });
+		expect(biosha?.props.includes(FighterProperty.Static)).toBe(fixed);
+		const dino = added?.find(fighter => fighter.fid === 1);
+		expect([dino?.x, dino?.props.includes(FighterProperty.Static)]).toEqual([undefined, false]);
 	});
 });
 

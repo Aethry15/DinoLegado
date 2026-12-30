@@ -2392,7 +2392,9 @@
 			"DemyomHeal": "",
 			"FrukopterFlight": "Flight",
 			"VegetoxDefender": "Defend",
-			"BioshaBinary": "Binary burst"
+			"BioshaBinary": "Binary burst",
+			"BioshaReboot": "Forced reboot",
+			"BioshaVirus": "Virus swarm"
 		},
 		"description": {
 			"GriffesEnflammees": "Increase the strength of all Fire **assaults** by 7",
@@ -13936,9 +13938,14 @@
 		"fighters": "Players who have attacked him: {count}",
 		"empty": "Nobody has attacked him yet. Be the first.",
 		"notStarted": "There is no battle against Biosha right now.",
-		"rules": "The whole server fights the same Biosha and his life never recovers. You can attack him every 5 minutes, as many times as you want. Each attack spends one action of every Dinoz in your group, or a Madam Irma's Potion if it has none left, and gives gold, experience and, 15% of the time, a rank egg: up to 3 per account in the whole event. The gold comes out ×10 more often than in other fights. Your Dinoz lose no life, but the items they use are spent.",
+		"rules": "The whole server fights the same Biosha and his life never recovers. You can attack him every 5 minutes, as many times as you want. Each attack spends one action of every Dinoz in your group, or a Madam Irma's Potion if it has none left, and gives gold, experience and, 15% of the time, a rank egg: up to 3 per account in the whole event. The gold comes out ×10 more often than in other fights. Your Dinoz lose no life, but the items they use are spent. At 10% of his life his final phase starts: he has 2 new attacks and each attack gives 20% more gold and experience. In the last 2 days of the event he takes double damage.",
 		"portrait": "Biosha, with half of his face made of metal and a red eye",
 		"boss": "Biosha with the body of a robot spider",
+		"bossRage": "Biosha enraged, with burnt steel, two claws and two blades on his back",
+		"weakSoon": "He takes double damage in the last 2 days",
+		"weakNow": "He takes double damage!",
+		"finalSoon": "His final phase starts at 10% life",
+		"finalNow": "Final phase! +20% gold and experience",
 		"taunts": {
 			"updates": "We are working hard on big updates every 6 months",
 			"programmers": "We are real programmers",

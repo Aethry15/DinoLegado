@@ -25,6 +25,7 @@ import {
 	DamagesEffect,
 	DinoAction,
 	EntranceEffect,
+	FighterProperty,
 	FinishState,
 	LifeEffect,
 	SkillFxType,
@@ -314,6 +315,11 @@ function colossusPartyPosition(index: number, count: number) {
 		y: count === 1 ? 120 : 20 + (200 * index) / (count - 1)
 	};
 }
+
+// Biosha takes the whole height of the scene in his final phase: he stays in front, where neither his head
+// nor his blades are cut, and the blows do not push him out of there.
+const isTallBoss = (fighter: FighterRecap) => fighter.display === 'biosha_rage';
+const TALL_BOSS_POSITION = { x: 285, y: 262 };
 
 // Frame of the native "hit" callback in each boss's attack animation (32 fps).
 const grizouHitFrame: Readonly<Record<string, number>> = {
@@ -651,7 +657,11 @@ export function transpileFight(
 					history.push({
 						action: DinoAction.ADD,
 						fighter: {
-							props: [myFighter.type === FighterType.BOSS ? 'Boss' : null, myFighter.dark ? 'Dark' : null],
+							props: [
+								myFighter.type === FighterType.BOSS ? 'Boss' : null,
+								myFighter.dark ? 'Dark' : null,
+								isTallBoss(myFighter) ? FighterProperty.Static : null
+							],
 							dino: isFighterADinoz(myFighter),
 							life: myFighter.startingHp,
 							maxLife: myFighter.maxHp,
@@ -660,6 +670,7 @@ export function transpileFight(
 							scale: resolveFighterSize(myFighter),
 							fid: myFighter.id,
 							gfx: resolveFighterDisplay(myFighter),
+							...(isTallBoss(myFighter) ? TALL_BOSS_POSITION : {}),
 							entrance: myFighter.entrance ?? EntranceEffect.RUN // Default to RUN for post-display arrival
 						}
 					});

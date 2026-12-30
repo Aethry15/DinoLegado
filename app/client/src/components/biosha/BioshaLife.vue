@@ -2,6 +2,8 @@
 	<div class="biosha-life">
 		<p>
 			<strong>{{ t('biosha.life') }}</strong>
+			<strong v-if="active && event.finalPhase" class="biosha-life__note">{{ t('biosha.finalNow') }}</strong>
+			<strong v-if="active && weak" class="biosha-life__note">{{ t('biosha.weakNow') }}</strong>
 		</p>
 		<div
 			class="biosha-life__bar"
@@ -29,7 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import type { BioshaEventState } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { type BioshaEventState, BIOSHA_WEAK_MS } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useBioshaClock } from '../../utils/biosha/useBioshaClock';
@@ -37,6 +40,8 @@ import { useBioshaClock } from '../../utils/biosha/useBioshaClock';
 const props = defineProps<{ event: BioshaEventState }>();
 const { t } = useI18n({ useScope: 'global' });
 const { left, text } = useBioshaClock(() => props.event.endAt);
+const active = computed(() => props.event.status === 'active' && left.value > 0);
+const weak = computed(() => left.value <= BIOSHA_WEAK_MS);
 </script>
 
 <style lang="scss" scoped>
@@ -49,6 +54,10 @@ const { left, text } = useBioshaClock(() => props.event.endAt);
 	p {
 		margin: 0;
 	}
+}
+.biosha-life__note {
+	display: block;
+	color: #ffd75e;
 }
 .biosha-life__bar {
 	box-sizing: border-box;

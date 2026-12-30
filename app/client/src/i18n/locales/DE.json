@@ -2392,7 +2392,9 @@
 			"DemyomHeal": "",
 			"FrukopterFlight": "Flug",
 			"VegetoxDefender": "Verteidigung",
-			"BioshaBinary": "Binärsalve"
+			"BioshaBinary": "Binärsalve",
+			"BioshaReboot": "Erzwungener Neustart",
+			"BioshaVirus": "Virenplage"
 		},
 		"description": {
 			"GriffesEnflammees": "Erhöhe die Stärke allen Feuers **Angriffe** bis 7",
@@ -13937,9 +13939,14 @@
 		"fighters": "Spieler, die ihn angegriffen haben: {count}",
 		"empty": "Noch hat ihn niemand angegriffen. Sei der Erste.",
 		"notStarted": "Im Moment gibt es keinen Kampf gegen Biosha.",
-		"rules": "Der ganze Server kämpft gegen denselben Biosha und sein Leben füllt sich nie wieder auf. Du kannst ihn alle 5 Minuten angreifen, so oft du willst. Jeder Angriff kostet eine Aktion jedes Dinoz deiner Gruppe, oder einen Trank von Madame Irma, wenn er keine mehr hat, und bringt Gold, Erfahrung und zu 15 % ein Rang-Ei: höchstens 3 pro Konto im ganzen Event. Das Gold kommt öfter ×10 als in anderen Kämpfen. Deine Dinoz verlieren kein Leben, aber die benutzten Gegenstände werden verbraucht.",
+		"rules": "Der ganze Server kämpft gegen denselben Biosha und sein Leben füllt sich nie wieder auf. Du kannst ihn alle 5 Minuten angreifen, so oft du willst. Jeder Angriff kostet eine Aktion jedes Dinoz deiner Gruppe, oder einen Trank von Madame Irma, wenn er keine mehr hat, und bringt Gold, Erfahrung und zu 15 % ein Rang-Ei: höchstens 3 pro Konto im ganzen Event. Das Gold kommt öfter ×10 als in anderen Kämpfen. Deine Dinoz verlieren kein Leben, aber die benutzten Gegenstände werden verbraucht. Bei 10 % seines Lebens beginnt seine letzte Phase: Er hat 2 neue Angriffe und jeder Angriff bringt 20 % mehr Gold und Erfahrung. An den letzten 2 Tagen des Events erleidet er doppelten Schaden.",
 		"portrait": "Biosha mit halbem Gesicht aus Metall und einem roten Auge",
 		"boss": "Biosha mit dem Körper einer Roboterspinne",
+		"bossRage": "Biosha in Rage, mit verbranntem Stahl, zwei Klauen und zwei Klingen auf dem Rücken",
+		"weakSoon": "An den letzten 2 Tagen erleidet er doppelten Schaden",
+		"weakNow": "Er erleidet doppelten Schaden!",
+		"finalSoon": "Bei 10 % Leben beginnt seine letzte Phase",
+		"finalNow": "Letzte Phase! +20 % Gold und Erfahrung",
 		"taunts": {
 			"updates": "Wir geben uns Mühe, alle 6 Monate große Updates zu bringen",
 			"programmers": "Wir sind echte Programmierer",

@@ -2,7 +2,6 @@ import {
 	BIOSHA_FIGHT_TIMEOUT,
 	BIOSHA_GOLD_JACKPOT,
 	BIOSHA_REWARD_LEVEL,
-	BIOSHA_XP_MULTIPLIER,
 	type BioshaAttackResult,
 	bioshaNextAttack,
 	bioshaStatus,
@@ -20,6 +19,7 @@ import { calculateFightVsMonsters, rewardSpecialFightVsMonstersTx } from '../../
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { bioshaPosition, closeBioshaEvent, currentBioshaEvent } from './bioshaEvent.service.js';
+import { bioshaNow } from './bioshaPhase.js';
 import { bioshaTurns } from './bioshaQueue.js';
 import { payBioshaAttack } from './bioshaRewards.service.js';
 import { addBioshaTaunts } from './bioshaTaunts.js';
@@ -37,7 +37,8 @@ const isFree = (dinoz: FightData['dinoz'][number]) =>
  * One attack of a player on Biosha, with the group of the Dinoz, when its turn comes. The life he loses comes off the bar the
  * whole server shares. The Dinoz keep the life they came with, but each one spends an action or a potion of
  * the Bruja Lola, and the attack pays three times the XP of an ordinary fight that was won, and somewhat more gold.
- * It may also bring a rank egg.
+ * It may also bring a rank egg. In his final phase the XP and the gold go up, and in the last days he takes
+ * twice the damage.
  */
 export function attackBiosha(
 	userId: string,
@@ -53,7 +54,8 @@ function fightBiosha(
 	acceptedPotions: number
 ): Promise<FightResult & { biosha: BioshaAttackResult }> {
 	return withUserGameplayTransaction(userId, async tx => {
-		const event = await currentBioshaEvent(tx, new Date());
+		const startedAt = new Date();
+		const event = await currentBioshaEvent(tx, startedAt);
 		if (!event || bioshaStatus(event, new Date()) === 'escaped')
 			throw new ExpectedError('biosha.notActive', { statusCode: 409 });
 		if (event.hp <= 0) throw new ExpectedError('biosha.defeated', { statusCode: 409 });
@@ -87,19 +89,15 @@ function fightBiosha(
 			acceptedPotions
 		);
 
-		const fight = calculateFightVsMonsters(
-			team,
-			user,
-			PlaceEnum.FORCEBRUT,
-			[{ ...bossList[Boss.BIOSHA], hp: event.hp, maxHp: event.maxHp }],
-			undefined,
-			undefined,
-			{ canUseCapture: false, timeout: BIOSHA_FIGHT_TIMEOUT }
-		);
+		const { boss: biosha, xpMultiplier } = bioshaNow(event, startedAt);
+		const fight = calculateFightVsMonsters(team, user, PlaceEnum.FORCEBRUT, [biosha], undefined, undefined, {
+			canUseCapture: false,
+			timeout: BIOSHA_FIGHT_TIMEOUT
+		});
 		const reward = await rewardSpecialFightVsMonstersTx(
 			tx,
 			team,
-			[{ ...bossList[Boss.BIOSHA], level: BIOSHA_REWARD_LEVEL }],
+			[{ ...biosha, level: BIOSHA_REWARD_LEVEL }],
 			{
 				...fight,
 				outcome: FightOutcome.AttackerWin,
@@ -112,7 +110,7 @@ function fightBiosha(
 				disableMonsterHuntReward: true,
 				mapProgression: true,
 				goldJackpotPercent: BIOSHA_GOLD_JACKPOT,
-				xpMultiplier: BIOSHA_XP_MULTIPLIER
+				xpMultiplier
 			}
 		);
 

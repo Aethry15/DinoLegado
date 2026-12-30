@@ -1,13 +1,22 @@
 <template>
 	<RouterLink v-if="left" class="biosha-banner" :to="{ name: 'NewsPage', hash: BIOSHA_NEWS_HASH }">
 		<img :src="portrait" alt="" width="28" height="28" />
-		<strong>{{ t('biosha.title') }}</strong>
-		<span class="biosha-banner__clock" role="timer">{{ text }}</span>
+		<span class="biosha-banner__text">
+			<strong>{{ t('biosha.title') }}</strong>
+			<span class="biosha-banner__clock" role="timer">{{ text }}</span>
+			<span class="biosha-banner__notes">
+				<span :class="{ 'biosha-banner__on': weak }">{{ t(weak ? 'biosha.weakNow' : 'biosha.weakSoon') }}</span>
+				<span :class="{ 'biosha-banner__on': finalPhase }">
+					{{ t(finalPhase ? 'biosha.finalNow' : 'biosha.finalSoon') }}
+				</span>
+			</span>
+		</span>
 	</RouterLink>
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { BIOSHA_WEAK_MS } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import portrait from '../../assets/news/biosha_hack.webp';
@@ -20,13 +29,18 @@ const REFRESH_MS = 60_000;
 
 const { t } = useI18n({ useScope: 'global' });
 const endAt = ref<string | null>(null);
+const finalPhase = ref(false);
 const { left, text } = useBioshaClock(endAt);
+const weak = computed(() => left.value <= BIOSHA_WEAK_MS);
 let timer: ReturnType<typeof setInterval> | undefined;
 
 // It is only a reminder: if it fails, the next try comes soon.
 const refresh = () =>
 	BioshaService.clock().then(
-		clock => (endAt.value = clock.endAt),
+		clock => {
+			endAt.value = clock.endAt;
+			finalPhase.value = clock.finalPhase;
+		},
 		() => undefined
 	);
 
@@ -70,6 +84,28 @@ onBeforeUnmount(() => clearInterval(timer));
 		outline: 2px solid #7dff9a;
 		outline-offset: -3px;
 	}
+}
+.biosha-banner__text {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: center;
+	gap: 0 10px;
+}
+.biosha-banner__notes {
+	display: flex;
+	flex-basis: 100%;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0 18px;
+	font-family: 'Trebuchet MS', sans-serif;
+	font-size: 0.85rem;
+	font-variant: normal;
+	text-align: center;
+}
+.biosha-banner__on {
+	color: #ffd75e;
+	font-weight: bold;
 }
 .biosha-banner__clock {
 	color: #ff7a6b;

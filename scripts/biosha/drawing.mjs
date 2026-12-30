@@ -230,3 +230,74 @@ export const PARTS = {
 	glow: part(120, 120, 60, 60, 0.26, halo),
 	shadow: part(220, 34, 110, 17, 1, shadow)
 };
+
+// ── The final phase: his skin comes off, the steel turns black and red-hot, and he unfolds what he was hiding ──
+const BURNT = { hi: '#c4b4b0', light: '#86797b', base: '#544b51', shade: '#3a333b', deep: '#241f27', line: '#110d12' };
+const BURNT_FAR = {
+	hi: '#675d63',
+	light: '#4d454c',
+	base: '#393239',
+	shade: '#29232b',
+	deep: '#1a161c',
+	line: '#0c090d'
+};
+const CHARRED = {
+	hi: '#6d5450',
+	light: '#503b39',
+	base: '#392928',
+	shade: '#271b1b',
+	deep: '#170f10',
+	line: '#0b0607'
+};
+const HOT = { light: '#ff8a4c', base: '#dd3318', shade: '#8a1008' };
+
+const repaint = (svg, ...changes) =>
+	changes.reduce(
+		(text, [from, to]) => Object.keys(from).reduce((painted, tone) => painted.replaceAll(from[tone], to[tone]), text),
+		svg
+	);
+const burn = svg => repaint(svg, [STEEL, BURNT], [FAR, BURNT_FAR], [COAT, CHARRED], [RUST, HOT]);
+
+/** Skin torn off, with the steel under it: a raw edge outside and a bright one inside. */
+const wound = (points, inside) =>
+	edge(points, BURNT.base, '#5c120b', 20) + edge(points, BURNT.base, '#c23a22', 7) + inside;
+const rageHead = `${burn(head)}
+${wound('318,528 352,498 396,520 390,556 420,588 396,634 352,622 330,596 340,566', fill('334,530 354,512 380,526 374,556 350,560', BURNT.light) + fill('362,580 396,592 386,618 358,610', BURNT.shade) + rivet(352, 534, BURNT, 8) + rivet(380, 604, BURNT, 8))}
+${dot(461, 363, 62, '#1c0706', FACE.line, 11)}${dot(461, 363, 47, RED.deep)}${dot(459, 364, 33, RED.base)}${dot(457, 364, 19, RED.hot)}${dot(455, 363, 9, RED.core)}
+${edge('384,300 470,292 540,352 528,384 470,340* 398,324', FACE.shade, FACE.line, 9)}${stroke('392,268 466,280 540,338', FACE.line, 17)}
+${edge('428,526 500,508 556,512 552,566 496,572 436,560', '#12090a', FACE.line, 9)}${edge('444,530 466,524 468,560 448,557', '#efe6cf', FACE.line, 4)}${edge('472,523 496,517 498,564 474,562', '#efe6cf', FACE.line, 4)}${edge('502,517 526,516 526,563 504,565', '#d8cbb0', FACE.line, 4)}`;
+
+const crack = points => stroke(points, RED.base, 6) + stroke(points, RED.hot, 2.4);
+const rageTorso = `${burn(torso)}
+${dot(150, 183, 34, BURNT.deep, BURNT.line, 5)}${dot(150, 183, 27, RED.deep)}${dot(150, 183, 21, RED.base)}${dot(148, 181, 13, RED.hot)}${dot(146, 179, 6.5, RED.core)}
+${crack('150,152 146,120 156,96')}${crack('180,190 214,204 236,238')}${crack('122,192 96,214 84,250')}`;
+
+// ── A second crusher claw, where he had a human hand ──
+const farArm = `
+${edge('84,14 128,20 136,56 104,132 62,128 60,84', BURNT_FAR.shade, BURNT_FAR.line, 5)}${fill('90,24 116,28 100,76 76,112 72,82', BURNT_FAR.base)}${fill('94,30 108,32 94,68 82,80', BURNT_FAR.light)}${rivet(106, 44, BURNT_FAR, 7)}
+<g transform="translate(20 98) rotate(8)">${repaint(claw, [STEEL, BURNT_FAR])}</g>`;
+
+// ── The blades of his back: an arm and a scythe that comes over his head ──
+const blade = m => `
+${edge('246,432 238,280 246,112 290,108 294,284 290,434', m.shade, m.line, 6)}${fill('256,420 249,280 256,122 270,120 268,280 272,424', m.base)}${stroke('280,128 281,410', m.line, 11)}${stroke('280,130 281,250', m.light, 5)}
+${edge('296,150 334,168 295,190', m.shade, m.line, 5)}${edge('296,216 334,236 295,256', m.shade, m.line, 5)}${edge('296,284 330,302 294,320', m.shade, m.line, 5)}${stroke('242,206 290,204', m.line, 4)}${stroke('241,300 292,300', m.line, 4)}
+${edge('300,120 296,74* 256,38* 190,18* 110,30* 48,82* 6,176 58,128* 120,102* 186,104* 238,132 270,142', m.base, m.line, 6)}
+${fill('288,84* 250,50* 190,30* 114,42* 60,86* 24,146 70,98* 130,66* 196,62* 250,86', m.hi)}${fill('6,176 58,128* 120,102* 186,104* 238,132 252,116 190,86* 124,86* 62,116*', m.shade)}
+${stroke('12,170 60,126* 121,100* 186,102* 236,129', HOT.base, 7)}${stroke('30,152 64,124* 121,100* 180,100*', HOT.light, 2.8)}
+${dot(268, 116, 30, m.shade, m.line, 6)}${dot(268, 116, 17, m.base, m.line, 4)}${dot(268, 116, 7, RED.hot)}`;
+
+export const RAGE_PARTS = {
+	head: part(800, 800, 505, 716, 0.105, rageHead, 70),
+	torso: part(350, 350, 180, 316, 0.235, rageTorso, 6),
+	chassis: part(460, 250, 236, 128, 0.25, burn(chassis), 8),
+	abdomen: part(500, 356, 92, 236, 0.235, burn(abdomen), 110),
+	thigh: part(320, 112, 31, 62, 0.25, thigh(BURNT), 26),
+	thighFar: part(320, 112, 31, 62, 0.25, thigh(BURNT_FAR), 26),
+	shin: part(116, 426, 44, 24, 0.25, burn(shin(STEEL)), 6),
+	shinFar: part(116, 426, 44, 24, 0.25, burn(shin(FAR)), 6),
+	arm: part(170, 216, 92, 66, 0.25, burn(arm), 60),
+	claw: part(130, 270, 68, 14, 0.29, burn(claw), 6),
+	sleeve: part(200, 390, 104, 34, 0.235, farArm, 40),
+	blade: part(340, 440, 268, 420, 0.43, blade(BURNT), 8),
+	bladeFar: part(340, 440, 268, 420, 0.39, blade(BURNT_FAR), 8)
+};

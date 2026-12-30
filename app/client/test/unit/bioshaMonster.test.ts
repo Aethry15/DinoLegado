@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { bioshaDrawings } from '../../src/utils/biosha/bioshaDrawings.js';
-import { BIOSHA_PARTS, bioshaAnimations, pose } from '../../src/utils/biosha/bioshaMovement.js';
+import { BIOSHA_PARTS, bioshaAnimations, pose, RAGE_PARTS } from '../../src/utils/biosha/bioshaMovement.js';
+import { bioshaRageDrawings } from '../../src/utils/biosha/bioshaRageDrawings.js';
 import { installBiosha } from '../../src/utils/biosha/installBiosha.js';
 
 class FakeMonster {
@@ -78,7 +79,12 @@ describe('Biosha in the fights', () => {
 	});
 
 	it('has a drawing for each part', () => {
-		for (const [, drawing] of BIOSHA_PARTS) expect(bioshaDrawings[drawing].svg.length).toBeGreaterThan(50);
+		const calm: Record<string, { svg: string }> = bioshaDrawings;
+		const rage: Record<string, { svg: string }> = { ...bioshaDrawings, ...bioshaRageDrawings };
+		for (const [part, drawing] of BIOSHA_PARTS) {
+			expect(rage[drawing].svg.length).toBeGreaterThan(50);
+			if (!RAGE_PARTS.includes(part)) expect(calm[drawing].svg.length).toBeGreaterThan(50);
+		}
 	});
 
 	it('joins the monsters of the package and leaves the others as they are', () => {
@@ -86,9 +92,15 @@ describe('Biosha in the fights', () => {
 		const biosha = new FakeMonster();
 		biosha.init('biosha');
 		expect(biosha.original).toEqual([]);
-		expect(biosha.parts).toEqual(BIOSHA_PARTS.map(([name]) => name));
+		expect(biosha.parts).toEqual(BIOSHA_PARTS.map(([name]) => name).filter(name => !RAGE_PARTS.includes(name)));
 		expect(biosha.current).toBe('stand');
 		expect(biosha._monsterInfos!.width).toBeGreaterThan(5);
+
+		// In his final phase he unfolds the blades of his back.
+		const rage = new FakeMonster();
+		rage.init('biosha_rage');
+		expect(rage.original).toEqual([]);
+		expect(rage.parts).toEqual(BIOSHA_PARTS.map(([name]) => name));
 
 		const inFight = new FakeMonster();
 		inFight._castShadow = false;

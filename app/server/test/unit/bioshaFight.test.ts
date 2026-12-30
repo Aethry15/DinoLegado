@@ -5,9 +5,12 @@ import {
 	BIOSHA_MAX_HP,
 	BIOSHA_START_AT,
 	BIOSHA_TAUNTS,
+	BIOSHA_XP_MULTIPLIER,
+	bioshaFinalPhase,
 	bioshaLife,
 	bioshaNextAttack,
 	bioshaStatus,
+	bioshaWeak,
 	rollBioshaEgg
 } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -19,6 +22,7 @@ import { describe, expect, it } from 'vitest';
 
 import { readBioshaStart } from '../../src/Biosha/Service/bioshaEvent.service.js';
 import { bioshaEndCopy, bioshaHackCopy } from '../../src/Biosha/Service/bioshaNews.service.js';
+import { bioshaNow } from '../../src/Biosha/Service/bioshaPhase.js';
 import { addBioshaTaunts } from '../../src/Biosha/Service/bioshaTaunts.js';
 import { calculateFightVsMonsters } from '../../src/utils/fight/calculateFightVsMonsters.js';
 
@@ -130,6 +134,79 @@ describe('the binary volley and the boasts', () => {
 	it('still boasts once when nobody lets him play', () => {
 		const talked = addBioshaTaunts([{ action: 'prepare' } as FightStep], -1);
 		expect(talked.map(step => step.action)).toEqual(['prepare', 'fightText']);
+	});
+});
+
+describe('the final phase and the last two days', () => {
+	const endAt = new Date('2027-01-04T00:00:00Z');
+	const early = new Date('2026-12-31T12:00:00Z');
+	const late = new Date('2027-01-02T00:00:00Z');
+	const now = (hp: number, at = early) => bioshaNow({ hp, maxHp: 1_000_000, endAt }, at);
+	const attack = (boss: MonsterFiche, seed: string, team = [dinoz(1, 18), dinoz(2, 18), dinoz(3, 18)]) =>
+		calculateFightVsMonsters(
+			team,
+			{ id: 'player', cooker: false } as unknown as User,
+			PlaceEnum.FORCEBRUT,
+			[boss],
+			seed,
+			undefined,
+			{ canUseCapture: false, timeout: BIOSHA_FIGHT_TIMEOUT }
+		);
+	const blows = (boss: MonsterFiche) =>
+		Array.from({ length: 30 }, (_, seed) => attack(boss, `phase-${seed}`).steps)
+			.flat()
+			.flatMap(step => (step.action === 'skillActivate' && step.fid < 0 ? [step] : []));
+
+	it('starts at a tenth of the life he has in the event, whatever it is, and ends when he falls', () => {
+		const phase = (hp: number, maxHp: number) => bioshaFinalPhase({ hp, maxHp });
+		expect([phase(100_001, 1_000_000), phase(100_000, 1_000_000), phase(1, 1_000_000)]).toEqual([false, true, true]);
+		expect([phase(30_001, 300_000), phase(30_000, 300_000), phase(0, 300_000)]).toEqual([false, true, false]);
+	});
+
+	it('is the same Biosha until then', () => {
+		const { boss, xpMultiplier } = now(100_001);
+		expect(boss).toEqual({ ...bossList[Boss.BIOSHA], hp: 100_001, maxHp: 1_000_000 });
+		expect(xpMultiplier).toBe(BIOSHA_XP_MULTIPLIER);
+	});
+
+	it('brings another look, two attacks more and 20 % more gold and XP', () => {
+		const { boss, xpMultiplier } = now(100_000);
+		expect(boss.display).toBe('biosha_rage');
+		expect(boss.skills).toEqual([Skill.M_BIOSHA_BINARY, Skill.M_BIOSHA_REBOOT, Skill.M_BIOSHA_VIRUS]);
+		expect(boss.gold! / bossList[Boss.BIOSHA].gold!).toBeCloseTo(1.2);
+		expect(xpMultiplier / BIOSHA_XP_MULTIPLIER).toBeCloseTo(1.2);
+		expect(boss.damageTaken).toBeUndefined();
+	});
+
+	it('uses the three attacks, and the new ones hit everybody harder', () => {
+		const used = blows(now(100_000).boss);
+		const mean = (skill: Skill) => {
+			const damages = used.filter(step => step.skill === skill).flatMap(step => step.targets.map(t => t.damages ?? 0));
+			expect(damages.length, String(skill)).toBeGreaterThan(20);
+			return damages.reduce((sum, damage) => sum + damage, 0) / damages.length;
+		};
+		const binary = mean(Skill.M_BIOSHA_BINARY);
+		expect(mean(Skill.M_BIOSHA_REBOOT)).toBeGreaterThan(binary);
+		expect(mean(Skill.M_BIOSHA_VIRUS)).toBeGreaterThan(binary);
+		expect(used.some(step => step.skill === Skill.M_BIOSHA_VIRUS && step.targets.length === 3)).toBe(true);
+		expect(new Set(blows(now(500_000).boss).map(step => step.skill))).toEqual(new Set([Skill.M_BIOSHA_BINARY]));
+	});
+
+	it('takes exactly twice the damage in the last 48 hours, and it is what the fight shows', () => {
+		expect(
+			[new Date(late.getTime() - 1), late, new Date(endAt.getTime() - 1), endAt].map(at => bioshaWeak(endAt, at))
+		).toEqual([false, true, true, false]);
+		const [before, after] = [early, late].map(at => attack(now(500_000, at).boss, 'twice'));
+		const lost = 500_000 - before.bioshaHpLeft!;
+		expect(lost).toBeGreaterThan(0);
+		expect(500_000 - after.bioshaHpLeft!).toBe(2 * lost);
+		const shown = after.steps.flatMap(step => {
+			if (step.action === 'hit' && step.target.id < 0) return [step.damage ?? 0];
+			if (step.action === 'looseHp' && step.fid < 0) return [step.hp];
+			if (step.action === 'skillActivate' && step.fid > 0) return step.targets.map(target => target.damages ?? 0);
+			return [];
+		});
+		expect(shown.reduce((sum, damage) => sum + damage, 0)).toBe(2 * lost);
 	});
 });
 

@@ -369,6 +369,8 @@ export enum Skill {
 	M_TOWER_GUARDIAN = 99950,
 	M_MOUKTIZ_SUMMON = 99951, // noted as "mosqui" in MT's code, second event of Mouktiz: summons a Minimouk (minim2)
 	M_BIOSHA_BINARY = 99952, // not in MT's code: Biosha, the boss of Bioshas Atack
+	M_BIOSHA_REBOOT = 99953, // only in his final phase
+	M_BIOSHA_VIRUS = 99954, // only in his final phase
 	// SPECIAL SKILLS
 	CATCH = 999999
 }
@@ -5295,6 +5297,35 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		probability: 100,
 		visualEffect: SkillVisualEffect.PROJECTILE,
 		fx: 'binary'
+	},
+	[Skill.M_BIOSHA_REBOOT]: {
+		id: Skill.M_BIOSHA_REBOOT,
+		name: 'BioshaReboot',
+		type: SkillType.A,
+		energy: Energy.E20,
+		element: [ElementType.VOID],
+		activatable: false,
+		unlockedFrom: [],
+		isBaseSkill: false,
+		isSphereSkill: false,
+		priority: 2,
+		probability: 40,
+		visualEffect: SkillVisualEffect.JUMPATTACK
+	},
+	[Skill.M_BIOSHA_VIRUS]: {
+		id: Skill.M_BIOSHA_VIRUS,
+		name: 'BioshaVirus',
+		type: SkillType.A,
+		energy: Energy.E20,
+		element: [ElementType.VOID],
+		activatable: false,
+		unlockedFrom: [],
+		isBaseSkill: false,
+		isSphereSkill: false,
+		priority: 2,
+		probability: 40,
+		visualEffect: SkillVisualEffect.PROJECTILE,
+		fx: 'virus'
 	},
 	[Skill.M_MOUKTIZ_SUMMON]: {
 		// MT: _mosqui -> second f.addEvent(5, 30, ...) calling m.addMonster(minim2) with the default 20 energy cost

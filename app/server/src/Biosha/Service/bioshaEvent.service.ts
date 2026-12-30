@@ -4,6 +4,7 @@ import {
 	BIOSHA_RANKING_SIZE,
 	type BioshaAttackCost,
 	type BioshaClock,
+	bioshaFinalPhase,
 	bioshaLife,
 	bioshaNextAttack,
 	type BioshaRankingEntry,
@@ -56,7 +57,8 @@ export async function isBioshaActive(now = new Date()): Promise<boolean> {
 /** For the banner every page has: light, because every player asks for it once a minute. */
 export async function getBioshaClock(now = new Date()): Promise<BioshaClock> {
 	const event = await currentBioshaEvent(prisma, now);
-	return { endAt: event && bioshaStatus(event, now) === 'active' ? event.endAt.toISOString() : null };
+	if (!event || bioshaStatus(event, now) !== 'active') return { endAt: null, finalPhase: false };
+	return { endAt: event.endAt.toISOString(), finalPhase: bioshaFinalPhase(event) };
 }
 
 /** Most damage first. With the same damage, whoever reached it first goes ahead. */
@@ -120,6 +122,7 @@ export async function getBiosha(
 			id: event.id,
 			status,
 			life: bioshaLife(event),
+			finalPhase: bioshaFinalPhase(event),
 			startAt: event.startAt.toISOString(),
 			endAt: event.endAt.toISOString(),
 			defeatedAt: event.defeatedAt?.toISOString() ?? null,
