@@ -128,6 +128,7 @@
 		"replayPlay": "Play",
 		"replayPause": "Pause",
 		"refreshBoard": "Refresh the board",
+		"pickDinoz": "Press a Dinoz on the board to see its details.",
 		"spectators": "Watching the battle now: {count}",
 		"replayBar": "Battle replay",
 		"replayBarHelp": "Click the bar to jump to that moment; its end brings you back to the current board.",
