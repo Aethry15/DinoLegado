@@ -1348,6 +1348,7 @@
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
 		"quota": "Especiales disponibles en tu cuenta: {remaining} de {limit}.",
+		"yearly": "Cada 1 de enero recuperas hasta {count}.",
 		"renacerWarning": "¿Quieres usar la reencarnación especial por {price} monedas de oro? Solo se puede usar una vez por Dino.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
 	},

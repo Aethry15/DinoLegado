@@ -1348,6 +1348,7 @@
 			"list2": "Alle seine Ebenen werden wieder randomisiert werden."
 		},
 		"quota": "Spezielle Reinkarnationen für dein Konto übrig: {remaining} von {limit}.",
+		"yearly": "Jeden 1. Januar erhältst du bis zu {count} zurück.",
 		"renacerWarning": "Spezielle Reinkarnation für {price} Gold nutzen? Nur einmal pro Dinoz möglich.",
 		"finalWarning": "Bist du sicher, dass du diesen Dinoz reinkarnieren willst? Warnung: Ein Dinoz kann nur einmal reinkarniert werden!"
 	},

@@ -30,7 +30,10 @@
 							"
 						/>
 					</div>
-					<p role="status">{{ $t('reincarnate.quota', { remaining: specialRemaining, limit: specialLimit }) }}</p>
+					<p role="status">
+						{{ $t('reincarnate.quota', { remaining: specialRemaining, limit: specialLimit }) }}
+						{{ $t('reincarnate.yearly', { count: yearlyRefund }) }}
+					</p>
 					<a class="button" @click="reincarnate(true)">{{ $t(`reincarnate.choice1.action`) }}</a>
 					<p>
 						{{ $t(`reincarnate.choice1.explanation`) }}
@@ -45,7 +48,10 @@
 					<div class="title">
 						<p v-html="formatContent($t(`reincarnate.choice2.name`))" />
 					</div>
-					<p v-if="specialEligible && !specialRemaining" role="status">{{ $t('toast.specialReincarnationLimit') }}</p>
+					<p v-if="specialEligible && !specialRemaining" role="status">
+						{{ $t('toast.specialReincarnationLimit') }}
+						{{ $t('reincarnate.yearly', { count: yearlyRefund }) }}
+					</p>
 					<a class="button" @click="reincarnate(false)">{{ $t(`reincarnate.choice2.action`) }}</a>
 					<p>
 						{{ $t(`reincarnate.choice2.explanation`) }}
@@ -71,7 +77,8 @@ import {
 	canReincarnate,
 	getSpecialReincarnationPrice,
 	remainingSpecialReincarnations,
-	SPECIAL_REINCARNATION_LIMIT
+	SPECIAL_REINCARNATION_LIMIT,
+	SPECIAL_REINCARNATION_YEARLY_REFUND
 } from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { userStore } from '../../store/userStore.js';
@@ -88,7 +95,12 @@ export default defineComponent({
 	},
 	setup() {
 		const uStore = userStore();
-		return { uStore, getImgURL, specialLimit: SPECIAL_REINCARNATION_LIMIT };
+		return {
+			uStore,
+			getImgURL,
+			specialLimit: SPECIAL_REINCARNATION_LIMIT,
+			yearlyRefund: SPECIAL_REINCARNATION_YEARLY_REFUND
+		};
 	},
 	computed: {
 		isCursed(): boolean {
