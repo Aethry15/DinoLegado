@@ -481,6 +481,13 @@ h4 {
 		&.champion {
 			justify-content: center;
 			padding: 0 6px;
+			// Its own height only, so it stands level with the final; there is room for a long name to wrap.
+			.clan {
+				flex: none;
+				text-align: center;
+				white-space: normal;
+				overflow-wrap: anywhere;
+			}
 		}
 	}
 	// Each clan of a tie in its half, the score in a small white box at its right.
