@@ -33,6 +33,8 @@
 		"sacrificeIn": "Wieder verkaufbar in {time}",
 		"sacrificeWait": "Du hast diesen Dinoz vor weniger als 48 Stunden zurückgeholt. Du kannst ihn noch nicht wieder verkaufen.",
 		"cannotSacrifice": "Nimm den Dinoz vor dem Verkauf aus Gruppen und Aktivitäten und lege seine Gegenstände ab.",
+		"preview": "Bring einen aktiven Dino zum Friedhof der Dämmerung, um einen Dino zu beschwören.",
+		"enterWith": "Mit {name} eintreten",
 		"unknownPrice": "Für diese Stufe ist noch kein Preis verfügbar.",
 		"ticketCapacity": "Dieser Verkauf würde das Limit von 12.000 Dämonentickets überschreiten.",
 		"tradeChanged": "Dieses Angebot hat sich geändert. Lade die Daten neu und versuche es erneut.",

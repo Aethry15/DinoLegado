@@ -219,10 +219,7 @@ async function availableProfiles(tx: Prisma.TransactionClient, userId: string) {
 	});
 	return tx.demonShopProfile.findMany({
 		where: {
-			OR: [
-				{ enabled: true, raceId: { notIn: beliusRaces } },
-				{ raceId: { in: trophy ? beliusRaces : [] } }
-			]
+			OR: [{ enabled: true, raceId: { notIn: beliusRaces } }, { raceId: { in: trophy ? beliusRaces : [] } }]
 		},
 		orderBy: { raceId: 'asc' }
 	});
@@ -234,9 +231,10 @@ async function refreshAfterTrade(tx: Prisma.TransactionClient, userId: string, d
 	await rotateOffers(tx, userId, day, profiles, offers);
 }
 
-export async function getDemonShop(userId: string, dinozId: number): Promise<DemonShopInventory> {
+export async function getDemonShop(userId: string, dinozId?: number): Promise<DemonShopInventory> {
 	return withUserGameplayTransaction(userId, async tx => {
-		await assertAccess(tx, userId, dinozId);
+		if (dinozId === undefined) await assertScroll(tx, userId);
+		else await assertAccess(tx, userId, dinozId);
 		const profiles = await availableProfiles(tx, userId);
 		const profilesByRaceId = new Map(profiles.map(profile => [profile.raceId, profile]));
 		if (profiles.length === 0) throw new ExpectedError('demonShop.unavailable', { statusCode: 403 });
@@ -247,24 +245,27 @@ export async function getDemonShop(userId: string, dinozId: number): Promise<Dem
 			await rotateOffers(tx, userId, date, profiles, offers);
 			offers = await currentOffers(tx, userId, date);
 		}
-		const target = await tx.dinoz.findFirstOrThrow({
-			where: { id: dinozId, userId },
-			select: tradeDinozSelect
-		});
-		const lastTrade = await findLastTrade(tx, dinozId);
-		const price = demonSacrificePrices[target.level];
-		const sacrificeAt = nextDemonSacrificeDate(lastTrade)?.toISOString();
+		let sacrifice: DemonShopTrade | null = null;
+		if (dinozId !== undefined) {
+			const target = await tx.dinoz.findFirstOrThrow({
+				where: { id: dinozId, userId },
+				select: tradeDinozSelect
+			});
+			const lastTrade = await findLastTrade(tx, dinozId);
+			const price = demonSacrificePrices[target.level];
+			const sacrificeAt = nextDemonSacrificeDate(lastTrade)?.toISOString();
+			if (price !== undefined) {
+				sacrifice = {
+					...formatTradeDinoz(target, price, lastTrade?.version ?? 0),
+					...(sacrificeAt && { sacrificeAt })
+				};
+			}
+		}
 		return {
 			day: label,
 			tickets: await countTickets(tx, userId),
 			sacrificed: await listSacrificed(tx, userId),
-			sacrifice:
-				price === undefined
-					? null
-					: {
-							...formatTradeDinoz(target, price, lastTrade?.version ?? 0),
-							...(sacrificeAt && { sacrificeAt })
-						},
+			sacrifice,
 			offers: offers.flatMap(({ id, raceId, display, price }) => {
 				const definition = profilesByRaceId.get(raceId);
 				if (!definition) return [];

@@ -33,6 +33,8 @@
 		"sacrificeIn": "Tu pourras le revendre dans {time}",
 		"sacrificeWait": "Tu as récupéré ce Dinoz il y a moins de 48 heures. Tu ne peux pas encore le revendre.",
 		"cannotSacrifice": "Retire le Dinoz de ses groupes et activités, puis déséquipe ses objets avant de le vendre.",
+		"preview": "Pour invoquer un Dino, amène un Dino actif au Cimetière du Crépuscule.",
+		"enterWith": "Entrer avec {name}",
 		"unknownPrice": "Aucun prix n’est disponible pour ce niveau.",
 		"ticketCapacity": "Cette vente dépasserait le plafond de 12 000 Tickets Démon.",
 		"tradeChanged": "Cet échange a changé. Actualise les données et réessaie.",

@@ -33,6 +33,8 @@
 		"sacrificeIn": "Podrás volver a venderlo en {time}",
 		"sacrificeWait": "Recuperaste a este Dino hace menos de 48 horas. Todavía no puedes volver a venderlo.",
 		"cannotSacrifice": "Libera al Dino de grupos, equipo y actividades antes de venderlo.",
+		"preview": "Para invocar un Dino, lleva un Dino activo al Cementerio del Crepúsculo.",
+		"enterWith": "Entrar con {name}",
 		"unknownPrice": "Todavía no hay un precio para este nivel.",
 		"ticketCapacity": "La venta superaría el límite de 12.000 Bonos Demonio.",
 		"tradeChanged": "La oferta de intercambio cambió. Actualiza los datos e inténtalo de nuevo.",

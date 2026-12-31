@@ -7,8 +7,8 @@ import type { ItemShopFiche, ShopDTO, ShopFeedBack } from '@dinorpg/core/models/
 import { api } from '../utils/http';
 
 export const ShopService = {
-	getDemonShop(dinozId: number): Promise<DemonShopInventory> {
-		return api.get<DemonShopInventory>('/shop/demon/' + dinozId);
+	getDemonShop(dinozId?: number): Promise<DemonShopInventory> {
+		return api.get<DemonShopInventory>('/shop/demon/' + (dinozId ?? 'offers'));
 	},
 	getSacrificedDinoz(): Promise<DemonShopRecovery> {
 		return api.get<DemonShopRecovery>('/shop/demon/sacrificed');
