@@ -2792,7 +2792,7 @@
 			"26": "Dieser alte Stein wurde von Ihrem Dinoz beim Graben gefunden. Wozu ist es da?",
 			"27": "Eine alte Reliquie der Ashpouk-Zivilisation. Laut dem Professor ist es ein kostbares Totem.",
 			"30": "Dieser Dinoz hat den Ehrwürdigen besiegt.",
-			"32": "Diese Mitgliedskarte ermöglicht dem Dinoz den Zugang zum Lavapit Training Center!",
+			"32": "Diese Mitgliedskarte ermöglicht dem Dinoz den Zugang zum Trainingszentrum der Lavagrube!",
 			"34": "Dieses gründliche Buch ermöglicht es Ihrem Dinoz, seine Fähigkeiten \"Angriff\" und \"Ereignis\" zu deaktivieren, wenn es ihm gefällt (in der Registerkarte Details). Es ist ein wichtiger Leitfaden für die guten Strategen von Dinoland, die sich an die Kampfbedingungen jedes Standorts anpassen möchten!",
 			"35": "Diese Bronzemedaille belohnt die Dinoz dafür, dass sie die 10. Etage des BrutForce-Turniers erreicht haben.",
 			"36": "Diese Silbermedaille belohnt die Dinoz dafür, dass sie die 20. Etage des BrutForce-Turniers erreicht hat.",
@@ -3425,9 +3425,9 @@
 			"bslt": "Die Basalt Slopes befinden sich an den Seiten des Big All-Hot. Dies sind große Weiten aus verworrenen vulkanischen Gesteinen. Dort nimmt ein Weg Gestalt an, der sich bis zum Gipfel hinaufschlängelt. Hinterhalte sind hier einfach und häufig, also seien Sie vorsichtig, sich gut zu verteidigen, wenn Sie diesen Weg gehen.",
 			"forges": "Die Schmieden arbeiten in der Nähe der Spitze des Big All-Hot mit Magma aus dem Vulkan, um ihre Waren zu schaffen. Das Magma fließt langsam an der Seite der Hauptstraßen entlang und versorgt die Schmiede, die Tag und Nacht Metallwaren herstellen, die besten in Dinoland.",
 			"rashpk": "Ashpouk ist eine alte Zivilisation, die sich auf der Spitze des Big All-Hot befindet. Leider hat ein Vulkanausbruch ihre Stadt zerstört, und nur verlassene Ruinen bleiben. Die Einheimischen sind sehr abergläubisch und nähern sich nie den Ruinen und fürchten die Flüche, die dort angeblich existieren.",
-			"fosslv": "Das Lavapit befindet sich auf dem Big All-Hot. Die Aussicht vom Lavapit ist großartig, wie Sie das ganze Dinoville sehen. die Atlanteiden, der Große Wald von Grumhel und sogar die weißen Gipfel von Caushemesh, wenn das Wetter besonders angenehm ist. In der Mitte des Plateaus steht ein Schamanen-Tempel, der jedes Mal wieder aufgebaut werden muss, wenn ein Erdbeben auftritt, das, da es sich auf der Spitze eines Vulkans befindet, regelmäßig auftritt.",
+			"fosslv": "Die Lavagrube befindet sich auf dem Big All-Hot. Die Aussicht von der Lavagrube ist großartig, wie Sie das ganze Dinoville sehen. die Atlanteiden, der Große Wald von Grumhel und sogar die weißen Gipfel von Caushemesh, wenn das Wetter besonders angenehm ist. In der Mitte des Plateaus steht ein Schamanen-Tempel, der jedes Mal wieder aufgebaut werden muss, wenn ein Erdbeben auftritt, das, da es sich auf der Spitze eines Vulkans befindet, regelmäßig auftritt.",
 			"vener": "Die Höhle des Ehrwürdigen ist der gefährlichste Ort im Big All-Hot. In einer versteckten Höhle lebt ein sehr alter Flammenwerferdrache, der nicht nur schlecht gelaunt ist, sondern auch nicht gestört wird. Interessanterweise sagen die Leute, dass er kleine Korgons mag ... gut gegrillt, gewürzt mit einem Hauch von Salz.",
-			"tunel": "In der Nähe des Lavapit steht ein sehr alter Baum. Seine Rinde ist so dicht, dass selbst Lavaströme sie nicht beschädigt haben, die ihm geholfen hat, viele Vulkanausbrüche zu überleben. Kürzlich, Ein Lavastrom hat den Eingang eines Tunnels am Boden des Baumes gelöscht. Dieser Tunnel scheint sich tief in das Big All-Hot einzugraben. Um es zu erkunden, benötigen Sie eine Laterne, die Sie führt.",
+			"tunel": "In der Nähe der Lavagrube steht ein sehr alter Baum. Seine Rinde ist so dicht, dass selbst Lavaströme sie nicht beschädigt haben, die ihm geholfen hat, viele Vulkanausbrüche zu überleben. Kürzlich, Ein Lavastrom hat den Eingang eines Tunnels am Boden des Baumes gelöscht. Dieser Tunnel scheint sich tief in das Big All-Hot einzugraben. Um es zu erkunden, benötigen Sie eine Laterne, die Sie führt.",
 			"gorges": "Die Deep Gorges sind eine schmale Felspassage an der Seite des Big All-Hot. Nach einer Reihe von überfluteten Tälern öffnen sich die Schluchten zu einem riesigen Wald. Sie können den Jumin River sehen, der nach Süden fließt. Ohne Zweifel können Sie jetzt auf den nördlichen Teil des Grumhel-Waldes zugreifen!",
 			"tourbt": "Ein ginormer Turm steht hoch auf der Großen Hitze. Es durchdringt die Wolken und verbirgt den Gipfel vor Ihrer Sicht. Die Reise nach oben wird lang sein, aber die Aussicht ist den Umweg wert.",
 			"senter": "Der Weg, der die Blacksylva-Tür kreuzt, führt direkt in eine immense Steppe aus brennendem Sand, die sich so weit erstreckt, wie das Auge reicht... Einige elektrische Bögen brüllen bedrohlich am Himmel. Der Sand ist das Ergebnis der Lodestone-Reibung, das Gestein, das in dieser Region in großer Menge zu finden ist...",
@@ -4096,7 +4096,7 @@
 			"reincarnation": "Dein Dinoz kann ein neues Leben beginnen! Er kehrt auf Level 1 zurück, mit mehr Punkten in seinen Elementen.",
 			"change_leader": "Ihr Dinoz kann der neue Anführer der Gruppe werden.",
 			"fb_tournament": "Zugang zum BrutForce-Turnier.",
-			"CEF": "Sehr geehrter Kunde, willkommen im Lavapit Training Center!",
+			"CEF": "Sehr geehrter Kunde, willkommen im Trainingszentrum der Lavagrube!",
 			"stop_concen": "Ihr Dinoz kann versuchen, jederzeit aufzuhören, sich zu konzentrieren.",
 			"enter_portal": "Das Portal zur Dunklen Welt ist offen. Ihr Dinoz kann es jetzt betreten.",
 			"tower_attack": "Die Verschlingerin wird bereits von einem anderen Spieler kontrolliert. Kämpfe um die Kontrolle und ihre wertvollen Samen.",
@@ -4506,7 +4506,7 @@
 		}
 	},
 	"trainingCenter": {
-		"title": "Lavapit Ausbildungszentrum",
+		"title": "Trainingszentrum der Lavagrube",
 		"subtitle": "Sehr geehrter Kunde, Willkommen im L.T.C. Unser Zentrum ist vom I.D.R.L (Institut für Dinoz Forschung & Lernen) autorisiert und ermöglicht es Ihnen, die Muskelkraft und Leistung Ihres Dinoz mit Hilfe unseres Combat-on-Measure-Programms zu entwickeln.",
 		"description": "Das Ziel des Spiels ist einfach: Sie zahlen, um ein oder mehrere Monster zu bekämpfen. Sie werden Erfahrung sammeln, aber kein Gold aus dieser Schlacht. Sie können zwischen drei Schwierigkeiten wählen.",
 		"warning": "Vergessen Sie nicht, sich um Ihre Dinoz zu kümmern, bevor Sie ein Programm auswählen! Die C.E.F ist keine tägliche Aktion, aber jede Sitzung ist es wert.",
@@ -4530,7 +4530,7 @@
 			"invalidProgram": "Dieses Programm existiert nicht.",
 			"dinozMustBeNamed": "Ihr Dinoz muss einen Namen haben, bevor Sie miteinander interagieren können.",
 			"unavailable": "Diese Dinoz kann jetzt nicht trainieren.",
-			"wrongPlace": "Ihr Dinoz muss sich in WashGap befinden, um Zugang zum Schulungszentrum zu erhalten.",
+			"wrongPlace": "Ihr Dinoz muss sich in der Lavagrube befinden, um Zugang zum Schulungszentrum zu erhalten.",
 			"levelTooHigh": "Das Schulungszentrum ist für Dinoz Personen reserviert, die noch nicht Level 30 erreicht haben.",
 			"needMemberCard": "Ihre Dinoz müssen eine Mitgliedschaftskarte haben, um auf das Schulungszentrum zugreifen zu können.",
 			"notEnoughGold": "Sie haben nicht genug Gold, um dieses Programm zu wählen."
@@ -5801,7 +5801,7 @@
 		"shamanMou": {
 			"name": "Schamane Mou",
 			"dialog": {
-				"begin": "Hey, junger Meister! Willkommen in der Lavapit... Hauptstadt des Big All-Hot... Zögern Sie nicht, unsere prächtigen Basaltskulpturen zu bewundern. Auch hier gibt es Magmabäder. Entspannen Sie sich, entspannen Sie sich. Wenn Sie hungrig sind, warum probieren Sie nicht unsere lokale Spezialität: Goblin Merguez... Es wird dir einen kleinen Schub geben, probiere es aus... Sie werden sehen.",
+				"begin": "Hey, junger Meister! Willkommen in der Lavagrube... Hauptstadt des Big All-Hot... Zögern Sie nicht, unsere prächtigen Basaltskulpturen zu bewundern. Auch hier gibt es Magmabäder. Entspannen Sie sich, entspannen Sie sich. Wenn Sie hungrig sind, warum probieren Sie nicht unsere lokale Spezialität: Goblin Merguez... Es wird dir einen kleinen Schub geben, probiere es aus... Sie werden sehen.",
 				"charm": "Oh ja, das stimmt. Nimm das, es ist ein Feuerzauber ... es wird deinen Dinoz in den kommenden Schlachten helfen.",
 				"boost": "Bleib hier, ich werde deine Dinoz mit Schamanenmagie verzaubern ... Oyeee, oyeee! ZZZZzzzzzz... ... Es ist fertig, du kannst gehen, dein Dinoz ist jetzt stärker.",
 				"nothing": "Hey, versuche nicht, mich zu betrügen, dein Dinoz hat bereits einen Charme ... Kommen Sie später zurück.",
@@ -5944,7 +5944,7 @@
 				"talk": "Einige..........Brot......bitte!",
 				"no": "Du hörst nicht auf, sondern gehst weiter, es ist gefährlich, mit Fremden zu reden!",
 				"give": ".....yum.....yum...DANKE!!! Ich fühle mich schon viel besser, du bist mein Retter!",
-				"derien": "Warten Sie!!! Ich möchte dich belohnen! Sehen Sie, Ich war nicht immer so. Ich habe an einem speziellen Training in den Lavapit Caves teilgenommen. Es ist sehr hart und sehr teuer, aber es macht dich sehr stark. HIER! Nehmen Sie diese Mitgliedschaftskarte für Ihre Dinoz, ich brauche sie nicht mehr ..."
+				"derien": "Warten Sie!!! Ich möchte dich belohnen! Sehen Sie, Ich war nicht immer so. Ich habe an einem speziellen Training in den Höhlen der Lavagrube teilgenommen. Es ist sehr hart und sehr teuer, aber es macht dich sehr stark. HIER! Nehmen Sie diese Mitgliedschaftskarte für Ihre Dinoz, ich brauche sie nicht mehr ..."
 			},
 			"choice": {
 				"talk": "Sprechen Sie mit dem fremden Mann",
@@ -7239,7 +7239,7 @@
 					"cache": "Zzzzzzz.....zzzzzzz schnarch, grumpf.....zzzzzzz....Grrrrrrr.....WUFF.......",
 					"dodo": "Zzzzzzzzz.....snork....................Schnief.....",
 					"snif": "Zzzzz...... mein süßes Nimbao.... Du fehlst mir so....ZZZZZZzzzzzzz.....Snork.....Zzzzzz....",
-					"nimbao": "ZZZZZ....zzzzzz... Ich liebe deine Höhen... So wie die von Lavaloch. Nirgendwo sonst hat man einen so eindrucksvollen Ausblick...",
+					"nimbao": "ZZZZZ....zzzzzz... Ich liebe deine Höhen... So wie die von der Lavagrube. Nirgendwo sonst hat man einen so eindrucksvollen Ausblick...",
 					"reveil3": "Z....z....zzzzzzz. Großvater... Warum bist du fortgegangen? Seit Grizorg deinen Platz einnahm, hat sich mein Leben komplett auf den Kopf gestellt... Ich muss mich hier verstecken. Dieses Exil ist schon viel zu lange mein Heim. Eines Tages muss sich das ändern... Aber erstmal ein Nickerchen....ZzzzzzzzZZZZzzzz....",
 					"grizorg": "Vorsichtig schleichst du dich vom Ehrwürdigen weg. Irgendwer weiß sicher, was es mit seinen Worten auf sich hat...",
 					"reveil": "Zzzzz....Snork....Knack....Hmmmm? WER WAGT ES, MEINEN SCHLAF ZU STÖREN?",
@@ -7732,7 +7732,7 @@
 					"yes": "Hör zu. Ich hänge hier nicht die ganze Zeit rum. Aber ich lass dich mal kurz schauen... Da, sieh nur die Qualität!\n\nTu nicht so, als wärst du nicht beeindruckt! Und das alles verkauf ich dir für nur 5000 Goldstücke!",
 					"fo": "Wofür hältst du mich denn? Einen Betrüger? Los, geh mir aus den Augen!",
 					"achat": "Vielen Dank, du wirst es nicht bereuen... mwa ha ha ha...",
-					"pardon": "Der Mann ist schon wieder weg. Wie vom Erdboben verschluckt, als wäre er nie hier gewesen. Misstrauisch wirfst du einen weiteren Blick auf deine Neuerwerbung. Auf der Rückseite des Zahns steht \"made in Lavaloch\" geschrieben. Ein originaler, falscher Zahn - du bist auf eine Fälschung hereingefallen!"
+					"pardon": "Der Mann ist schon wieder weg. Wie vom Erdboben verschluckt, als wäre er nie hier gewesen. Misstrauisch wirfst du einen weiteren Blick auf deine Neuerwerbung. Auf der Rückseite des Zahns steht \"made in der Lavagrube\" geschrieben. Ein originaler, falscher Zahn - du bist auf eine Fälschung hereingefallen!"
 				},
 				"choice": {
 					"ecoute": "Langsam näherkommen.",
@@ -7850,7 +7850,7 @@
 				"choice": {
 					"don": "HAAAAAAAAA!",
 					"haa": "HAAAAAAA!",
-					"affaire": "Warst du schon mal in Lavaloch?",
+					"affaire": "Warst du schon mal in der Lavagrube?",
 					"haha": "Haha, natürlich nicht!",
 					"yes": "Haha, aber natürlich!",
 					"ouch": "!!!... Tatsächlich? Wärst du vielleicht so freundlich, einen Blick auf mein Buch zu werfen?",
@@ -7878,7 +7878,7 @@
 			"n2_fuegoFavors": {
 				"dialog": {
 					"begin": "Ich weiß aus sicherer Quelle, dass man nicht einfach so über diese Zutaten stolpert. Ich bin also geneigt, dir zu glauben...\n\nAnderseits hast du sie vielleicht auch nur auf dem Markt gefunden... Heutezutage kann man niemanden mehr trauen.\n\nDarum möchte ich, dass du vorher noch einige Dinge für mich erledigst, ehe ich dieses Buch öffne.",
-					"serv": "Sagen wir mal so, ich brauche noch eine helfende Hand. Oder besser gesagt, einen 'helfenden Spaten'...\n\nBringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von Lavaloch und Eis aus den Tiefen Schluchten...",
+					"serv": "Sagen wir mal so, ich brauche noch eine helfende Hand. Oder besser gesagt, einen 'helfenden Spaten'...\n\nBringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von der Lavagrube und Eis aus den Tiefen Schluchten...",
 					"pelle": "Immer zu wissen, wie man das Beste aus den sich bietenden Gelegenheiten macht.\n\nDas ist das Geheimnis meines Erfolges...",
 					"why": "Was glaubst du? Um damit weitere Fälschungen herzustellen natürlich. Außerdem ziehe ich es vor, solche niederen Aufgaben Anderen zu überlassen...",
 					"parti": "Don Fuego hört dir schon gar nicht mehr zu. Er wartet auf die bestellten Gegenstände..."
@@ -7892,7 +7892,7 @@
 			},
 			"n2_fuegoSand": {
 				"dialog": {
-					"begin": "Bringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von Lavaloch und Eis aus den Tiefen Schluchten...\n\nDu musst sie in genau der Reihenfolge suchen und sie mir alle auf einmal bringen. Ansonsten wird meine Fälschung nicht perfekt werden. In der Zwischenzeit werde ich dein Buch öffnen...",
+					"begin": "Bringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von der Lavagrube und Eis aus den Tiefen Schluchten...\n\nDu musst sie in genau der Reihenfolge suchen und sie mir alle auf einmal bringen. Ansonsten wird meine Fälschung nicht perfekt werden. In der Zwischenzeit werde ich dein Buch öffnen...",
 					"serv": "Don Fuego hört dir schon gar nicht mehr zu. Er wartet auf die bestellten Gegenstände..."
 				},
 				"choice": {
@@ -7910,7 +7910,7 @@
 			},
 			"n2_fuegoSalt": {
 				"dialog": {
-					"begin": "Bringe mir Lavasalz von Lavaloch.",
+					"begin": "Bringe mir Lavasalz von der Lavagrube.",
 					"serv": "Don Fuego hört dir schon gar nicht mehr zu. Er wartet auf die bestellten Gegenstände..."
 				},
 				"choice": {
@@ -8252,7 +8252,7 @@
 				"dialog": {
 					"mandra": "Irgendwas muss seit unserem letzten Treffen passiert sein. Du siehst noch entschlossener aus als sonst!\n\nIch habe etwas von meinem Meister gehört. Er hat mir von deiner Flucht aus dem Gefängnis und deinem Treffen mit Pistazie erzählt.\n\nEr hat mir noch erzählt, dass er zur Insel zurückkehren wolle, um mit einigen weisen Dorogons zu sprechen.\n\nDu findest ihn auf der anderen Seite von Nimbao, im großen Observatorium...\n\nWenn du bereit bist, solltest du ihn dort besuchen!",
 					"tour": "Mir ist zu Ohren gekommen, dass du kürzlich dein Transportmittel verloren hast.\n\nDie Insel befindet sich im Moment direkt über der großen Dauerhitze. Und sie bewegt sich nicht mehr. Wenn du einen Weg findest, so weit hinauf in die Wolken wie möglich zu klettern, dann wirst du nach Nimbao gelangen können.",
-					"oui": "Ja, ein Turm. Gute Idee, das wäre eine Möglichkeit. Du musst einen Turm am Lavaloch bauen!\n\nEin Turm, so hoch, dass er dich direkt hinauf nach Nimbau führt!\n\nIch wusste, dass du ganz allein eine Lösung finden würdest!",
+					"oui": "Ja, ein Turm. Gute Idee, das wäre eine Möglichkeit. Du musst einen Turm an der Lavagrube bauen!\n\nEin Turm, so hoch, dass er dich direkt hinauf nach Nimbau führt!\n\nIch wusste, dass du ganz allein eine Lösung finden würdest!",
 					"impo": "Frag doch deine Klan-Mitglieder. Ich bin sicher, dass ihr mit vereinten Kräften einen Turm bauen könnt, der bis in die Wolken reicht!\n\nToll Patsch ist ein hervorrangender Architekt! Geh zu ihm. Ich bin sicher, dass er mit Freude euren Turmbau leiten würde!\n\nViel Glück, Dinozmeister!",
 					"go": "Du musst Toll Patsch überzeugen, der Architekt deines Turms nach Nimbao zu werden!"
 				},
@@ -9827,7 +9827,7 @@
 					"lichen": "Blockiert?",
 					"why": "Wie konnte es so schnell wachsen?",
 					"how": "Sicherlich kann ich etwas tun!",
-					"oue": "Ins Lavapit!"
+					"oue": "In die Lavagrube!"
 				}
 			},
 			"shaman": {
@@ -10038,7 +10038,7 @@
 				"dialog": {
 					"begin": "Was ein toller Fisch, er hat sein Verfallsdatum noch nicht einmal erreicht!",
 					"poiss": "Salzheimon? Hm, das ist ein sehr seltener Fisch...................... Aber es scheint dein Glückstag zu sein. Ich habe zur Zeit einige im Sortiment. Ursprünglich sind sie von den Mutierenden Sturzfluten. Offenbar leben sie im Dunkeln und zeigen sich nur zum essen! Hier, nimm diesen Fisch, aber mach ihn vor dem Essen warm, sonst bekommst du Magenprobleme!",
-					"end": "Du begibst dich wieder auf den Weg. Denk daran was Jove Boze gesagt hat: Du musst den Fisch vor dem Essen erhitzen!\n\nNächster Schritt: Grabe mit einer Schaufel in Fosselave nach Lavasalz und bring den Fisch dann zu Al Zaimeur im Marais Collant."
+					"end": "Du begibst dich wieder auf den Weg. Denk daran was Jove Boze gesagt hat: Du musst den Fisch vor dem Essen erhitzen!\n\nNächster Schritt: Grabe mit einer Schaufel in der Lavagrube nach Lavasalz und bring den Fisch dann zu Al Zaimeur im Marais Collant."
 				},
 				"choice": {
 					"poiss": "Hast du Salzheimon im Sortiment?",
@@ -11142,7 +11142,7 @@
 					"name": "Dinoville Kurier",
 					"text": "Hilfe!! Ich musste ein wichtiges Paket an die Spitze des Vulkans liefern, aber eine Gruppe aggressiver Goblins griff mich an! Sie haben mein Paket gestohlen und ich weiß nicht, was ich tun soll. Ich werde gefeuert, wenn ich das Paket nicht zurückbekomme!",
 					"text2": "Vielen Dank, du hast mir das Leben gerettet! Hey! Ich denke, mein Paket ist da drüben!",
-					"text3": "Ich sah eine Menge Goblins, die nach Norden liefen. Geh und finde sie, dann triff mich wieder im Lavapit, sobald du den Inhalt gefunden hast!",
+					"text3": "Ich sah eine Menge Goblins, die nach Norden liefen. Geh und finde sie, dann triff mich wieder in der Lavagrube, sobald du den Inhalt gefunden hast!",
 					"text4": "Ah, du hast den Inhalt meines Pakets gefunden! Großartig! Ich weiß nicht, wie ich dir danken soll. Ich werde hoch von dir zum sanften Schamanen sprechen!"
 				},
 				"kill": "Kobolde",
@@ -11361,7 +11361,7 @@
 			},
 			"rally4": {
 				"name": "Die Whale Rallye",
-				"begin": "Nehmen Sie teil an der Whales Rally! Gehen Sie nach Lavapit und kehren Sie so schnell wie möglich zurück!",
+				"begin": "Nehmen Sie teil an der Whales Rally! Gehen Sie zur Lavagrube und kehren Sie so schnell wie möglich zurück!",
 				"step": {
 					"name": "Rallye-Checkpoint",
 					"description": "Sie passieren den Rallye-Checkpoint und kehren jetzt so schnell wie möglich zu Herrn Bao Bob zurück!"
@@ -11375,7 +11375,7 @@
 					"name": "Kontrollpunkt der Rundreise",
 					"description": "Herzlichen Glückwunsch zum ersten Checkpoint der Dinoland Tour. Der nächste Checkpoint befindet sich in BrutForce. Viel Glück!",
 					"description2": "Herzlichen Glückwunsch zum Passieren des zweiten Kontrollpunktes der Dinoland Tour. Der nächste Checkpoint ist in den Precipitous Hills. Viel Glück da oben!",
-					"description3": "Herzlichen Glückwunsch zum dritten Checkpoint der Dinoland Tour. Der nächste Checkpoint ist in Lavapit. Viel Glück beim Klettern auf den Big All-Hot!",
+					"description3": "Herzlichen Glückwunsch zum dritten Checkpoint der Dinoland Tour. Der nächste Checkpoint ist in der Lavagrube. Viel Glück beim Klettern auf den Big All-Hot!",
 					"description4": "Herzlichen Glückwunsch zum vierten Checkpoint der Dinoland Tour. Der nächste Kontrollpunkt ist im Korgons' Camp im Grumhel Forest. Vermeiden Sie es, von den Monstern gebremst zu werden!",
 					"description5": "Herzlichen Glückwunsch zum fünften Checkpoint der Dinoland Tour. Der nächste Checkpoint ist in Forest Threshold! Sei vorsichtig! verliere dich nicht auf dem Dunklen Pfad.",
 					"description6": "Herzlichen Glückwunsch zum Passieren des sechsten Checkpoints der Dinoland Tour! Kehren Sie jetzt zu Bao Bob zurück, um die Tour zu gewinnen!"
@@ -11991,7 +11991,7 @@
 				},
 				"suspects2": {
 					"name": "Verdächtige!",
-					"text": "Sie erkennen einen der Verdächtigen in einer Straße in der Nähe des Lavapit!"
+					"text": "Sie erkennen einen der Verdächtigen in einer Straße in der Nähe der Lavagrube!"
 				},
 				"challenge": {
 					"name": "Fordern Sie ihn heraus!"
@@ -12002,7 +12002,7 @@
 				},
 				"madameX": {
 					"name": "Frau X",
-					"text": "El Signor Don Fuego? Das ist ein lustiger Zufall... Er ist einer der berühmtesten Lavapit-Händler, und er hat viele Verbindungen im Hof. Um ihn zu entlarven, müssen wir Beweise finden, die ihn direkt involvieren!"
+					"text": "El Signor Don Fuego? Das ist ein lustiger Zufall... Er ist einer der berühmtesten Händler der Lavagrube, und er hat viele Verbindungen im Hof. Um ihn zu entlarven, müssen wir Beweise finden, die ihn direkt involvieren!"
 				},
 				"hide2": {
 					"name": "Beobachtung",
@@ -12014,11 +12014,11 @@
 				},
 				"merguezSeller": {
 					"name": "Merguez Verkäufer",
-					"text": "Was wollten die Touristen, dass du fragst? Sie wollten nur meinen neuen Brotofen verwenden, den ich verwende, um meine Koboldsandwiches herzustellen ... anscheinend verwenden sie ihn, um Keramik zu erhitzen. Sie gingen ins Lavapit, um es zu ihrem Chef zu bringen."
+					"text": "Was wollten die Touristen, dass du fragst? Sie wollten nur meinen neuen Brotofen verwenden, den ich verwende, um meine Koboldsandwiches herzustellen ... anscheinend verwenden sie ihn, um Keramik zu erhitzen. Sie gingen in die Lavagrube, um es zu ihrem Chef zu bringen."
 				},
 				"suspects4": {
 					"name": "Verdächtige!",
-					"text": "Sie erkennen die drei Verdächtigen in einer Straße in der Nähe des Lavapit!"
+					"text": "Sie erkennen die drei Verdächtigen in einer Straße in der Nähe der Lavagrube!"
 				},
 				"challenge2": {
 					"name": "Fordern Sie sie heraus!",
@@ -12108,7 +12108,7 @@
 				"elmaTalk3": "Ich habe gehört, dass eine geheimnisvolle Gruppe, Den Korgon Avengers, wie sie gerne genannt wurden, ist es gelungen, durch den Tunnel unter dem Ast in das Große All-Hot einzutreten. Geh und sieh, was los ist und halte mich auf dem Laufenden, da ich mich nicht wirklich dorthin wagen möchte ...",
 				"find": {
 					"name": "Finde heraus",
-					"text": "Eine Gruppe von 5 Korgon Avengers wurde aus dem Tunnel kommen gesehen. Es scheint, dass sie nach Lavapit fuhren."
+					"text": "Eine Gruppe von 5 Korgon Avengers wurde aus dem Tunnel kommen gesehen. Es scheint, dass sie zur Lavagrube fuhren."
 				},
 				"elmaTalk4": "Was hat er gesagt? Natürlich weiß ich, dass sie dorthin gegangen sind! Diese verdammten Korgonen haben meinen Wand aus verfluchtem Holz gestohlen. Ich weiß nicht, was sie damit machen wollen, aber wir müssen es so schnell wie möglich zurückbekommen! Er muss sich mit ihnen auseinandersetzen, sie sind in Richtung Süden geflohen!",
 				"fight1": {
@@ -12832,7 +12832,7 @@
 		"amazon": {
 			"npc": {
 				"acropMerchant": "Händler der Akropolis",
-				"fosseMerchant": "Händler aus Fosselave",
+				"fosseMerchant": "Händler aus der Lavagrube",
 				"wineMerchant": "Weinhändler"
 			},
 			"gift1": {
@@ -13447,8 +13447,8 @@
 			"name": "Die Entdeckung des Quetzu",
 			"texts": {
 				"dig_sand": "Dein Dinoz hat eine Handvoll Sand im Hafen ausgegraben. Jetzt fehlt der Ton der Mutantenfälle.",
-				"dig_clay": "Dein Dinoz hat Ton der Mutantenfälle ausgegraben. Jetzt fehlt das Lavasalz aus Fosselave.",
-				"dig_salt": "Dein Dinoz hat Lavasalz aus Fosselave ausgegraben. Es fehlt nur noch das Eis der Tiefen Schluchten.",
+				"dig_clay": "Dein Dinoz hat Ton der Mutantenfälle ausgegraben. Jetzt fehlt das Lavasalz aus der Lavagrube.",
+				"dig_salt": "Dein Dinoz hat Lavasalz aus der Lavagrube ausgegraben. Es fehlt nur noch das Eis der Tiefen Schluchten.",
 				"dig_ice": "Dein Dinoz hat Eis der Tiefen Schluchten ausgegraben. Du hast alles, was Don Fuego verlangt hat!"
 			}
 		},

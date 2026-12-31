@@ -52,7 +52,7 @@
 	},
 	"textos": {
 		"ES:npc.nimbao": "09fe5670635d2075d1cdcfce17316a8ea3286947a1eff573df145b2ac721f44f",
-		"ES:npc.venerable": "bbe1496075eb5f685958a2018ee4c37c82e7577d497306273e4a0ba01b6b1c64",
+		"ES:npc.venerable": "2d8745ba5da6efe39b797de97c1e99c74ecf62b2a4fc3a0ea73a33905196e476",
 		"ES:sneak": "73757b48e95c5c25a6e83c3c4b292570e33ac9ff61ab6b6db298ae8a6ad186fa",
 		"ES:scenarios.nimbao": "7a7ed56e67c174bec075feae1602739ea3c19267fa0da141adeb7ebdfb93aa2b",
 		"ES:scenarios.nimba2": "09729bb2c4448a321db1cc7e712fde17ea6056829da8dceeb3c3594cf8d4d16c",
@@ -65,12 +65,12 @@
 		"EN:npc.venerable": "fd2683992aabc66cf287cbc5e42cb18dd87e26782bb18fdfc17ac611e6086535",
 		"EN:sneak": "b46358912b7cfe1369107d9f4c63929ef361dd7de02d2acbae9c96e7390ff81f",
 		"EN:scenarios.nimbao": "184095204760d52acc88b4cf5e2530e904641ac25a3e5e923389cb4d0c20b764",
-		"EN:scenarios.nimba2": "b0663802ab7d29dda91f2f2b5d48569a74f63139bbe998761a041812c9f1607c",
-		"DE:npc.nimbao": "166904bc945c982ccdab7a9cccff30970e6ff934648147686b2fd417cf3cb42f",
+		"EN:scenarios.nimba2": "7363468e6c031b43c11719fa5c19e25b956f6649f07cd2cc7c29bd5c8a0d8a32",
+		"DE:npc.nimbao": "d881c460ae47a9fe9ecad4efb7c0f4e007afe8480724a5eb6116fd06c80190f3",
 		"DE:npc.venerable": "17c6854f87d367ecd5047aa2fb9a53ae369e1ed9aaa573218532167b7a3a5821",
 		"DE:sneak": "8081c808edeebf554c1fa67fa7169d6550c263ed4ea1284c3523fff9186f2c54",
 		"DE:scenarios.nimbao": "d3d8ba9c9621016a7e1a0016760cef6b7e4a381bc17efdd46b055fd0a78eca13",
-		"DE:scenarios.nimba2": "e1abc7d1fd9ad354a225edd9d7d7bbb1aa4924a45cdf0ab9416cfc9eaad2bba9"
+		"DE:scenarios.nimba2": "62eafa60a653c8bade79443500b41a453bf9ff6b485ac5c9943d47c18e5a5074"
 	},
 	"historial": [
 		{
@@ -85,6 +85,17 @@
 			"motivo": "correcciones",
 			"cambios": [
 				"modificado: DE:npc.venerable"
+			]
+		},
+		{
+			"fecha": "2026-12-31T23:07:35.899Z",
+			"autor": "Aethry15",
+			"motivo": "CAMBIOS DE TRADUCCION",
+			"cambios": [
+				"modificado: DE:npc.nimbao",
+				"modificado: DE:scenarios.nimba2",
+				"modificado: EN:scenarios.nimba2",
+				"modificado: ES:npc.venerable"
 			]
 		}
 	]

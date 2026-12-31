@@ -30,3 +30,25 @@ describe.each(Object.entries({ ES, EN, FR, DE }))('Gameplay translations in %s',
 		expect(catalog.pocketGuide.pages).toMatch(/\{n\}[^|]+\|[^|]*\{n\}/);
 	});
 });
+
+it.each([
+	['Fosalava', ES],
+	['Fosselave', FR],
+	['Lavapit', EN],
+	['Lavagrube', DE]
+] as const)('keeps the volcano destination consistent with the map (%s)', (name, catalog) => {
+	expect(catalog.place.name.fosslv).toBe(name);
+	for (const value of [
+		catalog.npc.shamanMou.dialog.begin,
+		catalog.missions.shaman.shipmt.courier.text3,
+		catalog.trainingCenter.title,
+		catalog.trainingCenter.errors.wrongPlace,
+		catalog.npc.venerable.intro.dialog.force,
+		catalog.npc.venerable.hurt.dialog.force2,
+		catalog.scenarios.nimba2.texts.dig_salt,
+		catalog.missions.amazon.npc.fosseMerchant
+	])
+		expect(value).toContain(name);
+	const aliases = JSON.stringify(catalog).match(/Fosalava|Fosselave|Lavapit|Lavagrube|WashGap|Lavaloch/gi);
+	expect([...new Set(aliases)]).toEqual([name]);
+});
