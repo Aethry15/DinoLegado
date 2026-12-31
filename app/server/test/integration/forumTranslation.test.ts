@@ -73,6 +73,29 @@ it('shares translations of visible messages, invalidates edits and rejects delet
 		expect(busy.json()).toEqual({ pending: true });
 		expect((await call('fr', topic.id, true)).json().content).toBe('Bonjour');
 		expect(await count()).toBe(1);
+		const body = 'Texto '.repeat(40);
+		await edit({ content: 'Hola\n' + body });
+		let resume!: () => void;
+		const gate = new Promise<void>(resolve => {
+			resume = resolve;
+		});
+		fetchMock
+			.mockResolvedValueOnce(Response.json([{ language: 'es' }]))
+			.mockResolvedValueOnce(Response.json({ translatedText: ['Bonjour'] }))
+			.mockImplementationOnce(async () => {
+				await gate;
+				return Response.json({ translatedText: ['Texte'] });
+			});
+		try {
+			const firstPart = await call();
+			expect(firstPart.statusCode).toBe(202);
+			expect(firstPart.json()).toEqual({ pending: true, original: 'Hola\n' + body, preview: 'Bonjour\n' + body });
+			expect(await count()).toBe(0);
+		} finally {
+			resume();
+		}
+		expect((await call('fr', topic.id, true)).json().content).toBe('Bonjour\nTexte ');
+		expect(await count()).toBe(1);
 		await edit({ deletedAt: new Date() });
 		expect(await count()).toBe(0);
 		expect((await call()).statusCode).toBe(404);
