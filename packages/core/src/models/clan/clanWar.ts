@@ -128,12 +128,15 @@ export interface ClanCastleState {
 	works: string[];
 	work: string | null;
 	workReadyAt: Date | null;
+	spells: string[];
+	/** Until when the reinforcements last, once cast. */
+	reinforcedUntil: Date | null;
 }
 
 /**
  * What a castle has become at `now`: the mana it made while standing, what the King put away each
- * midnight before the final assault, its works and repairs, and its rebuilding, somewhere else, once its
- * time has come.
+ * midnight before the final assault, its works and repairs, its rebuilding, somewhere else, once its time
+ * has come, and the end of its reinforcements.
  */
 export function settleClanCastle<T extends ClanCastleState>(
 	castle: T,
@@ -181,6 +184,13 @@ export function settleClanCastle<T extends ClanCastleState>(
 			};
 		}
 		time = next;
+	}
+	if (state.reinforcedUntil && state.reinforcedUntil <= now) {
+		state = {
+			...state,
+			spells: state.spells.filter(spell => spell !== 'reinforcements'),
+			reinforcedUntil: null
+		};
 	}
 	return state;
 }

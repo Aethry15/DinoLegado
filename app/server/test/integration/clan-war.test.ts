@@ -312,6 +312,7 @@ describe('spells', () => {
 			spell: 'drought',
 			gold: 5_000,
 			lasting: false,
+			until: null,
 			held: 1,
 			blocked: 'today'
 		});
@@ -328,6 +329,24 @@ describe('spells', () => {
 		expect(await castleOf(clan.id)).toMatchObject({ spells: ['drought', 'red', 'drought'], daySpells: ['drought'] });
 	});
 
+	it('last a day when they are reinforcements, and may be cast again', async () => {
+		at(1);
+		await prisma.clanWarSeason.create({ data: { startAt: START } });
+		const clan = await createClan('Alpha');
+		await setGold(clan.leader, 60_000);
+		await call(buildClanCastle, clan.leader);
+		const cast = () => call(castClanSpell, clan.leader, { spell: 'reinforcements' });
+		const row = (seen: ClanWarView) => seen.member!.spells.find(entry => entry.spell === 'reinforcements');
+		const until = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+		expect(row(await cast())).toMatchObject({ held: 1, blocked: 'active', until });
+		at(24.9);
+		await expect(cast()).rejects.toThrow('clanWar.spell.active');
+		at(25);
+		expect(row(await view(clan.leader, clan.id))).toMatchObject({ held: 0, blocked: null, until: null });
+		expect(row(await cast())).toMatchObject({ held: 1, blocked: 'active' });
+		expect(await goldOf(clan.leader)).toBe(0);
+	});
+
 	it('are used up by an assault only when they do something, and outlive the castle', async () => {
 		const { own, rival } = await warOf();
 		const { placeId } = await castleOf(rival.id);
@@ -335,8 +354,13 @@ describe('spells', () => {
 			const guard = await createTestDinoz({ userId: rival.leader, placeId, ...strong });
 			await call(addCastleGuard, rival.leader, { dinozId: guard.id });
 		}
-		const spells = ['mercenaries', 'mercenaries', 'reinforcements', 'victoryWind', 'terror', 'black', 'drought'];
-		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { spells } });
+		const spells = ['terror', 'mercenaries', 'mercenaries', 'reinforcements', 'victoryWind', 'black', 'drought'];
+		const reinforce = (hours: number) =>
+			prisma.clanWarCastle.updateMany({
+				where: { clanId: rival.id },
+				data: { spells, reinforcedUntil: new Date(Date.now() + hours * 60 * 60 * 1000) }
+			});
+		await reinforce(1);
 		const attack = async () => {
 			const raider = await createTestDinoz({ userId: own.leader, placeId, life: 10 });
 			const { fightArchiveId } = await call<{ fightArchiveId: string }>(attackClanCastle, own.leader, {
@@ -348,25 +372,30 @@ describe('spells', () => {
 			return { steps: JSON.parse(archive.steps) as FightStep[], defenders: last.defenders };
 		};
 		const first = await attack();
-		expect(first.defenders).toBe(3 + 1 + 2);
+		expect(first.defenders).toBe(3 + 1);
 		expect(first.steps.find(step => step.action === 'castle')).toMatchObject({ color: 2 });
-		// The lone attacker did not flee.
-		const left = ['mercenaries', 'reinforcements', 'victoryWind', 'terror', 'black'];
-		expect(await castleOf(rival.id)).toMatchObject({ spells: left, morale: 50 });
-		expect((await attack()).defenders).toBe(6);
+		// The mercenaries wait while the reinforcements last.
+		expect(await castleOf(rival.id)).toMatchObject({ spells: spells.slice(0, -1), morale: 50 });
+
+		await reinforce(0);
+		// The lone attacker does not flee: it is the turn of the mercenaries, one cast for each assault.
+		const left = ['terror', 'victoryWind', 'black'];
 		expect((await attack()).defenders).toBe(4);
-		expect((await castleOf(rival.id)).spells).toEqual(left.slice(1));
+		expect((await castleOf(rival.id)).spells).toEqual(['terror', 'mercenaries', 'victoryWind', 'black']);
+		expect((await attack()).defenders).toBe(4);
+		expect((await attack()).defenders).toBe(3);
+		expect((await castleOf(rival.id)).spells).toEqual(left);
 
 		await prisma.clanWarGuard.deleteMany();
 		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 1 } });
 		await attack();
-		expect(await castleOf(rival.id)).toMatchObject({ life: 0, works: [], spells: left.slice(1) });
+		expect(await castleOf(rival.id)).toMatchObject({ life: 0, works: [], spells: left });
 	});
 
-	it('call the Venerable, who spares the guards and lets the morale wait', async () => {
+	it('call the Venerable, who fights beside the guards and lets the morale wait', async () => {
 		const { own, rival } = await warOf();
 		const { placeId } = await castleOf(rival.id);
-		const guard = await createTestDinoz({ userId: rival.leader, placeId, life: 1 });
+		const guard = await createTestDinoz({ userId: rival.leader, placeId, ...strong });
 		await call(addCastleGuard, rival.leader, { dinozId: guard.id });
 		await prisma.clanWarCastle.updateMany({
 			where: { clanId: rival.id },

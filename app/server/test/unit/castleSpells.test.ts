@@ -92,12 +92,12 @@ it('terror sends one attacker away unharmed, but never the only one', () => {
 	expect([...cowards].sort()).toEqual([1, 2]);
 });
 
-it('abomination puts the Venerable in the place of guards and caged monster', () => {
+it('abomination puts the Venerable beside guards and caged monster', () => {
 	for (const seed of SEEDS) {
 		const { steps, spentSpells, defenders, fighters, outcome } = fight(['abomination'], seed, RAIDERS, GUARDS, true);
 		expect(spentSpells).toEqual(['abomination']);
-		expect(gone(beforeTheFirstTurn(steps)).sort((a, b) => a - b)).toEqual([-1, 11, 12]);
-		expect(defenders.map(({ hpLost }) => hpLost)).toEqual([0, 0]);
+		expect(gone(beforeTheFirstTurn(steps))).toEqual([]);
+		expect(defenders).toHaveLength(2);
 		const venerable = fighters.find(({ name }) => name === 'vener2');
 		expect(venerable).toMatchObject({ id: -2, type: FighterType.BOSS, attacker: false, startingHp: 1000 });
 		expect(steps).toContainEqual({ action: 'arrive', fid: -2 });

@@ -101,8 +101,10 @@ export interface ClanCastleWorkView {
 export interface ClanSpellView {
 	spell: ClanSpell;
 	gold: number;
-	/** Lasts until the season ends; the others are used up by an assault. */
+	/** Lasts for a time; the others are used up by an assault. */
 	lasting: boolean;
+	/** When it ends, if that is before the season does. */
+	until: string | null;
 	/** How many of them the castle holds. */
 	held: number;
 	blocked: ClanSpellBlock | null;

@@ -4290,6 +4290,8 @@ model ClanWarCastle {
   spells         String[]  @default([])
   spellDay       Int?
   daySpells      String[]  @default([])
+  // While the reinforcements last.
+  reinforcedUntil DateTime? @db.Timestamptz(3)
   finalRank      Int?
   createdAt      DateTime  @default(now()) @db.Timestamptz(3)
 

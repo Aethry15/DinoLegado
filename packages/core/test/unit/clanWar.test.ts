@@ -84,9 +84,21 @@ describe('the castle as time goes by', () => {
 		settledAt: at('2027-02-04T20:00:00Z'),
 		rebuildAt: null,
 		protectedUntil: null,
+		spells: [],
+		reinforcedUntil: null,
 		...changes
 	});
 	const settle = (state: ClanCastleState, now: string) => settleClanCastle(state, season, at(now), () => 0);
+
+	it('loses its reinforcements, and no other spell, when their day is over', () => {
+		const reinforcedUntil = at('2027-02-05T20:00:00Z');
+		const reinforced = castle({ spells: ['drought', 'reinforcements', 'red'], reinforcedUntil });
+		expect(settle(reinforced, '2027-02-05T19:59:00Z')).toMatchObject({ spells: reinforced.spells, reinforcedUntil });
+		expect(settle(reinforced, '2027-02-05T20:00:00Z')).toMatchObject({
+			spells: ['drought', 'red'],
+			reinforcedUntil: null
+		});
+	});
 
 	it('makes mana, and the King puts 5 % away at midnight', () => {
 		expect(settle(castle(), '2027-02-04T23:00:00Z')).toMatchObject({ castleMana: 112, savedMana: 0 });

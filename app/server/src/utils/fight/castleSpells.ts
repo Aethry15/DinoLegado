@@ -40,7 +40,6 @@ export function startCastleSpells(fightData: DetailedFight) {
 	const holds = (spell: ClanSpell) => fightData.castleSpells?.includes(spell);
 
 	if (holds('abomination')) {
-		for (const guard of sides(fightData).defenders) flee(fightData, guard);
 		const existingMonsters = fightData.fighters.filter(fighter => fighter.type !== FighterType.DINOZ).length;
 		const venerable = initializeMonster(
 			{ existingMonsters, renfortApplied: 0, wormCalls: 0 },

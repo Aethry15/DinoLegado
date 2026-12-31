@@ -136,15 +136,16 @@
 		},
 		"spells": {
 			"title": "Sorts du château",
-			"note": "Celui qui les lance les paie avec son or. Ceux à usage unique se consomment lors d'un assaut contre ton château et se lancent une fois par jour ; les autres durent jusqu'à la fin de la guerre, même si le château tombe.",
+			"note": "Celui qui les lance les paie avec son or. Ceux à usage unique se consomment lors d'un assaut contre ton château et se lancent une fois par jour ; Défense Renforcée dure 24 heures et les autres jusqu'à la fin de la guerre, même si le château tombe. Troupes Célestes, Peur Bleue, Invocation Horrible et Défense Renforcée n'agissent jamais ensemble : une seule agit à chaque assaut et les autres attendent.",
 			"cast": "Lancer",
 			"active": "Actif",
+			"activeFor": "Actif pendant {time}",
 			"ready": "Prêt : {count}",
 			"today": "Déjà lancé aujourd'hui",
 			"confirm": "Lancer {spell} ? Tu paieras {gold} pièces d'or de ta poche.",
 			"mercenaries": {
 				"name": "Troupes Célestes",
-				"effect": "Au prochain assaut, 2 gardiens de plus sortent défendre."
+				"effect": "Au prochain assaut, 1 gardien de plus sort défendre."
 			},
 			"drought": {
 				"name": "Sécheresse Millénaire",
@@ -164,11 +165,11 @@
 			},
 			"abomination": {
 				"name": "Invocation Horrible",
-				"effect": "Prépare une bonne surprise pour les prochains attaquants ! Tes défenseurs lui laissent la place."
+				"effect": "Prépare une bonne surprise pour les prochains attaquants ! Elle combattra aux côtés de tes défenseurs."
 			},
 			"reinforcements": {
 				"name": "Défense Renforcée",
-				"effect": "1 gardien de plus sort défendre à chaque assaut."
+				"effect": "Pendant 24 heures, 1 gardien de plus sort défendre à chaque assaut."
 			},
 			"victoryWind": {
 				"name": "Vent de victoire",

@@ -1,10 +1,11 @@
 /**
  * The spells of a clan's castle: the ten that DinoRPG allowed in its mana wars, with their prices and
  * effects. The member who casts one pays for it in gold. Those of a single use wait for an assault where
- * they are of any use, and each one may be cast once a day; the others last until the season ends.
+ * they are of any use, and each one may be cast once a day; the others last until the season ends, but
+ * for the reinforcements, which last a day.
  */
 export const CLAN_SPELLS = [
-	/** More guards come out to face the next assault. */
+	/** One more guard comes out to face the next assault. */
 	'mercenaries',
 	/** Nobody has any water in the next fight. */
 	'drought',
@@ -14,9 +15,9 @@ export const CLAN_SPELLS = [
 	'terror',
 	/** The next attacker that hypnotizes changes sides instead. */
 	'mirror',
-	/** The Venerable takes the place of the defenders in the next fight. */
+	/** The Venerable fights beside the defenders in the next fight. */
 	'abomination',
-	/** One more guard comes out to face every assault. */
+	/** One more guard comes out to face every assault, for a day. */
 	'reinforcements',
 	/** Each defence raises the morale twice as much. */
 	'victoryWind',
@@ -40,8 +41,9 @@ const SPELLS: Record<ClanSpell, { gold: number; lasting?: true }> = {
 };
 
 export const clanSpellGold = (spell: ClanSpell) => SPELLS[spell].gold;
-/** Whether a spell lasts until the season ends, instead of being used up by an assault. */
+/** Whether a spell lasts for a time, instead of being used up by an assault. */
 export const isLastingClanSpell = (spell: ClanSpell) => SPELLS[spell].lasting === true;
+export const CLAN_REINFORCEMENTS_MS = 24 * 60 * 60 * 1000;
 
 /** Spells of a castle: the ones in force or waiting, once for each time they were cast. */
 export interface ClanSpellBook {
@@ -76,14 +78,27 @@ export function clanSpellsLeft(spells: readonly string[], used: readonly ClanSpe
 	return left;
 }
 
-const MERCENARIES = 2;
-const REINFORCEMENTS = 1;
+/** The spells that put the defenders ahead by one fighter: two of them never work in the same assault. */
+const DECISIVE: readonly string[] = ['mercenaries', 'terror', 'abomination', 'reinforcements'] satisfies ClanSpell[];
 
-/** Guards that come out besides the usual ones: those of the lasting spell and those of the mercenaries. */
-export const clanSpellDefenders = (spells: readonly string[]) => ({
-	lasting: spells.includes('reinforcements') ? REINFORCEMENTS : 0,
-	mercenaries: spells.includes('mercenaries') ? MERCENARIES : 0
-});
+/**
+ * The spells of a castle that work in an assault. Only one of the decisive ones does: the reinforcements
+ * while they last, and otherwise the first one cast that is of any use. The others wait for their turn.
+ * `spare` is how many guards are ready besides the ones that come out anyway.
+ */
+export function clanSpellsInAssault(
+	spells: readonly string[],
+	{ attackers, spare }: { attackers: number; spare: number }
+): ClanSpell[] {
+	const useful = (spell: string) => (spell === 'terror' ? attackers > 1 : spell === 'abomination' ? true : spare > 0);
+	const decisive = spells.filter(spell => DECISIVE.includes(spell) && useful(spell));
+	const chosen = decisive.includes('reinforcements') ? 'reinforcements' : decisive[0];
+	return CLAN_SPELLS.filter(spell => spells.includes(spell) && (!DECISIVE.includes(spell) || spell === chosen));
+}
+
+/** Guards that come out besides the usual ones, with the spells that work in the assault. */
+export const clanSpellDefenders = (working: readonly ClanSpell[]) =>
+	working.includes('mercenaries') || working.includes('reinforcements') ? 1 : 0;
 
 /** Color of the castle in the fights: 0 for its own, 1 for red and 2 for black, which covers the red. */
 export const clanCastleColor = (spells: readonly string[]) =>

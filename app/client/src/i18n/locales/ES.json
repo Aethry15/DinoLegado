@@ -136,15 +136,16 @@
 		},
 		"spells": {
 			"title": "Hechizos del castillo",
-			"note": "Los paga con su oro quien los lanza. Los de un solo uso se gastan en un asalto que reciba tu castillo y se pueden lanzar una vez al día; los demás duran hasta el final de la guerra, aunque el castillo caiga.",
+			"note": "Los paga con su oro quien los lanza. Los de un solo uso se gastan en un asalto que reciba tu castillo y se pueden lanzar una vez al día; Defensa Reforzada dura 24 horas y los demás, hasta el final de la guerra, aunque el castillo caiga. Tropas Celestes, Miedo Azul, Invocación Horrible y Defensa Reforzada no actúan juntos: en cada asalto actúa uno y los demás esperan.",
 			"cast": "Lanzar",
 			"active": "Activo",
+			"activeFor": "Activo durante {time}",
 			"ready": "Preparado: {count}",
 			"today": "Ya lanzado hoy",
 			"confirm": "¿Lanzar {spell}? Pagarás {gold} de oro de tu bolsillo.",
 			"mercenaries": {
 				"name": "Tropas Celestes",
-				"effect": "En el próximo asalto salen a defender 2 guardianes más."
+				"effect": "En el próximo asalto sale a defender 1 guardián más."
 			},
 			"drought": {
 				"name": "Sequía Milenaria",
@@ -164,11 +165,11 @@
 			},
 			"abomination": {
 				"name": "Invocación Horrible",
-				"effect": "¡Prepara una buena sorpresa para los próximos atacantes! Tus defensores le dejan el sitio."
+				"effect": "¡Prepara una buena sorpresa para los próximos atacantes! Luchará junto a tus defensores."
 			},
 			"reinforcements": {
 				"name": "Defensa Reforzada",
-				"effect": "Sale a defender 1 guardián más en cada asalto."
+				"effect": "Durante 24 horas sale a defender 1 guardián más en cada asalto."
 			},
 			"victoryWind": {
 				"name": "Viento de victoria",

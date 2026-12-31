@@ -136,15 +136,16 @@
 		},
 		"spells": {
 			"title": "Zauber der Burg",
-			"note": "Wer sie wirkt, zahlt mit eigenem Gold. Einmalige Zauber verbrauchen sich bei einem Angriff auf deine Burg und lassen sich einmal am Tag wirken; die anderen halten bis zum Ende des Krieges, auch wenn die Burg fällt.",
+			"note": "Wer sie wirkt, zahlt mit eigenem Gold. Einmalige Zauber verbrauchen sich bei einem Angriff auf deine Burg und lassen sich einmal am Tag wirken; Verstärkte Verteidigung hält 24 Stunden, die anderen bis zum Ende des Krieges, auch wenn die Burg fällt. Himmlische Truppen, Blanke Angst, Grausige Beschwörung und Verstärkte Verteidigung wirken nie zusammen: Bei jedem Angriff wirkt einer davon, die anderen warten.",
 			"cast": "Wirken",
 			"active": "Aktiv",
+			"activeFor": "Noch {time} aktiv",
 			"ready": "Bereit: {count}",
 			"today": "Heute schon gewirkt",
 			"confirm": "{spell} wirken? Du zahlst {gold} Gold aus eigener Tasche.",
 			"mercenaries": {
 				"name": "Himmlische Truppen",
-				"effect": "Beim nächsten Angriff verteidigen 2 Wächter mehr."
+				"effect": "Beim nächsten Angriff verteidigt 1 Wächter mehr."
 			},
 			"drought": {
 				"name": "Tausendjährige Dürre",
@@ -164,11 +165,11 @@
 			},
 			"abomination": {
 				"name": "Grausige Beschwörung",
-				"effect": "Bereitet den nächsten Angreifern einen besonderen Empfang! Deine Verteidiger machen ihr Platz."
+				"effect": "Bereitet den nächsten Angreifern einen besonderen Empfang! Sie kämpft an der Seite deiner Verteidiger."
 			},
 			"reinforcements": {
 				"name": "Verstärkte Verteidigung",
-				"effect": "Bei jedem Angriff verteidigt 1 Wächter mehr."
+				"effect": "24 Stunden lang verteidigt bei jedem Angriff 1 Wächter mehr."
 			},
 			"victoryWind": {
 				"name": "Wind des Sieges",

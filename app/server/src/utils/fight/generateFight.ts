@@ -376,7 +376,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	const minTime = fightData.fighters[0].time;
 	fightData.fighters.map(fighter => {
 		fighter.time -= minTime;
-		if (fighter.time < 0) {
+		if (fighter.time < 0 && !fighter.escaped) {
 			console.error('`Fighter time cannot be negative at init: ${time}`.', {
 				fightData: fightData,
 				time: fighter.time

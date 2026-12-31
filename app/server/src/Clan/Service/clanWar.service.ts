@@ -16,11 +16,13 @@ import {
 } from '@dinorpg/core/models/clan/clanHeroics.js';
 import {
 	castClanSpellOn,
+	CLAN_REINFORCEMENTS_MS,
 	CLAN_SPELLS,
 	clanCastleColor,
 	clanSpellBlock,
 	clanSpellDefenders,
 	clanSpellGold,
+	clanSpellsInAssault,
 	clanSpellsLeft,
 	isLastingClanSpell
 } from '@dinorpg/core/models/clan/clanSpells.js';
@@ -168,6 +170,7 @@ const saveCastle = (tx: Tx, castle: ClanWarCastle) =>
 			spells: castle.spells,
 			spellDay: castle.spellDay,
 			daySpells: castle.daySpells,
+			reinforcedUntil: castle.reinforcedUntil,
 			castleMana: castle.castleMana,
 			savedMana: castle.savedMana,
 			settledAt: castle.settledAt,
@@ -385,7 +388,11 @@ export async function castClanSpell(req: FastifyRequest, reply: FastifyReply) {
 		const blocked = clanSpellBlock(castle, spell, day);
 		if (blocked) throw new ExpectedError(`clanWar.spell.${blocked}`);
 		await removeMoney(userId, clanSpellGold(spell), tx);
-		await saveCastle(tx, { ...castle, ...castClanSpellOn(castle, spell, day) });
+		await saveCastle(tx, {
+			...castle,
+			...castClanSpellOn(castle, spell, day),
+			...(spell === 'reinforcements' ? { reinforcedUntil: new Date(now.getTime() + CLAN_REINFORCEMENTS_MS) } : {})
+		});
 		return buildView(tx, season.row, clanId, userId, now);
 	}, TRANSACTION);
 	return reply.send(view);
@@ -623,23 +630,20 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 
 		const guards = await castleGuards(tx, rival, season.row);
 		const ready = guards.filter(({ dinoz }) => isAvailable(dinoz) && !unfit(dinoz.id, otherClanWarSide(side)));
-		const spells = CLAN_SPELLS.filter(spell => rival.spells.includes(spell));
-		// The Venerable needs nobody: the mercenaries are not wasted on its assault.
-		const summoned = spells.includes('abomination');
-		const added = clanSpellDefenders(rival.spells);
-		const usual = pickClanWarDefenders(ready, group.length, added.lasting);
-		const chosen = (
-			summoned ? usual : pickClanWarDefenders(ready, group.length, added.lasting + added.mercenaries)
-		).map(guard => guard.dinozId);
+		const spells = clanSpellsInAssault(rival.spells, {
+			attackers: group.length,
+			spare: ready.length - pickClanWarDefenders(ready, group.length).length
+		});
+		const chosen = pickClanWarDefenders(ready, group.length, clanSpellDefenders(spells)).map(guard => guard.dinozId);
 		const garrison = await tx.dinoz.findMany({ where: { id: { in: chosen } }, include: FIGHTER });
 		const defenders = chosen.flatMap(id => garrison.filter(dinoz => dinoz.id === id));
 		const [armor, swamp, builder, cage] = (['armor', 'swamp', 'builder', 'cage'] as const).map(work =>
 			clanCastleWorkLevel(rival.works, work)
 		);
 
-		// Nobody to be a hero, because there are no defenders or the Venerable takes their place: the morale waits.
+		// Nobody to be a hero, or the Venerable is already there to help: the morale waits.
 		const heroic =
-			rival.morale >= CLAN_MORALE_MAX && !summoned && (defenders.length > 0 || cage > 0)
+			rival.morale >= CLAN_MORALE_MAX && !spells.includes('abomination') && (defenders.length > 0 || cage > 0)
 				? pickClanHeroicAction(Math.random)
 				: null;
 		const mended = heroic === 'repairs' ? Math.min(CLAN_HEROIC_REPAIRS, rival.maxLife - rival.life) : 0;
@@ -662,7 +666,7 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			}
 		);
 		const won = fight.outcome === FightOutcome.AttackerWin;
-		const spent = [...(fight.spentSpells ?? []), ...(chosen.length > usual.length ? (['mercenaries'] as const) : [])];
+		const spent = [...(fight.spentSpells ?? []), ...spells.filter(spell => spell === 'mercenaries')];
 		const survived = (id: number) => {
 			const fighter = [...fight.attackers, ...fight.defenders].find(result => result.dinozId === id);
 			const dinoz = [...group, ...defenders].find(candidate => candidate.id === id);
@@ -1135,6 +1139,7 @@ async function memberView(
 					spell,
 					gold: clanSpellGold(spell),
 					lasting: isLastingClanSpell(spell),
+					until: spell === 'reinforcements' ? (castle.reinforcedUntil?.toISOString() ?? null) : null,
 					held: castle.spells.filter(held => held === spell).length,
 					blocked: clanSpellBlock(castle, spell, day)
 				}))

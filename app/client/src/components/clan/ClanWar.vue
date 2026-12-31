@@ -139,7 +139,10 @@
 							<strong>{{ $t(`clanWar.spells.${row.spell}.name`) }}</strong>
 							<span>{{ $t(`clanWar.spells.${row.spell}.effect`) }}</span>
 						</p>
-						<p v-if="row.held" class="finished">
+						<p v-if="row.held && row.until" class="finished">
+							<ClanBattleCountdown :until="row.until" :clockOffset="clockOffset" :format="spellText" />
+						</p>
+						<p v-else-if="row.held" class="finished">
 							{{ row.lasting ? $t('clanWar.spells.active') : $t('clanWar.spells.ready', { count: row.held }) }}
 						</p>
 						<div v-if="row.blocked !== 'active'" class="cast">
@@ -548,6 +551,9 @@ export default defineComponent({
 		},
 		protectedText(ms: number): string {
 			return this.$t('clanWar.protected', { time: this.clock(ms) });
+		},
+		spellText(ms: number): string {
+			return this.$t('clanWar.spells.activeFor', { time: this.clock(ms) });
 		},
 		workReady(ms: number): string {
 			return this.$t('clanWar.works.ready', { time: this.clock(ms) });

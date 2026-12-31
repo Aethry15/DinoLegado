@@ -9,6 +9,7 @@ import {
 	type ClanSpellBook,
 	clanSpellDefenders,
 	clanSpellGold,
+	clanSpellsInAssault,
 	clanSpellsLeft,
 	isLastingClanSpell
 } from '../../src/models/clan/clanSpells.js';
@@ -52,11 +53,34 @@ describe('spells of a castle', () => {
 		expect(clanSpellBlock(painted, 'black', 10)).toBeNull();
 	});
 
+	it('never put two of the decisive ones in the same assault', () => {
+		const all = ['terror', 'drought', 'mercenaries', 'abomination', 'mirror', 'red'];
+		const group = { attackers: 5, spare: 2 };
+		// The first one cast goes first, and the harmless ones always work.
+		expect(clanSpellsInAssault(all, group)).toEqual(['drought', 'terror', 'mirror', 'red']);
+		expect(clanSpellsInAssault(clanSpellsLeft(all, ['terror']), group)).toEqual([
+			'mercenaries',
+			'drought',
+			'mirror',
+			'red'
+		]);
+		expect(clanSpellsInAssault([...all, 'reinforcements'], group)).toEqual([
+			'drought',
+			'mirror',
+			'reinforcements',
+			'red'
+		]);
+		// One that would do nothing leaves its turn to the next.
+		expect(clanSpellsInAssault(all, { attackers: 1, spare: 2 })).toContain('mercenaries');
+		expect(clanSpellsInAssault([...all, 'reinforcements'], { attackers: 1, spare: 0 })).toContain('abomination');
+		expect(clanSpellsInAssault(['terror', 'mercenaries'], { attackers: 1, spare: 0 })).toEqual([]);
+	});
+
 	it('bring more guards, more morale and another color', () => {
 		const guards = Array.from({ length: 20 }, (_, index) => index);
-		const { lasting, mercenaries } = clanSpellDefenders(['mercenaries', 'reinforcements', 'mercenaries']);
-		expect([lasting, mercenaries]).toEqual([1, 2]);
-		expect(clanSpellDefenders([])).toEqual({ lasting: 0, mercenaries: 0 });
+		expect(clanSpellDefenders(['mercenaries', 'drought'])).toBe(1);
+		expect(clanSpellDefenders(['reinforcements'])).toBe(1);
+		expect(clanSpellDefenders(['terror', 'abomination'])).toBe(0);
 		expect(pickClanWarDefenders(guards, 1, 3)).toHaveLength(6);
 		expect(pickClanWarDefenders(guards, 6, 3)).toHaveLength(9);
 		expect(pickClanWarDefenders(guards, 6)).toHaveLength(6);

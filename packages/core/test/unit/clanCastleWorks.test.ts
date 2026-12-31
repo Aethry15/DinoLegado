@@ -27,6 +27,8 @@ const castle = (changes: Partial<ClanCastleState> = {}): ClanCastleState => ({
 	settledAt: at(1),
 	rebuildAt: null,
 	protectedUntil: null,
+	spells: [],
+	reinforcedUntil: null,
 	...changes
 });
 const settle = (state: ClanCastleState, hours: number) =>

@@ -136,15 +136,16 @@
 		},
 		"spells": {
 			"title": "Castle spells",
-			"note": "Whoever casts them pays with their own gold. Single-use spells are spent on an assault your castle receives and can be cast once a day; the others last until the war ends, even if the castle falls.",
+			"note": "Whoever casts them pays with their own gold. Single-use spells are spent on an assault your castle receives and can be cast once a day; Defensive Reinforcements last 24 hours and the others until the war ends, even if the castle falls. Mercenaries, Absolute Terror, Abomination and Defensive Reinforcements never work together: one of them works in each assault and the others wait.",
 			"cast": "Cast",
 			"active": "Active",
+			"activeFor": "Active for {time}",
 			"ready": "Ready: {count}",
 			"today": "Already cast today",
 			"confirm": "Cast {spell}? You will pay {gold} gold out of your own pocket.",
 			"mercenaries": {
 				"name": "Mercenaries",
-				"effect": "2 more guards come out to face the next assault."
+				"effect": "1 more guard comes out to face the next assault."
 			},
 			"drought": {
 				"name": "Thousand-Year Drought",
@@ -164,11 +165,11 @@
 			},
 			"abomination": {
 				"name": "Abomination",
-				"effect": "Prepares a special welcome for the next attackers! Your defenders make way for it."
+				"effect": "Prepares a special welcome for the next attackers! It will fight beside your defenders."
 			},
 			"reinforcements": {
 				"name": "Defensive Reinforcements",
-				"effect": "1 more guard comes out to defend in every assault."
+				"effect": "For 24 hours, 1 more guard comes out to defend in every assault."
 			},
 			"victoryWind": {
 				"name": "Morale Boost",
