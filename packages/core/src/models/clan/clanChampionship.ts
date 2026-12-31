@@ -24,8 +24,11 @@ export const CLAN_CHAMPIONSHIP_BYE_POINTS = 2;
 export const CLAN_CHAMPIONSHIP_REGISTRATION_MS = 72 * 60 * 60 * 1000;
 /** Each round lasts as long as its battles. */
 export const CLAN_CHAMPIONSHIP_ROUND_MS = CLAN_BATTLE_DURATION_MS;
-/** Rest between the end of a round's battles and the start of the next round's. */
-export const CLAN_CHAMPIONSHIP_REST_MS = 24 * 60 * 60 * 1000;
+/**
+ * Rest between the end of a round's battles and the start of the next round's. A round starts two days
+ * after the one before, so that every round starts at the same hour.
+ */
+export const CLAN_CHAMPIONSHIP_REST_MS = 48 * 60 * 60 * 1000 - CLAN_CHAMPIONSHIP_ROUND_MS;
 /** How long the championship stays among a clan's tabs after the final. */
 export const CLAN_CHAMPIONSHIP_SHOWN_AFTER_MS = 72 * 60 * 60 * 1000;
 

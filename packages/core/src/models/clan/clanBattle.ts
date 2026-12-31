@@ -7,7 +7,7 @@ import type { ClanEggRank } from './clanEgg.js';
 export const CLAN_BATTLE_WIDTH = 20;
 export const CLAN_BATTLE_HEIGHT = 20;
 export const CLAN_BATTLE_OBSTACLES = 60;
-export const CLAN_BATTLE_DURATION_MS = 24 * 60 * 60 * 1000;
+export const CLAN_BATTLE_DURATION_MS = 6 * 60 * 60 * 1000;
 export const CLAN_BATTLE_SCORE_INTERVAL_MS = 10 * 60 * 1000;
 export const CLAN_BATTLE_MOVE_INTERVAL_MS = 10 * 60 * 1000;
 export const CLAN_BATTLE_ENTRY_MOVES = 3;

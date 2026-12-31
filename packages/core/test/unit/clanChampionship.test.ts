@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { CLAN_BATTLE_DURATION_MS } from '../../src/models/clan/clanBattle.js';
 import {
 	CLAN_CHAMPIONSHIP_PRIZES,
+	CLAN_CHAMPIONSHIP_REST_MS,
 	clanChampionshipBracket,
 	clanChampionshipOpponentPoints,
 	clanChampionshipPlacements,
@@ -210,10 +212,19 @@ describe('clan championship finals', () => {
 
 describe('nextClanChampionshipRoundStart', () => {
 	const day = 24 * 60 * 60 * 1000;
-	it('waits a full day after the last battle of the round ended', () => {
-		const end = new Date('2027-02-17T01:00:00.000Z');
-		const now = new Date(end.getTime() + 5 * 60 * 1000);
-		expect(nextClanChampionshipRoundStart(end, now).getTime()).toBe(end.getTime() + day);
+	it('starts every round at the same hour, two days after the one before', () => {
+		const starts = [new Date('2027-02-15T20:00:00.000Z')];
+		for (let round = 1; round < 7; round++) {
+			const end = new Date(starts[round - 1]!.getTime() + CLAN_BATTLE_DURATION_MS);
+			starts.push(nextClanChampionshipRoundStart(end, new Date(end.getTime() + 5 * 60 * 1000)));
+		}
+		expect(starts.map(start => start.toISOString())).toEqual(
+			[15, 17, 19, 21, 23, 25, 27].map(date => `2027-02-${date}T20:00:00.000Z`)
+		);
+	});
+
+	it('leaves six hours to each battle', () => {
+		expect(CLAN_BATTLE_DURATION_MS).toBe(6 * 60 * 60 * 1000);
 	});
 
 	it('never starts in the past when the round was closed late', () => {
@@ -224,7 +235,7 @@ describe('nextClanChampionshipRoundStart', () => {
 
 	it('counts the rest from now when the round had no battle', () => {
 		const now = new Date('2027-02-17T01:00:00.000Z');
-		expect(nextClanChampionshipRoundStart(null, now).getTime()).toBe(now.getTime() + day);
+		expect(nextClanChampionshipRoundStart(null, now).getTime()).toBe(now.getTime() + CLAN_CHAMPIONSHIP_REST_MS);
 	});
 });
 describe('clanChampionshipPlacements', () => {
