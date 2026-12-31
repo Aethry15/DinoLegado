@@ -78,7 +78,7 @@ async function fixture(level = 10, quantity = 0) {
 }
 
 describe('Demon shop sacrifices', () => {
-	it('previews the same six offers away from the cemetery without enabling purchases', async () => {
+	it('allows direct invocation away from the cemetery but keeps sacrifices local', async () => {
 		const player = await fixture(10, 4000);
 		const headers = { cookie: player.cookie };
 		const url = '/api/shop/demon/offers';
@@ -94,7 +94,21 @@ describe('Demon shop sacrifices', () => {
 		const buy = await server.inject({ method: 'POST', url: player.url + '/buy/' + original.offers[0].id, headers });
 		expect(buy.statusCode).toBe(403);
 		expect((await preview()).json()).toEqual(result.json());
+		expect((await player.action('sacrifice', quote(0))).statusCode).toBe(403);
+		const direct = url + '/buy/' + original.offers[0].id;
+		expect((await server.inject({ method: 'POST', url: direct })).statusCode).toBe(401);
+		const invoke = () => server.inject({ method: 'POST', url: direct, headers });
+		const purchased = await invoke();
+		expect(purchased.statusCode).toBe(200);
+		expect((await invoke()).json()).toEqual(purchased.json());
+		const after = (await preview()).json<DemonShopInventory>();
+		expect(after.tickets).toBe(original.tickets - original.offers[0].price);
+		expect(after.offers).toHaveLength(6);
+		expect(after.offers.every(next => !original.offers.some(old => old.id === next.id))).toBe(true);
 		await prisma.userRewards.deleteMany({ where: { userId: player.user.id, rewardId: Reward.DEMON } });
+		expect((await server.inject({ method: 'POST', url: url + '/buy/' + after.offers[0].id, headers })).statusCode).toBe(
+			403
+		);
 		expect((await preview()).statusCode).toBe(403);
 		expect((await server.inject({ method: 'GET', url })).statusCode).toBe(401);
 	});

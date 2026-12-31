@@ -19,8 +19,8 @@ export const ShopService = {
 	recoverDinoz({ id, version, price }: DemonShopTrade): Promise<{ tickets: number }> {
 		return api.post('/shop/demon/' + id + '/recover', { version, price });
 	},
-	invokeDemon(dinozId: number, offerId: number): Promise<{ dinozId: number }> {
-		return api.post<{ dinozId: number }>('/shop/demon/' + dinozId + '/buy/' + offerId);
+	invokeDemon(offerId: number, dinozId?: number): Promise<{ dinozId: number }> {
+		return api.post<{ dinozId: number }>('/shop/demon/' + (dinozId ?? 'offers') + '/buy/' + offerId);
 	},
 	getDinozFromDinozShop(): Promise<DinozShopFicheLite[]> {
 		return api.get<DinozShopFicheLite[]>('/shop/dinoz');
