@@ -259,7 +259,10 @@
 							$t('action.clanAction.count', { progress: action.clanAction.progress, total: action.clanAction.total })
 						}}</small>
 					</p>
-					<p v-else-if="[Action.CASTLE_ATTACK, Action.CASTLE_REPAIR].includes(action.name)" class="clan-action-label">
+					<p
+						v-else-if="action.name === Action.CASTLE_ATTACK || action.name === Action.CASTLE_REPAIR"
+						class="clan-action-label"
+					>
 						{{ getActionLabel(action) }}
 						<small>{{ action.label }}</small>
 					</p>
