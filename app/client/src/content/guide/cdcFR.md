@@ -8,7 +8,7 @@ Une fois un championnat démarré, plus aucun Clan ne peut rejoindre un classeme
 
 ## Bataille
 
-Chaque bataille dure **24 heures**. Le clan qui marque le plus de points gagne. Un match nul est possible en poule. En phase éliminatoire, un tirage au sort départage les clans à égalité.
+Chaque bataille dure **6 heures**. Le clan qui marque le plus de points gagne. Un match nul est possible en poule. En phase éliminatoire, un tirage au sort départage les clans à égalité.
 
 Amène tes Dinoz au lieu indiqué dans l’onglet de la bataille. Ils doivent être vivants, disponibles et de **niveau 25 maximum**. Si tu rejoins le clan en cours de bataille, tu pourras participer dès la suivante.
 

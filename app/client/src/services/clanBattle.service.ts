@@ -1,4 +1,5 @@
 import type {
+	ClanBattleFightSummary,
 	ClanBattleMoveResponse,
 	ClanBattleReplay,
 	ClanBattleSummary,
@@ -17,6 +18,9 @@ export const ClanBattleService = {
 	},
 	async getBattle(battleId: number): Promise<ClanBattleView> {
 		return api.get<ClanBattleView>(`/clan-battle/${battleId}`);
+	},
+	async getFights(battleId: number): Promise<{ fights: ClanBattleFightSummary[] }> {
+		return api.get<{ fights: ClanBattleFightSummary[] }>(`/clan-battle/${battleId}/fights`);
 	},
 	async getReplay(battleId: number): Promise<ClanBattleReplay> {
 		return api.get<ClanBattleReplay>(`/clan-battle/${battleId}/replay`);

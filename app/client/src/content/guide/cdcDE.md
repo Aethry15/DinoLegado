@@ -8,7 +8,7 @@ Sobald eine Meisterschaft begonnen hat, kann kein Klan in der Rangliste platzier
 
 ## Das Schlachtfeld
 
-Jede Schlacht dauert **24 Stunden**. Der Klan mit den meisten Punkten gewinnt. In der Gruppenphase ist ein Unentschieden möglich. In der K.-o.-Phase entscheidet bei Gleichstand das Los.
+Jede Schlacht dauert **6 Stunden**. Der Klan mit den meisten Punkten gewinnt. In der Gruppenphase ist ein Unentschieden möglich. In der K.-o.-Phase entscheidet bei Gleichstand das Los.
 
 Bringe deine Dinoz an den im Schlachtfenster angegebenen Ort. Sie müssen am Leben und verfügbar sein und dürfen höchstens **Stufe 25** erreicht haben. Wer während einer Schlacht dem Klan beitritt, kann erst ab der nächsten mitmachen.
 

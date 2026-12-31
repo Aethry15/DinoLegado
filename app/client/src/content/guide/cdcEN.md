@@ -8,7 +8,7 @@ Once a championship has started, no Clan can join a ranking or change its rankin
 
 ## ...Battle :
 
-Each battle lasts **24 hours**. The clan with the most points wins. Group matches can end in a draw. Knockout ties are decided by drawing lots.
+Each battle lasts **6 hours**. The clan with the most points wins. Group matches can end in a draw. Knockout ties are decided by drawing lots.
 
 Bring your Dinoz to the location shown on the battle tab. They must be alive, available and **level 25 or below**. If you join the clan during a battle, you can take part starting with the next battle.
 

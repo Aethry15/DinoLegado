@@ -8,7 +8,7 @@ Cuando el campeonato comience, ningún clan podrá ingresar o cambiar de grupo o
 
 ## Batalla
 
-Cada batalla dura **24 horas**. Gana el clan con más puntos. En la fase de grupos puede haber empate. En las eliminatorias, si hay empate, se decide por sorteo.
+Cada batalla dura **6 horas**. Gana el clan con más puntos. En la fase de grupos puede haber empate. En las eliminatorias, si hay empate, se decide por sorteo.
 
 Para participar, lleva a tus Dinos al lugar indicado en la pestaña de la batalla. Deben estar vivos, disponibles y ser de **nivel 25 o inferior**. Si te unes al clan con la batalla en curso, podrás participar a partir de la siguiente.
 

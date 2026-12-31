@@ -396,7 +396,7 @@ async function advanceClanChampionship(tx: Tx, id: number, now: Date) {
 		winners.push(winner);
 	}
 
-	// The clans rest a day between rounds: the next battles start a day after the last one ended.
+	// The clans rest between rounds: the next battles start two days after these ones did, at the same hour.
 	const ends = matches.flatMap(match => (match.battle ? [match.battle.endAt.getTime()] : []));
 	const start = nextClanChampionshipRoundStart(ends.length > 0 ? new Date(Math.max(...ends)) : null, now);
 	if (groups && championship.round < CLAN_CHAMPIONSHIP_GROUP_ROUNDS) {

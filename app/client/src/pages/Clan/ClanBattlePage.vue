@@ -49,72 +49,76 @@
 		</section>
 
 		<div v-else class="arena" :style="{ '--board-height': `${boardWidth + 10}px` }">
-			<!-- The viewer's Dinoz: a narrow column right of the board, or a row under it on a narrow screen. -->
-			<aside v-if="!replay && battle.viewer.side && battle.status !== 'finished'" class="roster">
-				<h2>{{ $t('clanBattle.yourDinoz') }}</h2>
-				<p>{{ $t('clanBattle.slotsShort', { max: maxPerPlayer, left: battle.viewer.slotsLeft }) }}</p>
-				<p>{{ $t('clanBattle.rankedUsed', { used: battle.viewer.rankedUsed, max: maxRankedPerClan }) }}</p>
-				<ul>
-					<!-- On the board: its moves, and the way out from its own touchline. -->
-					<li
-						v-for="unit in ownUnits"
-						:key="`u${unit.id}`"
-						class="onBoard"
-						:class="{ selected: selected?.id === unit.id }"
-						@click="selectOwn(unit)"
-					>
-						<DinozMini class="portrait" :display="unit.display" :width="50" :height="85" still />
-						<strong>{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /></strong>
-						<span>{{ $t('clanBattle.life', { life: unit.life, max: unit.maxLife }) }}</span>
-						<b>{{ $t('clanBattle.moves', { moves: unit.moves ?? 0 }) }}</b>
-						<ClanBattleCountdown
-							v-if="unit.nextMoveAt"
-							:until="unit.nextMoveAt"
-							:clockOffset="clockOffset"
-							:format="nextMove"
-						/>
-						<!-- Only from its clan's first column; elsewhere the button stays greyed out. -->
-						<button
-							class="enter"
-							type="button"
-							:disabled="busy || battle.status !== 'active' || !canLeave(unit)"
-							v-tippy="{ content: $t('clanBattle.leaveHelp'), theme: 'small' }"
-							@click.stop="leave(unit)"
+			<div class="side">
+				<!-- The viewer's Dinoz: a narrow column right of the board, or a row under it on a narrow screen. -->
+				<aside v-if="showsRoster" class="roster">
+					<h2>{{ $t('clanBattle.yourDinoz') }}</h2>
+					<p>{{ $t('clanBattle.slotsShort', { max: maxPerPlayer, left: battle.viewer.slotsLeft }) }}</p>
+					<p>{{ $t('clanBattle.rankedUsed', { used: battle.viewer.rankedUsed, max: maxRankedPerClan }) }}</p>
+					<ul>
+						<!-- On the board: its moves, and the way out from its own touchline. -->
+						<li
+							v-for="unit in ownUnits"
+							:key="`u${unit.id}`"
+							class="onBoard"
+							:class="[unit.side, { selected: selected?.id === unit.id, pointed: hovered?.id === unit.id }]"
+							@click="selectOwn(unit)"
 						>
-							{{ $t('clanBattle.leaveShort') }}
-						</button>
-					</li>
-					<li
-						v-for="dinoz in roster"
-						:key="dinoz.dinozId"
-						:class="{ blocked: !!dinoz.blocked }"
-						v-tippy="{
-							content: dinoz.blocked
-								? $t(`clanBattle.blocked.${dinoz.blocked}`, {
-										place: placeName,
-										level: battle?.viewer.maxLevel,
-										max: maxRankedPerClan
-									})
-								: '',
-							theme: 'small'
-						}"
-					>
-						<DinozMini class="portrait" :display="dinoz.display" :width="50" :height="85" still />
-						<strong>{{ dinoz.name }} <ClanEggRankBadge :rank="dinoz.clanEggRank" /></strong>
-						<span>{{ $t('clanBattle.life', { life: dinoz.life, max: dinoz.maxLife }) }}</span>
-						<em v-if="dinoz.blocked">{{ $t(`clanBattle.blockedShort.${dinoz.blocked}`) }}</em>
-						<button
-							v-else
-							class="enter"
-							type="button"
-							:disabled="busy || battle.viewer.slotsLeft === 0 || battle.status !== 'active'"
-							@click="join(dinoz.dinozId)"
+							<DinozMini class="portrait" :display="unit.display" :width="50" :height="85" still />
+							<strong>{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /></strong>
+							<span>{{ $t('clanBattle.life', { life: unit.life, max: unit.maxLife }) }}</span>
+							<ClanBattleMoves :unit="unit" :clockOffset="clockOffset" :nextMove="nextMove" />
+							<!-- Only from its clan's first column; elsewhere the button stays greyed out. -->
+							<button
+								class="enter"
+								type="button"
+								:disabled="busy || battle.status !== 'active' || !canLeave(unit)"
+								v-tippy="{ content: $t('clanBattle.leaveHelp'), theme: 'small' }"
+								@click.stop="leave(unit)"
+							>
+								{{ $t('clanBattle.leaveShort') }}
+							</button>
+						</li>
+						<li
+							v-for="dinoz in roster"
+							:key="dinoz.dinozId"
+							:class="{ blocked: !!dinoz.blocked }"
+							v-tippy="{
+								content: dinoz.blocked
+									? $t(`clanBattle.blocked.${dinoz.blocked}`, {
+											place: placeName,
+											level: battle?.viewer.maxLevel,
+											max: maxRankedPerClan
+										})
+									: '',
+								theme: 'small'
+							}"
 						>
-							{{ $t('clanBattle.enter') }}
-						</button>
-					</li>
-				</ul>
-			</aside>
+							<DinozMini class="portrait" :display="dinoz.display" :width="50" :height="85" still />
+							<strong>{{ dinoz.name }} <ClanEggRankBadge :rank="dinoz.clanEggRank" /></strong>
+							<span>{{ $t('clanBattle.life', { life: dinoz.life, max: dinoz.maxLife }) }}</span>
+							<em v-if="dinoz.blocked">{{ $t(`clanBattle.blockedShort.${dinoz.blocked}`) }}</em>
+							<button
+								v-else
+								class="enter"
+								type="button"
+								:disabled="busy || battle.viewer.slotsLeft === 0 || battle.status !== 'active'"
+								@click="join(dinoz.dinozId)"
+							>
+								{{ $t('clanBattle.enter') }}
+							</button>
+						</li>
+					</ul>
+				</aside>
+				<!-- The Dinoz under the mouse, or else the selected one: on the board it hid the squares. -->
+				<ClanBattleUnitCard
+					:unit="shownUnit"
+					:listed="showsRoster && !!shownUnit && isOwn(shownUnit)"
+					:clockOffset="clockOffset"
+					:nextMove="nextMove"
+					:replay="!!replay"
+				/>
+			</div>
 			<!-- On a phone the squares would be too small: the board keeps its size and is moved with the finger, like a map. -->
 			<div ref="frame" class="boardFrame" :class="{ movable: narrow }">
 				<div ref="view" class="boardView">
@@ -151,7 +155,6 @@
 							:class="[unit.side, { own: isOwn(unit), selected: selected?.id === unit.id }]"
 							:style="cellStyle(unit)"
 							:aria-label="unitLabel(unit)"
-							v-tippy="{ content: unitLabel(unit), theme: 'small see-through' }"
 							@click="select(unit)"
 						>
 							<DinozMini
@@ -167,39 +170,9 @@
 								sharp
 								@load.capture="fitSprite(unit, $event)"
 							/>
-							<!-- The selected Dinoz: a bare life line (no numbers, so the board stays readable)... -->
+							<!-- The selected Dinoz: a bare life line. The rest is beside the board (ClanBattleUnitCard). -->
 							<span v-if="selected?.id === unit.id && !replay" class="lifeLine">
 								<i :style="{ width: `${lifePercent(unit)}%` }" :class="lifeLevel(unit)" />
-							</span>
-							<!-- ...its moves if it is the viewer's own, clear of the squares it can step on... -->
-							<span
-								v-if="selected?.id === unit.id && isOwn(unit) && !replay"
-								class="master moves"
-								:class="masterPlacement(unit, 3)"
-							>
-								<b>{{ $t('clanBattle.moves', { moves: unit.moves ?? 0 }) }}</b>
-								<template v-if="unit.nextMoveAt">
-									·
-									<ClanBattleCountdown :until="unit.nextMoveAt" :clockOffset="clockOffset" :format="nextMove" />
-								</template>
-							</span>
-							<!-- ...and, if it belongs to someone else, its master and its moves. -->
-							<span v-if="selected?.id === unit.id && !isOwn(unit)" class="master" :class="masterPlacement(unit)">
-								{{ unit.name }} <ClanEggRankBadge :rank="unit.clanEggRank" /> ·
-								<i18n-t keypath="clanBattle.owner" tag="span">
-									<template #name>
-										<b>{{ unit.userName }}</b>
-									</template>
-								</i18n-t>
-								<!-- Its moves too, so that a clan can plan its attack and its defence. -->
-								<template v-if="!replay && unit.moves !== undefined">
-									<br />
-									<b>{{ $t('clanBattle.moves', { moves: unit.moves }) }}</b>
-									<template v-if="unit.nextMoveAt">
-										·
-										<ClanBattleCountdown :until="unit.nextMoveAt" :clockOffset="clockOffset" :format="nextMove" />
-									</template>
-								</template>
 							</span>
 						</button>
 						<button
@@ -298,21 +271,7 @@
 				<input v-model="showFights" type="checkbox" />
 				{{ $t('clanBattle.showFights') }}
 			</label>
-			<p v-if="battle.fights.length === 0" class="hint">{{ $t('clanBattle.noFights') }}</p>
-			<ul v-else class="fights">
-				<li v-for="fight in battle.fights" :key="fight.id">
-					<span :class="fight.attackerSide">{{ fight.attacker }}</span>
-					{{ $t('clanBattle.attacked') }}
-					<span :class="fight.attackerSide === 'left' ? 'right' : 'left'">{{ fight.defender }}</span>
-					<small>
-						({{ $t('clanBattle.fighters', { count: fight.fighters }) }},
-						{{ $t(fight.attackerWon ? 'clanBattle.attackerWon' : 'clanBattle.defenderHeld') }})
-					</small>
-					<button class="link" type="button" @click="watching = fight.archiveId">
-						{{ $t('clanBattle.watch') }}
-					</button>
-				</li>
-			</ul>
+			<ClanBattleFights :key="battleId" :battleId="battleId" :latest="battle.fights" @watch="watching = $event" />
 		</section>
 
 		<ClanBattleFight v-if="watching" :key="watching" :archiveId="watching" @close="watching = null" />
@@ -341,6 +300,9 @@ import {
 } from '@dinorpg/core/models/clan/clanBattle.js';
 import ClanBattleCountdown from '../../components/clan/ClanBattleCountdown.vue';
 import ClanBattleFight from '../../components/clan/ClanBattleFight.vue';
+import ClanBattleFights from '../../components/clan/ClanBattleFights.vue';
+import ClanBattleMoves from '../../components/clan/ClanBattleMoves.vue';
+import ClanBattleUnitCard from '../../components/clan/ClanBattleUnitCard.vue';
 import ClanEggRankBadge from '../../components/dinoz/ClanEggRankBadge.vue';
 import DinozMini from '../../components/dinoz/DinozMini.vue';
 import Loading from '../../components/utils/Loading.vue';
@@ -380,12 +342,24 @@ const REPLAY_END_PAUSE_MS = 1500;
 
 export default defineComponent({
 	name: 'ClanBattlePage',
-	components: { ClanBattleCountdown, ClanBattleFight, ClanEggRankBadge, DinozMini, Loading, TitleHeader },
+	components: {
+		ClanBattleCountdown,
+		ClanBattleFight,
+		ClanBattleFights,
+		ClanBattleMoves,
+		ClanBattleUnitCard,
+		ClanEggRankBadge,
+		DinozMini,
+		Loading,
+		TitleHeader
+	},
 	data() {
 		return {
 			battle: null as ClanBattleView | null,
 			spectators: 0,
 			selectedId: null as number | null,
+			/** The square under the mouse, only while a Dinoz stands on it. */
+			hoveredCell: null as string | null,
 			busy: false,
 			watching: null as string | null,
 			popups: [] as Popup[],
@@ -443,6 +417,16 @@ export default defineComponent({
 		},
 		selected(): ClanBattleDinozView | null {
 			return this.boardUnits.find(unit => unit.id === this.selectedId) ?? null;
+		},
+		// By its square, so a rival that can be attacked shows too, under the mark that covers it.
+		hovered(): ClanBattleDinozView | null {
+			return this.boardUnits.find(unit => this.cellName(unit) === this.hoveredCell) ?? null;
+		},
+		showsRoster(): boolean {
+			return !this.replay && !!this.battle?.viewer.side && this.battle.status !== 'finished';
+		},
+		shownUnit(): ClanBattleDinozView | null {
+			return this.hovered ?? this.selected;
 		},
 		replayTotal(): number {
 			return this.replay?.events.length ?? 0;
@@ -801,14 +785,6 @@ export default defineComponent({
 			const percent = this.lifePercent(unit);
 			return percent > 50 ? 'high' : percent > 25 ? 'mid' : 'low';
 		},
-		// The master's label opens away from the board's edges so it is never cut off.
-		masterPlacement(unit: ClanBattleDinozView, rowsAbove = 2): string[] {
-			const width = this.battle?.width ?? 20;
-			return [
-				unit.y < rowsAbove ? 'below' : 'above',
-				unit.x < 3 ? 'fromLeft' : unit.x > width - 4 ? 'fromRight' : 'centred'
-			];
-		},
 		pointCell(event: PointerEvent) {
 			const board = this.$refs.board as HTMLElement | undefined;
 			if (!board || !this.battle) return;
@@ -817,6 +793,8 @@ export default defineComponent({
 			const y = Math.floor(((event.clientY - box.top) / box.height) * this.battle.height);
 			if (x < 0 || y < 0 || x >= this.battle.width || y >= this.battle.height) return;
 			this.showCellName(this.cellName({ x, y }));
+			if (event.pointerType === 'mouse')
+				this.hoveredCell = this.boardUnits.some(unit => unit.x === x && unit.y === y) ? this.cellName({ x, y }) : null;
 		},
 		/** A square named like a chart: column letter, row number. */
 		cellName(cell: ClanBattleCell): string {
@@ -824,7 +802,9 @@ export default defineComponent({
 		},
 		// A mouse leaving the board clears the name; a finger lifting off keeps the last square touched.
 		leaveBoard(event: PointerEvent) {
-			if (event.pointerType === 'mouse') this.showCellName('');
+			if (event.pointerType !== 'mouse') return;
+			this.showCellName('');
+			this.hoveredCell = null;
 		},
 		// Written straight to the page: the pointer crosses squares all the time, and redrawing the
 		// board for each of them made it slow.
@@ -1050,6 +1030,10 @@ $right: #f08a24;
 	gap: 8px;
 	width: min(100%, 620px);
 }
+// On a narrow screen its two parts go apart: the pointed Dinoz over the board, the viewer's under it.
+.side {
+	display: contents;
+}
 // The viewer's Dinoz, one small card each.
 .roster {
 	order: 1;
@@ -1088,9 +1072,9 @@ $right: #f08a24;
 		align-items: center;
 		width: 84px;
 		padding: 3px 2px 4px;
-		border: 1px solid #e8c391;
+		// Those that are at the place but not in the battle stay in the background...
+		border: 1px dashed #d9a76c;
 		border-radius: 4px;
-		background: #fff1d6;
 		box-sizing: border-box;
 		// The frame holds the tallest Dinoz whole (a 40 high one cut its head); the empty part under the
 		// feet, 32 of its 85, is taken back.
@@ -1101,12 +1085,21 @@ $right: #f08a24;
 		&.blocked {
 			opacity: 0.65;
 		}
+		// ...and those that fight wear the colour of their squares on the board.
 		&.onBoard {
+			border: 2px solid $left;
+			background: mix($left, #fff1d6, 30%);
 			cursor: pointer;
+			&.right {
+				border-color: $right;
+				background: mix($right, #fff1d6, 30%);
+			}
+		}
+		&.pointed {
+			box-shadow: 0 0 0 1px #a5512d;
 		}
 		&.selected {
-			border-color: #c97d49;
-			box-shadow: 0 0 0 1px #c97d49;
+			box-shadow: 0 0 0 2px #a5512d;
 		}
 	}
 	strong {
@@ -1142,12 +1135,19 @@ $right: #f08a24;
 }
 // Beside the board wherever the page leaves room at its right: the board stays centred.
 @media (min-width: 840px) and (max-width: 874.98px), (min-width: 940px) {
-	.roster {
+	.side {
 		position: absolute;
 		top: 0;
 		left: calc(100% + 6px);
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
 		width: 96px;
 		max-height: var(--board-height);
+	}
+	.roster {
+		flex: 0 1 auto;
+		min-height: 0;
 		overflow-y: auto;
 		scrollbar-width: thin;
 		ul {
@@ -1318,45 +1318,6 @@ $right: #f08a24;
 			&.low {
 				background: #e8432c;
 			}
-		}
-	}
-	.master {
-		position: absolute;
-		z-index: 6;
-		white-space: nowrap;
-		padding: 2px 6px;
-		border: 1px solid rgb(201 125 73 / 60%);
-		border-radius: 4px;
-		// See-through, so the squares under it stay visible; the shadow keeps the text readable.
-		background: rgb(48 24 10 / 55%);
-		color: #ffe9b3;
-		text-shadow:
-			0 1px 2px #000,
-			0 0 2px #000;
-		font-size: 11px;
-		line-height: 1.2;
-		pointer-events: none;
-		&.above {
-			bottom: calc(100% + 4px);
-		}
-		&.below {
-			top: calc(100% + 4px);
-		}
-		&.moves.above {
-			bottom: calc(200% + 4px);
-		}
-		&.moves.below {
-			top: calc(200% + 4px);
-		}
-		&.centred {
-			left: 50%;
-			transform: translateX(-50%);
-		}
-		&.fromLeft {
-			left: 0;
-		}
-		&.fromRight {
-			right: 0;
 		}
 	}
 }
@@ -1649,8 +1610,7 @@ $right: #f08a24;
 .bar .right {
 	color: inherit;
 }
-.candidates,
-.fights {
+.candidates {
 	margin: 6px 0 0;
 	padding: 0;
 	list-style: none;
@@ -1670,14 +1630,6 @@ $right: #f08a24;
 	}
 	em {
 		color: #a3160f;
-	}
-}
-.fights li {
-	padding: 3px 0;
-	border-top: 1px solid #e8c391;
-	font-size: 0.9em;
-	span {
-		font-weight: bold;
 	}
 }
 .toggle {
