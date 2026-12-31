@@ -1,5 +1,5 @@
 <template>
-	<TitleHeader title="DinoLegado – La aventura de DinoRPG en español" />
+	<TitleHeader title="DinoLegado | Juego gratis para fans de DinoRPG en español" />
 	<div class="homepage">
 		<div class="homepage-container">
 			<!-- The banner with what is drawn on it; its white bottom is cut just below the fight. -->
@@ -48,10 +48,11 @@
 			</div>
 		</div>
 		<section v-if="$i18n.locale.toLowerCase().startsWith('es')" class="welcome-guide">
-			<h1>DinoLegado, una aventura para fans de DinoRPG en español</h1>
-			<p>Explora Dinoland, entrena a tus Dinos y compite con tu clan en este juego de rol gratuito.</p>
+			<h1>DinoLegado, la aventura de DinoRPG en español</h1>
+			<p>DinoLegado es un juego de rol gratuito e independiente creado por fans de DinoRPG. Elige tu primer Dino, entrena sus elementos y explora Dinoland con otros maestros.</p>
+			<p>Para jugar, crea tu cuenta en la barra superior. En Dinovilla, habla con el Guía Michel para empezar tu primera misión.</p>
 			<nav aria-label="Guías de DinoLegado">
-				<a href="/primeros-pasos.html">Primeros pasos</a>
+				<a href="/primeros-pasos.html">Cómo empezar a jugar</a>
 				<a href="/guia-de-dinos.html">Guía de Dinos</a>
 				<a href="/clanes.html">Clanes y torneos</a>
 			</nav>
