@@ -9,43 +9,60 @@ import { type ForumLanguage, translateText } from './translateText.js';
 export const translationBody = z
 	.object({ lang: z.enum(['es', 'fr', 'en', 'de']), poll: z.boolean().optional() })
 	.strict();
-const pending = new Map<string, { result: Promise<string | null>; preview?: string }>();
+const pending = new Map<string, { result: Promise<string | null>; preview?: string; promote?: () => void }>();
 
+function sourceHash(content: string) {
+	return createHash('sha256').update('glossary-v1:').update(content).digest('hex');
+}
+async function cachedBody(messageId: number, lang: ForumLanguage, hash: string) {
+	const [cached] = await prisma.$queryRaw<
+		{ body: string }[]
+	>`SELECT body FROM public.forum_translation WHERE "messageId"=${messageId} AND lang=${lang} AND source_hash=${hash}`;
+	return cached?.body;
+}
 export async function translateMessage(req: FastifyRequest, reply: FastifyReply) {
 	reply.header('Cache-Control', 'private, no-store');
 	const { topicId, messageId } = forumMessageParamSchema.parse(req.params);
 	const { lang, poll } = translationBody.parse(req.body);
 	const visible = { id: messageId, topicId, deletedAt: null, topic: { deletedAt: null } };
-	const message = await prisma.forumMessage.findFirst({ where: visible, select: { content: true } });
+	const message = await prisma.forumMessage.findFirst({ where: visible, select: { content: true, authorName: true } });
 	if (!message) return reply.code(404).send();
 	const original = message.content;
-	const hash = createHash('sha256').update(original).digest('hex');
-	const [cached] = await prisma.$queryRaw<{ body: string }[]>`
- SELECT body FROM public.forum_translation
- WHERE "messageId"=${messageId} AND lang=${lang} AND source_hash=${hash}`;
-	if (cached) return reply.send({ original, content: cached.body });
+	const hash = sourceHash(original);
+	const cached = await cachedBody(messageId, lang, hash);
+	if (cached !== undefined) return reply.send({ original, content: cached });
 	lastRequest = Date.now();
 	const key = [messageId, hash, lang].join(':');
 	let work = pending.get(key);
+	work?.promote?.();
 	let firstPreview: Promise<undefined> | undefined;
 	if (!work) {
-		if (poll) return reply.code(503).send();
+		if (poll) {
+			const completed = await cachedBody(messageId, lang, hash);
+			return completed === undefined ? reply.code(503).send() : reply.send({ original, content: completed });
+		}
 		if (pending.size >= 3) return reply.code(429).send();
 		let notify!: () => void;
 		firstPreview = new Promise<undefined>(resolve => {
 			notify = () => resolve(undefined);
 		});
 		const job: { result: Promise<string | null>; preview?: string } = {
-			result: translateText(
-				original,
-				lang,
-				preview => {
-					job.preview = preview;
-					notify();
-				},
-				messageId
-			)
-				.then(async content => {
+			// Register before the second read. A prior job may have committed and
+			// left pending while the first cache query was in flight.
+			result: cachedBody(messageId, lang, hash)
+				.then(async hit => {
+					if (hit !== undefined) return hit;
+					const content = await translateText(
+						original,
+						lang,
+						preview => {
+							job.preview = preview;
+							notify();
+						},
+						messageId,
+						false,
+						message.authorName ?? ''
+					);
 					// Never hold a database connection while waiting for the translator.
 					const written = await saveTranslation(messageId, topicId, lang, original, hash, content);
 					return written ? content : null;
@@ -106,19 +123,33 @@ export async function warmRecentTranslation() {
 	warming = true;
 	try {
 		// Bound the scan to recent IDs, even on forums with years of history.
-		const [item] = await prisma.$queryRaw<{ id: number; topicId: number; content: string; lang: ForumLanguage }[]>`
- WITH recent AS (SELECT id,"topicId",content,"updatedAt","deletedAt" FROM public.forum_message ORDER BY id DESC LIMIT 25)
- SELECT m.id,m."topicId",m.content,l.lang FROM recent m
+		const [item] = await prisma.$queryRaw<
+			{ id: number; topicId: number; content: string; authorName: string; lang: ForumLanguage }[]
+		>`
+ WITH recent AS (SELECT id,"topicId",content,"authorName","updatedAt","deletedAt" FROM public.forum_message ORDER BY id DESC LIMIT 25)
+ SELECT m.id,m."topicId",m.content,m."authorName",l.lang FROM recent m
  JOIN public.forum_topic t ON t.id=m."topicId"
  CROSS JOIN (VALUES ('fr'),('de'),('en'),('es')) AS l(lang)
  WHERE m."deletedAt" IS NULL AND t."deletedAt" IS NULL
  AND m."updatedAt">now()-interval '1 day' AND char_length(m.content)>=1200
- AND NOT EXISTS (SELECT 1 FROM public.forum_translation c WHERE c."messageId"=m.id AND c.lang=l.lang)
+ AND NOT EXISTS (SELECT 1 FROM public.forum_translation c WHERE c."messageId"=m.id AND c.lang=l.lang AND c.source_hash=encode(sha256(convert_to('glossary-v1:'||m.content,'UTF8')),'hex'))
  ORDER BY m.id DESC,l.lang LIMIT 1`;
 		if (!item || pending.size || Date.now() - lastRequest < 120000) return;
-		const hash = createHash('sha256').update(item.content).digest('hex');
-		const content = await translateText(item.content, item.lang, undefined, item.id, true);
-		await saveTranslation(item.id, item.topicId, item.lang, item.content, hash, content);
+		const hash = sourceHash(item.content);
+		const key = [item.id, hash, item.lang].join(':');
+		let speculative = true;
+		const result = translateText(item.content, item.lang, undefined, item.id, () => speculative, item.authorName ?? '')
+			.then(async content => {
+				return (await saveTranslation(item.id, item.topicId, item.lang, item.content, hash, content)) ? content : null;
+			})
+			.finally(() => pending.delete(key));
+		pending.set(key, {
+			result,
+			promote: () => {
+				speculative = false;
+			}
+		});
+		await result;
 	} finally {
 		warming = false;
 	}
