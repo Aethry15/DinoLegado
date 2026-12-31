@@ -32,8 +32,14 @@ for (const path of pages) {
 	assert.match(html, /<h1>.+<\/h1>/);
 	titles.add(html.match(/<title>(.+)<\/title>/)[1]);
 	for (const other of pages.filter(p => p !== path)) assert.ok(html.includes('href="' + other + '"'), other);
-	if (path === '/') assert.match(html, /DinoRPG en español/);
-	else {
+	if (path === '/') {
+		assert.match(html, /<title>[^<]*DinoRPG[^<]*<\/title>/);
+		assert.match(html, /<h1>[^<]*DinoRPG en español[^<]*<\/h1>/);
+		assert.match(html, /name="description"\s+content="[^"]*DinoRPG en español/);
+	} else if (path === '/primeros-pasos.html') {
+		assert.match(html, /<title>Cómo jugar a DinoRPG en español con DinoLegado<\/title>/);
+	}
+	if (path !== '/') {
 		assert.ok(html.includes('href="' + new URL(path, home) + '"'));
 		assert.doesNotMatch(html, /<script|<form|\/api\//i);
 	}
