@@ -6,6 +6,7 @@ import { fmedalScenario } from './data/fmedalScenario.js';
 import { introScenario } from './data/introScenario.js';
 import { invocScenario } from './data/invocScenario.js';
 import { jeromeTraderScenario } from './data/jeromeTraderScenario.js';
+import { joujouScenario } from './data/joujouScenario.js';
 import { kabukiEggScenario, kabukiScenario } from './data/kabukiScenario.js';
 import { kingScenario } from './data/kingScenario.js';
 import { magnetiteScenario } from './data/magnetiteScenario.js';
@@ -32,6 +33,7 @@ export const scenarioList = {
 	invoc: invocScenario,
 	king: kingScenario,
 	alzaim: alzaimScenario,
+	joujou: joujouScenario,
 	fmedal: fmedalScenario
 } as const;
 

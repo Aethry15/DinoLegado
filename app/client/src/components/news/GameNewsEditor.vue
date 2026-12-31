@@ -72,6 +72,16 @@
 				:busy="busy"
 				@save="saveImage"
 			/>
+			<GameNewsImageEditor
+				v-if="selected && selected.coverRevision != null"
+				cover
+				:key="'cover-' + selected.id + '-' + selected.coverRevision"
+				:stored-image="
+					selected.coverRevision ? NewsService.getCoverUrl(selected.id, selected.coverRevision) : clanChampionship
+				"
+				:busy="busy"
+				@save="saveImage($event, true)"
+			/>
 			<GameNewsPollEditor
 				v-if="selected"
 				:key="`${selected.id}:${selected.revision}`"
@@ -90,6 +100,8 @@ import { useI18n } from 'vue-i18n';
 
 import { api, API_BASE } from '../../utils/http';
 import { parseOfficialNewsContent } from '../../utils/officialNewsContent';
+import clanChampionship from '../../assets/news/clan_championship.webp';
+import { NewsService } from '../../services/news.service';
 import GameNewsImageEditor from './GameNewsImageEditor.vue';
 import GameNewsPollEditor from './GameNewsPollEditor.vue';
 
@@ -197,6 +209,7 @@ type Summary = {
 type Article = Summary & {
 	translations: { lang: Language; title: string; content: string }[];
 	poll: { endAt: string; editable: boolean; options: Partial<Record<Language, string>>[] } | null;
+	coverRevision?: number | null;
 	hasImage?: boolean;
 };
 const emit = defineEmits<{ updated: [] }>();
@@ -326,16 +339,22 @@ function savePoll(poll: { endAt: string; options: Partial<Record<Language, strin
 	if (!article) return;
 	return run(() => change({ action: 'poll', id: article.id, revision: article.revision, ...poll }));
 }
-function saveImage(image: File) {
+function saveImage(image: File, cover = false) {
 	const article = selected.value;
 	if (!article) return;
 	const data = new FormData();
 	data.append('image', image);
 	return run(async () => {
-		const result = await api.put<{ revision: number }>(editor + '/articles/' + article.id + '/image', data, {
-			params: { revision: article.revision }
-		});
-		selected.value = { ...article, revision: result.revision, hasImage: true };
+		const result = await api.put<{ revision: number }>(
+			editor + '/articles/' + article.id + (cover ? '/cover' : '/image'),
+			data,
+			{
+				params: { revision: cover ? article.coverRevision : article.revision }
+			}
+		);
+		selected.value = cover
+			? { ...article, coverRevision: result.revision }
+			: { ...article, revision: result.revision, hasImage: true };
 		saved.value = true;
 		emit('updated');
 	});

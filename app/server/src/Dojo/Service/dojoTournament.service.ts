@@ -12,17 +12,18 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import { dojoUnavailableStates } from '@dinorpg/core/models/dojo/availability.js';
 import { PublicMetada, PublicTournament, TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import { DinozState } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
 import { withUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import TournamentManager from '../../utils/tournamentManager.js';
 import { getPlayerDinozInformationForTeam } from '../Controller/dojoChallenge.controller.js';
 import { createMyTeamSchema, dojoTournamentRequestSchema } from '../Schema/dojo.schema.js';
+import { firstSelectedDino, tournamentPortrait } from './tournamentPortrait.js';
 
 export async function getLatestTournament() {
 	return await prisma.tournament.findFirst({
@@ -134,14 +135,12 @@ export async function createTournamentTeam(req: FastifyRequest, reply: FastifyRe
 			where: {
 				id: { in: teamIds },
 				userId,
-				OR: [
-					{ state: null },
-					{ state: { notIn: [DinozState.frozen, DinozState.sacrificed, DinozState.selling, DinozState.unfreezing] } }
-				]
+				OR: [{ state: null }, { state: { notIn: dojoUnavailableStates } }]
 			},
-			select: { id: true }
+			select: { id: true, name: true, display: true }
 		});
-		if (ownedAndAvailable.length !== new Set(teamIds).size) {
+		const representative = firstSelectedDino(teamIds, ownedAndAvailable);
+		if (!representative || ownedAndAvailable.length !== new Set(teamIds).size) {
 			throw new ExpectedError('dojo.tournament.dinozNotFound');
 		}
 		const existingTeam = await tx.dojo.findUnique({
@@ -155,6 +154,7 @@ export async function createTournamentTeam(req: FastifyRequest, reply: FastifyRe
 				Tournament: { connect: { id: latestTournament.id } },
 				dojo: { connect: { id: currentDojo.id } },
 				dojoId: currentDojo.id,
+				representative,
 				teamCount: teamIds.length
 			}
 		});
@@ -309,6 +309,7 @@ export async function getDojoTournamentFights(req: FastifyRequest, reply: Fastif
 				tournamentTeamRightId: true,
 				tournamentTeamLeft: {
 					select: {
+						representative: true,
 						dinoz: {
 							take: 1,
 							select: {
@@ -321,6 +322,7 @@ export async function getDojoTournamentFights(req: FastifyRequest, reply: Fastif
 				},
 				tournamentTeamRight: {
 					select: {
+						representative: true,
 						dinoz: {
 							take: 1,
 							select: {
@@ -366,44 +368,8 @@ export async function getDojoTournamentFights(req: FastifyRequest, reply: Fastif
 	const transformedFights = fights.map(f => {
 		const fighters = JSON.parse(f.fighters) as FighterRecap[]; // fighters are preserved after player deletion
 		fighters.sort((a, b) => a.id - b.id);
-		const leftDinoz =
-			fighters.filter(fighter => fighter.type === 'dinoz').filter(fighter => fighter.attacker)[0] ??
-			(f.tournamentTeamLeft?.dinoz[0]
-				? ({
-						id: f.tournamentTeamLeft.dinoz[0].id,
-						name: f.tournamentTeamLeft.dinoz[0].name,
-						display: f.tournamentTeamLeft.dinoz[0].display,
-						type: 'dinoz',
-						attacker: true,
-						maxHp: 100,
-						startingHp: 100,
-						energy: 0,
-						maxEnergy: 0,
-						energyRecovery: 0,
-						dark: false,
-						size: 100,
-						entrance: 0
-					} as FighterRecap)
-				: null);
-		const rightDinoz =
-			fighters.filter(fighter => fighter.type === 'dinoz').filter(fighter => !fighter.attacker)[0] ??
-			(f.tournamentTeamRight?.dinoz[0]
-				? ({
-						id: f.tournamentTeamRight.dinoz[0].id,
-						name: f.tournamentTeamRight.dinoz[0].name,
-						display: f.tournamentTeamRight.dinoz[0].display,
-						type: 'dinoz',
-						attacker: false,
-						maxHp: 100,
-						startingHp: 100,
-						energy: 0,
-						maxEnergy: 0,
-						energyRecovery: 0,
-						dark: false,
-						size: 100,
-						entrance: 0
-					} as FighterRecap)
-				: null);
+		const leftDinoz = tournamentPortrait(f.tournamentTeamLeft, fighters, true);
+		const rightDinoz = tournamentPortrait(f.tournamentTeamRight, fighters, false);
 
 		return {
 			id: f.id,

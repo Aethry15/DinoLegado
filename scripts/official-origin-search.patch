@@ -1,0 +1,25 @@
+diff --git a/ops/official-origin.mjs b/ops/official-origin.mjs
+index d5194ad..7808707 100644
+--- a/ops/official-origin.mjs
++++ b/ops/official-origin.mjs
+@@ -126,7 +126,4 @@ export function createOfficialOrigin(frontend) {
+ 		if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405).end();
+-		if (route === '/robots.txt') {
+-			res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+-			return res.end(req.method === 'HEAD' ? undefined : 'User-agent: *\nDisallow: /\n');
+-		}
+-		const isAsset = staticDirs.has(group) || staticFiles.has(route);
++		const searchFile = route === '/robots.txt' || route === '/sitemap.xml';
++		const isAsset = searchFile || staticDirs.has(group) || staticFiles.has(route);
+ 		if (!isAsset && !(route === '/' || (playerPages.has(group) && !extname(route) && route !== '/dojo/test'))) {
+@@ -141,5 +138,9 @@ export function createOfficialOrigin(frontend) {
+ 		}
+-		const type = mime.get(extname(file));
++		const type = route === '/sitemap.xml' ? 'application/xml; charset=utf-8' : mime.get(extname(file));
+ 		const info = type && file.startsWith(root + sep) ? await stat(file).catch(() => null) : null;
+ 		if (!info?.isFile()) return res.writeHead(404).end();
++		if (req.url === '/') {
++			res.removeHeader('X-Robots-Tag');
++			res.setHeader('Link', '<https://www.dinolegado.com/>; rel="canonical"');
++		}
+ 		if (hashedAsset.test(route)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');

@@ -17,7 +17,14 @@
 		<p>{{ $t(loadFailed ? 'newsPage.loadError' : 'newsPage.empty') }}</p>
 		<DZButton v-if="loadFailed" class="button--wrap" @click="getFirstNews()">{{ $t('newsPage.retry') }}</DZButton>
 	</div>
-	<div v-for="news in batch" :key="news.id" :class="news.hide ? 'bloc hide' : 'bloc'" @click="toggleCollapse(news)">
+	<div
+		v-for="news in batch"
+		:key="news.id"
+		class="bloc"
+		:data-news="news.type"
+		:class="{ hide: news.hide, 'bloc--hacked': news.type === 'biosha_hack' }"
+		@click="toggleCollapse(news)"
+	>
 		<div class="news">
 			<div class="newsTitle">
 				<div class="newsImg">
@@ -48,7 +55,13 @@
 			:alt="news.title || 'news'"
 			@error="hideBrokenImage"
 		/>
-		<div class="markdown" v-if="news.content">
+		<HackedNews
+			v-if="news.type === 'biosha_hack' && news.content"
+			:content="news.content"
+			:published-at="news.publishedAt ?? news.createdAt"
+			:over="batch.some(other => other.type === 'biosha_end' && other.id > news.id)"
+		/>
+		<div class="markdown" v-else-if="news.content">
 			<MarkdownRenderer :source="translateNewsContent(news.content)" game-icons />
 		</div>
 		<div class="missingText" v-else>
@@ -73,6 +86,8 @@ import { defineComponent } from 'vue';
 import type { PublicNewsListItem } from '@dinorpg/core/models/news/news.js';
 import type { NewsPageItem } from '@dinorpg/core/models/news/news.js';
 
+import HackedNews from '../components/biosha/HackedNews.vue';
+import { BIOSHA_NEWS_HASH, showBioshaNews } from '../utils/biosha/bioshaNews';
 import Poll from '../components/common/Poll.vue';
 import MarkdownRenderer from '../components/common/MarkdownRenderer.vue';
 import Roadmap from '../components/common/Roadmap.vue';
@@ -92,6 +107,7 @@ const qaPreview = (import.meta.env.VITE_QA_NEWS_PREVIEW ?? []) as QaNewsPreview[
 export default defineComponent({
 	name: 'NewsPage',
 	components: {
+		HackedNews,
 		Poll,
 		Roadmap,
 		TitleHeader,
@@ -169,6 +185,14 @@ export default defineComponent({
 				hide: index !== 0
 			}));
 		},
+		/** The banner of the event brings the player here. */
+		async openBioshaNews() {
+			const news = this.$route.hash === BIOSHA_NEWS_HASH && this.batch.find(article => article.type === 'biosha_hack');
+			if (!news) return;
+			news.hide = false;
+			await this.$nextTick();
+			showBioshaNews();
+		},
 		toggleCollapse(news: NewsPageItem) {
 			news.hide = !news.hide;
 		},
@@ -203,6 +227,7 @@ export default defineComponent({
 						}))
 					: this.mapNewsBatch(newsList);
 				this.page = 1;
+				await this.openBioshaNews();
 			} catch (err) {
 				if (request !== this.newsRequest) return;
 				this.loadFailed = true;
@@ -275,6 +300,9 @@ export default defineComponent({
 		await this.getFirstNews();
 	},
 	watch: {
+		'$route.hash'() {
+			this.openBioshaNews();
+		},
 		currentLanguage: {
 			async handler(newLanguage, oldLanguage) {
 				if (newLanguage === oldLanguage) return;
@@ -551,6 +579,28 @@ export default defineComponent({
 		align-self: center;
 		width: 50%;
 		height: auto;
+	}
+}
+// The news Biosha wrote: the frame turns green and the title slips in two colours.
+.bloc.bloc--hacked {
+	/* Under the bar that stays at the top. */
+	scroll-margin-top: 48px;
+	border-color: #2f8f4a;
+	background: linear-gradient(112deg, #0d2415, #08160d 75%, #050d08);
+	.news .newsTitle {
+		.newsImg {
+			border-color: #2f8f4a;
+		}
+		.newsContent {
+			color: #7fd996;
+			h1 {
+				color: #b9ffc9;
+				font-family: 'Courier New', Courier, monospace;
+				text-shadow:
+					-2px 0 rgb(255 60 60 / 75%),
+					2px 0 rgb(60 220 255 / 75%);
+			}
+		}
 	}
 }
 </style>

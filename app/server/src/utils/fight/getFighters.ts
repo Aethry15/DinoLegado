@@ -491,13 +491,14 @@ export const initializeMonster = (
 		level: monster.level,
 		type: is_reinforcement ? FighterType.REINFORCEMENT : monster.boss ? FighterType.BOSS : FighterType.MONSTER,
 		attacker: teamIndex === 0,
-		maxHp: monster.hp,
+		maxHp: monster.maxHp ?? monster.hp,
 		startingHp: monster.hp,
 		hp: monster.hp,
 		energy: BaseSpecialStats[SpecialStat.ENERGY],
 		maxEnergy: BaseSpecialStats[SpecialStat.ENERGY],
 		resilience: monster.resilience,
 		...(monster.firstBlow ? { firstBlow: monster.firstBlow } : {}),
+		...(monster.damageTaken ? { damageTaken: monster.damageTaken } : {}),
 		stats: {
 			base: {
 				[ElementType.AIR]: monster.elements.air,

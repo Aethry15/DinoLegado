@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { BIOSHA_MAX_HP } from '../biosha/bioshaEvent.js';
 import { MapZone } from '../enums/MapZone.js';
 import { EntranceEffect } from '../fight/transpiler.js';
 import { Skill } from '../skills/skillList.js';
@@ -88,7 +89,9 @@ export enum Boss {
 	BELIUS = 'BELIUS',
 	BELIUS_2 = 'BELIUS_2',
 	TAURUS_2 = 'TAURUS_2',
-	RHUBARBAPAPA = 'RHUBARBAPAPA'
+	RHUBARBAPAPA = 'RHUBARBAPAPA',
+	// Bioshas Atack
+	BIOSHA = 'BIOSHA'
 }
 
 export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
@@ -1813,5 +1816,38 @@ export const bossList: Readonly<Record<Boss, MonsterFiche>> = {
 		skills: [Skill.BOULE_DE_FEU, Skill.CONCENTRATION, Skill.COUP_DOUBLE, Skill.ESQUIVE],
 		zones: [],
 		canBeCaptured: false
+	},
+	/**
+	 * Biosha, el jefe del evento «Bioshas Atack». Su vida es una sola para todo el servidor:
+	 * cada ataque empieza con la que le queda (`hp`) sobre la total (`maxHp`). Las demás estadísticas son las
+	 * del Venerable, con algo más de defensa, y su Ráfaga binaria pega como el ataque de este.
+	 */
+	[Boss.BIOSHA]: {
+		id: Boss.BIOSHA,
+		boss: true,
+		name: 'biosha',
+		level: 50,
+		elements: {
+			fire: 0,
+			wood: 0,
+			water: 0,
+			lightning: 0,
+			air: 0
+		},
+		bonus_attack: 0,
+		// The Venerable has 60: with it, the strongest groups ended with him too soon.
+		bonus_defense: 80,
+		resilience: 0,
+		hp: BIOSHA_MAX_HP,
+		maxHp: BIOSHA_MAX_HP,
+		// The XP of about an ordinary fight, before BIOSHA_XP_MULTIPLIER, and 15 % more gold than one.
+		xp: 20,
+		gold: 1.15,
+		odds: 0,
+		skills: [Skill.M_BIOSHA_BINARY],
+		zones: [],
+		canBeCaptured: false,
+		noMove: true,
+		entrance: EntranceEffect.FALL
 	}
 };

@@ -248,7 +248,8 @@ export default defineComponent({
 			if (!this.selectedItems[name]) {
 				this.selectedItems[name] = { type, count: 0 };
 			}
-			const nextCount = this.selectedItems[name].count + value;
+			const current = this.selectedItems[name].count;
+			const nextCount = current === 0 && value === -1 ? item.quantity : current + value;
 			if (nextCount < 0) return;
 			if (nextCount > item.quantity) {
 				this.$toast.open({

@@ -15,6 +15,8 @@ export enum NewsType {
 	EVENT_BASTILLE_DAY = 'event_bastille_day',
 	MONSTER_HUNT_START = 'monster_hunt_start',
 	MONSTER_HUNT_END = 'monster_hunt_end',
+	BIOSHA_HACK = 'biosha_hack',
+	BIOSHA_END = 'biosha_end',
 	STORY = 'story',
 	ANNOUNCE = 'announce'
 }

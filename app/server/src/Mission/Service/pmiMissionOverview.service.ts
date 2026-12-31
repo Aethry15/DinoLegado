@@ -23,8 +23,9 @@ import {
 import { prisma } from '../../prisma.js';
 import { readMonislScenarioState } from '../../Scenario/Service/monislScenarioState.service.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
+import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 import { canReadClinicMissions } from '../Controller/clinicMission.access.js';
-import { getMissionDefinitions } from '../Controller/mission.registry.js';
+import { getMissionDefinitions, getMissionDefinitionsByGroup } from '../Controller/mission.registry.js';
 import { checkMissionStartCondition } from '../Controller/mission.startConditions.js';
 import { getPmiMissionRewards, listPmiMissionRewardLogs } from './pmiMissionRewards.service.js';
 
@@ -182,12 +183,32 @@ export async function getPmiMissionAccountOverview(
 	userId: string
 ): Promise<PmiMissionAccountOverview> {
 	await assertPmi(tx, userId);
-	const dinoz = await tx.dinoz.findMany({ where: { userId }, select: pmiDinozSelect, orderBy: { id: 'asc' } });
+	const dinoz = await tx.dinoz.findMany({
+		where: { userId, ...rosterDinozWhere },
+		select: pmiDinozSelect,
+		orderBy: [{ order: 'asc' }, { id: 'asc' }]
+	});
 	const visibility = await readVisibility(tx, userId, dinoz);
 	const counts = countVisibleMissions([]);
+	// The book counts full chains, even if later steps cannot yet be started.
+	const catalogTotal = getMissionDefinitions().filter(
+		m => missionDialogs.has(m.group) && (m.group !== 'infirmiere' || visibility?.clinic)
+	).length;
 	const summaries: PmiMissionAccountOverview['dinoz'] = [];
 	for (const entry of dinoz) {
-		const individual = countVisibleMissions(await getVisibleMissions(tx, entry, visibility));
+		const visible = await getVisibleMissions(tx, entry, visibility);
+		const individual = countVisibleMissions(visible);
+		const progress = new Map<string, PmiMissionAccountOverview['dinoz'][number]['progress'][number]>();
+		for (const { definition, npc, previous } of visible) {
+			if (!previous) continue;
+			const group = progress.get(definition.group) ?? {
+				npcNameKey: npc.name,
+				completed: 0,
+				total: getMissionDefinitionsByGroup(definition.group).length
+			};
+			if (previous.isCompleted) group.completed++;
+			progress.set(definition.group, group);
+		}
 		counts.completed += individual.completed;
 		counts.inProgress += individual.inProgress;
 		counts.available += individual.available;
@@ -197,9 +218,12 @@ export async function getPmiMissionAccountOverview(
 			name: entry.name,
 			display: entry.display,
 			frozen: entry.state === DINOZ_STATE.frozen,
+			catalogTotal,
+			progress: [...progress.values()],
 			counts: individual
 		});
 	}
+	summaries.sort((a, b) => Number(a.frozen) - Number(b.frozen));
 	return { counts, dinoz: summaries };
 }
 
@@ -209,7 +233,10 @@ export async function getPmiMissionOverview(
 ): Promise<PmiMissionGroup[]> {
 	const { userId, dinozId } = params;
 	await assertPmi(tx, userId);
-	const dinoz = await tx.dinoz.findFirst({ where: { id: dinozId, userId }, select: pmiDinozSelect });
+	const dinoz = await tx.dinoz.findFirst({
+		where: { id: dinozId, userId, ...rosterDinozWhere },
+		select: pmiDinozSelect
+	});
 	if (!dinoz) throw pmiForbidden();
 
 	const visibility = await readVisibility(tx, userId, [dinoz]);

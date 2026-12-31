@@ -82,7 +82,7 @@ export async function resetUser(req: FastifyRequest<{ Body: { password: string }
 					matelasseur: false,
 					messie: false,
 					discoveredSkills: [],
-					keepSeedReincarnationCount: 0,
+					// Special reincarnations are a lifetime quota for this account.
 					classicReincarnationCount: 0
 				}
 			});

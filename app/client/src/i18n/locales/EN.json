@@ -1,4 +1,22 @@
 {
+	"forumPoll": {
+		"create": "Create poll",
+		"question": "Question",
+		"option": "Option",
+		"add": "Add option",
+		"remove": "Remove last option",
+		"days": "Duration in days (1–30)",
+		"publish": "Publish poll",
+		"cancel": "Cancel",
+		"total": "Total votes",
+		"ends": "Closes",
+		"closed": "Poll closed",
+		"mine": "Your vote",
+		"vote": "Vote",
+		"login": "Sign in to vote.",
+		"invalid": "Enter a question and distinct options without leaving blanks.",
+		"error": "Could not save. Check your permissions and try again."
+	},
 	"demonShop": {
 		"life": "Health {life}/{max}",
 		"offersTab": "Offers",
@@ -16,7 +34,7 @@
 		"sacrificeWait": "You recovered this Dino less than 48 hours ago. You cannot sell it again yet.",
 		"cannotSacrifice": "Remove the Dino from groups and activities and unequip its items before selling it.",
 		"unknownPrice": "There is no price for this level yet.",
-		"ticketCapacity": "This sale would exceed the 8,000 Demon Token limit.",
+		"ticketCapacity": "This sale would exceed the 12,000 Demon Token limit.",
 		"tradeChanged": "This trade has changed. Refresh and try again.",
 		"details": "Details",
 		"hideDetails": "Hide details",
@@ -442,7 +460,6 @@
 		"clans": "Clans",
 		"clanTreasure": "Clan Treasure",
 		"completion": "Completion",
-		"contactEmail": "contact{'@'}dinorpg.fr",
 		"details": "Details",
 		"dinoz": "Dinoz",
 		"dojo": "Dojo",
@@ -508,7 +525,8 @@
 			"saved": "{name} finished {shifts} shift(s) in the mine ({zone}). Stored so far: {loot}.",
 			"paid": "{name} left the mine ({zone}) and got: {loot}.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
-		}
+		},
+		"bioshaReward": "Biosha has fallen! This is the prize for the whole server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Login",
@@ -725,7 +743,9 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
-		"mine": "DinoLegado [ Mine ]"
+		"mine": "DinoLegado [ Mine ]",
+		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"itinerant": "DinoLegado [ Travelling Merchant ]"
 	},
 	"adminPage": {
 		"news": {
@@ -824,6 +844,10 @@
 				"limit": "Reduce formatting or text (maximum 5,000 characters).",
 				"left": "Align left",
 				"clear": "Clear formatting",
+				"photo": "Insert image",
+				"icons": "Icons",
+				"compress": "Compressing image…",
+				"photoError": "Unable to insert image. Use PNG, JPG, WebP or GIF up to 10 MB and 32 megapixels.",
 				"unlink": "Remove link",
 				"confirm": "Open a link to {domain}?"
 			},
@@ -1048,7 +1072,7 @@
 			"cashPrice": ":gold: The cash prize for this tournament is {cashPrice} :gold:!!",
 			"noTeam": "You have not registered a team for this tournament."
 		},
-		"createTournamentTeam": "You do not have a team for the next tournament. The team must be made up of {team} Dinoz at maximum level {level}. Accepted Dinoz races are **{races}**. They have already been filtered for you.",
+		"createTournamentTeam": "You have no team for the next tournament. Choose exactly **{team} Dinoz** of **level {level} or lower** from at least **{racesMin} different races**. Only eligible races are shown: **{races}**.",
 		"qualification": "You have until **{qualificationEnd}** to be amongst the 64 first players in the Dojo ranking in order to qualify for the group phase of the tournament. The group phase will start at **{poolsStart}**, get ready!&&The cash prize is currently **{cashPrice}** :gold:.",
 		"pools": "The group stages are underway, and will finish on {finalsStart}. &&The cash price is now **{cashPrice}** :gold:.",
 		"finals": "And here are the long-awaited final stages && The cash price has been set at **{cashPrice}** :gold:.",
@@ -1164,7 +1188,7 @@
 			"start": {
 				"title": "New Inter Dojo Tournament",
 				"excerpt": "A new Inter-Dojo Tournament begins! Prepare your teams and fight for glory!",
-				"content": "## Tournaments\n\nThe qualifying rounds will take place until {endDate}. The team creation rules are:\n\n* Teams consist of {teamSize} members with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards will be as follows:\n\n* For 1st place, a rare Toufufu egg, a legendary box, and 15% of the cash prize.\n* For 2nd place, a Toufufu egg, a legendary box, and 10% of the cash prize.\n* For 3rd and 4th place, a Toufufu egg, an epic box, and 7.5% of the cash prize each.\n* For 5th to 8th place, a rare box and 4% of the cash prize each.\n* For 9th to 16th place, a rare box and 2% of the cash prize each.\n* For 17th to 32nd place, 1% of the cash prize each.\n* For 33rd to 48th place, 0.75% of the cash prize each.\n* For 49th to 64th place, 0.625% of the cash prize each.\n\n### Qualification Rewards\n\nDon't forget that there are rewards for players who reach the 500, 750, 1000, 1200, 1300, and 1400 point milestones at the end of the qualifying rounds!\n\nGood luck to everyone in the tournament!"
+				"content": "## Tournaments\n\nThe qualifying rounds will take place from {startDate} to {endDate}. The team creation rules are:\n\n* Teams consist of {teamSize} members with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards will be as follows:\n\n* For 1st place, a rare Toufufu egg, a legendary box, and 15% of the cash prize.\n* For 2nd place, a Toufufu egg, a legendary box, and 10% of the cash prize.\n* For 3rd and 4th place, a Toufufu egg, an epic box, and 7.5% of the cash prize each.\n* For 5th to 8th place, a rare box and 4% of the cash prize each.\n* For 9th to 16th place, a rare box and 2% of the cash prize each.\n* For 17th to 32nd place, 1% of the cash prize each.\n* For 33rd to 48th place, 0.75% of the cash prize each.\n* For 49th to 64th place, 0.625% of the cash prize each.\n\n### Qualification Rewards\n\nDon't forget that there are rewards for players who reach the 500, 750, 1000, 1200, 1300, and 1400 point milestones at the end of the qualifying rounds!\n\nGood luck to everyone in the tournament!"
 			},
 			"end": {
 				"title": "End of the Inter-Dojo Tournament!",
@@ -1204,7 +1228,7 @@
 				"start": {
 					"title": "🎂 Happy Birthday DinoRPG!",
 					"excerpt": "From July 1 to 11, log in every day to receive a Birthday Ticket and try your luck at the Port of Prêche!",
-					"content": "On **July 4**, DinoRPG celebrates its birthday! 🎉\n\nTo celebrate, a special surprise awaits every Dinoz tamer!\n\n## 🎟️ A daily gift!\n\nFrom **July 1 to 7**, log in each day to receive **1 Birthday Ticket** directly in your inventory.\n\n## 🏖️ Head to the Port of Prêche!\n\nUse your tickets to play the **special birthday scratch grid** and discover amazing treasures and exclusive rewards!\n\nEach ticket lets you **scratch 3 squares**.\n\nDon't forget to log in every day to maximize your chances!\n\n🎉 The entire DinoRPG Remastered team thanks you for keeping this adventure alive. Happy Birthday DinoRPG!"
+					"content": "On **July 4**, DinoRPG celebrates its birthday! 🎉\n\nTo celebrate, a special surprise awaits every Dinoz tamer!\n\n## 🎟️ A daily gift!\n\nFrom **July 1 to 7**, log in each day to receive **1 Birthday Ticket** directly in your inventory.\n\n## 🏖️ Head to the Port of Prêche!\n\nUse your tickets to play the **special birthday scratch grid** and discover amazing treasures and exclusive rewards!\n\nEach ticket lets you **scratch 3 squares**.\n\nDon't forget to log in every day to maximize your chances!\n\n🎉 The entire DinoLegado team thanks you for keeping this adventure alive. Happy Birthday DinoRPG!"
 				}
 			},
 			"bastille_day": {
@@ -1226,7 +1250,8 @@
 				"excerpt": "The dark monsters have been driven back! Discover the three best hunters of this edition.",
 				"content": "The Monster Hunt is officially over!\n\nThanks to the efforts of the Dinoz Masters, the invasion of the dark monsters has been stopped. Final ranking rewards have been distributed to the eligible players.\n\n### Top 3 hunters\n\n**Position — Master — Points — Items**\n\n{topPlayers}\n\nCongratulations to everyone who took part and helped defend Dinoland!\n\n[View the full ranking]({rankingUrl})"
 			}
-		}
+		},
+		"noTranslation": "Translation unavailable."
 	},
 	"newsPage": {
 		"qaWelcome": {
@@ -1385,7 +1410,8 @@
 			"subscription": "Unable to update your subscription to this topic.",
 			"restoreMessage": "Unable to restore this message.",
 			"deleteTopic": "Could not delete the topic.",
-			"moderateMessage": "Unable to moderate this message."
+			"moderateMessage": "Unable to moderate this message.",
+			"deleteMessage": "Could not delete the message."
 		}
 	},
 	"button": {
@@ -1448,6 +1474,7 @@
 			"explanation": "You can reincarnate your Dinoz and change its destiny:",
 			"list2": "All its levels will be randomized again."
 		},
+		"quota": "Special reincarnations remaining on your account: {remaining} of {limit}.",
 		"renacerWarning": "Use special reincarnation for {price} gold? Each Dinoz can use it only once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},
@@ -1806,7 +1833,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Too many accounts were created from this browser this month. Please try again next month.",
 		"Too_many_accounts_created_from_this_network_this_month": "Too many accounts were created from this network this month. Please try again next month.",
 		"userNotFound": "Player {userId} has been deleted or no longer exists.",
-		"dinozNotFound": "The Dinoz {{id}} was not found.",
+		"dinozNotFound": "Dinoz not found.",
 		"dinozDoesNotBelongToUser": "Dinoz {dinozId} doesn't belong to player {userId}.",
 		"invalidId": "id was not found.",
 		"invalidSkillId": "Skill id is invalid",
@@ -1817,7 +1844,7 @@
 		"missingIrma": "You need an Irma potion to do this action.",
 		"dinozCannotLvlUp": "The Dinoz cannot level up because it is registered to the Inter Dojo Tournament.",
 		"dead": "Your Dinoz is dead.",
-		"backpackFull": "There aren't any free space in the backpack of this dinoz.",
+		"backpackFull": "This Dinoz has no free equipment slots.",
 		"OnlyLettersAndNumbers": "Use 1 to 12 characters for your Dinoz’s name. Letters, numbers, hyphens, apostrophes and single spaces between words are allowed.",
 		"tooManyActiveDinoz": "You have too many active Dinoz.",
 		"notEnoughIngredients": "You don't have enough ingredients.",
@@ -1828,11 +1855,13 @@
 		"tooManyMagicItemEquiped": "Your Dinoz cannot equip more magical items.",
 		"notEnoughItems": "You don't have enough of this item.",
 		"notEnoughMoney": "You don't have enough gold.",
+		"specialReincarnationLimit": "Your account has reached the special reincarnation limit.",
 		"renacerPriceChanged": "Reload to confirm the special reincarnation price.",
 		"maxQuantityInventory": "You already too many of this item in your inventory.",
 		"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
 		"fightTooSoon": "Wait a moment before fighting again.",
 		"noFight": "Today, the swamp is surrounded by a thick fog. You won't find any monsters to fight.",
+		"missionWaitActive": "A Dinoz is waiting on a mission. You can move when the countdown ends.",
 		"noMovement": "Today, the swamp is flooded ! You can't move there. You'll have to wait tomorrow to get out of this quagmire.",
 		"cannotFollowSelf": "A Dinoz can't follow himself.",
 		"lifeCannotExceedMaxLife": "Life can't exceed maximum life.",
@@ -1913,7 +1942,21 @@
 				"quest": "Your account has not finished the quest of that area.",
 				"skill": "Your Dinoz has no skill to gather in that area."
 			}
-		}
+		},
+		"biosha": {
+			"notActive": "The battle against Biosha is not under way.",
+			"defeated": "Biosha has already fallen.",
+			"tooSoon": "It has not been 5 minutes since your last attack on Biosha.",
+			"alreadyAttacking": "Your last attack is still waiting for its turn.",
+			"queueFull": "Too many players are attacking Biosha. Try again in a few seconds.",
+			"wrongPlace": "Your Dinoz must be in Forcebrut to face Biosha.",
+			"followsLeader": "Your Dinoz is following another one. Attack with the leader of the group.",
+			"unavailableDinoz": "Your Dinoz is busy and cannot fight right now.",
+			"costChanged": "The actions of your Dinoz have changed. Check what it costs now and attack again."
+		},
+		"noShop": "The shop is unavailable.",
+		"error": "Something went wrong.",
+		"maxParticipantInThread": "This conversation has reached its participant limit."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -1948,7 +1991,8 @@
 			"event": "Event",
 			"eventPlayers": "Event - Players",
 			"eventClans": "Event - Clans",
-			"monsterHunt": "Monster Hunt"
+			"monsterHunt": "Monster Hunt",
+			"biosha": "Biosha"
 		},
 		"th": {
 			"pos": "Pos.",
@@ -2132,6 +2176,13 @@
 			"triceragnon": "Tricerithumps"
 		},
 		"description": {
+			"winks_demon": "Demon variant of the Winks breed. Winks have strange powers. They are rare Dinoz who can mutate, both temporarily and permanently. They have developed in time a veritable science, passed from generation to generation.",
+			"gorilloz_demon": "Demon variant of the Gorilloz breed. Gorilloz are guardians of Dinoland's large forests, especially the Grumhel Forest. Although they are strong and ferocious, they rarely show themselves unless they must protect their territory from intruders. Gorilloz are at one with nature, and behind their stern looks they are very intelligent Dinoz.",
+			"wanwan_demon": "Demon variant of the Wanwan breed. Wanwan were once considered man's best friend, before they returned to the wild. Wanwan are vivacious, able to make multi-assaults, and their long, sharp teeth are deadly. Their fur conducts electricity, enabling them to store lightning and discharge when they choose.",
+			"pigmou_demon": "Demon variant of the Softpig breed. Softpigs are small animals, renowned for their ferocity and stubbornness. They only understand those more powerful than themselves. For this reason they are notoriously hard to tame, but once a Master has established his authority, they will defend him without fail.",
+			"planaille_demon": "Demon variant of the Glidwings breed. Glidwings are strange flying Dinoz. Their body contains many small receptors and muscles perfectly accustomed to control every inch of their wings. This enables them to manipulate and amplify wind and electricity, which they can use as powerful weapons. Although it must be said that they are not very intelligent and are easily controlled by a Master.",
+			"moueffe_demon": "Demon variant of the Moueffe breed. Moueffes are distant cousins of Dragons, and are proud of it. They love fire, have a tough and resistant hide, plus an outstanding sense of combat.",
+			"kabuki_demon": "Demon variant of the Kabuki breed. Natives of the Caushemesh mountains, only a few Kakubis can be found in Dinotown Kingdom. People say that a small group of them exist, living isolated on a Southern island. In any case, they are fierce fighters !",
 			"winks": "Winks have strange powers. They are rare Dinoz who can mutate, both temporarily and permanently. They have developed in time a veritable science, passed from generation to generation.",
 			"sirain": "Sirains are masters of the Atlanteid Islands. They have good tactical knowledge and always keep cool head in battle. Due to these skills, they can expose their opponents' weaknesses.",
 			"castivore": "Covered in thick hair, Castivorous are peaceful herbivores. Despite their small legs they are very agile and can run quite fast. They are loyal companions to their masters and don't cause any trouble, except when they shed their thick coat of fur.",
@@ -2478,7 +2529,7 @@
 			"Immaterial": "Intangible",
 			"Flight": "Flight",
 			"Capture": "Catch",
-			"Venerable": "",
+			"Venerable": "Venerable’s Attack",
 			"Renforts": "Reinforcements",
 			"Resistance": "Resistance",
 			"ElementalDisciple": "Elemental Disciple",
@@ -2500,12 +2551,15 @@
 			"Tornado": "Tornado",
 			"Untouchable": "Intangibility",
 			"HealGroup": "Group Heal",
-			"Grizou": "",
+			"Grizou": "Firedamp Explosion",
 			"AllForOne": "All For One",
 			"DemyomAttack": "Psychic Attack",
 			"DemyomHeal": "",
 			"FrukopterFlight": "Flight",
-			"VegetoxDefender": "Defend"
+			"VegetoxDefender": "Defend",
+			"BioshaBinary": "Binary burst",
+			"BioshaReboot": "Forced reboot",
+			"BioshaVirus": "Virus swarm"
 		},
 		"description": {
 			"GriffesEnflammees": "Increase the strength of all Fire **assaults** by 7",
@@ -3618,7 +3672,7 @@
 			"advice": "**Daily Tip:**",
 			"advice_1": "Do you want to play again without having to wait for tomorrow? Madam Irma's potion is here for you!",
 			"buy": "Buy",
-			"sell": "Sell for {gold} :gold:",
+			"sell": "Sell for {sell} :gold:",
 			"title": "Merchant: ",
 			"price": "Price:",
 			"flying": {
@@ -4212,7 +4266,8 @@
 			"sneak": "Cross the area without being seen by Grizorg's guards.",
 			"stop_union": "Your Dinoz is waiting for reinforcements in front of the gate of Caushemesh. It takes 14 Dinoz to break it down.",
 			"enter_door": "14 Dinoz have gathered to break down the gate leading to Caushemesh!",
-			"mine": "Send your Dinoz to gather on its own for 24-hour shifts, or see how its shift is going."
+			"mine": "Send your Dinoz to gather on its own for 24-hour shifts, or see how its shift is going.",
+			"biosha": "Biosha is waiting in Forcebrut. Attack him with your group before he destroys DinoLegado."
 		},
 		"name": {
 			"fight": "Fight",
@@ -4265,7 +4320,9 @@
 			"sneak": "Infiltrate",
 			"stop_union": "Leave the formation",
 			"enter_door": "Go through the gate",
-			"mine": "Mine"
+			"mine": "Mine",
+			"biosha": "Face Biosha",
+			"mission": "Mission"
 		}
 	},
 	"fight": {
@@ -4298,6 +4355,7 @@
 			"open": "Look up receipt"
 		},
 		"playerRecovery": {
+			"replayFailed": "The Dojo replay could not be displayed.",
 			"receiptReview": "The result could not be verified. This lookup neither starts nor settles a fight.",
 			"error": "The battle animation could not load. You can view the summary.",
 			"retry": "Retry the animation",
@@ -4336,7 +4394,7 @@
 			"wolf": "Wolf",
 			"gluon": "Gluon",
 			"greeng": "Green giant",
-			"coq": "Giant Chicken | Giant Chicken | Giant Chickens",
+			"coq": "Giant Chicken",
 			"piglou": "Piglounou",
 			"piglo2": "Pigloubi",
 			"piglo3": "Piglouglou",
@@ -4353,10 +4411,10 @@
 			"korgon": "Facetious Korgon",
 			"barche": "Baby Archelion",
 			"flam": "Flamelet",
-			"cobra": "Cobraziero | Cobraziero | Cobrazieros",
+			"cobra": "Cobraziero",
 			"goblin": "Goblin",
-			"bat": "Tawny-Bat | Tawny-Bat | Tawny-Bats",
-			"ronciv": "Bramble Eater | Bramble Eater | Bramble Eaters",
+			"bat": "Tawny-Bat",
+			"ronciv": "Bramble Eater",
 			"gardien": "Tree Guardian",
 			"grdien": "Tree Guardian",
 			"rkrgns": "Korgon Reinforcement",
@@ -4365,7 +4423,7 @@
 			"ewater": "Water Elemental",
 			"efire": "Fire Elemental",
 			"vener": "The Venerable",
-			"rasca": "Old Scorpscuba | Old Scorpscuba | Old Scorpscubas",
+			"rasca": "Old Scorpscuba",
 			"eearth": "Earth Elemental",
 			"pirask": "Pirhan-os",
 			"megawf": "Mega-wolf",
@@ -4497,6 +4555,7 @@
 			"upgrd": "Summit Guardian",
 			"updwn": "Lower Guardian",
 			"rhubar": "Spirit of Rhubabao'riley",
+			"biosha": "Biosha",
 			"vol1": "Merguez Thief"
 		},
 		"status": {
@@ -4686,10 +4745,14 @@
 			"itemGain": "Win: **{gold}** :gold: — Total: **{total}** :gold:",
 			"unlockAt": "Available on {date}",
 			"claim": "Recover",
-			"maxDeposit": "Dépôt maximum : {gold} :gold:"
+			"maxDeposit": "Maximum deposit: {gold} :gold:"
 		}
 	},
 	"pmi": {
+		"dinos": "Dinoz",
+		"missions": "Missions",
+		"total": "Total",
+		"intro": "With {book}, you can track the missions of each of your Dinoz.",
 		"title": "Illustrated Mission Guidebook",
 		"navigation": "My Dinoz’s quests",
 		"openDinozMenu": "Open my Dinoz menu",
@@ -4735,6 +4798,350 @@
 		}
 	},
 	"npc": {
+		"joujou": {
+			"names": {
+				"papy": "Grandpa Joe",
+				"baofan": "Bao's Fan",
+				"baobob": "Bao Bob",
+				"baobabe": "Bao Babe",
+				"tourist_grill": "Grilled Tourist",
+				"al_zaimeur": "Al Zaimeur",
+				"dian": "Dian Korgsey",
+				"trader": "Jerome K.",
+				"hogan": "Rocky Outpost",
+				"eugene": "Professor Eugene"
+			},
+			"s0": {
+				"dialog": {
+					"jouetPerdu": "I am that, I'm shattered. Al has gotten this idea into his head that he wants to find all his childhood toys, and we've now been frantically searching for them for several days now. I had completely forgotten this, but quite a number of years ago I had a car boot sale and most of them disappeared. Now it's impossible to get our hands on them. Maybe you could help us out if you have the time?",
+					"questionok": "Excellent! I reckon the best place to start is if you help me to find his GameBoy, if we can find that he'll most likely hide in his room and play with it constantly for weeks!",
+					"questionko": "You skip out of sight: Clap, Toe, Stand, Snap, Step, Step, Stomp, Stamp, Stomp, Spank,Chug,Brush, Brush, Leap, Heel, Dig, Slide, Pull back, Pick, Scuffle and you finish by switching to the balls! You're finally ready for your class, but you look ridiculous in those huge clogs...",
+					"feminin": "Erm what? I don't know what you mean - I didn't say anything...",
+					"mouais": "So are you going to help us find this thing or not?",
+					"gameboy": "(Sighs....) Yes, of course!! You can arrange it all with Al, yes? You might want to try looking for a young child who might have found it already. Good luck then, and thanks for your help."
+				},
+				"choice": {
+					"jouetPerdu": "You look tired!",
+					"questionko": "Ah... bad timing, I've got... a erm a tap dancing class in 30 minutes!",
+					"questionok": "I've always enjoyed hunting for lost objects.",
+					"gameboy": "OK, game on! If I get my hands on it can I play with it a bit too?",
+					"feminin": "Erm... are you sure you don't want to rephrase that?",
+					"mouais": "Ah ok! (yeah... we all heard you)"
+				}
+			},
+			"s1": {
+				"dialog": {
+					"gameboy1": "Hum... Errr... no, sorry, you know my only Hero is Bao Bob! I train all day, I have no time for kids' stuff."
+				},
+				"choice": {
+					"gameboy1": "You don't happen to know where I might find an old GameBoy which belonged to Grandpa Joe's son?"
+				}
+			},
+			"s2": {
+				"dialog": {
+					"gameboy": "Oh, don't even talk to me about it young Dinoz master, that infernal machine will cost me all my young disciples. You are aware of the choice that faces our young ones? Either work hard to become a reknowned Dinoz Master, or, instantly become a super hero, but only in the world according to that little picture box... Ah yes, I don't know much about that machine, but you can talk to my young disciple, he's got one.",
+					"ahbon": "Ahahahah, his training! I really need some new ideas for exercises for tomorrow. If you manage to wrestle that machine from his grasp, I'd be ever so grateful. One thing is certain, when I was a disciple, my master would never have accepted that... we're too relaxed these days."
+				},
+				"choice": {
+					"gameboy": "You haven't heard anyone talking about a GameBoy have you?",
+					"ahbon": "Really? He told me that what with all his training, he didn't have time to play with such things."
+				}
+			},
+			"s3": {
+				"dialog": {
+					"gameboy2": "What? But... erm no - not at all. I'm... just keeping it as a souvenir! It's a cracking piece of equipment! I won it in a massive fight, I took on 25 MONSTERS, and saved the lives of 12 PEOPLE. One of the people I rescued gave it to me to thank me because he was blown away by my skills.",
+					"end_rien": "You leave without the console. Where else in Dinoland might I find one though? Maybe I should insist...",
+					"gameboy2_2": "Ah... erm... you've already heard that story?",
+					"gameboy2_3": "(Unlucky!) But it's just that... pfff... I want to keep the GameBoy, I love playing it...",
+					"gameboy2_4": "Yeah, maybe... However, that'd need to be something much cooler (I'm not sure you'll be able to find that though... haha).",
+					"gameboy2_5": "You set off in search of something cool..."
+				},
+				"choice": {
+					"gameboy2": "So, instead of training, you sit around playing the GameBoy?",
+					"gameboy2_1": "Wow!! Impressive. I understand you want to hang on to it. I guess Al is out of luck.",
+					"gameboy2_2": "Ah? I thought it was Bao Bob who saved all those people that day.",
+					"gameboy2_3": "Yes, I read the DailyDino archives the last time I was at Grandpa Joe's place.",
+					"gameboy2_4": "I understand. However, maybe we could do some kind of exchange for something that you'd like to have even more?",
+					"gameboy2_5": "OK, I'll see what I can come up with."
+				}
+			},
+			"s4": {
+				"dialog": {
+					"begin": "Good day young Dinoz master. I hear you're looking for something special? Would you care to tell me why you're in search of such a thing?",
+					"fanbao": "Ah I understand better now. So you need something he deems really valuable, and there's not much that'll impress him more than something belonging to his hero. Unfortunately I don't have anything i can give you. I'm really sorry...",
+					"mince": "You leave empty-handed, wondering what manner of object could possibly have as much value to the young pupil as something belonging to his hero?",
+					"photo": "A photo? How on earth could that be of interest to him?",
+					"fan": "...... No, I'm sorry, there's nothing I can do for you! (No, but!)",
+					"belle": "Oh but that's adooooooorable!! Listen, I know that a tourist came to photograph the Venerable, but he got roasted before he managed to take the picture. maybe we could ask him to do that?",
+					"allons": "What.. huh? wha...? No. Leave me alone. You and your innocent-civilian-toasting, fire-breathing boyfriend... Hhhheeeeeeeeellllllppppp!!!!",
+					"demande": "Don't be afraid, we don't mean you any harm. For the last time, it was an accident... the Venerable had a cough!",
+					"demande2": "Stop following me! You want a photo? OK, *CLIC*, take that and leave me alone... Aaaaahhhhhhh.....!!!!",
+					"ramasser": "The tourist took a photo while running and threw it on the ground. She's not very well framed, but a true fan will appreciate the unofficial feel...",
+					"merci": "Miss Bao is disappointed to see that the photo isn't that great. You thank her and head over to Bao's young student hoping this will be enough to persuade him."
+				},
+				"choice": {
+					"fanbao": "As a favour to a friend, I need to recover a something quite prized by Bao's fan.",
+					"mince": "Ah well... Thanks anyway!",
+					"photo": "What if we took a photo of you two?",
+					"belle": "Because you're beautiful!",
+					"fan": "You know what fans are like... If it has something to do with their idol, they'll go for pretty much anything.",
+					"allons": "We can give it a go!",
+					"demande": "No no, we don't mean you any harm! We just want a photo of Miss Bao!",
+					"demande2": "Stop running away! (it's tiring...)",
+					"ramasser": "Pick up the photo.",
+					"merci": "Continue"
+				}
+			},
+			"s5": {
+				"dialog": {
+					"gameboy3": "But... That's Bao's sister! That's awesome, I don't have a close up photo of her! WOW, she is too hot, I want to marry her. Better still, I'd then be in the same family as Bao Bob!",
+					"gameboy3_1": "Here, take my GameBoy, I want that photo bad, for the bank!",
+					"gameboy3_2": "You have obtained the GameBoy which belonged to Al during his childhood."
+				},
+				"choice": {
+					"gameboy3": "I've got an offer for you! (Show him the photo)",
+					"gameboy3_1": "....",
+					"gameboy3_2": "Hand over the photo and take the console."
+				}
+			},
+			"s6": {
+				"dialog": {
+					"merci": "Well done! How did you manage that? No, actually, keep it a secret. Al will be over the moon!",
+					"tickets": "I believe you. Here, take this as a thankyou for finding his GameBoy. Make sure to come back and see us later, there are plenty other things we'd like you to find.",
+					"cadeau": "Grandpa Joe has given you 3 Tac Tickets, which allow you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"merci": "Give him the GameBoy.",
+					"tickets": "No problem, but it wasn't easy I can tell you.",
+					"cadeau": "OK, I'll think about it.",
+					"jouer": "Hey, wait! i want to play!"
+				}
+			},
+			"s7": {
+				"dialog": {
+					"hochet": "Yep! I'm looking for my wooden rattle. It's an old rattle I had when I was a baby, but it is kinda, well... my lucky charm in fact. If you've got no tap-dancing classes today, maybe you can help us? Ask Grandpa Joe, I know he knows something.",
+					"bye": "You leave, somewhat shamefully... You really must think up a better excuse next time!",
+					"hochet_1": "I remember that a young girl had it. Not for a child though - for a baby Korgon I think. I don't know what happened to that little girl over all this time, but if you ever manage to find her, there's a chance she'll still have it.",
+					"hochet_3": "Excellent. Good luck and thanks again for helping us!"
+				},
+				"choice": {
+					"hochet": "Looking for another antiquated trinket are we Al?",
+					"hochet_1": "Sure, why not. I'll go see him.",
+					"hochet_2": "I would love to, but baby stories... scare me!",
+					"hochet_3": "I have an idea..."
+				}
+			},
+			"s8": {
+				"dialog": {
+					"hochet_4": "That, my friend, is an interesting question. Nobody has ever asked me that before. Well, it all started during my childhood, I found a baby Korgon abandonned by its family. I bottle-fed it for the first few weeks, but he quickly got too excited. It was then that I found an old baby's rattle and I don't know why, but the sound immediately seemed to calm it down. Since then, it's been my weapon of choice for taming Korgons.",
+					"hochet_5": "Oh heavens no, I have a rake of them at the camp, just in case. After a few months, they generally eat the rattles. The rattles they make nowadays however, they don't take much punishment, much more than a minor munch and they're mincemeat. Having said that the first rattle I ever had, despite being well chewed, didn't end up in a stomach.",
+					"hochet_6": "OK look, you can borrow it, but I should warn you, it's in a pretty bad state. As long as you won't give it to a child, you can take it with you! Why you would want an old thing like this though, I'll never know...",
+					"hochet_7": "You set off with your well-chewed wooden toy, uncertain as to whether this is what Al would have been expecting..."
+				},
+				"choice": {
+					"hochet_4": "How do you manage to tame Korgons?",
+					"hochet_5": "Ah. So do you only have one rattle?",
+					"hochet_6": "Oh, do you still have the old rattle? Could I borrow it?",
+					"hochet_7": "It's a long story, but trust me - I have a use for it. Thanks!"
+				}
+			},
+			"s9": {
+				"dialog": {
+					"hochet_9": "OHHHHH!!! My rattle! It's a miracle, who would have thought we'd be able to ever get this back. It feels great to get this stuff back. Thanks a million my friend, these souvenirs are really bringing back my childhood memories.",
+					"hochet_10": "Is it really his rattle? I need to change my glasses. By way of a thank you, please take this Tac Ticket, I hope you find something you like in the garden. We'll go and check what's still missing. Come back later, we're almost certainly going to need your help!",
+					"hochet_11": "Grandpa Joe has given you one Tac Ticket, which allows you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"hochet_9": "Show him the rattle.",
+					"hochet_10": "Continue.",
+					"hochet_11": "Thanks a lot!"
+				}
+			},
+			"s10": {
+				"dialog": {
+					"robot": "Thanks for asking, you know I'm always in the search of my son's old toys! As soon as i told him that you were happy to help us, he's been going on and on about finding one of his figurines... I don't really know which one he's talking about, he had so many toys. That'll teach me to spoil him so much...",
+					"anorak": "I want Anorak, my super destroyer robot! With his lightning foot, he kicked the butts of all the evil caushemeshiens! I'm sure I lost him somewhere, he'll be buried, that's for sure! However, I must admit, I took him everywhere with me, he was my favourite! To be honest, he could be pretty much anywhere... but if you manage to find him, I'd be really grateful!",
+					"go": "You set off in search of Anorak the robot... good luck."
+				},
+				"choice": {
+					"robot": "Anything I can help you with?",
+					"anorak": "Get the details from Al.",
+					"go": "OK, I'm on it!"
+				}
+			},
+			"s12": {
+				"dialog": {
+					"trouve": "Bravo, you've found Al's robot... Between you and me, he's been unbearable lately, I actually wonder if finding it was really the best thing that could have happened...",
+					"youpi": "In any case, you deserve a reward for your good work! Here are two Tac Tickets to let you go searching in my garden!",
+					"end": "Grandpa Joe has given you 2 Tac Tickets, which allow you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"trouve": "Look what I've found!",
+					"youpi": "...",
+					"end": "Thanks a lot!"
+				}
+			},
+			"s13": {
+				"dialog": {
+					"walk": "It's good of you to ask, I do actually, I'm looking for my son's old walkman, I gave him it before our trip to the Steppes, but I can't seem to find it... Could you perhaps give me some help?",
+					"end": "You set out on your quest for the walkman! (Do these things even exist any more?)"
+				},
+				"choice": {
+					"walk": "Are you looking for something?",
+					"end": "No problem!"
+				}
+			},
+			"s15": {
+				"dialog": {
+					"begin": "Leave me alone.... I want to die.....",
+					"affaire": "Wait, don't leave like that, just because I'm 36 stories underground it doesn't mean I don't have a good deal for you...",
+					"troc": "I'd like to sell you an antique that I found when I was searching around the steppes. It's such a rare object that I really can't bear to be separated from it... unless you're particularly persuasive!",
+					"use1": "It looks to me like you're not taking me seriously. Worse luck for you, another Dinoz master will surely be wiser than you!",
+					"use2": "It's an interesting offer, but I hesitate... Well alright then, enough dithering - let's do it!",
+					"use3": "Hmmm, a generous offer! I can tell that you really want it, but I don't trust you, offering that amount of money, it's surely counterfeit money! So beat it, I see chiselers like you every morning... in the mirror.",
+					"end": "Jerome K. gives you the antique, which almost certainly doesn't work any more."
+				},
+				"choice": {
+					"affaire": "OK, fair enough...",
+					"troc": "A good deal you say?",
+					"use1": "Offer 100 gold pieces.",
+					"use2": "Offer 1 000 gold pieces.",
+					"use3": "Offer 100 000 gold pieces.",
+					"end": "Give 1 000 gold pieces."
+				}
+			},
+			"s16": {
+				"dialog": {
+					"hi": "Hey youngster, I was waiting for you.",
+					"walk": "Ha, sorry, I'm trying to be more wise, so I'm teaching myself to speak like my father! What brings you here this fine day?",
+					"joie": "What, MY Walkman?... My old walkman that I lost over 5 years ago? The one that is so worn out that the cassette is permanently stuck? The one that only works if you keep your finger pressed on the button while it plays?......Meh, whatever, I don't need it anymore.",
+					"bof": "OK listen, I'm happy to swap you it for one of the old man's tickets, I pinched one from him while he was sleeping! Haha, did you know there are more and more people coming to search his garden? Mountains out of molehills right enough!",
+					"end": "Al has given you one Tac Ticket, which allows you to search Grandpa Joe's garden for hidden objects..."
+				},
+				"choice": {
+					"hi": "Hi Al!",
+					"walk": "Who do you think you are, Grandpa Joe?",
+					"joie": "I found your walkman!",
+					"bof": "But I went to some length to get it...",
+					"end": "Sorry, that's partially my fault..."
+				}
+			},
+			"s17": {
+				"dialog": {
+					"pink": "To tell the truth, there's still somethig missing, but I can't tell you what it is, I'm too embarrassed.",
+					"honte": "All that I can tell you is that it's pink, that it means a lot to me, and that I had to leave it behind when I wanted to start adventuring.",
+					"end": "You set off, somewhat fed up... you don't even know what you're supposed to be looking for..."
+				},
+				"choice": {
+					"pink": "So have you got all your toys back yet?",
+					"honte": "So how do you propose I find the thing then?",
+					"end": "Pretty much mission impossible then..."
+				}
+			},
+			"s18": {
+				"dialog": {
+					"rose": "Woahahaha, I don't know what you're talking about, little guy!",
+					"grill": "WOAHAHAHAHA... HA....HA.... you saw it?",
+					"vu": "Woahaha...ahem... hum... well it looks like I have nothing left to hide... OK, I'll let you have it, but if you tell anyone, I'll put up a wanted poster with your name on it!",
+					"end": "You have obtained a, could this be Al's mysterious object?"
+				},
+				"choice": {
+					"rose": "What's that pink thing behind you?",
+					"grill": "I'm talking about the pink bear on your bookshelf!",
+					"vu": "It's not all I see!",
+					"end": "My lips are sealed!"
+				}
+			},
+			"s19": {
+				"dialog": {
+					"ours": "Ha, my teddy bear! My faithful travel buddy and lifelong friend! Your fur is still as pink as ever I see... That's why I liked you so much...",
+					"tx": "Thankyou, you succeeded, despite my giving you hardly any information whatsoever! I spoke to Grandpa Joe about it, he should give you an impressive reward!",
+					"suite": "You found the last of my son's lost toys, I'm ever so grateful to you, he should calm down a little now, at least until his next tantrum... To thank you, please accept these two Tac Tickets. I'm sure you'll find something!",
+					"end": "Grandpa Joe has given you 2 Tac Tickets, which allow you to search his garden for hidden objects..."
+				},
+				"choice": {
+					"ours": "Show the teddy bear to Al.",
+					"tx": "Continue.",
+					"suite": "Go and see Grandpa Joe.",
+					"end": "Well, his toys are certainly well travelled if nothing else..."
+				}
+			},
+			"s20": {
+				"dialog": {
+					"diplome": "No, you've already helped us enough, I feel better, with memories of my childhood filling my head... It's a delight! Having some of my own belongings in my house feels good. However, Grandpa Joe would like to display my university diploma, I've never had the chance to go and collect it. So there you go, if you have half an hour to kill, perhaps you could go and pick it up for me?",
+					"diplome_1": "You set off in no rush, after all, it's more fun to hit giant chickens and other monsters than talk to white-shirted intellectuals who talk in code the whole time.",
+					"diplome_2": "You head for the university in search of the diploma. You wonder what kind of diploma it is though..."
+				},
+				"choice": {
+					"diplome": "Is there anything I can do for you?",
+					"diplome_1": "In truth I don't like going there, i don't understand their gibberish...",
+					"diplome_2": "Ok, sure - the university couldn't be much closer."
+				}
+			},
+			"s21": {
+				"dialog": {
+					"diplome1": "So you want to try your luck again... aren't you brave! OK, concentrate, there's nothing all that complicated.",
+					"diplome2": "So you want to try your luck again... aren't you brave! I'm sorry, but you'll have to wait a while. Make the most of it and really think about the wording, I'm sure you'll get there in the end.",
+					"diplome": "Let me think, Al Zaimeur... Al Zaimeur, that name rings a bell... Ah yes! A model student, top of his class, curious about everything, loved anything Dinozotic, a true genius in fact!",
+					"diplome_1": "Humm... Ah? Ahah yes, you're right enough, I got confused there. Oh yes, yes, Al Zaimeur, a pretty noisy student, a rabble rouser and generally unfortunate type... During his first year exams, a paper from the fourth year exams slipped into the stack for his class. Of course it ended up on his desk..",
+					"diplome_3": "You see that's the thing. Even though it seems impossible, he passed it! In fact he got a distinction! A straight up, 'according to Hoyle', miracle. So what with this mistake and a little bit of luck, he became the youngest graduate of Dinoville University. It was in the summer following the exam that he disappeared...",
+					"diplome_4": "Trust me, nobody here believed it either. Some still doubt his remarkable achievement. That's why we agreed upon a procedure which must be carried out before he can receive his diploma.",
+					"diplome_5": "Exactly. A question that only someone of graduate level could answer! If he responds correctly, it means that he didn't cheat, and he'll be able to collect his diploma.",
+					"diplome_6": "Ah, I see. Well then I propose the same task for you. The conditions have to be satisfied for access to the diploma to be given. If Al sent you, he must believe in you, so all we require from you is the correct response to this question.",
+					"diplome_7": "I understand, but I have no choice. The procedure must be followed if you want to get your hands on the diploma. Shall we proceed?",
+					"diplome_8": "If you answer incorrectly, you must wait 20 hours before trying again. We used to put people in prison for getting it wrong, but the King of Dinoville decided to make the punishment less severe.",
+					"diplome_10": "Here it is: Two Dinoz masters meet in a tournament. They haven't faced each other in a long time. One announces to his opponent that he has 3 Dinoz. Curious, the other asks for their ages, in order to estimate their strength. The first master responds as follows: *If you multiple their 3 ages, you get 36...* The other, perplexed, retorts: *I can't work out their ages with such little information...*",
+					"diplome_10_suite": "The master tells him: *The sum of their ages is equal to the participant number of your biggest Dinoz.* The other looks at him and declares: *No, I still can't determine their ages!!!* The man looks his friend in the eye and says: *My oldest Dinoz has no teeth anymore...!!* His opponent's face lights up and he says: *I've got it... this will be an awesome battle!* What are the ages of his 3 Dinoz?",
+					"youfail": "Let’s see... You might want to dust off your calculator. Come back in 20 hours and try again!",
+					"success": "Congratulations! For several years now this riddle has been waiting for an academic like you to come along. you have fulfilled the requirements of the procedure, so you will now be able to collect Al's diploma. Give him my regards.",
+					"success2": "You have obtained Al's university diploma. Take it to him forthwith!"
+				},
+				"choice": {
+					"diplome": "Do you still have Al Zaimeur's diploma?",
+					"diplome1": "Can I try the riddle again?",
+					"diplome2": "Can I try the riddle again?",
+					"diplome_1": "Hmmm you're sure? Al Zaimeur, Grandpa Joe's son?",
+					"diplome_3": "Nightmare! I imagine he failed that exam then.",
+					"diplome_4": "Wow... Al plays his cards close to his chest.",
+					"diplome_5": "A procedure?",
+					"diplome_6": "OK, but I have to collect his diploma, as a favour to him.",
+					"diplome_7": "But I have no interest in playing guessing games.",
+					"diplome_8": "And if I get it wrong?",
+					"diplome_9": "OK, give me the question! I'm ready.",
+					"diplome_10": "Well in any case it looks like I have no choice...",
+					"diplome_10_suite": "Next",
+					"diplome_11": "There are 3 of them!!",
+					"diplome_12": "Can you repeat the question???",
+					"diplome_13": "Euh... 1 year, 1 year and 36 years?",
+					"diplome_14": "Euh... 1 year, 2 years and 18 years?",
+					"diplome_15": "The Battle of Hastings!!!",
+					"diplome_16": "Euh... 1 year, 6 years and 6 years?",
+					"diplome_17": "42! (no, that's the answer to another, far less important, riddle...)",
+					"diplome_18": "Hmm... 2 years, 2 years and 9 years?",
+					"diplome_19": "In any case, he's going to kick some butt!",
+					"diplome_20": "Hmm... 2 years, 3 years and 6 years?",
+					"diplome_21": "I know! 1 year, 3 years and 12 years?",
+					"diplome_22": "Hmm... 1 year, 4 years and 9 years?",
+					"diplome_23": "I reckon: 3 years, 3 years and 4 years?",
+					"diplome_24": "The Battle of Hastings!",
+					"success2": "OK, thankyou!"
+				}
+			},
+			"s23": {
+				"dialog": {
+					"diplome": "Awesome! My university diploma! It's fantastic, don't you think?",
+					"diplome_2": "I'm so happy to finally see my son's diploma, I'm so proud! Incredible, isn't it young Dinoz master, he's the youngest-ever graduate of Dinotown University. Once more, your help has been invaluable, take these 3 Tac Tickets, I hope they're lucky for you.",
+					"diplome_3": "You have obtained 3 Tac Tickets, which allow you to search his garden for hidden objects...",
+					"end": "Your time here is done, you've found all of Al's lost toys, but feel free to come back anytime you wish, mi casa es su casa!"
+				},
+				"choice": {
+					"diplome": "Give him the diploma",
+					"diplome_2": "Yes, it's awesome...",
+					"diplome_3": "Thank you!",
+					"end": "So what's next?"
+				}
+			}
+		},
 		"clinic": {
 			"name": "Anna Tomie",
 			"nurseName": "Nurse",
@@ -4745,7 +5152,7 @@
 				"services": {
 					"liste": "Still have time? I have a few assignments to help keep the clinic running.",
 					"quit": "You hurry away before Anna can give you another job.",
-					"go": "",
+					"go": "Continue",
 					"begin": "Hello, Dinoz Master! I can restore one of your Dinoz to full health. Leave it with me for one hour. This free service is available once every 20 hours.",
 					"soinok": "All done! Come back in an hour; your Dinoz will be as good as new!",
 					"soinok2": "Hello again! I hope the wait was not too long.",
@@ -5090,7 +5497,7 @@
 				"ok": "I CAN'T HEAR YOU, ROOKIE!",
 				"yes3": "Good, good...ATTENTION! Don't move until I get back!",
 				"missionsBegin": "ATTENTION! We don't mess about here, and we listen to instructions! Capiche?",
-				"missions": "",
+				"missions": "View missions",
 				"gloveBegin": "Hey! Rook! What's up?"
 			},
 			"monisl_antraxov_glove": {
@@ -5705,7 +6112,7 @@
 		"woundedSoldier": {
 			"name": "Injured Soldier",
 			"dialog": {
-				"begin": "Sur le bord d'une rue, vous rencontrez un Soldat Blessé. Il a l'air vraiment mal en point, mais il est encore conscient.",
+				"begin": "You come across a wounded soldier by the roadside. He looks badly hurt, but he is still conscious.",
 				"talk": "Some.........bread .......please!",
 				"no": "You don't stop, but instead keep walking, it's dangerous to talk to strangers!",
 				"give": ".....yum.....yum...THANKS!!! I feel much better already, you're my saviour!",
@@ -6379,7 +6786,7 @@
 			}
 		},
 		"guideMichel": {
-			"name": "Michael The Guide",
+			"name": "Michael the Guide",
 			"dialog": {
 				"begin": "Michael claims he has been hired by the Dinotown Kingdom to guide young Dinoz Masters through their adventures, but the word on the street is that he just likes helping and was never officially hired by anyone. Whatever the truth is, you can rest assured that you can always trust his advice.",
 				"pub": "I can tell you're keen to travel the world.\n If I were you, I'd leave here and go to Frish Port via the Fountain of Youth. You will surely find out some interesting facts about Dinoland...",
@@ -6420,7 +6827,7 @@
 		"intro": {
 			"names": {
 				"barPatron": "Barprop",
-				"baoBobFormal": "M. Baobob",
+				"baoBobFormal": "Mr. Baobob",
 				"baoBob": "Baobob",
 				"taurus": "Taurus",
 				"unknown": "???"
@@ -6438,7 +6845,7 @@
 					"explo": "Oh, that?\n It's just the breach at Mutant falls opening...\n Ah, dammit, yeah - I'm supposed to be keeping an eye on that too!\n No time for a drink now (more's the pity) - I won't let my master down... him or his poisoned chalice...",
 					"fightWin": "You know what yanks my chain? These dark monsters are not supposed to be as strong as this...\n I hope that one of the ancient ones hasn't decided to start poking their nose into this world, that would mean there's trouble ahead for sure...",
 					"fin": "Let's go then, I'll take you to the Atlanteid Islands and you'll see how we kick monster butt round here!",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"poivrot": "I want to become the most powerful Dinoz Master ever!",
@@ -6469,7 +6876,7 @@
 					"fightWin": "Well played, you remind me of my younger self...\n Although let's be honest, I'm not as old as Papy Joe...Do you know him?",
 					"papy": "He is an ex-champion of Anguilloz surfing and notorious womanizer, the only keepsake he holds on to from his glory days are his glasses.\n 40 years ago, he promised to never shave again, after (according to legend), he bet he could pull a hair out his nose without crying... and lost.\n He is still something of a local celebrity, and a guy that you should definitely get to know and visit regularly. He is kind of a big deal around here.",
 					"papy2": "Let's keep moving, we're nearly there!",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"pop": "Where do we need to go?",
@@ -6486,7 +6893,7 @@
 					"fightWin": "Haha, don't worry, I'm here to make sure nothing too bad happens to you!\n When you get back to Dinotown, I suggest you go and see Master Zen.",
 					"zenith": "He's a character with a dress sense which is marginally more bizarre than his habit of drinking concoctions brewed from infused leaves...\n He learned an admittedly painful but definitely *unique* martial art from his mother, called *capilotraction*!\n He is trying to promote this art and combat training to Dinoz masters, and he'll help you to set up your own Dojo.",
 					"zenith2": "Let's get back on the road.",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"baston": "Does my dinoz always attack with the same power?",
@@ -6517,7 +6924,7 @@
 					"fightWin": "Cough... Grumph...\n Don't think the great Taurus is gone for good, the infernal moueffe, I'll be back... and then..\n Your world will be plunged into a permanent nightmare.\n I'll make myself scarce for the moment though...",
 					"ouf": "Good Riddance!...\n You still have a long way to go, but rest assured, one day you'll be even stronger than me, and then it will be you who saves Dinoland, but in the mean time - get to training, you must focus on becoming harder, better, faster and yes, stronger!",
 					"move": "You collapse, exhausted by all these combats. Bao Bobtakes you back to Dinotown. All is once more as it was before, as if nothing had ever happened...",
-					"fight": ""
+					"fight": "Fight"
 				},
 				"choice": {
 					"taurus": "I can't move, its power is crushing me!",
@@ -10061,7 +10468,7 @@
 			"menthosTranslated": {
 				"dialog": {
 					"missing": "(I've just finished translating part of the book, I was pulling my hair out trying to get the most accurate information possible.\n\nI learned that he was one ot those responsible for limiting dinoz' growth to avoid overpopulation of this fauna which would otherwise be too dangerous for humans to handle.\n\nInteresting, isn't it?",
-					"omg": "The last part is most interesting, he found a way to store his memories in a cerebrock, a stone which can capture the spirit of a person whose energy is in sync with that of the earth.\n\nCan you imagine if we were able to find exactly where he stored his spirit?\n\nJe n'ai plus été aussi excité depuis mon premier siècle d'existence.",
+					"omg": "The last part is most interesting, he found a way to store his memories in a cerebrock, a stone which can capture the spirit of a person whose energy is in sync with that of the earth.\n\nCan you imagine if we were able to find exactly where he stored his spirit?\n\nI haven’t been this excited since my first century of life!",
 					"roche": "Alas, the last chapter only mentions a portal to a secret temple. No doubt that's where he's currently residing.\n\nThe last page is missing, someone's clearly torn it out.\n\nWe were so close too...\n\nI'll give you the translation in the meantime, you can give it to the university."
 				},
 				"choice": {
@@ -10383,7 +10790,7 @@
 				"dialog": {
 					"begin": "The skeleton of a dorogon is trapped in the rock in front of you.\nA spirit still lives within, its eyes watch you intently.",
 					"yo": ".... IF you wish to break your dinoz' limits, you must undergo the initiation.\n\nAre you ready?",
-					"mission": ""
+					"mission": "View missions"
 				},
 				"choice": {
 					"yo": "Sage Rhubabao'riley?",
@@ -10657,7 +11064,8 @@
 			"killAtPlace": "Defeat in {place}: {current}/{count} {nameKey}",
 			"wait": "Wait",
 			"validate": "Return to {nameKey} to validate the mission",
-			"dig": "Dig in {place}"
+			"dig": "Dig in {place}",
+			"killUnknown": "Monsters"
 		},
 		"validate": "Validate the mission",
 		"papy": {
@@ -10765,7 +11173,7 @@
 				"name": "Achievement of the month",
 				"begin": "I've planned another Golf party with the King next month, and he wants to hear more about your exploits .... what do you think about killing some Giant Chickens for me this time? As per usual, you will be richly rewarded!",
 				"end": "Ah! Fantastic! I'll embellish the story a bit to make it truly epic! This will surely please the King!",
-				"kill": "Giant Chicken"
+				"kill": "Giant Chickens"
 			}
 		},
 		"shaman": {
@@ -11591,7 +11999,7 @@
 					"text": "I'm sorry but following recent fraudulent transactions, I no longer accept gold coins as payment for my shrimp. You'll have to bring me 3 Treasury Notes...",
 					"text2": "Thanks, here are your shrimp! Bon appetit!"
 				},
-				"giveTreasureTickets": "Donner 3 Bons du Trésor",
+				"giveTreasureTickets": "Hand over 3 Treasury Bonds",
 				"shamanMou": {
 					"text": "Some Napalm? Mmmm ... you'll need to make a mixture of half-lava, half-flamelets. We have loads of lava here, so all you need to get are 5 boxes of Flamelets in order to prepare the mixture.",
 					"text2": "Glou glou! Here you are, some low density Napalm is ready and waiting for you."
@@ -12273,13 +12681,13 @@
 		"michel": {
 			"move": {
 				"name": "Voyage of Discovery",
-				"begin": "Welcome to Dinoland, I'm going to teach you how to travel around the green wilderness of these parts, brace yourself... Try to lake it to the University and I'll speak to you there!",
-				"end": "Mitchell Starr seems impressed, he gives you an Irma's potion as a gift, this gives you an extra move!",
+				"begin": "Welcome to Dinoland! I’ll show you how to travel through our green countryside. Head to the University and speak to me there!",
+				"end": "Michael the Guide is impressed. He gives you one of Irma’s potions so you can move again!",
 				"guideMichel": {
 					"text": "Bravo, you made it, all you need to do now is confirm that you've completed the mission by meeting me in Dinotown again"
 				},
 				"madameSeyche": {
-					"name": "Madam Squyd",
+					"name": "Michael the Guide",
 					"text": "Well played! Let's move on to the next one."
 				}
 			},
@@ -12442,7 +12850,7 @@
 				},
 				"killFish": "Pirhanoz or Kazkadine",
 				"killAnguil": "Eeloz",
-				"killCobra": "Cobraziero | Cobraziero | Cobrazieros",
+				"killCobra": "Cobrazieros",
 				"rasca": {
 					"name": "Fight the Rascaphandres"
 				}
@@ -12683,7 +13091,7 @@
 					"text": "You are now officially doing someone else's job. Really, this is becoming a habit..."
 				},
 				"guard2": {
-					"name": "Remonter la garde",
+					"name": "Stand guard again",
 					"text": "You are now officially doing someone else's job. Thankfully the changing of the guard is imminent! Or at least you hope so..."
 				},
 				"guardFight": {
@@ -12761,7 +13169,7 @@
 				}
 			},
 			"lumi": {
-				"name": "Lumièreeee",
+				"name": "Liiiight!",
 				"begin": "This darkness is consuming me, and my master won't be able to come back if he can't see the way. I need to light three beacons: at the foot of the Dark Tower, at the Portal and on the Island of the Damned. One Fire Energy in each place will do.",
 				"end": "Look! The three lights are shining in the dark! If my master is still alive, he will see them and find his way back. You have done more than I could hope... Talk to me before you leave, I have something for you.",
 				"tower": {
@@ -12920,7 +13328,7 @@
 				"begin": "My ectoplasmiic energy is weakening by the century now, I can't convey any wisdom any more...<br>As you have travelled beyond the Steppes, could you bring me back some ether, that substance lets me recharge my batteries.",
 				"end": "That should allow me to keep going for a while longer. Thank you kindly. You may select your reward from the treasure room.",
 				"extract": {
-					"name": "Utiliser l'extracteur",
+					"name": "Use the extractor",
 					"text": "You begin extracting some ether."
 				},
 				"serpe": {
@@ -13093,7 +13501,24 @@
 		"surgeryWaiting": "Your Dinoz is undergoing cosmetic surgery. It will be available in {time}.",
 		"surgeryVerifying": "The surgery wait is over. Checking the new appearance…"
 	},
+	"scenarioWait": {
+		"alzaim": "Mahamuti",
+		"fmedal": "Medallion",
+		"caush": "Caushemesh",
+		"kabuki": "Kabuki",
+		"nimba2": "Nimbao · Quetzu",
+		"mbegin": "Strange man",
+		"mayinca": "Mayinca",
+		"frutox": "Frutox audience",
+		"vegetox": "Vegetox audience"
+	},
 	"scenarios": {
+		"joujou": {
+			"name": "Lost objects",
+			"texts": {
+				"robot": "You dug up Al’s robot! Take it to Grandpa Joe."
+			}
+		},
 		"clinik": {
 			"name": "Dinoland Clinic"
 		},
@@ -13176,6 +13601,8 @@
 				"totemLost": "As expected, your Dinoz gets lost on the way to Totem Island. Yakuzi and his two Kabukis come to the rescue!",
 				"totemFinalStart": "You finally reach Totem Island... but what could be happening here?",
 				"totemFinalEnd": "You defeated Igor and his minions! You also recovered the Kabuki Aura!",
+				"igorCharge": "Attack, my beloved Dinos!",
+				"igorDeparture": "After defeating you, Igor heads for Totem Island with his loyal Dinos...",
 				"igorFinalTalk": "WHAT?? How have you been able to follow me here without an Aura?!?",
 				"igorFinalAttack": "Attaaaaaaack!!!",
 				"kabukiDefend": "Help!",
@@ -13317,7 +13744,7 @@
 			},
 			"baobob": {
 				"title": "Follow Bao Bob",
-				"begin": "",
+				"begin": "Follow Bao Bob.",
 				"end": "Follow baobob on this new adventure, you're sure to learn a lot...",
 				"helpers": {
 					"intro4": "It's here!",
@@ -13677,5 +14104,61 @@
 		"pages": "{n} page | {n} pages",
 		"home": "Guide home page",
 		"news": "What’s new"
+	},
+	"biosha": {
+		"title": "Bioshas Atack",
+		"life": "Biosha's life",
+		"timeLeft": "He will destroy the server in",
+		"defeated": "Biosha has fallen. Aethry and Freenzy are free.",
+		"finisher": "Final blow: {name}.",
+		"escaped": "Time is up and Biosha fled.",
+		"attack": "Attack Biosha",
+		"nextAttack": "You can attack again in {time}.",
+		"waiting": "Waiting for your turn…",
+		"result": "You took {damage} life from Biosha.",
+		"finalBlow": "The final blow was yours! Biosha has fallen.",
+		"mine": "You are number {position} with {damage} damage.",
+		"back": "Back to Biosha",
+		"skip": "See the result",
+		"ranking": "Most damage dealt",
+		"damage": "Damage",
+		"attacks": "Attacks",
+		"best": "Best attack",
+		"fighters": "Players who have attacked him: {count}",
+		"empty": "Nobody has attacked him yet. Be the first.",
+		"notStarted": "There is no battle against Biosha right now.",
+		"rules": "The whole server fights the same Biosha and his life never recovers. You can attack him every 5 minutes, as many times as you want. Each attack spends one action of every Dinoz in your group, or a Madam Irma's Potion if it has none left, and gives gold, experience and, 15% of the time, a rank egg: up to 3 per account in the whole event. The gold comes out ×10 more often than in other fights. Your Dinoz lose no life, but the items they use are spent. At 10% of his life his final phase starts: he has 2 new attacks and each attack gives 20% more gold and experience. In the last 2 days of the event he takes double damage.",
+		"portrait": "Biosha, with half of his face made of metal and a red eye",
+		"boss": "Biosha with the body of a robot spider",
+		"bossRage": "Biosha enraged, with burnt steel, two claws and two blades on his back",
+		"weakSoon": "He takes double damage in the last 2 days",
+		"weakNow": "He takes double damage!",
+		"finalSoon": "His final phase starts at 10% life",
+		"finalNow": "Final phase! +20% gold and experience",
+		"taunts": {
+			"updates": "We are working hard on big updates every 6 months",
+			"programmers": "We are real programmers",
+			"beta": "Our beta, because of the pandemic",
+			"reset": "I know you have level 50 dinos but we will reset it anyway!",
+			"stolen": "all of you have been playing on a stolen project",
+			"reward": "If you go back to Ethernal I will reward you with a great reward of a thousand gold and 10 lolas!"
+		},
+		"actionSpent": "This attack spends the action of your Dinoz. | This attack spends one action of each of your {dinoz} Dinoz.",
+		"potionsSpent": "This attack spends 1 Madam Irma's Potion. You have {stock}. | This attack spends {potions} Madam Irma's Potions. You have {stock}.",
+		"potionsMissing": "Your Dinoz has no actions: you need 1 Madam Irma's Potion and have {stock}. | Your Dinoz have no actions: you need {potions} Madam Irma's Potions and have {stock}.",
+		"reward": "You earned {gold} gold and {xp} experience.",
+		"eggFound": "You found a rank {rank} egg! That makes {found} of {max}.",
+		"levelUp": "A Dinoz is ready to level up!",
+		"rankEgg": "Random rank egg, from F to SSS",
+		"prizes": "Prize for everyone if Biosha falls",
+		"news": {
+			"countdown": "The server will fall in",
+			"over": "Biosha's deadline is over",
+			"link": "See Biosha"
+		}
+	},
+	"adminNews": {
+		"previewPollTitle": "Poll",
+		"emptyPollOption": "Empty option"
 	}
 }

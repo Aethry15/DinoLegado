@@ -8,6 +8,7 @@ import { type FightStep, LeaveAnimation, type StepFighter } from '@dinorpg/core/
 import {
 	AuraFxType,
 	DinoAction,
+	FighterProperty,
 	FinishState,
 	LifeEffect,
 	SkillFxType,
@@ -74,6 +75,28 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'cursed', fighter: owner },
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
+
+describe('Lanzarroca', () => {
+	it.each([1, 15, 108, 0, null])('plays one rock with the server result %s', damages => {
+		setActivePinia(createPinia());
+		const enemy = recap({
+			id: -1,
+			name: 'goupignon',
+			attacker: false,
+			type: FighterType.MONSTER,
+			display: 'goupignon'
+		});
+		const steps: FightStep[] = [
+			{ action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [{ fid: -1, statusList: [] }] },
+			{ action: 'skillAnnounce', fid: 1, skill: Skill.LANCER_DE_ROCHE },
+			{ action: 'skillActivate', fid: 1, skill: Skill.LANCER_DE_ROCHE, targets: [{ tid: -1, damages }] }
+		];
+		const history = transpileFight([recap(), enemy], steps, t, true);
+		expect(history?.filter(step => step.action === DinoAction.SKILL)).toMatchObject([
+			{ skill: SkillVisualEffect.PROJECTILE, details: { fid: 1, fx: 'rocher', targets: [{ id: -1, life: damages }] } }
+		]);
+	});
+});
 
 describe('Rapacarapace attacks', () => {
 	it.each(Object.entries({ ES, EN, DE, FR }))('names the attacker and spell in both views (%s)', (locale, messages) => {
@@ -174,6 +197,27 @@ describe('Karinbao and roaming Colossi', () => {
 
 	it('keeps the usual victory exit in other encounters', () => {
 		expect(transpileFight([], [], t, true)?.at(-1)).toMatchObject({ left: FinishState.RUN });
+	});
+});
+
+describe('Biosha in his final phase', () => {
+	it.each([
+		['biosha_rage', { x: 285, y: 262 }, true],
+		['', {}, false]
+	])('stands in front, whole and still, only with his other look (%s)', (display, place, fixed) => {
+		setActivePinia(createPinia());
+		const boss = recap({ id: -1, name: 'biosha', attacker: false, type: FighterType.BOSS, display });
+		const steps: FightStep[] = [
+			{ action: 'prepare', dinozList: [{ fid: 1, statusList: [] }], monsterList: [{ fid: -1, statusList: [] }] }
+		];
+		const added = transpileFight([recap(), boss], steps, t, true)?.flatMap(step =>
+			step.action === DinoAction.ADD ? [step.fighter] : []
+		);
+		const biosha = added?.find(fighter => fighter.fid === -1);
+		expect({ x: biosha?.x, y: biosha?.y }).toEqual({ x: undefined, y: undefined, ...place });
+		expect(biosha?.props.includes(FighterProperty.Static)).toBe(fixed);
+		const dino = added?.find(fighter => fighter.fid === 1);
+		expect([dino?.x, dino?.props.includes(FighterProperty.Static)]).toEqual([undefined, false]);
 	});
 });
 
@@ -675,17 +719,22 @@ describe('Fight scene margins', () => {
 	});
 });
 
-describe('Yakuzi fight dialogue', () => {
+describe('Yakuzi and Igor fight dialogue', () => {
 	it.each(Object.entries({ DE, EN, ES, FR }))('localizes new and saved lines in %s', (locale, messages) => {
 		const i18n = createI18n({ legacy: false, locale, messages: { [locale]: messages }, fallbackLocale: false });
 		const translate = (key: string) => i18n.global.t(key);
 		for (const [original, key] of [
+			["A l'attaque mes Dinoz adorés !", 'scenarios.kabuki.texts.igorCharge'],
+			[
+				"Après vous avoir écrasé, Igor s'éloigne accompagné de ses fidèles Dinoz, en direction de l'Ile du Totem...",
+				'scenarios.kabuki.texts.igorDeparture'
+			],
 			["Profitant d'un instant d'inattention, Yakuzi se relève et s'enfuit !", 'scenarios.kabuki.texts.yakuziRun'],
 			["A l'aide !!!!", 'scenarios.kabuki.texts.kabukiDefend'],
 			['Mais quel était donc cet étrange dinoz ?!?', 'scenarios.kabuki.texts.strangeDinoz']
 		]) {
 			expect(i18n.global.te(key)).toBe(true);
-			const talk = key.endsWith('.kabukiDefend');
+			const talk = key.endsWith('.kabukiDefend') || key.endsWith('.igorCharge');
 			for (const text of [original, key]) {
 				const line: FightStep = {
 					action: 'fightText',

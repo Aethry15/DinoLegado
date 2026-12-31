@@ -7,4 +7,6 @@ export type FightRewardOptions = {
 	/** Place whose zone multiplies the XP. By default, the place where each Dinoz stands. */
 	zoneXpPlaceId?: number;
 	autoReequip?: boolean;
+	/** Chance, in percent, of ten times the gold. By default, the 1 of every fight. */
+	goldJackpotPercent?: number;
 };

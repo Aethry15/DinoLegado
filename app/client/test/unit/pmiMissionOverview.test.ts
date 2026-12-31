@@ -9,7 +9,8 @@ import { reactive } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import pmiMissionBookUrl from '../../src/assets/icons/pmi_mission_book.svg';
+import achievementBookUrl from '../../src/assets/achievements/pmi.webp';
+import pmiMissionBookUrl from '../../src/assets/epicRewards/collec_pmi.webp';
 import EpicRewardsCard from '../../src/components/account/EpicRewardsCard.vue';
 import PmiMissionRewards from '../../src/components/missions/PmiMissionRewards.vue';
 import PmiNavigationLink from '../../src/components/missions/PmiNavigationLink.vue';
@@ -41,6 +42,11 @@ const firstDinoz = {
 	name: 'Amatista',
 	display: 'first-display',
 	frozen: false,
+	catalogTotal: 110,
+	progress: [
+		{ npcNameKey: 'pmi.back', completed: 1, total: 3 },
+		{ npcNameKey: 'pmi.view', completed: 1, total: 5 }
+	],
 	counts: { completed: 2, inProgress: 1, available: 2, total: 5 }
 };
 const secondDinoz = {
@@ -48,6 +54,8 @@ const secondDinoz = {
 	name: 'Obsidiana',
 	display: 'second-display',
 	frozen: true,
+	catalogTotal: 110,
+	progress: [],
 	counts: { completed: 1, inProgress: 0, available: 2, total: 3 }
 };
 const overview: PmiMissionAccountOverview = {
@@ -120,7 +128,7 @@ beforeEach(() => {
 	getPmiOverview.mockReset().mockResolvedValue(fixtureGroups);
 });
 
-it('keeps PMI reward 17 in collections and presents the original PMI-FIX-01 SVG in both reward surfaces', () => {
+it('keeps PMI reward 17 in collections and presents the classic green book in both reward surfaces', () => {
 	expect(rewardList[17]).toMatchObject({ name: 'pmi', displayed: true });
 	const card = mount(EpicRewardsCard, {
 		props: { epicRewards: [Reward.PMI], isOwner: true },
@@ -130,7 +138,7 @@ it('keeps PMI reward 17 in collections and presents the original PMI-FIX-01 SVG 
 		}
 	});
 	expect(card.get('img[alt="pmi"]').attributes('src')).toBe(pmiMissionBookUrl);
-	expect(getImgURL('achievements', 'pmi')).toBe(pmiMissionBookUrl);
+	expect(getImgURL('achievements', 'pmi')).toBe(achievementBookUrl);
 	expect(getImgURL('icons', 'info_button')).not.toBe(pmiMissionBookUrl);
 });
 
@@ -165,6 +173,8 @@ it('displays dynamic counts and distinct detail and profile routes including the
 	expect(page.get('[data-testid="pmi-overview"]').text()).toContain('3 de 8');
 	const [first, second] = page.findAll('[data-testid="pmi-dinoz-row"]');
 	expect(first.text()).toContain('2 de 5');
+	expect(first.findAll('li').map(item => item.text())).toEqual(['1/5 Ver', '1/3 Volver a mis Dinos', 'Total: 2/110']);
+	expect(second.findAll('li').map(item => item.text())).toEqual(['Total: 1/110']);
 	expect(second.text()).toContain('1 de 3');
 	expect(second.text()).toContain('Congelado');
 	expect(second.get('[data-thumbnail]').attributes()).toMatchObject({

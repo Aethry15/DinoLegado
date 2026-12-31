@@ -22,6 +22,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { actualPlace, getFollowableDinoz } from '@dinorpg/core/utils/dinozUtils.js';
 
 import { Dinoz, DinozConcentrationState, DinozSkills, DinozState, DinozStatus } from '../../../../prisma/index.js';
+import { isBioshaActive } from '../../Biosha/Service/bioshaEvent.service.js';
 import { isInChampionshipBattle } from '../../Clan/Service/clanBattle.service.js';
 import { clanWarDinozActions } from '../../Clan/Service/clanWar.service.js';
 import gameConfig from '../../config/game.config.js';
@@ -385,10 +386,7 @@ export async function getAvailableActions(
 	// If dinoz is not alive, only show resurrect action
 	if (!isAlive(dinoz)) {
 		availableActions.push(actionList[Action.RESURRECT]);
-		if (
-			dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) &&
-			(canReincarnate(dinoz, 'reincarnation') || canReincarnate(dinoz, 'special'))
-		) {
+		if (dinoz.skills.some(s => s.skillId === Skill.REINCARNATION) && canReincarnate(dinoz)) {
 			availableActions.push(actionList[Action.REINCARNATION]);
 		}
 		return availableActions;
@@ -467,6 +465,10 @@ export async function getAvailableActions(
 	}
 	if (dinoz.placeId === PlaceEnum.FORCEBRUT && dinoz.status.some(s => s.statusId === DinozStatusId.TOURNA)) {
 		availableActions.push(actionList[Action.FB_TOURNAMENT]);
+	}
+	// Bioshas Atack: Biosha waits in Fuerzabruta while he has life and time left.
+	if (dinoz.placeId === PlaceEnum.FORCEBRUT && !dinoz.leaderId && (await isBioshaActive())) {
+		availableActions.push(actionList[Action.BIOSHA]);
 	}
 	// Chest of an NPC mission list the account completed and was not rewarded for yet.
 	if (dinoz.life > 0 && canAccessDemonShop(dinoz, user.rewards)) {

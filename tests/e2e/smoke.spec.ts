@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('DinoRPG Remastered', () => {
+test.describe('DinoLegado', () => {
 	test('backend healthcheck is available', async ({ request }) => {
 		const response = await request.get('http://127.0.0.1:8081/healthcheck');
 

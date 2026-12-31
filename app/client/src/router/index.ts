@@ -44,6 +44,7 @@ const FAQPage = () => import('../pages/FAQPage.vue');
 const FightPage = () => import('../pages/FightPage.vue');
 const FightReceiptPage = () => import('../pages/FightReceiptPage.vue');
 const ForcebrutPage = () => import('../pages/ForcebrutPage.vue');
+const BioshaPage = () => import('../pages/BioshaPage.vue');
 const GatherPage = () => import('../pages/GatherPage.vue');
 const HelpPage = () => import('../pages/HelpPage.vue');
 const Ingredients = () => import('../pages/Ingredients.vue');
@@ -246,6 +247,13 @@ const routes: RouteRecord[] = [
 				beforeEnter: requireOwnedDinozByParam('id')
 			},
 			{
+				path: '/dinoz/:id/biosha',
+				name: 'BioshaPage',
+				component: BioshaPage,
+				meta: { auth: true },
+				beforeEnter: requireOwnedDinozByParam('id')
+			},
+			{
 				path: '/manage-dinoz',
 				name: 'ManageDinoz',
 				component: ManageDinoz,
@@ -338,6 +346,12 @@ const routes: RouteRecord[] = [
 							public: true,
 							showLeftPanel: false
 						}
+					},
+					{
+						path: 'biosha',
+						name: 'RankingBiosha',
+						component: () => import('../components/rankings/BioshaRanking.vue'),
+						meta: { auth: true, public: false, showLeftPanel: false }
 					}
 				]
 			},
@@ -524,6 +538,13 @@ const routes: RouteRecord[] = [
 				component: () => import('../components/dojo/DojoSimulation.vue'),
 				meta: { auth: true }
 			},
+			// A replay is available to signed-in spectators even if they haven't built a Dojo.
+			{
+				path: '/dojo/share/:archive',
+				name: 'ShareFight',
+				component: () => import('../components/dojo/ShareFight.vue'),
+				meta: { auth: true }
+			},
 			{
 				path: '/dojo',
 				name: 'DojoPage',
@@ -545,11 +566,6 @@ const routes: RouteRecord[] = [
 						name: 'DojoTest',
 						component: () => import('../components/dojo/DojoTest.vue'),
 						meta: { auth: true }
-					},
-					{
-						path: '/dojo/share/:archive',
-						name: 'ShareFight',
-						component: () => import('../components/dojo/ShareFight.vue')
 					},
 					{
 						path: 'history',
@@ -788,7 +804,9 @@ const router = createRouter({
 	history: createWebHistory(),
 	// @ts-ignore
 	routes,
-	scrollBehavior(_to, _from, savedPosition) {
+	scrollBehavior(to, _from, savedPosition) {
+		// The news page takes the player to the one of the link.
+		if (to.name === 'NewsPage' && to.hash) return false;
 		if (!isMobileViewport()) {
 			return savedPosition ?? false;
 		}

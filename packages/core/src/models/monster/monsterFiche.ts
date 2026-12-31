@@ -25,6 +25,8 @@ export type MonsterFiche = {
 	name: string;
 	boss?: boolean;
 	hp: number;
+	// Full life, when the fight starts with the monster already hurt (`hp` is then what it has left).
+	maxHp?: number;
 	elements: { air: number; fire: number; lightning: number; water: number; wood: number };
 	// bonus attack for monster
 	bonus_attack?: number | undefined;
@@ -45,13 +47,16 @@ export type MonsterFiche = {
 	level: number;
 	zones: MapZone[];
 	places?: PlaceEnum[];
-	// Kept out of the usual draw by level: each Dinoz of at least this level may attract one, at random.
+	// Kept out of the usual draw by level: a group with a Dinoz of at least this level may meet them, never mixed
+	// with other monsters.
 	minDinozLevel?: number;
 	// The XP of this monster gets at least this zone multiplier, even where the map gives less.
 	minZoneXp?: number;
 	// Its first assault that lands takes at least min to max points whatever the defense of the target, but this
 	// guaranteed damage never goes over maxShare of its full life.
 	firstBlow?: Readonly<{ min: number; max: number; maxShare: number }>;
+	// All the damage it takes is multiplied by this.
+	damageTaken?: number;
 	special?: boolean;
 	skills?: Skill[];
 	canBeCaptured: boolean;

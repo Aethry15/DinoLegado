@@ -27,6 +27,8 @@ export type PmiMissionDinozSummary = {
 	name: string;
 	display: string;
 	frozen: boolean;
+	catalogTotal: number;
+	progress: { npcNameKey: string; completed: number; total: number }[];
 	counts: PmiMissionCounts;
 };
 

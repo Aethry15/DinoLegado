@@ -13,6 +13,7 @@ import { settleMine } from '../../Mine/Service/mineSettlement.js';
 import { advanceDinozMissionOnWait } from '../../Mission/Controller/mission.progress.js';
 import { repairRecipeBookArrival } from '../../Mission/Controller/recipeBookArrival.js';
 import { prisma } from '../../prisma.js';
+import { getScenarioWaits } from '../../Scenario/Service/scenarioWaits.js';
 import { toDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
 import TournamentManager from '../../utils/tournamentManager.js';
 import { getDinozFicheRequest } from '../Controller/getDinozFiche.controller.js';
@@ -114,7 +115,7 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 		ret.actions = [];
 		return reply.send(ret);
 	}
-	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) ret.swampMovementBlocked = await isSwampMovementBlocked();
+	if (ret.placeId === PlaceEnum.MARAIS_COLLANT) ret.swampMovementBlocked = await isSwampMovementBlocked(playerData);
 	ret.actions = await getAvailableActions({ ...myDinoz, tournament: ret.tournament }, playerData);
 	// Les actions de chantier ne doivent pas être proposées à l'intérieur d'un donjon
 	// ni pendant une concentration (dont la liste d'actions est exclusive).
@@ -142,5 +143,6 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 		myDinoz.state === DinozState.clinic
 			? ((await getActiveClinicStatuses(authedId, [dinozId])).get(dinozId) ?? null)
 			: null;
+	ret.scenarioWaits = await getScenarioWaits(prisma, playerData);
 	return reply.send(ret);
 }

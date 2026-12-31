@@ -1314,6 +1314,10 @@ model User {
 
   monsterHuntParticipants MonsterHuntParticipant[]
 
+  bioshaFights BioshaFighter[]
+
+  bioshaFinishes BioshaEvent[]
+
   mtDungeonRuns MtDungeonRun[]
 
   mtDungeonProgress MtDungeonProgress[]
@@ -2336,6 +2340,8 @@ model TournamentTeam {
 
   teamCount         Int            @default(1)
 
+  representative    Json?          // First selected Dino at registration, null for legacy teams
+
   Tournament        Tournament?    @relation(fields: [tournamentId], references: [id])
 
   tournamentId      String?        @db.Uuid
@@ -2672,6 +2678,10 @@ enum NewsType {
 
   monster_hunt_end
 
+  biosha_hack
+
+  biosha_end
+
   story
 
   announce
@@ -2819,6 +2829,59 @@ model DevourerAttackReset {
 }
 
 
+
+// «Bioshas Atack»: one Biosha for the whole server, with one life bar.
+model BioshaEvent {
+  id Int @id @default(autoincrement())
+
+  startAt DateTime @unique @db.Timestamptz(3)
+  endAt   DateTime @db.Timestamptz(3)
+
+  maxHp Int
+  // Only goes down, with the attacks of every player.
+  hp    Int
+
+  defeatedAt DateTime? @db.Timestamptz(3)
+  finisherId String?   @db.Uuid
+  finisher   User?     @relation(fields: [finisherId], references: [id], onDelete: SetNull)
+
+  // Set once its closing news is published.
+  closedAt DateTime? @db.Timestamptz(3)
+  // Set once every player has the prize, or at once if he escaped: then there is none.
+  rewardedAt DateTime? @db.Timestamptz(3)
+
+  fighters BioshaFighter[]
+
+  @@map("biosha_event")
+}
+
+model BioshaFighter {
+  eventId Int
+  event   BioshaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  damage     Int @default(0)
+  attacks    Int @default(0)
+  bestAttack Int @default(0)
+  // Rank eggs found in the attacks: they have a limit for the whole event.
+  eggs       Int @default(0)
+
+  // Last attack: the next one has to wait.
+  attackedAt DateTime? @db.Timestamptz(3)
+
+  // With the same damage, whoever reached it first goes ahead.
+  damageAt DateTime @default(now()) @db.Timestamptz(3)
+
+  // Set with the prize, so that nobody gets it twice. Players who never attacked get their row then.
+  rewardedAt DateTime? @db.Timestamptz(3)
+
+  @@id([eventId, userId])
+  @@index([eventId, damage(sort: Desc)])
+  @@index([userId])
+  @@map("biosha_fighter")
+}
 
 model UserEventTracking {
 

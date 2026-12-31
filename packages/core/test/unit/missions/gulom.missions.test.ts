@@ -88,6 +88,23 @@ describe('Gulom — misiones del Mundo Sombra', () => {
 		]);
 	});
 
+	it('permite ir y volver a ??? sin Orbe solo durante los objetivos de la Capitana en esa isla', () => {
+		const route = placeListv2[PlaceEnum.GOUFFRE].moves.find(m => m.target === PlaceEnum.DARK_FAKE)!.condition!;
+		const condition = typeof route === 'string' ? parseCondition(route) : route;
+		const canEnter = (key: string, step: number) =>
+			evalCondition(
+				{
+					dinoz: { statusIds: new Set() },
+					missions: { currentMissionKey: key, currentMissionStep: step, finishedMissionKeys: new Set(['roid']) }
+				} as never,
+				condition
+			);
+		const steps = Array.from({ length: 24 }, (_, i) => i);
+		expect(steps.filter(i => canEnter('roie', i))).toEqual([2, 3]);
+		expect(steps.filter(i => canEnter('roif', i))).toEqual([6, 7, 8]);
+		expect(steps.filter(i => canEnter('roid', i))).toEqual([]);
+	});
+
 	it('el mapa ya abre la Isla y la subida a la Torre con las claves de estas misiones', () => {
 		const island = moveCondition(PlaceEnum.GOUFFRE, PlaceEnum.DARK_FAKE);
 		for (const key of ['ouestu', 'truci2', 'lumi']) expect(island).toContain(`"key":"${key}"`);

@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"build": "vue-tsc -b && vite build",
+		"build": "vue-tsc -b && vite build && node scripts/check-built-locales.mjs",
 		"preview": "vite preview",
 		"guia:indice": "node --experimental-strip-types scripts/actualizar-indice-guia.mjs",
 		"test:unit": "vitest run --passWithNoTests",
@@ -22,6 +22,7 @@
 		"pinia": "^4.1.0",
 		"pinia-plugin-persistedstate": "^4.7.1",
 		"pixi.js": "^8.20.1",
+		"pixi.js-legacy": "7.4.3",
 		"sanitize-html": "^2.18.1",
 		"vue": "^3.5.45",
 		"vue-echarts": "^8.2.0",

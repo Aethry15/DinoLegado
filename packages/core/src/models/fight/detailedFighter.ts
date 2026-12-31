@@ -93,6 +93,7 @@ export interface DetailedFighter {
 	minAssaultDamage: number;
 	// Damage that the first assault does at least (see MonsterFiche). Gone once it lands.
 	firstBlow?: MonsterFiche['firstBlow'];
+	damageTaken?: MonsterFiche['damageTaken'];
 	// Perception
 	perception: boolean;
 	// Flying

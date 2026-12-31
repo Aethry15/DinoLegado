@@ -17,7 +17,7 @@
 			<button class="modal-close" @click="$emit('close')">{{ $t(`modal.close`) }}</button>
 			<p v-if="isCursed" role="status">{{ $t('toast.demyomRestriction.reincarnate') }}</p>
 			<div v-else class="details">
-				<div v-if="canSpecialReincarnate" class="choice">
+				<div v-if="specialEligible && specialRemaining" class="choice">
 					<div class="title">
 						<p
 							v-html="
@@ -30,6 +30,7 @@
 							"
 						/>
 					</div>
+					<p role="status">{{ $t('reincarnate.quota', { remaining: specialRemaining, limit: specialLimit }) }}</p>
 					<a class="button" @click="reincarnate(true)">{{ $t(`reincarnate.choice1.action`) }}</a>
 					<p>
 						{{ $t(`reincarnate.choice1.explanation`) }}
@@ -38,13 +39,13 @@
 						<li>{{ $t(`reincarnate.choice1.list1`) }}</li>
 						<li>{{ $t(`reincarnate.choice1.list2`) }}</li>
 					</ul>
-					<p></p>
 				</div>
 
 				<div v-if="canReincarnateHere" class="choice">
 					<div class="title">
 						<p v-html="formatContent($t(`reincarnate.choice2.name`))" />
 					</div>
+					<p v-if="specialEligible && !specialRemaining" role="status">{{ $t('toast.specialReincarnationLimit') }}</p>
 					<a class="button" @click="reincarnate(false)">{{ $t(`reincarnate.choice2.action`) }}</a>
 					<p>
 						{{ $t(`reincarnate.choice2.explanation`) }}
@@ -53,7 +54,6 @@
 						<li>{{ $t(`reincarnate.choice1.list1`) }}</li>
 						<li>{{ $t(`reincarnate.choice2.list2`) }}</li>
 					</ul>
-					<p></p>
 				</div>
 			</div>
 		</div>
@@ -67,9 +67,13 @@ import { errorHandler } from '../../utils/errorHandler.js';
 import eventBus from '../../events/index.js';
 import { getImgURL } from '../../utils/getImgURL.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
-import { canReincarnate } from '@dinorpg/core/models/dinoz/reincarnation.js';
+import {
+	canReincarnate,
+	getSpecialReincarnationPrice,
+	remainingSpecialReincarnations,
+	SPECIAL_REINCARNATION_LIMIT
+} from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
-import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { userStore } from '../../store/userStore.js';
 
 export default defineComponent({
@@ -84,25 +88,29 @@ export default defineComponent({
 	},
 	setup() {
 		const uStore = userStore();
-		return { uStore };
+		return { uStore, getImgURL, specialLimit: SPECIAL_REINCARNATION_LIMIT };
 	},
 	computed: {
 		isCursed(): boolean {
 			return this.dinoz.status.some(status => status.statusId === DinozStatusId.CUSCOUZ_MALEDICTION);
 		},
-		canSpecialReincarnate(): boolean {
+		canReincarnateHere(): boolean {
+			return canReincarnate(this.dinoz);
+		},
+		specialEligible(): boolean {
 			return canReincarnate(this.dinoz, 'special');
 		},
-		canReincarnateHere(): boolean {
-			return canReincarnate(this.dinoz, 'reincarnation');
+		specialRemaining(): number {
+			return remainingSpecialReincarnations(this.uStore.keepSeedReincarnationCount);
 		},
 		renacerPrice(): number {
-			return getRenacerPrice(this.uStore.keepSeedReincarnationCount);
+			return getSpecialReincarnationPrice(this.uStore.keepSeedReincarnationCount);
 		}
 	},
 	methods: {
 		async reincarnate(keepSeed: boolean): Promise<void> {
-			if (this.isCursed) return;
+			if (this.isCursed || !this.canReincarnateHere || (keepSeed && (!this.specialEligible || !this.specialRemaining)))
+				return;
 			const dinozId = parseInt(this.$route.params.id as string);
 			const expectedPrice = keepSeed ? this.renacerPrice : undefined;
 
@@ -144,7 +152,8 @@ export default defineComponent({
 <style lang="scss" scoped>
 @use 'sass:color';
 .choice {
-	float: left;
+	display: flex;
+	flex-direction: column;
 	position: relative;
 	width: 260px;
 	min-height: 235px;
@@ -154,7 +163,7 @@ export default defineComponent({
 	border-radius: 10px;
 	-webkit-border-radius: 10px;
 	.title {
-		height: 34px;
+		min-height: 34px;
 		margin-bottom: 5px;
 		color: #ffee92;
 		font-size: 13pt;
@@ -168,8 +177,8 @@ export default defineComponent({
 		}
 	}
 	.button {
-		position: absolute;
-		margin-top: 155px;
+		order: 1;
+		margin: auto auto 0;
 	}
 	ul {
 		list-style: square;
@@ -183,7 +192,8 @@ export default defineComponent({
 	margin-top: 10px;
 	font-size: 0.65em;
 	display: flex;
-	gap: 40px;
+	gap: 12px;
+	flex-wrap: wrap;
 	justify-content: space-around;
 }
 .modal-background {
@@ -199,9 +209,12 @@ export default defineComponent({
 	justify-content: center;
 	align-items: center;
 	.modal-box {
-		max-width: 600px;
+		max-width: min(600px, 100vw);
+		max-height: 95vh;
+		box-sizing: border-box;
+		overflow: auto;
 		position: absolute;
-		padding: 2em;
+		padding: 2em 12px 12px;
 		font-size: 1.1em;
 		background-color: #fff0d1;
 		border-radius: 3px;

@@ -1,7 +1,11 @@
 import { clanEggLifeBonus, demonBaseRaceSkills } from '@dinorpg/core/models/clan/clanEgg.js';
-import { canReincarnate, pastReincarnations, reincarnationMark } from '@dinorpg/core/models/dinoz/reincarnation.js';
+import {
+	canReincarnate,
+	getSpecialReincarnationPrice,
+	reincarnationMark,
+	remainingSpecialReincarnations
+} from '@dinorpg/core/models/dinoz/reincarnation.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
-import { getRenacerPrice } from '@dinorpg/core/models/game/gameConfig.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
@@ -84,27 +88,24 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 		});
 	}
 	const race = getRace(dinoz.raceId);
-	const pastLives = pastReincarnations(dinoz);
 	if (keepSeed) {
 		const user = await tx.user.findUniqueOrThrow({
 			where: { id: authed.id },
 			select: { keepSeedReincarnationCount: true }
 		});
-		const price = getRenacerPrice(user.keepSeedReincarnationCount);
+		if (!remainingSpecialReincarnations(user.keepSeedReincarnationCount)) {
+			throw new ExpectedError('specialReincarnationLimit', { statusCode: 409 });
+		}
+		const price = getSpecialReincarnationPrice(user.keepSeedReincarnationCount);
 		if (req.body?.expectedPrice !== price) {
 			throw new ExpectedError('renacerPriceChanged', { statusCode: 409 });
 		}
-		await removeMoney(authed.id, price, tx);
-		await tx.user.update({
-			where: {
-				id: authed.id
-			},
-			data: {
-				keepSeedReincarnationCount: {
-					increment: 1
-				}
-			}
+		const reserved = await tx.user.updateMany({
+			where: { id: authed.id, keepSeedReincarnationCount: user.keepSeedReincarnationCount },
+			data: { keepSeedReincarnationCount: { increment: 1 } }
 		});
+		if (reserved.count !== 1) throw new ExpectedError('renacerPriceChanged', { statusCode: 409 });
+		await removeMoney(authed.id, price, tx);
 	} else {
 		await tx.user.update({
 			where: {
@@ -129,14 +130,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	const egg = await tx.dinoz.findUnique({ where: { id: dinoz.id }, select: { clanEggRank: true } });
 	await updateDinoz(
 		dinoz.id,
-		reincarnateDinoz(
-			race,
-			dinoz.display,
-			keepSeed,
-			dinoz.seed,
-			clanEggLifeBonus(egg?.clanEggRank),
-			pastLives.length + 1
-		),
+		reincarnateDinoz(race, dinoz.display, keepSeed, dinoz.seed, clanEggLifeBonus(egg?.clanEggRank)),
 		tx
 	);
 	/*
@@ -158,11 +152,7 @@ async function reincarnateTx(tx: Prisma.TransactionClient, req: ReincarnateReque
 	await removeAllUnlockableSkillsFromDinoz(dinoz.id, tx);
 	await updatePoints(authed.id, -dinoz.level, tx);
 	await computeUSkillsForUser(authed.id, tx);
-	/*
-	 * Chaque type de réincarnation est disponible une fois :
-	 * la marque de sa vie précédente reste avec la nouvelle.
-	 */
-	for (const mark of [...pastLives, reincarnationMark[kind]]) await addStatusToDinoz(dinozId, mark, tx);
+	await addStatusToDinoz(dinozId, reincarnationMark[kind], tx);
 }
 
 export async function reincarnate(req: ReincarnateRequest, _reply: FastifyReply) {

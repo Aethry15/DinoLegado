@@ -11,7 +11,13 @@
 		<p v-else-if="!loading && !articles.length" class="official-news__status" role="status">
 			{{ t('officialNews.empty') }}
 		</p>
-		<article v-for="article in articles" :key="article.id" class="official-news__article">
+		<article
+			v-for="article in articles"
+			:key="article.id"
+			class="official-news__article"
+			:data-news="article.type"
+			:class="{ 'official-news__article--hacked': article.type === 'biosha_hack' }"
+		>
 			<header class="official-news__header">
 				<div
 					class="official-news__thumbnail"
@@ -19,7 +25,10 @@
 						'official-news__thumbnail--gift':
 							!article.imageVersion && !article.thumbnail && article.type === 'event_christmas',
 						'official-news__thumbnail--notice':
-							!article.imageVersion && !article.thumbnail && article.type !== 'event_christmas'
+							!article.imageVersion &&
+							!article.thumbnail &&
+							article.type !== 'event_christmas' &&
+							!bioshaPictures[article.type]
 					}"
 					aria-hidden="true"
 				>
@@ -32,6 +41,13 @@
 						loading="lazy"
 					/>
 					<img v-else-if="article.thumbnail === 'founder-gem'" :src="founderGem" alt="" width="80" height="80" />
+					<img
+						v-else-if="!article.thumbnail && bioshaPictures[article.type]"
+						:src="bioshaPictures[article.type]"
+						alt=""
+						width="80"
+						height="80"
+					/>
 				</div>
 				<div class="official-news__heading">
 					<h2>
@@ -68,15 +84,21 @@
 			</p>
 			<div v-if="expanded.has(article.id)" :id="`official-news-content-${article.id}`" class="official-news__content">
 				<img
-					v-if="article.thumbnail === 'clan-championship'"
+					v-if="article.coverRevision || article.thumbnail === 'clan-championship'"
 					class="official-news__picture"
-					:src="clanChampionship"
+					:src="article.coverRevision ? NewsService.getCoverUrl(article.id, article.coverRevision) : clanChampionship"
 					alt=""
 					width="1036"
 					height="520"
 					loading="lazy"
 				/>
-				<template v-for="(block, index) in structuredContent.get(article.id)" :key="index">
+				<HackedNews
+					v-if="article.type === 'biosha_hack'"
+					:content="article.content"
+					:published-at="article.publishedAt"
+					:over="articles.some(other => other.type === 'biosha_end' && other.id > article.id)"
+				/>
+				<template v-for="(block, index) in structuredContent.get(article.id)" v-else :key="index">
 					<h3 v-if="block.kind === 'heading'" class="official-news__subheading">{{ block.text }}</h3>
 					<ul v-else-if="block.kind === 'list'" class="official-news__content-list">
 						<li v-for="(item, itemIndex) in block.items" :key="itemIndex" :class="{ 'official-news__epic': item.epic }">
@@ -140,16 +162,21 @@
 
 <script setup lang="ts">
 import type { Language } from '@dinorpg/core/models/config/language.js';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 
+import bioshaEnd from '../assets/news/biosha_end.webp';
+import bioshaHack from '../assets/news/biosha_hack.webp';
 import founderGem from '../assets/epicRewards/collec_founder_gem.webp';
+import HackedNews from '../components/biosha/HackedNews.vue';
 import FirstChampionshipIcon from '../components/clan/FirstChampionshipIcon.vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import GameNewsEditor from '../components/news/GameNewsEditor.vue';
 import clanChampionship from '../assets/news/clan_championship.webp';
 import { NewsService, type OfficialNewsItem } from '../services/news.service';
 import { userStore } from '../store/userStore';
+import { BIOSHA_NEWS_HASH, showBioshaNews } from '../utils/biosha/bioshaNews';
 import { forumTopicPath, parseOfficialNewsContent } from '../utils/officialNewsContent';
 
 const reactionMessages = {
@@ -170,6 +197,8 @@ const reactionMessages = {
 		error: 'Die Reaktion konnte nicht gespeichert werden.'
 	}
 } satisfies Record<Language, { count: string; signIn: string; error: string }>;
+
+const bioshaPictures: Record<string, string | undefined> = { biosha_hack: bioshaHack, biosha_end: bioshaEnd };
 
 const { t, locale } = useI18n();
 const reactionLabels = computed(() => reactionMessages[locale.value as Language] ?? reactionMessages.EN);
@@ -214,6 +243,17 @@ function newsBlocks(article: OfficialNewsItem) {
 }
 const structuredContent = computed(() => new Map(articles.value.map(article => [article.id, newsBlocks(article)])));
 
+const route = useRoute();
+/** The banner of the event brings the player here. */
+async function openBioshaNews() {
+	const news = route.hash === BIOSHA_NEWS_HASH && articles.value.find(article => article.type === 'biosha_hack');
+	if (!news) return;
+	expanded.value.add(news.id);
+	await nextTick();
+	showBioshaNews();
+}
+watch(() => route.hash, openBioshaNews);
+
 function load(nextPage: number) {
 	pendingPage = fetchPage(nextPage);
 }
@@ -228,6 +268,7 @@ async function fetchPage(nextPage: number) {
 		const seen = new Set(articles.value.map(article => article.id));
 		articles.value = nextPage === 1 ? batch : [...articles.value, ...batch.filter(article => !seen.has(article.id))];
 		if (nextPage === 1) expanded.value = new Set(batch.length ? [batch[0].id] : []);
+		await openBioshaNews();
 		page.value = nextPage;
 		more.value = batch.length === 10;
 	} catch {
@@ -363,6 +404,27 @@ watch(
 		linear-gradient(135deg, transparent 39%, #b78143 40% 49%, transparent 50%) 0 0 / 9px 14px,
 		linear-gradient(45deg, transparent 39%, #754421 40% 49%, transparent 50%) 0 7px / 9px 14px;
 	opacity: 0.58;
+}
+// The news Biosha wrote: the frame turns green and the title slips in two colours.
+.official-news__article--hacked {
+	/* Under the bar that stays at the top. */
+	scroll-margin-top: 48px;
+	border-color: #2f8f4a;
+	background: linear-gradient(112deg, #0d2415, #08160d 75%, #050d08);
+	box-shadow:
+		inset 0 0 0 2px #06120b,
+		inset 0 0 0 3px #2f8f4a;
+
+	h2 {
+		color: #b9ffc9;
+		font-family: 'Courier New', Courier, monospace;
+		text-shadow:
+			-2px 0 rgb(255 60 60 / 75%),
+			2px 0 rgb(60 220 255 / 75%);
+	}
+	&::before {
+		display: none;
+	}
 }
 .official-news__header {
 	display: flex;
@@ -610,6 +672,9 @@ watch(
 }
 .official-news button:not(:disabled):hover {
 	background: #552a15;
+}
+.official-news .official-news__article--hacked button.official-news__toggle:hover {
+	background: transparent;
 }
 .official-news button[aria-pressed='true'] {
 	border-color: var(--news-gold);

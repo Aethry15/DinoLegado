@@ -20,6 +20,7 @@ import { movementListener } from '../../Fight/Service/movementListener.service.j
 import { settleTowerGuardianFight } from '../../Fight/Service/towerGuardianFight.service.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { assertNotMining } from '../../Mine/mineGuard.js';
+import { isPartyWaitingForMission } from '../../Mission/Service/missionMovement.js';
 import { prisma } from '../../prisma.js';
 import { processScenarioMoveFight } from '../../Scenario/Service/scenarioMoveFight.service.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
@@ -53,6 +54,7 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 		throw new ExpectedError('notLeader', { params: { dinozId } });
 	}
 	await assertNoActiveMtDungeon(authedId, [dinozId], towerTx);
+	if (isPartyWaitingForMission(user.dinoz, dinozId)) throw new ExpectedError('missionWaitActive', { statusCode: 409 });
 	let team = user.dinoz;
 	// Go through followers and make those that are unavailable leave the group.
 	const unavailableFollowers = team.filter(d => d.life <= 0 || d.state !== null);
@@ -123,7 +125,7 @@ export async function moveDinozUnlocked(req: Req, _reply: FastifyReply, towerTx?
 	}
 	// If dinoz leaves the map, replace by the good place
 	const finalPlace = desiredPlace.gotoPlaceId ?? desiredPlace.placeId;
-	if (currentPlace.placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampMovementBlocked(towerTx ?? prisma))) {
+	if (currentPlace.placeId === PlaceEnum.MARAIS_COLLANT && (await isSwampMovementBlocked(user, towerTx ?? prisma))) {
 		throw new ExpectedError('noMovement', { params: { placeName: currentPlace.name } });
 	}
 	if (desiredPlace.placeId === PlaceEnum.TOUR_SOMBRE_ENTREE) {

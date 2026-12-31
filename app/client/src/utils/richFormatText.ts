@@ -27,7 +27,7 @@ function markdownSubstitution(
 	/*
 	 * Lien Markdown :
 	 *
-	 * [DinoRPG](https://dinorpg.fr)
+	 * [DinoLegado](https://www.dinolegado.com)
 	 */
 	if (markdownLabel !== undefined && markdownUrl !== undefined) {
 		const normalizedUrl = normalizeLink(markdownUrl);
@@ -50,8 +50,8 @@ function markdownSubstitution(
 	/*
 	 * Lien DinoRPG directement écrit dans le message :
 	 *
-	 * https://dinorpg.fr/...
-	 * dinorpg.fr/...
+	 * https://www.dinolegado.com/...
+	 * www.dinolegado.com/...
 	 */
 	if (directUrl !== undefined) {
 		const normalizedUrl = normalizeLink(directUrl);
@@ -146,10 +146,10 @@ export function richFormatText(text: string | null): string {
 	/*
 	 * Liens Markdown :
 	 *
-	 * [DinoRPG](https://dinorpg.fr)
+	 * [DinoLegado](https://www.dinolegado.com)
 	 * Et liens directs :
-	 * https://dinorpg.fr/...
-	 * staging.dinorpg.fr/...
+	 * https://www.dinolegado.com/...
+	 * www.dinolegado.com/...
 	 */
 	const markdownLinkRegex = /\[([^\]]+)\]\(([^)]+)\)|((https:\/\/)?(staging\.)?dinorpg\.fr\/[^\s)"'< ]*)/g;
 	formattedText = formattedText.replace(markdownLinkRegex, markdownSubstitution);

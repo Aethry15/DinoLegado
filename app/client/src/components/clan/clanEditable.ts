@@ -31,6 +31,13 @@ export function extractBlocks(root: HTMLElement) {
 		}
 		if (!(node instanceof HTMLElement)) return;
 		const tag = node.tagName;
+		if (node instanceof HTMLImageElement) {
+			const icon = node.dataset.clanIcon;
+			if (icon) (current ?? start(center)).runs.push({ text: '', icon });
+			else if (node.hasAttribute('data-clan-photo'))
+				(current ?? start(center)).runs.push({ text: '', photo: node.src });
+			return;
+		}
 		if (tag === 'BR') {
 			if (!current || node.nextSibling) start(center);
 			return;

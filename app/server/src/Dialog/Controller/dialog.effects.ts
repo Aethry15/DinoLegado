@@ -114,6 +114,7 @@ function getDialogItemMaxQuantity(context: DialogContext, itemId: number) {
 		}
 		return MERGUEZ_DEFAULT_MAX_QUANTITY; // 20
 	}
+	if (item.itemId === Item.DEMON_TICKET) return item.maxQuantity;
 	if (context.user.shopKeeper && item.itemType !== ItemType.MAGICAL) {
 		return Math.round(item.maxQuantity * 1.5);
 	}
@@ -859,7 +860,10 @@ async function applyDialogSpecial(
 			await removeUserIngredient(tx, context, special.ingredientId, special.count);
 			return;
 		case 'useGold':
-			if ((dialogId === 'forge_smith' || dialogId === 'fmedal_forge') && context.user.gold < special.amount)
+			if (
+				(dialogId === 'forge_smith' || dialogId === 'fmedal_forge' || dialogId === 'joujou_15') &&
+				context.user.gold < special.amount
+			)
 				throw new ExpectedError('notEnoughGold');
 			await removeUserGold(tx, context, special.amount);
 			return;

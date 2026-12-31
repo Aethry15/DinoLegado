@@ -15,40 +15,67 @@
 		<p v-else-if="!data" class="message" role="alert" data-testid="pmi-unavailable">{{ t('pmi.unavailable') }}</p>
 
 		<div v-else-if="!isDetail" data-testid="pmi-overview">
-			<p class="account-count">
+			<p class="book-note">
+				<span aria-hidden="true">?</span>
+				<i18n-t keypath="pmi.intro" scope="global"
+					><template #book
+						><strong>{{ t('pmi.title') }}</strong></template
+					></i18n-t
+				>
+			</p>
+			<p class="sr-only">
 				{{
 					t('pmi.accountCount', { completed: n(data.overview.counts.completed), total: n(data.overview.counts.total) })
 				}}
 			</p>
 			<p v-if="!data.overview.dinoz.length" class="message">{{ t('pmi.noDinoz') }}</p>
-			<ul v-else class="dinoz-list">
-				<li v-for="dinoz in data.overview.dinoz" :key="dinoz.id" class="dinoz-entry" data-testid="pmi-dinoz-row">
-					<PmiDinozThumbnail :display="dinoz.display" :frozen="dinoz.frozen" />
-					<div class="dinoz-info">
-						<h2>{{ dinoz.name }}</h2>
-						<span v-if="dinoz.frozen" class="frozen">{{ t('pmi.frozen') }}</span>
-						<p class="dinoz-count">{{ missionCount(dinoz.counts.completed, dinoz.counts.total) }}</p>
-					</div>
-					<div class="actions">
-						<RouterLink
-							class="action-link"
-							data-testid="pmi-dinoz-detail"
-							:to="{ name: 'PmiMissionDetail', params: { id: dinoz.id } }"
-							:aria-label="t('pmi.detailLink', { dinoz: dinoz.name })"
-						>
-							{{ t('pmi.detail') }}
-						</RouterLink>
-						<RouterLink
-							class="action-link secondary"
-							data-testid="pmi-dinoz-profile"
-							:to="{ name: 'DinozPage', params: { id: dinoz.id } }"
-							:aria-label="t('pmi.profileLink', { dinoz: dinoz.name })"
-						>
-							{{ t('pmi.view') }}
-						</RouterLink>
-					</div>
-				</li>
-			</ul>
+			<table v-else class="book" aria-labelledby="pmi-heading">
+				<thead>
+					<tr>
+						<th scope="col">{{ t('pmi.dinos') }}</th>
+						<th scope="col">{{ t('pmi.missions') }}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr v-for="dinoz in rows" :key="dinoz.id" data-testid="pmi-dinoz-row">
+						<th scope="row">
+							<RouterLink
+								class="portrait"
+								data-testid="pmi-dinoz-profile"
+								:to="{ name: 'DinozPage', params: { id: dinoz.id } }"
+								:aria-label="t('pmi.profileLink', { dinoz: dinoz.name })"
+								:title="dinoz.name"
+							>
+								<PmiDinozThumbnail :display="dinoz.display" :frozen="dinoz.frozen" />
+								<span>{{ dinoz.name }}</span>
+							</RouterLink>
+							<span v-if="dinoz.frozen" class="frozen">{{ t('pmi.frozen') }}</span>
+						</th>
+						<td>
+							<RouterLink
+								class="progress-link"
+								data-testid="pmi-dinoz-detail"
+								:to="{ name: 'PmiMissionDetail', params: { id: dinoz.id } }"
+								:title="t('pmi.detailLink', { dinoz: dinoz.name })"
+							>
+								<span class="sr-only"
+									>{{ t('pmi.detailLink', { dinoz: dinoz.name }) }}.
+									{{ missionCount(dinoz.counts.completed, dinoz.counts.total) }}</span
+								>
+								<ul>
+									<li v-for="(group, index) in dinoz.groups" :key="index">
+										{{ group.completed }}/{{ group.total }} {{ group.label }}
+									</li>
+									<li>
+										{{ t('pmi.total') }}:
+										<strong>{{ dinoz.counts.completed }}/{{ dinoz.catalogTotal ?? dinoz.counts.total }}</strong>
+									</li>
+								</ul>
+							</RouterLink>
+						</td>
+					</tr>
+				</tbody>
+			</table>
 		</div>
 
 		<div v-else-if="selected" data-testid="pmi-detail">
@@ -112,7 +139,7 @@ import { placeList } from '../constants/place.js';
 import { MissionService } from '../services/mission.service.js';
 import { userStore } from '../store/userStore.js';
 
-const { t, te, n } = useI18n();
+const { t, te, n, locale } = useI18n();
 const user = userStore();
 const route = useRoute();
 const places = new Map(placeList.map(place => [place.placeId, `place.name.${place.name}`]));
@@ -133,10 +160,19 @@ const context = computed(() => {
 const result = shallowRef<{ context: string; overview: PmiMissionAccountOverview; groups: PmiMissionGroup[] }>();
 const failed = ref<string>();
 const data = computed(() => (result.value?.context === context.value ? result.value : undefined));
+const rows = computed(() => {
+	const collator = new Intl.Collator(locale.value, { sensitivity: 'base' });
+	return (data.value?.overview.dinoz ?? []).map(dinoz => ({
+		...dinoz,
+		groups: (dinoz.progress ?? [])
+			.map(group => ({ ...group, label: textFor(group.npcNameKey, 'pmi.unknownNpc') }))
+			.sort((a, b) => collator.compare(a.label, b.label))
+	}));
+});
 const loading = computed(() => context.value !== null && !data.value && failed.value !== context.value);
 const selected = computed(() => data.value?.overview.dinoz.find(dinoz => dinoz.id === detailId.value));
 const pageTitle = computed(() =>
-	selected.value ? t('pmi.detailTitle', { dinoz: selected.value.name }) : t('pmi.title')
+	selected.value ? t('pmi.detailTitle', { dinoz: selected.value.name }) : t('pmi.navigation')
 );
 
 watch(
@@ -200,20 +236,134 @@ function groupMissionCount(group: PmiMissionGroup) {
 	overflow-wrap: anywhere;
 	color: #512d19;
 }
-.pmi-page h1,
-.account-count {
-	margin: 0;
-	padding: 0.45rem 0.7rem;
-	border: 1px solid #61712b;
-	background: #dce9a7;
-	color: #344316;
-}
+
 .pmi-page h1 {
-	font-size: clamp(1.2rem, 4vw, 1.65rem);
+	margin: 0 0 12px;
+	padding: 0 8px 18px;
+	background: url('../assets/design/title/title_h1.webp') left bottom no-repeat;
+	color: #71b703;
+	font:
+		bold small-caps 25px/1.15 'Berlin Sans FB Demi',
+		'Trebuchet MS',
+		sans-serif;
+	text-shadow:
+		1px 1px #fff4be,
+		-1px -1px #fff4be,
+		0 0 3px #b25d21;
 }
-.account-count {
-	border-top: 0;
-	font-weight: 700;
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.book-note {
+	margin: 0 0 12px;
+	padding: 7px 9px 7px 23px;
+	background: #b9693c;
+	color: #fff2d3;
+	font-size: 14px;
+	line-height: 1.45;
+}
+.book-note > span:first-child {
+	float: left;
+	margin-left: -15px;
+	color: #ffd442;
+	font-weight: bold;
+	text-shadow: 1px 1px #823710;
+}
+.book {
+	width: 100%;
+	table-layout: fixed;
+	border-spacing: 1px;
+	font:
+		14px/1.45 'Trebuchet MS',
+		Arial,
+		sans-serif;
+	color: #710;
+}
+.book thead th {
+	background: #76a60b url('../assets/background/table_header.webp') left bottom;
+	border: 1px solid #356847;
+	color: #fffdba;
+	text-shadow: 1px 1px #356847;
+	letter-spacing: 1pt;
+	text-transform: uppercase;
+	height: 41px;
+	padding: 0 5px 8px;
+	vertical-align: bottom;
+	text-align: left;
+}
+.book thead th:first-child {
+	width: clamp(78px, 20%, 110px);
+}
+.book tbody th,
+.book td {
+	background: #e4b679 url('../assets/background/table_cell.webp') -10px 0;
+	border: 1px solid #c88f44;
+	padding: 6px;
+	vertical-align: middle;
+}
+.book tbody th {
+	text-align: center;
+	font-size: 12px;
+}
+.book .portrait {
+	display: grid;
+	justify-items: center;
+	color: inherit;
+	text-decoration: none;
+}
+.portrait:hover span {
+	text-decoration: underline;
+}
+.book .progress-link {
+	display: block;
+	background: #fbdaa5;
+	border-radius: 10px;
+	padding: 6px 9px;
+	color: inherit;
+	text-decoration: none;
+}
+.book .progress-link:hover {
+	background: #ffe5ba;
+}
+.book a:focus-visible {
+	outline: 2px solid #743a1c;
+}
+.book ul {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 18px;
+}
+.book li::before {
+	content: '';
+	display: inline-block;
+	box-sizing: border-box;
+	width: 8px;
+	height: 8px;
+	margin: 0 9px 1px -17px;
+	border: 1px solid #8a4117;
+	background: #ffca2a;
+	box-shadow:
+		inset 1px 1px #fff19e,
+		inset -1px -1px #cc760e;
+}
+.book strong {
+	color: #b20b00;
+}
+@media (max-width: 480px) {
+	.book {
+		font-size: 13px;
+	}
+	.book td,
+	.book tbody th {
+		padding: 3px;
+	}
+	.book .progress-link {
+		padding: 5px;
+	}
 }
 .message {
 	margin-block: 0.7rem;
@@ -221,7 +371,6 @@ function groupMissionCount(group: PmiMissionGroup) {
 	background: #fff0c6;
 	border: 1px solid #b78145;
 }
-.dinoz-list,
 .mission-list {
 	margin: 0;
 	padding: 0;

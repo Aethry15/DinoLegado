@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { moveDinozHandler } from '../../src/Dinoz/Service/moveDinoz.service.js';
 
+import { isPartyWaitingForMission } from '../../src/Mission/Service/missionMovement.js';
+
 const mocks = vi.hoisted(() => ({
 	order: [] as string[],
 	user: null as unknown,
@@ -137,5 +139,38 @@ describe('a Dinoz put up for sale cannot move (330B)', () => {
 
 		// Same place as the destination: the ordinary movement rules answer, not the selling guard.
 		await expect(moveDinozHandler(request(12, PlaceEnum.DINOVILLE), {} as never)).rejects.toThrow('is already at');
+	});
+});
+
+describe('movement during Primer favor', () => {
+	const wait = { missionKey: 'gift1', progression: 3, isCompleted: false };
+	it.each(['solo', 'leader', 'follower'])(
+		'blocks %s even with a ready action, before releasing followers',
+		async role => {
+			const missions = [{ ...wait, updatedAt: new Date(Date.now() - 137000) }];
+			const party = [dinoz({ missions: role === 'follower' ? [] : missions })];
+			if (role !== 'solo')
+				party.push(
+					dinoz({ id: 13, leaderId: 12, missions: role === 'follower' ? missions : [] }),
+					dinoz({ id: 14, leaderId: 12, life: 0 })
+				);
+			mocks.user = { id: owner, dinoz: party };
+			await expect(moveDinozHandler(request(), {} as never)).rejects.toMatchObject({ message: 'missionWaitActive' });
+			expectNoSideEffect();
+		}
+	);
+	it('restores routes at the exact deadline and ignores completed missions', () => {
+		const now = Date.now();
+		const member = {
+			id: 12,
+			leaderId: null,
+			state: null,
+			life: 80,
+			missions: [{ ...wait, updatedAt: new Date(now - 3600000) }]
+		};
+		expect(isPartyWaitingForMission([member], 12, now - 1)).toBe(true);
+		expect(isPartyWaitingForMission([member], 12, now)).toBe(false);
+		member.missions[0].isCompleted = true;
+		expect(isPartyWaitingForMission([member], 12, now - 1)).toBe(false);
 	});
 });

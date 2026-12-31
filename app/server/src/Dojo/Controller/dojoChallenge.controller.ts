@@ -12,11 +12,16 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
+import { dojoUnavailableStates } from '@dinorpg/core/models/dojo/availability.js';
 import { Challenge, challengeRanges, ChallengeType } from '@dinorpg/core/models/dojo/challenge.js';
 
 import { Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
+import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
+
+const activeDinoz = {
+	OR: [{ state: null }, { state: { notIn: dojoUnavailableStates } }]
+} satisfies Prisma.DinozWhereInput;
 
 export function generateRandomChallenge(): Challenge {
 	const challengeTypes = Object.values(ChallengeType);
@@ -53,12 +58,14 @@ export async function getDojoChallengePreparationRequest(userId: string) {
 					dailyReset: true,
 					activeChallenge: true,
 					team: {
+						where: { dinoz: activeDinoz },
 						select: {
 							dinozId: true,
 							fighted: true
 						}
 					},
 					DojoOpponents: {
+						where: { dinoz: rosterDinozWhere },
 						select: {
 							dinozId: true,
 							fighted: true,
@@ -130,18 +137,7 @@ export async function getPlayerDinozInformationForTeam(userId: string) {
 		},
 		select: {
 			dinoz: {
-				where: {
-					OR: [
-						{ state: null },
-						{
-							state: {
-								not: {
-									in: [DINOZ_STATE.frozen, DINOZ_STATE.sacrificed, DINOZ_STATE.selling, DINOZ_STATE.unfreezing]
-								}
-							}
-						}
-					]
-				},
+				where: activeDinoz,
 				select: {
 					id: true,
 					level: true,
@@ -167,6 +163,7 @@ export async function pickOpponentIds(team: { id: number; level: number }[], use
 	for (const dinoz of opponentLevels) {
 		let candidates = await prisma.dinoz.findMany({
 			where: {
+				...rosterDinozWhere,
 				userId: { not: userId },
 				id: { notIn: parsedIds },
 				level: { gte: Math.max(1, dinoz.level - 3), lte: dinoz.level + 3 }
@@ -178,6 +175,7 @@ export async function pickOpponentIds(team: { id: number; level: number }[], use
 		if (candidates.length === 0) {
 			candidates = await prisma.dinoz.findMany({
 				where: {
+					...rosterDinozWhere,
 					userId: { not: userId },
 					id: { notIn: parsedIds },
 					level: { gte: Math.max(1, dinoz.level - 6), lte: dinoz.level + 6 }
@@ -190,6 +188,7 @@ export async function pickOpponentIds(team: { id: number; level: number }[], use
 		if (candidates.length === 0) {
 			candidates = await prisma.dinoz.findMany({
 				where: {
+					...rosterDinozWhere,
 					userId: { not: userId },
 					id: { notIn: parsedIds }
 				},
@@ -237,6 +236,7 @@ export async function replaceMyTeam(
 				}
 			},
 			team: {
+				where: { dinoz: activeDinoz },
 				select: {
 					dinoz: {
 						select: {
@@ -251,6 +251,7 @@ export async function replaceMyTeam(
 			},
 			activeChallenge: true,
 			DojoOpponents: {
+				where: { dinoz: rosterDinozWhere },
 				select: {
 					fighted: true,
 					achieved: true,
@@ -280,6 +281,7 @@ export async function getChallengeTeam(userId: string) {
 			userId: true,
 			dailyReset: true,
 			team: {
+				where: { dinoz: activeDinoz },
 				select: {
 					dinoz: {
 						select: {
@@ -293,6 +295,7 @@ export async function getChallengeTeam(userId: string) {
 				}
 			},
 			DojoOpponents: {
+				where: { dinoz: rosterDinozWhere },
 				select: {
 					fighted: true,
 					achieved: true,
@@ -328,6 +331,7 @@ export async function cleanCurrentOpponentTeam(dojoId: string) {
 	});
 	return await prisma.dojoTeam.findMany({
 		where: {
+			dinoz: activeDinoz,
 			dojoId: dojoId
 		},
 		select: {

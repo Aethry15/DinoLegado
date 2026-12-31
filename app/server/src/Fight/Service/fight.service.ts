@@ -36,7 +36,7 @@ import { MonsterFiche } from '@dinorpg/core/models/monster/monsterFiche.js';
 import { getMonsterKeyById } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { monsterLivesAt } from '@dinorpg/core/models/monster/monsterSpawn.js';
-import { placeListv2, SWAMP_FOG_DAYS } from '@dinorpg/core/models/place/placeListv2.js';
+import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { CAUSH_COLOSSUS_VICTORIES, caushColossusText } from '@dinorpg/core/models/scenarios/data/caushColossus.js';
 import { CAUSH_SCENARIO_KEY } from '@dinorpg/core/models/scenarios/data/caushScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -54,6 +54,7 @@ import { createCatch, removeCatch, updateCatch } from '../../Dinoz/Controller/di
 import { addStatusToDinoz, removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
 import { updateDinoz, useStoredAction } from '../../Dinoz/Controller/updateDinoz.controller.js';
+import { isSwampFightBlocked, type SwampVisitor } from '../../Dinoz/Service/swampMovement.service.js';
 import { assertNoActiveMtDungeon } from '../../Dungeon/mtDungeonMembership.js';
 import { boostChristmasEncounter } from '../../Events/Service/christmasEncounter.service.js';
 import { atChristmasPace } from '../../Events/Service/christmasFightPace.service.js';
@@ -175,12 +176,7 @@ async function readDirectFight(userId: string, dinozId: number, tx?: Prisma.Tran
 	if (!active) throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	if (tx) await assertDinozNotConcentratingTx(tx, dinozId);
 	else await assertDinozNotConcentrating(dinozId);
-	if (
-		gameConfig.world.disableSwampFightRules &&
-		SWAMP_FOG_DAYS.includes(new Date().getDay()) &&
-		active.placeId === PlaceEnum.MARAIS_COLLANT
-	)
-		throw new ExpectedError('noFight');
+	if (isSwampFightBlocked(user, active.placeId)) throw new ExpectedError('noFight');
 	if (active.canRename) throw new ExpectedError('Dinoz has to be named.');
 	if (active.state !== null) throw new ExpectedError('Dinoz is not able to fight.');
 	const unavailable = user.dinoz.filter(dinoz => dinoz.life <= 0 || dinoz.state !== null);
@@ -335,18 +331,13 @@ export async function fightMonstersAtPlace(
 	placeId: PlaceEnum,
 	user: Pick<User, 'id' | 'teacher' | 'cooker'> & { clanId?: number | null } & {
 		items: { itemId: number; quantity: number }[];
-	},
+	} & SwampVisitor,
 	options: FightMonstersAtPlaceOptions = {},
 	tx?: Prisma.TransactionClient
 ) {
-	const dayOfWeek = new Date().getDay();
 	let monsters = await generateMonsterList(team, placeId, options.missionSourceDinozId, undefined, tx);
 	// Marais Collant - No fights days.
-	if (
-		gameConfig.world.disableSwampFightRules &&
-		SWAMP_FOG_DAYS.includes(dayOfWeek) &&
-		placeId === PlaceEnum.MARAIS_COLLANT
-	) {
+	if (isSwampFightBlocked(user, placeId)) {
 		monsters = [];
 	}
 	// Caushemesh 28 a 30: uno de cada ocho combates en la zona de un Coloso es contra él, a solas.
@@ -598,7 +589,7 @@ export async function rewardFightVsMonsters(...args: [...FightRewardInputs, opti
 /** Special combat retains ordinary reward rules inside its caller's account transaction. */
 export function rewardSpecialFightVsMonstersTx(
 	tx: Prisma.TransactionClient,
-	...args: [...FightRewardInputs, options?: FightRewardOptions]
+	...args: [...FightRewardInputs, options?: InternalFightRewardOptions]
 ) {
 	return settleFightRewards(tx, ...args);
 }
@@ -824,8 +815,9 @@ async function settleFightRewards(
 	const fprob = getRandomNumber(0, 100) - 10 * napo;
 
 	let goldMultiplier = 1;
-	if (fprob < 1) goldMultiplier = 10;
-	else if (fprob < 11) goldMultiplier = 3;
+	const jackpot = options.goldJackpotPercent ?? 1;
+	if (fprob < jackpot) goldMultiplier = 10;
+	else if (fprob < jackpot + 10) goldMultiplier = 3;
 
 	let teamSizeMalus = 1;
 	for (let i = 2; i <= team.length; i++) {
@@ -1088,8 +1080,9 @@ function getMonsterActiveEvent(monster: MonsterFiche, activeEvents: ActiveGameEv
 	return activeEvents.find(activeEvent => monster.events?.includes(activeEvent.event));
 }
 
-/** Chance that a Dinoz of their level attracts a Dark Dinoz to an encounter. */
-const DARK_DINOZ_CHANCE = 0.5;
+/** Chance that an encounter of a group with a Dinoz of their level is with Dark Dinoz. */
+const DARK_DINOZ_CHANCE = 0.7;
+const MAX_DARK_DINOZ = 2;
 
 /**
  * @summary Return a list of monsters to fight
@@ -1191,7 +1184,7 @@ export async function generateMonsterList(
 		if (dungeonRoster !== null) {
 			return dungeonRoster.has(getMonsterKeyById(monster.id) ?? '');
 		}
-		// The Dark Dinoz are attracted one by one, below: by level they would hide the other monsters.
+		// The Dark Dinoz have encounters of their own, below: by level they would hide the other monsters.
 		if (monster.minDinozLevel) {
 			return false;
 		}
@@ -1324,17 +1317,20 @@ export async function generateMonsterList(
 	if (ml.length === 0) {
 		return monsterArray;
 	}
-	// Each Dinoz of their level, leader or follower, attracts a Dark Dinoz in half of the encounters.
-	// The whole group fights it, and the usual monsters fill the rest.
-	if (dungeonRoster === null) {
-		const darkDinoz = Object.values(monsterList).filter(m => m.minDinozLevel && monsterLivesAt(m, place));
-		for (const { level } of team) {
-			if (monsterLevel >= teamPowerLevel) break;
-			const attracted = darkDinoz.filter(monster => level >= monster.minDinozLevel!);
-			if (attracted.length === 0 || Math.random() >= DARK_DINOZ_CHANCE) continue;
-			const { monster } = weightedRandom(attracted.map(monster => ({ monster, odds: monster.odds })));
-			monsterLevel += monster.level;
-			monsterArray.push(monster);
+	// One Dinoz of their level, leader or follower, is enough to meet the Dark Dinoz. They only come with others of
+	// their kind, drawn one by one up to the level of the group, as in the original (`groups="1:0:0"`): one for a
+	// Dinoz alone, two for a group. A monster that a mission forces here is never replaced nor mixed with them.
+	if (dungeonRoster === null && monsterArray.length === 0) {
+		const darkDinoz = Object.values(monsterList)
+			.filter(m => m.minDinozLevel && greatestFighterLevel >= m.minDinozLevel && monsterLivesAt(m, place))
+			.map(monster => ({ monster, odds: monster.odds }));
+		if (darkDinoz.length > 0 && Math.random() < DARK_DINOZ_CHANCE) {
+			while (monsterLevel < teamPowerLevel && monsterArray.length < MAX_DARK_DINOZ) {
+				const { monster } = weightedRandom(darkDinoz);
+				monsterLevel += monster.level + mdelta;
+				monsterArray.push(monster);
+			}
+			return monsterArray;
 		}
 	}
 	const initialCount = monsterArray.length;

@@ -12,7 +12,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { DinozState } from '../../../../prisma/client.js';
+import { isDojoActive } from '@dinorpg/core/models/dojo/availability.js';
+
+import type { DinozState } from '../../../../prisma/client.js';
 import { prisma } from '../../prisma.js';
 
 export async function getDojoFightPreparationRequest(userId: string) {
@@ -34,8 +36,6 @@ export async function getDojoFightPreparationRequest(userId: string) {
 	return user;
 }
 
-const FIGHT_BLOCKING_REASONS: DinozState[] = [DinozState.frozen, DinozState.sacrificed, DinozState.selling];
-
 export function availableDinozIds(dinoz: { id: number; state: DinozState | null }[]): number[] {
-	return dinoz.filter(d => !d.state || !FIGHT_BLOCKING_REASONS.includes(d.state)).map(d => d.id);
+	return dinoz.filter(d => isDojoActive(d.state)).map(d => d.id);
 }

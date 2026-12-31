@@ -53,6 +53,7 @@
 				:help="clinicSecondsLeft === null || clinicSecondsLeft === 0"
 			/>
 			<DZDisclaimer v-if="dinozInDungeon" :content="$t('action.description.dungeon_status')" help />
+			<ScenarioWaits v-if="dinoz.scenarioWaits?.length" :waits="dinoz.scenarioWaits" @expired="refreshDinoz()" />
 			<template v-for="didi in dinozFullParty" :key="didi.id">
 				<DinozMissionHUD
 					v-if="!dinozInDungeon && didi.currentMission"
@@ -331,6 +332,7 @@ import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { defineComponent, type PropType } from 'vue';
 import DZFollow from '../utils/DZFollow.vue';
+import ScenarioWaits from './ScenarioWaits.vue';
 import DinozMissionHUD from './DinozMissionHUD.vue';
 import Resurrect from '../modal/ResurrectModal.vue';
 import Reincarnate from '../modal/ReincarnateModal.vue';
@@ -342,6 +344,7 @@ import { ClanService } from '../../services/clan.service.js';
 import { dinozStore } from '../../store/dinozStore';
 import { sessionStore } from '../../store/sessionStore';
 import { userStore } from '../../store/userStore';
+import { rewardIdByKey } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
 import { errorHandler } from '../../utils/errorHandler';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import { GatherType } from '@dinorpg/core/models/enums/GatherType.js';
@@ -412,6 +415,7 @@ export default defineComponent({
 	},
 	components: {
 		Resurrect,
+		ScenarioWaits,
 		DinozMissionHUD,
 		MissionTalkModal,
 		MissionRewardModal,
@@ -607,9 +611,9 @@ export default defineComponent({
 				case 'ACTION':
 					return this.$t(goal.descriptionKey).toString();
 				case 'FIGHT':
-					return this.$t('missions.actions.fight').toString();
+					return this.$t('action.name.fight').toString();
 				case 'WAIT':
-					return this.$t('action.description.wait').toString();
+					return this.$t('missions.goals.wait').toString();
 				case 'VALIDATE':
 					return this.$t('missions.goals.validate', {
 						nameKey: this.$t(goal.nameKey).toString()
@@ -1365,6 +1369,9 @@ export default defineComponent({
 						query: { dinozId: this.dinozId }
 					});
 					break;
+				case Action.BIOSHA:
+					this.$router.push({ name: 'BioshaPage', params: { id: this.dinozId } });
+					break;
 				case Action.BUILD_DOJO:
 					const res = await this.$confirm({
 						message: this.$t('popup.dojoConfirmMessage'),
@@ -1582,6 +1589,14 @@ export default defineComponent({
 		}
 	},
 	watch: {
+		// What the mission just gave the account counts at once, such as Bao Bob's jersey in the swamp.
+		missionReward(modal: MissionInteractionRewardModal | null) {
+			for (const reward of modal?.rewards ?? []) {
+				if (reward.type !== 'COLLECTION') continue;
+				const rewardId = rewardIdByKey[reward.collectionKey];
+				if (rewardId !== undefined) this.uStore.addReward(rewardId);
+			}
+		},
 		dinoz: {
 			handler(newVal, oldVal) {
 				if (newVal?.id !== oldVal?.id) {

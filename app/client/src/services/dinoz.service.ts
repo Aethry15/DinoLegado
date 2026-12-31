@@ -19,6 +19,11 @@ import { api } from '../utils/http';
 
 // Anchor the server deadline once on receipt, even if this fiche is later read from the store.
 function syncMissionClock(fiche: DinozFiche): DinozFiche {
+	for (const wait of fiche.scenarioWaits ?? []) {
+		if (wait.serverNowMs == null) continue;
+		wait.waitUntilMs = Date.now() + (wait.waitUntilMs - wait.serverNowMs);
+		delete wait.serverNowMs;
+	}
 	const mission = fiche.currentMission;
 	if (mission?.waitUntilMs != null && mission.serverNowMs != null) {
 		mission.waitUntilMs = Date.now() + (mission.waitUntilMs - mission.serverNowMs);

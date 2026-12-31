@@ -28,6 +28,11 @@
 				{{ $t('ranking.tabs.monsterHunt') }}
 			</RouterLink>
 		</li>
+		<li v-if="hasBiosha || $route.name === 'RankingBiosha'" :class="{ active: $route.name === 'RankingBiosha' }">
+			<RouterLink :to="{ name: 'RankingBiosha' }">
+				{{ $t('ranking.tabs.biosha') }}
+			</RouterLink>
+		</li>
 	</ul>
 	<ul class="onglets sub-tabs" v-if="isPlayerTab">
 		<li :class="{ active: $route.name === 'RankingPlayers' }">
@@ -107,6 +112,7 @@
 <script lang="ts">
 import type { UserData } from '@dinorpg/core/models/user/userData.js';
 import { gameConfigStore } from '../store/gameConfigStore.js';
+import { userStore } from '../store/userStore.js';
 import { computed, defineComponent, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { RouterView } from 'vue-router';
@@ -115,6 +121,7 @@ import { getImgURL } from '../utils/getImgURL';
 import DZSelect, { type SelectOption } from '../components/utils/DZSelect.vue';
 import DZDisclaimer from '../components/utils/DZDisclaimer.vue';
 import { RankingService } from '../services';
+import { BioshaService } from '../services/biosha.service';
 import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 
 export default defineComponent({
@@ -208,6 +215,15 @@ export default defineComponent({
 
 		const isMonsterHuntTab = computed(() => route.name === 'RankingMonsterHunt');
 
+		// Nobody hears of Biosha before he shows up: his tab waits for the event.
+		const hasBiosha = ref(false);
+		if (userStore().isLogged) {
+			BioshaService.get().then(
+				({ event }) => (hasBiosha.value = event !== null),
+				() => undefined
+			);
+		}
+
 		watch(
 			() => route.params.eventId,
 			() => {
@@ -243,6 +259,8 @@ export default defineComponent({
 					return 'ranking.tabs.eventClans';
 				case 'RankingMonsterHunt':
 					return 'ranking.tabs.monsterHunt';
+				case 'RankingBiosha':
+					return 'ranking.tabs.biosha';
 				default:
 					return 'ranking.tabs.players';
 			}
@@ -259,7 +277,8 @@ export default defineComponent({
 			selectedEventEdition,
 			changeEventEdition,
 			previousEventEdition,
-			isMonsterHuntTab
+			isMonsterHuntTab,
+			hasBiosha
 		};
 	},
 	methods: {

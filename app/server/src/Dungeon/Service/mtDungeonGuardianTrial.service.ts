@@ -73,7 +73,7 @@ export async function getMtGuardianTrialPreview(identity: MtSessionIdentity) {
 		revision: intent.revision,
 		monsterKey: intent.monsterKeys[0],
 		experimental: true as const,
-		note: 'Combat de test Remastered : composition exacte des gardiens MT inconnue.'
+		note: 'Combat de test DinoLegado : composition exacte des gardiens MT inconnue.'
 	};
 }
 

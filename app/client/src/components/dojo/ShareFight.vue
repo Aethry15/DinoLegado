@@ -16,10 +16,14 @@
 	<div id="shareFight">
 		<TitleHeader :title="$t('pageTitle.dojo')" />
 		<FightHeader :leftPlayer="leftPlayer" :rightPlayer="rightPlayer" />
-		<template v-if="fightTransformed">
+		<div v-if="failed" class="replay-error" role="alert">
+			<p>{{ $t('fight.playerRecovery.replayFailed') }}</p>
+			<DZButton class="button--wrap" @click="retry">{{ $t('fight.playerRecovery.retry') }}</DZButton>
+		</div>
+		<template v-else-if="fightTransformed">
 			<div v-show="loaded" class="content">
 				<Suspense>
-					<FullFightAnimation :fight="fightTransformed" />
+					<FullFightAnimation :fight="fightTransformed" @animation-failed="onFailure" />
 					<template #fallback> <Loading /> </template>
 				</Suspense>
 			</div>
@@ -29,6 +33,7 @@
 
 <script lang="ts">
 import { defineAsyncComponent, defineComponent, toRaw } from 'vue';
+import DZButton from '../utils/DZButton.vue';
 import TitleHeader from '../utils/TitleHeader.vue';
 import { errorHandler } from '../../utils/errorHandler.js';
 import { DojoService } from '../../services/dojo.service.js';
@@ -43,6 +48,7 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 export default defineComponent({
 	name: 'ShareFight',
 	components: {
+		DZButton,
 		TitleHeader,
 		FightHeader,
 		FullFightAnimation: defineAsyncComponent(() => import('../fight/FightAnimation.vue'))
@@ -50,19 +56,35 @@ export default defineComponent({
 	data() {
 		return {
 			fightTransformed: undefined as undefined | preFightLoader,
+			failed: false,
+			reloadRequired: false,
 			loaded: false,
 			leftPlayer: null as null | { id: string; name: string },
 			rightPlayer: null as null | { id: string; name: string }
 		};
 	},
-	methods: {},
+	errorCaptured(error, _instance, info) {
+		if (info !== 'async component loader' && !info.endsWith('#runtime-13')) return;
+		this.onFailure(error, 'load');
+		return false;
+	},
+	methods: {
+		onFailure(_error: unknown, stage: 'load' | 'mount') {
+			this.reloadRequired = stage === 'load';
+			this.failed = true;
+		},
+		retry() {
+			if (this.reloadRequired) window.location.reload();
+			else this.failed = false;
+		}
+	},
 	async mounted() {
 		const archiveId = this.$route.params.archive.toString();
 		try {
 			const fightResult = await DojoService.getSharedFight(archiveId);
 			const fightSteps = fightResult.fight.history as FightStep[];
 			const fighters = fightResult.fight.fighters as FighterRecap[];
-			if (!fightSteps || !fighters) return;
+			if (!fightSteps?.length || !fighters?.length) throw new Error('Empty replay');
 			const nexFight = transpileFight(
 				structuredClone(toRaw(fighters)),
 				fightSteps,
@@ -72,8 +94,8 @@ export default defineComponent({
 				undefined,
 				true
 			);
-			if (!nexFight) {
-				return;
+			if (!nexFight?.length) {
+				throw new Error('Missing replay');
 			}
 			const placeId = fightResult.fight.place ?? PlaceEnum.DOJO;
 			const initPlace = resolveFightingPlace(placeId, fightResult.fight.background);
@@ -86,6 +108,7 @@ export default defineComponent({
 			this.rightPlayer = fightResult.fight.rightPlayer;
 			this.loaded = true;
 		} catch (e) {
+			this.onFailure(e, 'load');
 			errorHandler.handle(e, this.$toast);
 		}
 	}
@@ -95,7 +118,10 @@ export default defineComponent({
 <style lang="scss" scoped>
 #shareFight {
 	align-self: center;
+	width: min(100%, 488px);
+	min-width: 0;
 }
+.replay-error { text-align: center; padding: 16px; }
 .subtitle {
 	text-transform: uppercase;
 	font-weight: bold;

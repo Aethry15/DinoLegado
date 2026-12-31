@@ -69,15 +69,15 @@ const form = reactive({
 function submit() {
 	localError.value = null;
 	if (props.withOldPassword && !form.oldPassword) {
-		localError.value = t('password.errors.oldPasswordRequired');
+		localError.value = t('modal.password.errors.oldPasswordRequired');
 		return;
 	}
 	if (!form.newPassword || !form.confirmPassword) {
-		localError.value = t('password.errors.fieldsRequired');
+		localError.value = t('modal.password.errors.fieldsRequired');
 		return;
 	}
 	if (form.newPassword !== form.confirmPassword) {
-		localError.value = t('password.errors.passwordMismatch');
+		localError.value = t('modal.password.errors.passwordMismatch');
 		return;
 	}
 	emit('submit', {

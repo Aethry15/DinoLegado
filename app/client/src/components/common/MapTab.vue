@@ -47,6 +47,7 @@ import { defineComponent, type PropType } from 'vue';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { getClinicDisplayPlaceKey } from '@dinorpg/core/models/place/clinicPlace.js';
+import { SWAMP_FREE_REWARD } from '@dinorpg/core/models/place/placeListv2.js';
 import { placeList } from '../../constants/place';
 import DevourerService, { type DevourerTerritoryResponse } from '../../services/devourer.service';
 import WorldMap from './WorldMap.vue';
@@ -127,6 +128,7 @@ export default defineComponent({
 			if (!place) return '';
 			const today = this.changeTimezone(new Date(), 'GMT');
 			if (place.placeId === PlaceEnum.MARAIS_COLLANT) {
+				if (this.viewer.hasReward(SWAMP_FREE_REWARD)) return 'marais';
 				if (this.dinozData.swampMovementBlocked) return 'marais_flood';
 				const day = today.getDay();
 				switch (day) {
