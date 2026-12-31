@@ -4,6 +4,20 @@ export type ForumLanguage = 'fr' | 'de' | 'es' | 'en';
 // The order is Spanish, French, English, German. Only complete terms are substituted.
 const languages = ['es', 'fr', 'en', 'de'] as const;
 const dictionary = [
+	['El equipo de DinoLegado', 'L’équipe de DinoLegado', 'The DinoLegado team', 'Das DinoLegado-Team'],
+	[
+		'Recuperación anual de reencarnaciones especiales',
+		'Récupération annuelle des réincarnations spéciales',
+		'Annual reset of special reincarnation uses',
+		'Jährliche Wiederherstellung spezieller Reinkarnationen'
+	],
+	[
+		'Las operaciones estéticas de Ana Tomía',
+		'Les opérations esthétiques d’Ana Tomía',
+		'Ana Tomía’s cosmetic surgery',
+		'Schönheitsoperationen bei Ana Tomía'
+	],
+	['Cada 1 de enero a las', 'Chaque 1er janvier à', 'Every January 1 at', 'Jedes Jahr am 1. Januar um'],
 	['¡Buenas, maestros!', 'Bonjour, maîtres !', 'Hello, Masters!', 'Hallo, Meister!'],
 	['maestros', 'maîtres', 'masters', 'Meister'],
 	['maestro', 'maître', 'master', 'Meister'],
