@@ -71,11 +71,11 @@ Il faut d'abord trouver le château rival. Voyage avec tes Dinoz autour de Dinov
 
 ![Assaut d'un château](asset://guide/attack_castle)
 
-- ![](asset://icons/info_button) Chaque Dinoz commence la guerre avec **1 assaut**, en gagne un autre toutes les **6 heures** et en garde 3 au maximum.
+- ![](asset://icons/info_button) Chaque Dinoz se repose **10 minutes** après chaque assaut. Le nombre d'assauts n'est pas limité.
 - ![](asset://icons/info_button) Attaquer ne coûte ni l'action du jour ni la vie de tes Dinoz. Les objets à usage unique, eux, sont consommés.
 - ![](asset://icons/info_button) Si ton groupe bat les défenseurs, chaque Dinoz encore debout retire **6** :pv: à la muraille. Avec un Bélier, il frappe deux fois.
 - ![](asset://icons/info_button) En cas d'égalité ou si le temps du combat s'écoule, la muraille ne subit aucun dégât.
-- ![](asset://icons/info_button) Le Dinoz qui tombe en attaquant est hors jeu jusqu'à la fin de cette guerre.
+- ![](asset://icons/info_button) Le Dinoz qui tombe en attaquant ne peut plus se battre avant la fin de cette guerre.
 
 Plus tu abîmes la muraille, plus tu voles de mana. L'abattre rapporte davantage, tout comme attaquer un clan qui a plus de mana que le tien ; un clan qui en a moins rapporte moins. Abattre de nouveau le château du même clan rapporte la moitié ; la troisième fois, le quart ; ensuite, rien.
 
@@ -87,7 +87,7 @@ Amène un Dinoz là où se trouve ton château et utilise l'action **Défendre l
 
 - ![](asset://icons/info_button) Il sort autant de défenseurs que d'attaquants, et au moins 3 s'il y en a assez. Ils sortent dans l'ordre de la liste : place les meilleurs devant.
 - ![](asset://icons/info_button) Les objets à usage unique des défenseurs sont consommés eux aussi.
-- ![](asset://icons/info_button) Le Dinoz qui tombe en défendant revient au bout de **12 heures**.
+- ![](asset://icons/info_button) Le Dinoz qui tombe en défendant ne revient pas non plus avant la fin de cette guerre. La liste montre ceux qui sont tombés : pense à en amener d'autres.
 - ![](asset://icons/info_button) Sans défenseurs, les attaquants frappent directement la muraille.
 
 ## Si le château tombe
@@ -103,7 +103,7 @@ Quand un clan a terminé toutes ses guerres, sa muraille encore debout récupèr
 Elles se construisent une par une et ont trois niveaux. Elles sont perdues si le château tombe.
 
 - ![](asset://icons/info_button) **Plaques de Bois, Plaques de Cuivre et Plaques d'Acier :** chaque coup retire 1, 2 ou 3 :pv: de moins à la muraille.
-- ![](asset://icons/info_button) **Flaque d'eau, Boue et Marais Collant :** les attaquants attendent 1 h 30, 3 h ou 6 h de plus leur prochain assaut.
+- ![](asset://icons/info_button) **Flaque d'eau, Boue et Marais Collant :** les attaquants se reposent 15, 20 ou 30 minutes au lieu de 10.
 - ![](asset://icons/info_button) **Fortification, Renforcement et Rafistolage :** 50 :pv: de plus par niveau.
 - ![](asset://icons/info_button) **Apprenti Réparateur, Réparateur Novice et Réparateur Expérimenté :** répare 1 :pv: toutes les 3, 2 ou 1 heures.
 - ![](asset://icons/info_button) **Cage à Goupignon, Cage à Flammèche et Cage à Korgon :** un Goupignon, une Flammèche ou un Korgon aide les défenseurs.

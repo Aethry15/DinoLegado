@@ -9,7 +9,8 @@ import { CLAN_CASTLE_WALLS_LIFE, clanCastleRepairs } from './clanCastleWorks.js'
  * Every number of the event lives here. The castle, the sieges and the revenge come from DinoRPG's clan
  * wars; the mana, the loot and the limits between clans come from its mana wars.
  */
-const HOUR = 60 * 60 * 1000;
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 // --- Season -----------------------------------------------------------------------------------------
@@ -238,24 +239,10 @@ export const pickClanWarDefenders = <T>(guards: readonly T[], attackers: number,
 
 // --- Assaults --------------------------------------------------------------------------------------
 
-/** A Dinoz earns one assault every 6 hours and keeps up to 3. */
-export const CLAN_WAR_ASSAULT_INTERVAL_MS = 6 * HOUR;
-export const CLAN_WAR_MAX_ASSAULTS = 3;
-/** Held by every Dinoz when a war starts, whenever it joins it. */
-export const CLAN_WAR_START_ASSAULTS = 1;
+/** Time a Dinoz rests after each assault it makes, whichever the castle. */
+export const CLAN_WAR_REST_MS = 10 * MINUTE;
 
-/** Assaults a Dinoz holds at `now`, and since when it has been earning the next one. */
-export function clanWarAssaults(held: number, since: Date, now: Date): { assaults: number; since: Date } {
-	if (held >= CLAN_WAR_MAX_ASSAULTS) return { assaults: CLAN_WAR_MAX_ASSAULTS, since: now };
-	const earned = Math.floor(Math.max(0, now.getTime() - since.getTime()) / CLAN_WAR_ASSAULT_INTERVAL_MS);
-	const assaults = held + earned;
-	if (assaults >= CLAN_WAR_MAX_ASSAULTS) return { assaults: CLAN_WAR_MAX_ASSAULTS, since: now };
-	return { assaults, since: new Date(since.getTime() + earned * CLAN_WAR_ASSAULT_INTERVAL_MS) };
-}
-
-/** A Dinoz that falls defending is back this long after; one that falls attacking is out until the war ends. */
-export const CLAN_WAR_GUARD_RECOVERY_MS = 12 * HOUR;
-
+/** A Dinoz that falls, attacking or defending, is out until the war ends. One merely sent away comes back sooner. */
 export const isClanWarDinozOut = (dinoz: { fallen: boolean; recoversAt: Date | null }, now: Date) =>
 	dinoz.fallen && !(dinoz.recoversAt && dinoz.recoversAt <= now);
 

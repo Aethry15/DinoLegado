@@ -171,8 +171,8 @@ export interface ClanWarMemberView {
 	spells: ClanSpellView[];
 	/** Ingredients the clan holds, by id. */
 	treasure: Record<number, number>;
-	/** In the order they come out to defend. */
-	guards: (ClanWarDinozView & { life: number; maxLife: number; mine: boolean })[];
+	/** In the order they come out to defend, with the clans whose war has already felled them. */
+	guards: (ClanWarDinozView & { life: number; maxLife: number; mine: boolean; fallenAgainst: string[] })[];
 	/** The viewer's Dinoz that are not guards yet. */
 	candidates: (Omit<ClanWarDinozView, 'userName'> & { blocked?: ClanWarGuardBlock })[];
 	/** The viewer's Dinoz that already fight in a running war. */
@@ -181,9 +181,9 @@ export interface ClanWarMemberView {
 		dinozId: number;
 		name: string;
 		fallen: boolean;
-		/** When it will fight again, if it fell defending. */
+		/** When it will fight again, if it was only sent away. */
 		recoversAt: string | null;
-		assaults: number;
-		nextAt: string | null;
+		/** When it may attack again, or null when it already can. */
+		restsUntil: string | null;
 	}[];
 }

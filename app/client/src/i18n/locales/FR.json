@@ -57,7 +57,7 @@
 	},
 	"clanWar": {
 		"title": "Guerre des clans",
-		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; les défenseurs qui tombent reviennent au bout de 12 heures. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue. Repousse des assauts sans que la muraille soit touchée pour augmenter le Moral : à 100, le suivant se heurte à une action héroïque.",
+		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; un Dinoz qui tombe ne peut plus se battre avant la fin de cette guerre. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue. Repousse des assauts sans que la muraille soit touchée pour augmenter le Moral : à 100, le suivant se heurte à une action héroïque.",
 		"none": "La prochaine guerre n'a pas encore de date.",
 		"phase": {
 			"scheduled": "La guerre commence dans {time}",
@@ -141,7 +141,7 @@
 				"1": "Flaque d'eau",
 				"2": "Boue",
 				"3": "Marais Collant",
-				"effect": "Ceux qui attaquent le château attendent {time} de plus leur prochain assaut."
+				"effect": "Ceux qui attaquent le château se reposent {time} de plus."
 			},
 			"walls": {
 				"1": "Fortification",
@@ -236,9 +236,10 @@
 		"hidden": "Château introuvé",
 		"damage": "Dégâts",
 		"mana": "Mana",
-		"assaults": "Assauts : {count}/{max}",
-		"nextAssault": "+1 dans {time}",
+		"ready": "Prêt à attaquer",
+		"resting": "Se repose : {time}",
 		"fallen": "Hors combat jusqu'à la fin de cette guerre",
+		"fellAgainst": "Tombé contre {clan}",
 		"recovers": "Se bat à nouveau dans {time}",
 		"assaultWon": "{name} frappe la muraille : {damage} PV, {mana} de mana",
 		"assaultLost": "{name} est arrêté par la défense",
@@ -1731,9 +1732,9 @@
 				"rivalFull": "Ce clan a déjà 2 alliés."
 			},
 			"castleNotHere": "Le château rival n'est pas ici.",
-			"fallen": "{name} est tombé dans cette guerre et se repose encore.",
+			"fallen": "{name} est tombé dans cette guerre et ne peut plus se battre avant qu'elle finisse.",
 			"otherSide": "{name} a déjà combattu pour l'autre clan dans cette guerre.",
-			"noAssault": "{name} n'a pas encore récupéré son assaut.",
+			"resting": "{name} se repose et pourra attaquer dans {minutes} min.",
 			"declaration": {
 				"phase": "Pas encore.",
 				"sameClan": "Ton clan.",

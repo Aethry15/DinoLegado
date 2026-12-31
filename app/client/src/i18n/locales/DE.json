@@ -57,7 +57,7 @@
 	},
 	"clanWar": {
 		"title": "Clankrieg",
-		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; gefallene Verteidiger sind nach 12 Stunden zurück. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück. Wehre Angriffe ab, ohne dass die Mauer berührt wird, um die Moral zu erhöhen: Bei 100 trifft der nächste auf eine Heldentat.",
+		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; ein gefallener Dinoz kann erst nach dem Ende dieses Krieges wieder kämpfen. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück. Wehre Angriffe ab, ohne dass die Mauer berührt wird, um die Moral zu erhöhen: Bei 100 trifft der nächste auf eine Heldentat.",
 		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
 		"phase": {
 			"scheduled": "Der Krieg beginnt in {time}",
@@ -141,7 +141,7 @@
 				"1": "Wasserpfütze",
 				"2": "Schlamm",
 				"3": "Klebriger Sumpf",
-				"effect": "Wer die Burg angreift, wartet {time} länger auf seinen nächsten Angriff."
+				"effect": "Wer die Burg angreift, ruht {time} länger."
 			},
 			"walls": {
 				"1": "Befestigungsanlage",
@@ -236,9 +236,10 @@
 		"hidden": "Burg noch nicht gefunden",
 		"damage": "Schaden",
 		"mana": "Mana",
-		"assaults": "Angriffe: {count}/{max}",
-		"nextAssault": "+1 in {time}",
+		"ready": "Bereit zum Angriff",
+		"resting": "Ruht noch {time}",
 		"fallen": "Bis zum Ende dieses Krieges ausgeschieden",
+		"fellAgainst": "Gefallen gegen {clan}",
 		"recovers": "Kämpft wieder in {time}",
 		"assaultWon": "{name} trifft die Mauer: {damage} LP, {mana} Mana",
 		"assaultLost": "{name} scheitert an der Verteidigung",
@@ -1731,9 +1732,9 @@
 				"rivalFull": "Dieser Clan hat schon 2 Verbündete."
 			},
 			"castleNotHere": "Die gegnerische Burg steht nicht hier.",
-			"fallen": "{name} ist in diesem Krieg gefallen und ruht sich noch aus.",
+			"fallen": "{name} ist in diesem Krieg gefallen und kann bis zu seinem Ende nicht kämpfen.",
 			"otherSide": "{name} hat in diesem Krieg schon für den anderen Clan gekämpft.",
-			"noAssault": "{name} hat seinen Angriff noch nicht zurück.",
+			"resting": "{name} ruht sich aus und kann in {minutes} Min. angreifen.",
 			"declaration": {
 				"phase": "Noch nicht.",
 				"sameClan": "Dein Clan.",

@@ -217,7 +217,11 @@
 				<h3>{{ $t('clanWar.guards', { count: member.guards.length }) }}</h3>
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
 				<ol v-if="member.guards.length" class="guards">
-					<li v-for="(guard, index) in member.guards" :key="guard.dinozId">
+					<li
+						v-for="(guard, index) in member.guards"
+						:key="guard.dinozId"
+						:class="{ fallen: guard.fallenAgainst.length }"
+					>
 						<div class="top">
 							<b class="order">{{ index + 1 }}</b>
 							<DinozMini class="portrait" :display="guard.display" :width="50" :height="85" still />
@@ -253,6 +257,7 @@
 							<span>{{ lifeText(guard.life, guard.maxLife) }}</span>
 						</div>
 						<span :title="guard.userName">{{ guard.userName }}</span>
+						<em v-for="clan in guard.fallenAgainst" :key="clan">{{ $t('clanWar.fellAgainst', { clan }) }}</em>
 					</li>
 				</ol>
 				<ul v-if="here.length" class="candidates">
@@ -332,15 +337,13 @@
 								:format="recovery"
 							/>
 							<span v-else-if="fighter.fallen">{{ $t('clanWar.fallen') }}</span>
-							<template v-else>
-								<span>{{ $t('clanWar.assaults', { count: fighter.assaults, max: maxAssaults }) }}</span>
-								<ClanBattleCountdown
-									v-if="fighter.nextAt"
-									:until="fighter.nextAt"
-									:clockOffset="clockOffset"
-									:format="nextAssault"
-								/>
-							</template>
+							<ClanBattleCountdown
+								v-else-if="fighter.restsUntil"
+								:until="fighter.restsUntil"
+								:clockOffset="clockOffset"
+								:format="rest"
+							/>
+							<span v-else>{{ $t('clanWar.ready') }}</span>
 						</li>
 					</ul>
 					<ul v-if="row.siege?.assaults.length" class="log">
@@ -445,7 +448,7 @@ import {
 } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import { CLAN_MORALE_MAX } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { CLAN_WAR_MAX_ALLIES } from '@dinorpg/core/models/clan/clanWarTurnout.js';
-import { CLAN_WAR_MAX_ASSAULTS, type ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
+import type { ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanSpellView, ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ClanWarService } from '../../services/clanWar.service';
@@ -474,7 +477,6 @@ export default defineComponent({
 			clockOffset: 0,
 			watching: null as string | null,
 			timer: 0,
-			maxAssaults: CLAN_WAR_MAX_ASSAULTS,
 			maxAllies: CLAN_WAR_MAX_ALLIES
 		};
 	},
@@ -664,8 +666,8 @@ export default defineComponent({
 			};
 			return this.$t(`clanWar.works.${work}.effect`, values[work]);
 		},
-		nextAssault(ms: number): string {
-			return this.$t('clanWar.nextAssault', { time: this.clock(ms) });
+		rest(ms: number): string {
+			return ms > 0 ? this.$t('clanWar.resting', { time: this.clock(ms) }) : this.$t('clanWar.ready');
 		},
 		recovery(ms: number): string {
 			return this.$t('clanWar.recovers', { time: this.clock(ms) });
@@ -999,6 +1001,16 @@ h4 {
 	.tools {
 		flex-direction: column;
 		align-items: flex-end;
+	}
+	.fallen {
+		.portrait {
+			opacity: 0.45;
+		}
+		em {
+			display: block;
+			color: #a5170a;
+			line-height: 1.1;
+		}
 	}
 	.up {
 		width: 22px;

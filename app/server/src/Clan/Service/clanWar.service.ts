@@ -31,18 +31,14 @@ import {
 	CLAN_CASTLE_LIFE,
 	CLAN_CASTLE_REBUILD_MS,
 	CLAN_WAR_ANNOUNCE_MS,
-	CLAN_WAR_ASSAULT_INTERVAL_MS,
 	CLAN_WAR_DURATION_MS,
-	CLAN_WAR_GUARD_RECOVERY_MS,
 	CLAN_WAR_HOLD_MANA,
 	CLAN_WAR_HOLD_MIN_ASSAULTS,
-	CLAN_WAR_MAX_ASSAULTS,
 	CLAN_WAR_RECIPE_MANA,
-	CLAN_WAR_START_ASSAULTS,
+	CLAN_WAR_REST_MS,
 	CLAN_WAR_START_MANA,
 	CLAN_WAR_WALL_DAMAGE,
 	clanCastleCost,
-	clanWarAssaults,
 	type ClanWarContender,
 	type ClanWarCost,
 	clanWarDay,
@@ -743,14 +739,19 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			if (row.side !== army) return 'otherSide';
 			return isClanWarDinozOut(row, now) ? 'fallen' : null;
 		};
-		const heldBy = (id: number) => {
-			const row = enlisted.get(id);
-			return clanWarAssaults(row?.assaults ?? CLAN_WAR_START_ASSAULTS, row?.assaultsSince ?? war.startAt, now);
-		};
+		// It rests after an assault of any war: its clan may be fighting two at once.
+		const resting = await tx.clanWarDinoz.findMany({
+			where: { dinozId: { in: group.map(dinoz => dinoz.id) }, restsUntil: { gt: now } },
+			select: { dinozId: true, restsUntil: true }
+		});
 		for (const { id, name } of group) {
 			const reason = unfit(id, side);
 			if (reason) throw new ExpectedError(`clanWar.${reason}`, { params: { name } });
-			if (heldBy(id).assaults < 1) throw new ExpectedError('clanWar.noAssault', { params: { name } });
+			const rest = resting.find(row => row.dinozId === id)?.restsUntil;
+			if (rest) {
+				const minutes = Math.ceil((rest.getTime() - now.getTime()) / 60_000);
+				throw new ExpectedError('clanWar.resting', { params: { name, minutes } });
+			}
 		}
 
 		const guards = await castleGuards(tx, rival, season.row);
@@ -833,24 +834,21 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			...wall
 		];
 
-		// Survivors keep the life they came with. Fallen raiders are out until this war ends; guards, for a while.
+		// Survivors keep the life they came with. Those that fall are out until this war ends.
 		for (const [dinozList, fighting] of [
 			[group, side],
 			[defenders, otherClanWarSide(side)]
 		] as const) {
 			for (const dinoz of dinozList) {
 				const attacking = fighting === side;
-				const held = heldBy(dinoz.id);
 				const sentAway = attacking && heroic === 'farewell';
 				const fallen = sentAway || !survived(dinoz.id);
 				const data = {
-					assaults: held.assaults - (attacking ? 1 : 0),
-					assaultsSince: new Date(held.since.getTime() + (attacking ? clanCastleSwampDelay(swamp) : 0)),
+					...(attacking
+						? { restsUntil: new Date(now.getTime() + CLAN_WAR_REST_MS + clanCastleSwampDelay(swamp)) }
+						: {}),
 					fallen,
-					recoversAt:
-						fallen && (sentAway || !attacking)
-							? new Date(now.getTime() + (sentAway ? CLAN_FAREWELL_MS : CLAN_WAR_GUARD_RECOVERY_MS))
-							: null
+					recoversAt: sentAway ? new Date(now.getTime() + CLAN_FAREWELL_MS) : null
 				};
 				const count = attacking ? { attacks: 1 } : { defences: 1 };
 				await tx.clanWarDinoz.upsert({
@@ -1296,6 +1294,11 @@ async function memberView(
 		include: { dinoz: { select: { name: true } } }
 	});
 
+	const fallenGuards = await db.clanWarDinoz.findMany({
+		where: { warId: { in: runningIds }, dinozId: { in: guards.map(({ dinoz }) => dinoz.id) }, fallen: true },
+		include: { war: { select: { attackerClanId: true, defenderClanId: true } } }
+	});
+
 	const guardBlock = (dinoz: (typeof own)[number]): ClanWarGuardBlock | undefined => {
 		if (dinoz.life <= 0) return 'dead';
 		if (!isAvailable(dinoz)) return 'busy';
@@ -1362,7 +1365,10 @@ async function memberView(
 			life: dinoz.life,
 			maxLife: dinoz.maxLife,
 			userName: dinoz.user.name,
-			mine: dinoz.userId === viewerId
+			mine: dinoz.userId === viewerId,
+			fallenAgainst: fallenGuards
+				.filter(row => row.dinozId === dinoz.id && isClanWarDinozOut(row, now))
+				.map(({ war }) => nameOf(rivalOf(war, clanId)))
 		})),
 		candidates:
 			castle && !castle.rebuildAt && takesPart
@@ -1380,7 +1386,6 @@ async function memberView(
 						})
 				: [],
 		fighters: fighters.map(row => {
-			const held = clanWarAssaults(row.assaults, row.assaultsSince, now);
 			const fallen = isClanWarDinozOut(row, now);
 			return {
 				warId: row.warId,
@@ -1388,11 +1393,7 @@ async function memberView(
 				name: row.dinoz.name,
 				fallen,
 				recoversAt: fallen ? (row.recoversAt?.toISOString() ?? null) : null,
-				assaults: held.assaults,
-				nextAt:
-					fallen || held.assaults >= CLAN_WAR_MAX_ASSAULTS
-						? null
-						: new Date(held.since.getTime() + CLAN_WAR_ASSAULT_INTERVAL_MS).toISOString()
+				restsUntil: !fallen && row.restsUntil && row.restsUntil > now ? row.restsUntil.toISOString() : null
 			};
 		})
 	};

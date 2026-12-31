@@ -57,7 +57,7 @@
 	},
 	"clanWar": {
 		"title": "Clan war",
-		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight, with all their equipment: single-use items are spent. Attack with a group of 4, 5 or 6 and as many come out to defend; defenders that fall are back after 12 hours. Once its wars are over, a wall still standing gets back half the life it lost. Drive assaults back without the wall being touched to raise the Morale: at 100, the next one meets a heroic action.",
+		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight, with all their equipment: single-use items are spent. Attack with a group of 4, 5 or 6 and as many come out to defend; a Dinoz that falls cannot fight again until that war ends. Once its wars are over, a wall still standing gets back half the life it lost. Drive assaults back without the wall being touched to raise the Morale: at 100, the next one meets a heroic action.",
 		"none": "The next war has no date yet.",
 		"phase": {
 			"scheduled": "The war starts in {time}",
@@ -141,7 +141,7 @@
 				"1": "Waterlogged",
 				"2": "Mud",
 				"3": "Sticky Swamp",
-				"effect": "Those who attack the castle wait {time} longer for their next assault."
+				"effect": "Those who attack the castle rest {time} longer."
 			},
 			"walls": {
 				"1": "Patching Up",
@@ -236,9 +236,10 @@
 		"hidden": "Castle not found yet",
 		"damage": "Damage",
 		"mana": "Mana",
-		"assaults": "Assaults: {count}/{max}",
-		"nextAssault": "+1 in {time}",
+		"ready": "Ready to attack",
+		"resting": "Resting: {time}",
 		"fallen": "Out until this war ends",
+		"fellAgainst": "Fell against {clan}",
 		"recovers": "Fights again in {time}",
 		"assaultWon": "{name} strikes the wall: {damage} HP, {mana} mana",
 		"assaultLost": "{name} is stopped by the defence",
@@ -1731,9 +1732,9 @@
 				"rivalFull": "That clan already has 2 allies."
 			},
 			"castleNotHere": "The rival castle is not here.",
-			"fallen": "{name} fell in this war and is still resting.",
+			"fallen": "{name} fell in this war and cannot fight until it ends.",
 			"otherSide": "{name} already fought for the other clan in this war.",
-			"noAssault": "{name} has not recovered its assault yet.",
+			"resting": "{name} is resting and may attack in {minutes} min.",
 			"declaration": {
 				"phase": "Not yet.",
 				"sameClan": "Your clan.",

@@ -71,11 +71,11 @@ Zuerst musst du die gegnerische Burg finden. Reise mit deinen Dinoz rund um Dino
 
 ![Angriff auf eine Burg](asset://guide/attack_castle)
 
-- ![](asset://icons/info_button) Jeder Dinoz beginnt den Krieg mit **1 Angriff**, erhält alle **6 Stunden** einen weiteren und behält höchstens 3.
+- ![](asset://icons/info_button) Jeder Dinoz ruht nach jedem Angriff **10 Minuten**. Die Zahl der Angriffe ist nicht begrenzt.
 - ![](asset://icons/info_button) Ein Angriff kostet weder die Tagesaktion noch die Lebenspunkte deiner Dinoz. Einmalgegenstände werden aber verbraucht.
 - ![](asset://icons/info_button) Besiegt deine Gruppe die Verteidiger, nimmt jeder Dinoz, der noch steht, der Mauer **6** :pv:. Mit einem Rammbock schlägt er zweimal zu.
 - ![](asset://icons/info_button) Bei einem Unentschieden oder wenn die Kampfzeit abläuft, nimmt die Mauer keinen Schaden.
-- ![](asset://icons/info_button) Ein Dinoz, der beim Angriff fällt, ist bis zum Ende dieses Krieges raus.
+- ![](asset://icons/info_button) Ein Dinoz, der beim Angriff fällt, kann erst nach dem Ende dieses Krieges wieder kämpfen.
 
 Je mehr Schaden du der Mauer zufügst, desto mehr Mana raubst du. Bringst du sie zu Fall, gibt es mehr, ebenso beim Angriff auf einen Clan mit mehr Mana als deinem; einer mit weniger bringt weniger. Bringst du die Burg desselben Clans noch einmal zu Fall, gibt es die Hälfte, beim dritten Mal ein Viertel und danach nichts mehr.
 
@@ -87,7 +87,7 @@ Bring einen Dinoz an den Ort deiner Burg und benutze die Aktion **Burg verteidig
 
 - ![](asset://icons/info_button) Es kommen so viele Verteidiger heraus, wie es Angreifer gibt, und mindestens 3, wenn genug da sind. Sie kommen in der Reihenfolge der Liste: Stell die besten nach vorn.
 - ![](asset://icons/info_button) Auch die Einmalgegenstände der Verteidiger werden verbraucht.
-- ![](asset://icons/info_button) Ein Dinoz, der beim Verteidigen fällt, ist nach **12 Stunden** zurück.
+- ![](asset://icons/info_button) Auch ein Dinoz, der beim Verteidigen fällt, kehrt erst nach dem Ende dieses Krieges zurück. Die Liste zeigt, wer gefallen ist: Denk daran, andere zu bringen.
 - ![](asset://icons/info_button) Ohne Verteidiger schlagen die Angreifer direkt auf die Mauer ein.
 
 ## Wenn die Burg fällt
@@ -103,7 +103,7 @@ Sind alle Kriege eines Clans vorbei, erhält seine Mauer, wenn sie noch steht, d
 Es wird immer nur ein Ausbau errichtet, und jeder hat drei Stufen. Fällt die Burg, sind alle verloren.
 
 - ![](asset://icons/info_button) **Holzplatten, Kupferplatten und Stahlplatten:** Jeder Schlag nimmt der Mauer 1, 2 oder 3 :pv: weniger.
-- ![](asset://icons/info_button) **Wasserpfütze, Schlamm und Klebriger Sumpf:** Wer angreift, wartet 1,5, 3 oder 6 Stunden länger auf seinen nächsten Angriff.
+- ![](asset://icons/info_button) **Wasserpfütze, Schlamm und Klebriger Sumpf:** Wer angreift, ruht 15, 20 oder 30 Minuten statt 10.
 - ![](asset://icons/info_button) **Befestigungsanlage, Verstärkung und Flickwerk:** 50 :pv: mehr pro Stufe.
 - ![](asset://icons/info_button) **Lehrling, Geselle und Meister:** repariert alle 3, 2 oder 1 Stunden 1 :pv:.
 - ![](asset://icons/info_button) **Gupignonkäfig, Flammenkäfig und Korgonenkäfig:** Ein Gupignon, eine Flamme oder ein Korgon hilft den Verteidigern.

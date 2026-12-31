@@ -4401,11 +4401,10 @@ model ClanWarDinoz {
   dinozId       Int
   userId        String      @db.Uuid
   side          ClanWarSide
-  // Assaults held at `assaultsSince`; one more is earned for each interval elapsed after it.
-  assaults      Int
-  assaultsSince DateTime    @db.Timestamptz(3)
+  // Set by each assault it makes: when it may make the next one.
+  restsUntil    DateTime?   @db.Timestamptz(3)
   fallen        Boolean     @default(false)
-  // Set when it fell defending: when it may fight again.
+  // Set when it was only sent away: when it may fight again.
   recoversAt    DateTime?   @db.Timestamptz(3)
   attacks       Int         @default(0)
   defences      Int         @default(0)

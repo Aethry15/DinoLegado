@@ -201,16 +201,17 @@ describe('works of the castle', () => {
 		);
 		expect(monster.display).toBe('goupi');
 		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ defenders: 0, damage: 4 });
-		// The next assault, due 6 hours after the war began, comes 6 hours later still.
+		// The swamp makes it rest for 30 minutes instead of 10.
 		expect((await view(own.leader, own.id)).member?.fighters).toMatchObject([
-			{ assaults: 0, nextAt: new Date(START.getTime() + 61 * HOUR).toISOString() }
+			{ restsUntil: new Date(START.getTime() + 49.5 * HOUR).toISOString() }
 		]);
 
-		at(60);
-		await expect(attack()).rejects.toThrow('clanWar.noAssault');
-		at(61);
+		at(49.4);
+		await expect(attack()).rejects.toThrow('clanWar.resting');
+		at(49.5);
+		expect((await view(own.leader, own.id)).member?.fighters).toMatchObject([{ restsUntil: null }]);
 		await attack();
-		await prisma.clanWarDinoz.updateMany({ data: { assaults: 1 } });
+		await prisma.clanWarDinoz.updateMany({ data: { restsUntil: null } });
 		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 3 } });
 		await attack();
 		expect(await castleOf(rival.id)).toMatchObject({ life: 0, maxLife: 300, works: [], work: null, workReadyAt: null });
@@ -270,7 +271,7 @@ describe('morale', () => {
 		expect(await castleOf(rival.id)).toMatchObject({ life: 124, morale: 0 });
 
 		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 5, morale: 75 } });
-		await prisma.clanWarDinoz.updateMany({ data: { assaults: 1 } });
+		await prisma.clanWarDinoz.updateMany({ data: { restsUntil: null } });
 		await attack(raider.id);
 		expect(await castleOf(rival.id)).toMatchObject({ life: 0, morale: 0 });
 	});
@@ -534,21 +535,46 @@ describe('assaults', () => {
 			{ action: 'attackCastle', fid: follower.id, damage: 6 }
 		]);
 
-		// Its only assault is spent; the next one comes 6 hours after the war began.
+		// It has to rest before the next one.
 		await expect(call(attackClanCastle, own.leader, { dinozId: leader.id, clanId: rival.id })).rejects.toThrow(
-			'clanWar.noAssault'
+			'clanWar.resting'
 		);
 		at(56);
 		await call(attackClanCastle, own.leader, { dinozId: leader.id, clanId: rival.id });
-		// The guard fell in the first assault: nobody is left to defend until it has rested for 12 hours.
+		// The guard fell in the first assault: it does not come back, not even at the end of the war.
 		const last = () => prisma.clanWarAssault.findFirst({ orderBy: { id: 'desc' } });
 		expect(await last()).toMatchObject({ defenders: 0 });
-		const resting = (await view(rival.leader, rival.id)).member?.fighters;
-		expect(resting).toMatchObject([{ fallen: true, recoversAt: new Date(START.getTime() + 61 * HOUR).toISOString() }]);
-		at(62);
-		expect((await view(rival.leader, rival.id)).member?.fighters).toMatchObject([{ fallen: false, recoversAt: null }]);
+		at(96);
+		const lost = (await view(rival.leader, rival.id)).member!;
+		expect(lost.fighters).toMatchObject([{ fallen: true, recoversAt: null }]);
+		expect(lost.guards).toMatchObject([{ dinozId: guard.id, fallenAgainst: ['Alpha'] }]);
 		await call(attackClanCastle, own.leader, { dinozId: leader.id, clanId: rival.id });
-		expect(await last()).toMatchObject({ defenders: 1 });
+		expect(await last()).toMatchObject({ defenders: 0 });
+	});
+
+	it('leaves the raider resting for 10 minutes, for every war of its clan', async () => {
+		const { own, rival } = await warOf();
+		const third = await createClan('Charlie');
+		await call(buildClanCastle, third.leader);
+		await prisma.user.updateMany({ data: { lastLogin: new Date() } });
+		await call(declareClanWar, third.leader, { clanId: own.id });
+		const raider = await createTestDinoz({
+			userId: own.leader,
+			placeId: (await castleOf(rival.id)).placeId,
+			...strong
+		});
+		const attack = async ({ id }: { id: number }) => {
+			const { placeId } = await castleOf(id);
+			await prisma.dinoz.update({ where: { id: raider.id }, data: { placeId } });
+			return call(attackClanCastle, own.leader, { dinozId: raider.id, clanId: id });
+		};
+		await attack(rival);
+		at(49 + 9 / 60);
+		await expect(attack(rival)).rejects.toThrow('clanWar.resting');
+		await expect(attack(third)).rejects.toThrow('clanWar.resting');
+		at(49 + 10 / 60);
+		await attack(third);
+		expect(await prisma.clanWarAssault.count()).toBe(2);
 	});
 
 	it('has no limit of Dinoz nor of levels: one player attacks with groups of 6 and as many defend', async () => {
@@ -612,7 +638,7 @@ describe('assaults', () => {
 		}
 	});
 
-	it('may be led by a guard once withdrawn, unless it has just fallen', async () => {
+	it('may be led by a guard once withdrawn, unless it has fallen', async () => {
 		const { own, rival } = await warOf();
 		const [home, away] = [(await castleOf(own.id)).placeId, (await castleOf(rival.id)).placeId];
 		const guard = await createTestDinoz({ userId: own.leader, placeId: home, life: 1, name: 'Rexo' });
@@ -624,13 +650,14 @@ describe('assaults', () => {
 		await prisma.dinoz.update({ where: { id: guard.id }, data: { placeId: away } });
 		await expect(attack()).rejects.toThrow('clanWar.guardCannotAttack');
 		await call(removeCastleGuard, own.leader, { dinozId: guard.id });
+		at(96);
 		await expect(attack()).rejects.toThrow('clanWar.fallen');
-		at(62);
-		await attack();
-		expect(await prisma.clanWarDinoz.findFirst({ where: { dinozId: guard.id } })).toMatchObject({
-			attacks: 1,
-			defences: 1
-		});
+		const spare = await createTestDinoz({ userId: own.leader, placeId: home });
+		await call(addCastleGuard, own.leader, { dinozId: spare.id });
+		await call(removeCastleGuard, own.leader, { dinozId: spare.id });
+		await prisma.dinoz.update({ where: { id: spare.id }, data: { placeId: away } });
+		await call(attackClanCastle, own.leader, { dinozId: spare.id, clanId: rival.id });
+		expect(await prisma.clanWarDinoz.findFirst({ where: { dinozId: spare.id } })).toMatchObject({ attacks: 1 });
 	});
 
 	it('brings the castle down: the war is won, the others stop and the guards go free', async () => {

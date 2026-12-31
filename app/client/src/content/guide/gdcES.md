@@ -71,11 +71,11 @@ Primero hay que encontrar el castillo rival. Viaja con tus Dinos por los alreded
 
 ![Asalto a un castillo](asset://guide/attack_castle)
 
-- ![](asset://icons/info_button) Cada Dino empieza la guerra con **1 asalto**, gana otro cada **6 horas** y guarda hasta 3.
+- ![](asset://icons/info_button) Cada Dino descansa **10 minutos** después de cada asalto. No hay límite de asaltos.
 - ![](asset://icons/info_button) Atacar no gasta la acción del día ni la vida de tus Dinos. Los objetos de un solo uso sí se gastan.
 - ![](asset://icons/info_button) Si tu grupo vence a los defensores, cada Dino que siga en pie quita **6** :pv: a la muralla. Con un Ariete golpea dos veces.
 - ![](asset://icons/info_button) Si hay empate o se acaba el tiempo del combate, la muralla no sufre daños.
-- ![](asset://icons/info_button) El Dino que cae atacando queda fuera hasta el final de esa guerra.
+- ![](asset://icons/info_button) El Dino que muere atacando no puede volver a luchar hasta que acabe esa guerra.
 
 Cuanto más daño hagas a la muralla, más maná robas. Derribarla entera da más, y atacar a un clan con más maná que el tuyo también; a uno con menos, da menos. Derribar otra vez el castillo del mismo clan da la mitad; la tercera vez, la cuarta parte; después, nada.
 
@@ -87,7 +87,7 @@ Lleva un Dino al lugar de tu castillo y usa la acción **Defender el castillo**.
 
 - ![](asset://icons/info_button) Salen tantos defensores como atacantes, y como mínimo 3, si los hay. Salen en el orden de la lista: pon delante a los mejores.
 - ![](asset://icons/info_button) Los objetos de un solo uso de los defensores también se gastan.
-- ![](asset://icons/info_button) El Dino que cae defendiendo vuelve a las **12 horas**.
+- ![](asset://icons/info_button) El Dino que muere defendiendo tampoco vuelve hasta que acabe esa guerra. En la lista verás quiénes cayeron: acuérdate de traer a otros.
 - ![](asset://icons/info_button) Sin defensores, los atacantes golpean la muralla directamente.
 
 ## Si el castillo cae
@@ -103,7 +103,7 @@ Cuando un clan termina todas sus guerras, su muralla en pie recupera la mitad de
 Se construyen de una en una y tienen tres niveles. Se pierden si el castillo cae.
 
 - ![](asset://icons/info_button) **Tablas de Madera, Placas de Cobre y Placas de Acero:** cada golpe quita 1, 2 o 3 :pv: menos a la muralla.
-- ![](asset://icons/info_button) **Charco de agua, Barro y Pantano Pegajoso:** quien ataca tarda 1 h 30, 3 h o 6 h más en ganar su próximo asalto.
+- ![](asset://icons/info_button) **Charco de agua, Barro y Pantano Pegajoso:** quien ataca descansa 15, 20 o 30 minutos en lugar de 10.
 - ![](asset://icons/info_button) **Fortificación, Refuerzo y Parche:** 50 :pv: más por nivel.
 - ![](asset://icons/info_button) **Reparador Aprendiz, Reparador Novato y Reparador Experimentado:** repara 1 :pv: cada 3, 2 o 1 hora.
 - ![](asset://icons/info_button) **Jaula de Gupión, Jaula de Flamacha y Jaula de Korgón:** un Gupión, una Flamacha o un Korgón ayuda a los defensores.

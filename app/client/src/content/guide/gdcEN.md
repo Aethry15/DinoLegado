@@ -71,11 +71,11 @@ First you have to find the rival castle. Travel around Dinotown with your Dinoz:
 
 ![Assault on a castle](asset://guide/attack_castle)
 
-- ![](asset://icons/info_button) Each Dinoz starts the war with **1 assault**, earns another every **6 hours** and keeps up to 3.
+- ![](asset://icons/info_button) Each Dinoz rests for **10 minutes** after every assault. There is no limit of assaults.
 - ![](asset://icons/info_button) Attacking costs neither the daily action nor your Dinoz' life. Single-use items are spent.
 - ![](asset://icons/info_button) If your group beats the defenders, each Dinoz still standing takes **6** :pv: off the wall. With a Battering Ram it strikes twice.
 - ![](asset://icons/info_button) If the fight is a draw or runs out of time, the wall takes no damage.
-- ![](asset://icons/info_button) A Dinoz that falls while attacking is out until the end of that war.
+- ![](asset://icons/info_button) A Dinoz that falls while attacking cannot fight again until that war ends.
 
 The more damage you do to the wall, the more mana you steal. Bringing it down gives more, and so does attacking a clan with more mana than yours; one with less gives less. Bringing down the same clan's castle again gives half; the third time, a quarter; after that, nothing.
 
@@ -87,7 +87,7 @@ Take a Dinoz to your castle's place and use the **Defend the castle** action. It
 
 - ![](asset://icons/info_button) As many defenders come out as there are attackers, and at least 3 if there are enough. They come out in the order of the list: put the best ones first.
 - ![](asset://icons/info_button) The defenders' single-use items are spent too.
-- ![](asset://icons/info_button) A Dinoz that falls while defending is back after **12 hours**.
+- ![](asset://icons/info_button) A Dinoz that falls while defending does not come back until that war ends either. The list shows which ones have fallen: remember to bring others.
 - ![](asset://icons/info_button) With no defenders, the attackers strike the wall directly.
 
 ## If the castle falls
@@ -103,7 +103,7 @@ Once all of a clan's wars are over, its wall, if still standing, gets back half 
 They are built one at a time and have three levels. They are lost if the castle falls.
 
 - ![](asset://icons/info_button) **Wood Plating, Steel Plating and Hardened Steel Plating:** each strike takes 1, 2 or 3 :pv: less off the wall.
-- ![](asset://icons/info_button) **Waterlogged, Mud and Sticky Swamp:** attackers wait 1 h 30, 3 h or 6 h longer for their next assault.
+- ![](asset://icons/info_button) **Waterlogged, Mud and Sticky Swamp:** attackers rest for 15, 20 or 30 minutes instead of 10.
 - ![](asset://icons/info_button) **Patching Up, Strengthening and Fortification:** 50 more :pv: per level.
 - ![](asset://icons/info_button) **Apprentice Builder, Experienced Builder and Master Builder:** repairs 1 :pv: every 3, 2 or 1 hours.
 - ![](asset://icons/info_button) **Smashroom Cage, Flamelet Cage and Korgon Cage:** a Smashroom, a Flamelet or a Korgon helps the defenders.

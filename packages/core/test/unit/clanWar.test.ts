@@ -3,11 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
 	BARE_CLAN_CASTLE,
 	CLAN_CASTLE_PLACES,
-	CLAN_WAR_MAX_ASSAULTS,
 	clanCastleCost,
 	clanCastleManaMade,
 	type ClanCastleState,
-	clanWarAssaults,
 	type ClanWarContender,
 	clanWarCostValue,
 	clanWarDay,
@@ -199,21 +197,6 @@ describe('daily recipe', () => {
 	});
 });
 
-describe('assaults', () => {
-	const since = at('2027-03-03T00:00:00Z');
-	const after = (hours: number) => new Date(since.getTime() + hours * HOUR);
-
-	it('earns one every 6 hours and keeps the time already waited', () => {
-		expect(clanWarAssaults(0, since, after(5))).toEqual({ assaults: 0, since });
-		expect(clanWarAssaults(0, since, after(8))).toEqual({ assaults: 1, since: after(6) });
-	});
-
-	it('never keeps more than 3', () => {
-		expect(clanWarAssaults(1, since, after(90))).toEqual({ assaults: CLAN_WAR_MAX_ASSAULTS, since: after(90) });
-		expect(clanWarAssaults(3, since, after(2))).toEqual({ assaults: CLAN_WAR_MAX_ASSAULTS, since: after(2) });
-	});
-});
-
 describe('loot', () => {
 	const assault = {
 		castleMana: 1_000,
@@ -289,8 +272,8 @@ describe('declaring a war', () => {
 	});
 });
 
-describe('guards', () => {
-	it('come back after a rest, unlike the raiders', () => {
+describe('fallen Dinoz', () => {
+	it('stay out of the war, unless they were only sent away', () => {
 		const back = at('2027-03-05T12:00:00Z');
 		const before = new Date(back.getTime() - 1);
 		expect(isClanWarDinozOut({ fallen: true, recoversAt: back }, before)).toBe(true);

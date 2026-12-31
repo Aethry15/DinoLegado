@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import {
 	CLAN_CASTLE_WORKS,
 	clanCastleRepairs,
+	clanCastleSwampDelay,
 	clanCastleWorkLevel,
 	nextClanCastleWork
 } from '../../src/models/clan/clanCastleWorks.js';
 import {
 	BARE_CLAN_CASTLE,
+	CLAN_WAR_REST_MS,
 	CLAN_WAR_WALL_DAMAGE,
 	type ClanCastleState,
 	clanWarSeasonDates,
@@ -63,6 +65,11 @@ describe('works of the castle', () => {
 		});
 		// The puddle takes no lightning energy at all.
 		expect(nextClanCastleWork([], 'swamp')?.cost).toHaveLength(3);
+	});
+
+	it('make raiders rest for as long as in DinoRPG', () => {
+		const minutes = [0, 1, 2, 3].map(level => (CLAN_WAR_REST_MS + clanCastleSwampDelay(level)) / 60_000);
+		expect(minutes).toEqual([10, 15, 20, 30]);
 	});
 
 	it('never make the wall untouchable', () => {

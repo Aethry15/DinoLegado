@@ -8,7 +8,8 @@ import type { ClanWarCost } from './clanWar.js';
 export const CLAN_CASTLE_WORKS = ['armor', 'swamp', 'walls', 'builder', 'cage'] as const;
 export type ClanCastleWork = (typeof CLAN_CASTLE_WORKS)[number];
 
-const HOUR = 60 * 60 * 1000;
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
 const MATERIALS = [
 	Ingredient.FEUILLES_DE_PELINAE,
 	Ingredient.TOUFFE_DE_FOURRURE,
@@ -72,11 +73,8 @@ export function nextClanCastleWork(
 /** Plates: life points each strike no longer takes off the wall. */
 export const clanCastleArmor = (level: number) => level;
 
-/**
- * Swamp: how much later the next assault of a Dinoz that attacks the castle comes. DinoRPG's 10 minutes
- * of rest became 15, 20 and 30; the 6 hours of this war grow in the same steps, at half their weight.
- */
-export const clanCastleSwampDelay = (level: number) => [0, 1.5, 3, 6][level] * HOUR;
+/** Swamp: how much longer a Dinoz rests after attacking the castle. Its 10 minutes become 15, 20 and 30. */
+export const clanCastleSwampDelay = (level: number) => [0, 5, 10, 20][level] * MINUTE;
 
 /** Fortifications: life points each level adds to the wall. */
 export const CLAN_CASTLE_WALLS_LIFE = 50;
