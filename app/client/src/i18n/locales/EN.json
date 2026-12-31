@@ -1351,6 +1351,7 @@
 			"list2": "All its levels will be randomized again."
 		},
 		"quota": "Special reincarnations remaining on your account: {remaining} of {limit}.",
+		"yearly": "Every January 1st you get up to {count} back.",
 		"renacerWarning": "Use special reincarnation for {price} gold? Each Dinoz can use it only once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},

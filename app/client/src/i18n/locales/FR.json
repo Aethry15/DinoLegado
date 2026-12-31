@@ -1351,6 +1351,7 @@
 			"list2": "Tous ses niveaux seront à nouveau aléatoires"
 		},
 		"quota": "Réincarnations spéciales restantes sur votre compte : {remaining} sur {limit}.",
+		"yearly": "Chaque 1er janvier, vous en récupérez jusqu’à {count}.",
 		"renacerWarning": "Utiliser la réincarnation spéciale pour {price} pièces d’or ? Une seule fois par Dinoz.",
 		"finalWarning": "Voulez-vous vraiment réincarner ce Dinoz ? \nAttention, un Dinoz ne peut être réincarné qu'une seule fois !"
 	},
