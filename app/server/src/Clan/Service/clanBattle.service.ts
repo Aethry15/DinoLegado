@@ -369,7 +369,7 @@ export async function getClanBattle(req: FastifyRequest, reply: FastifyReply) {
 	if (!battle) throw new ExpectedError('clanBattle.notFound');
 	reply.header('Cache-Control', 'private, no-store');
 	const view = await buildView(prisma, battle, req.user.id, new Date());
-	if (view.status === 'active') view.spectators = watchClanBattle(battleId, req.user.id);
+	if (view.status === 'active') view.spectators = watchClanBattle(battleId, req.user.id, view.viewer.side !== null);
 	else closeClanBattleSpectators(battleId);
 	return reply.send(view);
 }

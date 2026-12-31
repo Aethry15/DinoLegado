@@ -4,11 +4,15 @@ const SPECTATOR_TIMEOUT_MS = 25_000;
 /** Who asked for each battle's board, and when for the last time. */
 const seen = new Map<number, Map<string, number>>();
 
-/** Counts the viewer in and tells how many people have the battle on screen right now. */
-export function watchClanBattle(battleId: number, viewerId: string, now = Date.now()): number {
+/**
+ * Tells how many spectators have the battle on screen right now: only people from outside the two clans
+ * fighting it. The members of those clans see the count without being part of it.
+ */
+export function watchClanBattle(battleId: number, viewerId: string, isMember: boolean, now = Date.now()): number {
 	const viewers = seen.get(battleId) ?? new Map<string, number>();
 	seen.set(battleId, viewers);
-	viewers.set(viewerId, now);
+	if (isMember) viewers.delete(viewerId);
+	else viewers.set(viewerId, now);
 	for (const [id, at] of viewers) {
 		if (now - at > SPECTATOR_TIMEOUT_MS) viewers.delete(id);
 	}

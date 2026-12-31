@@ -89,7 +89,7 @@
 		"replayPause": "Pausa",
 		"refreshBoard": "Actualizar el tablero",
 		"pickDinoz": "Pulsa un Dino del tablero para ver sus datos.",
-		"spectators": "Viendo la batalla ahora: {count}",
+		"spectators": "Espectadores: {count}",
 		"replayBar": "Repetición de la batalla",
 		"replayBarHelp": "Pulsa en la barra para ir a ese momento; al final vuelves al tablero actual.",
 		"replayEmpty": "En esta batalla no llegó a pasar nada.",

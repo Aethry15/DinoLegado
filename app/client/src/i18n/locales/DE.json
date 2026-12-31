@@ -129,7 +129,7 @@
 		"replayPause": "Pause",
 		"refreshBoard": "Spielbrett aktualisieren",
 		"pickDinoz": "Drücke auf einen Dinoz auf dem Spielbrett, um seine Daten zu sehen.",
-		"spectators": "Schauen gerade zu: {count}",
+		"spectators": "Zuschauer: {count}",
 		"replayBar": "Wiederholung der Schlacht",
 		"replayBarHelp": "Klicke auf den Balken, um zu diesem Moment zu springen; am Ende kehrst du zum aktuellen Spielbrett zurück.",
 		"replayEmpty": "In dieser Schlacht ist nichts passiert.",

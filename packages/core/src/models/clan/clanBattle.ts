@@ -367,7 +367,7 @@ export interface ClanBattleView {
 	endAt: string;
 	nextCountAt: string | null;
 	serverTime: string;
-	/** People with the board on screen right now, the viewer included; only when asking for the board of a battle that is on. */
+	/** People from outside the two clans with the board on screen right now; only when asking for the board of a battle that is on. */
 	spectators?: number;
 	dinoz: ClanBattleDinozView[];
 	/** The latest fights only, for what the board shows; see `ClanBattleFightSummary` for all of them. */

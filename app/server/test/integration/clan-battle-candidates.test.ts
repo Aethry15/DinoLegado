@@ -123,13 +123,24 @@ it('keeps future battles closed and only caches the finished replay', async () =
 	expect((await replayOf(battle.id, userId)).cache).toBe('private, max-age=300');
 });
 
-it('tells how many people are watching a battle, only while it is on', async () => {
+it('counts as spectators only the people outside the two clans, while the battle is on', async () => {
 	const { battle, userId } = await scene();
 	const visitor = await createTestUser();
+	const other = await createTestUser();
+	const elsewhere = await prisma.clan.create({ data: { name: 'Elsewhere', leaderId: other.id, langs: [] } });
+	await prisma.user.update({ where: { id: other.id }, data: { clanId: elsewhere.id } });
+	const rival = await createTestUser();
+	await prisma.user.update({ where: { id: rival.id }, data: { clanId: battle.rightClanId } });
 	const params = { battleId: battle.id };
-	expect((await call(getClanBattle, userId, { params })).spectators).toBe(1);
-	expect((await call(getClanBattle, visitor.id, { params })).spectators).toBe(2);
-	expect((await call(getClanBattle, userId, { params })).spectators).toBe(2);
+	const spectators = async (id: string) => (await call(getClanBattle, id, { params })).spectators;
+	expect(await spectators(userId)).toBe(0);
+	expect(await spectators(rival.id)).toBe(0);
+	expect(await spectators(visitor.id)).toBe(1);
+	expect(await spectators(other.id)).toBe(2);
+	expect(await spectators(userId)).toBe(2);
+	// Whoever joins one of the two clans is no longer a spectator.
+	await prisma.user.update({ where: { id: other.id }, data: { clanId: battle.leftClanId } });
+	expect(await spectators(other.id)).toBe(1);
 	await prisma.clanBattle.update({ where: { id: battle.id }, data: { finishedAt: new Date() } });
 	expect(await call(getClanBattle, userId, { params })).not.toHaveProperty('spectators');
 });

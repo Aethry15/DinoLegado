@@ -129,7 +129,7 @@
 		"replayPause": "Pause",
 		"refreshBoard": "Actualiser le plateau",
 		"pickDinoz": "Cliquez sur un Dinoz du plateau pour voir ses informations.",
-		"spectators": "Regardent la bataille en ce moment : {count}",
+		"spectators": "Spectateurs : {count}",
 		"replayBar": "Rediffusion de la bataille",
 		"replayBarHelp": "Clique sur la barre pour aller à ce moment ; tout au bout, tu reviens au plateau actuel.",
 		"replayEmpty": "Rien ne s’est passé dans cette bataille.",
