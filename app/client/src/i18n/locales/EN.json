@@ -621,7 +621,7 @@
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
 		"mine": "DinoLegado [ Mine ]",
-		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"biosha": "DinoLegado [ Biosha Attack ]",
 		"itinerant": "DinoLegado [ Travelling Merchant ]"
 	},
 	"adminPage": {
@@ -13925,7 +13925,7 @@
 		"news": "What’s new"
 	},
 	"biosha": {
-		"title": "Bioshas Atack",
+		"title": "Biosha Attack",
 		"life": "Biosha's life",
 		"timeLeft": "He will destroy the server in",
 		"defeated": "Biosha has fallen. Aethry and Freenzy are free.",

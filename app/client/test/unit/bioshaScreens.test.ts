@@ -1,5 +1,5 @@
 /**
- * The screens of Bioshas Atack: the hacked news, the page of Biosha and its texts in the four languages.
+ * The screens of Biosha Attack: the hacked news, the page of Biosha and its texts in the four languages.
  */
 import type { BioshaResponse } from '@dinorpg/core/models/biosha/bioshaEvent.js';
 import { BIOSHA_DURATION_MS, BIOSHA_TAUNTS } from '@dinorpg/core/models/biosha/bioshaEvent.js';
@@ -145,7 +145,7 @@ describe('the banner of every page', () => {
 
 	it('has the title and the time left, and leads to the news of Biosha', async () => {
 		const wrapper = await open(new Date(now.getTime() + 100 * HOUR).toISOString());
-		expect(wrapper.text()).toContain('Bioshas Atack');
+		expect(wrapper.text()).toContain('Biosha Attack');
 		expect(wrapper.find('[role=timer]').text()).toBe('100:00:00');
 		expect(wrapper.findComponent(RouterLinkStub).props('to')).toEqual({ name: 'NewsPage', hash: '#biosha' });
 		await vi.advanceTimersByTimeAsync(1000);
@@ -192,7 +192,7 @@ describe('the banner of every page', () => {
 describe('the page of Biosha', () => {
 	it('shows his life, the time left and who hits him hardest', async () => {
 		const wrapper = await openPage();
-		expect(wrapper.find('h1').text()).toBe('Bioshas Atack');
+		expect(wrapper.find('h1').text()).toBe('Biosha Attack');
 		expect(wrapper.find('[role=progressbar]').attributes('aria-valuenow')).toBe('39.5');
 		expect(wrapper.find('[role=timer]').text()).toBe('45:00:00');
 		// The bar is all they see of his life.
@@ -340,7 +340,7 @@ describe('the texts', () => {
 		for (const locale of [ES, EN, FR, DE]) {
 			expect(keys(locale.biosha)).toEqual(keys(ES.biosha));
 			expect(keys(locale.toast.biosha)).toEqual(keys(ES.toast.biosha));
-			expect(locale.biosha.title).toBe('Bioshas Atack');
+			expect(locale.biosha.title).toBe('Biosha Attack');
 			expect(locale.pageTitle.biosha).toContain(locale.biosha.title);
 			expect(locale.action.name.biosha && locale.action.description.biosha).toBeTruthy();
 			expect(locale.fight.monster.biosha).toBe('Biosha');
