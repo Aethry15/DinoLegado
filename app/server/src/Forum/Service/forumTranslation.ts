@@ -3,7 +3,8 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { prisma } from '../../prisma.js';
 import { forumMessageParamSchema } from '../Schema/forum.schema.js';
-import { translateText } from './translateText.js';
+import { resources } from './translationBudget.js';
+import { type ForumLanguage, translateText } from './translateText.js';
 
 export const translationBody = z
 	.object({ lang: z.enum(['es', 'fr', 'en', 'de']), poll: z.boolean().optional() })
@@ -23,6 +24,7 @@ export async function translateMessage(req: FastifyRequest, reply: FastifyReply)
  SELECT body FROM public.forum_translation
  WHERE "messageId"=${messageId} AND lang=${lang} AND source_hash=${hash}`;
 	if (cached) return reply.send({ original, content: cached.body });
+	lastRequest = Date.now();
 	const key = [messageId, hash, lang].join(':');
 	let work = pending.get(key);
 	let firstPreview: Promise<undefined> | undefined;
@@ -34,21 +36,18 @@ export async function translateMessage(req: FastifyRequest, reply: FastifyReply)
 			notify = () => resolve(undefined);
 		});
 		const job: { result: Promise<string | null>; preview?: string } = {
-			result: translateText(original, lang, preview => {
-				job.preview = preview;
-				notify();
-			})
+			result: translateText(
+				original,
+				lang,
+				preview => {
+					job.preview = preview;
+					notify();
+				},
+				messageId
+			)
 				.then(async content => {
 					// Never hold a database connection while waiting for the translator.
-					const written = await prisma.$executeRaw`
- INSERT INTO public.forum_translation ("messageId",lang,source_hash,body)
- SELECT m.id, ${lang}, ${hash}, ${content} FROM public.forum_message m
- JOIN public.forum_topic t ON t.id=m."topicId"
- WHERE m.id=${messageId} AND t.id=${topicId} AND m.content=${original}
- AND m."deletedAt" IS NULL AND t."deletedAt" IS NULL
- FOR SHARE OF m
- ON CONFLICT ("messageId",lang) DO UPDATE SET source_hash=excluded.source_hash, body=excluded.body`;
-
+					const written = await saveTranslation(messageId, topicId, lang, original, hash, content);
 					return written ? content : null;
 				})
 				.finally(() => pending.delete(key))
@@ -77,5 +76,50 @@ export async function translateMessage(req: FastifyRequest, reply: FastifyReply)
 		return reply.code(503).send();
 	} finally {
 		clearTimeout(timer);
+	}
+}
+
+async function saveTranslation(
+	messageId: number,
+	topicId: number,
+	lang: ForumLanguage,
+	original: string,
+	hash: string,
+	content: string
+) {
+	const written = await prisma.$executeRaw`
+ INSERT INTO public.forum_translation ("messageId",lang,source_hash,body)
+ SELECT m.id, ${lang}, ${hash}, ${content} FROM public.forum_message m
+ JOIN public.forum_topic t ON t.id=m."topicId"
+ WHERE m.id=${messageId} AND t.id=${topicId} AND m.content=${original}
+ AND m."deletedAt" IS NULL AND t."deletedAt" IS NULL
+ FOR SHARE OF m
+ ON CONFLICT ("messageId",lang) DO UPDATE SET source_hash=excluded.source_hash, body=excluded.body`;
+
+	return written;
+}
+
+let warming = false;
+let lastRequest = Date.now();
+export async function warmRecentTranslation() {
+	if (warming || pending.size || Date.now() - lastRequest < 120000 || resources.budget() !== 3) return;
+	warming = true;
+	try {
+		// Bound the scan to recent IDs, even on forums with years of history.
+		const [item] = await prisma.$queryRaw<{ id: number; topicId: number; content: string; lang: ForumLanguage }[]>`
+ WITH recent AS (SELECT id,"topicId",content,"updatedAt","deletedAt" FROM public.forum_message ORDER BY id DESC LIMIT 25)
+ SELECT m.id,m."topicId",m.content,l.lang FROM recent m
+ JOIN public.forum_topic t ON t.id=m."topicId"
+ CROSS JOIN (VALUES ('fr'),('de'),('en'),('es')) AS l(lang)
+ WHERE m."deletedAt" IS NULL AND t."deletedAt" IS NULL
+ AND m."updatedAt">now()-interval '1 day' AND char_length(m.content)>=1200
+ AND NOT EXISTS (SELECT 1 FROM public.forum_translation c WHERE c."messageId"=m.id AND c.lang=l.lang)
+ ORDER BY m.id DESC,l.lang LIMIT 1`;
+		if (!item || pending.size || Date.now() - lastRequest < 120000) return;
+		const hash = createHash('sha256').update(item.content).digest('hex');
+		const content = await translateText(item.content, item.lang, undefined, item.id, true);
+		await saveTranslation(item.id, item.topicId, item.lang, item.content, hash, content);
+	} finally {
+		warming = false;
 	}
 }

@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { translateMessage, translationBody } from '../Service/forumTranslation.js';
+import { translateMessage, translationBody, warmRecentTranslation } from '../Service/forumTranslation.js';
 
 import {
 	createForumMessageBodySchema,
@@ -39,6 +39,15 @@ import {
 } from '../Service/forumHandler.service.js';
 
 export async function forumRoutes(app: FastifyInstance, { playerModeration }: { playerModeration?: boolean }) {
+	if (process.env.NODE_ENV === 'production') {
+		const timer = setInterval(() => {
+			void warmRecentTranslation().catch(() => app.log.debug('Forum translation postponed'));
+		}, 300000);
+		timer.unref();
+		app.addHook('onClose', async () => {
+			clearInterval(timer);
+		});
+	}
 	app.post(
 		'/topics/:topicId/messages/:messageId/translate',
 		{

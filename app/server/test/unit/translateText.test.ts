@@ -1,3 +1,4 @@
+import { capacity, limited, lookup, remember, segmentKey } from '../../src/Forum/Service/translationBudget.js';
 import { afterEach, expect, it, vi } from 'vitest';
 import { translateText } from '../../src/Forum/Service/translateText.js';
 
@@ -51,4 +52,43 @@ it('shows the first translated section before completion and reuses identical te
 	expect(preview).toHaveBeenCalledWith('**Hello**\n' + long + '\nHola');
 	expect(mock).toHaveBeenCalledTimes(3);
 	expect(JSON.parse(mock.mock.calls[2][1].body).q).toEqual([long]);
+});
+
+it('caps concurrent work globally and refuses speculative work during requests', async () => {
+	expect(capacity(0.1, 0.2, 0.6)).toBe(3);
+	expect(capacity(0.1, 0.55, 0.6)).toBe(2);
+	expect(capacity(0.75, 0.2, 0.6)).toBe(1);
+	expect(capacity(0.1, 0.75, 0.6)).toBe(1);
+	expect(capacity(0.1, 0.2, 0.05)).toBe(1);
+	const signal = new AbortController().signal;
+	let active = 0,
+		peak = 0;
+	const run = async () => {
+		peak = Math.max(peak, ++active);
+		await new Promise(r => setTimeout(r, 15));
+		active--;
+	};
+	const jobs = Array.from({ length: 5 }, () => limited(run, signal, false));
+	await expect(limited(run, signal, true)).rejects.toThrow('Defer');
+	await Promise.all(jobs);
+	expect(peak).toBeLessThanOrEqual(2);
+	expect(peak).toBeGreaterThan(0);
+});
+it('reuses only unchanged fragments within the same message and language pair', async () => {
+	const fetchMock = vi.fn(async (url: string, options: RequestInit) =>
+		Response.json(
+			url.endsWith('detect') ? [{ language: 'es' }] : { translatedText: JSON.parse(String(options.body)).q }
+		)
+	);
+	vi.stubGlobal('fetch', fetchMock);
+	await translateText('Hola\nMundo', 'fr', undefined, 123);
+	await translateText('Hola\nAmigo', 'fr', undefined, 123);
+	expect(JSON.parse(String(fetchMock.mock.calls[3][1].body)).q).toEqual(['Amigo']);
+	await translateText('Hola', 'de', undefined, 123);
+	await translateText('Hola', 'fr', undefined, 124);
+	expect(fetchMock).toHaveBeenCalledTimes(8);
+	const key = segmentKey(120, 'es', 'fr', 'hola');
+	remember(key, 'bonjour');
+	expect(lookup(key)).toBe('bonjour');
+	expect(lookup(segmentKey(120, 'en', 'fr', 'hola'))).toBeUndefined();
 });

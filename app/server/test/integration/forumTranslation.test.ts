@@ -1,7 +1,8 @@
+import * as limits from '../../src/Forum/Service/translationBudget.js';
 import { expect, it, vi } from 'vitest';
 import Fastify from 'fastify';
 import { validatorCompiler } from 'fastify-type-provider-zod';
-import { translateMessage, translationBody } from '../../src/Forum/Service/forumTranslation.js';
+import { translateMessage, translationBody, warmRecentTranslation } from '../../src/Forum/Service/forumTranslation.js';
 import { forumMessageParamSchema } from '../../src/Forum/Schema/forum.schema.js';
 import { prisma } from '../../src/prisma.js';
 import { assertTestDatabase } from '../helpers/assert-test-database.js';
@@ -74,7 +75,7 @@ it('shares translations of visible messages, invalidates edits and rejects delet
 		expect((await call('fr', topic.id, true)).json().content).toBe('Bonjour');
 		expect(await count()).toBe(1);
 		const body = 'Texto '.repeat(40);
-		await edit({ content: 'Hola\n' + body });
+		await edit({ content: 'Saludos\n' + body });
 		let resume!: () => void;
 		const gate = new Promise<void>(resolve => {
 			resume = resolve;
@@ -89,13 +90,27 @@ it('shares translations of visible messages, invalidates edits and rejects delet
 		try {
 			const firstPart = await call();
 			expect(firstPart.statusCode).toBe(202);
-			expect(firstPart.json()).toEqual({ pending: true, original: 'Hola\n' + body, preview: 'Bonjour\n' + body });
+			expect(firstPart.json()).toEqual({ pending: true, original: 'Saludos\n' + body, preview: 'Bonjour\n' + body });
 			expect(await count()).toBe(0);
 		} finally {
 			resume();
 		}
 		expect((await call('fr', topic.id, true)).json().content).toBe('Bonjour\nTexte ');
 		expect(await count()).toBe(1);
+		await edit({ content: 'Hola'.repeat(310) });
+		const now = Date.now();
+		const clock = vi.spyOn(Date, 'now').mockReturnValue(now + 180000);
+		const budget = vi.spyOn(limits.resources, 'budget').mockReturnValue(1);
+		try {
+			await warmRecentTranslation();
+			expect(await count()).toBe(0);
+			budget.mockReturnValue(3);
+			await warmRecentTranslation();
+			expect(await count()).toBe(1);
+		} finally {
+			clock.mockRestore();
+			budget.mockRestore();
+		}
 		await edit({ deletedAt: new Date() });
 		expect(await count()).toBe(0);
 		expect((await call()).statusCode).toBe(404);
