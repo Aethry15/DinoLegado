@@ -19,10 +19,15 @@
 				</div>
 			</div>
 		</div>
-		<p v-if="dialogState?.contextualObjective" class="contextual-objective">
-			{{ $t(dialogState.contextualObjective.text) }}
-			<span v-if="waitRemaining">
-				{{ $t('npc.mbeginJourney.remaining', { time: waitRemaining }) }}
+		<p v-if="dialogState?.contextualObjective" class="contextual-objective" :class="{ waiting: waitRemaining }">
+			<span>{{ $t(dialogState.contextualObjective.text) }}</span>
+			<span v-if="waitRemaining" class="wait-clock">
+				<img src="../assets/icons/hourglass.png" alt="" />
+				<i18n-t keypath="npc.mbeginJourney.remaining" scope="global">
+					<template #time>
+						<span role="timer" class="wait-digits">{{ waitRemaining }}</span>
+					</template>
+				</i18n-t>
 			</span>
 		</p>
 		<div class="footer"></div>
@@ -123,10 +128,32 @@ const leaveButtonLabel = computed(() =>
 	isMissionDialog.value && isTerminalPhase.value ? t('button.continue') : t('npc.leave')
 );
 
+const waitSeconds = ref<number | null>(null);
+watch(
+	() => dialogState.value?.contextualObjective,
+	(objective, _, onCleanup) => {
+		const duration = objective?.remainingWaitMs;
+		if (duration == null) {
+			waitSeconds.value = null;
+			return;
+		}
+		const deadline = Date.now() + duration;
+		const tick = () => {
+			waitSeconds.value = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+		};
+		tick();
+		if (duration <= 0) return;
+		const interval = window.setInterval(() => {
+			tick();
+			if (!waitSeconds.value) window.clearInterval(interval);
+		}, 1000);
+		onCleanup(() => window.clearInterval(interval));
+	},
+	{ immediate: true }
+);
 const waitRemaining = computed(() => {
-	const remainingMs = dialogState.value?.contextualObjective?.remainingWaitMs;
-	if (remainingMs === undefined) return null;
-	const seconds = Math.max(1, Math.ceil(remainingMs / 1_000));
+	const seconds = waitSeconds.value;
+	if (seconds == null) return null;
 	const parts = [Math.floor(seconds / 3_600), Math.floor((seconds % 3_600) / 60), seconds % 60];
 	return parts.map(part => String(part).padStart(2, '0')).join(':');
 });
@@ -384,8 +411,51 @@ watch(
 	text-align: center;
 }
 
-.contextual-objective span {
-	display: block;
+.contextual-objective.waiting {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-evenly;
+	gap: 7px 12px;
+	padding: 8px;
+	border: 1px solid #aa6029;
+	box-shadow:
+		inset 0 0 0 1px #fff0ad,
+		inset 0 0 9px #ce822c;
+	border-radius: 5px;
+	background: linear-gradient(#ffe8af, #f6c77e);
+	color: #713515;
+	font:
+		bold 12px/1.4 Verdana,
+		sans-serif;
+}
+.wait-clock {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 5px 10px;
+	border-radius: 5px;
+	background: linear-gradient(#632817, #8f4120);
+	border: 1px solid #723512;
+	box-shadow:
+		inset 0 0 0 1px #d79241,
+		0 1px #fff3bd;
+	color: #ffe5ab;
+	font-size: 11px;
+}
+.wait-clock img {
+	width: 16px;
+	height: 16px;
+	object-fit: contain;
+}
+.wait-digits {
+	color: #ffdf63;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 1px;
+	text-shadow: 0 1px 1px #3d170d;
 }
 .wrapper {
 	width: 95%;
