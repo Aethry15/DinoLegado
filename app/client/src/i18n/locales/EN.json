@@ -1157,6 +1157,14 @@
 		}
 	},
 	"forum": {
+		"translation": {
+			"translate": "Translate into English",
+			"original": "Show original",
+			"loading": "Translating…",
+			"error": "Translation failed. Please try again.",
+			"automatic": "Automatic translation",
+			"unchanged": "This text is already in English or needs no translation."
+		},
 		"title": "Forum",
 		"backHome": "Forum home",
 		"backTopics": "Topic list",

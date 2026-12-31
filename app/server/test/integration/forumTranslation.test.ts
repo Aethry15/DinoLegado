@@ -1,0 +1,69 @@
+import { expect, it, vi } from 'vitest';
+import Fastify from 'fastify';
+import { validatorCompiler } from 'fastify-type-provider-zod';
+import { translateMessage, translationBody } from '../../src/Forum/Service/forumTranslation.js';
+import { forumMessageParamSchema } from '../../src/Forum/Schema/forum.schema.js';
+import { prisma } from '../../src/prisma.js';
+import { assertTestDatabase } from '../helpers/assert-test-database.js';
+
+it('shares translations of visible messages, invalidates edits and rejects deleted content', async () => {
+	await assertTestDatabase();
+	const server = Fastify();
+	server.setValidatorCompiler(validatorCompiler);
+	server.post(
+		'/topics/:topicId/messages/:messageId/translate',
+		{ schema: { params: forumMessageParamSchema, body: translationBody } },
+		translateMessage
+	);
+	const topic = await prisma.forumTopic.create({
+		data: { category: 'GAME', title: '[ES] QA', authorName: 'Test' },
+		select: { id: true }
+	});
+	try {
+		const m = await prisma.forumMessage.create({
+			data: { topicId: topic.id, content: 'Hola', authorName: 'Test' },
+			select: { id: true }
+		});
+		const call = (lang = 'fr', id = topic.id) =>
+			server.inject({ method: 'POST', url: '/topics/' + id + '/messages/' + m.id + '/translate', payload: { lang } });
+		const fetchMock = vi.fn(async (url: string) =>
+			Response.json(url.endsWith('/detect') ? [{ language: 'es' }] : { translatedText: ['Bonjour'] })
+		);
+		vi.stubGlobal('fetch', fetchMock);
+		expect((await call('it')).statusCode).toBe(400);
+		expect((await call('fr', topic.id + 1)).statusCode).toBe(404);
+		const first = await call();
+		expect(first.statusCode, first.body).toBe(200);
+		expect(first.json()).toEqual({ original: 'Hola', content: 'Bonjour' });
+		expect((await call()).json()).toEqual(first.json());
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		expect((await call('es')).json().content).toBe('Hola');
+		const count = async () =>
+			(
+				await prisma.$queryRaw<{ n: number }[]>`SELECT COUNT(*)::int n FROM forum_translation WHERE "messageId"=${m.id}`
+			)[0]?.n;
+		expect(await count()).toBe(2);
+		const edit = (data: { content?: string; deletedAt?: Date }) =>
+			prisma.forumMessage.update({ where: { id: m.id }, data, select: { id: true } });
+		await edit({ content: 'Buen día' });
+		expect(await count()).toBe(0);
+		fetchMock.mockRejectedValueOnce(new Error('offline'));
+		expect((await call()).statusCode).toBe(503);
+		expect(await count()).toBe(0);
+		fetchMock.mockClear();
+		fetchMock.mockImplementationOnce(async () => {
+			await new Promise(resolve => setTimeout(resolve, 75));
+			return Response.json([{ language: 'es' }]);
+		});
+		const both = await Promise.all([call(), call()]);
+		expect(both.map(r => r.statusCode)).toEqual([200, 200]);
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		await edit({ deletedAt: new Date() });
+		expect(await count()).toBe(0);
+		expect((await call()).statusCode).toBe(404);
+	} finally {
+		vi.unstubAllGlobals();
+		await server.close();
+		await prisma.forumTopic.delete({ where: { id: topic.id }, select: { id: true } });
+	}
+});

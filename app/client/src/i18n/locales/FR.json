@@ -1157,6 +1157,14 @@
 		}
 	},
 	"forum": {
+		"translation": {
+			"translate": "Traduire en français",
+			"original": "Voir l’original",
+			"loading": "Traduction en cours…",
+			"error": "Traduction impossible. Réessaie.",
+			"automatic": "Traduction automatique",
+			"unchanged": "Ce texte est déjà en français ou ne nécessite pas de traduction."
+		},
 		"title": "Forum",
 		"backHome": "Accueil des forums",
 		"backTopics": "Liste des sujets",

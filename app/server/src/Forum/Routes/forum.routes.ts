@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { translateMessage, translationBody } from '../Service/forumTranslation.js';
 
 import {
 	createForumMessageBodySchema,
@@ -38,6 +39,15 @@ import {
 } from '../Service/forumHandler.service.js';
 
 export async function forumRoutes(app: FastifyInstance, { playerModeration }: { playerModeration?: boolean }) {
+	app.post(
+		'/topics/:topicId/messages/:messageId/translate',
+		{
+			preHandler: [app.noAuth],
+			config: { rateLimit: { max: 30, timeWindow: '1 minute' } },
+			schema: { tags: ['Forum'], params: forumMessageParamSchema, body: translationBody }
+		},
+		translateMessage
+	);
 	if (playerModeration) {
 		app.post(
 			'/topics/:topicId/player-moderation/close',

@@ -1157,6 +1157,14 @@
 		}
 	},
 	"forum": {
+		"translation": {
+			"translate": "Auf Deutsch übersetzen",
+			"original": "Original anzeigen",
+			"loading": "Wird übersetzt…",
+			"error": "Übersetzung fehlgeschlagen. Versuche es erneut.",
+			"automatic": "Automatische Übersetzung",
+			"unchanged": "Dieser Text ist bereits auf Deutsch oder muss nicht übersetzt werden."
+		},
 		"title": "Forum",
 		"backHome": "Forum nach Hause",
 		"backTopics": "Themenliste",

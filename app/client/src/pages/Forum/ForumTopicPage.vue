@@ -36,11 +36,11 @@
 							{{ $t('forum.moderation.historyShort') }}
 						</DZButton>
 					</div>
-					<div
-						v-if="playerModeration"
-						class="forum-toolbar__group forum-toolbar__group--moderation"
-					>
-						<DZButton v-if="!result.topic.isClosed || result.topic.messageCount < maxMessages" @click="togglePlayerClosed">
+					<div v-if="playerModeration" class="forum-toolbar__group forum-toolbar__group--moderation">
+						<DZButton
+							v-if="!result.topic.isClosed || result.topic.messageCount < maxMessages"
+							@click="togglePlayerClosed"
+						>
 							{{ result.topic.isClosed ? $t('forum.actions.reopen') : $t('forum.actions.close') }}
 						</DZButton>
 						<DZButton @click="deleteTopic">
@@ -236,7 +236,12 @@
 									</DZButton>
 								</template>
 							</div>
-							<div v-else class="forum-post-message" v-html="richFormatText(message.content)"></div>
+							<ForumTranslatedMessage
+								v-else
+								:topic-id="result.topic.id"
+								:message-id="message.id"
+								:content="message.content"
+							/>
 						</div>
 					</article>
 				</section>
@@ -307,6 +312,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
 import brandGem from '../../assets/brand/gem.webp';
+import ForumTranslatedMessage from '../../components/forum/ForumTranslatedMessage.vue';
 import ForumPagination from '../../components/forum/ForumPagination.vue';
 import RichTextEditor from '../../components/richTextEditor/RichTextEditor.vue';
 import DZButton from '../../components/utils/DZButton.vue';
