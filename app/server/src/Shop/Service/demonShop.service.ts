@@ -404,9 +404,10 @@ export async function recoverSacrificedDinoz(
 	});
 }
 
-export async function invokeDemon(userId: string, dinozId: number, offerId: number) {
+export async function invokeDemon(userId: string, offerId: number, dinozId?: number) {
 	const result = await withUserGameplayTransaction(userId, async tx => {
-		await assertAccess(tx, userId, dinozId);
+		if (dinozId === undefined) await assertScroll(tx, userId);
+		else await assertAccess(tx, userId, dinozId);
 		const { date } = await currentUtcDay(tx);
 		const offer = await tx.demonShopOffer.findFirst({ where: { id: offerId, userId } });
 		if (!offer) throw new ExpectedError('demonShop.offerExpired', { statusCode: 404 });
