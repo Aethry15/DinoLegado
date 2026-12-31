@@ -271,21 +271,7 @@
 				<input v-model="showFights" type="checkbox" />
 				{{ $t('clanBattle.showFights') }}
 			</label>
-			<p v-if="battle.fights.length === 0" class="hint">{{ $t('clanBattle.noFights') }}</p>
-			<ul v-else class="fights">
-				<li v-for="fight in battle.fights" :key="fight.id">
-					<span :class="fight.attackerSide">{{ fight.attacker }}</span>
-					{{ $t('clanBattle.attacked') }}
-					<span :class="fight.attackerSide === 'left' ? 'right' : 'left'">{{ fight.defender }}</span>
-					<small>
-						({{ $t('clanBattle.fighters', { count: fight.fighters }) }},
-						{{ $t(fight.attackerWon ? 'clanBattle.attackerWon' : 'clanBattle.defenderHeld') }})
-					</small>
-					<button class="link" type="button" @click="watching = fight.archiveId">
-						{{ $t('clanBattle.watch') }}
-					</button>
-				</li>
-			</ul>
+			<ClanBattleFights :key="battleId" :battleId="battleId" :latest="battle.fights" @watch="watching = $event" />
 		</section>
 
 		<ClanBattleFight v-if="watching" :key="watching" :archiveId="watching" @close="watching = null" />
@@ -314,6 +300,7 @@ import {
 } from '@dinorpg/core/models/clan/clanBattle.js';
 import ClanBattleCountdown from '../../components/clan/ClanBattleCountdown.vue';
 import ClanBattleFight from '../../components/clan/ClanBattleFight.vue';
+import ClanBattleFights from '../../components/clan/ClanBattleFights.vue';
 import ClanBattleMoves from '../../components/clan/ClanBattleMoves.vue';
 import ClanBattleUnitCard from '../../components/clan/ClanBattleUnitCard.vue';
 import ClanEggRankBadge from '../../components/dinoz/ClanEggRankBadge.vue';
@@ -358,6 +345,7 @@ export default defineComponent({
 	components: {
 		ClanBattleCountdown,
 		ClanBattleFight,
+		ClanBattleFights,
 		ClanBattleMoves,
 		ClanBattleUnitCard,
 		ClanEggRankBadge,
@@ -1622,8 +1610,7 @@ $right: #f08a24;
 .bar .right {
 	color: inherit;
 }
-.candidates,
-.fights {
+.candidates {
 	margin: 6px 0 0;
 	padding: 0;
 	list-style: none;
@@ -1643,14 +1630,6 @@ $right: #f08a24;
 	}
 	em {
 		color: #a3160f;
-	}
-}
-.fights li {
-	padding: 3px 0;
-	border-top: 1px solid #e8c391;
-	font-size: 0.9em;
-	span {
-		font-weight: bold;
 	}
 }
 .toggle {

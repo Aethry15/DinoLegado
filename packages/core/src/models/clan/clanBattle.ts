@@ -350,6 +350,9 @@ export interface ClanBattleFightView {
 	losses: ClanBattleLoss[];
 }
 
+/** A fight in the list of all the fights of a battle. */
+export type ClanBattleFightSummary = Omit<ClanBattleFightView, 'losses'>;
+
 export interface ClanBattleView {
 	id: number;
 	status: ClanBattleStatus;
@@ -367,6 +370,7 @@ export interface ClanBattleView {
 	/** People with the board on screen right now, the viewer included; only when asking for the board of a battle that is on. */
 	spectators?: number;
 	dinoz: ClanBattleDinozView[];
+	/** The latest fights only, for what the board shows; see `ClanBattleFightSummary` for all of them. */
 	fights: ClanBattleFightView[];
 	/** The viewer's part in the battle; `side` is `null` for a spectator. */
 	viewer: {

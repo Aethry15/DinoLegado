@@ -4,6 +4,7 @@ import { clanIdParamSchema } from '../Schema/clan.schema.js';
 import { clanBattleDinozSchema, clanBattleMoveSchema, clanBattleParamsSchema } from '../Schema/clanBattle.schema.js';
 import {
 	getClanBattle,
+	getClanBattleFights,
 	getClanBattleReplay,
 	getClanBattles,
 	joinClanBattle,
@@ -28,6 +29,11 @@ export async function clanBattleRoutes(app: FastifyInstance) {
 		'/:battleId',
 		{ preHandler: app.authenticate, schema: { tags: ['ClanBattle'], params: clanBattleParamsSchema } },
 		getClanBattle
+	);
+	app.get(
+		'/:battleId/fights',
+		{ preHandler: app.authenticate, schema: { tags: ['ClanBattle'], params: clanBattleParamsSchema } },
+		getClanBattleFights
 	);
 	app.get(
 		'/:battleId/replay',

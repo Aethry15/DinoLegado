@@ -184,7 +184,9 @@
 			"rankLimit": "Dein Clan hat in dieser Schlacht bereits seine {max} Rang-Dinoz eingesetzt"
 		},
 		"spectator": "Du siehst dieser Schlacht als Zuschauer zu.",
-		"fights": "Letzte Kämpfe",
+		"fights": "Kampfverlauf",
+		"searchDinoz": "Dinoz suchen",
+		"noFightFound": "Kein Kampf mit diesem Namen.",
 		"showFights": "Den Kampf zeigen, wenn ich angreife",
 		"noFights": "Noch keine Kämpfe.",
 		"attacked": "griff an:",

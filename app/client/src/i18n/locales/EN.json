@@ -184,7 +184,9 @@
 			"rankLimit": "Your clan has already used its {max} rank Dinoz in this battle"
 		},
 		"spectator": "You are watching this battle as a spectator.",
-		"fights": "Recent fights",
+		"fights": "Fight history",
+		"searchDinoz": "Search for a Dinoz",
+		"noFightFound": "No fight with that name.",
 		"showFights": "Show the fight when I attack",
 		"noFights": "No fights yet.",
 		"attacked": "attacked",

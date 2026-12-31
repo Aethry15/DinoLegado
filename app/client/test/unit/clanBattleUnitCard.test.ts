@@ -3,13 +3,14 @@ import { beforeEach, expect, it, vi } from 'vitest';
 
 import ClanBattlePage from '../../src/pages/Clan/ClanBattlePage.vue';
 
-const { getBattle, getReplay, move } = vi.hoisted(() => ({ getBattle: vi.fn(), getReplay: vi.fn(), move: vi.fn() }));
-vi.mock('../../src/services/clanBattle.service.js', () => ({ ClanBattleService: { getBattle, getReplay, move } }));
+const getBattle = vi.hoisted(() => vi.fn());
+vi.mock('../../src/services/clanBattle.service.js', () => ({ ClanBattleService: { getBattle } }));
 vi.mock('../../src/utils/errorHandler.js', () => ({ errorHandler: { handle: vi.fn() } }));
 vi.mock('../../src/store/userStore.js', () => ({ userStore: () => ({ id: 'ana' }) }));
 vi.mock('../../src/components/dinoz/DinozMini.vue', () => ({ default: { template: '<i class="mini" />' } }));
 vi.mock('../../src/components/dinoz/ClanEggRankBadge.vue', () => ({ default: { template: '<i />' } }));
 vi.mock('../../src/components/clan/ClanBattleFight.vue', () => ({ default: { template: '<i />' } }));
+vi.mock('../../src/components/clan/ClanBattleFights.vue', () => ({ default: { template: '<i />' } }));
 vi.mock('../../src/components/utils/TitleHeader.vue', () => ({ default: { template: '<i />' } }));
 vi.stubGlobal(
 	'ResizeObserver',
@@ -92,7 +93,9 @@ const open = async () => {
 	return { wrapper, point, card: () => wrapper.find('.unitCard') };
 };
 
-beforeEach(() => getBattle.mockReset().mockImplementation(async () => battle()));
+beforeEach(() => {
+	getBattle.mockReset().mockImplementation(async () => battle());
+});
 
 it('writes nothing over the board: the details of a Dinoz are beside it', async () => {
 	const { wrapper, card } = await open();

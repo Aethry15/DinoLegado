@@ -144,7 +144,9 @@
 			"rankLimit": "Tu clan ya usó sus {max} Dinos de rango en esta batalla"
 		},
 		"spectator": "Ves esta batalla como espectador.",
-		"fights": "Combates recientes",
+		"fights": "Historial de combates",
+		"searchDinoz": "Buscar un Dino",
+		"noFightFound": "Ningún combate con ese nombre.",
 		"showFights": "Mostrar el combate cuando ataco",
 		"noFights": "Todavía no ha habido combates.",
 		"attacked": "atacó a",
