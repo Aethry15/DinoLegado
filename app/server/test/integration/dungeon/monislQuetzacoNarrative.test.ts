@@ -15,6 +15,7 @@ import {
 } from '../../../src/Dungeon/Repository/prismaMtDungeonRun.repository.js';
 import { loadMtDungeonProgress } from '../../../src/Dungeon/Service/mtDungeonProgress.service.js';
 import { getMtDungeonArchive } from '../../../src/Dungeon/Service/mtDungeonRuntime.service.js';
+import * as fights from '../../../src/Fight/Service/fight.service.js';
 import { expireMarketOffer } from '../../../src/Market/Service/expireMarketOffers.service.js';
 import { prisma } from '../../../src/prisma.js';
 import * as scenarioState from '../../../src/Scenario/Service/monislScenarioState.service.js';
@@ -327,13 +328,33 @@ it('requires Quetzaco completion from the Elite camp and blocks Hindy on a prema
 	expect((await story(a)).progression).toBe(4);
 	await prisma.dinoz.update({ where: { id: a.dinozId }, data: { placeId: PlaceEnum.CAMP_D_ELITE } });
 	await prepareCompletion(a);
-	const allowed = await api(a.user, 'PUT', '/api/dinoz/move', {
-		dinozId: a.dinozId,
-		placeId: ruins,
-		autoReequip: false
-	});
-	expect(allowed.statusCode, allowed.body).toBe(200);
-	expect(await prisma.dinoz.findUnique({ where: { id: a.dinozId } })).toMatchObject({ placeId: ruins });
+	// An allowed move still leaves the Dino at camp if it loses the random encounter.
+	const encounter = vi.spyOn(fights, 'fightMonstersAtPlace');
+	try {
+		encounter.mockResolvedValueOnce({
+			fighters: [],
+			goldEarned: 0,
+			xpEarned: 0,
+			levelUp: false,
+			totalHpLost: 0,
+			result: true,
+			history: [],
+			hpLost: [],
+			itemsUsed: [],
+			place: ruins
+		});
+		const allowed = await api(a.user, 'PUT', '/api/dinoz/move', {
+			dinozId: a.dinozId,
+			placeId: ruins,
+			autoReequip: false
+		});
+		expect(allowed.statusCode, allowed.body).toBe(200);
+		expect(encounter).toHaveBeenCalledTimes(1);
+		expect(encounter.mock.calls[0][1]).toBe(ruins);
+		expect(await prisma.dinoz.findUnique({ where: { id: a.dinozId } })).toMatchObject({ placeId: ruins });
+	} finally {
+		encounter.mockRestore();
+	}
 });
 
 it('rejects forged, borrowed and suspended choices and rolls back a write failure with no extra rewards', async () => {
