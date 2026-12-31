@@ -92,3 +92,16 @@ it('reuses only unchanged fragments within the same message and language pair', 
 	expect(lookup(key)).toBe('bonjour');
 	expect(lookup(segmentKey(120, 'en', 'fr', 'hola'))).toBeUndefined();
 });
+
+it('delivers the first preview before starting any further batch', async () => {
+	const order: string[] = [];
+	const mock = vi.fn(async (url: string, opts: RequestInit) => {
+		if (url.endsWith('detect')) return Response.json([{ language: 'es' }]);
+		order.push('translate');
+		return Response.json({ translatedText: JSON.parse(String(opts.body)).q });
+	});
+	vi.stubGlobal('fetch', mock);
+	await translateText('Inicio\n' + 'a'.repeat(350) + '\n' + 'b'.repeat(350), 'de', () => order.push('preview'));
+	expect(order.slice(0, 3)).toEqual(['translate', 'preview', 'translate']);
+	expect(order.filter(step => step === 'translate')).toHaveLength(3);
+});

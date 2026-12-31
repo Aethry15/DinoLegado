@@ -77,7 +77,7 @@ export async function translateText(
 	render();
 	const controller = new AbortController();
 	const batchSignal = AbortSignal.any([signal, controller.signal]);
-	async function worker() {
+	async function worker(firstOnly = false) {
 		while (next < missing.length) {
 			const start = next;
 			let size = 0;
@@ -104,10 +104,13 @@ export async function translateText(
 				done.set(q[offset]!, literal);
 			}
 			render();
+			if (firstOnly) return;
 		}
 	}
 	try {
-		await Promise.all(background ? [worker()] : [worker(), worker()]);
+		// Let the reader see the start before sharing CPU with a second batch.
+		if (!cursor) await worker(true);
+		if (next < missing.length) await Promise.all(background ? [worker()] : [worker(), worker()]);
 	} finally {
 		controller.abort();
 	}
