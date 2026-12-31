@@ -7,7 +7,7 @@ import type { ClanEggRank } from './clanEgg.js';
 export const CLAN_BATTLE_WIDTH = 20;
 export const CLAN_BATTLE_HEIGHT = 20;
 export const CLAN_BATTLE_OBSTACLES = 60;
-export const CLAN_BATTLE_DURATION_MS = 24 * 60 * 60 * 1000;
+export const CLAN_BATTLE_DURATION_MS = 6 * 60 * 60 * 1000;
 export const CLAN_BATTLE_SCORE_INTERVAL_MS = 10 * 60 * 1000;
 export const CLAN_BATTLE_MOVE_INTERVAL_MS = 10 * 60 * 1000;
 export const CLAN_BATTLE_ENTRY_MOVES = 3;
@@ -350,6 +350,9 @@ export interface ClanBattleFightView {
 	losses: ClanBattleLoss[];
 }
 
+/** A fight in the list of all the fights of a battle. */
+export type ClanBattleFightSummary = Omit<ClanBattleFightView, 'losses'>;
+
 export interface ClanBattleView {
 	id: number;
 	status: ClanBattleStatus;
@@ -364,9 +367,10 @@ export interface ClanBattleView {
 	endAt: string;
 	nextCountAt: string | null;
 	serverTime: string;
-	/** People with the board on screen right now, the viewer included; only when asking for the board of a battle that is on. */
+	/** People from outside the two clans with the board on screen right now; only when asking for the board of a battle that is on. */
 	spectators?: number;
 	dinoz: ClanBattleDinozView[];
+	/** The latest fights only, for what the board shows; see `ClanBattleFightSummary` for all of them. */
 	fights: ClanBattleFightView[];
 	/** The viewer's part in the battle; `side` is `null` for a spectator. */
 	viewer: {

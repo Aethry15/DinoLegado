@@ -4,6 +4,8 @@ export const REINCARNATION_MIN_LEVEL = 40;
 export const REINCARNATION_MAX_LEVEL = 80;
 export const SPECIAL_REINCARNATION_MAX_LEVEL = 50;
 export const SPECIAL_REINCARNATION_LIMIT = 10;
+/** Uses taken off the account's count each January 1st (UTC), never below zero. */
+export const SPECIAL_REINCARNATION_YEARLY_REFUND = 2;
 
 export const getSpecialReincarnationPrice = (used: number): number => Math.min(Math.floor(used / 2) + 1, 5) * 100_000;
 

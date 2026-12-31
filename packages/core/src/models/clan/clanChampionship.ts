@@ -2,7 +2,7 @@
  * Clan Championship: the calendar, the group phase and the final phases.
  * Pure rules shared by the server (which applies them) and the client (which shows them).
  *
- * Every two months the clans that registered play a group phase of several rounds, one board
+ * Four times a year the clans that registered play a group phase of several rounds, one board
  * battle per round against a rival drawn at random. The best clans then meet in knock-out finals,
  * the first against the last, the second against the one before last, and so on.
  */
@@ -24,8 +24,11 @@ export const CLAN_CHAMPIONSHIP_BYE_POINTS = 2;
 export const CLAN_CHAMPIONSHIP_REGISTRATION_MS = 72 * 60 * 60 * 1000;
 /** Each round lasts as long as its battles. */
 export const CLAN_CHAMPIONSHIP_ROUND_MS = CLAN_BATTLE_DURATION_MS;
-/** Rest between the end of a round's battles and the start of the next round's. */
-export const CLAN_CHAMPIONSHIP_REST_MS = 24 * 60 * 60 * 1000;
+/**
+ * Rest between the end of a round's battles and the start of the next round's. A round starts two days
+ * after the one before, so that every round starts at the same hour.
+ */
+export const CLAN_CHAMPIONSHIP_REST_MS = 48 * 60 * 60 * 1000 - CLAN_CHAMPIONSHIP_ROUND_MS;
 /** How long the championship stays among a clan's tabs after the final. */
 export const CLAN_CHAMPIONSHIP_SHOWN_AFTER_MS = 72 * 60 * 60 * 1000;
 
@@ -42,8 +45,8 @@ export function nextClanChampionshipRoundStart(lastBattleEnd: Date | null, now: 
 const REGISTRATION_DAY = 12;
 const START_DAY = 15;
 const START_HOUR = 20;
-/** One championship every two months: February, April, June, August, October and December. */
-const isChampionshipMonth = (month: number) => month % 2 === 1;
+/** Four championships a year: March, June, September and December. */
+const isChampionshipMonth = (month: number) => month % 3 === 2;
 
 export type ClanChampionshipPhase = 'registration' | 'groups' | 'finals' | 'finished';
 

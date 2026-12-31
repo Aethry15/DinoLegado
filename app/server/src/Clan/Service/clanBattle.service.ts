@@ -12,6 +12,7 @@ import {
 	CLAN_BATTLE_WIDTH,
 	CLAN_CHAMPIONSHIP_MAX_DINOZ_LEVEL,
 	type ClanBattleCandidate,
+	type ClanBattleFightSummary,
 	type ClanBattleLoss,
 	type ClanBattleMoveResponse,
 	clanBattleMoves,
@@ -38,7 +39,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { DinozState } from '../../../../prisma/client.js';
-import type { ClanBattle, Prisma } from '../../../../prisma/index.js';
+import type { ClanBattle, ClanBattleFight, Prisma } from '../../../../prisma/index.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
 import { dischargeDinozScale } from '../../Inventory/Controller/dischargeDinozScale.controller.js';
@@ -189,6 +190,19 @@ function assertOpen(battle: ClanBattle, now: Date) {
 	if (status === 'finished') throw new ExpectedError('clanBattle.finished');
 }
 
+const fightSummary = (fight: Omit<ClanBattleFight, 'battleId' | 'losses'>): ClanBattleFightSummary => ({
+	id: fight.id,
+	archiveId: fight.archiveId,
+	at: fight.createdAt.toISOString(),
+	x: fight.x,
+	y: fight.y,
+	attackerSide: fight.attackerSide,
+	attackerWon: fight.attackerWon,
+	attacker: fight.attacker,
+	defender: fight.defender,
+	fighters: fight.fighters
+});
+
 async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: Date): Promise<ClanBattleView> {
 	const [clans, rows, fights, viewer, egg, maxLevel] = await Promise.all([
 		db.clan.findMany({
@@ -333,16 +347,7 @@ async function buildView(db: Reader, battle: ClanBattle, viewerId: string, now: 
 			};
 		}),
 		fights: fights.map(fight => ({
-			id: fight.id,
-			archiveId: fight.archiveId,
-			at: fight.createdAt.toISOString(),
-			x: fight.x,
-			y: fight.y,
-			attackerSide: fight.attackerSide,
-			attackerWon: fight.attackerWon,
-			attacker: fight.attacker,
-			defender: fight.defender,
-			fighters: fight.fighters,
+			...fightSummary(fight),
 			losses: fight.losses as unknown as ClanBattleLoss[]
 		})),
 		viewer: {
@@ -364,9 +369,20 @@ export async function getClanBattle(req: FastifyRequest, reply: FastifyReply) {
 	if (!battle) throw new ExpectedError('clanBattle.notFound');
 	reply.header('Cache-Control', 'private, no-store');
 	const view = await buildView(prisma, battle, req.user.id, new Date());
-	if (view.status === 'active') view.spectators = watchClanBattle(battleId, req.user.id);
+	if (view.status === 'active') view.spectators = watchClanBattle(battleId, req.user.id, view.viewer.side !== null);
 	else closeClanBattleSpectators(battleId);
 	return reply.send(view);
+}
+
+/** Every fight of a battle, the latest first. The board itself only carries the last ones, as it is asked for all the time. */
+export async function getClanBattleFights(req: FastifyRequest, reply: FastifyReply) {
+	const { battleId } = clanBattleParamsSchema.parse(req.params);
+	const fights = await prisma.clanBattleFight.findMany({
+		where: { battleId },
+		orderBy: { id: 'desc' },
+		omit: { battleId: true, losses: true }
+	});
+	return reply.header('Cache-Control', 'private, no-store').send({ fights: fights.map(fightSummary) });
 }
 
 /**

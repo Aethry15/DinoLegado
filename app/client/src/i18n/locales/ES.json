@@ -33,6 +33,8 @@
 		"sacrificeIn": "Podrás volver a venderlo en {time}",
 		"sacrificeWait": "Recuperaste a este Dino hace menos de 48 horas. Todavía no puedes volver a venderlo.",
 		"cannotSacrifice": "Libera al Dino de grupos, equipo y actividades antes de venderlo.",
+		"preview": "Para invocar un Dino, lleva un Dino activo al Cementerio del Crepúsculo.",
+		"enterWith": "Entrar con {name}",
 		"unknownPrice": "Todavía no hay un precio para este nivel.",
 		"ticketCapacity": "La venta superaría el límite de 12.000 Bonos Demonio.",
 		"tradeChanged": "La oferta de intercambio cambió. Actualiza los datos e inténtalo de nuevo.",
@@ -232,7 +234,7 @@
 		"occupied": "En este momento el Dino se encuentra en combate.",
 		"pageTitle": "DinoLegado [ Campeonato de Clanes ]",
 		"title": "Campeonato de Clanes",
-		"help": "El Campeonato de Clanes se juega cada dos meses. Los ocho mejores de la fase de grupos pasan a las eliminatorias. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Los clanes inscritos pueden recibir solicitudes, aceptar miembros y expulsarlos hasta que empiece el primer combate de las eliminatorias. También puedes salir de tu clan hasta ese momento. Si sales, conservas su premio, salvo que entres en otro clan inscrito.",
+		"help": "El Campeonato de Clanes se juega cuatro veces al año: en marzo, junio, septiembre y diciembre. Los ocho mejores de la fase de grupos pasan a las eliminatorias. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Los clanes inscritos pueden recibir solicitudes, aceptar miembros y expulsarlos hasta que empiece el primer combate de las eliminatorias. También puedes salir de tu clan hasta ese momento. Si sales, conservas su premio, salvo que entres en otro clan inscrito.",
 		"noBattles": "Este clan todavía no ha disputado ninguna batalla.",
 		"status": {
 			"scheduled": "Programada",
@@ -261,7 +263,8 @@
 		"replayPlay": "Reproducir",
 		"replayPause": "Pausa",
 		"refreshBoard": "Actualizar el tablero",
-		"spectators": "Viendo la batalla ahora: {count}",
+		"pickDinoz": "Pulsa un Dino del tablero para ver sus datos.",
+		"spectators": "Espectadores: {count}",
 		"replayBar": "Repetición de la batalla",
 		"replayBarHelp": "Pulsa en la barra para ir a ese momento; al final vuelves al tablero actual.",
 		"replayEmpty": "En esta batalla no llegó a pasar nada.",
@@ -316,7 +319,9 @@
 			"rankLimit": "Tu clan ya usó sus {max} Dinos de rango en esta batalla"
 		},
 		"spectator": "Ves esta batalla como espectador.",
-		"fights": "Combates recientes",
+		"fights": "Historial de combates",
+		"searchDinoz": "Buscar un Dino",
+		"noFightFound": "Ningún combate con ese nombre.",
 		"showFights": "Mostrar el combate cuando ataco",
 		"noFights": "Todavía no ha habido combates.",
 		"attacked": "atacó a",
@@ -793,7 +798,7 @@
 		"forum": "DinoLegado [ Foro ]",
 		"missions": "Misiones",
 		"mine": "DinoLegado [ Mina ]",
-		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"biosha": "DinoLegado [ Biosha Attack ]",
 		"itinerant": "DinoLegado [ Mercader ambulante ]"
 	},
 	"adminPage": {
@@ -1524,6 +1529,7 @@
 			"list2": "Todos sus niveles volverán a ser aleatorios."
 		},
 		"quota": "Especiales disponibles en tu cuenta: {remaining} de {limit}.",
+		"yearly": "Cada 1 de enero recuperas hasta {count}.",
 		"renacerWarning": "¿Quieres usar la reencarnación especial por {price} monedas de oro? Solo se puede usar una vez por Dino.",
 		"finalWarning": "¿De verdad quieres reencarnar a este Dino? \n¡Atención, un Dino solo puede reencarnarse una vez!"
 	},
@@ -14160,7 +14166,7 @@
 		"news": "Qué hay de nuevo"
 	},
 	"biosha": {
-		"title": "Bioshas Atack",
+		"title": "Biosha Attack",
 		"life": "Vida de Biosha",
 		"timeLeft": "Destruirá el servidor en",
 		"defeated": "Biosha ha caído. Aethry y Freenzy están libres.",

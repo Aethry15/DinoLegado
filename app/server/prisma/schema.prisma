@@ -1231,6 +1231,8 @@ model User {
 
 
   keepSeedReincarnationCount Int @default(0)
+  /// Last year whose January 1st already took uses off keepSeedReincarnationCount.
+  specialReincarnationYear   Int @default(dbgenerated("(EXTRACT(year FROM (now() AT TIME ZONE 'UTC'::text)))::integer"))
   classicReincarnationCount  Int @default(0)
 
 

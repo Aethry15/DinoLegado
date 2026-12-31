@@ -92,13 +92,17 @@ const raceName = computed(() => {
 const lifeRatio = computed(() =>
 	props.dino.maxLife ? (props.dino.life ?? props.dino.maxLife) / props.dino.maxLife : 1
 );
+function skillGroup(elements: ElementType[]) {
+	return elements.includes(ElementType.VOID) ? ElementType.VOID : (elements[0] ?? ElementType.VOID);
+}
 const skills = computed(() =>
 	(props.dino.skillIds ?? [])
 		.map(id => skillList[id as Skill])
 		.filter(skill => Boolean(skill))
-		.sort(
-			(first, second) =>
-				Number(first.element.includes(ElementType.VOID)) - Number(second.element.includes(ElementType.VOID))
+		.sort((first, second) =>
+			props.detailKey?.startsWith('recover-')
+				? skillGroup(first.element) - skillGroup(second.element) || first.id - second.id
+				: Number(first.element.includes(ElementType.VOID)) - Number(second.element.includes(ElementType.VOID))
 		)
 );
 </script>

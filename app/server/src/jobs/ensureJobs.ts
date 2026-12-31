@@ -8,6 +8,7 @@ import { MARKET_EXPIRATION_INTERVAL_MS, MARKET_EXPIRATION_JOB_KEY } from '@dinor
 import { BIOSHA_EVENT_JOB_KEY } from '../Biosha/Service/bioshaEvent.service.js';
 import { CLAN_BATTLE_JOB_KEY } from '../Clan/Service/clanBattle.service.js';
 import { CLAN_WAR_JOB_KEY } from '../Clan/Service/clanWar.service.js';
+import { SPECIAL_REINCARNATION_YEAR_JOB_KEY } from '../Dinoz/Service/specialReincarnationYear.service.js';
 import { getNextMarketOfferExpirationDate } from '../Market/Service/expireMarketOffers.service.js';
 import {
 	MONSTER_HUNT_LIFECYCLE_JOB_KEY,
@@ -223,6 +224,21 @@ export async function ensureJobsExist(
 			lockTimeoutS: 300,
 			enabled: true
 		}
+	});
+	// Special reincarnations given back each January 1st
+	await prisma.jobDefinition.upsert({
+		where: { key: SPECIAL_REINCARNATION_YEAR_JOB_KEY },
+		create: {
+			key: SPECIAL_REINCARNATION_YEAR_JOB_KEY,
+			name: 'Give special reincarnations back each January 1st',
+			type: 'INTERVAL',
+			timezone: 'UTC',
+			intervalMs: 60_000,
+			nextRunAt: new Date(),
+			lockTimeoutS: 300,
+			enabled: true
+		},
+		update: {}
 	});
 	// Demon shop cemetery
 	await prisma.jobDefinition.upsert({

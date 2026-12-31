@@ -33,6 +33,8 @@
 		"sacrificeIn": "Wieder verkaufbar in {time}",
 		"sacrificeWait": "Du hast diesen Dinoz vor weniger als 48 Stunden zurückgeholt. Du kannst ihn noch nicht wieder verkaufen.",
 		"cannotSacrifice": "Nimm den Dinoz vor dem Verkauf aus Gruppen und Aktivitäten und lege seine Gegenstände ab.",
+		"preview": "Bring einen aktiven Dino zum Friedhof der Dämmerung, um einen Dino zu beschwören.",
+		"enterWith": "Mit {name} eintreten",
 		"unknownPrice": "Für diese Stufe ist noch kein Preis verfügbar.",
 		"ticketCapacity": "Dieser Verkauf würde das Limit von 12.000 Dämonentickets überschreiten.",
 		"tradeChanged": "Dieses Angebot hat sich geändert. Lade die Daten neu und versuche es erneut.",
@@ -232,7 +234,7 @@
 		"occupied": "Der Dino befindet sich gerade im Kampf.",
 		"pageTitle": "DinoLegado [ Clan-Meisterschaft ]",
 		"title": "Clan-Meisterschaft",
-		"help": "Die Clan-Meisterschaft findet alle zwei Monate statt. Die acht besten Clans der Gruppenphase erreichen die K.-o.-Runden. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Angemeldete Clans können bis zum Beginn des ersten K.-o.-Kampfes Bewerbungen entgegennehmen und Mitglieder aufnehmen oder ausschließen. Bis dahin kannst du auch selbst austreten. Du behältst dann den Preis deines Clans, außer du trittst einem anderen angemeldeten Clan bei.",
+		"help": "Die Clan-Meisterschaft findet viermal im Jahr statt: im März, Juni, September und Dezember. Die acht besten Clans der Gruppenphase erreichen die K.-o.-Runden. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Angemeldete Clans können bis zum Beginn des ersten K.-o.-Kampfes Bewerbungen entgegennehmen und Mitglieder aufnehmen oder ausschließen. Bis dahin kannst du auch selbst austreten. Du behältst dann den Preis deines Clans, außer du trittst einem anderen angemeldeten Clan bei.",
 		"noBattles": "Dieser Clan hat noch keine Schlacht ausgetragen.",
 		"status": {
 			"scheduled": "Geplant",
@@ -301,7 +303,8 @@
 		"replayPlay": "Abspielen",
 		"replayPause": "Pause",
 		"refreshBoard": "Spielbrett aktualisieren",
-		"spectators": "Schauen gerade zu: {count}",
+		"pickDinoz": "Drücke auf einen Dinoz auf dem Spielbrett, um seine Daten zu sehen.",
+		"spectators": "Zuschauer: {count}",
 		"replayBar": "Wiederholung der Schlacht",
 		"replayBarHelp": "Klicke auf den Balken, um zu diesem Moment zu springen; am Ende kehrst du zum aktuellen Spielbrett zurück.",
 		"replayEmpty": "In dieser Schlacht ist nichts passiert.",
@@ -356,7 +359,9 @@
 			"rankLimit": "Dein Clan hat in dieser Schlacht bereits seine {max} Rang-Dinoz eingesetzt"
 		},
 		"spectator": "Du siehst dieser Schlacht als Zuschauer zu.",
-		"fights": "Letzte Kämpfe",
+		"fights": "Kampfverlauf",
+		"searchDinoz": "Dinoz suchen",
+		"noFightFound": "Kein Kampf mit diesem Namen.",
 		"showFights": "Den Kampf zeigen, wenn ich angreife",
 		"noFights": "Noch keine Kämpfe.",
 		"attacked": "griff an:",
@@ -791,7 +796,7 @@
 		"clansList": "DinoLegado [ Klans ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
-		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"biosha": "DinoLegado [ Biosha Attack ]",
 		"missions": "Missionen",
 		"mine": "DinoLegado [ Mine ]",
 		"itinerant": "DinoLegado [ Wanderhändler ]"
@@ -1524,6 +1529,7 @@
 			"list2": "Alle seine Ebenen werden wieder randomisiert werden."
 		},
 		"quota": "Spezielle Reinkarnationen für dein Konto übrig: {remaining} von {limit}.",
+		"yearly": "Jeden 1. Januar erhältst du bis zu {count} zurück.",
 		"renacerWarning": "Spezielle Reinkarnation für {price} Gold nutzen? Nur einmal pro Dinoz möglich.",
 		"finalWarning": "Bist du sicher, dass du diesen Dinoz reinkarnieren willst? Warnung: Ein Dinoz kann nur einmal reinkarniert werden!"
 	},
@@ -14160,7 +14166,7 @@
 		"news": "Was ist neu"
 	},
 	"biosha": {
-		"title": "Bioshas Atack",
+		"title": "Biosha Attack",
 		"life": "Bioshas Leben",
 		"timeLeft": "Er zerstört den Server in",
 		"defeated": "Biosha ist gefallen. Aethry und Freenzy sind frei.",

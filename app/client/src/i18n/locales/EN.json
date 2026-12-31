@@ -33,6 +33,8 @@
 		"sacrificeIn": "You can sell it again in {time}",
 		"sacrificeWait": "You recovered this Dino less than 48 hours ago. You cannot sell it again yet.",
 		"cannotSacrifice": "Remove the Dino from groups and activities and unequip its items before selling it.",
+		"preview": "To summon a Dino, bring an active Dino to the Twilight Cemetery.",
+		"enterWith": "Enter with {name}",
 		"unknownPrice": "There is no price for this level yet.",
 		"ticketCapacity": "This sale would exceed the 12,000 Demon Token limit.",
 		"tradeChanged": "This trade has changed. Refresh and try again.",
@@ -232,7 +234,7 @@
 		"occupied": "The Dino is currently in combat.",
 		"pageTitle": "DinoLegado [ Clan Championship ]",
 		"title": "Clan Championship",
-		"help": "The Clan Championship takes place every two months. The top eight clans in the group stage advance to the knockout rounds. Click a score to see its board. Only Dinoz of level 25 or lower may fight. Registered clans can receive applications, accept members and expel them until the first knockout battle starts. You can also leave your clan until then. If you leave, you keep that clan's prize unless you join another registered clan.",
+		"help": "The Clan Championship takes place four times a year: in March, June, September and December. The top eight clans in the group stage advance to the knockout rounds. Click a score to see its board. Only Dinoz of level 25 or lower may fight. Registered clans can receive applications, accept members and expel them until the first knockout battle starts. You can also leave your clan until then. If you leave, you keep that clan's prize unless you join another registered clan.",
 		"noBattles": "This clan has not fought any battle yet.",
 		"status": {
 			"scheduled": "Scheduled",
@@ -301,7 +303,8 @@
 		"replayPlay": "Play",
 		"replayPause": "Pause",
 		"refreshBoard": "Refresh the board",
-		"spectators": "Watching the battle now: {count}",
+		"pickDinoz": "Press a Dinoz on the board to see its details.",
+		"spectators": "Spectators: {count}",
 		"replayBar": "Battle replay",
 		"replayBarHelp": "Click the bar to jump to that moment; its end brings you back to the current board.",
 		"replayEmpty": "Nothing happened in this battle.",
@@ -356,7 +359,9 @@
 			"rankLimit": "Your clan has already used its {max} rank Dinoz in this battle"
 		},
 		"spectator": "You are watching this battle as a spectator.",
-		"fights": "Recent fights",
+		"fights": "Fight history",
+		"searchDinoz": "Search for a Dinoz",
+		"noFightFound": "No fight with that name.",
 		"showFights": "Show the fight when I attack",
 		"noFights": "No fights yet.",
 		"attacked": "attacked",
@@ -793,7 +798,7 @@
 		"forum": "DinoLegado [ Forum ]",
 		"missions": "DinoLegado [ Missions ]",
 		"mine": "DinoLegado [ Mine ]",
-		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"biosha": "DinoLegado [ Biosha Attack ]",
 		"itinerant": "DinoLegado [ Travelling Merchant ]"
 	},
 	"adminPage": {
@@ -1524,6 +1529,7 @@
 			"list2": "All its levels will be randomized again."
 		},
 		"quota": "Special reincarnations remaining on your account: {remaining} of {limit}.",
+		"yearly": "Every January 1st you get up to {count} back.",
 		"renacerWarning": "Use special reincarnation for {price} gold? Each Dinoz can use it only once.",
 		"finalWarning": "Are you sure you want to reincarnate this Dinoz? Warning: a Dinoz can only be reincarnated once!"
 	},
@@ -14159,7 +14165,7 @@
 		"news": "What’s new"
 	},
 	"biosha": {
-		"title": "Bioshas Atack",
+		"title": "Biosha Attack",
 		"life": "Biosha's life",
 		"timeLeft": "He will destroy the server in",
 		"defeated": "Biosha has fallen. Aethry and Freenzy are free.",

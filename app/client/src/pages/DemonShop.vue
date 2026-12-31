@@ -17,8 +17,11 @@
 					{{ $t('demonShop.sacrificedTab') }}
 				</DZButton>
 			</nav>
-			<p v-else-if="cemeteryDino" class="return-offers">
-				<RouterLink class="button button--small" :to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }">
+			<p v-else class="return-offers">
+				<RouterLink
+					class="button button--small"
+					:to="cemeteryDino ? { name: 'DemonShop', params: { id: cemeteryDino.id } } : { name: 'DemonShopPreview' }"
+				>
 					<span class="content">{{ $t('demonShop.offersTab') }}</span>
 				</RouterLink>
 			</p>
@@ -76,7 +79,12 @@
 						</DZButton>
 					</template>
 				</DemonShopDinoCard>
-				<p v-else>{{ $t('demonShop.unknownPrice') }}</p>
+				<p v-else-if="directShop && cemeteryDino" class="return-offers">
+					<RouterLink class="button button--small" :to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }">
+						<span class="content">{{ $t('demonShop.enterWith', { name: cemeteryDino.name }) }}</span>
+					</RouterLink>
+				</p>
+				<p v-else-if="!directShop">{{ $t('demonShop.unknownPrice') }}</p>
 				<h2 class="offers-title">{{ $t('demonShop.offersTab') }}</h2>
 				<ul class="offers">
 					<li v-for="offer in inventory.offers" :key="offer.id">
@@ -157,6 +165,7 @@ const busy = ref(false);
 const error = ref('');
 const tradeStatus = ref('');
 const showSacrificed = ref(false);
+const directShop = computed(() => route.name === 'DemonShopPreview');
 const recoveryOnly = computed(() => route.name === 'DemonShopSacrificed');
 const cemeteryDino = computed(() =>
 	store.getDinozList.find(dino => dino.placeId === PlaceEnum.CIMETIERE && dino.life > 0 && dino.state === null)
@@ -217,14 +226,15 @@ function showError(cause: unknown) {
 async function load(id?: number) {
 	const path = route.path;
 	try {
-		const current = id
-			? await ShopService.getDemonShop(id)
-			: {
-					...(await ShopService.getSacrificedDinoz()),
-					day: '',
-					offers: [],
-					sacrifice: null
-				};
+		const current =
+			id || directShop.value
+				? await ShopService.getDemonShop(id)
+				: {
+						...(await ShopService.getSacrificedDinoz()),
+						day: '',
+						offers: [],
+						sacrifice: null
+					};
 		if (route.path === path) inventory.value = current;
 	} catch (cause) {
 		if (route.path === path) showError(cause);
@@ -260,8 +270,9 @@ async function trade(dino: DemonShopTrade, recovering: boolean) {
 }
 
 async function buy(offer: DemonShopOffer) {
-	if (busy.value) return;
-	const id = Number(route.params.id);
+	if (busy.value || recoveryOnly.value || showSacrificed.value || (!directShop.value && !route.params.id)) return;
+	const path = route.path;
+	const id = directShop.value ? undefined : Number(route.params.id);
 	busy.value = true;
 	error.value = '';
 	invokedId.value = null;
@@ -272,9 +283,9 @@ async function buy(offer: DemonShopOffer) {
 			acceptLabel: t('popup.accept'),
 			rejectLabel: t('popup.reject')
 		});
-		if (!accepted || Number(route.params.id) !== id) return;
-		const result = await ShopService.invokeDemon(id, offer.id);
-		if (Number(route.params.id) !== id) return;
+		if (!accepted || route.path !== path) return;
+		const result = await ShopService.invokeDemon(offer.id, id);
+		if (route.path !== path) return;
 		invokedId.value = result.dinozId;
 		if (inventory.value) {
 			offer.invoked = true;
@@ -282,7 +293,7 @@ async function buy(offer: DemonShopOffer) {
 		}
 		await Promise.allSettled([load(id), store.refreshDinozMenu(undefined, { force: true })]);
 	} catch (cause) {
-		if (cause === false || Number(route.params.id) !== id) return;
+		if (cause === false || route.path !== path) return;
 		showError(cause);
 		await load(id);
 	} finally {

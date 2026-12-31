@@ -24,10 +24,15 @@ import { sellIngredient } from '../Service/sellIngredients.service.js';
 export async function shopRoutes(app: FastifyInstance) {
 	const dinozId = z.coerce.number().int().positive().max(2_147_483_647);
 	const demonShopParams = z.object({ dinozId });
-	const demonPurchaseParams = demonShopParams.extend({ offerId: dinozId });
+	const directPurchaseParams = z.object({ offerId: dinozId });
+	const demonPurchaseParams = directPurchaseParams.extend({ dinozId });
 	const demonTradeBody = z.object({
 		version: z.number().int().nonnegative().max(2_147_483_647),
 		price: z.number().int().positive().max(8000)
+	});
+	app.get('/demon/offers', { preHandler: app.authenticate, schema: { tags: ['Shop'] } }, async (req, reply) => {
+		reply.header('Cache-Control', 'private, no-store');
+		return getDemonShop(req.user.id);
 	});
 	app.get('/demon/sacrificed', { preHandler: app.authenticate, schema: { tags: ['Shop'] } }, async (req, reply) => {
 		reply.header('Cache-Control', 'private, no-store');
@@ -41,10 +46,15 @@ export async function shopRoutes(app: FastifyInstance) {
 			return getDemonShop(req.user.id, req.params.dinozId);
 		}
 	);
+	app.post<{ Params: z.infer<typeof directPurchaseParams> }>(
+		'/demon/offers/buy/:offerId',
+		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: directPurchaseParams } },
+		async req => invokeDemon(req.user.id, req.params.offerId)
+	);
 	app.post<{ Params: z.infer<typeof demonPurchaseParams> }>(
 		'/demon/:dinozId/buy/:offerId',
 		{ preHandler: app.authenticate, schema: { tags: ['Shop'], params: demonPurchaseParams } },
-		async req => invokeDemon(req.user.id, req.params.dinozId, req.params.offerId)
+		async req => invokeDemon(req.user.id, req.params.offerId, req.params.dinozId)
 	);
 	app.post<{ Params: z.infer<typeof demonShopParams>; Body: z.infer<typeof demonTradeBody> }>(
 		'/demon/:dinozId/sacrifice',

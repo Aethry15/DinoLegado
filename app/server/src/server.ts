@@ -46,6 +46,10 @@ import { devourerRoutes } from './Devourer/Routes/devourer.routes.js';
 import { loadDialogs } from './Dialog/Controller/dialog.registry.js';
 import { dialogRoutes } from './Dialog/Routes/dialog.routes.js';
 import { dinozRoutes } from './Dinoz/Routes/dinoz.routes.js';
+import {
+	SPECIAL_REINCARNATION_YEAR_JOB_KEY,
+	specialReincarnationYearJob
+} from './Dinoz/Service/specialReincarnationYear.service.js';
 import { dojoRoutes } from './Dojo/Routes/dojo.routes.js';
 import { mtDungeonRoutes } from './Dungeon/Routes/mtDungeon.routes.js';
 import { fightRoutes } from './Fight/Routes/fight.routes.js';
@@ -535,6 +539,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 				[MARKET_EXPIRATION_JOB_KEY]: () => expireDueMarketOffersJob(server.log),
 				[GAME_LOG_MAINTENANCE_JOB_KEY]: () => gameLogMaintenanceJob(server.log),
 				[DEMON_CEMETERY_JOB_KEY]: () => demonCemeteryJob(server.log),
+				[SPECIAL_REINCARNATION_YEAR_JOB_KEY]: () => specialReincarnationYearJob(server.log),
 				[BANK_EXCHANGE_RATE_JOB_KEY]: () => refreshBankExchangeRateJob(),
 				'reset-dojo-challenge': () => resetDojoChallenge(),
 				[BIOSHA_EVENT_JOB_KEY]: async () => {
