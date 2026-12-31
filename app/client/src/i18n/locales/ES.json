@@ -82,7 +82,7 @@
 		"protected": "Protegido durante {time}",
 		"inRuins": "En ruinas",
 		"morale": "Moral: {morale} / {max}",
-		"moraleHelp": "Cada asalto rechazado sin daños en la muralla la sube 25. Al llegar a 100, los defensores harán una acción heroica.",
+		"moraleHelp": "Cada asalto rechazado sin daños en la muralla la sube {gain}. Al llegar a 100, los defensores harán una acción heroica.",
 		"moraleFull": "¡Los defensores harán una acción heroica en el próximo asalto!",
 		"heroic": {
 			"farewell": "Los atacantes se fueron por un agujero negro y no pueden atacar en 7 horas.",
@@ -130,6 +130,55 @@
 				"2": "Jaula de Flamacha",
 				"3": "Jaula de Korgón",
 				"effect": "Un monstruo ayuda a los defensores."
+			}
+		},
+		"spells": {
+			"title": "Hechizos del castillo",
+			"note": "Los paga con su oro quien los lanza. Los de un solo uso se gastan en un asalto que reciba tu castillo y se pueden lanzar una vez al día; los demás duran hasta el final de la guerra, aunque el castillo caiga.",
+			"cast": "Lanzar",
+			"active": "Activo",
+			"ready": "Preparado: {count}",
+			"today": "Ya lanzado hoy",
+			"confirm": "¿Lanzar {spell}? Pagarás {gold} de oro de tu bolsillo.",
+			"mercenaries": {
+				"name": "Tropas Celestes",
+				"effect": "En el próximo asalto salen a defender 2 guardianes más."
+			},
+			"drought": {
+				"name": "Sequía Milenaria",
+				"effect": "En el próximo combate, el Agua de todos los luchadores queda a cero."
+			},
+			"overload": {
+				"name": "Sobrecarga",
+				"effect": "En el próximo combate, el Rayo de todos los luchadores queda a cero."
+			},
+			"terror": {
+				"name": "Miedo Azul",
+				"effect": "Un atacante huye al empezar el próximo combate, si no está solo."
+			},
+			"mirror": {
+				"name": "Escudo Espejo",
+				"effect": "El próximo atacante que use Hipnotizar se pasa a tu bando."
+			},
+			"abomination": {
+				"name": "Invocación Horrible",
+				"effect": "¡Prepara una buena sorpresa para los próximos atacantes! Tus defensores le dejan el sitio."
+			},
+			"reinforcements": {
+				"name": "Defensa Reforzada",
+				"effect": "Sale a defender 1 guardián más en cada asalto."
+			},
+			"victoryWind": {
+				"name": "Viento de victoria",
+				"effect": "Cada defensa sube el doble la Moral."
+			},
+			"red": {
+				"name": "Coloración Roja",
+				"effect": "Tiñe tu castillo de rojo. No sirve para nada, pero queda bien."
+			},
+			"black": {
+				"name": "Coloración Negra",
+				"effect": "Tiñe tu castillo de negro. No sirve para nada, pero queda bien."
 			}
 		},
 		"guards": "Defensores ({count})",
@@ -1618,6 +1667,10 @@
 			"recipeDone": "La receta de hoy ya está hecha.",
 			"workUnderWay": "Ya hay una mejora en construcción.",
 			"workComplete": "Esa mejora ya está completa.",
+			"spell": {
+				"active": "Ese hechizo ya está activo.",
+				"today": "Ese hechizo ya se lanzó hoy."
+			},
 			"notEnoughIngredients": "Al tesoro del clan le faltan ingredientes.",
 			"noRight": "No tienes permiso para dirigir la guerra de tu clan.",
 			"lateJoin": "Te uniste al clan con la guerra empezada: podrás luchar en la próxima.",

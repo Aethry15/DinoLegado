@@ -1,3 +1,4 @@
+import type { ClanSpell } from '../clan/clanSpells.js';
 /**
  * This file contains code derived from or adapted from:
  * Eternaltwin DinoRPG
@@ -196,6 +197,8 @@ export interface FightProcessResult {
 	/** Lethal damage to Grotox in his palace. The encounter ends before he dies. */
 	grotoxDefeated?: true;
 	monislOutpostExpelled?: true;
+	/** Clan war: spells of the castle this fight used up. */
+	spentSpells?: ClanSpell[];
 	/** Life Biosha had left: his life goes on from one fight to the next. */
 	bioshaHpLeft?: number;
 	// Seed used for the fight

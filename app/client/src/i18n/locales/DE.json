@@ -82,7 +82,7 @@
 		"protected": "Geschützt für {time}",
 		"inRuins": "In Trümmern",
 		"morale": "Moral: {morale} / {max}",
-		"moraleHelp": "Jeder abgewehrte Angriff ohne Schaden an der Mauer erhöht sie um 25. Bei 100 vollbringen die Verteidiger eine Heldentat.",
+		"moraleHelp": "Jeder abgewehrte Angriff ohne Schaden an der Mauer erhöht sie um {gain}. Bei 100 vollbringen die Verteidiger eine Heldentat.",
 		"moraleFull": "Die Verteidiger vollbringen beim nächsten Angriff eine Heldentat!",
 		"heroic": {
 			"farewell": "Die Angreifer verschwanden in einem Schwarzen Loch und können 7 Stunden lang nicht angreifen.",
@@ -130,6 +130,55 @@
 				"2": "Flammenkäfig",
 				"3": "Korgonenkäfig",
 				"effect": "Ein Monster hilft den Verteidigern."
+			}
+		},
+		"spells": {
+			"title": "Zauber der Burg",
+			"note": "Wer sie wirkt, zahlt mit eigenem Gold. Einmalige Zauber verbrauchen sich bei einem Angriff auf deine Burg und lassen sich einmal am Tag wirken; die anderen halten bis zum Ende des Krieges, auch wenn die Burg fällt.",
+			"cast": "Wirken",
+			"active": "Aktiv",
+			"ready": "Bereit: {count}",
+			"today": "Heute schon gewirkt",
+			"confirm": "{spell} wirken? Du zahlst {gold} Gold aus eigener Tasche.",
+			"mercenaries": {
+				"name": "Himmlische Truppen",
+				"effect": "Beim nächsten Angriff verteidigen 2 Wächter mehr."
+			},
+			"drought": {
+				"name": "Tausendjährige Dürre",
+				"effect": "Im nächsten Kampf fällt das Wasser aller Kämpfer auf null."
+			},
+			"overload": {
+				"name": "Überspannung",
+				"effect": "Im nächsten Kampf fällt der Blitz aller Kämpfer auf null."
+			},
+			"terror": {
+				"name": "Blanke Angst",
+				"effect": "Ein Angreifer flieht zu Beginn des nächsten Kampfes, wenn er nicht allein ist."
+			},
+			"mirror": {
+				"name": "Spiegelschild",
+				"effect": "Der nächste Angreifer, der Hypnose einsetzt, wechselt auf deine Seite."
+			},
+			"abomination": {
+				"name": "Grausige Beschwörung",
+				"effect": "Bereitet den nächsten Angreifern einen besonderen Empfang! Deine Verteidiger machen ihr Platz."
+			},
+			"reinforcements": {
+				"name": "Verstärkte Verteidigung",
+				"effect": "Bei jedem Angriff verteidigt 1 Wächter mehr."
+			},
+			"victoryWind": {
+				"name": "Wind des Sieges",
+				"effect": "Jede Verteidigung erhöht die Moral doppelt so stark."
+			},
+			"red": {
+				"name": "Roter Anstrich",
+				"effect": "Färbt deine Burg rot. Das bringt nichts, sieht aber gut aus."
+			},
+			"black": {
+				"name": "Schwarzer Anstrich",
+				"effect": "Färbt deine Burg dunkel. Das bringt nichts, sieht aber gut aus."
 			}
 		},
 		"guards": "Verteidiger ({count})",
@@ -1618,6 +1667,10 @@
 			"recipeDone": "Das heutige Rezept ist schon erledigt.",
 			"workUnderWay": "Es wird bereits ein Ausbau errichtet.",
 			"workComplete": "Dieser Ausbau ist bereits vollständig.",
+			"spell": {
+				"active": "Dieser Zauber ist bereits aktiv.",
+				"today": "Dieser Zauber wurde heute schon gewirkt."
+			},
 			"notEnoughIngredients": "Dem Clanschatz fehlen Zutaten.",
 			"noRight": "Du darfst den Krieg deines Clans nicht führen.",
 			"lateJoin": "Du bist dem Clan erst nach Kriegsbeginn beigetreten: Beim nächsten Mal kannst du kämpfen.",

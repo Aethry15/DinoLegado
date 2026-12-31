@@ -70,6 +70,7 @@ import {
 } from '@dinorpg/core/utils/fightConstants.js';
 
 import { SeededRandom } from '../prng.js';
+import { spendCastleSpell } from './castleSpells.js';
 import { DetailedFight } from './generateFight.js';
 import {
 	applyResilienceToDamage,
@@ -2575,7 +2576,12 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 				opponent.items.some(item => item.itemId === Item.CUZCUSSIAN_MASK)
 			);
 
-			if (opponent.hypnotized) {
+			if (fighter.attacker && !opponentWithMask && spendCastleSpell(fightData, 'mirror', opponent)) {
+				// Castle spell: the attacker that hypnotizes goes over to its target's side, until the end of the fight
+				fightData.steps.push({ ...activate_step, fid: opponent.id, targets: [{ tid: fighter.id }] });
+				fighter.attacker = !fighter.attacker;
+				fighter.hypnotized = fighter.hypnotized ? undefined : FIGHT_INFINITE;
+			} else if (opponent.hypnotized) {
 				// Cancel hypnose if target is already hypnotized
 				// Add step for fx
 				(activate_step as SkillActivateStep).targets.push({ tid: opponent.id });

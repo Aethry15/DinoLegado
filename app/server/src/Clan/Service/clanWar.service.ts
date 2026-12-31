@@ -11,8 +11,19 @@ import {
 	CLAN_MORALE_MAX,
 	type ClanHeroicAction,
 	clanMoraleAfter,
+	clanMoraleGain,
 	pickClanHeroicAction
 } from '@dinorpg/core/models/clan/clanHeroics.js';
+import {
+	castClanSpellOn,
+	CLAN_SPELLS,
+	clanCastleColor,
+	clanSpellBlock,
+	clanSpellDefenders,
+	clanSpellGold,
+	clanSpellsLeft,
+	isLastingClanSpell
+} from '@dinorpg/core/models/clan/clanSpells.js';
 import {
 	BARE_CLAN_CASTLE,
 	CLAN_CASTLE_LIFE,
@@ -78,12 +89,14 @@ import { removeItemFromDinoz } from '../../Inventory/Controller/removeItemFromDi
 import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
+import { removeMoney } from '../../User/Controller/money.controller.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
 import { CLAN_WAR_RULES } from '../../utils/fight/fight.mapper.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import { clanIdParamSchema } from '../Schema/clan.schema.js';
 import {
 	clanCastleWorkSchema,
+	clanSpellSchema,
 	clanWarAttackSchema,
 	clanWarDinozSchema,
 	clanWarGuardOrderSchema,
@@ -152,6 +165,9 @@ const saveCastle = (tx: Tx, castle: ClanWarCastle) =>
 			work: castle.work,
 			workReadyAt: castle.workReadyAt,
 			morale: castle.morale,
+			spells: castle.spells,
+			spellDay: castle.spellDay,
+			daySpells: castle.daySpells,
 			castleMana: castle.castleMana,
 			savedMana: castle.savedMana,
 			settledAt: castle.settledAt,
@@ -349,6 +365,28 @@ export async function startClanCastleWork(req: FastifyRequest, reply: FastifyRep
 		await pay(tx, clanId, next.cost);
 		await saveCastle(tx, { ...castle, work, workReadyAt: new Date(now.getTime() + next.ms) });
 		return buildView(tx, season.row, clanId, req.user.id, now);
+	}, TRANSACTION);
+	return reply.send(view);
+}
+
+/** A spell for the castle. Whoever casts it pays for it: a clan's treasure holds no gold. */
+export async function castClanSpell(req: FastifyRequest, reply: FastifyReply) {
+	const userId = req.user.id;
+	const clanId = await requireManager(userId);
+	const { spell } = clanSpellSchema.parse(req.body);
+	const now = new Date();
+	const view = await prisma.$transaction(async tx => {
+		const season = await lockSeason(tx, now);
+		if (season.phase === 'scheduled' || season.phase === 'finished') throw new ExpectedError('clanWar.closed');
+		await lockUserGameplayTransaction(tx, userId);
+		const castle = await requireCastle(tx, season, clanId);
+		if (castle.rebuildAt) throw new ExpectedError('clanWar.inRuins');
+		const day = clanWarDay(now);
+		const blocked = clanSpellBlock(castle, spell, day);
+		if (blocked) throw new ExpectedError(`clanWar.spell.${blocked}`);
+		await removeMoney(userId, clanSpellGold(spell), tx);
+		await saveCastle(tx, { ...castle, ...castClanSpellOn(castle, spell, day) });
+		return buildView(tx, season.row, clanId, userId, now);
 	}, TRANSACTION);
 	return reply.send(view);
 }
@@ -585,16 +623,25 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 
 		const guards = await castleGuards(tx, rival, season.row);
 		const ready = guards.filter(({ dinoz }) => isAvailable(dinoz) && !unfit(dinoz.id, otherClanWarSide(side)));
-		const chosen = pickClanWarDefenders(ready, group.length).map(guard => guard.dinozId);
+		const spells = CLAN_SPELLS.filter(spell => rival.spells.includes(spell));
+		// The Venerable needs nobody: the mercenaries are not wasted on its assault.
+		const summoned = spells.includes('abomination');
+		const added = clanSpellDefenders(rival.spells);
+		const usual = pickClanWarDefenders(ready, group.length, added.lasting);
+		const chosen = (
+			summoned ? usual : pickClanWarDefenders(ready, group.length, added.lasting + added.mercenaries)
+		).map(guard => guard.dinozId);
 		const garrison = await tx.dinoz.findMany({ where: { id: { in: chosen } }, include: FIGHTER });
 		const defenders = chosen.flatMap(id => garrison.filter(dinoz => dinoz.id === id));
 		const [armor, swamp, builder, cage] = (['armor', 'swamp', 'builder', 'cage'] as const).map(work =>
 			clanCastleWorkLevel(rival.works, work)
 		);
 
-		// Nobody left to defend, nobody to be a hero: the morale waits.
+		// Nobody to be a hero, because there are no defenders or the Venerable takes their place: the morale waits.
 		const heroic =
-			rival.morale >= CLAN_MORALE_MAX && (defenders.length > 0 || cage > 0) ? pickClanHeroicAction(Math.random) : null;
+			rival.morale >= CLAN_MORALE_MAX && !summoned && (defenders.length > 0 || cage > 0)
+				? pickClanHeroicAction(Math.random)
+				: null;
 		const mended = heroic === 'repairs' ? Math.min(CLAN_HEROIC_REPAIRS, rival.maxLife - rival.life) : 0;
 
 		const fight = calculateFightBetweenPlayers(
@@ -608,12 +655,14 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 			undefined,
 			{
 				heroic,
+				spells,
 				monsters: CAGE_MONSTERS.slice(0, cage)
 					.slice(-1)
 					.map(monster => monsterList[monster])
 			}
 		);
 		const won = fight.outcome === FightOutcome.AttackerWin;
+		const spent = [...(fight.spentSpells ?? []), ...(chosen.length > usual.length ? (['mercenaries'] as const) : [])];
 		const survived = (id: number) => {
 			const fighter = [...fight.attackers, ...fight.defenders].find(result => result.dinozId === id);
 			const dinoz = [...group, ...defenders].find(candidate => candidate.id === id);
@@ -648,7 +697,8 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 				armor,
 				ground: swamp,
 				repair: heroic === 'repairs' ? 3 : builder,
-				cage: cage > 0
+				cage: cage > 0,
+				color: clanCastleColor(rival.spells)
 			},
 			...fight.steps.slice(opening),
 			...wall
@@ -711,7 +761,8 @@ export async function attackClanCastle(req: FastifyRequest, reply: FastifyReply)
 		await saveCastle(tx, {
 			...rival,
 			life,
-			morale: clanMoraleAfter(rival.morale, { damage, heroic: heroic !== null }),
+			morale: clanMoraleAfter(rival.morale, { damage, heroic: heroic !== null }, clanMoraleGain(rival.spells)),
+			spells: clanSpellsLeft(rival.spells, spent),
 			castleMana: rival.castleMana - loot.lost,
 			...(fell
 				? { ...BARE_CLAN_CASTLE, rebuildAt: new Date(now.getTime() + CLAN_CASTLE_REBUILD_MS), protectedUntil: null }
@@ -927,6 +978,7 @@ async function buildView(
 		castle: castle && {
 			life: castle.life,
 			maxLife: castle.maxLife,
+			color: clanCastleColor(castle.spells),
 			// What is left of the total, so that both amounts add up to the ranking's.
 			castleMana: Math.floor(clanWarTotalMana(castle)) - Math.floor(castle.savedMana),
 			savedMana: Math.floor(castle.savedMana),
@@ -1069,12 +1121,22 @@ async function memberView(
 		castleCost: clanCastleCost(active),
 		recipe: { cost: clanWarRecipe(day, active), mana: CLAN_WAR_RECIPE_MANA, done: castle?.recipeDay === day },
 		morale: castle?.morale ?? 0,
+		moraleGain: clanMoraleGain(castle?.spells ?? []),
 		works: castle
 			? CLAN_CASTLE_WORKS.map(work => ({
 					work,
 					level: clanCastleWorkLevel(castle.works, work),
 					next: nextClanCastleWork(castle.works, work),
 					readyAt: castle.work === work ? (castle.workReadyAt?.toISOString() ?? null) : null
+				}))
+			: [],
+		spells: castle
+			? CLAN_SPELLS.map(spell => ({
+					spell,
+					gold: clanSpellGold(spell),
+					lasting: isLastingClanSpell(spell),
+					held: castle.spells.filter(held => held === spell).length,
+					blocked: clanSpellBlock(castle, spell, day)
 				}))
 			: [],
 		treasure: Object.fromEntries(treasure.map(row => [row.ingredientId, row.quantity])),

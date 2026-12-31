@@ -4284,6 +4284,10 @@ model ClanWarCastle {
   workReadyAt    DateTime? @db.Timestamptz(3)
   // Rises with each assault driven back: at 100 the next one meets a heroic action.
   morale         Int       @default(0)
+  // Spells in force or waiting, one entry for each cast, and what was cast on the last day.
+  spells         String[]  @default([])
+  spellDay       Int?
+  daySpells      String[]  @default([])
   finalRank      Int?
   createdAt      DateTime  @default(now()) @db.Timestamptz(3)
 

@@ -82,7 +82,7 @@
 		"protected": "Protégé pendant {time}",
 		"inRuins": "En ruines",
 		"morale": "Moral : {morale} / {max}",
-		"moraleHelp": "Chaque assaut repoussé sans dégâts à la muraille l'augmente de 25. À 100, les défenseurs accompliront une action héroïque.",
+		"moraleHelp": "Chaque assaut repoussé sans dégâts à la muraille l'augmente de {gain}. À 100, les défenseurs accompliront une action héroïque.",
 		"moraleFull": "Les défenseurs accompliront une action héroïque au prochain assaut !",
 		"heroic": {
 			"farewell": "Les attaquants sont partis dans un trou noir et ne peuvent plus attaquer pendant 7 heures.",
@@ -130,6 +130,55 @@
 				"2": "Cage à Flammèche",
 				"3": "Cage à Korgon",
 				"effect": "Un monstre aide les défenseurs."
+			}
+		},
+		"spells": {
+			"title": "Sorts du château",
+			"note": "Celui qui les lance les paie avec son or. Ceux à usage unique se consomment lors d'un assaut contre ton château et se lancent une fois par jour ; les autres durent jusqu'à la fin de la guerre, même si le château tombe.",
+			"cast": "Lancer",
+			"active": "Actif",
+			"ready": "Prêt : {count}",
+			"today": "Déjà lancé aujourd'hui",
+			"confirm": "Lancer {spell} ? Tu paieras {gold} pièces d'or de ta poche.",
+			"mercenaries": {
+				"name": "Troupes Célestes",
+				"effect": "Au prochain assaut, 2 gardiens de plus sortent défendre."
+			},
+			"drought": {
+				"name": "Sécheresse Millénaire",
+				"effect": "Au prochain combat, l'Eau de tous les combattants est mise à zéro."
+			},
+			"overload": {
+				"name": "Surtension",
+				"effect": "Au prochain combat, la Foudre de tous les combattants est mise à zéro."
+			},
+			"terror": {
+				"name": "Peur Bleue",
+				"effect": "Un attaquant s'enfuit au début du prochain combat, s'il n'est pas seul."
+			},
+			"mirror": {
+				"name": "Bouclier Miroir",
+				"effect": "Le prochain attaquant qui lance Hypnose rejoint ton camp."
+			},
+			"abomination": {
+				"name": "Invocation Horrible",
+				"effect": "Prépare une bonne surprise pour les prochains attaquants ! Tes défenseurs lui laissent la place."
+			},
+			"reinforcements": {
+				"name": "Défense Renforcée",
+				"effect": "1 gardien de plus sort défendre à chaque assaut."
+			},
+			"victoryWind": {
+				"name": "Vent de victoire",
+				"effect": "Chaque défense augmente deux fois plus le Moral."
+			},
+			"red": {
+				"name": "Coloration Rouge",
+				"effect": "Donne à ton château une teinte rouge. Ça ne sert pas à grand-chose, mais c'est joli."
+			},
+			"black": {
+				"name": "Coloration Noire",
+				"effect": "Donne à ton château une teinte sombre. Ça ne sert pas à grand-chose, mais c'est joli."
 			}
 		},
 		"guards": "Défenseurs ({count})",
@@ -1618,6 +1667,10 @@
 			"recipeDone": "La recette du jour est déjà faite.",
 			"workUnderWay": "Une amélioration est déjà en construction.",
 			"workComplete": "Cette amélioration est déjà complète.",
+			"spell": {
+				"active": "Ce sort est déjà actif.",
+				"today": "Ce sort a déjà été lancé aujourd'hui."
+			},
 			"notEnoughIngredients": "Il manque des ingrédients dans le trésor du clan.",
 			"noRight": "Tu n'as pas le droit de diriger la guerre de ton clan.",
 			"lateJoin": "Tu as rejoint le clan une fois la guerre commencée : tu pourras combattre dans la prochaine.",

@@ -13,6 +13,7 @@
  */
 import type { ClanEggWarUse } from '@dinorpg/core/models/clan/clanEgg.js';
 import type { ClanHeroicAction } from '@dinorpg/core/models/clan/clanHeroics.js';
+import type { ClanSpell } from '@dinorpg/core/models/clan/clanSpells.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { DetailedFighter } from '@dinorpg/core/models/fight/detailedFighter.js';
 
@@ -123,6 +124,8 @@ export interface FightConfiguration {
 	fighters: DetailedFighter[];
 	/** Clan war: heroic action of the castle's defenders. */
 	heroicDefence?: ClanHeroicAction;
+	/** Clan war: spells the castle holds. */
+	castleSpells?: readonly ClanSpell[];
 	/** Dynamic MT onStartFight entrance for Totem Island only. */
 	kabukiTotemOpening?: boolean;
 	// Place

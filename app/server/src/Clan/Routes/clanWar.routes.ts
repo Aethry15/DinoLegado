@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { clanIdParamSchema } from '../Schema/clan.schema.js';
 import {
 	clanCastleWorkSchema,
+	clanSpellSchema,
 	clanWarAttackSchema,
 	clanWarDinozSchema,
 	clanWarGuardOrderSchema,
@@ -12,6 +13,7 @@ import {
 	addCastleGuard,
 	attackClanCastle,
 	buildClanCastle,
+	castClanSpell,
 	convertClanWarRecipe,
 	declareClanWar,
 	getClanWar,
@@ -27,6 +29,7 @@ export async function clanWarRoutes(app: FastifyInstance) {
 	app.get('/clan/:clanId', { preHandler, schema: { tags, params: clanIdParamSchema } }, getClanWar);
 	app.post('/castle', { preHandler, schema: { tags } }, buildClanCastle);
 	app.post('/works', { preHandler, schema: { tags, body: clanCastleWorkSchema } }, startClanCastleWork);
+	app.post('/spells', { preHandler, schema: { tags, body: clanSpellSchema } }, castClanSpell);
 	app.post('/recipe', { preHandler, schema: { tags } }, convertClanWarRecipe);
 	app.post('/declare', { preHandler, schema: { tags, body: clanWarRivalSchema } }, declareClanWar);
 	app.post('/guards', { preHandler, schema: { tags, body: clanWarDinozSchema } }, addCastleGuard);

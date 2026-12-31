@@ -82,7 +82,7 @@
 		"protected": "Protected for {time}",
 		"inRuins": "In ruins",
 		"morale": "Morale: {morale} / {max}",
-		"moraleHelp": "Each assault driven back with the wall unharmed raises it by 25. At 100, the defenders will carry out a heroic action.",
+		"moraleHelp": "Each assault driven back with the wall unharmed raises it by {gain}. At 100, the defenders will carry out a heroic action.",
 		"moraleFull": "The defenders will carry out a heroic action in the next assault!",
 		"heroic": {
 			"farewell": "The attackers left through a black hole and cannot attack for 7 hours.",
@@ -130,6 +130,55 @@
 				"2": "Flamelet Cage",
 				"3": "Korgon Cage",
 				"effect": "A monster helps the defenders."
+			}
+		},
+		"spells": {
+			"title": "Castle spells",
+			"note": "Whoever casts them pays with their own gold. Single-use spells are spent on an assault your castle receives and can be cast once a day; the others last until the war ends, even if the castle falls.",
+			"cast": "Cast",
+			"active": "Active",
+			"ready": "Ready: {count}",
+			"today": "Already cast today",
+			"confirm": "Cast {spell}? You will pay {gold} gold out of your own pocket.",
+			"mercenaries": {
+				"name": "Mercenaries",
+				"effect": "2 more guards come out to face the next assault."
+			},
+			"drought": {
+				"name": "Thousand-Year Drought",
+				"effect": "In the next fight, the Water of every fighter is set to zero."
+			},
+			"overload": {
+				"name": "High Voltage",
+				"effect": "In the next fight, the Lightning of every fighter is set to zero."
+			},
+			"terror": {
+				"name": "Absolute Terror",
+				"effect": "One attacker flees when the next fight starts, unless it is alone."
+			},
+			"mirror": {
+				"name": "Mirrored Shield",
+				"effect": "The next attacker to use Hypnosis joins your side."
+			},
+			"abomination": {
+				"name": "Abomination",
+				"effect": "Prepares a special welcome for the next attackers! Your defenders make way for it."
+			},
+			"reinforcements": {
+				"name": "Defensive Reinforcements",
+				"effect": "1 more guard comes out to defend in every assault."
+			},
+			"victoryWind": {
+				"name": "Morale Boost",
+				"effect": "Each defence raises Morale twice as much."
+			},
+			"red": {
+				"name": "Red Respray",
+				"effect": "Gives your castle a red tint. It doesn't do much, but it looks good."
+			},
+			"black": {
+				"name": "Black Beauty",
+				"effect": "Gives your castle a dark tint. It doesn't do much, but it looks good."
 			}
 		},
 		"guards": "Defenders ({count})",
@@ -1618,6 +1667,10 @@
 			"recipeDone": "Today's recipe is already done.",
 			"workUnderWay": "An improvement is already being built.",
 			"workComplete": "That improvement is already complete.",
+			"spell": {
+				"active": "That spell is already active.",
+				"today": "That spell has already been cast today."
+			},
 			"notEnoughIngredients": "The clan's treasure is short of ingredients.",
 			"noRight": "You are not allowed to lead your clan's war.",
 			"lateJoin": "You joined the clan after the war had started: you can fight in the next one.",

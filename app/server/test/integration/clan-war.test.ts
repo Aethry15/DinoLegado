@@ -23,6 +23,7 @@ import {
 	assertNotGuardingCastle,
 	attackClanCastle,
 	buildClanCastle,
+	castClanSpell,
 	clanWarDinozActions,
 	convertClanWarRecipe,
 	createClanWarSeason,
@@ -281,6 +282,104 @@ describe('morale', () => {
 		await attack(raider.id);
 		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: null, damage: 6 });
 		expect((await castleOf(rival.id)).morale).toBe(100);
+	});
+});
+
+describe('spells', () => {
+	const setGold = (userId: string, amount: number) =>
+		prisma.userWallet.upsert({
+			where: { userId_type: { userId, type: 'GOLD' } },
+			create: { userId, type: 'GOLD', amount },
+			update: { amount }
+		});
+	const goldOf = async (userId: string) =>
+		(await prisma.userWallet.findUniqueOrThrow({ where: { userId_type: { userId, type: 'GOLD' } } })).amount;
+
+	it('are paid by whoever casts them, once a day or only once', async () => {
+		at(1);
+		await prisma.clanWarSeason.create({ data: { startAt: START } });
+		const clan = await createClan('Alpha', 2);
+		await setGold(clan.leader, 36_000);
+		const cast = (spell: string, userId = clan.leader) => call(castClanSpell, userId, { spell });
+		await expect(cast('drought')).rejects.toThrow('clanWar.noCastle');
+		await call(buildClanCastle, clan.leader);
+		await expect(cast('drought', clan.users[1])).rejects.toThrow('clanWar.noRight');
+		await expect(cast('shield')).rejects.toThrow();
+
+		const war = await cast('drought');
+		const row = (seen: ClanWarView, spell: string) => seen.member!.spells.find(entry => entry.spell === spell);
+		expect(row(war, 'drought')).toEqual({
+			spell: 'drought',
+			gold: 5_000,
+			lasting: false,
+			held: 1,
+			blocked: 'today'
+		});
+		expect(await goldOf(clan.leader)).toBe(31_000);
+		await expect(cast('drought')).rejects.toThrow('clanWar.spell.today');
+		await expect(cast('victoryWind')).rejects.toThrow('notEnoughMoney');
+		expect(await goldOf(clan.leader)).toBe(31_000);
+		expect((await cast('red')).castle?.color).toBe(1);
+		await expect(cast('red')).rejects.toThrow('clanWar.spell.active');
+
+		at(25);
+		expect(row(await cast('drought'), 'drought')).toMatchObject({ held: 2, blocked: 'today' });
+		expect(await goldOf(clan.leader)).toBe(6_000);
+		expect(await castleOf(clan.id)).toMatchObject({ spells: ['drought', 'red', 'drought'], daySpells: ['drought'] });
+	});
+
+	it('are used up by an assault only when they do something, and outlive the castle', async () => {
+		const { own, rival } = await warOf();
+		const { placeId } = await castleOf(rival.id);
+		for (let i = 0; i < 7; i++) {
+			const guard = await createTestDinoz({ userId: rival.leader, placeId, ...strong });
+			await call(addCastleGuard, rival.leader, { dinozId: guard.id });
+		}
+		const spells = ['mercenaries', 'mercenaries', 'reinforcements', 'victoryWind', 'terror', 'black', 'drought'];
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { spells } });
+		const attack = async () => {
+			const raider = await createTestDinoz({ userId: own.leader, placeId, life: 10 });
+			const { fightArchiveId } = await call<{ fightArchiveId: string }>(attackClanCastle, own.leader, {
+				dinozId: raider.id,
+				clanId: rival.id
+			});
+			const archive = await prisma.fightArchive.findUniqueOrThrow({ where: { id: fightArchiveId } });
+			const last = await prisma.clanWarAssault.findFirstOrThrow({ orderBy: { id: 'desc' } });
+			return { steps: JSON.parse(archive.steps) as FightStep[], defenders: last.defenders };
+		};
+		const first = await attack();
+		expect(first.defenders).toBe(3 + 1 + 2);
+		expect(first.steps.find(step => step.action === 'castle')).toMatchObject({ color: 2 });
+		// The lone attacker did not flee.
+		const left = ['mercenaries', 'reinforcements', 'victoryWind', 'terror', 'black'];
+		expect(await castleOf(rival.id)).toMatchObject({ spells: left, morale: 50 });
+		expect((await attack()).defenders).toBe(6);
+		expect((await attack()).defenders).toBe(4);
+		expect((await castleOf(rival.id)).spells).toEqual(left.slice(1));
+
+		await prisma.clanWarGuard.deleteMany();
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 1 } });
+		await attack();
+		expect(await castleOf(rival.id)).toMatchObject({ life: 0, works: [], spells: left.slice(1) });
+	});
+
+	it('call the Venerable, who spares the guards and lets the morale wait', async () => {
+		const { own, rival } = await warOf();
+		const { placeId } = await castleOf(rival.id);
+		const guard = await createTestDinoz({ userId: rival.leader, placeId, life: 1 });
+		await call(addCastleGuard, rival.leader, { dinozId: guard.id });
+		await prisma.clanWarCastle.updateMany({
+			where: { clanId: rival.id },
+			data: { spells: ['abomination', 'mercenaries'], morale: 100 }
+		});
+		const raider = await createTestDinoz({ userId: own.leader, placeId, life: 50 });
+		await call(attackClanCastle, own.leader, { dinozId: raider.id, clanId: rival.id });
+		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ won: false, heroic: null, damage: 0 });
+		expect(await castleOf(rival.id)).toMatchObject({ spells: ['mercenaries'], morale: 100 });
+		expect(await prisma.clanWarDinoz.findFirst({ where: { dinozId: guard.id } })).toMatchObject({
+			fallen: false,
+			defences: 1
+		});
 	});
 });
 

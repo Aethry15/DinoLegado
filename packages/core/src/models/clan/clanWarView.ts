@@ -1,5 +1,6 @@
 import type { ClanCastleWork } from './clanCastleWorks.js';
 import type { ClanHeroicAction } from './clanHeroics.js';
+import type { ClanSpell, ClanSpellBlock } from './clanSpells.js';
 import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarPhase } from './clanWar.js';
 
 /** The war tab of a clan's page, as sent by the server. Dates are ISO strings. */
@@ -36,6 +37,8 @@ export interface ClanWarRankingRow {
 export interface ClanCastleView {
 	life: number;
 	maxLife: number;
+	/** 1 when painted red and 2 when painted black. */
+	color: number;
 	castleMana: number;
 	savedMana: number;
 	rebuildAt: string | null;
@@ -95,6 +98,16 @@ export interface ClanCastleWorkView {
 	readyAt: string | null;
 }
 
+export interface ClanSpellView {
+	spell: ClanSpell;
+	gold: number;
+	/** Lasts until the season ends; the others are used up by an assault. */
+	lasting: boolean;
+	/** How many of them the castle holds. */
+	held: number;
+	blocked: ClanSpellBlock | null;
+}
+
 export type ClanWarGuardBlock = 'dead' | 'busy' | 'elsewhere';
 
 export interface ClanWarDinozView {
@@ -113,8 +126,11 @@ export interface ClanWarMemberView {
 	recipe: { cost: ClanWarCost; mana: number; done: boolean };
 	/** Morale of the castle's defenders, out of 100. */
 	morale: number;
+	/** What each defence adds to it. */
+	moraleGain: number;
 	/** Works of the castle, one row for each line. */
 	works: ClanCastleWorkView[];
+	spells: ClanSpellView[];
 	/** Ingredients the clan holds, by id. */
 	treasure: Record<number, number>;
 	/** In the order they come out to defend. */

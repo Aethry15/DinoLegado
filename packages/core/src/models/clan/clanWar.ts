@@ -218,10 +218,10 @@ const MIN_DEFENDERS = 3;
 
 /**
  * The guards that come out to face a group: the first ones in the order the clan gave them, as many as
- * the attackers and never fewer than 3. Their level does not matter.
+ * the attackers and never fewer than 3, besides those a spell adds. Their level does not matter.
  */
-export const pickClanWarDefenders = <T>(guards: readonly T[], attackers: number): T[] =>
-	guards.slice(0, Math.max(MIN_DEFENDERS, attackers));
+export const pickClanWarDefenders = <T>(guards: readonly T[], attackers: number, added = 0): T[] =>
+	guards.slice(0, Math.max(MIN_DEFENDERS, attackers) + added);
 
 // --- Assaults --------------------------------------------------------------------------------------
 

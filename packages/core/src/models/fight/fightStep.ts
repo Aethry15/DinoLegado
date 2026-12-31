@@ -62,6 +62,8 @@ export interface CastleStep {
 	ground?: number;
 	repair?: number;
 	cage?: boolean;
+	/** 1 when painted red and 2 when painted black. */
+	color?: number;
 }
 
 /** A surviving attacker strikes the wall, once the defence is beaten. */

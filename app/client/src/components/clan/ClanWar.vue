@@ -21,7 +21,9 @@
 							<i :style="{ width: `${(100 * member.morale) / moraleMax}%` }" />
 							<span>{{ moraleText }}</span>
 						</div>
-						<small>{{ $t(member.morale < moraleMax ? 'clanWar.moraleHelp' : 'clanWar.moraleFull') }}</small>
+						<small>{{
+							$t(member.morale < moraleMax ? 'clanWar.moraleHelp' : 'clanWar.moraleFull', { gain: member.moraleGain })
+						}}</small>
 					</template>
 					<p v-if="war.castle.placeId" class="place">{{ placeName(war.castle.placeId) }}</p>
 					<p v-if="war.castle.rebuildAt" class="alert">
@@ -61,7 +63,18 @@
 						</template>
 					</div>
 				</div>
-				<img class="wall" :src="getImgURL('clanWar', wallImage(war.castle.life, war.castle.maxLife))" alt="" />
+				<img
+					class="wall"
+					:class="['', 'red', 'black'][war.castle.color]"
+					:src="getImgURL('clanWar', wallImage(war.castle.life, war.castle.maxLife))"
+					alt=""
+				/>
+				<!-- The same red as in the fights. -->
+				<svg width="0" height="0" aria-hidden="true">
+					<filter id="clan-castle-red" color-interpolation-filters="sRGB">
+						<feColorMatrix values="1.2 0 0 0 0 0 0.7 0 0 0 0 0 0.7 0 0 0 0 0 1 0" />
+					</filter>
+				</svg>
 			</section>
 			<section v-else-if="playing" class="build">
 				<p>{{ $t('clanWar.noCastle') }}</p>
@@ -116,6 +129,37 @@
 					</li>
 				</ul>
 				<p class="note">{{ $t('clanWar.works.note') }}</p>
+			</section>
+
+			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
+				<h3>{{ $t('clanWar.spells.title') }}</h3>
+				<ul class="works spells">
+					<li v-for="row in member.spells" :key="row.spell" :class="{ held: row.held }">
+						<p>
+							<strong>{{ $t(`clanWar.spells.${row.spell}.name`) }}</strong>
+							<span>{{ $t(`clanWar.spells.${row.spell}.effect`) }}</span>
+						</p>
+						<p v-if="row.held" class="finished">
+							{{ row.lasting ? $t('clanWar.spells.active') : $t('clanWar.spells.ready', { count: row.held }) }}
+						</p>
+						<div v-if="row.blocked !== 'active'" class="cast">
+							<span class="gold" :class="{ short: userStore.gold < row.gold }">
+								{{ $n(row.gold) }} <img :src="getImgURL('icons', 'small_gold')" alt="" />
+							</span>
+							<em v-if="row.blocked">{{ $t('clanWar.spells.today') }}</em>
+							<button
+								v-else-if="member.canManage"
+								class="small"
+								type="button"
+								:disabled="busy || userStore.gold < row.gold"
+								@click="castSpell(row)"
+							>
+								{{ $t('clanWar.spells.cast') }}
+							</button>
+						</div>
+					</li>
+				</ul>
+				<p class="note">{{ $t('clanWar.spells.note') }}</p>
 			</section>
 
 			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
@@ -326,10 +370,11 @@ import {
 } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import { CLAN_MORALE_MAX } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { CLAN_WAR_MAX_ASSAULTS, type ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
-import type { ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
+import type { ClanSpellView, ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ClanWarService } from '../../services/clanWar.service';
 import { clanStore } from '../../store/clanStore';
+import { userStore } from '../../store/userStore';
 import { errorHandler } from '../../utils/errorHandler';
 import DinozMini from '../dinoz/DinozMini.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
@@ -345,6 +390,7 @@ export default defineComponent({
 	data() {
 		return {
 			clanStore: clanStore(),
+			userStore: userStore(),
 			service: ClanWarService,
 			war: null as ClanWarView | null,
 			loaded: false,
@@ -434,6 +480,22 @@ export default defineComponent({
 				icon: 'pi pi-exclamation-triangle'
 			}).catch(() => false);
 			if (accepted) await this.run(() => ClanWarService.declare(clanId));
+		},
+		/** The gold is the player's own, so it is asked first. */
+		async castSpell({ spell, gold }: ClanSpellView) {
+			const accepted = await this.$confirm({
+				message: this.$t('clanWar.spells.confirm', {
+					spell: this.$t(`clanWar.spells.${spell}.name`),
+					gold: this.$n(gold)
+				}),
+				header: this.$t('popup.attention'),
+				acceptLabel: this.$t('popup.accept'),
+				rejectLabel: this.$t('popup.reject'),
+				icon: 'pi pi-exclamation-triangle'
+			}).catch(() => false);
+			if (!accepted) return;
+			await this.run(() => ClanWarService.castSpell(spell));
+			await this.$refreshGold();
 		},
 		canPay(cost: ClanWarCost): boolean {
 			return cost.every(({ ingredientId, quantity }) => (this.member?.treasure[ingredientId] ?? 0) >= quantity);
@@ -596,6 +658,12 @@ h4 {
 	align-self: flex-end;
 	width: 125px;
 	height: 240px;
+	&.red {
+		filter: url('#clan-castle-red');
+	}
+	&.black {
+		filter: brightness(0.7);
+	}
 }
 .place {
 	font-size: 15px;
@@ -702,6 +770,36 @@ h4 {
 	}
 	.ready {
 		font-weight: bold;
+	}
+}
+.spells {
+	.held {
+		border-color: #2f7d1a;
+	}
+	.finished:not(:last-child) {
+		padding: 0;
+		border: 0;
+	}
+	.finished {
+		font-weight: bold;
+	}
+	.cast {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 4px 8px;
+		width: 100%;
+		margin-top: auto;
+	}
+	.gold {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		font-weight: bold;
+	}
+	.short {
+		color: #c22a12;
 	}
 }
 .guards,

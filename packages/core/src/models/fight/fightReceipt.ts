@@ -63,7 +63,8 @@ const steps = {
 		armor: optional(isNumber),
 		ground: optional(isNumber),
 		repair: optional(isNumber),
-		cage: optional(isBoolean)
+		cage: optional(isBoolean),
+		color: optional(isNumber)
 	}),
 	attackCastle: shape({ fid: isId, damage: isNumber }),
 	timeOut: shape({ delta: isNumber }),

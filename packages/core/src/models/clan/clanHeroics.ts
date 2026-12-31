@@ -38,8 +38,16 @@ export const CLAN_RAVAGERS_PER_ATTACKER = 4;
 export const pickClanHeroicAction = (random: () => number): ClanHeroicAction =>
 	CLAN_HEROIC_ACTIONS[Math.floor(random() * CLAN_HEROIC_ACTIONS.length)];
 
+/** Morale each defence brings: twice as much with the wind of victory. */
+export const clanMoraleGain = (spells: readonly string[]) =>
+	CLAN_MORALE_PER_DEFENCE * (spells.includes('victoryWind') ? 2 : 1);
+
 /** Morale after an assault: spent by a heroic action, higher when the wall was not touched. */
-export function clanMoraleAfter(morale: number, assault: { damage: number; heroic: boolean }): number {
+export function clanMoraleAfter(
+	morale: number,
+	assault: { damage: number; heroic: boolean },
+	gain = CLAN_MORALE_PER_DEFENCE
+): number {
 	if (assault.heroic) return 0;
-	return assault.damage > 0 ? morale : Math.min(CLAN_MORALE_MAX, morale + CLAN_MORALE_PER_DEFENCE);
+	return assault.damage > 0 ? morale : Math.min(CLAN_MORALE_MAX, morale + gain);
 }
