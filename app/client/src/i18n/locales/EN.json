@@ -4530,7 +4530,7 @@
 			"invalidProgram": "This program does not exist.",
 			"dinozMustBeNamed": "Your Dinoz must have a name before you can interact with each other.",
 			"unavailable": "This Dinoz can't train right now.",
-			"wrongPlace": "Your Dinoz needs to be in WashGap to access the Training Centre.",
+			"wrongPlace": "Your Dinoz needs to be in Lavapit to access the Training Centre.",
 			"levelTooHigh": "The Training Centre is reserved for Dinoz who have not yet reached level 30.",
 			"needMemberCard": "Your Dinoz must have a Membership Card to access the Training Center.",
 			"notEnoughGold": "You don't have enough gold to choose this program."
@@ -10038,7 +10038,7 @@
 				"dialog": {
 					"begin": "What a lovely fish, and it hasn't passed its sell by date!",
 					"poiss": "Salzheimon you say? Mmmmm, that's a very rare fish...................... It seems you're in luck! I have plenty in stock at the moment. They originate from the Mutant Falls. Apparently they live in the dark and only come out to eat! Here, take this piece, but make sure it's hot before you eat it, otherwise you'll have an upset stomach!",
-					"end": "You set off with a salzheimon in your bag. Remember what JoveBoze said! You'll need to cook it before it can be eaten...\n\nNext step: Dig with a shovel in lavapit to get lava salt, then take the fish to Al Zaimeur, in the Sticky Swamp."
+					"end": "You set off with a salzheimon in your bag. Remember what JoveBoze said! You'll need to cook it before it can be eaten...\n\nNext step: Dig with a shovel in Lavapit to get lava salt, then take the fish to Al Zaimeur, in the Sticky Swamp."
 				},
 				"choice": {
 					"poiss": "Do you have any salzheimon?",
@@ -13447,8 +13447,8 @@
 			"name": "The discovery of Quetzu",
 			"texts": {
 				"dig_sand": "Your Dinoz dug up a handful of sand from the Port. Next: clay from the Mutant Falls.",
-				"dig_clay": "Your Dinoz dug up clay from the Mutant Falls. Next: lava salt from Fosselave.",
-				"dig_salt": "Your Dinoz dug up lava salt from Fosselave. Only the ice from the Deep Gorges is missing.",
+				"dig_clay": "Your Dinoz dug up clay from the Mutant Falls. Next: lava salt from Lavapit.",
+				"dig_salt": "Your Dinoz dug up lava salt from Lavapit. Only the ice from the Deep Gorges is missing.",
 				"dig_ice": "Your Dinoz dug up ice from the Deep Gorges. You have everything Don Fuego asked for!"
 			}
 		},

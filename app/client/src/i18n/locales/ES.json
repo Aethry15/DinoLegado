@@ -3425,9 +3425,9 @@
 			"bslt": "Entre el suelo y la cima del Gran Todo Caliente se extienden las Laderas de Basalto. Son grandes extensiones de rocas volcánicas enmarañadas. Un camino serpentea por ellas hasta la cima. Las emboscadas son fáciles y frecuentes, así que tendrás que defenderte bien si tomas este camino.",
 			"forges": "Cerca de la cima del Gran Todo Caliente, las Forjas funcionan gracias al magma fundido extraído directamente del volcán. Fluye despacio por los bordes de las calles principales y abastece a los herreros, que trabajan día y noche fabricando objetos de metal, dicen que los más resistentes de Dinoland.",
 			"rashpk": "Los Ashpouk son una civilización muy antigua que se había instalado en la cima del Gran Todo Caliente. Sin embargo, una erupción volcánica destruyó su ciudad, y solo quedan estas ruinas desiertas. Los humanos de la zona son muy supersticiosos y nunca se acercan, por miedo a la maldición que, según dicen, cayó sobre el lugar.",
-			"fosslv": "La meseta de Fosselave está en lo más alto del Gran Todo Caliente. La vista es magnífica: se ven Dinovilla, las Islas Atlanteínas, el Gran Bosque de Grumhel e incluso, los días despejados, las cumbres de Caushemesh. En el centro de la meseta se alza un Templo Chamán, que hay que reconstruir casi por completo con cada terremoto, muy frecuentes en la cima del volcán.",
+			"fosslv": "La meseta de Fosalava está en lo más alto del Gran Todo Caliente. La vista es magnífica: se ven Dinovilla, las Islas Atlanteínas, el Gran Bosque de Grumhel e incluso, los días despejados, las cumbres de Caushemesh. En el centro de la meseta se alza un Templo Chamán, que hay que reconstruir casi por completo con cada terremoto, muy frecuentes en la cima del volcán.",
 			"vener": "En uno de los lugares más peligrosos del Gran Todo Caliente se encuentra la Guarida del Venerable. Es una caverna oscura donde vive un Dorogon muy viejo que escupe fuego, que además tiene un carácter malísimo y odia que lo molesten. Dicen que le gustan mucho los Korgons pequeños... bien asados y con un poco de sal.",
-			"tunel": "Lejos de Fosselave se alza un árbol muy viejo. Su corteza es tan gruesa que ni siquiera las coladas de lava han podido quemarlo, y seguramente por eso ha sobrevivido a muchas erupciones volcánicas. Hace poco, una colada de lava dejó al descubierto la entrada de un Túnel al pie del árbol. Este Túnel parece adentrarse muy lejos en las profundidades del Gran Todo Caliente. Para explorarlo necesitarías al menos una Linterna que ilumine el camino.",
+			"tunel": "Lejos de Fosalava se alza un árbol muy viejo. Su corteza es tan gruesa que ni siquiera las coladas de lava han podido quemarlo, y seguramente por eso ha sobrevivido a muchas erupciones volcánicas. Hace poco, una colada de lava dejó al descubierto la entrada de un Túnel al pie del árbol. Este Túnel parece adentrarse muy lejos en las profundidades del Gran Todo Caliente. Para explorarlo necesitarías al menos una Linterna que ilumine el camino.",
 			"gorges": "Las Gargantas Profundas son un estrecho pasillo de roca excavado en la ladera del Gran Todo Caliente. Tras una sucesión de valles inundados, las gargantas desembocan en un vasto Bosque. Al sur puedes ver el Río Jumin. Sin duda, ¡por aquí puedes llegar a la parte Norte del Bosque de Grumhel!",
 			"tourbt": "Una torre gigantesca se alza orgullosa sobre el Gran Todo Caliente. Atraviesa las nubes y no te deja ver su cima. El camino hasta arriba será largo, pero la vista merece la pena.",
 			"senter": "El sendero que atraviesa la Puerta de Sylvenoire desemboca directamente en una inmensa estepa de arena ardiente que se extiende hasta donde alcanza la vista... Arcos eléctricos desgarran el cielo con frecuencia entre un rugido amenazador, por culpa del roce de la Magnetita, la roca que abunda en esta región...",
@@ -4096,7 +4096,7 @@
 			"reincarnation": "¡Tu Dino puede empezar una nueva vida! Volverá al nivel 1 con más puntos en sus elementos.",
 			"change_leader": "Tu Dino puede convertirse en el nuevo líder del grupo.",
 			"fb_tournament": "Acceder al Torneo de Fuerzabruta.",
-			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosselave!",
+			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosalava!",
 			"stop_concen": "Tu Dino puede intentar dejar de concentrarse en cualquier momento.",
 			"enter_portal": "El portal hacia el Mundo oscuro está abierto. Tu Dino ya puede cruzarlo.",
 			"tower_attack": "Otro jugador ya controla la Devorosa. Tendrás que combatir para tomar el control y recolectar sus valiosas semillas.",
@@ -4148,7 +4148,7 @@
 			"reincarnation": "Reencarnación",
 			"change_leader": "Convertirse en líder",
 			"fb_tournament": "Tournoi",
-			"CEF": "Centro de Entrenamiento de Fosselave",
+			"CEF": "Centro de Entrenamiento de Fosalava",
 			"stop_concen": "Dejar de concentrarse",
 			"enter_portal": "Entrar en el Portal",
 			"tower_attack": "Controlar la Devorosa",
@@ -4506,7 +4506,7 @@
 		}
 	},
 	"trainingCenter": {
-		"title": "Centro de Entrenamiento de Fosselave",
+		"title": "Centro de Entrenamiento de Fosalava",
 		"subtitle": "Querido cliente, bienvenido al C.E.F. Nuestro Centro está autorizado por el I.I.A.D. (Instituto de Investigación y Aprendizaje de Dinos) y te permite desarrollar la fuerza muscular y el rendimiento de tu Dino con la ayuda de nuestro programa de combate a medida. ",
 		"description": "El funcionamiento es sencillo: pagas para combatir contra uno o varios monstruos. Este combate te dará experiencia, pero no oro. Puedes elegir entre tres dificultades.",
 		"warning": "¡No olvides curar a tu Dino antes de elegir un programa! El C.E.F. no gasta la acción diaria, pero cada sesión se paga.",
@@ -4530,7 +4530,7 @@
 			"invalidProgram": "Este programa de entrenamiento no existe.",
 			"dinozMustBeNamed": "Tu Dino debe tener un nombre antes de entrenar.",
 			"unavailable": "Este Dino no puede entrenar por ahora.",
-			"wrongPlace": "Tu Dino debe estar en Fosselave para acceder al Centro de Entrenamiento.",
+			"wrongPlace": "Tu Dino debe estar en Fosalava para acceder al Centro de Entrenamiento.",
 			"levelTooHigh": "El Centro de Entrenamiento es solo para Dinos de nivel inferior a 30.",
 			"needMemberCard": "Tu Dino debe tener una Tarjeta de Socio para acceder al Centro de Entrenamiento.",
 			"notEnoughGold": "No tienes suficiente oro para elegir este programa."
@@ -5801,7 +5801,7 @@
 		"shamanMou": {
 			"name": "Chamán Lacio",
 			"dialog": {
-				"begin": "Buenas, joven av'turero, bienv'nido a Fosselave... la capital del Gran T'caliente... No dudes en admirar nuestras súper esculturas de basalto. También están los baños de magma, allí... Te van a relajar, ya verás, mola muuucho... Si tienes hambre, puedes probar nuestra especialidad: las salchichas de Goblin... Te dejan como nuevo, yujuuu, no te lo imaginas...",
+				"begin": "Buenas, joven av'turero, bienv'nido a Fosalava... la capital del Gran T'caliente... No dudes en admirar nuestras súper esculturas de basalto. También están los baños de magma, allí... Te van a relajar, ya verás, mola muuucho... Si tienes hambre, puedes probar nuestra especialidad: las salchichas de Goblin... Te dejan como nuevo, yujuuu, no te lo imaginas...",
 				"charm": "Ah, sí, es verdad... dicen que tengo que ayudarte... Toma, un Hechizo de Fuego... ayudará a tu dino en sus próximos combates.",
 				"boost": "Quieto, que te voy a encantar con la magia de los Chamanes... ¡Oyééé, oyééé! ZZZZzzzzzz... ... Ya está, puedes irte, ahora eres un tipo duro.",
 				"nothing": "Eh, no intentes engañarme, tu dino ya tiene un hechizo... Vuelve a verme más tarde.",
@@ -5898,7 +5898,7 @@
 					"fight": "¡¡¡GROOOOAAARRH!!! ¡Has GANADO por esta VEZ! ¡PERO nos VOLVEREMOS a ver!",
 					"moi2": "¿HMMMM? Sí, bueno, me acuerdo de tu Dino. ¿Qué más quieres?",
 					"question": "Bueno, come-Korgons, ¿quieres que te ASE algo? ¿O alguna otra cosa? No pidas demasiado, ¡o te CORTARÉ en trocitos crujientes que serán perfectos para mi DESAYUNO!",
-					"force": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosselave, ¡te ayudará a ASAR a tus enemigos!",
+					"force": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosalava, ¡te ayudará a ASAR a tus enemigos!",
 					"fight2": "HMM... Tengo un poco de HAMBRE... ¿¿¿qué te parece si lo dejamos para más tarde???"
 				},
 				"choice": {
@@ -5924,7 +5924,7 @@
 					"begin": "GRRrrrr....Gruf...Buarkkk.....Sigo esperando tu ayuda. Cuento contigo.",
 					"ok": "Te vas, decidido a salvar al venerable.",
 					"ko": "Muy bien, ¡prepárate!",
-					"force2": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosselave, ¡te ayudará a ASAR a tus enemigos!",
+					"force2": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosalava, ¡te ayudará a ASAR a tus enemigos!",
 					"comb": "Bien hecho, estás listo para ir a desafiar a los Dorogons de Nimbao.",
 					"ko2": "Ya estás listo para ir a desafiar a los Dorogons de Nimbao. ¡Mucho ánimo!"
 				},
@@ -11142,7 +11142,7 @@
 					"name": "Transportista de Dinovilla",
 					"text": "¡¡Socorro!! Tenía que entregar un paquete importante en lo alto de este volcán, ¡pero me cayó encima un grupo de Goblins rabiosos! Me robaron el paquete y desde entonces no sé qué hacer... ¡Buaaa! Me van a despedir si no encuentro una solución...",
 					"text2": "¡Mil gracias, me has salvado la vida! ¡Eh, creo que ese de allí es mi paquete!",
-					"text3": "Vi a varios de ellos irse hacia el norte... ¡Encuéntralos y búscame en Fosselave cuando hayas encontrado la mercancía!",
+					"text3": "Vi a varios de ellos irse hacia el norte... ¡Encuéntralos y búscame en Fosalava cuando hayas encontrado la mercancía!",
 					"text4": "¡Ah, has encontrado la valiosa mercancía! ¡Genial! No sé cómo agradecértelo... ¡Le hablaré bien de ti al Chamán!"
 				},
 				"kill": "Goblins",
@@ -11361,7 +11361,7 @@
 			},
 			"rally4": {
 				"name": "El Rally de las Ballenas",
-				"begin": "¡Participa en el Rally de las Ballenas! ¡Ve a Fosselave y vuelve aquí lo más rápido posible!",
+				"begin": "¡Participa en el Rally de las Ballenas! ¡Ve a Fosalava y vuelve aquí lo más rápido posible!",
 				"step": {
 					"name": "Etapa del Rally",
 					"description": "Has superado la etapa del Rally: ¡ahora debes volver cuanto antes a casa de Don Bao Bob!"
@@ -11375,7 +11375,7 @@
 					"name": "Etapa de la Vuelta",
 					"description": "Felicidades por superar la primera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fuerzabruta. ¡Mucho ánimo!",
 					"description2": "Felicidades por superar la segunda etapa de la Vuelta a Dinoland. La siguiente etapa está en las Colinas Escarpadas. ¡Ánimo con las subidas!",
-					"description3": "Felicidades por superar la tercera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fosselave. ¡Suerte con la escalada del Gran Todo Caliente!",
+					"description3": "Felicidades por superar la tercera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fosalava. ¡Suerte con la escalada del Gran Todo Caliente!",
 					"description4": "Felicidades por superar la cuarta etapa de la Vuelta a Dinoland. La siguiente etapa está en el Campamento Korgon del Bosque de Grumhel. ¡Que no te frenen esos bichos asquerosos!",
 					"description5": "Felicidades por superar la quinta etapa de la Vuelta a Dinoland. ¡La siguiente etapa está en el Lindero del Bosque! Cuidado no te pierdas por el Camino Oscuro...",
 					"description6": "¡Felicidades por superar la sexta etapa de la Vuelta a Dinoland! La última etapa consiste en llegar hasta Don Bao Bob para ganar esta Vuelta."
@@ -12108,7 +12108,7 @@
 				"elmaTalk3": "Justamente he oído que un grupo misterioso que se hace llamar los Korgons Vengadores ha logrado colarse en el Gran Todo Caliente por el Túnel bajo la Rama. Debería ir a ver qué pasa allí y mantenerme informado, porque no tengo ningunas ganas de ir yo...",
 				"find": {
 					"name": "Informarse",
-					"text": "Se ha visto a un grupo de cinco Korgons Vengadores salir del Túnel. Se dirigieron hacia Fosselave."
+					"text": "Se ha visto a un grupo de cinco Korgons Vengadores salir del Túnel. Se dirigieron hacia Fosalava."
 				},
 				"elmaTalk4": "¿¿Qué dice?? ¡Pues claro que sé que pasaron por aquí! Esos malditos Korgons me han robado mi Varita de Madera-Maldita. No sé qué piensan hacer con ella, ¡pero tengo que recuperarla cuanto antes, cueste lo que cueste! Que se ocupe de ellos: ¡huyeron hacia el Sur!",
 				"fight1": {
