@@ -85,7 +85,7 @@ Take a Dinoz to your castle's place and use the **Defend the castle** action. It
 
 ![Defenders of a castle](asset://guide/clan_guards_EN)
 
-- ![](asset://icons/info_button) As many defenders come out as there are attackers, and at least 3 if there are enough. They come out in the order of the list: put the best ones first.
+- ![](asset://icons/info_button) As many defenders come out as there are attackers, and at least 3 if there are enough. They come out in the order of the list: put the best ones first. To move one, drag it, or press **⇅** and then its new place.
 - ![](asset://icons/info_button) The defenders' single-use items are spent too.
 - ![](asset://icons/info_button) A Dinoz that falls while defending does not come back until that war ends either. The list shows which ones have fallen: remember to bring others.
 - ![](asset://icons/info_button) With no defenders, the attackers strike the wall directly.

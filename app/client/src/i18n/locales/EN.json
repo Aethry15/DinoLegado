@@ -56,6 +56,11 @@
 		"loadFailed": "The shop could not be refreshed. Please try again."
 	},
 	"clanWar": {
+		"tabs": {
+			"battle": "War",
+			"castle": "Improvements and spells",
+			"clan": "Activity and allies"
+		},
 		"title": "Clan war",
 		"help": "Each clan raises a castle that makes mana. Storm the rival castles to take theirs: the clan with the most mana at the end wins. Any number of Dinoz of any level may fight, with all their equipment: single-use items are spent. Attack with a group of 4, 5 or 6 and as many come out to defend; a Dinoz that falls cannot fight again until that war ends. Once its wars are over, a wall still standing gets back half the life it lost. Drive assaults back without the wall being touched to raise the Morale: at 100, the next one meets a heroic action.",
 		"none": "The next war has no date yet.",
@@ -213,7 +218,9 @@
 			}
 		},
 		"guards": "Defenders ({count})",
-		"moveUp": "Send {name} out earlier",
+		"move": "Move {name}",
+		"moveHere": "Put {name} here",
+		"moveHint": "Tap the place where you want {name}.",
 		"withdraw": "Withdraw",
 		"defend": "Defend",
 		"defending": "Your Dinoz is defending the castle.",

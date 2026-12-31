@@ -56,6 +56,11 @@
 		"loadFailed": "Impossible d’actualiser la boutique. Réessayez."
 	},
 	"clanWar": {
+		"tabs": {
+			"battle": "Guerre",
+			"castle": "Améliorations et sorts",
+			"clan": "Activité et alliés"
+		},
 		"title": "Guerre des clans",
 		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; un Dinoz qui tombe ne peut plus se battre avant la fin de cette guerre. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue. Repousse des assauts sans que la muraille soit touchée pour augmenter le Moral : à 100, le suivant se heurte à une action héroïque.",
 		"none": "La prochaine guerre n'a pas encore de date.",
@@ -213,7 +218,9 @@
 			}
 		},
 		"guards": "Défenseurs ({count})",
-		"moveUp": "Faire sortir {name} plus tôt",
+		"move": "Déplacer {name}",
+		"moveHere": "Mettre {name} ici",
+		"moveHint": "Touche la place où tu veux mettre {name}.",
 		"withdraw": "Retirer",
 		"defend": "Défendre",
 		"defending": "Ton Dinoz défend le château.",

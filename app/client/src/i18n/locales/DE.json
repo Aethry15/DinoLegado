@@ -56,6 +56,11 @@
 		"loadFailed": "Der Laden konnte nicht aktualisiert werden. Versuche es erneut."
 	},
 	"clanWar": {
+		"tabs": {
+			"battle": "Krieg",
+			"castle": "Ausbau und Zauber",
+			"clan": "Aktivität und Verbündete"
+		},
 		"title": "Clankrieg",
 		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; ein gefallener Dinoz kann erst nach dem Ende dieses Krieges wieder kämpfen. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück. Wehre Angriffe ab, ohne dass die Mauer berührt wird, um die Moral zu erhöhen: Bei 100 trifft der nächste auf eine Heldentat.",
 		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
@@ -213,7 +218,9 @@
 			}
 		},
 		"guards": "Verteidiger ({count})",
-		"moveUp": "{name} früher einsetzen",
+		"move": "{name} verschieben",
+		"moveHere": "{name} hierher setzen",
+		"moveHint": "Tippe auf den Platz, an den {name} soll.",
 		"withdraw": "Abziehen",
 		"defend": "Verteidigen",
 		"defending": "Dein Dinoz verteidigt die Burg.",

@@ -46,35 +46,24 @@
 							<dd>{{ $n(war.castle.savedMana) }}</dd>
 						</div>
 					</dl>
-					<div v-if="member && playing" class="recipe">
-						<h4>{{ $t('clanWar.recipe') }}</h4>
-						<p v-if="member.recipe.done">{{ $t('clanWar.recipeDone') }}</p>
-						<template v-else>
-							<ClanWarPrice :cost="member.recipe.cost" :treasure="member.treasure" />
-							<button
-								v-if="member.canManage"
-								class="button button--normal"
-								type="button"
-								:disabled="busy || !!war.castle.rebuildAt || !canPay(member.recipe.cost)"
-								@click="run(() => service.convertRecipe())"
-							>
-								{{ $t('clanWar.convert', { mana: member.recipe.mana }) }}
-							</button>
-						</template>
-					</div>
 				</div>
-				<img
-					class="wall"
-					:class="['', 'red', 'black'][war.castle.color]"
-					:src="getImgURL('clanWar', wallImage(war.castle.life, war.castle.maxLife))"
-					alt=""
-				/>
-				<!-- The same red as in the fights. -->
-				<svg width="0" height="0" aria-hidden="true">
-					<filter id="clan-castle-red" color-interpolation-filters="sRGB">
-						<feColorMatrix values="1.2 0 0 0 0 0 0.7 0 0 0 0 0 0.7 0 0 0 0 0 1 0" />
-					</filter>
-				</svg>
+				<ClanCastleScene :castle="war.castle" :levels="workLevels" :defenders="standing" />
+				<div v-if="member && playing" class="recipe">
+					<h4>{{ $t('clanWar.recipe') }}</h4>
+					<p v-if="member.recipe.done">{{ $t('clanWar.recipeDone') }}</p>
+					<template v-else>
+						<ClanWarPrice :cost="member.recipe.cost" :treasure="member.treasure" />
+						<button
+							v-if="member.canManage"
+							class="button button--normal"
+							type="button"
+							:disabled="busy || !!war.castle.rebuildAt || !canPay(member.recipe.cost)"
+							@click="run(() => service.convertRecipe())"
+						>
+							{{ $t('clanWar.convert', { mana: member.recipe.mana }) }}
+						</button>
+					</template>
+				</div>
 			</section>
 			<section v-else-if="playing" class="build">
 				<p>{{ $t('clanWar.noCastle') }}</p>
@@ -92,159 +81,61 @@
 				</template>
 			</section>
 
-			<section v-if="member && war.castle && playing" class="turnout">
-				<h3>{{ $t('clanWar.turnout.title') }}</h3>
-				<div class="life" role="img" :aria-label="turnoutText">
-					<i :style="{ width: `${(100 * Math.min(turnout.players, turnout.members)) / turnout.members}%` }" />
-					<span>{{ turnoutText }}</span>
-				</div>
-				<p>{{ $t('clanWar.turnout.mana', { mana: turnout.mana, max: turnout.maxMana }) }}</p>
-				<p v-if="member.takesPart" :class="{ done: turnout.days >= turnout.prizeDays }">
-					{{ $t('clanWar.turnout.days', { days: turnout.days, needed: turnout.prizeDays }) }}
-				</p>
-				<p class="note">{{ $t('clanWar.turnout.note') }}</p>
-			</section>
+			<nav v-if="tabs.length" class="tabs">
+				<button
+					v-for="name in tabs"
+					:key="name"
+					type="button"
+					:class="{ active: name === tab }"
+					:aria-pressed="name === tab"
+					@click="chosenTab = name"
+				>
+					{{ $t(`clanWar.tabs.${name}`) }}
+					<b v-if="name === 'clan' && member?.allianceRequests.length">({{ member.allianceRequests.length }})</b>
+				</button>
+			</nav>
 
-			<section v-if="war.castle && (war.allies.length || member?.allianceRequests.length || choosing)">
-				<h3>{{ $t('clanWar.allies.title') }}</h3>
-				<ul class="works allies">
-					<li v-for="request in member?.allianceRequests ?? []" :key="`request-${request.clanId}`" class="request">
-						<p>{{ $t('clanWar.allies.request', { clan: request.name }) }}</p>
-						<div class="answer">
-							<button class="small" type="button" :disabled="busy" @click="ally(request.clanId, request.name)">
-								{{ $t('clanWar.allies.accept') }}
-							</button>
-							<button class="small" type="button" :disabled="busy" @click="run(() => service.dropAlly(request.clanId))">
-								{{ $t('clanWar.allies.reject') }}
-							</button>
-						</div>
-					</li>
-					<template v-if="member">
-						<li v-for="row in member.allies" :key="row.clanId">
-							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
-							<div class="life" role="img" :aria-label="lifeText(row.life, row.maxLife)">
-								<i :style="{ width: `${(100 * row.life) / row.maxLife}%` }" />
-								<span>{{ lifeText(row.life, row.maxLife) }}</span>
-							</div>
-							<p>{{ row.placeId ? placeName(row.placeId) : $t('clanWar.inRuins') }}</p>
-							<p>{{ $t('clanWar.allies.cauldron', { mana: row.cauldron, max: row.maxCauldron }) }}</p>
-							<p>{{ $t('clanWar.allies.repaired', { life: row.repaired, max: row.maxRepaired }) }}</p>
-						</li>
-					</template>
-					<template v-else>
-						<li v-for="row in war.allies" :key="row.clanId">
-							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
-						</li>
-					</template>
-				</ul>
-				<p v-if="choosing" class="note">{{ $t('clanWar.allies.choose', { max: maxAllies }) }}</p>
-			</section>
-
-			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
-				<h3>{{ $t('clanWar.works.title') }}</h3>
-				<ul class="works">
-					<li v-for="row in member.works" :key="row.work">
-						<p v-if="row.level" class="finished">
-							<strong>{{ $t(`clanWar.works.${row.work}.${row.level}`) }}</strong>
-							<span>{{ workEffect(row.work, row.level) }}</span>
-						</p>
-						<template v-if="row.next">
-							<p>
-								<strong>{{ $t(`clanWar.works.${row.work}.${row.level + 1}`) }}</strong>
-								<span>{{ workEffect(row.work, row.level + 1) }}</span>
-							</p>
-							<ClanBattleCountdown
-								v-if="row.readyAt"
-								class="ready"
-								:until="row.readyAt"
-								:clockOffset="clockOffset"
-								:format="workReady"
-							/>
-							<template v-else>
-								<ClanWarPrice :cost="row.next.cost" :treasure="member.treasure" />
-								<button
-									v-if="member.canManage"
-									class="small"
-									type="button"
-									:disabled="busy || building || !canPay(row.next.cost)"
-									@click="run(() => service.startWork(row.work))"
-								>
-									{{ $t('clanWar.works.start', { time: clock(row.next.ms) }) }}
-								</button>
-								<span v-else>{{ clock(row.next.ms) }}</span>
-							</template>
-						</template>
-					</li>
-				</ul>
-				<p class="note">{{ $t('clanWar.works.note') }}</p>
-			</section>
-
-			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
-				<h3>{{ $t('clanWar.spells.title') }}</h3>
-				<ul class="works spells">
-					<li v-for="row in member.spells" :key="row.spell" :class="{ held: row.held }">
-						<p>
-							<strong>{{ $t(`clanWar.spells.${row.spell}.name`) }}</strong>
-							<span>{{ $t(`clanWar.spells.${row.spell}.effect`) }}</span>
-						</p>
-						<p v-if="row.held && row.until" class="finished">
-							<ClanBattleCountdown :until="row.until" :clockOffset="clockOffset" :format="spellText" />
-						</p>
-						<p v-else-if="row.held" class="finished">
-							{{ row.lasting ? $t('clanWar.spells.active') : $t('clanWar.spells.ready', { count: row.held }) }}
-						</p>
-						<div v-if="row.blocked !== 'active'" class="cast">
-							<span class="gold" :class="{ short: userStore.gold < row.gold }">
-								{{ $n(row.gold) }} <img :src="getImgURL('icons', 'small_gold')" alt="" />
-							</span>
-							<em v-if="row.blocked">{{ $t('clanWar.spells.today') }}</em>
-							<button
-								v-else-if="member.canManage"
-								class="small"
-								type="button"
-								:disabled="busy || userStore.gold < row.gold"
-								@click="castSpell(row)"
-							>
-								{{ $t('clanWar.spells.cast') }}
-							</button>
-						</div>
-					</li>
-				</ul>
-				<p class="note">{{ $t('clanWar.spells.note') }}</p>
-			</section>
-
-			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
+			<section v-if="member && war.castle && !war.castle.rebuildAt && playing && shows('battle')">
 				<h3>{{ $t('clanWar.guards', { count: member.guards.length }) }}</h3>
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
+				<p v-if="picked && !dragging" class="note">{{ $t('clanWar.moveHint', { name: picked.name }) }}</p>
 				<ol v-if="member.guards.length" class="guards">
 					<li
 						v-for="(guard, index) in member.guards"
 						:key="guard.dinozId"
-						:class="{ fallen: guard.fallenAgainst.length }"
+						:class="{
+							fallen: guard.fallenAgainst.length,
+							picked: picked?.dinozId === guard.dinozId,
+							target: picked && picked.dinozId !== guard.dinozId
+						}"
+						:draggable="member.canManage"
+						@dragstart="drag($event, guard)"
+						@dragover.prevent
+						@drop.prevent="place(index)"
+						@dragend="picked = null"
+						@click="place(index)"
 					>
 						<div class="top">
 							<b class="order">{{ index + 1 }}</b>
 							<DinozMini class="portrait" :display="guard.display" :width="50" :height="85" still />
 							<div class="tools">
 								<button
-									v-if="member.canManage && index > 0"
+									v-if="member.canManage && member.guards.length > 1"
 									class="up"
 									type="button"
-									:disabled="busy"
-									:aria-label="$t('clanWar.moveUp', { name: guard.name })"
-									v-tippy="{ content: $t('clanWar.moveUp', { name: guard.name }), theme: 'small' }"
-									@click="moveUp(index)"
+									:aria-label="moveText(guard)"
+									v-tippy="{ content: moveText(guard), theme: 'small' }"
+									@click.stop="picked ? place(index) : pick(guard)"
 								>
-									▲
+									{{ picked && picked.dinozId !== guard.dinozId ? '✓' : '⇅' }}
 								</button>
 								<button
 									v-if="guard.mine"
 									class="up"
 									type="button"
-									:disabled="busy"
 									:aria-label="$t('clanWar.withdraw')"
 									v-tippy="{ content: $t('clanWar.withdraw'), theme: 'small' }"
-									@click="withdraw(guard.dinozId)"
+									@click.stop="withdraw(guard.dinozId)"
 								>
 									✕
 								</button>
@@ -284,7 +175,128 @@
 				</p>
 			</section>
 
-			<section v-if="war.wars.length">
+			<section v-if="member && war.castle && playing && shows('clan')" class="turnout">
+				<h3>{{ $t('clanWar.turnout.title') }}</h3>
+				<div class="life" role="img" :aria-label="turnoutText">
+					<i :style="{ width: `${(100 * Math.min(turnout.players, turnout.members)) / turnout.members}%` }" />
+					<span>{{ turnoutText }}</span>
+				</div>
+				<p>{{ $t('clanWar.turnout.mana', { mana: turnout.mana, max: turnout.maxMana }) }}</p>
+				<p v-if="member.takesPart" :class="{ done: turnout.days >= turnout.prizeDays }">
+					{{ $t('clanWar.turnout.days', { days: turnout.days, needed: turnout.prizeDays }) }}
+				</p>
+				<p class="note">{{ $t('clanWar.turnout.note') }}</p>
+			</section>
+
+			<section v-if="shows('clan') && war.castle && (war.allies.length || member?.allianceRequests.length || choosing)">
+				<h3>{{ $t('clanWar.allies.title') }}</h3>
+				<ul class="works allies">
+					<li v-for="request in member?.allianceRequests ?? []" :key="`request-${request.clanId}`" class="request">
+						<p>{{ $t('clanWar.allies.request', { clan: request.name }) }}</p>
+						<div class="answer">
+							<button class="small" type="button" :disabled="busy" @click="ally(request.clanId, request.name)">
+								{{ $t('clanWar.allies.accept') }}
+							</button>
+							<button class="small" type="button" :disabled="busy" @click="run(() => service.dropAlly(request.clanId))">
+								{{ $t('clanWar.allies.reject') }}
+							</button>
+						</div>
+					</li>
+					<template v-if="member">
+						<li v-for="row in member.allies" :key="row.clanId">
+							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
+							<div class="life" role="img" :aria-label="lifeText(row.life, row.maxLife)">
+								<i :style="{ width: `${(100 * row.life) / row.maxLife}%` }" />
+								<span>{{ lifeText(row.life, row.maxLife) }}</span>
+							</div>
+							<p>{{ row.placeId ? placeName(row.placeId) : $t('clanWar.inRuins') }}</p>
+							<p>{{ $t('clanWar.allies.cauldron', { mana: row.cauldron, max: row.maxCauldron }) }}</p>
+							<p>{{ $t('clanWar.allies.repaired', { life: row.repaired, max: row.maxRepaired }) }}</p>
+						</li>
+					</template>
+					<template v-else>
+						<li v-for="row in war.allies" :key="row.clanId">
+							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
+						</li>
+					</template>
+				</ul>
+				<p v-if="choosing" class="note">{{ $t('clanWar.allies.choose', { max: maxAllies }) }}</p>
+			</section>
+
+			<section v-if="member && war.castle && !war.castle.rebuildAt && playing && shows('castle')">
+				<h3>{{ $t('clanWar.works.title') }}</h3>
+				<ul class="works">
+					<li v-for="row in member.works" :key="row.work">
+						<p v-if="row.level" class="finished">
+							<strong>{{ $t(`clanWar.works.${row.work}.${row.level}`) }}</strong>
+							<span>{{ workEffect(row.work, row.level) }}</span>
+						</p>
+						<template v-if="row.next">
+							<p>
+								<strong>{{ $t(`clanWar.works.${row.work}.${row.level + 1}`) }}</strong>
+								<span>{{ workEffect(row.work, row.level + 1) }}</span>
+							</p>
+							<ClanBattleCountdown
+								v-if="row.readyAt"
+								class="ready"
+								:until="row.readyAt"
+								:clockOffset="clockOffset"
+								:format="workReady"
+							/>
+							<template v-else>
+								<ClanWarPrice :cost="row.next.cost" :treasure="member.treasure" />
+								<button
+									v-if="member.canManage"
+									class="small"
+									type="button"
+									:disabled="busy || building || !canPay(row.next.cost)"
+									@click="run(() => service.startWork(row.work))"
+								>
+									{{ $t('clanWar.works.start', { time: clock(row.next.ms) }) }}
+								</button>
+								<span v-else>{{ clock(row.next.ms) }}</span>
+							</template>
+						</template>
+					</li>
+				</ul>
+				<p class="note">{{ $t('clanWar.works.note') }}</p>
+			</section>
+
+			<section v-if="member && war.castle && !war.castle.rebuildAt && playing && shows('castle')">
+				<h3>{{ $t('clanWar.spells.title') }}</h3>
+				<ul class="works spells">
+					<li v-for="row in member.spells" :key="row.spell" :class="{ held: row.held }">
+						<p>
+							<strong>{{ $t(`clanWar.spells.${row.spell}.name`) }}</strong>
+							<span>{{ $t(`clanWar.spells.${row.spell}.effect`) }}</span>
+						</p>
+						<p v-if="row.held && row.until" class="finished">
+							<ClanBattleCountdown :until="row.until" :clockOffset="clockOffset" :format="spellText" />
+						</p>
+						<p v-else-if="row.held" class="finished">
+							{{ row.lasting ? $t('clanWar.spells.active') : $t('clanWar.spells.ready', { count: row.held }) }}
+						</p>
+						<div v-if="row.blocked !== 'active'" class="cast">
+							<span class="gold" :class="{ short: userStore.gold < row.gold }">
+								{{ $n(row.gold) }} <img :src="getImgURL('icons', 'small_gold')" alt="" />
+							</span>
+							<em v-if="row.blocked">{{ $t('clanWar.spells.today') }}</em>
+							<button
+								v-else-if="member.canManage"
+								class="small"
+								type="button"
+								:disabled="busy || userStore.gold < row.gold"
+								@click="castSpell(row)"
+							>
+								{{ $t('clanWar.spells.cast') }}
+							</button>
+						</div>
+					</li>
+				</ul>
+				<p class="note">{{ $t('clanWar.spells.note') }}</p>
+			</section>
+
+			<section v-if="war.wars.length && shows('battle')">
 				<h3>{{ $t('clanWar.wars') }}</h3>
 				<article v-for="row in war.wars" :key="row.id" class="battle" :class="row.outcome">
 					<header>
@@ -369,7 +381,7 @@
 				</article>
 			</section>
 
-			<section v-if="war.ranking.length">
+			<section v-if="war.ranking.length && shows('battle')">
 				<h3>{{ $t('clanWar.ranking') }}</h3>
 				<div class="scroll">
 					<table class="ranking">
@@ -459,13 +471,19 @@ import DinozMini from '../dinoz/DinozMini.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import ClanBattleCountdown from './ClanBattleCountdown.vue';
 import ClanBattleFight from './ClanBattleFight.vue';
+import ClanCastleScene from './ClanCastleScene.vue';
 import ClanWarPrice from './ClanWarPrice.vue';
 
 const REFRESH_MS = 60_000;
+/** The most Dinoz that attack together, so the most that defend. */
+const FULL_GROUP = 6;
+
+type WarTab = 'battle' | 'castle' | 'clan';
+type Guard = NonNullable<ClanWarView['member']>['guards'][number];
 
 export default defineComponent({
 	name: 'ClanWar',
-	components: { ClanBattleCountdown, ClanBattleFight, ClanWarPrice, DinozMini, DZDisclaimer },
+	components: { ClanBattleCountdown, ClanBattleFight, ClanCastleScene, ClanWarPrice, DinozMini, DZDisclaimer },
 	data() {
 		return {
 			clanStore: clanStore(),
@@ -474,6 +492,13 @@ export default defineComponent({
 			war: null as ClanWarView | null,
 			loaded: false,
 			busy: false,
+			chosenTab: 'battle' as WarTab,
+			/** The guard being moved, by dragging it or by choosing it and then its place. */
+			picked: null as Guard | null,
+			dragging: false,
+			/** Changes of the guards still being saved, one after another. */
+			saving: 0,
+			queue: Promise.resolve() as Promise<unknown>,
 			clockOffset: 0,
 			watching: null as string | null,
 			timer: 0,
@@ -494,6 +519,14 @@ export default defineComponent({
 		fighting(): boolean {
 			return !!this.war && ['war', 'final'].includes(this.war.season.phase);
 		},
+		/** Only members have all the sections; visitors see theirs together. */
+		tabs(): WarTab[] {
+			if (!this.member || !this.war?.castle || !this.playing) return [];
+			return this.war.castle.rebuildAt ? ['battle', 'clan'] : ['battle', 'castle', 'clan'];
+		},
+		tab(): WarTab {
+			return this.tabs.includes(this.chosenTab) ? this.chosenTab : 'battle';
+		},
 		phaseEnd(): string | null {
 			if (!this.war) return null;
 			const { phase, startAt, truceEndAt, finalAt, endAt } = this.war.season;
@@ -513,6 +546,15 @@ export default defineComponent({
 		moraleText(): string {
 			return this.$t('clanWar.morale', { morale: this.member?.morale ?? 0, max: CLAN_MORALE_MAX });
 		},
+		workLevels() {
+			return Object.fromEntries(this.member?.works.map(({ work, level }) => [work, level]) ?? []);
+		},
+		/** Those that would come out against a full group: the first of the list still able to fight. */
+		standing() {
+			const wars = this.war?.wars.filter(row => row.outcome === 'running').length ?? 0;
+			const able = this.member?.guards.filter(guard => guard.life > 0 && (!wars || guard.fallenAgainst.length < wars));
+			return able?.slice(0, FULL_GROUP) ?? [];
+		},
 		/** Only one work at a time. */
 		building(): boolean {
 			return this.member?.works.some(row => row.readyAt) ?? false;
@@ -523,8 +565,14 @@ export default defineComponent({
 		}
 	},
 	methods: {
+		shows(tab: WarTab): boolean {
+			return this.tabs.length === 0 || this.tab === tab;
+		},
 		show(war: ClanWarView | null) {
+			// What is on the screen is newer until the last change is saved.
+			if (this.saving) return;
 			this.war = war;
+			this.picked = this.member?.guards.find(guard => guard.dinozId === this.picked?.dinozId) ?? null;
 			this.loaded = true;
 			if (war) this.clockOffset = new Date(war.serverTime).getTime() - Date.now();
 		},
@@ -552,13 +600,46 @@ export default defineComponent({
 				this.busy = false;
 			}
 		},
-		withdraw(dinozId: number) {
-			return this.run(() => ClanWarService.removeGuard(dinozId));
+		/** Guards change on the screen at once, so that several can be moved or withdrawn in a row. */
+		async save(change: () => Promise<void>) {
+			this.saving++;
+			this.queue = this.queue.then(change).catch(err => errorHandler.handle(err, this.$toast));
+			await this.queue;
+			if (--this.saving === 0) await this.load();
 		},
-		moveUp(index: number) {
-			const order = this.member!.guards.map(guard => guard.dinozId);
-			[order[index - 1], order[index]] = [order[index], order[index - 1]];
-			return this.run(() => ClanWarService.orderGuards(order));
+		withdraw(dinozId: number) {
+			const { guards } = this.member!;
+			this.picked = null;
+			guards.splice(
+				guards.findIndex(guard => guard.dinozId === dinozId),
+				1
+			);
+			return this.save(() => ClanWarService.removeGuard(dinozId));
+		},
+		moveText({ dinozId, name }: Guard): string {
+			return this.picked && this.picked.dinozId !== dinozId
+				? this.$t('clanWar.moveHere', { name: this.picked.name })
+				: this.$t('clanWar.move', { name });
+		},
+		pick(guard: Guard) {
+			this.dragging = false;
+			this.picked = guard;
+		},
+		drag(event: DragEvent, guard: Guard) {
+			event.dataTransfer?.setData('text/plain', guard.name);
+			this.dragging = true;
+			this.picked = guard;
+		},
+		/** Puts the chosen guard in a place of the list; in its own, it just stays. */
+		place(index: number) {
+			if (!this.picked) return;
+			const { guards } = this.member!;
+			const from = guards.findIndex(guard => guard.dinozId === this.picked!.dinozId);
+			this.picked = null;
+			if (from < 0 || from === index) return;
+			guards.splice(index, 0, ...guards.splice(from, 1));
+			const order = guards.map(guard => guard.dinozId);
+			return this.save(() => ClanWarService.orderGuards(order));
 		},
 		async declare(clanId: number, name: string) {
 			const accepted = await this.$confirm({
@@ -612,10 +693,6 @@ export default defineComponent({
 		},
 		fightersOf(warId: number) {
 			return this.member?.fighters.filter(fighter => fighter.warId === warId) ?? [];
-		},
-		/** The same stages as the castle of the fights. */
-		wallImage(life: number, maxLife: number): string {
-			return ['castle_0', 'castle_1', 'castle_2', 'castle_ruin'][Math.floor((1 - life / maxLife) * 3)];
 		},
 		placeName(placeId: number): string {
 			const place = Object.values(placeListv2).find(entry => entry.placeId === placeId);
@@ -734,6 +811,34 @@ h4 {
 	font-weight: bold;
 	text-align: center;
 }
+.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 10px;
+	border-bottom: 2px solid #a5512d;
+	button {
+		padding: 5px 12px;
+		border: 1px solid #c97d49;
+		border-bottom: 0;
+		border-radius: 6px 6px 0 0;
+		background: #f9ddb0;
+		color: #a5512d;
+		font-family: 'Berlin Sans FB Demi', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+		font-size: 16px;
+		font-variant: small-caps;
+		font-weight: bold;
+		cursor: pointer;
+		&.active {
+			background: linear-gradient(#c97d49, #a5512d);
+			color: #fff;
+		}
+		@media (max-width: 539px) {
+			padding: 5px 6px;
+			font-size: 13px;
+		}
+	}
+}
 .alert {
 	color: #c22a12;
 	font-weight: bold;
@@ -743,29 +848,25 @@ h4 {
 	text-align: center;
 }
 .castle {
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: 1fr auto;
 	margin-top: 8px;
 	overflow: hidden;
 	border: 1px solid #c97d49;
 	border-radius: 6px;
 	background: linear-gradient(105deg, #fbe5c0 40%, #dcc48a);
+	@media (max-width: 539px) {
+		grid-template-columns: 1fr;
+		justify-items: center;
+	}
 }
 .keep {
-	flex: 1;
 	min-width: 0;
 	padding: 12px;
-}
-.wall {
-	flex: none;
-	align-self: flex-end;
-	width: 125px;
-	height: 240px;
-	&.red {
-		filter: url('#clan-castle-red');
-	}
-	&.black {
-		filter: brightness(0.7);
+	@media (max-width: 539px) {
+		order: 1;
+		width: 100%;
+		box-sizing: border-box;
 	}
 }
 .place {
@@ -819,7 +920,24 @@ h4 {
 		font-weight: bold;
 	}
 }
-.recipe .button,
+.recipe {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 1 / -1;
+	align-items: center;
+	gap: 6px 14px;
+	padding: 8px 12px;
+	border-top: 1px solid #e0b27a;
+	@media (max-width: 539px) {
+		order: 2;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	h4,
+	p {
+		margin: 0;
+	}
+}
 .build .button {
 	display: block;
 	margin-top: 8px;
@@ -1001,6 +1119,18 @@ h4 {
 	.tools {
 		flex-direction: column;
 		align-items: flex-end;
+	}
+	li[draggable='true'] {
+		cursor: grab;
+	}
+	.picked {
+		border-color: #a5512d;
+		background: #f2c27e;
+	}
+	.target {
+		border-style: dashed;
+		border-color: #a5512d;
+		cursor: pointer;
 	}
 	.fallen {
 		.portrait {

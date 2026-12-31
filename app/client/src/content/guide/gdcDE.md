@@ -85,7 +85,7 @@ Bring einen Dinoz an den Ort deiner Burg und benutze die Aktion **Burg verteidig
 
 ![Verteidiger einer Burg](asset://guide/clan_guards_DE)
 
-- ![](asset://icons/info_button) Es kommen so viele Verteidiger heraus, wie es Angreifer gibt, und mindestens 3, wenn genug da sind. Sie kommen in der Reihenfolge der Liste: Stell die besten nach vorn.
+- ![](asset://icons/info_button) Es kommen so viele Verteidiger heraus, wie es Angreifer gibt, und mindestens 3, wenn genug da sind. Sie kommen in der Reihenfolge der Liste: Stell die besten nach vorn. Um einen zu verschieben, zieh ihn, oder drücke **⇅** und dann seinen neuen Platz.
 - ![](asset://icons/info_button) Auch die Einmalgegenstände der Verteidiger werden verbraucht.
 - ![](asset://icons/info_button) Auch ein Dinoz, der beim Verteidigen fällt, kehrt erst nach dem Ende dieses Krieges zurück. Die Liste zeigt, wer gefallen ist: Denk daran, andere zu bringen.
 - ![](asset://icons/info_button) Ohne Verteidiger schlagen die Angreifer direkt auf die Mauer ein.
