@@ -138,3 +138,15 @@ it('uses game terms in both directions without translating link text or code', a
 	expect(await translateText('Pergamino D', 'de')).toBe('Schriftrolle D');
 	expect(await translateText('Compétences', 'en')).toBe('Skills');
 });
+
+it('translates the official signature as a team, never equipment', async () => {
+	for (const [lang, signature] of [
+		['fr', 'L’équipe de DinoLegado'],
+		['en', 'The DinoLegado team'],
+		['de', 'Das DinoLegado-Team'],
+		['es', 'El equipo de DinoLegado']
+	] as const) {
+		expect(await translateText('**El equipo de DinoLegado**', lang)).toBe('**' + signature + '**');
+		expect(await translateText(signature, 'es')).toBe('El equipo de DinoLegado');
+	}
+});

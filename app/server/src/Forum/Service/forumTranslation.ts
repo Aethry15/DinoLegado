@@ -12,7 +12,7 @@ export const translationBody = z
 const pending = new Map<string, { result: Promise<string | null>; preview?: string; promote?: () => void }>();
 
 function sourceHash(content: string) {
-	return createHash('sha256').update('glossary-v1:').update(content).digest('hex');
+	return createHash('sha256').update('glossary-v2:').update(content).digest('hex');
 }
 async function cachedBody(messageId: number, lang: ForumLanguage, hash: string) {
 	const [cached] = await prisma.$queryRaw<
@@ -132,7 +132,7 @@ export async function warmRecentTranslation() {
  CROSS JOIN (VALUES ('fr'),('de'),('en'),('es')) AS l(lang)
  WHERE m."deletedAt" IS NULL AND t."deletedAt" IS NULL
  AND m."updatedAt">now()-interval '1 day' AND char_length(m.content)>=1200
- AND NOT EXISTS (SELECT 1 FROM public.forum_translation c WHERE c."messageId"=m.id AND c.lang=l.lang AND c.source_hash=encode(sha256(convert_to('glossary-v1:'||m.content,'UTF8')),'hex'))
+ AND NOT EXISTS (SELECT 1 FROM public.forum_translation c WHERE c."messageId"=m.id AND c.lang=l.lang AND c.source_hash=encode(sha256(convert_to('glossary-v2:'||m.content,'UTF8')),'hex'))
  ORDER BY m.id DESC,l.lang LIMIT 1`;
 		if (!item || pending.size || Date.now() - lastRequest < 120000) return;
 		const hash = sourceHash(item.content);
