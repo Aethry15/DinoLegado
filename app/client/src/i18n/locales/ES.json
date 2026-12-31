@@ -59,7 +59,7 @@
 		"occupied": "En este momento el Dino se encuentra en combate.",
 		"pageTitle": "DinoLegado [ Campeonato de Clanes ]",
 		"title": "Campeonato de Clanes",
-		"help": "El Campeonato de Clanes se juega cada dos meses. Los ocho mejores de la fase de grupos pasan a las eliminatorias. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Los clanes inscritos pueden recibir solicitudes, aceptar miembros y expulsarlos hasta que empiece el primer combate de las eliminatorias. También puedes salir de tu clan hasta ese momento. Si sales, conservas su premio, salvo que entres en otro clan inscrito.",
+		"help": "El Campeonato de Clanes se juega cuatro veces al año: en marzo, junio, septiembre y diciembre. Los ocho mejores de la fase de grupos pasan a las eliminatorias. Pulsa en un marcador para ver su tablero. Solo pueden luchar Dinos de nivel 25 o menos. Los clanes inscritos pueden recibir solicitudes, aceptar miembros y expulsarlos hasta que empiece el primer combate de las eliminatorias. También puedes salir de tu clan hasta ese momento. Si sales, conservas su premio, salvo que entres en otro clan inscrito.",
 		"noBattles": "Este clan todavía no ha disputado ninguna batalla.",
 		"status": {
 			"scheduled": "Programada",

@@ -59,7 +59,7 @@
 		"occupied": "Der Dino befindet sich gerade im Kampf.",
 		"pageTitle": "DinoLegado [ Clan-Meisterschaft ]",
 		"title": "Clan-Meisterschaft",
-		"help": "Die Clan-Meisterschaft findet alle zwei Monate statt. Die acht besten Clans der Gruppenphase erreichen die K.-o.-Runden. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Angemeldete Clans können bis zum Beginn des ersten K.-o.-Kampfes Bewerbungen entgegennehmen und Mitglieder aufnehmen oder ausschließen. Bis dahin kannst du auch selbst austreten. Du behältst dann den Preis deines Clans, außer du trittst einem anderen angemeldeten Clan bei.",
+		"help": "Die Clan-Meisterschaft findet viermal im Jahr statt: im März, Juni, September und Dezember. Die acht besten Clans der Gruppenphase erreichen die K.-o.-Runden. Klicke auf ein Ergebnis, um das Schlachtfeld zu sehen. Nur Dinoz bis Stufe 25 dürfen kämpfen. Angemeldete Clans können bis zum Beginn des ersten K.-o.-Kampfes Bewerbungen entgegennehmen und Mitglieder aufnehmen oder ausschließen. Bis dahin kannst du auch selbst austreten. Du behältst dann den Preis deines Clans, außer du trittst einem anderen angemeldeten Clan bei.",
 		"noBattles": "Dieser Clan hat noch keine Schlacht ausgetragen.",
 		"status": {
 			"scheduled": "Geplant",

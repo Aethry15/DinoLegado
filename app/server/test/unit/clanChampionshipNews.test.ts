@@ -35,7 +35,7 @@ describe('closing news of the Clan Championship', () => {
 		expect(es.content).toContain('- Campeón: Los Raptores');
 		expect(es.content).toContain('- Finalista: Garra Roja');
 		expect(es.content).toContain('- Semifinalistas: Tormenta y Bosque Eterno');
-		expect(es.content).toContain('12 de febrero');
+		expect(es.content).toContain('12 de marzo');
 	});
 
 	it('does nothing twice for the same championship, nor without a champion', async () => {

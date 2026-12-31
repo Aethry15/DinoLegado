@@ -59,7 +59,7 @@
 		"occupied": "Le Dino est actuellement en combat.",
 		"pageTitle": "DinoLegado [ Championnat des Clans ]",
 		"title": "Championnat des Clans",
-		"help": "Le Championnat des Clans a lieu tous les deux mois. Les huit meilleurs clans de la phase de groupes passent en phase finale. Cliquez sur un score pour voir le plateau. Seuls les Dinoz de niveau 25 ou moins peuvent combattre. Les clans inscrits peuvent recevoir des candidatures, accepter des membres et en exclure jusqu’au début du premier combat de la phase finale. Vous pouvez aussi quitter votre clan jusque-là. Si vous partez, vous gardez sa récompense, sauf si vous rejoignez un autre clan inscrit.",
+		"help": "Le Championnat des Clans a lieu quatre fois par an : en mars, juin, septembre et décembre. Les huit meilleurs clans de la phase de groupes passent en phase finale. Cliquez sur un score pour voir le plateau. Seuls les Dinoz de niveau 25 ou moins peuvent combattre. Les clans inscrits peuvent recevoir des candidatures, accepter des membres et en exclure jusqu’au début du premier combat de la phase finale. Vous pouvez aussi quitter votre clan jusque-là. Si vous partez, vous gardez sa récompense, sauf si vous rejoignez un autre clan inscrit.",
 		"noBattles": "Ce clan n’a encore disputé aucune bataille.",
 		"status": {
 			"scheduled": "Programmée",

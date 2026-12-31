@@ -57,11 +57,13 @@ describe('clan championship calendar', () => {
 		expect(openClanChampionshipWindow(new Date('2026-12-15T20:00:00Z'))).toBeNull();
 	});
 
-	it('is held every two months', () => {
-		expect(openClanChampionshipWindow(new Date('2027-01-13T12:00:00Z'))).toBeNull();
-		expect(openClanChampionshipWindow(new Date('2027-02-13T12:00:00Z'))).not.toBeNull();
+	it('is held four times a year: in March, June, September and December', () => {
+		const months = Array.from({ length: 12 }, (_, month) => month + 1);
+		expect(months.filter(month => openClanChampionshipWindow(new Date(Date.UTC(2027, month - 1, 13, 12))))).toEqual([
+			3, 6, 9, 12
+		]);
 		expect(nextClanChampionshipWindow(new Date('2026-12-20T00:00:00Z')).registrationAt.toISOString()).toBe(
-			'2027-02-12T00:00:00.000Z'
+			'2027-03-12T00:00:00.000Z'
 		);
 		expect(nextClanChampionshipWindow(new Date('2026-12-01T00:00:00Z')).registrationAt.toISOString()).toBe(
 			'2026-12-12T00:00:00.000Z'
@@ -213,13 +215,13 @@ describe('clan championship finals', () => {
 describe('nextClanChampionshipRoundStart', () => {
 	const day = 24 * 60 * 60 * 1000;
 	it('starts every round at the same hour, two days after the one before', () => {
-		const starts = [new Date('2027-02-15T20:00:00.000Z')];
+		const starts = [new Date('2027-03-15T20:00:00.000Z')];
 		for (let round = 1; round < 7; round++) {
 			const end = new Date(starts[round - 1]!.getTime() + CLAN_BATTLE_DURATION_MS);
 			starts.push(nextClanChampionshipRoundStart(end, new Date(end.getTime() + 5 * 60 * 1000)));
 		}
 		expect(starts.map(start => start.toISOString())).toEqual(
-			[15, 17, 19, 21, 23, 25, 27].map(date => `2027-02-${date}T20:00:00.000Z`)
+			[15, 17, 19, 21, 23, 25, 27].map(date => `2027-03-${date}T20:00:00.000Z`)
 		);
 	});
 
