@@ -107,3 +107,34 @@ it('delivers the first preview before starting any further batch', async () => {
 	expect(order.slice(0, 3)).toEqual(['translate', 'preview', 'translate']);
 	expect(order.filter(step => step === 'translate')).toHaveLength(3);
 });
+
+it.each(['fr', 'es', 'en', 'de'] as const)(
+	'keeps native names, time, emoji sequences and punctuation in %s',
+	async lang => {
+		const mock = vi.fn(async (url: string, opts: RequestInit) =>
+			Response.json(
+				url.endsWith('detect')
+					? [{ language: lang === 'es' ? 'fr' : 'es' }]
+					: { translatedText: JSON.parse(String(opts.body)).q.map(() => 'OK') }
+			)
+		);
+		vi.stubGlobal('fetch', mock);
+		const input =
+			'**🌍 Ana Tomía 🧑🏽‍🚀 ❤️ :fire: 🇵🇪 1️⃣ @Élodie Quetzu DinoLegado Aethry kakashi96 Shuramone 00:00 UTC**, texto 12:34:56 GMT+1';
+		expect(await translateText(input, lang, undefined, undefined, false, 'Shuramone')).toBe(
+			input.replace('texto', 'OK')
+		);
+		expect(JSON.parse(String(mock.mock.calls[1][1].body)).q).toEqual(['texto']);
+	}
+);
+it('uses game terms in both directions without translating link text or code', async () => {
+	expect(
+		await translateText(
+			'¡Buenas, maestros! **Tienda Demonio** [Dino](https://example.org) 1 de enero a las 00:00 UTC',
+			'fr'
+		)
+	).toBe('Bonjour, maîtres ! **Boutique des démons** [Dino](https://example.org) 1er janvier à 00:00 UTC');
+	expect(await translateText('Demon Shop :fire: `skill`', 'es')).toBe('Tienda Demonio :fire: `skill`');
+	expect(await translateText('Pergamino D', 'de')).toBe('Schriftrolle D');
+	expect(await translateText('Compétences', 'en')).toBe('Skills');
+});

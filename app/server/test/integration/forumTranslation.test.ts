@@ -64,6 +64,33 @@ it('shares translations of visible messages, invalidates edits and rejects delet
 		expect(both.map(r => r.statusCode)).toEqual([200, 200]);
 		expect(fetchMock).toHaveBeenCalledTimes(2);
 
+		await edit({ content: 'Nuevo mensaje' });
+		fetchMock.mockClear();
+		// Delay a real cache miss until the second request has committed and removed its job.
+		let release!: () => void, entered!: () => void;
+		const gateRead = new Promise<void>(r => {
+			release = r;
+		});
+		const readStarted = new Promise<void>(r => {
+			entered = r;
+		});
+		const query = prisma.$queryRaw.bind(prisma);
+		const spy = vi.spyOn(prisma, '$queryRaw').mockImplementationOnce(async (...args) => {
+			const rows = await query(...args);
+			entered();
+			await gateRead;
+			return rows;
+		});
+		const slow = call().then(r => r);
+		try {
+			await readStarted;
+			expect((await call()).statusCode).toBe(200);
+		} finally {
+			release();
+			spy.mockRestore();
+		}
+		expect((await slow).json().content).toBe('Bonjour');
+		expect(fetchMock).toHaveBeenCalledTimes(2);
 		await edit({ content: 'Un mensaje largo' });
 		fetchMock.mockImplementationOnce(async () => {
 			await new Promise(resolve => setTimeout(resolve, 3900));
