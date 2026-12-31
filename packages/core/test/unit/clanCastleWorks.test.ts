@@ -16,7 +16,7 @@ import {
 import { Ingredient } from '../../src/models/ingredients/ingredientList.js';
 
 const HOUR = 60 * 60 * 1000;
-const START = new Date('2027-03-01T20:00:00Z');
+const START = new Date('2027-02-01T20:00:00Z');
 const at = (hours: number) => new Date(START.getTime() + hours * HOUR);
 const castle = (changes: Partial<ClanCastleState> = {}): ClanCastleState => ({
 	...BARE_CLAN_CASTLE,

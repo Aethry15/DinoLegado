@@ -21,8 +21,11 @@ export const CLAN_WAR_TRUCE_DAYS = 2;
 export const CLAN_WAR_FINAL_DAYS = 3;
 /** A season is announced this long before it starts; until then, the last one's ranking stays up. */
 export const CLAN_WAR_ANNOUNCE_MS = 14 * DAY;
-/** March, July and November. Championships are played in the even months, so the two never overlap. */
-const SEASON_MONTHS: readonly number[] = [2, 6, 10];
+/**
+ * From the 1st of February, July and November. Championships are played in March, June, September and
+ * December, from the 12th on, so the two never overlap.
+ */
+const SEASON_MONTHS: readonly number[] = [1, 6, 10];
 const SEASON_START_HOUR = 20;
 
 export type ClanWarPhase = 'scheduled' | 'truce' | 'war' | 'final' | 'finished';

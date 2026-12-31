@@ -31,17 +31,17 @@ const at = (iso: string) => new Date(iso);
 
 describe('season', () => {
 	it.each([
-		['2027-01-10T00:00:00Z', '2027-03-01T20:00:00.000Z'],
-		['2027-03-29T19:59:59Z', '2027-03-01T20:00:00.000Z'],
-		['2027-03-29T20:00:00Z', '2027-07-01T20:00:00.000Z'],
+		['2027-01-10T00:00:00Z', '2027-02-01T20:00:00.000Z'],
+		['2027-03-01T19:59:59Z', '2027-02-01T20:00:00.000Z'],
+		['2027-03-01T20:00:00Z', '2027-07-01T20:00:00.000Z'],
 		['2027-11-15T00:00:00Z', '2027-11-01T20:00:00.000Z'],
-		['2027-12-31T23:00:00Z', '2028-03-01T20:00:00.000Z']
+		['2027-12-31T23:00:00Z', '2028-02-01T20:00:00.000Z']
 	])('at %s it is the one starting %s', (now, start) => {
 		expect(currentOrNextClanWarSeason(at(now)).startAt.toISOString()).toBe(start);
 	});
 
 	it('goes through truce, war and final assault', () => {
-		const season = clanWarSeasonDates(at('2027-03-01T20:00:00Z'));
+		const season = clanWarSeasonDates(at('2027-02-01T20:00:00Z'));
 		const phaseAt = (hours: number) => clanWarPhase(season, new Date(season.startAt.getTime() + hours * HOUR));
 		expect([-1, 0, 47, 48, 599, 600, 671, 672].map(phaseAt)).toEqual([
 			'scheduled',
@@ -74,14 +74,14 @@ describe('castle', () => {
 });
 
 describe('the castle as time goes by', () => {
-	const season = clanWarSeasonDates(at('2027-03-01T20:00:00Z'));
+	const season = clanWarSeasonDates(at('2027-02-01T20:00:00Z'));
 	const castle = (changes: Partial<ClanCastleState> = {}): ClanCastleState => ({
 		...BARE_CLAN_CASTLE,
 		placeId: CLAN_CASTLE_PLACES[0],
 		life: 300,
 		castleMana: 100,
 		savedMana: 0,
-		settledAt: at('2027-03-04T20:00:00Z'),
+		settledAt: at('2027-02-04T20:00:00Z'),
 		rebuildAt: null,
 		protectedUntil: null,
 		...changes
@@ -89,39 +89,39 @@ describe('the castle as time goes by', () => {
 	const settle = (state: ClanCastleState, now: string) => settleClanCastle(state, season, at(now), () => 0);
 
 	it('makes mana, and the King puts 5 % away at midnight', () => {
-		expect(settle(castle(), '2027-03-04T23:00:00Z')).toMatchObject({ castleMana: 112, savedMana: 0 });
-		const next = settle(castle(), '2027-03-05T01:00:00Z');
+		expect(settle(castle(), '2027-02-04T23:00:00Z')).toMatchObject({ castleMana: 112, savedMana: 0 });
+		const next = settle(castle(), '2027-02-05T01:00:00Z');
 		expect(next.castleMana).toBeCloseTo(116 * 0.95 + 4);
 		expect(next.savedMana).toBeCloseTo(116 * 0.05);
 	});
 
 	it('gives the same result however often it is brought up to date', () => {
-		let often = castle({ rebuildAt: at('2027-03-05T06:30:00Z'), life: 0 });
+		let often = castle({ rebuildAt: at('2027-02-05T06:30:00Z'), life: 0 });
 		for (let hour = 21; hour < 21 + 72; hour++) {
-			often = settle(often, new Date(Date.UTC(2027, 2, 4, hour, 17)).toISOString());
+			often = settle(often, new Date(Date.UTC(2027, 1, 4, hour, 17)).toISOString());
 		}
-		const once = settle(castle({ rebuildAt: at('2027-03-05T06:30:00Z'), life: 0 }), often.settledAt.toISOString());
+		const once = settle(castle({ rebuildAt: at('2027-02-05T06:30:00Z'), life: 0 }), often.settledAt.toISOString());
 		expect(once.castleMana).toBeCloseTo(often.castleMana);
 		expect(once.savedMana).toBeCloseTo(often.savedMana);
 		expect({ ...once, castleMana: 0, savedMana: 0 }).toEqual({ ...often, castleMana: 0, savedMana: 0 });
 	});
 
 	it('makes nothing in ruins, then stands again elsewhere, whole and protected', () => {
-		const ruins = castle({ life: 0, rebuildAt: at('2027-03-04T23:00:00Z') });
-		expect(settle(ruins, '2027-03-04T22:59:00Z')).toMatchObject({ castleMana: 100, life: 0 });
-		const rebuilt = settle(ruins, '2027-03-04T23:30:00Z');
+		const ruins = castle({ life: 0, rebuildAt: at('2027-02-04T23:00:00Z') });
+		expect(settle(ruins, '2027-02-04T22:59:00Z')).toMatchObject({ castleMana: 100, life: 0 });
+		const rebuilt = settle(ruins, '2027-02-04T23:30:00Z');
 		expect(rebuilt).toMatchObject({ castleMana: 102, life: 300, rebuildAt: null });
 		expect(rebuilt.placeId).not.toBe(ruins.placeId);
-		expect(rebuilt.protectedUntil?.toISOString()).toBe('2027-03-05T23:00:00.000Z');
+		expect(rebuilt.protectedUntil?.toISOString()).toBe('2027-02-05T23:00:00.000Z');
 	});
 
 	it('gets back half of the life lost when repaired, but not while in ruins', () => {
 		expect([300, 99, 12].map(life => repairedClanCastleLife(castle({ life })))).toEqual([300, 200, 156]);
-		expect(repairedClanCastleLife(castle({ life: 0, rebuildAt: at('2027-03-06T00:00:00Z') }))).toBe(0);
+		expect(repairedClanCastleLife(castle({ life: 0, rebuildAt: at('2027-02-06T00:00:00Z') }))).toBe(0);
 	});
 
 	it('keeps everything at stake in the final assault and stops when the season ends', () => {
-		const last = settle(castle({ settledAt: at('2027-03-27T20:00:00Z') }), '2027-04-20T00:00:00Z');
+		const last = settle(castle({ settledAt: at('2027-02-27T20:00:00Z') }), '2027-03-20T00:00:00Z');
 		expect(last).toMatchObject({ castleMana: 100 + 48 * 4, savedMana: 0, settledAt: season.endAt });
 	});
 });

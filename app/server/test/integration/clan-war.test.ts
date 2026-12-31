@@ -39,7 +39,7 @@ import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
 
 const HOUR = 60 * 60 * 1000;
-const START = new Date('2027-03-01T20:00:00Z');
+const START = new Date('2027-02-01T20:00:00Z');
 const season = clanWarSeasonDates(START);
 
 const at = (hours: number) => vi.setSystemTime(START.getTime() + hours * HOUR);
