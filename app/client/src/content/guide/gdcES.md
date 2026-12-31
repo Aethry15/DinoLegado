@@ -1,64 +1,127 @@
-# Guerra de Clanes
+# Guerra de clanes
 
-¡Los clanes también pueden enfrentarse entre sí en la Guerra de Clanes! Aquí están los principios y reglas:
+Cada clan levanta un castillo que produce **maná**. Asalta los castillos rivales para llevarte el suyo y defiende el tuyo: gana el clan que termina con más maná.
 
-## El Tesoro del Clan
+Todo se dirige desde la pestaña **Guerra de clanes** de la página de tu clan.
 
-Cada Clan tiene un Tesoro que corresponde al valor de los ingredientes disponibles en el Clan.
+## Calendario
 
-Para llenar el Tesoro del Clan, cada miembro puede donar todo o parte de sus ingredientes recolectados durante sus acciones de recolección. Desde la página de Ingredientes en el menú de la derecha, tendrás acceso a un botón para "Donar al clan".
+La guerra dura **28 días**. Empieza el día 1 de febrero, de julio y de noviembre, a las 20:00 (hora del juego), y tiene tres partes:
 
-El tesoro tiene diferentes usos, aquí los tienes:
+- ![](asset://icons/info_button) **Tregua**, los 2 primeros días. Se levantan los castillos y se colocan los defensores. Nadie puede declarar la guerra.
+- ![](asset://icons/info_button) **Guerra.** Los clanes se declaran la guerra y asaltan los castillos.
+- ![](asset://icons/info_button) **Asalto final**, los 3 últimos días. El Rey deja de guardar maná: todo el que quede en los castillos se puede robar.
 
-- ![](asset://icons/info_button) _La construcción/reconstrucción del castillo_
-- ![](asset://icons/info_button) _Declarar la guerra a otro clan_
-- ![](asset://icons/info_button) _El pago al recaudador de impuestos_
+Pueden luchar todos los Dinos que quieras, de cualquier nivel. Solo participan los miembros que entraron en el clan antes de que terminara la tregua; quien llegue después luchará en la próxima.
 
-## El castillo del Clan
+## Quién dirige la guerra
 
-Cada Clan puede construir su propio Castillo desde la pestaña **Castillo**. Para construirlo, necesitas ingredientes que se tomarán de tu Tesoro. Sólo el líder del Clan puede iniciar la primera construcción del Castillo.
+El líder, los oficiales y los miembros con el derecho **Puede dirigir la guerra de clanes** levantan el castillo, lo mejoran, lanzan hechizos, declaran la guerra y ordenan a los defensores. Los demás miembros pueden donar ingredientes, defender y atacar.
 
-Una vez construido el castillo, es posible asignar defensores que garantizarán la protección del castillo durante los ataques enemigos. Para asignar a uno de tus dinos para defender el castillo, debes ir a la ubicación de tu castillo y realizar la acción **Defender el castillo**.
+## El tesoro del clan
 
-Si todos los defensores mueren durante una pelea o no hay más defensores, el castillo sufrirá daños y, por lo tanto, quedará dañado.
+El castillo, sus mejoras y las declaraciones de guerra se pagan con los ingredientes del tesoro. Para llenarlo, usa el botón **Donar al clan** de la página de Ingredientes.
 
-Aquí hay un ejemplo de la pestaña Castillo:
+El castillo, la receta del día y las declaraciones cuestan más cuantos más miembros activos tenga el clan. Cuenta como activo quien se conectó en los últimos 7 días.
 
-![Guerra de Clanes](asset://guide/castle)
+## El castillo
 
-La página del Castillo resume lo siguiente:
+El castillo aparece en un lugar al azar de los alrededores de Dinovilla. Su muralla tiene **300 PV** y empieza con **100 de maná**.
 
-- ![](asset://icons/info_button) _La localización del Castillo_
-- ![](asset://icons/info_button) _Su estado: los puntos de vida, como se muestra en la imagen de arriba. Como base, el castillo tiene 300 :pv: puntos de vida._
+![Castillo de un clan](asset://guide/clan_castle_ES)
 
-## Declarar una guerra
+El maná se consigue así:
 
-Esta pestaña te permite ver toda la información sobre las guerras, como los clanes que estás atacando, los clanes que te están atacando y las guerras que ya has ganado contra clanes adversarios.
+- ![](asset://icons/info_button) **El castillo** produce 4 de maná por hora mientras está en pie.
+- ![](asset://icons/info_button) **La receta del día** convierte tres ingredientes en 60 de maná, una vez al día. Cambia a medianoche.
+- ![](asset://icons/info_button) **Los asaltos** roban maná del castillo rival.
+- ![](asset://icons/info_button) **Resistir** una guerra que te declararon da 40 de maná, si tu castillo recibió al menos 3 asaltos.
 
-Para iniciar una guerra, necesitas tener suficientes ingredientes en tu tesoro. Una guerra dura un máximo de **100 horas** y no se puede cancelar. Para ganar la guerra, tendrás que destruir el castillo enemigo.
+Cada medianoche el Rey guarda el 5 % del maná del castillo. Ese maná cuenta para la clasificación y nadie puede robarlo.
 
-## Los Ataques
+## Declarar la guerra
 
-Para atacar un castillo, primero necesitarás localizarlo, por lo que necesitarás mover tus Dinos hasta encontrar el castillo enemigo. Luego simplemente presionas el botón **Atacar** y verás a tu grupo de Dinos peleando contra los defensores del castillo o, en caso no hayan, atacando directamente el castillo.
+Elige un rival en la **Clasificación** y pulsa **Declarar**. El precio sube con el maná que tenga su castillo. Cada guerra dura **48 horas**, y los dos clanes pueden atacarse.
 
-Estos combates tienen un límite de tiempo. Si derrotas a los defensores dentro de este tiempo, todos tus Dinos atacarán el castillo del oponente.
+- ![](asset://icons/info_button) Un clan puede declarar una guerra y recibir otra a la vez, no más.
+- ![](asset://icons/info_button) No se puede declarar a un clan que tenga menos de la mitad de tu maná.
+- ![](asset://icons/info_button) Tampoco a un castillo en ruinas o protegido.
 
-Al destruir el castillo enemigo ganarás la guerra, mientras que, si tu castillo es destruido, perderás.
+## Atacar
 
-Aquí hay un ejemplo de un ataque a un castillo:
+Primero hay que encontrar el castillo rival. Viaja con tus Dinos por los alrededores de Dinovilla: cuando lleguen a su lugar, el líder del grupo tendrá la acción **Atacar el castillo** y todo tu clan verá dónde está.
 
-![Guerra de Clanes](asset://guide/attack_castle)
+![Asalto a un castillo](asset://guide/attack_castle)
 
-## La Defensa
+- ![](asset://icons/info_button) Cada Dino empieza la guerra con **1 asalto**, gana otro cada **6 horas** y guarda hasta 3.
+- ![](asset://icons/info_button) Atacar no gasta la acción del día ni la vida de tus Dinos. Los objetos de un solo uso sí se gastan.
+- ![](asset://icons/info_button) Si tu grupo vence a los defensores, cada Dino que siga en pie quita **6** :pv: a la muralla. Con un Ariete golpea dos veces.
+- ![](asset://icons/info_button) Si hay empate o se acaba el tiempo del combate, la muralla no sufre daños.
+- ![](asset://icons/info_button) El Dino que cae atacando queda fuera hasta el final de esa guerra.
 
-Cuando tu Clan es atacado, es importante preparar una buena defensa para no perder la Guerra lanzada por un clan enemigo o cuando tu mismo clan declara la guerra.
+Cuanto más daño hagas a la muralla, más maná robas. Derribarla entera da más, y atacar a un clan con más maná que el tuyo también; a uno con menos, da menos. Derribar otra vez el castillo del mismo clan da la mitad; la tercera vez, la cuarta parte; después, nada.
 
-El líder del Clan, así como los miembros con los derechos necesarios, podrán ajustar la defensa moviendo los Dinos para adaptar la mejor estrategia para que tu Castillo no sea dañado.
+## Defender
 
-Aquí hay un ejemplo de la defensa de un castillo:
+Lleva un Dino al lugar de tu castillo y usa la acción **Defender el castillo**. No podrá viajar ni atacar hasta que lo retires.
 
-![Guerra de Clanes](asset://guide/def_castle)
+![Defensores de un castillo](asset://guide/clan_guards_ES)
 
-## El Recaudador
+- ![](asset://icons/info_button) Salen tantos defensores como atacantes, y como mínimo 3, si los hay. Salen en el orden de la lista: pon delante a los mejores.
+- ![](asset://icons/info_button) Los objetos de un solo uso de los defensores también se gastan.
+- ![](asset://icons/info_button) El Dino que cae defendiendo vuelve a las **12 horas**.
+- ![](asset://icons/info_button) Sin defensores, los atacantes golpean la muralla directamente.
 
-Se debe pagar al recaudador de impuestos antes de declarar una guerra. ¡Siempre pasa en la media hora que sigue a la hora que propone! Por ejemplo, si dice que pasará de 16:24 a 17:50, puedes pagar de 16:00 a 16:30.
+## Si el castillo cae
+
+Quien lo derriba gana la guerra. El castillo pierde sus mejoras y su Moral, y sus defensores quedan libres. Se levanta solo a las **10 horas**, en otro lugar, y queda protegido **24 horas**: acuérdate de volver a llevar defensores.
+
+Si un tercer clan derriba uno de los castillos, tu guerra se interrumpe y el clan que la declaró recupera sus ingredientes.
+
+Cuando un clan termina todas sus guerras, su muralla en pie recupera la mitad de la vida perdida.
+
+## Mejoras del castillo
+
+Se construyen de una en una y tienen tres niveles. Se pierden si el castillo cae.
+
+- ![](asset://icons/info_button) **Tablas de Madera, Placas de Cobre y Placas de Acero:** cada golpe quita 1, 2 o 3 :pv: menos a la muralla.
+- ![](asset://icons/info_button) **Charco de agua, Barro y Pantano Pegajoso:** quien ataca tarda 1 h 30, 3 h o 6 h más en ganar su próximo asalto.
+- ![](asset://icons/info_button) **Fortificación, Refuerzo y Parche:** 50 :pv: más por nivel.
+- ![](asset://icons/info_button) **Reparador Aprendiz, Reparador Novato y Reparador Experimentado:** repara 1 :pv: cada 3, 2 o 1 hora.
+- ![](asset://icons/info_button) **Jaula de Gupión, Jaula de Flamacha y Jaula de Korgón:** un Gupión, una Flamacha o un Korgón ayuda a los defensores.
+
+## Moral y acciones heroicas
+
+Cada asalto rechazado sin daños en la muralla sube la **Moral** 25. Al llegar a 100, el siguiente asalto se encuentra con una acción heroica al azar y la Moral vuelve a 0.
+
+- ![](asset://icons/info_button) **¡Hasta luego!** Un agujero negro se lleva a los atacantes, que no pueden atacar en 7 horas.
+- ![](asset://icons/info_button) **¡Defensa aérea!** Los defensores vuelan todo el combate, pero pierden 1 :pv: por turno.
+- ![](asset://icons/info_button) **¡Sabor de la sangre!** Los defensores tienen el doble de vida.
+- ![](asset://icons/info_button) **¡Iniciativa heroica!** Un defensor actúa primero y nadie puede esquivar sus asaltos.
+- ![](asset://icons/info_button) **¡Flechas envenenadas!** Los atacantes empiezan envenenados.
+- ![](asset://icons/info_button) **¡Reparaciones de emergencia!** Un goblin repara hasta 30 :pv: de la muralla.
+- ![](asset://icons/info_button) **¡Soldados inmortales!** Nada puede herir a los defensores.
+- ![](asset://icons/info_button) **¡Armada fantasma!** Los defensores son intangibles.
+- ![](asset://icons/info_button) **¡Arrasadores!** Salen a defender cuatro gupiones por atacante.
+- ![](asset://icons/info_button) **¡Armadura de los valientes!** Los defensores tienen más armadura.
+
+## Hechizos
+
+Quien lanza un hechizo lo paga con **su propio oro**.
+
+Estos se gastan en un asalto que reciba tu castillo, y cada uno se puede lanzar una vez al día:
+
+- ![](asset://icons/info_button) **Tropas Celestes** (10 000 :gold:): sale a defender 1 guardián más.
+- ![](asset://icons/info_button) **Sequía Milenaria** (5 000 :gold:): el Agua de todos los luchadores queda a cero.
+- ![](asset://icons/info_button) **Sobrecarga** (5 000 :gold:): el Rayo de todos los luchadores queda a cero.
+- ![](asset://icons/info_button) **Miedo Azul** (5 000 :gold:): un atacante huye al empezar, si no está solo.
+- ![](asset://icons/info_button) **Escudo Espejo** (5 000 :gold:): el próximo atacante que use Hipnotizar se pasa a tu bando.
+- ![](asset://icons/info_button) **Invocación Horrible** (5 000 :gold:): ¡una buena sorpresa luchará junto a tus defensores!
+
+Estos duran más, y no se pierden aunque el castillo caiga:
+
+- ![](asset://icons/info_button) **Defensa Reforzada** (30 000 :gold:): durante 24 horas sale 1 guardián más en cada asalto.
+- ![](asset://icons/info_button) **Viento de victoria** (40 000 :gold:): cada defensa sube el doble la Moral, hasta el final de la guerra.
+- ![](asset://icons/info_button) **Coloración Roja** (20 000 :gold:) y **Coloración Negra** (50 000 :gold:): tiñen tu castillo hasta el final de la guerra.
+
+Tropas Celestes, Miedo Azul, Invocación Horrible y Defensa Reforzada **no actúan juntos**. Mientras Defensa Reforzada esté activa, actúa ella. Si no, actúa el primero que se lanzó, y los demás esperan sin gastarse.

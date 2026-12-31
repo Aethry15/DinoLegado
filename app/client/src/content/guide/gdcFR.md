@@ -1,64 +1,127 @@
-# La Guerre des Clans
+# Guerre des clans
 
-Les Clans peuvent aussi s'affronter les uns aux autres lors de la Guerre des Clans ! En voici les principes et les règles :
+Chaque clan élève un château qui produit du **mana**. Prends d'assaut les châteaux rivaux pour emporter le leur et défends le tien : le clan qui finit avec le plus de mana gagne.
 
-## Le Trésor du Clan
+Tout se dirige depuis l'onglet **Guerre des clans** de la page de ton clan.
 
-Chaque Clan possède un Trésor qui correspond à la valeur des ingrédients à disposition dans le Clan.
+## Calendrier
 
-Pour remplir le Trésor du Clan, chaque membre peut donner tout ou partie de ses ingrédients recueillis lors de ses actions de collecte. À partir de la page Ingrédients dans le menu de droite, vous aurez accès à un bouton permettant de 'Donner au Clan'.
+La guerre dure **28 jours**. Elle commence le 1er février, le 1er juillet et le 1er novembre à 20 h (heure du jeu) et comporte trois parties :
 
-Le trésor a différentes utilités, les voici :
+- ![](asset://icons/info_button) **Trêve**, les 2 premiers jours. On élève les châteaux et on place les défenseurs. Personne ne peut déclarer la guerre.
+- ![](asset://icons/info_button) **Guerre.** Les clans se déclarent la guerre et prennent les châteaux d'assaut.
+- ![](asset://icons/info_button) **Assaut final**, les 3 derniers jours. Le Roi ne garde plus de mana : tout ce qui reste dans les châteaux peut être volé.
 
-- ![](asset://icons/info_button) _La construction/reconstruction du Château_
-- ![](asset://icons/info_button) _La déclaration de guerre contre un autre Clan_
-- ![](asset://icons/info_button) _Le paiement du percepteur_
+Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau. Seuls participent les membres entrés dans le clan avant la fin de la trêve ; ceux qui arrivent après combattront dans la prochaine guerre.
 
-## ...Le Château du Clan :
+## Qui dirige la guerre
 
-Chaque Clan peut construire son propre Château à partir de l'onglet **'Château'**. Pour le construire, vous avez besoin d'**ingrédients** qui seront retirés de votre Trésor. Seul le leader du Clan peut lancer la première construction du Château.
+Le chef, les officiers et les membres ayant le droit **Peut diriger la guerre des clans** élèvent le château, l'améliorent, lancent des sorts, déclarent la guerre et rangent les défenseurs. Les autres membres peuvent donner des ingrédients, défendre et attaquer.
 
-Une fois le château construit, il est possible de lui assigner des défenseurs qui assureront la protection du château lors des attaques ennemies. Pour assigner un de vos Dinoz à la défense du château, il vous faut vous rendre à l'emplacement de votre château et faire l'action **'Défendre le château'**.
+## Le trésor du clan
 
-Si tous les défenseurs se font tuer lors d'un combat ou qu'il n'y a plus de défenseurs, le château subira des dégâts et sera donc endommagé.
+Le château, ses améliorations et les déclarations de guerre se paient avec les ingrédients du trésor. Pour le remplir, utilise le bouton **Donner au clan** de la page des Ingrédients.
 
-Voici un exemple de l'onglet Château :
+Le château, la recette du jour et les déclarations coûtent plus cher quand le clan a plus de membres actifs. Est actif un membre qui s'est connecté au cours des 7 derniers jours.
 
-![La Guerre des Clans](asset://guide/castle)
+## Le château
 
-La page du Château résume ce qui suit :
+Le château apparaît dans un lieu au hasard autour de Dinoville. Sa muraille a **300 PV** et il commence avec **100 de mana**.
 
-- ![](asset://icons/info_button) _L'emplacement du Château_
-- ![](asset://icons/info_button) _Son état : les points de vie, comme indiqué sur l'image ci-dessus. De base, le Château possède 300:pv: points de vie._
+![Château d'un clan](asset://guide/clan_castle_FR)
 
-## ...Déclarer une guerre :
+Le mana s'obtient ainsi :
 
-Cet onglet vous permet de consulter toutes les informations à propos des guerres comme les clans que vous attaquer, les clans qui vous attaques et les batailles que vous avez déjà remportés contre des clans adverses.
+- ![](asset://icons/info_button) **Le château** produit 4 de mana par heure tant qu'il est debout.
+- ![](asset://icons/info_button) **La recette du jour** transforme trois ingrédients en 60 de mana, une fois par jour. Elle change à minuit.
+- ![](asset://icons/info_button) **Les assauts** volent du mana au château rival.
+- ![](asset://icons/info_button) **Tenir bon** dans une guerre qu'on t'a déclarée donne 40 de mana, si ton château a subi au moins 3 assauts.
 
-Pour lancer une guerre, il vous est nécessaire de disposer des ingrédients suffisants dans votre trésor. Une guerre dure 100 heures au maximum et ne peut être annulée. Pour remporter la guerre, il vous faudra détruire le château ennemi.
+Chaque minuit, le Roi met de côté 5 % du mana du château. Ce mana compte pour le classement et personne ne peut le voler.
 
-## ...Les Attaques :
+## Déclarer la guerre
 
-Pour attaquer un château, vous aurez besoin de le localiser, vous devrez donc déplacer votre Dinoz jusqu'à ce que vous trouviez le château ennemi, après quoi vous appuyez simplement sur le bouton 'Attaquer' et vous verrez votre groupe de Dinoz défier les défenseurs du château, ou en l'absence de ces derniers, attaquera le château directement.
+Choisis un rival dans le **Classement** et appuie sur **Déclarer**. Le prix augmente avec le mana de son château. Chaque guerre dure **48 heures**, et les deux clans peuvent s'attaquer.
 
-Ces assauts ont une limite de temps pour se battre, si vous vainquez les défenseurs dans ce délai, tous vos Dinoz attaqueront le château adversaire.
+- ![](asset://icons/info_button) Un clan peut déclarer une guerre et en recevoir une autre en même temps, pas plus.
+- ![](asset://icons/info_button) On ne peut pas déclarer la guerre à un clan qui a moins de la moitié de ton mana.
+- ![](asset://icons/info_button) Ni à un château en ruines ou protégé.
 
-En détruisant le château ennemi, vous gagnerez la guerre, tandis que si votre château est détruit, vous perdrez.
+## Attaquer
 
-Voici un exemple d'une attaque de Château :
+Il faut d'abord trouver le château rival. Voyage avec tes Dinoz autour de Dinoville : quand ils arrivent sur place, le meneur du groupe obtient l'action **Attaquer le château** et tout ton clan voit où il se trouve.
 
-![La Guerre des Clans](asset://guide/attack_castle)
+![Assaut d'un château](asset://guide/attack_castle)
 
-## La Défense
+- ![](asset://icons/info_button) Chaque Dinoz commence la guerre avec **1 assaut**, en gagne un autre toutes les **6 heures** et en garde 3 au maximum.
+- ![](asset://icons/info_button) Attaquer ne coûte ni l'action du jour ni la vie de tes Dinoz. Les objets à usage unique, eux, sont consommés.
+- ![](asset://icons/info_button) Si ton groupe bat les défenseurs, chaque Dinoz encore debout retire **6** :pv: à la muraille. Avec un Bélier, il frappe deux fois.
+- ![](asset://icons/info_button) En cas d'égalité ou si le temps du combat s'écoule, la muraille ne subit aucun dégât.
+- ![](asset://icons/info_button) Le Dinoz qui tombe en attaquant est hors jeu jusqu'à la fin de cette guerre.
 
-Lorsque votre Clan est attaqué, il est important de préparer une bonne défense afin de ne pas perdre la Guerre lancée par un clan adverse ou lorsque vous déclarez la guerre.
+Plus tu abîmes la muraille, plus tu voles de mana. L'abattre rapporte davantage, tout comme attaquer un clan qui a plus de mana que le tien ; un clan qui en a moins rapporte moins. Abattre de nouveau le château du même clan rapporte la moitié ; la troisième fois, le quart ; ensuite, rien.
 
-Le leader du Clan, ainsi que les membres ayant les droits nécessaires pourront ajuster la défense en déplaçant les Dinoz afin d'adapter la meilleure stratégie pour ne pas que votre Château soit touché.
+## Défendre
 
-Voici un exemple d'une défense de Château :
+Amène un Dinoz là où se trouve ton château et utilise l'action **Défendre le château**. Il ne pourra ni voyager ni attaquer tant que tu ne l'auras pas retiré.
 
-![La Guerre des Clans](asset://guide/def_castle)
+![Défenseurs d'un château](asset://guide/clan_guards_FR)
 
-## Le Percepteur
+- ![](asset://icons/info_button) Il sort autant de défenseurs que d'attaquants, et au moins 3 s'il y en a assez. Ils sortent dans l'ordre de la liste : place les meilleurs devant.
+- ![](asset://icons/info_button) Les objets à usage unique des défenseurs sont consommés eux aussi.
+- ![](asset://icons/info_button) Le Dinoz qui tombe en défendant revient au bout de **12 heures**.
+- ![](asset://icons/info_button) Sans défenseurs, les attaquants frappent directement la muraille.
 
-Le percepteur doit être payé avant de déclarer une attaque. Il passe toujours dans la demi-heure qui suis l'heure qu'il propose ! Par exemple, s'il dit qu'il passera de 16h24 à 17h50, vous pourrez payer de 16h à 16h30.
+## Si le château tombe
+
+Celui qui l'abat gagne la guerre. Le château perd ses améliorations et son Moral, et ses défenseurs sont libérés. Il se relève tout seul au bout de **10 heures**, ailleurs, et reste protégé **24 heures** : pense à y ramener des défenseurs.
+
+Si un troisième clan abat l'un des châteaux, ta guerre est interrompue et le clan qui l'avait déclarée récupère ses ingrédients.
+
+Quand un clan a terminé toutes ses guerres, sa muraille encore debout récupère la moitié de la vie perdue.
+
+## Améliorations du château
+
+Elles se construisent une par une et ont trois niveaux. Elles sont perdues si le château tombe.
+
+- ![](asset://icons/info_button) **Plaques de Bois, Plaques de Cuivre et Plaques d'Acier :** chaque coup retire 1, 2 ou 3 :pv: de moins à la muraille.
+- ![](asset://icons/info_button) **Flaque d'eau, Boue et Marais Collant :** les attaquants attendent 1 h 30, 3 h ou 6 h de plus leur prochain assaut.
+- ![](asset://icons/info_button) **Fortification, Renforcement et Rafistolage :** 50 :pv: de plus par niveau.
+- ![](asset://icons/info_button) **Apprenti Réparateur, Réparateur Novice et Réparateur Expérimenté :** répare 1 :pv: toutes les 3, 2 ou 1 heures.
+- ![](asset://icons/info_button) **Cage à Goupignon, Cage à Flammèche et Cage à Korgon :** un Goupignon, une Flammèche ou un Korgon aide les défenseurs.
+
+## Moral et actions héroïques
+
+Chaque assaut repoussé sans dégâts sur la muraille augmente le **Moral** de 25. À 100, l'assaut suivant se heurte à une action héroïque au hasard et le Moral revient à 0.
+
+- ![](asset://icons/info_button) **Au revoir !** Un trou noir emporte les attaquants, qui ne peuvent plus attaquer pendant 7 heures.
+- ![](asset://icons/info_button) **Défense aérienne !** Les défenseurs volent tout le combat, mais perdent 1 :pv: par tour.
+- ![](asset://icons/info_button) **Goût du sang !** Les défenseurs ont le double de vie.
+- ![](asset://icons/info_button) **Initiative héroïque !** Un défenseur agit en premier et personne ne peut esquiver ses assauts.
+- ![](asset://icons/info_button) **Flèches empoisonnées !** Les attaquants commencent empoisonnés.
+- ![](asset://icons/info_button) **Réparations d'urgence !** Un gobelin répare jusqu'à 30 :pv: de la muraille.
+- ![](asset://icons/info_button) **Soldats immortels !** Rien ne peut blesser les défenseurs.
+- ![](asset://icons/info_button) **Armée fantôme !** Les défenseurs sont intangibles.
+- ![](asset://icons/info_button) **Ravageurs !** Quatre goupignons par attaquant sortent défendre.
+- ![](asset://icons/info_button) **Armure des braves !** Les défenseurs ont plus d'armure.
+
+## Sorts
+
+Celui qui lance un sort le paie avec **son propre or**.
+
+Ceux-ci se consomment lors d'un assaut contre ton château, et chacun peut être lancé une fois par jour :
+
+- ![](asset://icons/info_button) **Troupes Célestes** (10 000 :gold:) : 1 gardien de plus sort défendre.
+- ![](asset://icons/info_button) **Sécheresse Millénaire** (5 000 :gold:) : l'Eau de tous les combattants tombe à zéro.
+- ![](asset://icons/info_button) **Surtension** (5 000 :gold:) : la Foudre de tous les combattants tombe à zéro.
+- ![](asset://icons/info_button) **Peur Bleue** (5 000 :gold:) : un attaquant s'enfuit au début, s'il n'est pas seul.
+- ![](asset://icons/info_button) **Bouclier Miroir** (5 000 :gold:) : le prochain attaquant qui utilise Hypnose passe dans ton camp.
+- ![](asset://icons/info_button) **Invocation Horrible** (5 000 :gold:) : une bonne surprise combattra aux côtés de tes défenseurs !
+
+Ceux-ci durent plus longtemps et ne sont pas perdus, même si le château tombe :
+
+- ![](asset://icons/info_button) **Défense Renforcée** (30 000 :gold:) : pendant 24 heures, 1 gardien de plus sort à chaque assaut.
+- ![](asset://icons/info_button) **Vent de victoire** (40 000 :gold:) : chaque défense augmente deux fois plus le Moral, jusqu'à la fin de la guerre.
+- ![](asset://icons/info_button) **Coloration Rouge** (20 000 :gold:) et **Coloration Noire** (50 000 :gold:) : teignent ton château jusqu'à la fin de la guerre.
+
+Troupes Célestes, Peur Bleue, Invocation Horrible et Défense Renforcée **n'agissent jamais ensemble**. Tant que Défense Renforcée est active, c'est elle qui agit. Sinon, c'est le premier sort lancé, et les autres attendent sans être consommés.

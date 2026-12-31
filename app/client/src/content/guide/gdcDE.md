@@ -1,64 +1,127 @@
-# Klanenkrieg
+# Clankrieg
 
-Dann können Klane noch im **Klanenkrieg** gegeneinander antreten! Hier sind die Grundlagen und Regeln:
+Jeder Clan errichtet eine Burg, die **Mana** erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten, und verteidige deine eigene: Der Clan mit dem meisten Mana am Ende gewinnt.
 
-## Schatzkammer des Klans
+Alles wird im Reiter **Clankrieg** auf der Seite deines Clans gesteuert.
 
-Jeder Klan verfügt über eine Schatzkammer im Wert der verfügbaren Zutaten des Klans.
+## Kalender
 
-Um die Klanschatzkammer zu füllen, kann jedes Mitglied alle oder einen Teil seiner beim Sammeln zusammengetragenen Zutaten spenden. Rechts im Menü auf der Seite „Zutaten“ ist die Schaltfläche zu finden, mit der man „Dem Klan spenden“ kann.
+Der Krieg dauert **28 Tage**. Er beginnt am 1. Februar, am 1. Juli und am 1. November um 20:00 Uhr (Spielzeit) und hat drei Teile:
 
-Die Schatzkammer hat folgende Verwendungszwecke:
+- ![](asset://icons/info_button) **Waffenruhe**, die ersten 2 Tage. Die Burgen werden errichtet und die Verteidiger aufgestellt. Niemand kann den Krieg erklären.
+- ![](asset://icons/info_button) **Krieg.** Die Clans erklären einander den Krieg und stürmen die Burgen.
+- ![](asset://icons/info_button) **Letzter Ansturm**, die letzten 3 Tage. Der König verwahrt kein Mana mehr: Alles, was in den Burgen bleibt, kann geraubt werden.
 
-- ![](asset://icons/info_button) _Bau und Wiederaufbau der Burg_
-- ![](asset://icons/info_button) _Kriegserklärung an einen anderen Klan_
-- ![](asset://icons/info_button) _Bezahlung des Steuereintreibers_
+Beliebig viele Dinoz jeder Stufe dürfen kämpfen. Nur Mitglieder, die dem Clan vor dem Ende der Waffenruhe beigetreten sind, nehmen teil; wer später kommt, kämpft im nächsten Krieg.
 
-## Die Klanburg
+## Wer den Krieg führt
 
-Jeder Klan kann im Reiter „Burg“ seine eigene Burg errichten. Um sie zu bauen, werden **Zutaten** benötigt, die aus der Klanschatzkammer entnommen werden. Nur der Anführer des Klans kann den Erstbau der Burg in die Wege leiten.
+Der Anführer, die Offiziere und die Mitglieder mit dem Recht **Kann den Clankrieg führen** errichten die Burg, bauen sie aus, wirken Zauber, erklären den Krieg und ordnen die Verteidiger. Alle anderen Mitglieder können Zutaten spenden, verteidigen und angreifen.
 
-Sobald die Burg errichtet ist, kann man ihr Verteidiger zuweisen, die ihren Schutz gegen feindliche Angriffe gewährleisten. Um einen Dinoz der Burgverteidigung zuzuweisen, musst du zu ihrem Standort gehen und die Aktion „Burg verteidigen“ ausführen.
+## Der Schatz des Clans
 
-Sollten bei einem Angriff alle Verteidiger getötet werden oder sollte es keine Verteidiger mehr geben, erleidet die Burg Schaden und wird dadurch beschädigt.
+Die Burg, ihr Ausbau und die Kriegserklärungen werden mit den Zutaten des Schatzes bezahlt. Um ihn zu füllen, benutze die Schaltfläche **Spenden an den Klan** auf der Seite der Zutaten.
 
-Hier ist ein Beispiel für den Reiter „Burg“:
+Die Burg, das Rezept des Tages und die Kriegserklärungen kosten mehr, je mehr aktive Mitglieder der Clan hat. Als aktiv gilt, wer sich in den letzten 7 Tagen angemeldet hat.
 
-![La Guerre des Clans](asset://guide/castle)
+## Die Burg
 
-Auf die Seite der Burg sind die folgenden Dinge aufgeführt:
+Die Burg erscheint an einem zufälligen Ort rund um Dinoville. Ihre Mauer hat **300 LP** und sie beginnt mit **100 Mana**.
 
-- ![](asset://icons/info_button) _Standort der Burg_
-- ![](asset://icons/info_button) _Zustand der Burg: Lebenspunkte wie im obigen Bild zu sehen ist. Standardmäßig verfügt eine Burg über 300:pv:._
+![Burg eines Clans](asset://guide/clan_castle_DE)
 
-## Krieg erklären
+So kommt dein Clan an Mana:
 
-Dieser Reiter ermöglicht es dir, diverse Informationen bezüglich der Klanenkriege einzusehen, wie beispielsweise welche Klane ihr gerade angreift, von welchen ihr angegriffen werdet, sowie welche Kämpfe gegen feindliche Klane bereits gewonnen wurden.
+- ![](asset://icons/info_button) **Die Burg** erzeugt 4 Mana pro Stunde, solange sie steht.
+- ![](asset://icons/info_button) **Das Rezept des Tages** verwandelt drei Zutaten einmal am Tag in 60 Mana. Es wechselt um Mitternacht.
+- ![](asset://icons/info_button) **Angriffe** rauben Mana aus der gegnerischen Burg.
+- ![](asset://icons/info_button) **Standhalten** in einem Krieg, der dir erklärt wurde, bringt 40 Mana, wenn deine Burg mindestens 3 Mal angegriffen wurde.
 
-Um einen Krieg zu starten, muss eure Schatzkammer über genügend Zutaten verfügen. Ein Krieg dauert bis zu 100 Stunden und kann nicht abgebrochen werden. Um den Krieg zu gewinnen, muss die feindliche Burg zerstört werden.
+Jede Mitternacht verwahrt der König 5 % des Manas der Burg. Dieses Mana zählt für die Rangliste, und niemand kann es rauben.
 
-## Angriff
+## Den Krieg erklären
 
-Um eine Burg anzugreifen, muss diese zunächst gefunden werden. Ihr müsst eure Dinoz also herumbewegen, bis die feindliche Burg gefunden ist. Sobald dies geschehen ist, müsst ihr einfach die Aktion „Burg angreifen“ ausführen und ihr werdet Zeuge wie eure Dinoz-Gruppe die Burgverteidiger herausfordert, oder, falls letztere nicht vorhanden sind, die Burg direkt angreift.
+Wähle einen Gegner in der **Rangliste** und drücke **Erklären**. Der Preis steigt mit dem Mana seiner Burg. Jeder Krieg dauert **48 Stunden**, und beide Clans können einander angreifen.
 
-Diese Angriffe sind zeitlich begrenzt und wenn die Verteidiger innerhalb dieser Zeit besiegt werden, können all eure Dinoz die Burg des Gegners direkt angreifen.
+- ![](asset://icons/info_button) Ein Clan kann gleichzeitig einen Krieg erklären und einen anderen erhalten, mehr nicht.
+- ![](asset://icons/info_button) Einem Clan mit weniger als der Hälfte deines Manas kannst du den Krieg nicht erklären.
+- ![](asset://icons/info_button) Auch nicht einer Burg, die in Trümmern liegt oder geschützt ist.
 
-Wird die feindliche Burg zerstört, ist der Krieg gewonnen und im Gegenzug verliert ihr den Krieg, falls die eigene Burg fällt.
+## Angreifen
 
-Hier ist ein Beispiel für einen Angriff auf eine Burg:
+Zuerst musst du die gegnerische Burg finden. Reise mit deinen Dinoz rund um Dinoville: Erreichen sie den Ort, erhält der Anführer der Gruppe die Aktion **Burg angreifen**, und dein ganzer Clan sieht, wo sie steht.
 
-![La Guerre des Clans](asset://guide/attack_castle)
+![Angriff auf eine Burg](asset://guide/attack_castle)
 
-## Verteidigung
+- ![](asset://icons/info_button) Jeder Dinoz beginnt den Krieg mit **1 Angriff**, erhält alle **6 Stunden** einen weiteren und behält höchstens 3.
+- ![](asset://icons/info_button) Ein Angriff kostet weder die Tagesaktion noch die Lebenspunkte deiner Dinoz. Einmalgegenstände werden aber verbraucht.
+- ![](asset://icons/info_button) Besiegt deine Gruppe die Verteidiger, nimmt jeder Dinoz, der noch steht, der Mauer **6** :pv:. Mit einem Rammbock schlägt er zweimal zu.
+- ![](asset://icons/info_button) Bei einem Unentschieden oder wenn die Kampfzeit abläuft, nimmt die Mauer keinen Schaden.
+- ![](asset://icons/info_button) Ein Dinoz, der beim Angriff fällt, ist bis zum Ende dieses Krieges raus.
 
-Sollte euer Klan einen anderen Klan angreifen oder angegriffen werden, ist es wichtig, eine gute Verteidigung vorzubereiten, um den Krieg nicht zu verlieren.
+Je mehr Schaden du der Mauer zufügst, desto mehr Mana raubst du. Bringst du sie zu Fall, gibt es mehr, ebenso beim Angriff auf einen Clan mit mehr Mana als deinem; einer mit weniger bringt weniger. Bringst du die Burg desselben Clans noch einmal zu Fall, gibt es die Hälfte, beim dritten Mal ein Viertel und danach nichts mehr.
 
-Der Anführer des Klans sowie Mitglieder mit den entsprechenden Rechten können Dinoz hin und her schieben, und somit die Verteidigung justieren, um die beste Strategie auszuarbeiten, damit eure Burg nicht beschädigt wird.
+## Verteidigen
 
-Hier ist ein Beispiel einer Burgverteidigung:
+Bring einen Dinoz an den Ort deiner Burg und benutze die Aktion **Burg verteidigen**. Er kann weder reisen noch angreifen, bis du ihn abziehst.
 
-![La Guerre des Clans](asset://guide/def_castle)
+![Verteidiger einer Burg](asset://guide/clan_guards_DE)
 
-## Der Steuereintreiber
+- ![](asset://icons/info_button) Es kommen so viele Verteidiger heraus, wie es Angreifer gibt, und mindestens 3, wenn genug da sind. Sie kommen in der Reihenfolge der Liste: Stell die besten nach vorn.
+- ![](asset://icons/info_button) Auch die Einmalgegenstände der Verteidiger werden verbraucht.
+- ![](asset://icons/info_button) Ein Dinoz, der beim Verteidigen fällt, ist nach **12 Stunden** zurück.
+- ![](asset://icons/info_button) Ohne Verteidiger schlagen die Angreifer direkt auf die Mauer ein.
 
-Bevor ein Angriff gestartet werden kann, muss der Steuereintreiber bezahlt werden. Er kommt immer und bleibt für eine halbe Stunde um den genannten Zeitraum herum! Wenn er beispielsweise sagt, dass er zwischen 16:24 und 17:50 vorbeikommt, könnte er von 16:00 bis 16:30 bezahlt werden.
+## Wenn die Burg fällt
+
+Wer sie zu Fall bringt, gewinnt den Krieg. Die Burg verliert ihren Ausbau und ihre Moral, und ihre Verteidiger sind wieder frei. Nach **10 Stunden** steht sie von selbst an einem anderen Ort wieder auf und ist **24 Stunden** lang geschützt: Denk daran, wieder Verteidiger hinzubringen.
+
+Bringt ein dritter Clan eine der Burgen zu Fall, wird dein Krieg abgebrochen, und der Clan, der ihn erklärt hat, erhält seine Zutaten zurück.
+
+Sind alle Kriege eines Clans vorbei, erhält seine Mauer, wenn sie noch steht, die Hälfte des verlorenen Lebens zurück.
+
+## Ausbau der Burg
+
+Es wird immer nur ein Ausbau errichtet, und jeder hat drei Stufen. Fällt die Burg, sind alle verloren.
+
+- ![](asset://icons/info_button) **Holzplatten, Kupferplatten und Stahlplatten:** Jeder Schlag nimmt der Mauer 1, 2 oder 3 :pv: weniger.
+- ![](asset://icons/info_button) **Wasserpfütze, Schlamm und Klebriger Sumpf:** Wer angreift, wartet 1,5, 3 oder 6 Stunden länger auf seinen nächsten Angriff.
+- ![](asset://icons/info_button) **Befestigungsanlage, Verstärkung und Flickwerk:** 50 :pv: mehr pro Stufe.
+- ![](asset://icons/info_button) **Lehrling, Geselle und Meister:** repariert alle 3, 2 oder 1 Stunden 1 :pv:.
+- ![](asset://icons/info_button) **Gupignonkäfig, Flammenkäfig und Korgonenkäfig:** Ein Gupignon, eine Flamme oder ein Korgon hilft den Verteidigern.
+
+## Moral und Heldentaten
+
+Jeder abgewehrte Angriff ohne Schaden an der Mauer erhöht die **Moral** um 25. Bei 100 trifft der nächste Angriff auf eine zufällige Heldentat, und die Moral fällt auf 0.
+
+- ![](asset://icons/info_button) **Auf Wiedersehen!** Ein Schwarzes Loch verschlingt die Angreifer, und sie können 7 Stunden lang nicht angreifen.
+- ![](asset://icons/info_button) **Luftverteidigung!** Die Verteidiger fliegen den ganzen Kampf über, verlieren aber 1 :pv: pro Zug.
+- ![](asset://icons/info_button) **Blutdurst!** Die Verteidiger haben doppelt so viel Leben.
+- ![](asset://icons/info_button) **Heldenhafte Initiative!** Ein Verteidiger handelt zuerst, und niemand kann seinen Angriffen ausweichen.
+- ![](asset://icons/info_button) **Vergiftete Pfeile!** Die Angreifer sind von Anfang an vergiftet.
+- ![](asset://icons/info_button) **Notreparaturen!** Ein Goblin repariert bis zu 30 :pv: der Mauer.
+- ![](asset://icons/info_button) **Unsterbliche Soldaten!** Nichts kann die Verteidiger verletzen.
+- ![](asset://icons/info_button) **Geisterarmee!** Die Verteidiger sind unantastbar.
+- ![](asset://icons/info_button) **Verwüster!** Vier Gupignons pro Angreifer kommen zur Verteidigung heraus.
+- ![](asset://icons/info_button) **Rüstung der Tapferen!** Die Verteidiger haben mehr Rüstung.
+
+## Zauber
+
+Wer einen Zauber wirkt, zahlt ihn mit **eigenem Gold**.
+
+Diese werden bei einem Angriff auf deine Burg verbraucht, und jeder lässt sich einmal am Tag wirken:
+
+- ![](asset://icons/info_button) **Himmlische Truppen** (10 000 :gold:): 1 Wächter mehr verteidigt.
+- ![](asset://icons/info_button) **Tausendjährige Dürre** (5 000 :gold:): Das Wasser aller Kämpfer fällt auf null.
+- ![](asset://icons/info_button) **Überspannung** (5 000 :gold:): Der Blitz aller Kämpfer fällt auf null.
+- ![](asset://icons/info_button) **Blanke Angst** (5 000 :gold:): Ein Angreifer flieht zu Beginn, wenn er nicht allein ist.
+- ![](asset://icons/info_button) **Spiegelschild** (5 000 :gold:): Der nächste Angreifer, der Hypnose einsetzt, wechselt auf deine Seite.
+- ![](asset://icons/info_button) **Grausige Beschwörung** (5 000 :gold:): Eine besondere Überraschung kämpft an der Seite deiner Verteidiger!
+
+Diese halten länger und gehen nicht verloren, auch wenn die Burg fällt:
+
+- ![](asset://icons/info_button) **Verstärkte Verteidigung** (30 000 :gold:): 24 Stunden lang kommt bei jedem Angriff 1 Wächter mehr heraus.
+- ![](asset://icons/info_button) **Wind des Sieges** (40 000 :gold:): Jede Verteidigung erhöht die Moral doppelt, bis zum Ende des Krieges.
+- ![](asset://icons/info_button) **Roter Anstrich** (20 000 :gold:) und **Schwarzer Anstrich** (50 000 :gold:): färben deine Burg bis zum Ende des Krieges.
+
+Himmlische Truppen, Blanke Angst, Grausige Beschwörung und Verstärkte Verteidigung **wirken nie zusammen**. Solange Verstärkte Verteidigung aktiv ist, wirkt sie. Sonst wirkt der zuerst gewirkte Zauber, und die anderen warten, ohne verbraucht zu werden.
