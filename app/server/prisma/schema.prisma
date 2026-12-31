@@ -1320,6 +1320,8 @@ model User {
 
   bioshaFinishes BioshaEvent[]
 
+  clanWarTurnouts ClanWarTurnout[]
+
   mtDungeonRuns MtDungeonRun[]
 
   mtDungeonProgress MtDungeonProgress[]
@@ -1849,6 +1851,9 @@ model Clan {
   castles       ClanWarCastle[]
   warsDeclared  ClanWar[]         @relation("ClanWarAttacker")
   warsReceived  ClanWar[]         @relation("ClanWarDefender")
+  alliesAsked   ClanWarAlliance[] @relation("ClanWarAsking")
+  alliesAsking  ClanWarAlliance[] @relation("ClanWarAsked")
+  warTurnouts   ClanWarTurnout[]
 
   users         User[]
 
@@ -4256,10 +4261,52 @@ model ClanWarSeason {
   id         Int       @id @default(autoincrement())
   startAt    DateTime  @unique @db.Timestamptz(3)
   finishedAt DateTime? @db.Timestamptz(3)
+  // Last day whose turnout became mana.
+  settledDay Int?
   createdAt  DateTime  @default(now()) @db.Timestamptz(3)
 
-  castles ClanWarCastle[]
-  wars    ClanWar[]
+  castles   ClanWarCastle[]
+  wars      ClanWar[]
+  alliances ClanWarAlliance[]
+  turnouts  ClanWarTurnout[]
+}
+
+/// Two clans that help each other for a whole season. Asked by one, it stands once the other agrees.
+model ClanWarAlliance {
+  id           Int       @id @default(autoincrement())
+  seasonId     Int
+  askingClanId Int
+  askedClanId  Int
+  acceptedAt   DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  season     ClanWarSeason @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  askingClan Clan          @relation("ClanWarAsking", fields: [askingClanId], references: [id], onDelete: Cascade)
+  askedClan  Clan          @relation("ClanWarAsked", fields: [askedClanId], references: [id], onDelete: Cascade)
+
+  @@unique([seasonId, askingClanId, askedClanId])
+  @@index([askingClanId])
+  @@index([askedClanId])
+}
+
+/// A day on which a player took part in a season, whatever they did.
+model ClanWarTurnout {
+  seasonId       Int
+  // Days since 1970, in UTC.
+  day            Int
+  userId         String @db.Uuid
+  clanId         Int
+  // The ally whose wall the player mended that day.
+  repairedClanId Int?
+
+  season ClanWarSeason @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clan   Clan          @relation(fields: [clanId], references: [id], onDelete: Cascade)
+
+  @@id([seasonId, day, userId])
+  @@index([seasonId, clanId, day])
+  @@index([userId])
+  @@index([clanId])
 }
 
 /// A clan taking part in a season: its castle and its mana.

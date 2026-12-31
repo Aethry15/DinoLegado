@@ -2,6 +2,7 @@ import type { ClanCastleWork } from './clanCastleWorks.js';
 import type { ClanHeroicAction } from './clanHeroics.js';
 import type { ClanSpell, ClanSpellBlock } from './clanSpells.js';
 import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarPhase } from './clanWar.js';
+import type { ClanWarAllianceBlock } from './clanWarTurnout.js';
 
 /** The war tab of a clan's page, as sent by the server. Dates are ISO strings. */
 export interface ClanWarView {
@@ -10,6 +11,7 @@ export interface ClanWarView {
 	/** Every clan with a castle, the one with the most mana first. */
 	ranking: ClanWarRankingRow[];
 	castle: ClanCastleView | null;
+	allies: { clanId: number; name: string }[];
 	/** The running wars first, then the latest ones. */
 	wars: ClanWarSummary[];
 	/** Only for the clan's own members. */
@@ -32,6 +34,8 @@ export interface ClanWarRankingRow {
 	standing: boolean;
 	/** For those who may declare a war: what it costs, and why not when it is not possible. */
 	declaration?: { cost: ClanWarCost; blocked: ClanWarDeclarationBlock | null };
+	/** For those who may choose the allies, during the truce: why not when it is not possible. */
+	alliance?: ClanWarAllianceBlock | 'asked' | 'open';
 }
 
 export interface ClanCastleView {
@@ -89,6 +93,34 @@ export interface ClanWarSummary {
 	};
 }
 
+/** Members who take part in a day, and what the clan makes with them. */
+export interface ClanWarTurnoutView {
+	players: number;
+	/** How many it takes to make it all. */
+	members: number;
+	mana: number;
+	maxMana: number;
+	/** Whether the viewer has taken part today, and on how many days so far. */
+	played: boolean;
+	days: number;
+	prizeDays: number;
+}
+
+export interface ClanWarAllyView {
+	clanId: number;
+	name: string;
+	life: number;
+	maxLife: number;
+	/** Where the castle stands, or null while it lies in ruins. */
+	placeId: number | null;
+	/** What the shared cauldron gives each clan tonight, so far. */
+	cauldron: number;
+	maxCauldron: number;
+	/** Life points this clan has given back to its wall today. */
+	repaired: number;
+	maxRepaired: number;
+}
+
 export interface ClanCastleWorkView {
 	work: ClanCastleWork;
 	level: number;
@@ -125,6 +157,10 @@ export interface ClanWarMemberView {
 	takesPart: boolean;
 	canManage: boolean;
 	castleCost: ClanWarCost;
+	turnout: ClanWarTurnoutView;
+	allies: ClanWarAllyView[];
+	/** Clans waiting for an answer to become allies. */
+	allianceRequests: { clanId: number; name: string }[];
 	recipe: { cost: ClanWarCost; mana: number; done: boolean };
 	/** Morale of the castle's defenders, out of 100. */
 	morale: number;

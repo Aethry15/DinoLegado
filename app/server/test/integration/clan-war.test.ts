@@ -663,7 +663,7 @@ describe('assaults', () => {
 		const ruins = await castleOf(rival.id);
 		expect(ruins.life).toBe(0);
 		// 6 of its 300 life points and the final blow.
-		expect(ruins.castleMana).toBeCloseTo(1_000 * (1 - 0.25 * (6 / 300) - 0.1));
+		expect(ruins.castleMana).toBeCloseTo(1_000 * (1 - 0.125 * (6 / 300) - 0.05));
 		expect(await prisma.notification.count({ where: { type: NotificationType.CLAN_CASTLE_FALLEN } })).toBe(1);
 
 		at(49 + 11);

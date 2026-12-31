@@ -34,10 +34,28 @@ So kommt dein Clan an Mana:
 
 - ![](asset://icons/info_button) **Die Burg** erzeugt 4 Mana pro Stunde, solange sie steht.
 - ![](asset://icons/info_button) **Das Rezept des Tages** verwandelt drei Zutaten einmal am Tag in 60 Mana. Es wechselt um Mitternacht.
+- ![](asset://icons/info_button) **Die Aktivität** deiner Mitglieder bringt jede Mitternacht bis zu 150 Mana.
+- ![](asset://icons/info_button) **Der Kessel**, den du mit jedem Verbündeten teilst, bringt jede Mitternacht bis zu 25 Mana mehr.
 - ![](asset://icons/info_button) **Angriffe** rauben Mana aus der gegnerischen Burg.
 - ![](asset://icons/info_button) **Standhalten** in einem Krieg, der dir erklärt wurde, bringt 40 Mana, wenn deine Burg mindestens 3 Mal angegriffen wurde.
 
 Jede Mitternacht verwahrt der König 5 % des Manas der Burg. Dieses Mana zählt für die Rangliste, und niemand kann es rauben.
+
+## Aktivität
+
+Jede Mitternacht erhält dein Clan bis zu **150 Mana**, je nachdem, wie viele aktive Mitglieder an diesem Tag mitgemacht haben: Macht die Hälfte mit, gibt es die Hälfte. Wie stark sie sind, spielt keine Rolle.
+
+Mitmachen heißt: angreifen, egal ob mit Sieg oder Niederlage, die Burg eines Verbündeten reparieren oder sich anmelden, während ein eigener Dinoz verteidigt. Ein Clan mit weniger als 5 aktiven Mitgliedern zählt, als hätte er 5.
+
+## Verbündete
+
+Während der Waffenruhe kann sich dein Clan mit höchstens **2 Clans** verbünden. Drücke in der **Rangliste** auf **Bündnis anbieten**: Das Bündnis beginnt, sobald der andere Clan annimmt, und gilt für den ganzen Krieg.
+
+- ![](asset://icons/info_button) **Burg.** Dein Clan weiß immer, wo die Burg eines Verbündeten steht.
+- ![](asset://icons/info_button) **Reparieren.** Bringe einen Dinoz beliebiger Stufe zur Burg eines Verbündeten und nutze die Aktion **Verbündete Burg reparieren**: Ihre Mauer erhält 3 :pv: zurück. Jedes Mitglied kann das einmal am Tag tun, und jeder Clan repariert an derselben Burg bis zu 30 :pv: am Tag.
+- ![](asset://icons/info_button) **Kessel.** Jede Mitternacht erhalten beide Clans je bis zu 25 Mana, abhängig von der Aktivität beider.
+
+Verbündete können einander trotzdem den Krieg erklären und angreifen.
 
 ## Den Krieg erklären
 
@@ -125,3 +143,13 @@ Diese halten länger und gehen nicht verloren, auch wenn die Burg fällt:
 - ![](asset://icons/info_button) **Roter Anstrich** (20 000 :gold:) und **Schwarzer Anstrich** (50 000 :gold:): färben deine Burg bis zum Ende des Krieges.
 
 Himmlische Truppen, Blanke Angst, Grausige Beschwörung und Verstärkte Verteidigung **wirken nie zusammen**. Solange Verstärkte Verteidigung aktiv ist, wirkt sie. Sonst wirkt der zuerst gewirkte Zauber, und die anderen warten, ohne verbraucht zu werden.
+
+## Preise
+
+Nach dem Krieg erhält jedes Mitglied, das an mindestens **7 Tagen** mitgemacht hat, den Preis seines Clans:
+
+- ![](asset://icons/info_button) **1. Platz:** 650 000 :gold:, 3 Goldene Napodinos und 325 Schatzgutscheine.
+- ![](asset://icons/info_button) **2. bis 5. Platz:** 550 000 :gold:, 2 Goldene Napodinos und 275 Schatzgutscheine.
+- ![](asset://icons/info_button) **6. bis 10. Platz:** 500 000 :gold:, 1 Goldener Napodino und 250 Schatzgutscheine.
+- ![](asset://icons/info_button) **11. bis 20. Platz:** 450 000 :gold:, 1 Goldener Napodino und 225 Schatzgutscheine.
+- ![](asset://icons/info_button) **Alle anderen:** 400 000 :gold:, 1 Goldener Napodino und 200 Schatzgutscheine.

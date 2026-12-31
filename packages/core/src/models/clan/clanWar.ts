@@ -265,8 +265,8 @@ export const CLAN_WAR_WALL_DAMAGE = 6;
 // --- Loot -----------------------------------------------------------------------------------------
 
 /** Share of the castle's mana that its whole wall is worth, and the bonus for bringing it down. */
-export const CLAN_WAR_WALL_LOOT = 0.25;
-export const CLAN_WAR_FALL_LOOT = 0.1;
+export const CLAN_WAR_WALL_LOOT = 0.125;
+export const CLAN_WAR_FALL_LOOT = 0.05;
 /** What each new victory over the same clan is still worth: beating a friendly clan again does not pay. */
 const REPEAT_VALUE: readonly number[] = [1, 0.5, 0.25];
 

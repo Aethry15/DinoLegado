@@ -23,6 +23,17 @@ export const ClanWarService = {
 	async declare(clanId: number): Promise<ClanWarView> {
 		return api.post<ClanWarView>('/clan-war/declare', { clanId });
 	},
+	/** Asks a clan to become an ally, or accepts when it had asked first. */
+	async askAlly(clanId: number): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/allies', { clanId });
+	},
+	/** Takes back a request, or turns one down. */
+	async dropAlly(clanId: number): Promise<ClanWarView> {
+		return api.post<ClanWarView>('/clan-war/allies/drop', { clanId });
+	},
+	async repairAlly(dinozId: number, clanId: number): Promise<{ life: number }> {
+		return api.post<{ life: number }>('/clan-war/allies/repair', { dinozId, clanId });
+	},
 	async addGuard(dinozId: number): Promise<ClanWarView> {
 		return api.post<ClanWarView>('/clan-war/guards', { dinozId });
 	},

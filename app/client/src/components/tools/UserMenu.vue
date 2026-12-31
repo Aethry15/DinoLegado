@@ -446,7 +446,9 @@ export default defineComponent({
 				const content = this.parseContent(notification.content);
 				return this.$t('notifications.newClanJoinRequest', { name: content?.playerName || '' });
 			}
-			if (notification.type === 'clanWarDeclared' || notification.type === 'clanCastleFallen') {
+			if (
+				['clanWarDeclared', 'clanCastleFallen', 'clanAllianceAsked', 'clanAllianceMade'].includes(notification.type)
+			) {
 				const content = this.parseContent(notification.content);
 				return this.$t(`notifications.${notification.type}`, { clan: content?.clan || '' });
 			}
@@ -455,6 +457,7 @@ export default defineComponent({
 				notification.type === 'xmasReward' ||
 				notification.type === 'bastilleDayReward' ||
 				notification.type === 'clanChampionshipReward' ||
+				notification.type === 'clanWarReward' ||
 				notification.type === 'bioshaReward'
 			) {
 				const rewardsList = this.parseContent(notification.content) || [];
@@ -496,9 +499,11 @@ export default defineComponent({
 							? 'notifications.bastilleDayReward'
 							: notification.type === 'clanChampionshipReward'
 								? 'notifications.clanChampionshipReward'
-								: notification.type === 'bioshaReward'
-									? 'notifications.bioshaReward'
-									: 'notifications.newReward';
+								: notification.type === 'clanWarReward'
+									? 'notifications.clanWarReward'
+									: notification.type === 'bioshaReward'
+										? 'notifications.bioshaReward'
+										: 'notifications.newReward';
 				return this.$t(tKey, { rewards: formattedRewards });
 			}
 			if (notification.type === 'marketOfferWin') {

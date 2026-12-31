@@ -226,17 +226,17 @@ describe('loot', () => {
 	};
 
 	it('follows the damage done to the wall', () => {
-		expect(clanWarLoot(assault)).toEqual({ lost: 125, won: 125 });
+		expect(clanWarLoot(assault)).toEqual({ lost: 62.5, won: 62.5 });
 		expect(clanWarLoot({ ...assault, damage: 0 })).toEqual({ lost: 0, won: 0 });
 	});
 
 	it('adds a bonus to bring the castle down', () => {
-		expect(clanWarLoot({ ...assault, damage: 300, fell: true }).lost).toBeCloseTo(350);
+		expect(clanWarLoot({ ...assault, damage: 300, fell: true }).lost).toBeCloseTo(175);
 	});
 
 	it('pays less and less for beating the same clan again', () => {
 		const lost = [0, 1, 2, 3, 9].map(earlierVictories => clanWarLoot({ ...assault, earlierVictories }).lost);
-		expect(lost).toEqual([125, 62.5, 31.25, 0, 0]);
+		expect(lost).toEqual([62.5, 31.25, 15.625, 0, 0]);
 	});
 
 	it('pays more against a stronger clan and less against a weaker one, within limits', () => {

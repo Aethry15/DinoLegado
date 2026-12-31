@@ -34,10 +34,28 @@ Mana comes from:
 
 - ![](asset://icons/info_button) **The castle**, which makes 4 mana an hour while it stands.
 - ![](asset://icons/info_button) **The recipe of the day**, which turns three ingredients into 60 mana, once a day. It changes at midnight.
+- ![](asset://icons/info_button) **The activity** of your members, which gives up to 150 mana every midnight.
+- ![](asset://icons/info_button) **The cauldron** you share with each ally, which gives up to 25 more mana every midnight.
 - ![](asset://icons/info_button) **Assaults**, which steal mana from the rival castle.
 - ![](asset://icons/info_button) **Holding out** in a war declared on you, which gives 40 mana if your castle was attacked at least 3 times.
 
 Every midnight the King puts away 5% of the castle's mana. That mana counts for the ranking and nobody can steal it.
+
+## Activity
+
+Every midnight your clan gets up to **150 mana**, depending on how many of its active members took part that day: if half of them do, it gets half. How strong they are does not matter.
+
+Taking part means attacking, win or lose; repairing an ally's castle; or logging in while one of your Dinoz is defending. A clan with fewer than 5 active members counts as having 5.
+
+## Allies
+
+During the truce, your clan may become allies with **2 clans** at most. Press **Ask for an alliance** in the **Ranking**: the alliance begins when the other clan accepts and lasts for the whole war.
+
+- ![](asset://icons/info_button) **Castle.** Your clan always knows where an ally's castle is.
+- ![](asset://icons/info_button) **Repairs.** Take a Dinoz of any level to an ally's castle and use the action **Repair the ally's castle**: its wall gets back 3 :pv:. Each member may do it once a day, and each clan repairs up to 30 :pv: a day at the same castle.
+- ![](asset://icons/info_button) **Cauldron.** Every midnight, both clans get up to 25 mana each, depending on the activity of the two.
+
+Allies may still declare war on each other and attack each other.
 
 ## Declaring war
 
@@ -125,3 +143,13 @@ These last longer, and are not lost even if the castle falls:
 - ![](asset://icons/info_button) **Red Respray** (20,000 :gold:) and **Black Beauty** (50,000 :gold:): color your castle until the end of the war.
 
 Mercenaries, Absolute Terror, Abomination and Defensive Reinforcements **never work together**. While Defensive Reinforcements are active, they are the ones that work. Otherwise the first one cast does, and the others wait without being spent.
+
+## Prizes
+
+When the war ends, each member who took part on at least **7 days** gets their clan's prize:
+
+- ![](asset://icons/info_button) **1st:** 650,000 :gold:, 3 Gold Napodinos and 325 Treasure Coupons.
+- ![](asset://icons/info_button) **2nd to 5th:** 550,000 :gold:, 2 Gold Napodinos and 275 Treasure Coupons.
+- ![](asset://icons/info_button) **6th to 10th:** 500,000 :gold:, 1 Gold Napodino and 250 Treasure Coupons.
+- ![](asset://icons/info_button) **11th to 20th:** 450,000 :gold:, 1 Gold Napodino and 225 Treasure Coupons.
+- ![](asset://icons/info_button) **All the others:** 400,000 :gold:, 1 Gold Napodino and 200 Treasure Coupons.

@@ -92,6 +92,54 @@
 				</template>
 			</section>
 
+			<section v-if="member && war.castle && playing" class="turnout">
+				<h3>{{ $t('clanWar.turnout.title') }}</h3>
+				<div class="life" role="img" :aria-label="turnoutText">
+					<i :style="{ width: `${(100 * Math.min(turnout.players, turnout.members)) / turnout.members}%` }" />
+					<span>{{ turnoutText }}</span>
+				</div>
+				<p>{{ $t('clanWar.turnout.mana', { mana: turnout.mana, max: turnout.maxMana }) }}</p>
+				<p v-if="member.takesPart" :class="{ done: turnout.days >= turnout.prizeDays }">
+					{{ $t('clanWar.turnout.days', { days: turnout.days, needed: turnout.prizeDays }) }}
+				</p>
+				<p class="note">{{ $t('clanWar.turnout.note') }}</p>
+			</section>
+
+			<section v-if="war.castle && (war.allies.length || member?.allianceRequests.length || choosing)">
+				<h3>{{ $t('clanWar.allies.title') }}</h3>
+				<ul class="works allies">
+					<li v-for="request in member?.allianceRequests ?? []" :key="`request-${request.clanId}`" class="request">
+						<p>{{ $t('clanWar.allies.request', { clan: request.name }) }}</p>
+						<div class="answer">
+							<button class="small" type="button" :disabled="busy" @click="ally(request.clanId, request.name)">
+								{{ $t('clanWar.allies.accept') }}
+							</button>
+							<button class="small" type="button" :disabled="busy" @click="run(() => service.dropAlly(request.clanId))">
+								{{ $t('clanWar.allies.reject') }}
+							</button>
+						</div>
+					</li>
+					<template v-if="member">
+						<li v-for="row in member.allies" :key="row.clanId">
+							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
+							<div class="life" role="img" :aria-label="lifeText(row.life, row.maxLife)">
+								<i :style="{ width: `${(100 * row.life) / row.maxLife}%` }" />
+								<span>{{ lifeText(row.life, row.maxLife) }}</span>
+							</div>
+							<p>{{ row.placeId ? placeName(row.placeId) : $t('clanWar.inRuins') }}</p>
+							<p>{{ $t('clanWar.allies.cauldron', { mana: row.cauldron, max: row.maxCauldron }) }}</p>
+							<p>{{ $t('clanWar.allies.repaired', { life: row.repaired, max: row.maxRepaired }) }}</p>
+						</li>
+					</template>
+					<template v-else>
+						<li v-for="row in war.allies" :key="row.clanId">
+							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
+						</li>
+					</template>
+				</ul>
+				<p v-if="choosing" class="note">{{ $t('clanWar.allies.choose', { max: maxAllies }) }}</p>
+			</section>
+
 			<section v-if="member && war.castle && !war.castle.rebuildAt && playing">
 				<h3>{{ $t('clanWar.works.title') }}</h3>
 				<ul class="works">
@@ -346,6 +394,30 @@
 										</template>
 									</template>
 								</td>
+								<td v-if="row.alliance" class="declare">
+									<button
+										v-if="row.alliance === 'open'"
+										class="small"
+										type="button"
+										:disabled="busy"
+										@click="ally(row.clanId, row.name)"
+									>
+										{{ $t('clanWar.allies.ask') }}
+									</button>
+									<template v-else-if="row.alliance === 'asked'">
+										<em>{{ $t('clanWar.allies.asked') }}</em>
+										<button
+											class="small"
+											type="button"
+											:disabled="busy"
+											@click="run(() => service.dropAlly(row.clanId))"
+										>
+											{{ $t('clanWar.allies.cancel') }}
+										</button>
+									</template>
+									<em v-else>{{ $t(`clanWar.allies.blocked.${row.alliance}`) }}</em>
+								</td>
+								<td v-else-if="choosing" />
 							</tr>
 						</tbody>
 					</table>
@@ -372,6 +444,7 @@ import {
 	clanCastleSwampDelay
 } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import { CLAN_MORALE_MAX } from '@dinorpg/core/models/clan/clanHeroics.js';
+import { CLAN_WAR_MAX_ALLIES } from '@dinorpg/core/models/clan/clanWarTurnout.js';
 import { CLAN_WAR_MAX_ASSAULTS, type ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanSpellView, ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
@@ -401,7 +474,8 @@ export default defineComponent({
 			clockOffset: 0,
 			watching: null as string | null,
 			timer: 0,
-			maxAssaults: CLAN_WAR_MAX_ASSAULTS
+			maxAssaults: CLAN_WAR_MAX_ASSAULTS,
+			maxAllies: CLAN_WAR_MAX_ALLIES
 		};
 	},
 	computed: {
@@ -422,6 +496,16 @@ export default defineComponent({
 			if (!this.war) return null;
 			const { phase, startAt, truceEndAt, finalAt, endAt } = this.war.season;
 			return { scheduled: startAt, truce: truceEndAt, war: finalAt, final: endAt, finished: null }[phase];
+		},
+		turnout() {
+			return this.member!.turnout;
+		},
+		turnoutText(): string {
+			return this.$t('clanWar.turnout.players', { players: this.turnout.players, members: this.turnout.members });
+		},
+		/** During the truce, whoever leads the war chooses the allies. */
+		choosing(): boolean {
+			return this.war?.ranking.some(row => row.alliance) ?? false;
 		},
 		moraleMax: () => CLAN_MORALE_MAX,
 		moraleText(): string {
@@ -483,6 +567,17 @@ export default defineComponent({
 				icon: 'pi pi-exclamation-triangle'
 			}).catch(() => false);
 			if (accepted) await this.run(() => ClanWarService.declare(clanId));
+		},
+		/** An alliance lasts for the whole war, so it is asked first. */
+		async ally(clanId: number, name: string) {
+			const accepted = await this.$confirm({
+				message: this.$t('clanWar.allies.confirm', { clan: name }),
+				header: this.$t('popup.attention'),
+				acceptLabel: this.$t('popup.accept'),
+				rejectLabel: this.$t('popup.reject'),
+				icon: 'pi pi-exclamation-triangle'
+			}).catch(() => false);
+			if (accepted) await this.run(() => ClanWarService.askAlly(clanId));
 		},
 		/** The gold is the player's own, so it is asked first. */
 		async castSpell({ spell, gold }: ClanSpellView) {
@@ -776,6 +871,32 @@ h4 {
 	}
 	.ready {
 		font-weight: bold;
+	}
+}
+.turnout {
+	.done {
+		color: #2f7d1a;
+		font-weight: bold;
+	}
+	.note {
+		text-align: left;
+	}
+}
+.allies {
+	a {
+		color: #7b3a1c;
+		font-size: 14px;
+		font-weight: bold;
+	}
+	.life {
+		width: 100%;
+	}
+	.request {
+		border-color: #a5512d;
+	}
+	.answer {
+		display: flex;
+		gap: 6px;
 	}
 }
 .spells {

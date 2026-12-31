@@ -34,10 +34,28 @@ El maná se consigue así:
 
 - ![](asset://icons/info_button) **El castillo** produce 4 de maná por hora mientras está en pie.
 - ![](asset://icons/info_button) **La receta del día** convierte tres ingredientes en 60 de maná, una vez al día. Cambia a medianoche.
+- ![](asset://icons/info_button) **La actividad** de tus miembros da hasta 150 de maná cada medianoche.
+- ![](asset://icons/info_button) **El caldero** que compartes con cada aliado da hasta 25 de maná más cada medianoche.
 - ![](asset://icons/info_button) **Los asaltos** roban maná del castillo rival.
 - ![](asset://icons/info_button) **Resistir** una guerra que te declararon da 40 de maná, si tu castillo recibió al menos 3 asaltos.
 
 Cada medianoche el Rey guarda el 5 % del maná del castillo. Ese maná cuenta para la clasificación y nadie puede robarlo.
+
+## Actividad
+
+Cada medianoche tu clan gana hasta **150 de maná** según los miembros activos que participaron ese día: si participa la mitad, gana la mitad. No importa lo fuertes que sean.
+
+Participa quien ataca, gane o pierda; quien repara el castillo de un aliado, y quien se conecta teniendo un Dino en la defensa. Un clan con menos de 5 miembros activos cuenta como si tuviera 5.
+
+## Aliados
+
+Durante la tregua, tu clan puede aliarse con **2 clanes** como máximo. Pulsa **Pedir alianza** en la **Clasificación**: la alianza empieza cuando el otro clan la acepta y dura toda la guerra.
+
+- ![](asset://icons/info_button) **Castillo.** Tu clan siempre sabe dónde está el castillo de un aliado.
+- ![](asset://icons/info_button) **Reparar.** Lleva un Dino de cualquier nivel al castillo de un aliado y usa la acción **Reparar el castillo aliado**: su muralla recupera 3 :pv:. Cada miembro puede hacerlo una vez al día, y cada clan repara hasta 30 :pv: al día en el mismo castillo.
+- ![](asset://icons/info_button) **Caldero.** Cada medianoche, los dos clanes ganan hasta 25 de maná cada uno, según la actividad de ambos.
+
+Ser aliados no impide declararse la guerra ni atacarse.
 
 ## Declarar la guerra
 
@@ -125,3 +143,13 @@ Estos duran más, y no se pierden aunque el castillo caiga:
 - ![](asset://icons/info_button) **Coloración Roja** (20 000 :gold:) y **Coloración Negra** (50 000 :gold:): tiñen tu castillo hasta el final de la guerra.
 
 Tropas Celestes, Miedo Azul, Invocación Horrible y Defensa Reforzada **no actúan juntos**. Mientras Defensa Reforzada esté activa, actúa ella. Si no, actúa el primero que se lanzó, y los demás esperan sin gastarse.
+
+## Premios
+
+Al terminar la guerra, cada miembro que haya participado al menos **7 días** recibe el premio de su clan:
+
+- ![](asset://icons/info_button) **1.º:** 650 000 :gold:, 3 Napodinos de oro y 325 Bonos del Tesoro.
+- ![](asset://icons/info_button) **Del 2.º al 5.º:** 550 000 :gold:, 2 Napodinos de oro y 275 Bonos del Tesoro.
+- ![](asset://icons/info_button) **Del 6.º al 10.º:** 500 000 :gold:, 1 Napodino de oro y 250 Bonos del Tesoro.
+- ![](asset://icons/info_button) **Del 11.º al 20.º:** 450 000 :gold:, 1 Napodino de oro y 225 Bonos del Tesoro.
+- ![](asset://icons/info_button) **Los demás:** 400 000 :gold:, 1 Napodino de oro y 200 Bonos del Tesoro.

@@ -34,10 +34,28 @@ Le mana s'obtient ainsi :
 
 - ![](asset://icons/info_button) **Le château** produit 4 de mana par heure tant qu'il est debout.
 - ![](asset://icons/info_button) **La recette du jour** transforme trois ingrédients en 60 de mana, une fois par jour. Elle change à minuit.
+- ![](asset://icons/info_button) **L'activité** de tes membres donne jusqu'à 150 de mana chaque minuit.
+- ![](asset://icons/info_button) **Le chaudron** que tu partages avec chaque allié donne jusqu'à 25 de mana en plus chaque minuit.
 - ![](asset://icons/info_button) **Les assauts** volent du mana au château rival.
 - ![](asset://icons/info_button) **Tenir bon** dans une guerre qu'on t'a déclarée donne 40 de mana, si ton château a subi au moins 3 assauts.
 
 Chaque minuit, le Roi met de côté 5 % du mana du château. Ce mana compte pour le classement et personne ne peut le voler.
+
+## Activité
+
+Chaque minuit, ton clan gagne jusqu'à **150 de mana** selon le nombre de membres actifs qui ont participé ce jour-là : si la moitié participe, il gagne la moitié. Peu importe leur force.
+
+Participer, c'est attaquer, qu'on gagne ou qu'on perde, réparer le château d'un allié, ou se connecter en ayant un Dinoz en défense. Un clan de moins de 5 membres actifs compte comme s'il en avait 5.
+
+## Alliés
+
+Pendant la trêve, ton clan peut s'allier avec **2 clans** au maximum. Appuie sur **Proposer une alliance** dans le **Classement** : l'alliance commence quand l'autre clan l'accepte et dure toute la guerre.
+
+- ![](asset://icons/info_button) **Château.** Ton clan sait toujours où se trouve le château d'un allié.
+- ![](asset://icons/info_button) **Réparer.** Emmène un Dinoz de n'importe quel niveau au château d'un allié et utilise l'action **Réparer le château allié** : sa muraille récupère 3 :pv:. Chaque membre peut le faire une fois par jour, et chaque clan répare jusqu'à 30 :pv: par jour dans le même château.
+- ![](asset://icons/info_button) **Chaudron.** Chaque minuit, les deux clans gagnent jusqu'à 25 de mana chacun, selon l'activité des deux.
+
+Être alliés n'empêche pas de se déclarer la guerre ni de s'attaquer.
 
 ## Déclarer la guerre
 
@@ -125,3 +143,13 @@ Ceux-ci durent plus longtemps et ne sont pas perdus, même si le château tombe 
 - ![](asset://icons/info_button) **Coloration Rouge** (20 000 :gold:) et **Coloration Noire** (50 000 :gold:) : teignent ton château jusqu'à la fin de la guerre.
 
 Troupes Célestes, Peur Bleue, Invocation Horrible et Défense Renforcée **n'agissent jamais ensemble**. Tant que Défense Renforcée est active, c'est elle qui agit. Sinon, c'est le premier sort lancé, et les autres attendent sans être consommés.
+
+## Récompenses
+
+À la fin de la guerre, chaque membre qui a participé au moins **7 jours** reçoit la récompense de son clan :
+
+- ![](asset://icons/info_button) **1er :** 650 000 :gold:, 3 Napodinos d'or et 325 Bons du Trésor.
+- ![](asset://icons/info_button) **Du 2e au 5e :** 550 000 :gold:, 2 Napodinos d'or et 275 Bons du Trésor.
+- ![](asset://icons/info_button) **Du 6e au 10e :** 500 000 :gold:, 1 Napodino d'or et 250 Bons du Trésor.
+- ![](asset://icons/info_button) **Du 11e au 20e :** 450 000 :gold:, 1 Napodino d'or et 225 Bons du Trésor.
+- ![](asset://icons/info_button) **Tous les autres :** 400 000 :gold:, 1 Napodino d'or et 200 Bons du Trésor.
