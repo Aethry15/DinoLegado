@@ -17,8 +17,11 @@
 					{{ $t('demonShop.sacrificedTab') }}
 				</DZButton>
 			</nav>
-			<p v-else-if="cemeteryDino" class="return-offers">
-				<RouterLink class="button button--small" :to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }">
+			<p v-else class="return-offers">
+				<RouterLink
+					class="button button--small"
+					:to="cemeteryDino ? { name: 'DemonShop', params: { id: cemeteryDino.id } } : { name: 'DemonShopPreview' }"
+				>
 					<span class="content">{{ $t('demonShop.offersTab') }}</span>
 				</RouterLink>
 			</p>
@@ -76,6 +79,16 @@
 						</DZButton>
 					</template>
 				</DemonShopDinoCard>
+				<p v-else-if="previewOnly" class="return-offers">
+					<RouterLink
+						v-if="cemeteryDino"
+						class="button button--small"
+						:to="{ name: 'DemonShop', params: { id: cemeteryDino.id } }"
+					>
+						<span class="content">{{ $t('demonShop.enterWith', { name: cemeteryDino.name }) }}</span>
+					</RouterLink>
+					<span v-else>{{ $t('demonShop.preview') }}</span>
+				</p>
 				<p v-else>{{ $t('demonShop.unknownPrice') }}</p>
 				<h2 class="offers-title">{{ $t('demonShop.offersTab') }}</h2>
 				<ul class="offers">
@@ -87,7 +100,12 @@
 									<img :src="ticketIcon" :alt="$t('demonShop.tickets', { count: '' }).trim()" width="18" height="18" />
 								</span>
 								<span v-if="offer.invoked">{{ $t('demonShop.invoked') }}</span>
-								<DZButton v-else size="small" :disabled="busy || inventory.tickets < offer.price" @click="buy(offer)">
+								<DZButton
+									v-else-if="!previewOnly"
+									size="small"
+									:disabled="busy || inventory.tickets < offer.price"
+									@click="buy(offer)"
+								>
 									{{ $t('demonShop.invoke') }}
 								</DZButton>
 							</template>
@@ -157,6 +175,7 @@ const busy = ref(false);
 const error = ref('');
 const tradeStatus = ref('');
 const showSacrificed = ref(false);
+const previewOnly = computed(() => route.name === 'DemonShopPreview');
 const recoveryOnly = computed(() => route.name === 'DemonShopSacrificed');
 const cemeteryDino = computed(() =>
 	store.getDinozList.find(dino => dino.placeId === PlaceEnum.CIMETIERE && dino.life > 0 && dino.state === null)
@@ -217,14 +236,15 @@ function showError(cause: unknown) {
 async function load(id?: number) {
 	const path = route.path;
 	try {
-		const current = id
-			? await ShopService.getDemonShop(id)
-			: {
-					...(await ShopService.getSacrificedDinoz()),
-					day: '',
-					offers: [],
-					sacrifice: null
-				};
+		const current =
+			id || previewOnly.value
+				? await ShopService.getDemonShop(id)
+				: {
+						...(await ShopService.getSacrificedDinoz()),
+						day: '',
+						offers: [],
+						sacrifice: null
+					};
 		if (route.path === path) inventory.value = current;
 	} catch (cause) {
 		if (route.path === path) showError(cause);
@@ -260,7 +280,7 @@ async function trade(dino: DemonShopTrade, recovering: boolean) {
 }
 
 async function buy(offer: DemonShopOffer) {
-	if (busy.value) return;
+	if (busy.value || previewOnly.value || !route.params.id) return;
 	const id = Number(route.params.id);
 	busy.value = true;
 	error.value = '';

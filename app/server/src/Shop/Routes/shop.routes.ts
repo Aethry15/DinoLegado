@@ -29,6 +29,10 @@ export async function shopRoutes(app: FastifyInstance) {
 		version: z.number().int().nonnegative().max(2_147_483_647),
 		price: z.number().int().positive().max(8000)
 	});
+	app.get('/demon/offers', { preHandler: app.authenticate, schema: { tags: ['Shop'] } }, async (req, reply) => {
+		reply.header('Cache-Control', 'private, no-store');
+		return getDemonShop(req.user.id);
+	});
 	app.get('/demon/sacrificed', { preHandler: app.authenticate, schema: { tags: ['Shop'] } }, async (req, reply) => {
 		reply.header('Cache-Control', 'private, no-store');
 		return getSacrificedDinoz(req.user.id);

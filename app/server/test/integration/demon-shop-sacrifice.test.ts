@@ -78,6 +78,27 @@ async function fixture(level = 10, quantity = 0) {
 }
 
 describe('Demon shop sacrifices', () => {
+	it('previews the same six offers away from the cemetery without enabling purchases', async () => {
+		const player = await fixture(10, 4000);
+		const headers = { cookie: player.cookie };
+		const url = '/api/shop/demon/offers';
+		const preview = () => server.inject({ method: 'GET', url, headers });
+		const original = (await player.read()).json<DemonShopInventory>();
+		await prisma.dinoz.update({ where: { id: player.dinoz.id }, data: { placeId: PlaceEnum.DINOVILLE } });
+		const result = await preview();
+		expect(result.statusCode).toBe(200);
+		expect(result.headers['cache-control']).toContain('no-store');
+		expect(result.json()).toEqual({ ...original, sacrifice: null });
+		expect(original.offers).toHaveLength(6);
+		expect((await player.read()).statusCode).toBe(403);
+		const buy = await server.inject({ method: 'POST', url: player.url + '/buy/' + original.offers[0].id, headers });
+		expect(buy.statusCode).toBe(403);
+		expect((await preview()).json()).toEqual(result.json());
+		await prisma.userRewards.deleteMany({ where: { userId: player.user.id, rewardId: Reward.DEMON } });
+		expect((await preview()).statusCode).toBe(403);
+		expect((await server.inject({ method: 'GET', url })).statusCode).toBe(401);
+	});
+
 	it.each([
 		[RaceEnum.MOUEFFE_DEMON, 600],
 		[RaceEnum.PLANAILLE_DEMON, 700],
