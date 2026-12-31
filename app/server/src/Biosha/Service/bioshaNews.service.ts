@@ -8,7 +8,7 @@ type Tx = Prisma.TransactionClient;
 type Copy = [title: string, content: string];
 
 /**
- * The two news of «Bioshas Atack»: the one Biosha writes when he takes the server and the one
+ * The two news of «Biosha Attack»: the one Biosha writes when he takes the server and the one
  * that tells how it ended. They live in the automatic news namespace and always show in the official news,
  * whatever the automatic sources the server enables.
  */
@@ -34,7 +34,7 @@ export function bioshaHackCopy(lang: EditorialLanguage, endAt: Date): Copy {
 		.replace(',', lang === 'DE' ? ',' : '');
 	const texts: Record<EditorialLanguage, Copy> = {
 		ES: [
-			'Bioshas Atack',
+			'Biosha Attack',
 			[
 				`JA JA JA JA. Soy Biosha. He tomado el servidor y lo destruiré el ${lastDay}.`,
 				'',
@@ -50,7 +50,7 @@ export function bioshaHackCopy(lang: EditorialLanguage, endAt: Date): Copy {
 			].join('\n')
 		],
 		EN: [
-			'Bioshas Atack',
+			'Biosha Attack',
 			[
 				`HA HA HA HA. I am Biosha. I have taken the server and I will destroy it on ${lastDay}.`,
 				'',
@@ -66,7 +66,7 @@ export function bioshaHackCopy(lang: EditorialLanguage, endAt: Date): Copy {
 			].join('\n')
 		],
 		FR: [
-			'Bioshas Atack',
+			'Biosha Attack',
 			[
 				`HA HA HA HA. Je suis Biosha. J’ai pris le serveur et je le détruirai le ${lastDay}.`,
 				'',
@@ -82,7 +82,7 @@ export function bioshaHackCopy(lang: EditorialLanguage, endAt: Date): Copy {
 			].join('\n')
 		],
 		DE: [
-			'Bioshas Atack',
+			'Biosha Attack',
 			[
 				`HA HA HA HA. Ich bin Biosha. Ich habe den Server übernommen und werde ihn am ${lastDay}, zerstören.`,
 				'',
@@ -113,7 +113,7 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Se acabó el plazo y Biosha no pudo destruir nada. Soltó a Aethry y Freenzy y escapó de Fuerzabruta.`,
 			finisher: `El golpe final fue de ${finisher}.`,
 			heading: 'Los que más daño le hicieron',
-			outro: '¡Gracias a todos los que resistieron en Bioshas Atack!',
+			outro: '¡Gracias a todos los que resistieron en Biosha Attack!',
 			prize: 'El premio es para todo el servidor y llega a cada jugador en unos minutos.'
 		},
 		EN: {
@@ -123,7 +123,7 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Time ran out and Biosha could not destroy anything. He let Aethry and Freenzy go and fled from Forcebrut.`,
 			finisher: `The final blow came from ${finisher}.`,
 			heading: 'Most damage dealt',
-			outro: 'Thank you to everyone who resisted in Bioshas Atack!',
+			outro: 'Thank you to everyone who resisted in Biosha Attack!',
 			prize: 'The prize is for the whole server and reaches each player in a few minutes.'
 		},
 		FR: {
@@ -135,7 +135,7 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Le délai est écoulé et Biosha n’a rien pu détruire. Il a relâché Aethry et Freenzy et s’est enfui de Forcebrut.`,
 			finisher: `Le coup final a été porté par ${finisher}.`,
 			heading: 'Le plus de dégâts infligés',
-			outro: 'Merci à tous ceux qui ont résisté lors de Bioshas Atack !',
+			outro: 'Merci à tous ceux qui ont résisté lors de Biosha Attack !',
 			prize: 'La récompense est pour tout le serveur et arrive chez chaque joueur dans quelques minutes.'
 		},
 		DE: {
@@ -145,7 +145,7 @@ export function bioshaEndCopy(lang: EditorialLanguage, ending: BioshaEnding): Co
 				: `Die Frist ist abgelaufen und Biosha konnte nichts zerstören. Er ließ Aethry und Freenzy frei und floh aus Forcebrut.`,
 			finisher: `Der letzte Schlag kam von ${finisher}.`,
 			heading: 'Der meiste Schaden',
-			outro: 'Danke an alle, die bei Bioshas Atack Widerstand geleistet haben!',
+			outro: 'Danke an alle, die bei Biosha Attack Widerstand geleistet haben!',
 			prize: 'Der Preis ist für den ganzen Server und erreicht jeden Spieler in ein paar Minuten.'
 		}
 	}[lang];

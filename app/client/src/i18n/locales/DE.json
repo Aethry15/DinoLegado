@@ -619,7 +619,7 @@
 		"clansList": "DinoLegado [ Klans ]",
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
-		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"biosha": "DinoLegado [ Biosha Attack ]",
 		"missions": "Missionen",
 		"mine": "DinoLegado [ Mine ]",
 		"itinerant": "DinoLegado [ Wanderhändler ]"
@@ -13927,7 +13927,7 @@
 		"news": "Was ist neu"
 	},
 	"biosha": {
-		"title": "Bioshas Atack",
+		"title": "Biosha Attack",
 		"life": "Bioshas Leben",
 		"timeLeft": "Er zerstört den Server in",
 		"defeated": "Biosha ist gefallen. Aethry und Freenzy sind frei.",

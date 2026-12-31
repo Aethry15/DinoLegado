@@ -1,5 +1,5 @@
 /**
- * Bioshas Atack: one Biosha for the whole server, attacked once every five minutes by each
+ * Biosha Attack: one Biosha for the whole server, attacked once every five minutes by each
  * player, the prize for everyone if he falls, and the news that open and close the event.
  */
 import {
@@ -555,7 +555,7 @@ describe('the start of the event', () => {
 		const started = new Date(Date.now() - HOUR);
 		await advanceBioshaEvent(started);
 		const [article] = await listOfficialNews(1, 'ES', []);
-		expect(article).toMatchObject({ type: 'biosha_hack', title: 'Bioshas Atack' });
+		expect(article).toMatchObject({ type: 'biosha_hack', title: 'Biosha Attack' });
 		for (const words of [
 			'Aethry y Freenzy',
 			'Ethernal',

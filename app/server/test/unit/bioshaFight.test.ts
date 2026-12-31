@@ -274,7 +274,7 @@ describe('news of the event', () => {
 		};
 		for (const lang of ['ES', 'EN', 'FR', 'DE'] as const) {
 			const [title, content] = bioshaHackCopy(lang, new Date('2027-01-04T00:00:00Z'));
-			expect(title).toBe('Bioshas Atack');
+			expect(title).toBe('Biosha Attack');
 			for (const words of ['Aethry', 'Freenzy', 'Ethernal', lastDay[lang]]) expect(content).toContain(words);
 			// His life and the ranking are only seen when facing him.
 			expect(content).not.toMatch(/[35]0.?000|ranking|clasificaci|classement|rangliste/i);
@@ -282,6 +282,8 @@ describe('news of the event', () => {
 			const prize = /servidor y llega|whole server|tout le serveur|ganzen Server/;
 			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toContain('- 1. Ana: 900');
 			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toMatch(prize);
+			expect(bioshaEndCopy(lang, { ...ending, defeated: true })[1]).toContain('Biosha Attack');
+			expect(bioshaEndCopy(lang, { ...ending, defeated: false })[1]).toContain('Biosha Attack');
 			expect(bioshaEndCopy(lang, { ...ending, defeated: false })[1]).not.toMatch(prize);
 			expect(bioshaEndCopy(lang, { ...ending, defeated: false })[1]).not.toContain('Ana.');
 		}

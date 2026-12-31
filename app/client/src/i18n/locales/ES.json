@@ -621,7 +621,7 @@
 		"forum": "DinoLegado [ Foro ]",
 		"missions": "Misiones",
 		"mine": "DinoLegado [ Mina ]",
-		"biosha": "DinoLegado [ Bioshas Atack ]",
+		"biosha": "DinoLegado [ Biosha Attack ]",
 		"itinerant": "DinoLegado [ Mercader ambulante ]"
 	},
 	"adminPage": {
@@ -13927,7 +13927,7 @@
 		"news": "Qué hay de nuevo"
 	},
 	"biosha": {
-		"title": "Bioshas Atack",
+		"title": "Biosha Attack",
 		"life": "Vida de Biosha",
 		"timeLeft": "Destruirá el servidor en",
 		"defeated": "Biosha ha caído. Aethry y Freenzy están libres.",
