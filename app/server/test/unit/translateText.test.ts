@@ -37,3 +37,18 @@ it('does not call a translator for code-only replies', async () => {
 	expect(await translateText('`abc` :fire:', 'en')).toBe('`abc` :fire:');
 	expect(mock).not.toHaveBeenCalled();
 });
+
+it('shows the first translated section before completion and reuses identical text', async () => {
+	const long = 'Hola mundo '.repeat(35).trim();
+	const mock = vi
+		.fn()
+		.mockResolvedValueOnce(Response.json([{ language: 'es' }]))
+		.mockResolvedValueOnce(Response.json({ translatedText: ['Hello'] }))
+		.mockResolvedValueOnce(Response.json({ translatedText: ['Body'] }));
+	vi.stubGlobal('fetch', mock);
+	const preview = vi.fn();
+	expect(await translateText('**Hola**\n' + long + '\nHola', 'en', preview)).toBe('**Hello**\nBody\nHello');
+	expect(preview).toHaveBeenCalledWith('**Hello**\n' + long + '\nHola');
+	expect(mock).toHaveBeenCalledTimes(3);
+	expect(JSON.parse(mock.mock.calls[2][1].body).q).toEqual([long]);
+});

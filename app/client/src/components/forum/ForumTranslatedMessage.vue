@@ -1,15 +1,15 @@
 <template>
-	<div
-		class="forum-post-message"
-		:lang="show ? target : undefined"
-		v-html="richFormatText(show ? translated : content)"
-	></div>
 	<div v-if="content" class="forum-translation">
 		<button type="button" :disabled="loading" @click="toggle">
 			{{ $t('forum.translation.' + (loading ? 'loading' : show ? 'original' : 'translate')) }}
 		</button>
 		<span role="status">{{ status ? $t('forum.translation.' + status) : '' }}</span>
 	</div>
+	<div
+		class="forum-post-message"
+		:lang="show ? target : undefined"
+		v-html="richFormatText(show ? translated : preview || content)"
+	></div>
 </template>
 
 <script setup lang="ts">
@@ -24,6 +24,7 @@ const target = computed(() => locale.value.toLowerCase().split('-')[0] ?? 'es');
 const loading = ref(false),
 	show = ref(false),
 	translated = ref(''),
+	preview = ref(''),
 	status = ref('');
 let version = 0;
 onBeforeUnmount(() => {
@@ -32,7 +33,7 @@ onBeforeUnmount(() => {
 watch([target, () => props.content, () => props.topicId, () => props.messageId], () => {
 	version++;
 	loading.value = show.value = false;
-	translated.value = status.value = '';
+	preview.value = translated.value = status.value = '';
 });
 async function toggle() {
 	if (loading.value) return;
@@ -49,6 +50,7 @@ async function toggle() {
 		let response = await ForumService.translateMessage(props.topicId, props.messageId, target.value);
 		while ('pending' in response) {
 			if (current !== version) return;
+			if (response.original === props.content && response.preview) preview.value = response.preview;
 			if (Date.now() > deadline) throw new Error('Translation timeout');
 			await new Promise(resolve => setTimeout(resolve, 2000));
 			if (current !== version) return;
@@ -66,7 +68,10 @@ async function toggle() {
 	} catch {
 		if (current === version) status.value = 'error';
 	} finally {
-		if (current === version) loading.value = false;
+		if (current === version) {
+			preview.value = '';
+			loading.value = false;
+		}
 	}
 }
 </script>
@@ -77,7 +82,7 @@ async function toggle() {
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 4px 9px;
-	margin-top: 8px;
+	margin-bottom: 8px;
 	font-size: 12px;
 	color: #703519;
 }

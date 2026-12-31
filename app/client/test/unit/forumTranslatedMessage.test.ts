@@ -22,6 +22,10 @@ it.each(['FR', 'ES', 'DE', 'EN'])('switches to %s and back without sending the o
 	const { wrapper } = setup(lang);
 	mock.mockResolvedValue({ original: '**Hola**', content: '**Bonjour**' });
 	const button = wrapper.get('button');
+	expect(
+		button.element.compareDocumentPosition(wrapper.get('.forum-post-message').element) &
+			Node.DOCUMENT_POSITION_FOLLOWING
+	).toBeTruthy();
 	expect(button.text()).toBe({ ES, FR, EN, DE }[lang as 'ES'].forum.translation.translate);
 	await button.trigger('click');
 	await flushPromises();
@@ -60,9 +64,12 @@ it('polls without blocking the page and reveals the final translation', async ()
 	vi.useFakeTimers();
 	try {
 		const { wrapper } = setup('FR');
-		mock.mockResolvedValueOnce({ pending: true }).mockResolvedValueOnce({ original: '**Hola**', content: 'Bonjour' });
+		mock
+			.mockResolvedValueOnce({ pending: true, original: '**Hola**', preview: '**Bon...**' })
+			.mockResolvedValueOnce({ original: '**Hola**', content: 'Bonjour' });
 		await wrapper.get('button').trigger('click');
-		expect(wrapper.get('strong').text()).toBe('Hola');
+		await flushPromises();
+		expect(wrapper.get('strong').text()).toBe('Bon...');
 		expect(wrapper.get('button').attributes('disabled')).toBeDefined();
 		await vi.advanceTimersByTimeAsync(2000);
 		expect(mock).toHaveBeenLastCalledWith(3, 7, 'fr', true);
