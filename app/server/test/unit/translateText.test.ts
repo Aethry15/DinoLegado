@@ -55,8 +55,10 @@ it('shows the first translated section before completion and reuses identical te
 });
 
 it('caps concurrent work globally and refuses speculative work during requests', async () => {
-	expect(capacity(0.1, 0.2, 0.6)).toBe(3);
-	expect(capacity(0.1, 0.55, 0.6)).toBe(2);
+	expect(capacity(0.1, 0.1, 0.6)).toBe(3);
+	expect(capacity(0.1, 0.25, 0.6)).toBe(2);
+	expect(capacity(0.1, 0.35, 0.6)).toBe(1);
+	expect(capacity(0.1, 0.55, 0.6)).toBe(1);
 	expect(capacity(0.75, 0.2, 0.6)).toBe(1);
 	expect(capacity(0.1, 0.75, 0.6)).toBe(1);
 	expect(capacity(0.1, 0.2, 0.05)).toBe(1);

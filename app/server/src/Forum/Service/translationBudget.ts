@@ -5,8 +5,8 @@ import { setTimeout as pause } from 'node:timers/promises';
 
 let last: { at: number; idle: number; total: number; busy: number } | undefined;
 export function capacity(load: number, busy: number, free: number) {
-	if (load >= 0.65 || busy >= 0.65 || free < 0.12) return 1;
-	if (load >= 0.35 || busy >= 0.35 || free < 0.2) return 2;
+	if (load >= 0.35 || busy >= 0.35 || free < 0.2) return 1;
+	if (load >= 0.2 || busy >= 0.2 || free < 0.3) return 2;
 	return 3;
 }
 function available() {
@@ -34,6 +34,9 @@ export function budget() {
 }
 export const resources = { budget };
 let active = 0;
+export function spareSlot() {
+	return !active && !waiting && resources.budget() >= 2;
+}
 let waiting = 0;
 // All messages share two slots. A background job yields at every batch boundary.
 export async function limited<T>(run: () => Promise<T>, signal: AbortSignal, background: boolean) {

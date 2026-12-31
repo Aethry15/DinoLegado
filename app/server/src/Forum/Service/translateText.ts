@@ -1,4 +1,4 @@
-import { limited, lookup, remember, segmentKey } from './translationBudget.js';
+import { spareSlot, limited, lookup, remember, segmentKey } from './translationBudget.js';
 export type ForumLanguage = 'fr' | 'de' | 'es' | 'en';
 
 // Keep the entire Markdown link (including its destination), code, icons and delimiters verbatim.
@@ -77,40 +77,47 @@ export async function translateText(
 	render();
 	const controller = new AbortController();
 	const batchSignal = AbortSignal.any([signal, controller.signal]);
-	async function worker(firstOnly = false) {
-		while (next < missing.length) {
-			const start = next;
-			let size = 0;
-			const limit = start === 0 ? 160 : 420;
-			while (next < missing.length && next - start < 32 && (next === start || size + missing[next]!.length <= limit))
-				size += missing[next++]!.length;
-			const q = missing.slice(start, next);
-			const { translatedText } = await limited(
-				() => local('translate', { source, target, q, format: 'text' }, batchSignal),
-				batchSignal,
-				background
-			);
-			if (!Array.isArray(translatedText) || translatedText.length !== q.length)
-				throw new Error('Incomplete translation');
-			for (const [offset, text] of translatedText.entries()) {
-				if (typeof text !== 'string' || !text.trim() || text.length > q[offset]!.length * 6 + 128)
-					throw new Error('Invalid translation');
+	async function worker() {
+		if (next >= missing.length) return;
+		const start = next;
+		let size = 0;
+		const limit = start === 0 ? 160 : 420;
+		while (next < missing.length && next - start < 32 && (next === start || size + missing[next]!.length <= limit))
+			size += missing[next++]!.length;
+		const q = missing.slice(start, next);
+		const { translatedText } = await limited(
+			() => local('translate', { source, target, q, format: 'text' }, batchSignal),
+			batchSignal,
+			background
+		);
+		if (!Array.isArray(translatedText) || translatedText.length !== q.length) throw new Error('Incomplete translation');
+		for (const [offset, text] of translatedText.entries()) {
+			if (typeof text !== 'string' || !text.trim() || text.length > q[offset]!.length * 6 + 128)
+				throw new Error('Invalid translation');
 
-				// Translations are literal text, never new markup or game icons. The client also sanitizes the result.
-				const literal = text
-					.trim()
-					.replace(/[\r\n]+/g, ' ')
-					.replace(/[&<>\[\]()*`~=:|/§]/gu, c => '&#' + c.charCodeAt(0) + ';');
-				done.set(q[offset]!, literal);
-			}
-			render();
-			if (firstOnly) return;
+			// Translations are literal text, never new markup or game icons. The client also sanitizes the result.
+			const literal = text
+				.trim()
+				.replace(/[\r\n]+/g, ' ')
+				.replace(/[&<>\[\]()*`~=:|/§]/gu, c => '&#' + c.charCodeAt(0) + ';');
+			done.set(q[offset]!, literal);
 		}
+		// Resume deferred background work from validated fragments, never a partial database row.
+		if (background)
+			for (const text of q) {
+				const key = keys.get(text);
+				if (key) remember(key, done.get(text)!);
+			}
+		render();
 	}
 	try {
 		// Let the reader see the start before sharing CPU with a second batch.
-		if (!cursor) await worker(true);
-		if (next < missing.length) await Promise.all(background ? [worker()] : [worker(), worker()]);
+		if (!cursor) await worker();
+		while (next < missing.length) {
+			const parallel = !background && spareSlot();
+			if (parallel) await Promise.all([worker(), worker()]);
+			else await worker();
+		}
 	} finally {
 		controller.abort();
 	}
