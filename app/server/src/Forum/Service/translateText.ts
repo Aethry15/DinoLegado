@@ -23,7 +23,7 @@ export async function translateText(content: string, target: ForumLanguage) {
 	const indices = parts.map((_, i) => i).filter(i => i % 2 === 0 && /\p{L}/u.test(parts[i]!));
 	if (!indices.length) return content;
 	const texts = indices.map(i => parts[i]!.trim());
-	const signal = AbortSignal.timeout(13000);
+	const signal = AbortSignal.timeout(300_000);
 	const detection = await local('detect', { q: texts.join(' ').slice(0, 2000) }, signal);
 	const source = detection?.[0]?.language;
 	if (source === target) return content;

@@ -24,8 +24,12 @@ it('shares translations of visible messages, invalidates edits and rejects delet
 			data: { topicId: topic.id, content: 'Hola', authorName: 'Test' },
 			select: { id: true }
 		});
-		const call = (lang = 'fr', id = topic.id) =>
-			server.inject({ method: 'POST', url: '/topics/' + id + '/messages/' + m.id + '/translate', payload: { lang } });
+		const call = (lang = 'fr', id = topic.id, poll = false) =>
+			server.inject({
+				method: 'POST',
+				url: '/topics/' + id + '/messages/' + m.id + '/translate',
+				payload: { lang, poll }
+			});
 		const fetchMock = vi.fn(async (url: string) =>
 			Response.json(url.endsWith('/detect') ? [{ language: 'es' }] : { translatedText: ['Bonjour'] })
 		);
@@ -58,6 +62,17 @@ it('shares translations of visible messages, invalidates edits and rejects delet
 		const both = await Promise.all([call(), call()]);
 		expect(both.map(r => r.statusCode)).toEqual([200, 200]);
 		expect(fetchMock).toHaveBeenCalledTimes(2);
+
+		await edit({ content: 'Un mensaje largo' });
+		fetchMock.mockImplementationOnce(async () => {
+			await new Promise(resolve => setTimeout(resolve, 3900));
+			return Response.json([{ language: 'es' }]);
+		});
+		const busy = await call();
+		expect(busy.statusCode).toBe(202);
+		expect(busy.json()).toEqual({ pending: true });
+		expect((await call('fr', topic.id, true)).json().content).toBe('Bonjour');
+		expect(await count()).toBe(1);
 		await edit({ deletedAt: new Date() });
 		expect(await count()).toBe(0);
 		expect((await call()).statusCode).toBe(404);

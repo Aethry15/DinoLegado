@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ForumService } from '../../services/forum.services';
 import { richFormatText } from '../../utils/richFormatText';
@@ -26,6 +26,9 @@ const loading = ref(false),
 	translated = ref(''),
 	status = ref('');
 let version = 0;
+onBeforeUnmount(() => {
+	version++;
+});
 watch([target, () => props.content, () => props.topicId, () => props.messageId], () => {
 	version++;
 	loading.value = show.value = false;
@@ -42,7 +45,15 @@ async function toggle() {
 	loading.value = true;
 	status.value = '';
 	try {
-		const response = await ForumService.translateMessage(props.topicId, props.messageId, target.value);
+		const deadline = Date.now() + 310000;
+		let response = await ForumService.translateMessage(props.topicId, props.messageId, target.value);
+		while ('pending' in response) {
+			if (current !== version) return;
+			if (Date.now() > deadline) throw new Error('Translation timeout');
+			await new Promise(resolve => setTimeout(resolve, 2000));
+			if (current !== version) return;
+			response = await ForumService.translateMessage(props.topicId, props.messageId, target.value, true);
+		}
 		if (current !== version) return;
 		if (response.original !== props.content || !response.content) throw new Error('Stale message');
 		if (response.content === props.content) {

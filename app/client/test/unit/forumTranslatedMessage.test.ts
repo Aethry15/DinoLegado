@@ -55,3 +55,19 @@ it('ignores late replies after language switches and keeps the original on error
 	expect(wrapper.get('strong').text()).toBe('Hola');
 	expect(wrapper.text()).toContain(DE.forum.translation.error);
 });
+
+it('polls without blocking the page and reveals the final translation', async () => {
+	vi.useFakeTimers();
+	try {
+		const { wrapper } = setup('FR');
+		mock.mockResolvedValueOnce({ pending: true }).mockResolvedValueOnce({ original: '**Hola**', content: 'Bonjour' });
+		await wrapper.get('button').trigger('click');
+		expect(wrapper.get('strong').text()).toBe('Hola');
+		expect(wrapper.get('button').attributes('disabled')).toBeDefined();
+		await vi.advanceTimersByTimeAsync(2000);
+		expect(mock).toHaveBeenLastCalledWith(3, 7, 'fr', true);
+		expect(wrapper.text()).toContain('Bonjour');
+	} finally {
+		vi.useRealTimers();
+	}
+});
