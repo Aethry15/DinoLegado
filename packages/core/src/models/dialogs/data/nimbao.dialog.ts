@@ -473,7 +473,7 @@ export const nimbaoBrocWorkshopDialog = defineDialog({
 	id: 'nimbao_broc_workshop',
 	place: PlaceEnum.ATELIER_BROC,
 	name: 'npc.broc.name',
-	cond: c('scenario(nimbao,19+)'),
+	cond: c('scenario(nimbao,19+)+!scenario(nimba2,52+)'),
 	pnj: pnj('broc', '5'),
 	phases: phases('broc_workshop', [
 		['voyage', ['gloups']],
@@ -503,7 +503,7 @@ export const nimbaoBrocWorkshopDialog = defineDialog({
 		['voyage2', 'voyage2', 'scenario(nimbao,20)|scenario(nimbao,22+)'],
 		['noroute'],
 		// Texto del enlace: el mismo «¡Nimbao, allá vamos!» de depart_1..depart_5.
-		['depart_4', 'depart', 'scenario(nimbao,20)|scenario(nimbao,22+)']
+		['depart_4', 'depart', '(scenario(nimbao,20)|scenario(nimbao,22+))+!scenario(nimba2,52+)']
 	]),
 	inject: [{ dialogId: 'broc', phaseId: 'begin', linkIds: ['voyage', 'voyage2'] }]
 });

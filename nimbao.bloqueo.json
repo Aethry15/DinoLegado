@@ -28,7 +28,7 @@
 		"app/server/test/unit/nimbaoMorgFight.test.ts": "eadaf86f5bc9419461f98a73cb9f7dd86435f31607bbc1822739d349e0b7aae1",
 		"app/server/test/unit/sneakFightAtomicity.test.ts": "42f199a620b9035f7acb7dad48ab32192468e150233c13a4d7c7868593e6a95b",
 		"packages/core/src/models/dialogs/data/nimba2.dialog.ts": "5bbea0f401970bcf4128ba4af43ea12ce1d6110f6d3bfdc269e9698695597300",
-		"packages/core/src/models/dialogs/data/nimbao.dialog.ts": "29bfb0eab8552fc1b956c064a396ab86d85b66f799ad91c3e794fb2ec1d62a04",
+		"packages/core/src/models/dialogs/data/nimbao.dialog.ts": "11ac3c7dc5e0df5f56e55a50513197b7478c65f8568bb313383ff1f1aacae3bb",
 		"packages/core/src/models/dialogs/data/venerable.dialog.ts": "cc8395b3fdf33d6f5750230e53be26324d705c8a4310e552a3edc143a16e7e76",
 		"packages/core/src/models/scenarios/data/nimbaoScenario.ts": "d96e8cf7aa5e3320196cab38e5a43cfa4cacc7195d11ddb144196782d4ba69a2",
 		"packages/core/src/models/sneak/levels/level1.ts": "3f89a214feb897d9d27b302190b99ab6524f2d011d0e319de4db3e2d74256611",
@@ -96,6 +96,14 @@
 				"modificado: DE:scenarios.nimba2",
 				"modificado: EN:scenarios.nimba2",
 				"modificado: ES:npc.venerable"
+			]
+		},
+		{
+			"fecha": "2027-01-01T18:05:44.205Z",
+			"autor": "Aethry15",
+			"motivo": "Correccionees",
+			"cambios": [
+				"modificado: packages/core/src/models/dialogs/data/nimbao.dialog.ts"
 			]
 		}
 	]

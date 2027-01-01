@@ -588,7 +588,7 @@ const BROC_CRASHES = [
 
 async function applyBrocFlight(tx: DialogTransaction, context: DialogContext) {
 	const progress = getScenarioProgress(context, 'nimbao');
-	if (progress !== 20 && progress < 22) {
+	if (getScenarioProgress(context, 'nimba2') >= 52 || (progress !== 20 && progress < 22)) {
 		throw new ExpectedError('dialogNotAvailable');
 	}
 	const roll = Math.floor(Math.random() * 6);
