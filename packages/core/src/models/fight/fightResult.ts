@@ -18,6 +18,7 @@ import { MissionInteractionCompleteResponse } from '../missions/missionInteracti
 import { MonsterFiche } from '../monster/monsterFiche.js';
 import { Monster } from '../monster/monsterList.js';
 import { TrainingCenterProgramKey } from '../trainingCenter/trainingCenter.js';
+import type { PISTACHE_LOOK, Wand, WandDuelFight } from '../wandDuel/wandDuel.js';
 import { FighterResultFiche } from './detailedFighter.js';
 import { FightText } from './fightDialog.js';
 import { FighterType } from './fighterType.js';
@@ -104,6 +105,8 @@ export interface FightResult {
 		text: string;
 	};
 	bothStand?: boolean;
+	/** What a fight with a band of Korgons Vengadores did to their shield. */
+	wandDuel?: WandDuelFight;
 }
 
 export interface FighterRecap {
@@ -121,6 +124,10 @@ export interface FighterRecap {
 	dark?: boolean;
 	size?: number;
 	entrance?: EntranceEffect;
+	/** Wand of the duel: the fighter casts its spell instead of walking up to hit. */
+	wand?: Wand;
+	/** Changed by the Korgons: it is seen as Pistache. */
+	look?: typeof PISTACHE_LOOK;
 }
 
 export interface CatchResult {

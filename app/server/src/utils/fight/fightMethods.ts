@@ -1081,6 +1081,8 @@ const createMonster = (fightData: DetailedFight, fighter: DetailedFighter, monst
 	);
 
 	monster.master = fighter.id;
+	// What makes a monster take more damage also counts for the ones it calls.
+	if (fighter.damageTaken && !monster.damageTaken) monster.damageTaken = fighter.damageTaken;
 
 	// Adjust time to current time + random start time
 	monster.time = fighter.time + randomBetweenMaxExcludedSeeded(fightData.rng, 0, TIME_BASE) * TIME_FACTOR;

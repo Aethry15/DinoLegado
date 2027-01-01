@@ -102,6 +102,14 @@ import { originSecretGuardFromEnv } from './utils/originSecret.js';
 import { TournamentManager } from './utils/tournamentManager.js';
 import version from './utils/version.js';
 import { versionRoutes } from './Version/Routes/version.routes.js';
+import { wandDuelRoutes } from './WandDuel/Routes/wandDuel.routes.js';
+import {
+	advanceWandDuel,
+	readWandDuelShield,
+	WAND_DUEL_JOB_KEY,
+	wandDuelStart
+} from './WandDuel/Service/wandDuelEvent.service.js';
+import { rewardWandDuelPlayers } from './WandDuel/Service/wandDuelRewards.service.js';
 
 const cfg = loadConfig();
 
@@ -465,6 +473,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	server.register(marketRoutes, { prefix: 'api/market' });
 	server.register(forcebrutRoutes, { prefix: 'api/forcebrut' });
 	server.register(bioshaRoutes, { prefix: 'api/biosha' });
+	server.register(wandDuelRoutes, { prefix: 'api/wand-duel' });
 	server.register(clanRoutes, { prefix: 'api/clan' });
 	if (clanChampionshipEnabled) server.register(clanBattleRoutes, { prefix: 'api/clan-battle' });
 	server.register(devourerRoutes, { prefix: 'api/devourer' });
@@ -483,7 +492,13 @@ async function buildServer(options: BuildServerOptions = {}) {
 			server.log.error(
 				'BIOSHA_START_AT is not a date with its time zone (2026-12-29T19:00:00-05:00): the event stays off'
 			);
-		await ensureJobsExist(clanChampionshipEnabled, bioshaStart);
+		const wandDuelAt = wandDuelStart();
+		if (!wandDuelAt)
+			server.log.error(
+				'WAND_DUEL_START_AT is not a date with its time zone (2027-01-09T00:00:00-05:00): the duel stays off'
+			);
+		const wandDuelShield = readWandDuelShield(process.env.WAND_DUEL_SHIELD);
+		await ensureJobsExist(clanChampionshipEnabled, bioshaStart, wandDuelAt);
 		if (official) {
 			let pending: Promise<void> | undefined;
 			const checkNews = () => {
@@ -542,6 +557,12 @@ async function buildServer(options: BuildServerOptions = {}) {
 					const { started, closed } = await advanceBioshaEvent(bioshaStart);
 					await rewardBioshaPlayers();
 					if (started || closed) server.log.info({ started, closed }, '[jobs] biosha-event processed');
+				},
+				[WAND_DUEL_JOB_KEY]: async () => {
+					const { announced, started, closed } = await advanceWandDuel(wandDuelAt, wandDuelShield);
+					await rewardWandDuelPlayers();
+					if (announced || started || closed)
+						server.log.info({ announced, started, closed }, '[jobs] wand-duel processed');
 				},
 				...(clanChampionshipEnabled && {
 					[CLAN_BATTLE_JOB_KEY]: async () => {

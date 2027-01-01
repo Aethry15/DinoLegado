@@ -13,6 +13,7 @@ import BankPredictions from '../../src/components/bank/BankPredictions.vue';
 import BioshaBanner from '../../src/components/biosha/BioshaBanner.vue';
 import DojoChallenge from '../../src/components/dojo/DojoChallenge.vue';
 import MissionInformationModal from '../../src/components/modal/MissionInformationModal.vue';
+import WandDuelBanner from '../../src/components/wandDuel/WandDuelBanner.vue';
 import { mixins } from '../../src/mixins/mixins';
 import BankPage from '../../src/pages/BankPage.vue';
 import MinePage from '../../src/pages/MinePage.vue';
@@ -20,6 +21,7 @@ import { useLoadingStore } from '../../src/store/loadingStore';
 import { userStore } from '../../src/store/userStore';
 import { useBiosha } from '../../src/utils/biosha/useBiosha';
 import { http } from '../../src/utils/http';
+import { useWandDuel } from '../../src/utils/wandDuel/useWandDuel';
 
 const now = new Date('2026-12-31T17:00:00Z');
 const inSeconds = (seconds: number) => new Date(now.getTime() + seconds * 1000).toISOString();
@@ -94,6 +96,27 @@ it('the life of Biosha', async () => {
 	// After an attack, the page asks for it without waiting.
 	await (page.vm as unknown as ReturnType<typeof useBiosha>).refresh();
 	expect(asked()).toEqual([['/biosha', SHOWN]]);
+	page.unmount();
+});
+
+it('the reminder of the duel of the wands, on every page', async () => {
+	answer = () => ({ endAt: inSeconds(3600), wand: null });
+	const banner = await open(WandDuelBanner);
+	await pass(60);
+	expect(asked()).toEqual([
+		['/wand-duel/clock', NOT_SHOWN],
+		['/wand-duel/clock', NOT_SHOWN]
+	]);
+	expect(banner.html()).not.toBe('<!--v-if-->');
+	banner.unmount();
+});
+
+it('the shield of the Korgons', async () => {
+	answer = () => ({ duel: { status: 'active' } });
+	const page = await open(defineComponent({ setup: () => useWandDuel(() => undefined), render: () => null }));
+	expect(asked()).toEqual([['/wand-duel', SHOWN]]);
+	await pass(30);
+	expect(asked()).toEqual([['/wand-duel', NOT_SHOWN]]);
 	page.unmount();
 });
 

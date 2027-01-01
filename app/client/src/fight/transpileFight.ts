@@ -37,6 +37,7 @@ import { Boss, bossList } from '@dinorpg/core/models/monster/bossList.js';
 import { Monster, monsterList } from '@dinorpg/core/models/monster/monsterList.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
+import { KORGON_RAY, PISTACHE_LOOK } from '@dinorpg/core/models/wandDuel/wandDuel.js';
 import {
 	BASE_ASSAULT_ENERGY_COST,
 	BASE_ENERGY_COST,
@@ -45,6 +46,7 @@ import {
 
 import { replayTextKey } from './sceneLanguage.js';
 import type { TFunction } from './translateFightStep';
+import { planWandShots, wandSpell } from './wandShots.js';
 
 const DINOZ_PREFIX = 'dinoz:';
 const legacyMonsterDisplays = new Map(
@@ -571,8 +573,18 @@ export function transpileFight(
 	let counteringFighterCombo = 0;
 	let myFighter: FighterRecap | undefined;
 	let timeLimit: number | undefined;
+	// Duel of the wands: who casts instead of walking up to hit, and who the green rays have changed.
+	const duel = planWandShots(fighters, fight);
+	const pistaches = new Set(fighters.filter(({ look }) => look).map(({ id }) => id));
+	let greenRay: Extract<transpiled, { action: DinoAction.SKILL }>['details'] | undefined;
+	const wandOf = ({ id, wand }: FighterRecap): Pick<FighterRecap, 'wand' | 'look'> => ({
+		...(wand && { wand }),
+		...(pistaches.has(id) && { look: PISTACHE_LOOK })
+	});
 	for (const [i, step] of fight.entries()) {
 		//console.log(step);
+		const back = duel.returns.get(i);
+		if (back !== undefined) history.push({ action: DinoAction.RETURN, fid: back });
 		switch (step.action) {
 			case 'timeLimit':
 				timeLimit = step.time;
@@ -617,6 +629,7 @@ export function transpileFight(
 							fid: myFighter.id,
 							gfx: resolveFighterDisplay(myFighter),
 							...(hasColossus && myFighter.attacker ? colossusPartyPosition(index, step.dinozList.length) : {}),
+							...wandOf(myFighter),
 							entrance: myFighter.entrance ?? EntranceEffect.STAND // Default to STAND for pre-display arrival
 						}
 					});
@@ -676,6 +689,7 @@ export function transpileFight(
 							fid: myFighter.id,
 							gfx: resolveFighterDisplay(myFighter),
 							...(isTallBoss(myFighter) ? TALL_BOSS_POSITION : {}),
+							...wandOf(myFighter),
 							entrance: myFighter.entrance ?? EntranceEffect.RUN // Default to RUN for post-display arrival
 						}
 					});
@@ -724,6 +738,7 @@ export function transpileFight(
 						scale: resolveFighterSize(myFighter),
 						fid: myFighter.id,
 						gfx: resolveFighterDisplay(myFighter),
+						...wandOf(myFighter),
 						entrance: EntranceEffect.JUMP // Actual default is stand, but it's way less classy
 					}
 				});
@@ -879,16 +894,39 @@ export function transpileFight(
 						damageFx = hit_skill.damageEffect;
 					}
 				}
-				history.push({
-					action: DinoAction.DAMAGES,
-					fid: step.fighter.id,
-					tid: step.target.id,
-					damages: step.damage,
-					lifeFx: hitFx,
-					effect: damageFx,
+				const criticalText = {
 					textColor: step.critical ? 0xffff00 : undefined,
 					textScaleFactor: step.critical ? 3 : undefined
-				});
+				};
+				const wand = step.skill ? undefined : duel.wands.get(step.fighter.id);
+				myFighter = fighters.find(f => f.id === step.fighter.id);
+				if (wand && myFighter) {
+					// The next spells of a combo come faster.
+					const again =
+						currentFighterId === step.fighter.id ? currentFighterCombo > 0 : counteringFighterId === step.fighter.id;
+					const details = {
+						fid: step.fighter.id,
+						targets: [{ id: step.target.id, life: step.damage }],
+						fx: wandSpell(myFighter, wand),
+						anim: 'stand',
+						speed: again ? 1.5 : 1,
+						...criticalText
+					};
+					if (details.fx === KORGON_RAY) greenRay = details;
+					history.push({ action: DinoAction.SKILL, skill: SkillVisualEffect.PROJECTILE, details });
+				} else {
+					const tid = duel.comes.get(i);
+					if (tid !== undefined) history.push({ action: DinoAction.GOTO, fid: step.fighter.id, tid });
+					history.push({
+						action: DinoAction.DAMAGES,
+						fid: step.fighter.id,
+						tid: step.target.id,
+						damages: step.damage,
+						lifeFx: hitFx,
+						effect: damageFx,
+						...criticalText
+					});
+				}
 
 				myFighter = activeFighters.find(f => f.id === step.fighter.id);
 				if (!myFighter) {
@@ -920,6 +958,11 @@ export function transpileFight(
 					fighters: [{ fid: myFighter.id, energy: myFighter.energy }]
 				});
 				myFighter = undefined;
+				break;
+			case 'enchant':
+				// The ray that has just hit it is the one that changes it.
+				pistaches.add(step.fighter.id);
+				if (greenRay) greenRay.pistache = [...(greenRay.pistache ?? []), step.fighter.id];
 				break;
 			case 'itemUse':
 				history.push({
@@ -967,12 +1010,14 @@ export function transpileFight(
 			case 'loseSphere':
 				break;
 			case 'moveBack':
+				if (duel.stays.has(i)) break;
 				history.push({
 					action: DinoAction.RETURN,
 					fid: step.fid
 				});
 				break;
 			case 'moveTo':
+				if (duel.stays.has(i)) break;
 				if (step.skill) {
 					const skill = Object.values(skillList).find(skill => skill.id === step.skill);
 					history.push({
@@ -1084,6 +1129,7 @@ export function transpileFight(
 					action: DinoAction.ADD,
 					fighter: {
 						...state.fighter,
+						look: undefined,
 						dino: false,
 						life,
 						gfx,
@@ -1318,6 +1364,7 @@ export function transpileFight(
 						scale: resolveFighterSize(myFighter),
 						fid: myFighter.id,
 						gfx: resolveFighterDisplay(myFighter),
+						...wandOf(myFighter),
 						entrance: myFighter.entrance ?? EntranceEffect.RUN // Default to RUN for any post-start arrivals
 					}
 				});
@@ -1328,6 +1375,8 @@ export function transpileFight(
 				break;
 		}
 	}
+	const back = duel.returns.get(fight.length);
+	if (back !== undefined) history.push({ action: DinoAction.RETURN, fid: back });
 	if (endText && victory) {
 		pushFightText(history, endText, t);
 	} else if (outcome === 'tie' || outcome === 'timeout') {

@@ -28,7 +28,7 @@
 							!article.imageVersion &&
 							!article.thumbnail &&
 							article.type !== 'event_christmas' &&
-							!bioshaPictures[article.type]
+							!eventPictures[article.type]
 					}"
 					aria-hidden="true"
 				>
@@ -42,8 +42,8 @@
 					/>
 					<img v-else-if="article.thumbnail === 'founder-gem'" :src="founderGem" alt="" width="80" height="80" />
 					<img
-						v-else-if="!article.thumbnail && bioshaPictures[article.type]"
-						:src="bioshaPictures[article.type]"
+						v-else-if="!article.thumbnail && eventPictures[article.type]"
+						:src="eventPictures[article.type]"
 						alt=""
 						width="80"
 						height="80"
@@ -97,6 +97,11 @@
 					:content="article.content"
 					:published-at="article.publishedAt"
 					:over="articles.some(other => other.type === 'biosha_end' && other.id > article.id)"
+				/>
+				<WandDuelTeaser
+					v-else-if="article.type === 'wand_duel_teaser'"
+					:content="article.content"
+					:over="duelIsOut(article)"
 				/>
 				<template v-for="(block, index) in structuredContent.get(article.id)" v-else :key="index">
 					<h3 v-if="block.kind === 'heading'" class="official-news__subheading">{{ block.text }}</h3>
@@ -168,16 +173,21 @@ import { useRoute } from 'vue-router';
 
 import bioshaEnd from '../assets/news/biosha_end.webp';
 import bioshaHack from '../assets/news/biosha_hack.webp';
+import wandDuelEnd from '../assets/news/wand_duel_end.webp';
+import wandDuelStart from '../assets/news/wand_duel_start.webp';
+import wandDuelTeaser from '../assets/news/wand_duel_teaser.webp';
 import founderGem from '../assets/epicRewards/collec_founder_gem.webp';
 import HackedNews from '../components/biosha/HackedNews.vue';
 import FirstChampionshipIcon from '../components/clan/FirstChampionshipIcon.vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import GameNewsEditor from '../components/news/GameNewsEditor.vue';
+import WandDuelTeaser from '../components/wandDuel/WandDuelTeaser.vue';
 import clanChampionship from '../assets/news/clan_championship.webp';
 import { NewsService, type OfficialNewsItem } from '../services/news.service';
 import { userStore } from '../store/userStore';
-import { BIOSHA_NEWS_HASH, showBioshaNews } from '../utils/biosha/bioshaNews';
+import { EVENT_NEWS, showEventNews } from '../utils/news/eventNews';
 import { forumTopicPath, parseOfficialNewsContent } from '../utils/officialNewsContent';
+import { wandDuelClock } from '../utils/wandDuel/useWandDuel';
 
 const reactionMessages = {
 	ES: {
@@ -198,7 +208,13 @@ const reactionMessages = {
 	}
 } satisfies Record<Language, { count: string; signIn: string; error: string }>;
 
-const bioshaPictures: Record<string, string | undefined> = { biosha_hack: bioshaHack, biosha_end: bioshaEnd };
+const eventPictures: Record<string, string | undefined> = {
+	biosha_hack: bioshaHack,
+	biosha_end: bioshaEnd,
+	wand_duel_teaser: wandDuelTeaser,
+	wand_duel_start: wandDuelStart,
+	wand_duel_end: wandDuelEnd
+};
 
 const { t, locale } = useI18n();
 const reactionLabels = computed(() => reactionMessages[locale.value as Language] ?? reactionMessages.EN);
@@ -244,15 +260,27 @@ function newsBlocks(article: OfficialNewsItem) {
 const structuredContent = computed(() => new Map(articles.value.map(article => [article.id, newsBlocks(article)])));
 
 const route = useRoute();
-/** The banner of the event brings the player here. */
-async function openBioshaNews() {
-	const news = route.hash === BIOSHA_NEWS_HASH && articles.value.find(article => article.type === 'biosha_hack');
+/** The banner of an event brings the player to its news. */
+async function openEventNews() {
+	const type = EVENT_NEWS[route.hash];
+	const news = type && articles.value.find(article => article.type === type);
 	if (!news) return;
 	expanded.value.add(news.id);
 	await nextTick();
-	showBioshaNews();
+	showEventNews(news.type);
 }
-watch(() => route.hash, openBioshaNews);
+watch(() => route.hash, openEventNews);
+
+const duelIsOut = (teaser: OfficialNewsItem) =>
+	articles.value.some(article => article.type === 'wand_duel_start' && article.id > teaser.id);
+// It opens with the page on screen: its news comes out on top of the teaser.
+watch(
+	() => wandDuelClock.value.endAt,
+	endAt => {
+		const teaser = articles.value.find(article => article.type === 'wand_duel_teaser');
+		if (endAt && teaser && !duelIsOut(teaser)) load(1);
+	}
+);
 
 function load(nextPage: number) {
 	pendingPage = fetchPage(nextPage);
@@ -268,7 +296,7 @@ async function fetchPage(nextPage: number) {
 		const seen = new Set(articles.value.map(article => article.id));
 		articles.value = nextPage === 1 ? batch : [...articles.value, ...batch.filter(article => !seen.has(article.id))];
 		if (nextPage === 1) expanded.value = new Set(batch.length ? [batch[0].id] : []);
-		await openBioshaNews();
+		await openEventNews();
 		page.value = nextPage;
 		more.value = batch.length === 10;
 	} catch {
@@ -382,6 +410,8 @@ watch(
 }
 .official-news__article {
 	@include news-card.frame(100%, 518px);
+	/* Under the bar that stays at the top. */
+	scroll-margin-top: 48px;
 	box-sizing: border-box;
 	min-width: 0;
 	border-radius: 0;
@@ -407,8 +437,6 @@ watch(
 }
 // The news Biosha wrote: the frame turns green and the title slips in two colours.
 .official-news__article--hacked {
-	/* Under the bar that stays at the top. */
-	scroll-margin-top: 48px;
 	border-color: #2f8f4a;
 	background: linear-gradient(112deg, #0d2415, #08160d 75%, #050d08);
 	box-shadow:

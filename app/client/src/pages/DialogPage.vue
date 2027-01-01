@@ -64,6 +64,7 @@ import { sessionStore } from '../store/sessionStore';
 import { userStore } from '../store/userStore';
 import { useTutorialStore } from '../store/tutorialStore';
 import { localStore as useLocalStore } from '../store/localStore';
+import { refreshWandDuelClock, wandDuelClock } from '../utils/wandDuel/useWandDuel';
 
 const route = useRoute();
 const router = useRouter();
@@ -339,6 +340,8 @@ async function chooseStep(linkId: string, confirmChoice: boolean) {
 		 */
 		await refreshTutorialState();
 		if (dialogState.value) {
+			// The Elemental Master may have just given the wand: the banner finds out at once.
+			if (wandDuelClock.value.endAt && !wandDuelClock.value.wand) refreshWandDuelClock().catch(() => undefined);
 			await handlePhaseActions(dialogState.value);
 		}
 	} catch (err) {
