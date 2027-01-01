@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 
+import { imageCache } from '../../utils/imageCache.js';
 import { editorialLanguage } from '../Schema/officialNews.schema.js';
 import type { OfficialEventSources } from '../Service/officialEventNews.catalog.js';
 import {
@@ -31,15 +32,23 @@ export async function officialNewsRoutes(app: FastifyInstance, { sources }: { so
 	);
 	routes.get('/:id/cover', { schema: { params: z.object({ id: pathId }) } }, async (req, reply) => {
 		reply.header('Cache-Control', 'no-store');
-		const image = await getPublicNewsCover(req.params.id);
-		if (!image) return reply.code(404).send();
-		return reply.type('image/webp').header('X-Content-Type-Options', 'nosniff').send(Buffer.from(image));
+		const cover = await getPublicNewsCover(req.params.id);
+		if (!cover) return reply.code(404).send();
+		return reply
+			.type('image/webp')
+			.header('Cache-Control', imageCache(req.query, cover.revision, 'no-store'))
+			.header('X-Content-Type-Options', 'nosniff')
+			.send(Buffer.from(cover.image));
 	});
 	routes.get('/:id/image', { schema: { params: z.object({ id: pathId }) } }, async (req, reply) => {
 		reply.header('Cache-Control', 'no-store');
-		const contents = await getPublicNewsImage(req.params.id, sources);
-		if (!contents) return reply.code(404).send();
-		return reply.type('image/webp').header('X-Content-Type-Options', 'nosniff').send(Buffer.from(contents));
+		const found = await getPublicNewsImage(req.params.id, sources);
+		if (!found) return reply.code(404).send();
+		return reply
+			.type('image/webp')
+			.header('Cache-Control', imageCache(req.query, found.version, 'no-store'))
+			.header('X-Content-Type-Options', 'nosniff')
+			.send(Buffer.from(found.image));
 	});
 	routes.put(
 		'/:id/like',

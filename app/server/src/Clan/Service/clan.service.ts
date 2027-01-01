@@ -1,10 +1,10 @@
+import { createHash } from 'node:crypto';
+
 import { CLAN_CREATE_MIN_POINTS, CLAN_CREATE_MONEY } from '@dinorpg/core/models/clan/constants.js';
 import { ClanHistoryType } from '@dinorpg/core/models/enums/ClanHistoryType.js';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
-import { createHash } from 'node:crypto';
-import { encodeClanBanner } from './encodeClanBanner.js';
 
 import { MoneyType } from '../../../../prisma/index.js';
 import { getEventEdition } from '../../Events/Service/eventTracking.service.js';
@@ -12,6 +12,7 @@ import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.j
 import { prisma } from '../../prisma.js';
 import { getSpecificClanEventRank } from '../../Ranking/Controller/getEventRanking.controller.js';
 import { removeMoney, removeMoneyTx } from '../../User/Controller/money.controller.js';
+import { imageCache } from '../../utils/imageCache.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import {
 	clanIdParamSchema,
@@ -22,6 +23,7 @@ import {
 	updateClanLangsSchema
 } from '../Schema/clan.schema.js';
 import { assertClanDisbandingOpen } from './clanChampionship.service.js';
+import { encodeClanBanner } from './encodeClanBanner.js';
 
 export async function createClan(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
@@ -136,6 +138,9 @@ export async function createClan(req: FastifyRequest, reply: FastifyReply) {
 	return reply.status(201).send(newClan);
 }
 
+/** Cambia cuando cambia el cartel: la página la pone en la dirección de la imagen. */
+const bannerVersion = (banner: Uint8Array) => createHash('sha256').update(banner).digest('hex');
+
 export async function getClan(req: FastifyRequest, reply: FastifyReply) {
 	try {
 		const param = clanIdParamSchema.parse(req.params);
@@ -187,7 +192,7 @@ export async function getClan(req: FastifyRequest, reply: FastifyReply) {
 			languages: clanData.langs,
 			members: clanData.members,
 			leader: clanData.leader,
-			banner: clanData.banner ? createHash('sha256').update(clanData.banner).digest('hex') : undefined,
+			banner: clanData.banner ? bannerVersion(clanData.banner) : undefined,
 			ingredients: clanData.ingredients,
 			eventRank,
 			homeImageUpdatedAt: clanData.homeImageUpdatedAt
@@ -265,7 +270,7 @@ export async function getClanBanner(req: FastifyRequest, reply: FastifyReply) {
 	}
 
 	reply.header('Content-Type', 'image/webp');
-	reply.header('Cache-Control', 'no-cache');
+	reply.header('Cache-Control', imageCache(req.query, bannerVersion(clan.banner), 'no-cache'));
 	reply.header('X-Content-Type-Options', 'nosniff');
 	return reply.send(Buffer.from(clan.banner));
 }
