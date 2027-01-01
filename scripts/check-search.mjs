@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { guides, icon } from './search-origin.mjs';
+import { guides, icon, publicIcons } from './search-origin.mjs';
 
 const home = 'https://www.dinolegado.com/';
 const local = process.argv[2];
@@ -15,9 +15,9 @@ async function load(path) {
 	}
 	const response = await get(path);
 	assert.equal(response.status, 200, path);
-	if (pages.includes(path) || path === icon) {
-		assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
-		if (path !== icon) assert.equal(response.headers.get('link'), '<' + new URL(path, home) + '>; rel="canonical"');
+	if (pages.includes(path) || publicIcons.includes(path)) {
+		assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex|nofollow/i, path);
+		if (pages.includes(path)) assert.equal(response.headers.get('link'), '<' + new URL(path, home) + '>; rel="canonical"');
 	}
 	if (path === icon) assert.match(response.headers.get('content-type'), /image\/png/);
 	if (path === '/sitemap.xml') assert.match(response.headers.get('content-type'), /application\/xml/);
@@ -45,9 +45,23 @@ for (const path of pages) {
 	}
 }
 assert.equal(titles.size, pages.length);
-const png = await load(icon);
-assert.equal(png.toString('ascii', 1, 4), 'PNG');
-for (const offset of [16, 20]) assert.equal(png.readUInt32BE(offset), 192);
+for (const path of publicIcons) {
+	const file = path.split('?')[0];
+	const data = await load(source ? file : path);
+	if (file.endsWith('.ico')) {
+		assert.equal(data.readUInt32LE(0), 65536);
+	} else {
+		assert.equal(data.toString('ascii', 1, 4), 'PNG');
+		const size = Number(file.match(/favicon-([0-9]+)/)[1]);
+		for (const offset of [16, 20]) assert.equal(data.readUInt32BE(offset), size);
+	}
+	if (!source) {
+		const response = await get(path, 'HEAD');
+		assert.equal(response.status, 200, path);
+		assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex|nofollow/i, path);
+		assert.match(response.headers.get('content-type'), /^image[/](png|x-icon|vnd.microsoft.icon)/, path);
+	}
+}
 const map = (await load('/sitemap.xml')).toString();
 assert.deepEqual(map.match(/<loc>.*?<\/loc>/g), pages.map(p => '<loc>' + new URL(p, home) + '</loc>'));
 const robots = (await load('/robots.txt')).toString().replaceAll('\r', '').trim();
@@ -56,7 +70,7 @@ assert.deepEqual(robots.split('\n'), ['User-agent: *', 'Disallow: /',
 	...['assets/', 'brand/', 'img/', 'ruffle/', 'drpg.png', 'favicon.ico', 'manifest.json'].map(p => 'Allow: /' + p),
 	'', 'Sitemap: ' + home + 'sitemap.xml']);
 if (!source) {
-	for (const route of ['/user', '/dinoz/1', '/market', '/admin', '/inventory', '/forum', '/?private=1',
+	for (const route of ['/brand/favicon-180.png?private=1', '/brand/guias.css', '/user', '/dinoz/1', '/market', '/admin', '/inventory', '/forum', '/?private=1',
 		'/api/version', '/clanes.html?x=1', '/clanes.html/privado', '/login', '/ranking/player/1']) {
 		const res = await get(route, 'HEAD');
 		assert.match(res.headers.get('x-robots-tag') || '', /noindex/i, route);
