@@ -119,8 +119,8 @@ describe('the binary volley and the boasts', () => {
 		const { steps, fighters } = fight([dinoz(1, 60), dinoz(2, 60), dinoz(3, 60)], 'boasts');
 		const boss = fighters.find(fighter => fighter.name === 'biosha')!;
 		const said = new Set<string>();
-		for (let round = 0; round < 40; round++) {
-			const talked = addBioshaTaunts(steps, boss.id);
+		for (let round = 0; round < BIOSHA_TAUNTS.length; round++) {
+			const talked = addBioshaTaunts(steps, boss.id, false, () => (round + 0.5) / BIOSHA_TAUNTS.length);
 			const boasts = talked.flatMap(step => (step.action === 'fightText' ? [step.text] : []));
 			expect(boasts).toHaveLength(3);
 			expect(new Set(boasts.map(({ text }) => text)).size).toBe(3);
@@ -131,6 +131,21 @@ describe('the binary volley and the boasts', () => {
 		expect([...said].sort()).toEqual(BIOSHA_TAUNTS.map(boast => `biosha.taunts.${boast}`).sort());
 	});
 
+	it('reserves the opening line for rage without adding a fourth speech', () => {
+		const steps = [
+			{ action: 'prepare' },
+			...Array.from({ length: 4 }, () => ({ action: 'newTurn', fighter: { id: -1 } }))
+		] as FightStep[];
+		for (const hp of [101, 100, 1]) {
+			const replay = addBioshaTaunts(steps, -1, bioshaFinalPhase({ hp, maxHp: 1000 }), () => 0);
+			const lines = replay.flatMap(step => (step.action === 'fightText' ? [step.text.text] : []));
+			expect(lines).toHaveLength(3);
+			expect(new Set(lines).size).toBe(3);
+			expect(lines.filter(t => t === 'biosha.rageOpening')).toHaveLength(hp <= 100 ? 1 : 0);
+			if (hp <= 100) expect(lines[0]).toBe('biosha.rageOpening');
+			expect(replay.filter(step => step.action !== 'fightText')).toEqual(steps);
+		}
+	});
 	it('still boasts once when nobody lets him play', () => {
 		const talked = addBioshaTaunts([{ action: 'prepare' } as FightStep], -1);
 		expect(talked.map(step => step.action)).toEqual(['prepare', 'fightText']);
