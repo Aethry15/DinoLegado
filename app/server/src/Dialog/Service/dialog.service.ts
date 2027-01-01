@@ -189,7 +189,10 @@ export async function enterDialogPhase(
 		dialogId: dialog.id,
 		phaseId: phase.id,
 		name: phase.name,
-		text: phase.text,
+		text:
+			dialog.id === 'broc' && phase.id === 'begin' && getScenarioProgress(afterContext, 'nimba2') >= 51
+				? 'npc.nimbao.broc_workshop.dialog.repaired'
+				: phase.text,
 		fast: phase.fast,
 		pnj: phaseResult.pnj,
 		links,

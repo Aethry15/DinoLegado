@@ -456,12 +456,12 @@ export const nimbaoPilierDialog = defineDialog({
 
 const BROC_TAGS = 'tag(brocport)|tag(brocbslt)|tag(brocilewkk)';
 
-/** Broc se estrelló en algún sitio: el taller está vacío. */
+/** El taller vacío complementa la condición del diálogo principal de Broc. */
 export const nimbaoBrocAbsentDialog = defineDialog({
 	id: 'nimbao_broc_absent',
 	place: PlaceEnum.ATELIER_BROC,
 	name: `${NAMES}.broc`,
-	cond: c(BROC_TAGS),
+	cond: c(`!hourrand(24,4+)|${BROC_TAGS}`),
 	first: 'begin',
 	pnj: pnj('broc', '5', 'parti'),
 	phases: phases('broc_absent', [['begin', [], { fast: true }]]),
@@ -473,7 +473,7 @@ export const nimbaoBrocWorkshopDialog = defineDialog({
 	id: 'nimbao_broc_workshop',
 	place: PlaceEnum.ATELIER_BROC,
 	name: 'npc.broc.name',
-	cond: c('scenario(nimbao,19+)+!scenario(nimba2,52+)'),
+	cond: c('scenario(nimbao,19+)'),
 	pnj: pnj('broc', '5'),
 	phases: phases('broc_workshop', [
 		['voyage', ['gloups']],
@@ -490,23 +490,50 @@ export const nimbaoBrocWorkshopDialog = defineDialog({
 		['fin', [], { fast: true, pnj: { frame: 'stop' } }],
 		['tantpis', [], { pnj: { frame: 'stop' } }],
 		['voyage2', ['noroute', 'depart_4']],
+		['voyage3', ['noroute', 'safe']],
+		['safe', [], { fast: true, effects: [{ type: 'brocFlight' }] }],
 		['depart', [], { textId: 'depart_4', fast: true, effects: [{ type: 'brocFlight' }] }],
 		['noroute', [], { fast: true, pnj: { frame: 'stop' } }]
 	]),
 	links: links('broc_workshop', [
-		['voyage', 'voyage', 'scenario(nimbao,19)'],
+		['voyage', 'voyage', 'scenario(nimbao,19)+scenario(nimba2,37-)'],
 		['gloups'],
 		['go'],
 		['nrj', 'nrj', 'hasingr(energie_foudre)'],
 		['tantpis'],
 		['fin'],
-		['voyage2', 'voyage2', 'scenario(nimbao,20)|scenario(nimbao,22+)'],
+		['voyage2', 'voyage2', '(scenario(nimbao,20)|scenario(nimbao,22+))+scenario(nimba2,37-)'],
 		['noroute'],
 		// Texto del enlace: el mismo «¡Nimbao, allá vamos!» de depart_1..depart_5.
-		['depart_4', 'depart', '(scenario(nimbao,20)|scenario(nimbao,22+))+!scenario(nimba2,52+)']
+		['depart_4', 'depart', '(scenario(nimbao,20)|scenario(nimbao,22+))+scenario(nimba2,37-)'],
+		['voyage3', 'voyage3', 'scenario(nimba2,51+)'],
+		['safe', 'safe', 'scenario(nimba2,51+)']
 	]),
-	inject: [{ dialogId: 'broc', phaseId: 'begin', linkIds: ['voyage', 'voyage2'] }]
+	inject: [{ dialogId: 'broc', phaseId: 'begin', linkIds: ['voyage', 'voyage2', 'voyage3'] }]
 });
+
+// Visitas horarias independientes de los accidentes. Nunca quitan las etiquetas de rescate.
+export const brocVisits = (
+	[
+		[PlaceEnum.ILE_WAIKIKI, 'beach', '2'],
+		[PlaceEnum.PENTES_DE_BASALTE, 'basalt', '3'],
+		[PlaceEnum.PORT_DE_PRECHE, 'port', '1']
+	] as const
+).map(([place, key, background], index) =>
+	defineDialog({
+		id: 'nimbao_broc_visit_' + key,
+		place,
+		name: NAMES + '.broc',
+		cond: c('hourrand(24,' + (index + 1) + ')+(active(mbroc)|active(nimbao))+!(' + BROC_TAGS + ')'),
+		first: 'begin',
+		pnj: pnj('broc', background, 'nue'),
+		phases: phases('broc_visit', [
+			['begin', ['bye']],
+			['bye', [], { fast: true, textId: key, pnj: { frame: 'stop' } }]
+		]),
+		links: links('broc_visit', [['bye']])
+	})
+);
 
 /** Llegada a la Cabeza de la Isla. */
 export const nimbaoBrocArrivalDialog = defineDialog({
@@ -877,6 +904,7 @@ export const nimbaoDialogs = [
 	nimbaoBrocCrashWaikikiDialog,
 	nimbaoBrocCrashBasaltDialog,
 	nimbaoBrocCrashPortDialog,
+	...brocVisits,
 	nimbaoOldBotDialog,
 	nimbaoBridgeGuardDialog,
 	nimbaoCityGuardDialog,
