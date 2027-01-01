@@ -459,11 +459,16 @@ const legacyKabukiText = new Map([
 	['Mais quel était donc cet étrange dinoz ?!?', 'scenarios.kabuki.texts.strangeDinoz']
 ]);
 
+/** What is said in the middle of a fight, in the language of the player. */
+export function resolveFightText(fightText: FightText, t: TFunction) {
+	return t(legacyKabukiText.get(fightText.text) ?? replayTextKey(fightText.text));
+}
+
 function pushFightText(history: transpiled[], fightText: FightText | undefined, t: TFunction) {
 	if (!fightText) {
 		return;
 	}
-	const message = t(legacyKabukiText.get(fightText.text) ?? replayTextKey(fightText.text));
+	const message = resolveFightText(fightText, t);
 	if (fightText.type === 'talk') {
 		history.push({
 			action: DinoAction.TALK,
