@@ -882,7 +882,7 @@
 			"upload": "Subir una imagen",
 			"change": "Cambiar la imagen",
 			"remove": "Quitar la imagen",
-			"info": "PNG, JPG, WEBP o GIF de hasta {size} MB. Se muestra encima de la descripción del clan.",
+			"info": "PNG, JPG, WEBP o GIF animado de hasta {size} MB. Se muestra encima de la descripción del clan.",
 			"saved": "¡Imagen del clan guardada!"
 		}
 	},
@@ -1656,7 +1656,8 @@
 			},
 			"homeImage": {
 				"invalid": "Esta imagen no se puede usar. Elige un archivo PNG, JPG, WEBP o GIF.",
-				"tooLarge": "La imagen es demasiado pesada (máximo 1 MB)."
+				"tooLarge": "La imagen es demasiado pesada (máximo 1 MB).",
+				"animationTooBig": "Esta animación es demasiado grande. Prueba con menos fotogramas o con un tamaño menor."
 			}
 		},
 		"basicError": "Se ha producido un error",
