@@ -26,12 +26,11 @@ export function fighterHover(
 	const tip = document.createElement('div');
 	tip.setAttribute('role', 'tooltip');
 	tip.style.cssText =
-		'position:fixed;pointer-events:none;z-index:10000;background:linear-gradient(125deg,rgba(95,43,20,.83),rgba(53,20,9,.72));color:#fff6df;border:1px solid #f4c36b;border-radius:7px;padding:7px 12px;font:bold 12px Verdana,sans-serif;text-shadow:0 1px 2px #321505;box-shadow:inset 0 0 0 2px #511b0866,0 2px 6px #30110055;max-width:75vw;overflow-wrap:anywhere';
+		'position:fixed;pointer-events:none;z-index:10000;background:rgba(42,17,5,.51);color:#fff9e8;border:1px solid #ffd98777;border-radius:4px;padding:3px 6px;font:10px Verdana,sans-serif;text-shadow:0 1px 2px #1f0b00,0 0 2px #1f0b00;max-width:min(135px,50vw);overflow-wrap:anywhere';
 	const title = document.createElement('div');
-	title.style.cssText =
-		'color:#ffe393;font-size:14px;line-height:1.25;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid #ffd58277;';
+	title.style.cssText = 'color:#ffe394;font:bold 11px/1.2 Verdana,sans-serif;';
 	const details = document.createElement('div');
-	details.style.cssText = 'font-weight:normal;white-space:pre-line;line-height:1.45';
+	details.style.cssText = 'font-weight:normal;white-space:pre-line;line-height:1.2';
 	tip.append(title, details);
 	tip.hidden = true;
 	document.body.appendChild(tip);
@@ -45,6 +44,7 @@ export function fighterHover(
 		if (!dino) return;
 		const race = breeds.get(dino.id);
 		const text = (race ? race + '\n' : '') + unit + ': ' + dino._life + '/' + dino._maxLife;
+		if (!tip.hidden && title.textContent === dino._name && details.textContent === text) return;
 		if (title.textContent !== dino._name) title.textContent = dino._name;
 		if (details.textContent !== text) details.textContent = text;
 		tip.hidden = false;

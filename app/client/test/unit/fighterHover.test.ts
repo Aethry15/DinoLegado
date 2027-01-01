@@ -26,6 +26,12 @@ it('tracks changing HP on a scaled arena, prioritizes portraits and cleans up', 
 		select(60);
 		expect(tip.firstElementChild?.textContent).toBe('<A>');
 		expect(tip.firstElementChild?.childElementCount).toBe(0);
+		dino._life = 32;
+		vi.advanceTimersByTime(200);
+		expect(tip.lastElementChild?.textContent).toBe('Moueffe\nPV: 32/110');
+		dino._life = 47;
+		vi.advanceTimersByTime(200);
+		expect(tip.lastElementChild?.textContent).toBe('Moueffe\nPV: 47/110');
 		dino._life = 0;
 		vi.advanceTimersByTime(200);
 		expect(tip.lastElementChild?.textContent).toBe('Moueffe\nPV: 0/110');
