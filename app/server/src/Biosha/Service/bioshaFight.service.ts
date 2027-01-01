@@ -3,6 +3,7 @@ import {
 	BIOSHA_GOLD_JACKPOT,
 	BIOSHA_REWARD_LEVEL,
 	type BioshaAttackResult,
+	bioshaFinalPhase,
 	bioshaNextAttack,
 	bioshaStatus,
 	rollBioshaEgg
@@ -157,7 +158,7 @@ function fightBiosha(
 
 		return {
 			fighters: fight.fighters,
-			history: boss ? addBioshaTaunts(fight.steps, boss.id) : fight.steps,
+			history: boss ? addBioshaTaunts(fight.steps, boss.id, bioshaFinalPhase(event)) : fight.steps,
 			goldEarned: reward.goldEarned,
 			xpEarned: reward.xpEarned,
 			levelUp: reward.levelUp,

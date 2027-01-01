@@ -6,7 +6,12 @@ import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
  * his own turns, far from each other. He never says the same one twice in a fight. The steps are only read by
  * the replay, so his words change nothing in the result.
  */
-export function addBioshaTaunts(steps: readonly FightStep[], bossId: number, random = Math.random): FightStep[] {
+export function addBioshaTaunts(
+	steps: readonly FightStep[],
+	bossId: number,
+	finalPhase = false,
+	random = Math.random
+): FightStep[] {
 	const turns = steps.flatMap((step, index) =>
 		step.action === 'newTurn' && step.fighter.id === bossId ? [index] : []
 	);
@@ -20,10 +25,13 @@ export function addBioshaTaunts(steps: readonly FightStep[], bossId: number, ran
 	for (const [index, step] of steps.entries()) {
 		result.push(step);
 		if (!moments.includes(index)) continue;
-		const [boast] = boasts.splice(Math.floor(random() * boasts.length), 1);
+		const text =
+			finalPhase && index === moments[0]
+				? 'biosha.rageOpening'
+				: 'biosha.taunts.' + boasts.splice(Math.floor(random() * boasts.length), 1)[0];
 		result.push({
 			action: 'fightText',
-			text: { type: 'talk', speakerFid: bossId, text: `biosha.taunts.${boast}` }
+			text: { type: 'talk', speakerFid: bossId, text }
 		});
 	}
 	return result;

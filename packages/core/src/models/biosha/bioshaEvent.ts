@@ -164,4 +164,31 @@ export function bioshaNextAttack(attackedAt: Date | null | undefined, now: Date)
 }
 
 /** What Biosha boasts of while he fights: the ends of the keys `biosha.taunts` of the client. */
-export const BIOSHA_TAUNTS = ['updates', 'programmers', 'beta', 'reset', 'stolen', 'reward'] as const;
+export const BIOSHA_TAUNTS = [
+	'updates',
+	'programmers',
+	'beta',
+	'reset',
+	'stolen',
+	'reward',
+	'level60',
+	'dualSkills',
+	'level70',
+	'summons',
+	'lastYear',
+	'shadowWorld',
+	'specialReset',
+	'brokenLimit',
+	'buttonColor',
+	'winks',
+	'feature',
+	'islands',
+	'moreBetas',
+	'fiveYears',
+	'balanceReset',
+	'saveProgress',
+	'enjoy',
+	'announcement',
+	'community',
+	'copyright'
+] as const;

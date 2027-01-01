@@ -345,6 +345,9 @@ describe('the texts', () => {
 			expect(locale.action.name.biosha && locale.action.description.biosha).toBeTruthy();
 			expect(locale.fight.monster.biosha).toBe('Biosha');
 			expect(Object.keys(locale.biosha.taunts)).toEqual([...BIOSHA_TAUNTS]);
+			const lines = [...Object.values(locale.biosha.taunts), locale.biosha.rageOpening];
+			expect(new Set(lines).size).toBe(27);
+			for (const line of lines) expect(line.trim()).not.toBe('');
 			const { BioshaBinary, BioshaReboot, BioshaVirus } = locale.skill.name;
 			expect(new Set([BioshaBinary, BioshaReboot, BioshaVirus]).size).toBe(3);
 			expect(locale.notifications.bioshaReward).toContain('{rewards}');
