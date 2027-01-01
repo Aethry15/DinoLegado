@@ -3,6 +3,7 @@
 </template>
 
 <script lang="ts">
+import { fighterHover } from '../../fight/fighterHover.js';
 import { loadFightModule } from '../../fight/loadFightModule.js';
 import { sceneLanguage } from '../../fight/sceneLanguage.js';
 import { talkWhileFighting } from '../../fight/talkWhileFighting.js';
@@ -33,6 +34,7 @@ export default defineComponent({
 	},
 	data() {
 		return {
+			stopHover: null as null | (() => void),
 			loadedFight: null as Fight | null
 		};
 	},
@@ -42,6 +44,8 @@ export default defineComponent({
 	},
 	methods: {
 		releaseAnimation(): void {
+			this.stopHover?.();
+			this.stopHover = null;
 			const loadedFight = this.loadedFight;
 			this.loadedFight = null;
 			try {
@@ -80,6 +84,13 @@ export default defineComponent({
 			const display = loadedFight.getDisplay();
 			display.style.maxWidth = '100%';
 			container.appendChild(display);
+			if (display instanceof HTMLCanvasElement) {
+				this.stopHover = fighterHover(
+					display,
+					loadedFight as unknown as Parameters<typeof fighterHover>[1],
+					{ es: 'PV', en: 'HP', de: 'LP', fr: 'PV' }[lang]
+				);
+			}
 		} catch (error) {
 			this.releaseAnimation();
 			container?.replaceChildren();
