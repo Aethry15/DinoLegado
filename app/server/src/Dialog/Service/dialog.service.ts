@@ -23,7 +23,8 @@ import {
 	buildDialogContext,
 	type DialogContext,
 	getScenarioProgress,
-	isMorgAftermath
+	isMorgAftermath,
+	withWandDuel
 } from '../Controller/dialog.context.js';
 import { applyDialogPhaseEffects } from '../Controller/dialog.effects.js';
 import { getDialogById, getDialogs } from '../Controller/dialog.registry.js';
@@ -300,7 +301,7 @@ export async function listContextDialogs(
 		if (baseContext.dinoz.placeId !== dialog.place) {
 			continue;
 		}
-		const context = withDialogContext(baseContext, dialog);
+		const context = await withWandDuel(db, withDialogContext(baseContext, dialog));
 		const isNormallyAvailable =
 			(!dialog.cond || checkDialogCondition(dialog.cond, context)) &&
 			(await checkDialogInDatabase(dialog, context, db, locked));

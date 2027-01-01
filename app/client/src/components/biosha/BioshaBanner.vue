@@ -21,8 +21,8 @@ import { useI18n } from 'vue-i18n';
 
 import portrait from '../../assets/news/biosha_hack.webp';
 import { BioshaService } from '../../services/biosha.service';
-import { BIOSHA_NEWS_HASH } from '../../utils/biosha/bioshaNews';
 import { useBioshaClock } from '../../utils/biosha/useBioshaClock';
+import { BIOSHA_NEWS_HASH } from '../../utils/news/eventNews';
 
 /** Asked for again now and then: it comes out on its own when he arrives and goes away when he falls. */
 const REFRESH_MS = 60_000;

@@ -17,5 +17,7 @@ export enum NotificationType {
 	/** Jornadas de la mina cobradas: oro e ingredientes. */
 	MINE_SHIFT = 'mineShift',
 	/** Prizes of the ranking of Bioshas Atack. */
-	BIOSHA_REWARD = 'bioshaReward'
+	BIOSHA_REWARD = 'bioshaReward',
+	/** Spheres of the duel of the wands. */
+	WAND_DUEL_REWARD = 'wandDuelReward'
 }

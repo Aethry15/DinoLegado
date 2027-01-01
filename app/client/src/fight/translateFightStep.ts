@@ -19,10 +19,12 @@ import { BadFightStatus, GoodFightStatus } from '@dinorpg/core/models/fight/figh
 import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
 import { itemNameList } from '@dinorpg/core/models/items/itemNameList.js';
 import { type Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
+import { KORGON_RAY } from '@dinorpg/core/models/wandDuel/wandDuel.js';
 
 import { sessionStore } from '../store/sessionStore';
 import { formatText } from '../utils/formatText';
 import { getSkillEnergy, isRoamingColossus, resolveFightText, resolveMonsterName } from './transpileFight';
+import { wandSpell } from './wandShots';
 
 export type TFunction = (key: string, data?: Record<string, string | number>) => string;
 
@@ -66,6 +68,13 @@ const getSkillName = (skill: Skill, t: TFunction) => {
 	const key = `skill.name.${skillList[skill].name}`;
 	const name = t(key);
 	return name === key ? '' : name;
+};
+
+/** Duel of the wands: what whoever has one casts instead of his assault. */
+const getCast = ({ id }: StepFighter, fighters: readonly FighterRecap[]) => {
+	const fighter = fighters.find(f => f.id === id);
+	if (!fighter?.wand) return null;
+	return { text: wandSpell(fighter, fighter.wand) === KORGON_RAY ? 'ray' : 'spell', elements: `:${fighter.wand}:` };
 };
 
 const getTranslatedString = (fightStep: FightStep, t: TFunction, fighters: readonly FighterRecap[]) => {
@@ -140,6 +149,17 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction, fighters: reado
 					})
 				];
 			} else {
+				const cast = fightStep.skill ? null : getCast(fightStep.fighter, fighters);
+				if (cast) {
+					return [
+						t(`fight.step.${cast.text}${fightStep.critical ? '-critical' : ''}`, {
+							fighter: getFighterName(fightStep.fighter, t),
+							damage: fightStep.damage,
+							target: getFighterName(fightStep.target, t),
+							elements: cast.elements
+						})
+					];
+				}
 				if (fightStep.critical) {
 					return [
 						t('fight.step.hit-critical', {
@@ -316,6 +336,12 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction, fighters: reado
 				})
 			];
 		case 'tired':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					fighter: getFighterName(fightStep.fighter, t)
+				})
+			];
+		case 'enchant':
 			return [
 				t(`fight.step.${fightStep.action}`, {
 					fighter: getFighterName(fightStep.fighter, t)

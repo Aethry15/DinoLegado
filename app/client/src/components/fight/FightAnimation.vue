@@ -14,6 +14,7 @@ import type { preFightLoader } from '@dinorpg/core/models/fight/transpiler.js';
 import { ensureAnimationFonts } from '../../utils/animationFonts.js';
 import { loadAnimations } from '../../utils/animations';
 import { drawBinaryVolley, type Drawing } from '../../utils/biosha/binaryVolley';
+import { drawWandDuel, type DuelTools } from '../../utils/wandDuel/duelFight';
 
 export default defineComponent({
 	name: 'Fight',
@@ -78,6 +79,7 @@ export default defineComponent({
 			);
 			this.loadedFight = loadedFight;
 			drawBinaryVolley(loadedFight, animations as unknown as Drawing);
+			drawWandDuel(loadedFight, animations as unknown as Partial<DuelTools>);
 			if (this.talkWhileFighting) talkWhileFighting(loadedFight, lang);
 			(loadedFight as Fight & { onFightEnd?: () => void }).onFightEnd = () => {
 				if (this.loadedFight === loadedFight) this.$emit('animationEnded');

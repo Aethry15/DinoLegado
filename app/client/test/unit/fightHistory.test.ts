@@ -92,7 +92,8 @@ const steps: { [Action in FightStep['action']]: Extract<FightStep, { action: Act
 		action: 'fightText',
 		text: { type: 'talk', text: 'scenarios.magnet.texts.initialAmbushRescue', speakerFid: -1 }
 	},
-	aura: { action: 'aura', fid: 1, type: AuraFxType.Line, color: '0xFF3366' }
+	aura: { action: 'aura', fid: 1, type: AuraFxType.Line, color: '0xFF3366' },
+	enchant: { action: 'enchant', fighter: dinoz }
 };
 
 function translator(locale: keyof typeof locales) {

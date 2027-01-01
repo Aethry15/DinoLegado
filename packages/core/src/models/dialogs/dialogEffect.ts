@@ -33,6 +33,8 @@ export type DialogEffect =
 	| { type: 'caushUnion' }
 	| { type: 'clinicTreatment' }
 	| { type: 'clinicSurgery' }
+	/** Duel of the wands: the Elemental Master gives the account its wand. */
+	| { type: 'giveWand' }
 	/** Despegue del Flying Broky 5 (broc.xml: drand(6) entre depart_1..depart_5). */
 	| { type: 'brocFlight' }
 	| { type: 'jovebozeIslandAccess'; action: 'check' | 'request' | 'grant' };

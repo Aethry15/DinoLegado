@@ -93,6 +93,7 @@ import {
 import { strangeHippoDialog, strangePterozDialog, strangeRockyDialog } from './totems.dialog.js';
 import { urmaDialog } from './urma.dialog.js';
 import { venerableDialog, venerableHurtDialog } from './venerable.dialog.js';
+import { wandDuelDialog } from './wandDuel.dialog.js';
 import { weirdManDialog } from './weirdMan.dialog.js';
 import { woundedSoldierDialog } from './woundedSoldier.dialog.js';
 import { yakuziPortDebtDialog, yakuziPortIntroDialog, yakuziPortSecondBetDialog } from './yakuzi.dialog.js';
@@ -136,6 +137,7 @@ export const dialogDefinitions = [
 	padamoineDialog,
 	strangeRockyDialog,
 	papyJoeDialog,
+	wandDuelDialog,
 	woundedSoldierDialog,
 	strangeRangerAfterSpyDialog,
 	skullyIntroDialog,

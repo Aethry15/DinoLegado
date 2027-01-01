@@ -45,6 +45,7 @@ const FightPage = () => import('../pages/FightPage.vue');
 const FightReceiptPage = () => import('../pages/FightReceiptPage.vue');
 const ForcebrutPage = () => import('../pages/ForcebrutPage.vue');
 const BioshaPage = () => import('../pages/BioshaPage.vue');
+const WandDuelPage = () => import('../pages/WandDuelPage.vue');
 const GatherPage = () => import('../pages/GatherPage.vue');
 const HelpPage = () => import('../pages/HelpPage.vue');
 const Ingredients = () => import('../pages/Ingredients.vue');
@@ -252,6 +253,12 @@ const routes: RouteRecord[] = [
 				component: BioshaPage,
 				meta: { auth: true },
 				beforeEnter: requireOwnedDinozByParam('id')
+			},
+			{
+				path: '/wand-duel',
+				name: 'WandDuelPage',
+				component: WandDuelPage,
+				meta: { auth: true }
 			},
 			{
 				path: '/manage-dinoz',

@@ -127,6 +127,7 @@
 					</div>
 				</div>
 			</div>
+			<WandDuelResult v-if="fight.wandDuel" :duel="fight.wandDuel" />
 			<DZButton :disabled="loadingContinue" @click="returnToDinoz()">{{ $t('fight.continue') }}</DZButton>
 			<DZButton :aria-expanded="displayFightHistory" @click="toggleFightHistory()">{{
 				$t(`fight.history.${displayFightHistory ? 'hide' : 'display'}`)
@@ -139,6 +140,7 @@
 import axios from 'axios';
 import { defineComponent, type PropType } from 'vue';
 import DZButton from '../utils/DZButton.vue';
+import WandDuelResult from '../wandDuel/WandDuelResult.vue';
 import type { FightResult } from '@dinorpg/core/models/fight/fightResult.js';
 import { itemList } from '@dinorpg/core/models/items/itemList.js';
 import translateFightStep from '../../fight/translateFightStep.js';
@@ -196,7 +198,7 @@ export default defineComponent({
 			return this.wonItemImgSrc ?? this.monsterHuntLootImgSrc;
 		}
 	},
-	components: { DZButton },
+	components: { DZButton, WandDuelResult },
 	props: {
 		fight: { type: Object as PropType<FightResult>, required: true },
 		dinozId: { type: Number, required: true },

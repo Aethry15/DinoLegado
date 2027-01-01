@@ -24,6 +24,7 @@ import {
 import { npcMissionChestsAt } from '../../Mission/Service/npcMissionRewards.service.js';
 import { prisma } from '../../prisma.js';
 import { readMonislScenarioState } from '../../Scenario/Service/monislScenarioState.service.js';
+import { readWand } from '../../WandDuel/Service/wandDuelEvent.service.js';
 import { getDinozGroupsFightDataRequest } from '../Controller/getDinozFight.controller.js';
 
 /** What getAvailableActions has to read from the database, apart from the Dinoz and account it is given. */
@@ -100,6 +101,7 @@ export async function accountDinozReads(
 
 	const engaged = once(() => dinozInChampionshipBattle(dinozIds));
 	const dialogAccount = once(() => buildDialogAccountContext(prisma, { userId, dialog: dialogListingBase() }));
+	const wandDuel = once(() => readWand(prisma, userId, new Date()));
 	const monislScenario = once(() => readMonislScenarioState(prisma, userId));
 	const monislFinalMapId = once((dungeonId: string) =>
 		readMonislFinalMapId(prisma, { user: { id: userId } }, dungeonId)
@@ -125,7 +127,8 @@ export async function accountDinozReads(
 					isDinozNamed: !dinoz.canRename,
 					scenario: monislScenario,
 					finalMapId: monislFinalMapId
-				}
+				},
+				wandDuel
 			};
 			return listContextDialogs(context, prisma, check => prisma.$transaction(check));
 		},

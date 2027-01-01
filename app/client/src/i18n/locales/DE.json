@@ -403,7 +403,8 @@
 			"paid": "{name} hat die Mine verlassen ({zone}) und bekam: {loot}.",
 			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		},
-		"bioshaReward": "Biosha ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}"
+		"bioshaReward": "Biosha ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}",
+		"wandDuelReward": "Der Schild der Korgon-Rächer ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Anmeldung",
@@ -620,6 +621,7 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
 		"biosha": "DinoLegado [ Biosha Attack ]",
+		"wandDuel": "DinoLegado [ Das Duell der Zauberstäbe ]",
 		"missions": "Missionen",
 		"mine": "DinoLegado [ Mine ]",
 		"itinerant": "DinoLegado [ Wanderhändler ]"
@@ -4448,7 +4450,12 @@
 			"newTurn": "**{fighter}** ist am Zug.",
 			"statusTurn": "Statusprüfung vor dem Zug von **{fighter}**",
 			"tired": "**{fighter}** ist erschöpft und setzt eine Runde aus.",
-			"loseCostume": "Das Kostüm von **{fighter}** ist zerrissen!"
+			"loseCostume": "Das Kostüm von **{fighter}** ist zerrissen!",
+			"enchant": "Der grüne Strahl hat **{fighter}** in Pistazie verwandelt.",
+			"spell": "**{fighter}** wirkt einen Zauber {elements} und fügt **{target}** **{damage}** Schaden zu.",
+			"spell-critical": "**{fighter}** wirkt einen **kritischen** Zauber {elements} und fügt **{target}** **{damage}** Schaden zu.",
+			"ray": "**{fighter}** schießt einen grünen Strahl und fügt **{target}** **{damage}** Schaden zu.",
+			"ray-critical": "**{fighter}** schießt einen **kritischen** grünen Strahl und fügt **{target}** **{damage}** Schaden zu."
 		},
 		"event": {
 			"christmas_ticket": "Es scheint, dass dieses Monster ein Weihnachtsticket auf ihm hatte. Was für ein Schnäppchen!"
@@ -6235,6 +6242,35 @@
 				"again": "Können Sie alles noch einmal erklären?",
 				"understand": "Ich verstehe",
 				"end": "Das sind tolle Neuigkeiten!"
+			},
+			"wand": {
+				"dialog": {
+					"begin": "Der Elementarmeister verlässt seine Lavagrube fast nie, aber heute sitzt er hier auf einer riesigen Truhe, mit noch schlechterer Laune als sonst...",
+					"talk": "Ah, noch ein Meister! Ausnahmsweise kommt mal einer zur rechten Zeit... Diese verdammten Korgons haben mir schon wieder meinen Zauberstab aus verfluchtem Holz gestohlen. Und diesmal haben sie herausgefunden, wie er funktioniert! Mit seiner Magie haben sie fünf Zauberstäbe erschaffen, einen pro Element. Wenn wir sie nicht rechtzeitig aufhalten, bleibt von Dinoland nichts mehr übrig.",
+					"calm": "Ah, noch ein Meister! Tja, zu spät: Der Schild ist gefallen, die Korgons sind davongelaufen und mein Zauberstab ist wieder zu Hause. Aber meine Truhe ist noch halb voll, und solange die Stäbe nicht erloschen sind, muss sie ja jemand benutzen...",
+					"plan": "Die Leere erschaffen! Vor sehr langer Zeit hatten die Korgons Meister, wie die anderen Dinoz. Sie haben sie vergessen, sind wieder wild geworden, und niemand trainiert sie mehr. Jetzt soll kein Dinoz mehr einen Meister haben, keine Elemente, gar nichts. Und diese Dumm...erchen merken nicht, dass die Leere alles verschlingt: die Wälder, das Meer, die Luft... und sie selbst gleich mit!",
+					"origin": "Aus meiner Werkstatt, woher denn sonst! Einen habe ich gemacht und mir geschworen, nie wieder einen zu machen: Man sieht ja, was passiert, wenn er in falsche Hände gerät. Aber gegen so einen Zauberstab hilft nur ein anderer, und niemand außer mir weiß, wie man sie macht... dachte ich jedenfalls. Diese hier erlöschen von selbst, wenn das Duell vorbei ist, damit niemand Unfug damit treibt.",
+					"take": "Hier wird nicht ausgesucht! Der Zauberstab wählt seinen Meister, nicht umgekehrt. Mach die Augen zu und greif in die Truhe...",
+					"again": "Noch einen? Kommt nicht in Frage! Der Zauberstab hat dich ausgesucht, darüber wird nicht diskutiert. Und hör auf, meine Zeit zu verschwenden!",
+					"doubt": "Diese Korgons können nicht einmal bis fünf zählen und haben fünf Zauberstäbe gemacht! So etwas lernt man nicht von allein: Jemand hat es ihnen beigebracht. Und wenn ich es nicht war, wer dann? Die Korgons haben doch keinen Meister... oder?",
+					"fire": "Feuer! Eines der einfachsten Elemente, das solltest sogar du schaffen... Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"water": "Wasser! Gut, dass du ihn mitnimmst: Es ist kalt und nass! Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"lightning": "Blitz! Am leichtesten zu begreifen. Aber bloß nicht mit nassen Händen... Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"wood": "Holz! Alle unterschätzen es, und dann sieht man ja, was passiert... Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"air": "Luft! Halt ihn gut fest: Er ist so leicht, dass er mir schon zweimal entwischt ist. Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen..."
+				},
+				"choice": {
+					"plan": "Was haben sie damit vor?",
+					"origin": "Woher kommen all diese Zauberstäbe?",
+					"take": "Ich will einen Zauberstab",
+					"again": "Bekomme ich noch einen Zauberstab?",
+					"doubt": "Was beschäftigt dich?",
+					"fire": "(Die Spitze leuchtet rot auf.)",
+					"water": "(Die Spitze leuchtet blau auf.)",
+					"lightning": "(Die Spitze leuchtet gelb auf.)",
+					"wood": "(Die Spitze leuchtet grün auf.)",
+					"air": "(Die Spitze leuchtet lila auf.)"
+				}
 			}
 		},
 		"maitrZenit": {
@@ -14015,6 +14051,53 @@
 			"over": "Bioshas Frist ist abgelaufen",
 			"link": "Biosha ansehen"
 		}
+	},
+	"wandDuel": {
+		"title": "Das Duell der Zauberstäbe",
+		"getWand": "Dein Zauberstab wartet in der Universität auf dich",
+		"teaser": {
+			"coming": "Sie kommen …",
+			"here": "Sie sind da!",
+			"days": "Tag | Tage",
+			"picture": "Fünf Augenpaare leuchten nachts zwischen den Blättern"
+		},
+		"timeLeft": "Das Duell endet in",
+		"won": "Der Schild der Korgons ist gefallen. Die Zauberstäbe wirken bis zum Ende des Duells weiter.",
+		"wonOver": "Der Schild der Korgons ist gefallen. Gut gemacht!",
+		"lost": "Die Zeit ist um, und der Schild der Korgons hat gehalten.",
+		"wand": {
+			"fire": "Feuerzauberstab",
+			"water": "Wasserzauberstab",
+			"lightning": "Blitzzauberstab",
+			"wood": "Holzzauberstab",
+			"air": "Luftzauberstab"
+		},
+		"part": {
+			"fire": "Feuerschild",
+			"water": "Wasserschild",
+			"lightning": "Blitzschild",
+			"wood": "Holzschild",
+			"air": "Luftschild"
+		},
+		"mine": "Du bist auf Platz {position} mit {damage} Schwächung.",
+		"ranking": "Wer den Schild am meisten schwächt",
+		"damage": "Schwächung",
+		"fights": "Kämpfe",
+		"duelists": "Spieler, die ihnen begegnet sind: {count}",
+		"empty": "Noch ist niemand den Korgon-Rächern begegnet.",
+		"notStarted": "Im Moment gibt es kein Duell.",
+		"rules": "Die Korgon-Rächer haben es auf alle abgesehen, die einen Zauberstab tragen, lassen die Gruppe aber in Ruhe, wenn einer ihrer Dinoz in einer Mission bestimmte Monster besiegen muss.",
+		"prizes": "Preis für alle, wenn der Schild fällt",
+		"spheres": "Zufällige Elementsphären",
+		"beaten": {
+			"fire": "{count} Korgon mit der roten Maske ist gefallen. | {count} Korgons mit der roten Maske sind gefallen.",
+			"water": "{count} Korgon mit der blauen Maske ist gefallen. | {count} Korgons mit der blauen Maske sind gefallen.",
+			"lightning": "{count} Korgon mit der gelben Maske ist gefallen. | {count} Korgons mit der gelben Maske sind gefallen.",
+			"wood": "{count} Korgon mit der grünen Maske ist gefallen. | {count} Korgons mit der grünen Maske sind gefallen.",
+			"air": "{count} Korgon mit der lila Maske ist gefallen. | {count} Korgons mit der lila Maske sind gefallen."
+		},
+		"none": "Kein Korgon ist gefallen, und der Schild ist unverändert.",
+		"double": "Sie haben das Element deines Zauberstabs: Der Schild wird doppelt geschwächt."
 	},
 	"adminNews": {
 		"previewPollTitle": "Umfrage",

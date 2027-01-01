@@ -403,7 +403,8 @@
 			"paid": "{name} left the mine ({zone}) and got: {loot}.",
 			"lost": "{count} ingredients did not fit in the inventory and were lost."
 		},
-		"bioshaReward": "Biosha has fallen! This is the prize for the whole server:<br><br>{rewards}"
+		"bioshaReward": "Biosha has fallen! This is the prize for the whole server:<br><br>{rewards}",
+		"wandDuelReward": "The Korgon Avengers' shield has fallen! This is the prize for the whole server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Login",
@@ -622,6 +623,7 @@
 		"missions": "DinoLegado [ Missions ]",
 		"mine": "DinoLegado [ Mine ]",
 		"biosha": "DinoLegado [ Biosha Attack ]",
+		"wandDuel": "DinoLegado [ The duel of the wands ]",
 		"itinerant": "DinoLegado [ Travelling Merchant ]"
 	},
 	"adminPage": {
@@ -4448,7 +4450,12 @@
 			"newTurn": "It is **{fighter}**'s turn.",
 			"statusTurn": "Verification of status before the turn of **{fighter}**",
 			"tired": "**{fighter}** is tired and passed its turn.",
-			"loseCostume": "**{fighter}**'s costume has been torn!"
+			"loseCostume": "**{fighter}**'s costume has been torn!",
+			"enchant": "The green ray has turned **{fighter}** into Pistachio.",
+			"spell": "**{fighter}** cast a spell {elements} and dealt **{damage}** damage to **{target}**.",
+			"spell-critical": "**{fighter}** cast a **critical** spell {elements} and dealt **{damage}** damage to **{target}**.",
+			"ray": "**{fighter}** cast a green ray and dealt **{damage}** damage to **{target}**.",
+			"ray-critical": "**{fighter}** cast a **critical** green ray and dealt **{damage}** damage to **{target}**."
 		},
 		"event": {
 			"christmas_ticket": "It seems that this monster had a Christmas ticket on him. What a bargain!"
@@ -6235,6 +6242,35 @@
 				"again": "Can you explain everything again?",
 				"understand": "I understand",
 				"end": "That's great news!"
+			},
+			"wand": {
+				"dialog": {
+					"begin": "The Elemental Master hardly ever leaves Lavapit, but today he is here, sitting on a huge chest and in an even worse mood than usual...",
+					"talk": "Ah, another master! For once, somebody turns up at the right time... Those damned Korgons have stolen my Wand of Cursed-Wood again. And this time they've found out how it works! With its magic they've made five wands, one for each element. If we don't stop them in time, there will be nothing left of Dinoland.",
+					"calm": "Ah, another master! Well, you're late: the shield has fallen, the Korgons have run away and my Wand is back home. But my chest is still half full, and until they go out, somebody has to use them...",
+					"plan": "Create the Void! A very long time ago the Korgons had masters, like the other Dinoz. They forgot them, went back to the wild, and nobody trains them any more. Now they want no Dinoz to have a master, or elements, or anything at all. And the foo...lish creatures can't see that the Void will swallow everything: the forests, the sea, the air... and them too!",
+					"origin": "From my workshop, where else! I made one, and I swore I would never make another: you can see what happens when it falls into the wrong hands. But only a wand can beat a wand like that, and nobody but me knows how to make them... or so I thought. These will go out by themselves when the duel is over, so nobody can fool around with them.",
+					"take": "Nobody picks here! It's the wand that chooses its master, not the other way round. Close your eyes and put your hand in the chest...",
+					"again": "Another one? No way! The wand chose you, and that is not up for discussion. And stop wasting my time!",
+					"doubt": "Those Korgons can't even count to five, and they have made five wands! Nobody learns that on their own: somebody taught them. And if it wasn't me, who was it? Because the Korgons have no master... right?",
+					"fire": "Fire! One of the simplest elements, so even you should manage... All your Dinoz will carry it until the duel is over. And mind the colour of their masks, it is not just for show! Oh, and watch out for the green rays: don't come complaining afterwards about the face your Dinoz are left with...",
+					"water": "Water! Good thing you're taking it: it's cold and wet! All your Dinoz will carry it until the duel is over. And mind the colour of their masks, it is not just for show! Oh, and watch out for the green rays: don't come complaining afterwards about the face your Dinoz are left with...",
+					"lightning": "Lightning! The easiest one to grasp. Just don't hold it with wet hands... All your Dinoz will carry it until the duel is over. And mind the colour of their masks, it is not just for show! Oh, and watch out for the green rays: don't come complaining afterwards about the face your Dinoz are left with...",
+					"wood": "Wood! Everybody underestimates it, and then look what happens... All your Dinoz will carry it until the duel is over. And mind the colour of their masks, it is not just for show! Oh, and watch out for the green rays: don't come complaining afterwards about the face your Dinoz are left with...",
+					"air": "Air! Hold it tight: it's so light that it has got away from me twice. All your Dinoz will carry it until the duel is over. And mind the colour of their masks, it is not just for show! Oh, and watch out for the green rays: don't come complaining afterwards about the face your Dinoz are left with..."
+				},
+				"choice": {
+					"plan": "What do they want to do with them?",
+					"origin": "Where do all those wands come from?",
+					"take": "I want a wand",
+					"again": "Can I have another wand?",
+					"doubt": "What is bothering you?",
+					"fire": "(The tip lights up in red.)",
+					"water": "(The tip lights up in blue.)",
+					"lightning": "(The tip lights up in yellow.)",
+					"wood": "(The tip lights up in green.)",
+					"air": "(The tip lights up in lilac.)"
+				}
 			}
 		},
 		"maitrZenit": {
@@ -14014,6 +14050,53 @@
 			"over": "Biosha's deadline is over",
 			"link": "See Biosha"
 		}
+	},
+	"wandDuel": {
+		"title": "The duel of the wands",
+		"getWand": "Your wand is waiting at the University",
+		"teaser": {
+			"coming": "They are coming…",
+			"here": "They are here!",
+			"days": "day | days",
+			"picture": "Five pairs of eyes shine among the leaves at night"
+		},
+		"timeLeft": "The duel ends in",
+		"won": "The Korgons' shield has fallen. The wands keep working until the duel is over.",
+		"wonOver": "The Korgons' shield fell. Well done!",
+		"lost": "Time is up and the Korgons' shield held.",
+		"wand": {
+			"fire": "Fire wand",
+			"water": "Water wand",
+			"lightning": "Lightning wand",
+			"wood": "Wood wand",
+			"air": "Air wand"
+		},
+		"part": {
+			"fire": "Fire shield",
+			"water": "Water shield",
+			"lightning": "Lightning shield",
+			"wood": "Wood shield",
+			"air": "Air shield"
+		},
+		"mine": "You are number {position} with {damage} wear.",
+		"ranking": "Who wears down the shield the most",
+		"damage": "Wear",
+		"fights": "Fights",
+		"duelists": "Players who have run into them: {count}",
+		"empty": "Nobody has run into the Korgon Avengers yet.",
+		"notStarted": "There is no duel at the moment.",
+		"rules": "The Korgon Avengers go after whoever carries a wand, but they leave the group alone if one of its Dinoz is on a mission to kill certain monsters.",
+		"prizes": "Prize for everyone if the shield falls",
+		"spheres": "Random elemental spheres",
+		"beaten": {
+			"fire": "{count} Korgon with the red mask fell. | {count} Korgons with the red mask fell.",
+			"water": "{count} Korgon with the blue mask fell. | {count} Korgons with the blue mask fell.",
+			"lightning": "{count} Korgon with the yellow mask fell. | {count} Korgons with the yellow mask fell.",
+			"wood": "{count} Korgon with the green mask fell. | {count} Korgons with the green mask fell.",
+			"air": "{count} Korgon with the lilac mask fell. | {count} Korgons with the lilac mask fell."
+		},
+		"none": "No Korgon fell, and the shield is still the same.",
+		"double": "They have the element of your wand: the shield wears down twice as much."
 	},
 	"adminNews": {
 		"previewPollTitle": "Poll",

@@ -451,7 +451,8 @@ export default defineComponent({
 				notification.type === 'xmasReward' ||
 				notification.type === 'bastilleDayReward' ||
 				notification.type === 'clanChampionshipReward' ||
-				notification.type === 'bioshaReward'
+				notification.type === 'bioshaReward' ||
+				notification.type === 'wandDuelReward'
 			) {
 				const rewardsList = this.parseContent(notification.content) || [];
 				const formattedRewards = rewardsList
@@ -494,7 +495,9 @@ export default defineComponent({
 								? 'notifications.clanChampionshipReward'
 								: notification.type === 'bioshaReward'
 									? 'notifications.bioshaReward'
-									: 'notifications.newReward';
+									: notification.type === 'wandDuelReward'
+										? 'notifications.wandDuelReward'
+										: 'notifications.newReward';
 				return this.$t(tKey, { rewards: formattedRewards });
 			}
 			if (notification.type === 'marketOfferWin') {

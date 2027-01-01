@@ -1,6 +1,7 @@
 <template>
 	<TopBar />
 	<BioshaBanner v-if="player.isLogged" />
+	<WandDuelBanner v-if="player.isLogged" />
 	<Spinner />
 	<HundredAccountsGift />
 	<div id="dynamic">
@@ -21,6 +22,7 @@ import { defineComponent } from 'vue';
 import HundredAccountsGift from './components/modal/HundredAccountsGift.vue';
 import TopBar from './components/tools/TopBar.vue';
 import BioshaBanner from './components/biosha/BioshaBanner.vue';
+import WandDuelBanner from './components/wandDuel/WandDuelBanner.vue';
 import Footer from './components/common/Footer.vue';
 import AuthMenu from './components/tools/AuthMenu.vue';
 import UserMenu from './components/tools/UserMenu.vue';
@@ -36,6 +38,7 @@ export default defineComponent({
 	components: {
 		TopBar,
 		BioshaBanner,
+		WandDuelBanner,
 		HundredAccountsGift,
 		LeftUserMenu,
 		AuthMenu,

@@ -114,6 +114,7 @@ model Dinoz {
   surgery            DinozSurgery?
   clanBattles        ClanBattleDinoz[]
   demonSacrifice     DemonShopSacrifice?
+  wandDuelPistaches  WandDuelPistache[]
 
   @@index([userId])
   @@index([leaderId])
@@ -1319,6 +1320,10 @@ model User {
   bioshaFights BioshaFighter[]
 
   bioshaFinishes BioshaEvent[]
+
+  wandDuelWands WandDuelPlayer[]
+
+  wandDuelHits WandDuelHit[]
 
   mtDungeonRuns MtDungeonRun[]
 
@@ -2681,6 +2686,11 @@ enum NewsType {
 
   biosha_end
 
+  wand_duel_teaser
+  wand_duel_start
+
+  wand_duel_end
+
   story
 
   announce
@@ -2880,6 +2890,95 @@ model BioshaFighter {
   @@index([eventId, damage(sort: Desc)])
   @@index([userId])
   @@map("biosha_fighter")
+}
+
+enum Wand {
+  fire
+  water
+  lightning
+  wood
+  air
+}
+
+// «El duelo de las varitas»: two days of bands of Korgons Vengadores, with one magic shield for the whole server.
+model WandDuelEvent {
+  id Int @id @default(autoincrement())
+
+  startAt DateTime @unique @db.Timestamptz(3)
+  endAt   DateTime @db.Timestamptz(3)
+
+  // Life of each of the five parts of the shield, one per element: how many Korgons have to fall.
+  partHp Int
+
+  // Set once the five parts are broken: the wands go on working until the end.
+  brokenAt   DateTime? @db.Timestamptz(3)
+  // Set once its closing news is published.
+  closedAt   DateTime? @db.Timestamptz(3)
+  // Set once every player has the prize, or at once if the shield held: then there is none.
+  rewardedAt DateTime? @db.Timestamptz(3)
+
+  players   WandDuelPlayer[]
+  hits      WandDuelHit[]
+  pistaches WandDuelPistache[]
+
+  @@map("wand_duel_event")
+}
+
+model WandDuelPlayer {
+  eventId Int
+  event   WandDuelEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // The one the Elemental Master gave to the account. Players who never went to him have none.
+  wand       Wand?
+  receivedAt DateTime? @db.Timestamptz(3)
+
+  // Set with the prize, so that nobody gets it twice.
+  rewardedAt DateTime? @db.Timestamptz(3)
+
+  @@id([eventId, userId])
+  @@index([userId])
+  @@map("wand_duel_player")
+}
+
+// Korgons that fell in each fight with a band (twice if the wand was of their element), which is what wears down the
+// part of the shield of their mask. Rows are only added: the fights of the whole server never wait
+// for each other, and what is left of a part is its life minus their sum.
+model WandDuelHit {
+  id Int @id @default(autoincrement())
+
+  eventId Int
+  event   WandDuelEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  mask   Wand
+  damage Int
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([eventId, mask])
+  @@index([eventId, userId])
+  @@index([userId])
+  @@map("wand_duel_hit")
+}
+
+// Dinoz changed into Pistache by the green rays, until the event ends.
+model WandDuelPistache {
+  eventId Int
+  event   WandDuelEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  dinozId Int
+  dinoz   Dinoz @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([eventId, dinozId])
+  @@index([dinozId])
+  @@map("wand_duel_pistache")
 }
 
 model UserEventTracking {

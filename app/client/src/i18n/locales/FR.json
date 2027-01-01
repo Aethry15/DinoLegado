@@ -403,7 +403,8 @@
 			"paid": "{name} est sorti de la mine ({zone}) et a reçu : {loot}.",
 			"lost": "{count} ingrédients ne tenaient pas dans l'inventaire et ont été perdus."
 		},
-		"bioshaReward": "Biosha est tombé ! Voici la récompense pour tout le serveur :<br><br>{rewards}"
+		"bioshaReward": "Biosha est tombé ! Voici la récompense pour tout le serveur :<br><br>{rewards}",
+		"wandDuelReward": "Le bouclier des Korgons Vengeurs est tombé ! Voici la récompense pour tout le serveur :<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Connexion",
@@ -622,6 +623,7 @@
 		"missions": "DinoLegado [ Missions ]",
 		"mine": "DinoLegado [ Mine ]",
 		"biosha": "DinoLegado [ Biosha Attack ]",
+		"wandDuel": "DinoLegado [ Le duel des baguettes ]",
 		"itinerant": "DinoLegado [ Marchand ambulant ]"
 	},
 	"adminPage": {
@@ -4448,7 +4450,12 @@
 			"newTurn": "C'est au tour de **{fighter}**.",
 			"statusTurn": "Vérication des statuts avant le tour de **{fighter}**",
 			"tired": "**{fighter}** est fatigué et passe son tour.",
-			"loseCostume": "Le costume de **{fighter}** s'est déchiré!"
+			"loseCostume": "Le costume de **{fighter}** s'est déchiré!",
+			"enchant": "Le rayon vert a transformé **{fighter}** en Pistache.",
+			"spell": "**{fighter}** a lancé un sort {elements} et a infligé **{damage}** dégâts à **{target}**.",
+			"spell-critical": "**{fighter}** a lancé un sort {elements} **critique** et a infligé **{damage}** dégâts à **{target}**.",
+			"ray": "**{fighter}** a lancé un rayon vert et a infligé **{damage}** dégâts à **{target}**.",
+			"ray-critical": "**{fighter}** a lancé un rayon vert **critique** et a infligé **{damage}** dégâts à **{target}**."
 		},
 		"event": {
 			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
@@ -6235,6 +6242,35 @@
 				"again": "Répéter",
 				"understand": "J'ai bien compris",
 				"end": "Super !"
+			},
+			"wand": {
+				"dialog": {
+					"begin": "Le Maître Elémentaire ne quitte presque jamais Fosselave, mais aujourd'hui il est là, assis sur un énorme coffre et d'encore plus mauvaise humeur que d'habitude...",
+					"talk": "Tiens, encore un maître ! Pour une fois, il tombe bien... Ces maudits Korgons m'ont encore volé ma Baguette de Bois-Maudit. Et cette fois, ils ont compris comment elle marche ! Avec sa magie, ils ont fabriqué cinq baguettes, une par élément. Si on ne les arrête pas à temps, il ne restera plus rien de Dinoland.",
+					"calm": "Tiens, encore un maître ! Eh bien, il arrive trop tard : le bouclier est tombé, les Korgons ont filé et ma Baguette est rentrée à la maison. Mais mon coffre est encore à moitié plein, et tant qu'elles ne sont pas éteintes, il faut bien que quelqu'un s'en serve...",
+					"plan": "Créer le Vide ! Il y a bien longtemps, les Korgons avaient des maîtres, comme les autres Dinoz. Ils les ont oubliés, ils sont redevenus sauvages et plus personne ne les entraîne. Maintenant, ils veulent qu'aucun Dinoz n'ait plus ni maître, ni éléments, ni rien du tout. Et ces imbé...ciles ne voient pas que le Vide avalera tout : les forêts, la mer, l'air... et eux avec !",
+					"origin": "De mon atelier, pardi ! J'en ai fabriqué une, et j'avais juré de ne plus jamais recommencer : on voit ce qui arrive quand elle tombe entre de mauvaises mains. Mais une baguette pareille, seule une autre peut la battre, et personne d'autre que moi ne sait en faire... enfin, c'est ce que je croyais. Celles-ci s'éteindront toutes seules à la fin du duel, comme ça personne ne fera de bêtises avec.",
+					"take": "Ici, on ne choisit pas ! C'est la baguette qui choisit son maître, et pas l'inverse. Qu'il ferme les yeux et plonge la main dans le coffre...",
+					"again": "Une autre ? Pas question ! La baguette l'a choisi, lui, et ça ne se discute pas. Et qu'il arrête de me faire perdre mon temps !",
+					"doubt": "Ces Korgons ne savent même pas compter jusqu'à cinq, et ils ont fabriqué cinq baguettes ! Ça ne s'apprend pas tout seul : quelqu'un leur a montré. Et si ce n'est pas moi, c'est qui ? Parce que les Korgons n'ont pas de maître... pas vrai ?",
+					"fire": "Le Feu ! Un des éléments les plus simples, alors même lui devrait s'en sortir... Tous ses Dinoz la porteront jusqu'à la fin du duel. Et qu'il regarde bien la couleur des masques, ce n'est pas pour faire joli ! Ah, et gare aux rayons verts : qu'il ne vienne pas se plaindre après de la tête que feront ses Dinoz...",
+					"water": "L'Eau ! Tant mieux s'il l'emporte : c'est froid et ça mouille ! Tous ses Dinoz la porteront jusqu'à la fin du duel. Et qu'il regarde bien la couleur des masques, ce n'est pas pour faire joli ! Ah, et gare aux rayons verts : qu'il ne vienne pas se plaindre après de la tête que feront ses Dinoz...",
+					"lightning": "La Foudre ! La plus facile à saisir. Mais surtout pas avec les mains mouillées... Tous ses Dinoz la porteront jusqu'à la fin du duel. Et qu'il regarde bien la couleur des masques, ce n'est pas pour faire joli ! Ah, et gare aux rayons verts : qu'il ne vienne pas se plaindre après de la tête que feront ses Dinoz...",
+					"wood": "Le Bois ! Tout le monde le sous-estime, et après, on voit ce qui arrive... Tous ses Dinoz la porteront jusqu'à la fin du duel. Et qu'il regarde bien la couleur des masques, ce n'est pas pour faire joli ! Ah, et gare aux rayons verts : qu'il ne vienne pas se plaindre après de la tête que feront ses Dinoz...",
+					"air": "L'Air ! Qu'il la tienne bien : elle est si légère qu'elle m'a déjà échappé deux fois. Tous ses Dinoz la porteront jusqu'à la fin du duel. Et qu'il regarde bien la couleur des masques, ce n'est pas pour faire joli ! Ah, et gare aux rayons verts : qu'il ne vienne pas se plaindre après de la tête que feront ses Dinoz..."
+				},
+				"choice": {
+					"plan": "Qu'est-ce qu'ils veulent en faire ?",
+					"origin": "D'où sortent toutes ces baguettes ?",
+					"take": "Je veux une baguette",
+					"again": "Je peux avoir une autre baguette ?",
+					"doubt": "Qu'est-ce qui te tracasse ?",
+					"fire": "(La pointe s'allume en rouge.)",
+					"water": "(La pointe s'allume en bleu.)",
+					"lightning": "(La pointe s'allume en jaune.)",
+					"wood": "(La pointe s'allume en vert.)",
+					"air": "(La pointe s'allume en lilas.)"
+				}
 			}
 		},
 		"maitrZenit": {
@@ -14014,6 +14050,53 @@
 			"over": "Le délai de Biosha est terminé",
 			"link": "Voir Biosha"
 		}
+	},
+	"wandDuel": {
+		"title": "Le duel des baguettes",
+		"getWand": "Votre baguette vous attend à l'Université",
+		"teaser": {
+			"coming": "Ils arrivent…",
+			"here": "Ils sont là !",
+			"days": "jour | jours",
+			"picture": "Cinq paires d’yeux brillent la nuit entre les feuilles"
+		},
+		"timeLeft": "Le duel se termine dans",
+		"won": "Le bouclier des Korgons est tombé. Les baguettes fonctionnent jusqu'à la fin du duel.",
+		"wonOver": "Le bouclier des Korgons est tombé. Bravo !",
+		"lost": "Le temps est écoulé et le bouclier des Korgons a tenu.",
+		"wand": {
+			"fire": "Baguette de feu",
+			"water": "Baguette d'eau",
+			"lightning": "Baguette de foudre",
+			"wood": "Baguette de bois",
+			"air": "Baguette d'air"
+		},
+		"part": {
+			"fire": "Bouclier de feu",
+			"water": "Bouclier d'eau",
+			"lightning": "Bouclier de foudre",
+			"wood": "Bouclier de bois",
+			"air": "Bouclier d'air"
+		},
+		"mine": "Vous êtes à la place {position} avec {damage} d'usure.",
+		"ranking": "Ceux qui usent le plus le bouclier",
+		"damage": "Usure",
+		"fights": "Combats",
+		"duelists": "Joueurs qui les ont croisés : {count}",
+		"empty": "Personne n'a encore croisé les Korgons Vengeurs.",
+		"notStarted": "Il n'y a pas de duel en ce moment.",
+		"rules": "Les Korgons Vengeurs s'en prennent à ceux qui portent une baguette, mais ils laissent le groupe tranquille si l'un de ses Dinoz a pour mission de tuer certains monstres.",
+		"prizes": "Récompense pour tous si le bouclier tombe",
+		"spheres": "Sphères élémentaires au hasard",
+		"beaten": {
+			"fire": "{count} Korgon au masque rouge est tombé. | {count} Korgons au masque rouge sont tombés.",
+			"water": "{count} Korgon au masque bleu est tombé. | {count} Korgons au masque bleu sont tombés.",
+			"lightning": "{count} Korgon au masque jaune est tombé. | {count} Korgons au masque jaune sont tombés.",
+			"wood": "{count} Korgon au masque vert est tombé. | {count} Korgons au masque vert sont tombés.",
+			"air": "{count} Korgon au masque lilas est tombé. | {count} Korgons au masque lilas sont tombés."
+		},
+		"none": "Aucun Korgon n'est tombé et le bouclier n'a pas bougé.",
+		"double": "Ils sont de l'élément de votre baguette : le bouclier s'use deux fois plus."
 	},
 	"adminNews": {
 		"previewPollTitle": "Sondage",

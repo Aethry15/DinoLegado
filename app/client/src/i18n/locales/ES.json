@@ -403,7 +403,8 @@
 			"paid": "{name} salió de la mina ({zone}) y cobró: {loot}.",
 			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
 		},
-		"bioshaReward": "¡Biosha ha caído! Este es el premio para todo el servidor:<br><br>{rewards}"
+		"bioshaReward": "¡Biosha ha caído! Este es el premio para todo el servidor:<br><br>{rewards}",
+		"wandDuelReward": "¡El escudo de los Korgons Vengadores ha caído! Este es el premio para todo el servidor:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Conexión",
@@ -622,6 +623,7 @@
 		"missions": "Misiones",
 		"mine": "DinoLegado [ Mina ]",
 		"biosha": "DinoLegado [ Biosha Attack ]",
+		"wandDuel": "DinoLegado [ El duelo de las varitas ]",
 		"itinerant": "DinoLegado [ Mercader ambulante ]"
 	},
 	"adminPage": {
@@ -4448,7 +4450,12 @@
 			"newTurn": "Es el turno de **{fighter}**.",
 			"statusTurn": "Comprobación de estados antes del turno de **{fighter}**",
 			"tired": "**{fighter}** está cansado y pierde su turno.",
-			"loseCostume": "¡El disfraz de **{fighter}** se ha roto!"
+			"loseCostume": "¡El disfraz de **{fighter}** se ha roto!",
+			"enchant": "El rayo verde ha convertido a **{fighter}** en Pistache.",
+			"spell": "**{fighter}** ha lanzado un hechizo {elements} y ha causado **{damage}** de daño a **{target}**.",
+			"spell-critical": "**{fighter}** ha lanzado un hechizo {elements} **crítico** y ha causado **{damage}** de daño a **{target}**.",
+			"ray": "**{fighter}** ha lanzado un rayo verde y ha causado **{damage}** de daño a **{target}**.",
+			"ray-critical": "**{fighter}** ha lanzado un rayo verde **crítico** y ha causado **{damage}** de daño a **{target}**."
 		},
 		"event": {
 			"christmas_ticket": "Parece que este monstruo llevaba un ticket de Navidad encima. ¡Qué suerte!"
@@ -6235,6 +6242,35 @@
 				"again": "Repetir",
 				"understand": "Lo he entendido",
 				"end": "¡Genial!"
+			},
+			"wand": {
+				"dialog": {
+					"begin": "El Maestro Elemental casi nunca sale de Fosalava, pero hoy está aquí, sentado encima de un baúl enorme y de peor humor que de costumbre...",
+					"talk": "¡Ah, otro maestro! Por una vez llega en buen momento... Esos malditos Korgons me han vuelto a robar mi Varita de Madera-Maldita. ¡Y esta vez han descubierto cómo funciona! Con su magia han hecho cinco varitas, una por elemento. Si no los paramos a tiempo, no quedará nada de Dinoland.",
+					"calm": "¡Ah, otro maestro! Pues llega tarde: el escudo ya ha caído, los Korgons han salido corriendo y mi Varita ha vuelto a casa. Pero me queda medio baúl lleno, y mientras no se apaguen, alguien tendrá que usarlas...",
+					"plan": "¡Crear el Vacío! Hace muchísimo tiempo los Korgons tenían maestros, como los demás Dinos. Los olvidaron, volvieron a ser salvajes y ya nadie los entrena. Ahora quieren que ningún Dino tenga maestro, ni elementos, ni nada de nada. Y los muy ton...tos no ven que el Vacío se lo tragará todo: los bosques, el mar, el aire... ¡y a ellos también!",
+					"origin": "¡De mi taller, de dónde van a salir! Hice una, y juré no hacer ninguna más: ya se ve lo que pasa cuando cae en malas manos. Pero a una varita así solo se le gana con otra, y nadie más que yo sabe hacerlas... o eso creía. Estas se apagarán solas cuando acabe el duelo, y así nadie hará tonterías con ellas.",
+					"take": "¡Aquí nadie escoge! Es la varita la que elige a su maestro, y no al revés. Que cierre los ojos y meta la mano en el baúl...",
+					"again": "¿Otra? ¡Ni hablar! La varita lo eligió a él, y esas cosas no se discuten. ¡Y que deje de hacerme perder el tiempo!",
+					"doubt": "¡Que esos Korgons no saben ni contar hasta cinco, y han hecho cinco varitas! Eso no se aprende solo: alguien les enseñó. Y si no fui yo, ¿quién fue? Porque los Korgons no tienen maestro... ¿verdad?",
+					"fire": "¡Fuego! Es de los elementos más sencillos, así que hasta él sabrá usarla... La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"water": "¡Agua! Menos mal que se la lleva: ¡es fría y moja! La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"lightning": "¡Rayo! El más fácil de captar. Pero que no la agarre con las manos mojadas... La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"wood": "¡Madera! Todo el mundo la subestima, y luego pasa lo que pasa... La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"air": "¡Aire! Que la agarre bien: pesa tan poco que ya se me ha escapado dos veces. La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos..."
+				},
+				"choice": {
+					"plan": "¿Qué quieren hacer con ellas?",
+					"origin": "¿De dónde salen todas esas varitas?",
+					"take": "Quiero una varita",
+					"again": "¿Me das otra varita?",
+					"doubt": "¿Qué te preocupa?",
+					"fire": "(La punta se enciende de color rojo.)",
+					"water": "(La punta se enciende de color azul.)",
+					"lightning": "(La punta se enciende de color amarillo.)",
+					"wood": "(La punta se enciende de color verde.)",
+					"air": "(La punta se enciende de color lila.)"
+				}
 			}
 		},
 		"maitrZenit": {
@@ -14015,6 +14051,53 @@
 			"over": "El plazo de Biosha ha terminado",
 			"link": "Ver a Biosha"
 		}
+	},
+	"wandDuel": {
+		"title": "El duelo de las varitas",
+		"getWand": "Tu varita te espera en la Universidad",
+		"teaser": {
+			"coming": "Ya vienen…",
+			"here": "¡Ya están aquí!",
+			"days": "día | días",
+			"picture": "Cinco pares de ojos brillan de noche entre las hojas"
+		},
+		"timeLeft": "El duelo termina en",
+		"won": "El escudo de los Korgons ha caído. Las varitas siguen funcionando hasta que acabe el duelo.",
+		"wonOver": "El escudo de los Korgons cayó. ¡Buen trabajo!",
+		"lost": "Se acabó el tiempo y el escudo de los Korgons resistió.",
+		"wand": {
+			"fire": "Varita de fuego",
+			"water": "Varita de agua",
+			"lightning": "Varita de rayo",
+			"wood": "Varita de madera",
+			"air": "Varita de aire"
+		},
+		"part": {
+			"fire": "Escudo de fuego",
+			"water": "Escudo de agua",
+			"lightning": "Escudo de rayo",
+			"wood": "Escudo de madera",
+			"air": "Escudo de aire"
+		},
+		"mine": "Vas en el puesto {position} con {damage} de desgaste.",
+		"ranking": "Los que más desgastan el escudo",
+		"damage": "Desgaste",
+		"fights": "Combates",
+		"duelists": "Jugadores que se han cruzado con ellos: {count}",
+		"empty": "Nadie se ha cruzado todavía con los Korgons Vengadores.",
+		"notStarted": "No hay ningún duelo en este momento.",
+		"rules": "Los Korgons Vengadores buscan a quien lleva una varita, pero dejan en paz al grupo si uno de sus Dinos tiene una misión de matar ciertos monstruos.",
+		"prizes": "Premio para todos si el escudo cae",
+		"spheres": "Esferas elementales al azar",
+		"beaten": {
+			"fire": "Cayó {count} Korgon de máscara roja. | Cayeron {count} Korgons de máscara roja.",
+			"water": "Cayó {count} Korgon de máscara azul. | Cayeron {count} Korgons de máscara azul.",
+			"lightning": "Cayó {count} Korgon de máscara amarilla. | Cayeron {count} Korgons de máscara amarilla.",
+			"wood": "Cayó {count} Korgon de máscara verde. | Cayeron {count} Korgons de máscara verde.",
+			"air": "Cayó {count} Korgon de máscara lila. | Cayeron {count} Korgons de máscara lila."
+		},
+		"none": "No cayó ningún Korgon y el escudo sigue igual.",
+		"double": "Son del elemento de tu varita: el escudo se desgasta el doble."
 	},
 	"adminNews": {
 		"previewPollTitle": "Encuesta",
