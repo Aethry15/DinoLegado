@@ -1,11 +1,7 @@
 import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 import type { PublicBrandVariant } from '@dinorpg/core/models/game/publicGameConfig.js';
 
-import {
-	getActiveGameEvents,
-	getEasterSunday,
-	getGameCalendarDate
-} from '../../GameEvent/Service/gameEvent.service.js';
+import { getActiveGameEvents, getGameCalendarDate } from '../../GameEvent/Service/gameEvent.service.js';
 
 type BrandSignals = {
 	globalWar: boolean;
@@ -24,13 +20,12 @@ export function selectBrandVariant(signals: BrandSignals): PublicBrandVariant {
 
 export function getBrandVariant(date = new Date()): PublicBrandVariant {
 	const activeEvents = getActiveGameEvents(date);
-	const { year, month, day } = getGameCalendarDate(date);
-	const easter = getEasterSunday(year);
 	return selectBrandVariant({
 		// Clan fights and narrative encounters do not provide a global war state.
 		globalWar: false,
 		anniversary: activeEvents.some(event => event.event === GameEvent.BIRTHDAY),
 		halloween: activeEvents.some(event => event.event === GameEvent.HALLOWEEN),
-		christmasSeason: month === 12 || month < easter.month || (month === easter.month && day <= easter.day)
+		// Todo diciembre: la cacería acaba el 25, pero el logotipo se queda hasta fin de año.
+		christmasSeason: getGameCalendarDate(date).month === 12
 	});
 }
