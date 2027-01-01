@@ -75,6 +75,25 @@ const frutoxReveal = (): FightStep[] => [
 	{ action: 'setCostume', fighter: owner, costume: monsterList.FRUTOX_DEFENDER.name }
 ];
 
+it('keeps the replay and the new guards when a defeated Vegetox calls reinforcements', () => {
+	const guard = recap({ id: -1, name: 'veginf', display: 'mugard', type: FighterType.MONSTER, attacker: false });
+	const visual = transpileFight(
+		[recap(), guard, { ...guard, id: -2 }, { ...guard, id: -3 }],
+		[
+			{ action: 'arrive', fid: 1 },
+			{ action: 'arrive', fid: -1 },
+			{ action: 'death', fighter: guard },
+			{ action: 'skillActivate', fid: -1, skill: Skill.M_INFINITE_REINFORCEMENTS, targets: [] },
+			{ action: 'arrive', fid: -2 },
+			{ action: 'arrive', fid: -3 }
+		],
+		t,
+		false
+	);
+	expect(visual?.filter(step => step.action === DinoAction.ADD).map(step => step.fighter.fid)).toEqual([1, -1, -2, -3]);
+	expect(visual?.at(-1)?.action).toBe(DinoAction.FINISH);
+});
+
 describe('Lanzarroca', () => {
 	it.each([1, 15, 108, 0, null])('plays one rock with the server result %s', damages => {
 		setActivePinia(createPinia());
