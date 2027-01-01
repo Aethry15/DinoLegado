@@ -1178,6 +1178,8 @@ export function transpileFight(
 				myFighter = undefined;
 				break;
 			case 'skillActivate':
+				// A fallen Vegetox guard calls reinforcements after death. Each arrival has its own step.
+				if (step.skill === Skill.M_INFINITE_REINFORCEMENTS && !step.targets.length && fallen.has(step.fid)) break;
 				myFighter = activeFighters.find(f => f.id === step.fid);
 				if (!myFighter) {
 					console.warn(`Cannot find fighter ${step.fid}`);
