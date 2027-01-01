@@ -16,17 +16,21 @@ let pendingBig: Promise<BigDinoz> | undefined;
  */
 export function loadAnimations(): Promise<Animations> {
 	if (!pending) {
-		const attempt = Promise.all([import('@eternaltwin/dinorpg_animations'), import('./biosha/installBiosha')]).then(
-			([animations, { installBiosha }]) => {
-				// The Dinoz of ranks S, SS and SSS wear palettes the package does not have.
-				installClanEggPalettes(animations as unknown as { sdino: { prototype: object } });
-				// Monsters drawn cut on one side are moved so that the cut stays behind the frame.
-				installMonsterFraming(animations as unknown as { smonster: { prototype: object } });
-				// Biosha, the boss of the community event, is drawn by us.
-				installBiosha(animations as unknown as { smonster: { prototype: object } });
-				return animations;
-			}
-		);
+		const attempt = Promise.all([
+			import('@eternaltwin/dinorpg_animations'),
+			import('./biosha/installBiosha'),
+			import('./wandDuel/installWandDuel')
+		]).then(([animations, { installBiosha }, { installWandDuel }]) => {
+			// The Dinoz of ranks S, SS and SSS wear palettes the package does not have.
+			installClanEggPalettes(animations as unknown as { sdino: { prototype: object } });
+			// Monsters drawn cut on one side are moved so that the cut stays behind the frame.
+			installMonsterFraming(animations as unknown as { smonster: { prototype: object } });
+			// Biosha, the boss of the community event, is drawn by us.
+			installBiosha(animations as unknown as { smonster: { prototype: object } });
+			// So are Pistache, the wands and the Korgons of the duel of the wands.
+			installWandDuel(animations as unknown as { smonster: { prototype: object } });
+			return animations;
+		});
 		pending = attempt;
 		// A failed download is not kept, so the next sprite tries again.
 		attempt.catch(() => {

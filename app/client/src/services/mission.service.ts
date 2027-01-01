@@ -11,7 +11,7 @@ import type {
 	StartDinozMissionResponse,
 	StopDinozMissionResponse
 } from '@dinorpg/core/models/missions/missionResponse.js';
-import axios from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 
 import {
 	acknowledgeDirectFightOperation,
@@ -30,8 +30,12 @@ export const MissionService = {
 	getDinozMissionGroup(dinozId: number, group: string): Promise<DinozMissionGroupResponse> {
 		return api.get<DinozMissionGroupResponse>(`/missions/dinoz/${dinozId}/groups/${group}`);
 	},
-	getDinozMissionDetail(dinozId: number, missionKey: string): Promise<DinozMissionDetailResponse> {
-		return api.get<DinozMissionDetailResponse>(`/missions/dinoz/${dinozId}/mission/${missionKey}`);
+	getDinozMissionDetail(
+		dinozId: number,
+		missionKey: string,
+		config?: AxiosRequestConfig
+	): Promise<DinozMissionDetailResponse> {
+		return api.get<DinozMissionDetailResponse>(`/missions/dinoz/${dinozId}/mission/${missionKey}`, config);
 	},
 	startDinozMission(dinozId: number, missionKey: string): Promise<StartDinozMissionResponse> {
 		return api.post<StartDinozMissionResponse>(`/missions/dinoz/${dinozId}/mission/${missionKey}/start`);

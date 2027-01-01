@@ -970,74 +970,85 @@ export interface ClanWarDinozActions {
 	repairs: { clanId: number; name: string }[];
 }
 
-/**
- * What a Dinoz can do about the castles where it stands. Seeing a rival castle also tells the clan
- * where it is.
- */
-export async function clanWarDinozActions(
-	userId: string,
-	dinoz: { id: number; placeId: number; leaderId: number | null; life: number; state: DinozState | null }
-): Promise<ClanWarDinozActions> {
-	const nothing = { guarding: false, canGuard: false, targets: [], repairs: [] };
-	const guard = await prisma.clanWarGuard.findUnique({ where: { dinozId: dinoz.id }, select: { dinozId: true } });
-	if (guard) return { ...nothing, guarding: true };
-	if (!isAvailable(dinoz)) return nothing;
+type CastleVisitor = { id: number; placeId: number; leaderId: number | null; life: number; state: DinozState | null };
 
-	const now = new Date();
+/** What the clan of a player knows of the war now; null when the player has no part in it. */
+async function readWarOfPlayer(userId: string, now: Date) {
 	const season = await latestSeason(prisma);
 	const member = await prisma.clanMember.findUnique({ where: { userId }, select: { clanId: true, dateJoin: true } });
-	if (!season || !member) return nothing;
+	if (!season || !member) return null;
 	const dates = clanWarSeasonDates(season.startAt);
-	if (now < season.startAt || now >= dates.endAt || member.dateJoin >= dates.truceEndAt) return nothing;
-
-	const { clanId } = member;
-	const here = await prisma.clanWarCastle.findMany({
-		where: { seasonId: season.id, placeId: dinoz.placeId, rebuildAt: null },
+	if (now < season.startAt || now >= dates.endAt || member.dateJoin >= dates.truceEndAt) return null;
+	const castles = await prisma.clanWarCastle.findMany({
+		where: { seasonId: season.id, rebuildAt: null },
 		include: { clan: { select: { name: true } } }
 	});
-	if (here.length === 0) return nothing;
-	const names = new Map(here.map(castle => [castle.clanId, castle.clan.name]));
-	const rivals = [...names.keys()].filter(id => id !== clanId);
 	const wars = await prisma.clanWar.findMany({
-		where: {
-			seasonId: season.id,
-			finishedAt: null,
-			endAt: { gt: now },
-			OR: [
-				{ attackerClanId: clanId, defenderClanId: { in: rivals } },
-				{ defenderClanId: clanId, attackerClanId: { in: rivals } }
-			]
-		}
+		where: { seasonId: season.id, finishedAt: null, endAt: { gt: now }, ...involving(member.clanId) }
 	});
-	for (const war of wars) {
-		const found = sideOf(war, clanId) === 'attacker' ? 'attackerFound' : 'defenderFound';
-		if (!war[found]) await prisma.clanWar.update({ where: { id: war.id }, data: { [found]: true } });
+	return { season, clanId: member.clanId, castles, wars };
+}
+
+/** The castles of the allies this player may still mend today. */
+async function repairableCastles(
+	{ season, clanId, castles }: NonNullable<Awaited<ReturnType<typeof readWarOfPlayer>>>,
+	userId: string,
+	now: Date
+): Promise<number[]> {
+	const allies = alliesAmong(await alliancesOf(prisma, season.id), clanId);
+	const damaged = castles
+		.filter(castle => allies.includes(castle.clanId))
+		.map(castle => currentCastle(castle, season, now))
+		.filter(castle => castle.life < castle.maxLife);
+	if (damaged.length === 0) return [];
+	const today = await prisma.clanWarTurnout.findUnique({
+		where: { seasonId_day_userId: { seasonId: season.id, day: clanWarDay(now), userId } }
+	});
+	if (today?.repairedClanId) return [];
+	const repairable: number[] = [];
+	for (const { clanId: allyId } of damaged) {
+		if ((await repairedToday(prisma, season.id, clanId, allyId, now)) < CLAN_WAR_ALLY_REPAIR_MAX)
+			repairable.push(allyId);
 	}
-	const repairsHere = async () => {
-		const allies = alliesAmong(await alliancesOf(prisma, season.id), clanId);
-		const damaged = here
-			.filter(castle => allies.includes(castle.clanId))
-			.map(castle => currentCastle(castle, season, now))
-			.filter(castle => castle.life < castle.maxLife);
-		if (damaged.length === 0) return [];
-		const today = await prisma.clanWarTurnout.findUnique({
-			where: { seasonId_day_userId: { seasonId: season.id, day: clanWarDay(now), userId } }
-		});
-		if (today?.repairedClanId) return [];
-		const repairs = [];
-		for (const castle of damaged) {
-			if ((await repairedToday(prisma, season.id, clanId, castle.clanId, now)) >= CLAN_WAR_ALLY_REPAIR_MAX) continue;
-			repairs.push({ clanId: castle.clanId, name: castle.clan.name });
+	return repairable;
+}
+
+/**
+ * Tells what each Dinoz of a player can do about the castles where it stands. What is the same for all of
+ * them is read once, for the first that asks. Seeing a rival castle also tells the clan where it is.
+ */
+export function clanWarDinozActions(
+	userId: string,
+	isGuard: (dinozId: number) => Promise<boolean>
+): (dinoz: CastleVisitor) => Promise<ClanWarDinozActions> {
+	const now = new Date();
+	let reading: ReturnType<typeof readWarOfPlayer> | undefined;
+	let mending: Promise<number[]> | undefined;
+	return async dinoz => {
+		const nothing = { guarding: false, canGuard: false, targets: [], repairs: [] };
+		if (await isGuard(dinoz.id)) return { ...nothing, guarding: true };
+		if (!isAvailable(dinoz)) return nothing;
+		const known = await (reading ??= readWarOfPlayer(userId, now));
+		const here = known?.castles.filter(castle => castle.placeId === dinoz.placeId) ?? [];
+		if (!known || here.length === 0) return nothing;
+
+		const { clanId } = known;
+		const names = new Map(here.map(castle => [castle.clanId, castle.clan.name]));
+		const wars = known.wars.filter(war => names.has(rivalOf(war, clanId)));
+		for (const war of wars) {
+			const found = sideOf(war, clanId) === 'attacker' ? 'attackerFound' : 'defenderFound';
+			if (war[found]) continue;
+			await prisma.clanWar.update({ where: { id: war.id }, data: { [found]: true } });
+			war[found] = true;
 		}
-		return repairs;
-	};
-	return {
-		guarding: false,
-		canGuard: rivals.length < here.length,
-		targets: dinoz.leaderId
-			? []
-			: wars.map(war => ({ clanId: rivalOf(war, clanId), name: names.get(rivalOf(war, clanId))! })),
-		repairs: await repairsHere()
+		const repairable = await (mending ??= repairableCastles(known, userId, now));
+		const named = (id: number) => ({ clanId: id, name: names.get(id)! });
+		return {
+			guarding: false,
+			canGuard: names.has(clanId),
+			targets: dinoz.leaderId ? [] : wars.map(war => named(rivalOf(war, clanId))),
+			repairs: repairable.filter(id => names.has(id)).map(named)
+		};
 	};
 }
 

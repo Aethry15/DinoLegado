@@ -247,6 +247,16 @@ export async function settleMine(
 	return report;
 }
 
+/** Los Dinos de la lista con una jornada terminada: settleMine no hace nada con los demás. */
+export async function findDueMines(tx: Tx, dinozIds: readonly number[], now = new Date()): Promise<Set<number>> {
+	if (dinozIds.length === 0) return new Set();
+	const due = await tx.dinozMine.findMany({
+		where: { dinozId: { in: [...dinozIds] }, shiftEndsAt: { lte: now } },
+		select: { dinozId: true }
+	});
+	return new Set(due.map(mine => mine.dinozId));
+}
+
 /** Cierra las jornadas terminadas de todos los Dinos del jugador que están en la mina. */
 export async function settleUserMines(tx: Tx, userId: string, now = new Date()) {
 	const mining = await tx.dinoz.findMany({

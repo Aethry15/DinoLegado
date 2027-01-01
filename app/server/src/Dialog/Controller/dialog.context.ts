@@ -2,6 +2,13 @@ import {
 	JOVEBOZE_ISLAND_DIALOG_ID,
 	MONISL_HOTPAN_PAID_VAR
 } from '@dinorpg/core/models/dialogs/data/joveboze.dialog.js';
+import {
+	WAND_DIALOG_TAG,
+	WAND_DUEL_DIALOG_EVENT,
+	WAND_DUEL_DIALOG_ID,
+	WAND_DUEL_WON_DIALOG_EVENT,
+	wandDialogTag
+} from '@dinorpg/core/models/dialogs/data/wandDuel.dialog.js';
 import { RuntimeDialog } from '@dinorpg/core/models/dialogs/dialogRuntime.js';
 import { rewardKeyById } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
@@ -12,6 +19,8 @@ import gameConfig from '../../config/game.config.js';
 import { getUrmaEdition, getUrmaTrackingKey } from '../../Events/Service/easterUrma.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 import { readMonislScenarioState } from '../../Scenario/Service/monislScenarioState.service.js';
+import { readWand } from '../../WandDuel/Service/wandDuelEvent.service.js';
+import type { MonislDialogReads } from '../Service/monislDialogReads.service.js';
 
 type DialogTransaction = Prisma.TransactionClient;
 
@@ -65,6 +74,9 @@ export type DialogContext = {
 		completedClanActionKeys: Set<string>;
 	};
 	now: Date;
+	/** Only when the dialogs of a whole account are listed. */
+	monisl?: MonislDialogReads;
+	wandDuel?: () => ReturnType<typeof readWand>;
 };
 
 type BuildDialogContextParams = {
@@ -323,7 +335,7 @@ export async function buildDialogAccountContext(
 		const scenario = await readMonislScenarioState(tx, params.userId);
 		userVars.set(MONISL_HOTPAN_PAID_VAR, scenario.kind === 'v2' && scenario.state.account.hotpanConsumedAt ? 1 : 0);
 	}
-	return {
+	return withWandDuel(tx, {
 		user: {
 			id: user.id,
 			role: user.role,
@@ -360,7 +372,23 @@ export async function buildDialogAccountContext(
 			completedClanActionKeys: new Set(completedClanActionKeys)
 		},
 		now: now
-	};
+	});
+}
+
+/** What the Elemental Master has to know to lend his wands: read for his conversation in the University and no other. */
+export async function withWandDuel<Context extends Omit<DialogContext, 'dinoz'>>(
+	tx: DialogTransaction,
+	context: Context
+): Promise<Context> {
+	const { dialog, user, world, now } = context;
+	if (dialog.id !== WAND_DUEL_DIALOG_ID) return context;
+	const duel = await (context.wandDuel?.() ?? readWand(tx, user.id, now));
+	if (!duel) return context;
+	const activeEvents = new Set(world.activeEvents).add(WAND_DUEL_DIALOG_EVENT);
+	if (duel.won) activeEvents.add(WAND_DUEL_WON_DIALOG_EVENT);
+	const tags = new Set(user.tags);
+	if (duel.wand) tags.add(WAND_DIALOG_TAG).add(wandDialogTag(duel.wand));
+	return { ...context, user: { ...user, tags }, world: { ...world, activeEvents } };
 }
 
 export function buildDialogDinozContext(

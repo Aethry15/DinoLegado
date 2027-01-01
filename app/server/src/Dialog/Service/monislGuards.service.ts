@@ -9,26 +9,15 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import type { Prisma } from '../../../../prisma/index.js';
 import { GLOBAL } from '../../context.js';
-import {
-	patchMonislScenarioStateTx,
-	readMonislScenarioState
-} from '../../Scenario/Service/monislScenarioState.service.js';
+import { patchMonislScenarioStateTx } from '../../Scenario/Service/monislScenarioState.service.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
 import type { DialogContext } from '../Controller/dialog.context.js';
+import { canDinozTalk, readMonislProgress } from './monislDialogReads.service.js';
 
 async function getEligibleAccount(tx: Prisma.TransactionClient, context: DialogContext) {
 	if (!checkDialogCondition(monislGuardCondition, context) || context.dinoz.life <= 0) return;
-	const dinoz = await tx.dinoz.findFirst({
-		where: {
-			id: context.dinoz.id,
-			userId: context.user.id,
-			state: null,
-			concentration: null
-		},
-		select: { id: true }
-	});
-	if (!dinoz) return;
-	const scenario = await readMonislScenarioState(tx, context.user.id);
+	if (!(await canDinozTalk(tx, context, { named: false }))) return;
+	const scenario = await readMonislProgress(tx, context);
 	if (scenario.kind === 'v2' && scenario.state.account.hotpanConsumedAt) return scenario.state.account;
 }
 

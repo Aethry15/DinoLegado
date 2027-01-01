@@ -13,6 +13,7 @@
  */
 import { DinozStatusId } from '../dinoz/statusList.js';
 import { SkillVisualEffect } from '../enums/SkillVisualEffect.js';
+import type { PISTACHE_LOOK, Wand } from '../wandDuel/wandDuel.js';
 
 export type preFightLoader = {
 	bg?: string;
@@ -236,6 +237,9 @@ export type transpiled =
 				entrance: EntranceEffect | undefined;
 				x?: number;
 				y?: number;
+				/** Duel of the wands: what it has in its hand, and whether it is seen as Pistache. */
+				wand?: Wand;
+				look?: typeof PISTACHE_LOOK;
 			};
 	  }
 	| {
@@ -297,6 +301,10 @@ export type transpiled =
 				remove?: boolean;
 				percent?: number;
 				ok?: boolean;
+				/** Duel of the wands: how the damage of a critical spell is written, and who it changes into Pistache. */
+				textColor?: number;
+				textScaleFactor?: number;
+				pistache?: number[];
 			};
 	  }
 	| {

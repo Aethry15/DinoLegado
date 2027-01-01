@@ -347,9 +347,10 @@ export default defineComponent({
 		await this.refresh();
 	},
 	watch: {
+		// The result is already on screen: the rest of the dojo catches up without the loading screen.
 		fightAnimationEnded(val: boolean) {
 			if (val) {
-				this.dojoStore.update();
+				this.dojoStore.update({ silent: true });
 			}
 		}
 	}

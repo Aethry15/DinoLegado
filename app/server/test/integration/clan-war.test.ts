@@ -24,7 +24,6 @@ import {
 	attackClanCastle,
 	buildClanCastle,
 	castClanSpell,
-	clanWarDinozActions,
 	convertClanWarRecipe,
 	createClanWarSeason,
 	declareClanWar,
@@ -33,6 +32,7 @@ import {
 	removeCastleGuard,
 	startClanCastleWork
 } from '../../src/Clan/Service/clanWar.service.js';
+import { type DinozActionReads, singleDinozReads } from '../../src/Dinoz/Service/dinozActionReads.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -70,6 +70,9 @@ async function createClan(name: string, players = 1, stock = 100_000) {
 	return { id: clan.id, leader: users[0].id, users: users.map(user => user.id) };
 }
 
+/** What the page of a Dinoz offers about the castles. */
+const castlesOf = (userId: string, dinoz: Parameters<DinozActionReads['castles']>[0]) =>
+	singleDinozReads(userId).castles(dinoz);
 const castleOf = (clanId: number) => prisma.clanWarCastle.findFirstOrThrow({ where: { clanId } });
 const strong = { level: 20, life: 5_000, maxLife: 5_000, nbrUpFire: 40, nbrUpAir: 40 };
 
@@ -477,7 +480,7 @@ describe('assaults', () => {
 		const { own, rival } = await warOf();
 		const { placeId } = await castleOf(rival.id);
 		const dinoz = await createTestDinoz({ userId: own.leader, placeId });
-		expect((await clanWarDinozActions(own.leader, dinoz)).targets).toEqual([{ clanId: rival.id, name: 'Bravo' }]);
+		expect((await castlesOf(own.leader, dinoz)).targets).toEqual([{ clanId: rival.id, name: 'Bravo' }]);
 		expect((await view(own.leader, own.id)).wars[0].siege?.placeId).toBe(placeId);
 		expect((await view(rival.leader, rival.id)).wars[0].siege?.placeId).toBeNull();
 	});

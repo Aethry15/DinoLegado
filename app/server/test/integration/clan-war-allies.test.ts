@@ -13,12 +13,12 @@ import {
 	askClanAlliance,
 	attackClanCastle,
 	buildClanCastle,
-	clanWarDinozActions,
 	declareClanWar,
 	dropClanAllianceRequest,
 	getClanWar,
 	repairAllyCastle
 } from '../../src/Clan/Service/clanWar.service.js';
+import { type DinozActionReads, singleDinozReads } from '../../src/Dinoz/Service/dinozActionReads.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
@@ -67,6 +67,9 @@ async function createClan(name: string, players = 1) {
 }
 type TestClan = Awaited<ReturnType<typeof createClan>>;
 
+/** What the page of a Dinoz offers about the castles. */
+const castlesOf = (userId: string, dinoz: Parameters<DinozActionReads['castles']>[0]) =>
+	singleDinozReads(userId).castles(dinoz);
 const castleOf = (clanId: number) => prisma.clanWarCastle.findFirstOrThrow({ where: { clanId } });
 const manaOf = async (clanId: number) => {
 	const { castleMana, savedMana } = await castleOf(clanId);
@@ -163,7 +166,7 @@ describe('alliances', () => {
 		await call(declareClanWar, own.leader, { clanId: other.id });
 		const { placeId, life } = await castleOf(other.id);
 		const dinoz = await createTestDinoz({ userId: own.leader, placeId, level: 20, life: 5_000, maxLife: 5_000 });
-		expect((await clanWarDinozActions(own.leader, dinoz)).targets).toEqual([{ clanId: other.id, name: 'Bravo' }]);
+		expect((await castlesOf(own.leader, dinoz)).targets).toEqual([{ clanId: other.id, name: 'Bravo' }]);
 		await call(attackClanCastle, own.leader, { dinozId: dinoz.id, clanId: other.id });
 		expect((await castleOf(other.id)).life).toBeLessThan(life);
 		expect((await view(own.leader, own.id)).allies).toEqual([{ clanId: other.id, name: 'Bravo' }]);
@@ -183,17 +186,17 @@ describe('repairs', () => {
 		const mend = (userId: string, dinozId: number, clanId = other.id) =>
 			call<{ life: number }>(repairAllyCastle, userId, { dinozId, clanId });
 
-		expect((await clanWarDinozActions(own.leader, dinoz)).repairs).toEqual([]);
+		expect((await castlesOf(own.leader, dinoz)).repairs).toEqual([]);
 		await expect(mend(own.leader, dinoz.id)).rejects.toThrow('wallWhole');
 		await prisma.clanWarCastle.updateMany({ data: { life: 100 } });
 		await expect(mend(own.leader, dinoz.id, stranger.id)).rejects.toThrow('notAllied');
 		const away = await createTestDinoz({ userId: own.leader, placeId: placeId === 1 ? 2 : 1 });
 		await expect(mend(own.leader, away.id)).rejects.toThrow('elsewhere');
 
-		expect((await clanWarDinozActions(own.leader, dinoz)).repairs).toEqual([{ clanId: other.id, name: 'Bravo' }]);
+		expect((await castlesOf(own.leader, dinoz)).repairs).toEqual([{ clanId: other.id, name: 'Bravo' }]);
 		expect(await mend(own.leader, dinoz.id)).toEqual({ life: 3 });
 		expect((await castleOf(other.id)).life).toBe(103);
-		expect((await clanWarDinozActions(own.leader, dinoz)).repairs).toEqual([]);
+		expect((await castlesOf(own.leader, dinoz)).repairs).toEqual([]);
 		await expect(mend(own.leader, dinoz.id)).rejects.toThrow('repairDone');
 		// It counts as taking part.
 		expect((await view(own.leader, own.id)).member).toMatchObject({
@@ -222,7 +225,7 @@ describe('repairs', () => {
 		}
 		expect((await castleOf(other.id)).life).toBe(130);
 		const last = { dinozId: dinoz[10].id, clanId: other.id };
-		expect((await clanWarDinozActions(own.users[10], dinoz[10])).repairs).toEqual([]);
+		expect((await castlesOf(own.users[10], dinoz[10])).repairs).toEqual([]);
 		await expect(call(repairAllyCastle, own.users[10], last)).rejects.toThrow('repairsFull');
 		midnight(3);
 		await prisma.clanWarCastle.updateMany({

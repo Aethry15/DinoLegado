@@ -14,13 +14,14 @@ import {
 import { getMonislTimerStatus, startMonislCampaignTimerTx } from '../../Scenario/Service/monislTimer.service.js';
 import { buildDialogContext, type DialogContext } from '../Controller/dialog.context.js';
 import { assertMbeginOfferLinkProof, createMbeginOfferLinkProof } from './mbeginOfferProof.js';
+import { canDinozTalk, readMonislFinalMapId, readMonislProgress } from './monislDialogReads.service.js';
 
 export function warDialogUnavailable(): never {
 	throw new ExpectedError('dialogNotAvailable', { statusCode: 409 });
 }
 
 export async function readWarDialog(tx: Prisma.TransactionClient, context: DialogContext) {
-	const { dinoz, user, dialog } = context;
+	const { dinoz, dialog } = context;
 	if (
 		!context.world.activeFeatures.has('monisl') ||
 		!dinoz.statusIds.has(DinozStatusId.MONISL) ||
@@ -28,20 +29,12 @@ export async function readWarDialog(tx: Prisma.TransactionClient, context: Dialo
 		dinoz.placeId !== dialog.place
 	)
 		return null;
-	const eligible = await tx.dinoz.findFirst({
-		where: { id: dinoz.id, userId: user.id, state: null, concentration: null, canRename: false },
-		select: { id: true }
-	});
-	if (!eligible) return null;
+	if (!(await canDinozTalk(tx, context, { named: true }))) return null;
 	try {
-		const state = await readMonislScenarioState(tx, user.id);
+		const state = await readMonislProgress(tx, context);
 		if (state.kind !== 'v2') return null;
-		if (dialog.id === 'monisl_frutox_palace') {
-			const completion = await tx.monislDungeonCompletion.findUnique({
-				where: { userId_dungeonId: { userId: user.id, dungeonId: 'mcuzco' } },
-				select: { finalMapId: true }
-			});
-			if (completion?.finalMapId !== 'mcuzco_2') return null;
+		if (dialog.id === 'monisl_frutox_palace' && (await readMonislFinalMapId(tx, context, 'mcuzco')) !== 'mcuzco_2') {
+			return null;
 		}
 		return {
 			state,

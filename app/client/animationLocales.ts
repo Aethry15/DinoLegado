@@ -21,8 +21,11 @@ function replayLines() {
 	const lines: [string, string][] = [];
 	function visit(value: unknown, key: string) {
 		if (typeof value === 'string') {
-			if (value.trim() && !value.includes('{') &&
-				(/\.texts\./.test(key) || /\.(begin|win|lost|lose|grotoxStart|grotoxEnd|outpostWarning)$/.test(key))) {
+			if (
+				value.trim() &&
+				!value.includes('{') &&
+				(/\.texts\./.test(key) || /\.(begin|win|lost|lose|grotoxStart|grotoxEnd|outpostWarning)$/.test(key))
+			) {
 				lines.push([value, key]);
 			}
 		} else if (value && typeof value === 'object') {
@@ -36,10 +39,25 @@ function replayLines() {
 	return lines;
 }
 
+// Keep just the battle lines in the player so an outdated catalog cannot expose a key.
+function bioshaLines() {
+	return Object.fromEntries(
+		['es', 'fr', 'en', 'de'].map(lang => {
+			const { biosha } = JSON.parse(
+				readFileSync(new URL('./src/i18n/locales/' + lang.toUpperCase() + '.json', import.meta.url), 'utf8')
+			);
+			const lines = Object.entries(biosha.taunts).map(([key, text]) => ['biosha.taunts.' + key, text]);
+			return [lang, Object.fromEntries([...lines, ['biosha.rageOpening', biosha.rageOpening]])];
+		})
+	);
+}
+
 export function animationLocales(): Plugin {
 	return {
 		name: 'dinolegado-animation-locales',
-		config: () => ({ define: { __REPLAY_LINES__: JSON.stringify(replayLines()) } }),
+		config: () => ({
+			define: { __BIOSHA_LINES__: JSON.stringify(bioshaLines()), __REPLAY_LINES__: JSON.stringify(replayLines()) }
+		}),
 		transform(code, id) {
 			if (!id.replaceAll('\\', '/').endsWith('/dinorpg_animations/src/fight/settings/Lang.js')) return;
 			return { code: code + '\nObject.assign(lang.es, ' + JSON.stringify(settings) + ');', map: null };

@@ -21,6 +21,7 @@ import {
 import { recordMonislTrainingMilestoneTx } from '../../Scenario/Service/monislTrainingMilestone.service.js';
 import { buildDialogContext, type DialogContext } from '../Controller/dialog.context.js';
 import { assertMbeginOfferLinkProof, createMbeginOfferLinkProof } from './mbeginOfferProof.js';
+import { canDinozTalk, readMonislProgress } from './monislDialogReads.service.js';
 
 const seed = Ingredient.GRAINE_DE_DEVOREUSE;
 const curse = DinozStatusId.CUSCOUZ_MALEDICTION;
@@ -40,7 +41,7 @@ function unavailable(): never {
 }
 
 async function readPeaceDialog(tx: Prisma.TransactionClient, context: DialogContext) {
-	const { dinoz, user, dialog } = context;
+	const { dinoz, dialog } = context;
 	if (
 		!context.world.activeFeatures.has('monisl') ||
 		!dinoz.statusIds.has(DinozStatusId.MONISL) ||
@@ -48,13 +49,9 @@ async function readPeaceDialog(tx: Prisma.TransactionClient, context: DialogCont
 		dinoz.placeId !== dialog.place
 	)
 		return null;
-	const eligible = await tx.dinoz.findFirst({
-		where: { id: dinoz.id, userId: user.id, state: null, concentration: null, canRename: false },
-		select: { id: true }
-	});
-	if (!eligible) return null;
+	if (!(await canDinozTalk(tx, context, { named: true }))) return null;
 	try {
-		const state = await readMonislScenarioState(tx, user.id);
+		const state = await readMonislProgress(tx, context);
 		return state.kind === 'v2' ? state : null;
 	} catch (error) {
 		if (error instanceof MonislScenarioStateError) return null;

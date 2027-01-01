@@ -38,6 +38,7 @@
 
 <script lang="ts">
 import type { DinozMissionDetailResponse } from '@dinorpg/core/models/missions/missionResponse.js';
+import type { AxiosRequestConfig } from 'axios';
 import { defineComponent, type PropType } from 'vue';
 
 import { MissionService } from '../../services/mission.service.js';
@@ -99,21 +100,22 @@ export default defineComponent({
 		},
 		mission: {
 			async handler() {
+				// The Dinoz was refreshed behind the open window: nobody asked for this one.
 				if (this.enabled) {
-					await this.loadMissionDetail();
+					await this.loadMissionDetail({ silent: true });
 				}
 			}
 		}
 	},
 	methods: {
-		async loadMissionDetail() {
+		async loadMissionDetail(config?: AxiosRequestConfig) {
 			if (!this.mission) {
 				this.detail = null;
 				return;
 			}
 			try {
 				this.loading = true;
-				this.detail = await MissionService.getDinozMissionDetail(this.dinozId, this.mission.missionKey);
+				this.detail = await MissionService.getDinozMissionDetail(this.dinozId, this.mission.missionKey, config);
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
 			} finally {

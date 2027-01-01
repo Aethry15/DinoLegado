@@ -8,6 +8,17 @@ export function clockText(milliseconds: number): string {
 		.join(':');
 }
 
+/** The same with the days apart, for the clocks that count several of them. */
+export function clockParts(milliseconds: number) {
+	const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+	return {
+		days: Math.floor(seconds / 86_400),
+		hours: Math.floor(seconds / 3600) % 24,
+		minutes: Math.floor(seconds / 60) % 60,
+		seconds: seconds % 60
+	};
+}
+
 /** Time left until a moment, updated every second. */
 export function useBioshaClock(end: MaybeRefOrGetter<string | Date | null | undefined>) {
 	const now = ref(Date.now());

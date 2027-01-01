@@ -100,6 +100,8 @@ import getFighters from '../../utils/fight/getFighters.js';
 import randomBetween from '../../utils/fight/randomBetween.js';
 import weightedRandom from '../../utils/fight/weightedRandom.js';
 import { createXorShift32, hashStringToInt } from '../../utils/prng.js';
+import { refreshWandDuel } from '../../WandDuel/Service/wandDuelEvent.service.js';
+import { enterWandDuel, leaveWandDuel } from '../../WandDuel/Service/wandDuelFight.service.js';
 import type { ProcessFightInput, ProcessFightParams } from '../Schema/fight.schema.js';
 import { resolveClinicFightBackground } from './clinicFightBackground.service.js';
 import { combatXpFactor, progressiveCombatXp } from './combatProgression.js';
@@ -241,6 +243,8 @@ async function finishDirectFight(
 }
 
 async function settleOrdinaryDirectFight(userId: string, { operationId, dinozId, autoReequip }: ProcessFightInput) {
+	// How the shield of the Korgons is: read here, because the whole server writes on it.
+	await refreshWandDuel();
 	for (let attempt = 0; ; attempt++) {
 		try {
 			return await withUserGameplayTransaction(
@@ -359,7 +363,11 @@ export async function fightMonstersAtPlace(
 			monsters = [...monsters, ...team.map(() => monsterList[Monster.VEGETOX_GUARD])];
 		}
 	}
-	const fightResult = calculateFightVsMonsters(team, user, placeId, monsters, undefined, undefined, {
+	// Duel of the wands: the fight may be with a band, which pays the same as the monsters it stands in for.
+	if (!tx) await refreshWandDuel();
+	const duel =
+		colossus || monislOutpostGuardCount ? null : await enterWandDuel(tx ?? prisma, user.id, team, monsters, placeId);
+	const fightResult = calculateFightVsMonsters(team, user, placeId, duel?.foes ?? monsters, undefined, undefined, {
 		monislOutpostGuardCount
 	});
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
@@ -372,7 +380,7 @@ export async function fightMonstersAtPlace(
 				: step
 		);
 	}
-	const result = await settleFightRewards(tx ?? null, team, monsters, fightResult, placeId, user, {
+	const settled = await settleFightRewards(tx ?? null, team, monsters, fightResult, placeId, user, {
 		// On the move the group still stands at the place it leaves: the XP is that of the place of the fight.
 		zoneXpPlaceId: placeId,
 		...options,
@@ -382,6 +390,7 @@ export async function fightMonstersAtPlace(
 		...(fled && { disableGoldReward: true, xpMultiplier: 0 }),
 		...(fightResult.monislOutpostExpelled && { xpMultiplier: 0 })
 	});
+	const result = duel ? await leaveWandDuel(tx ?? prisma, duel, settled) : settled;
 	let endText: FightResult['endText'];
 	if (colossus && winner) {
 		const eradicated = tx

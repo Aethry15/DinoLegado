@@ -61,6 +61,11 @@
 			:published-at="news.publishedAt ?? news.createdAt"
 			:over="batch.some(other => other.type === 'biosha_end' && other.id > news.id)"
 		/>
+		<WandDuelTeaser
+			v-else-if="news.type === 'wand_duel_teaser' && news.content"
+			:content="news.content"
+			:over="duelIsOut(news)"
+		/>
 		<div class="markdown" v-else-if="news.content">
 			<MarkdownRenderer :source="translateNewsContent(news.content)" game-icons />
 		</div>
@@ -87,7 +92,9 @@ import type { PublicNewsListItem } from '@dinorpg/core/models/news/news.js';
 import type { NewsPageItem } from '@dinorpg/core/models/news/news.js';
 
 import HackedNews from '../components/biosha/HackedNews.vue';
-import { BIOSHA_NEWS_HASH, showBioshaNews } from '../utils/biosha/bioshaNews';
+import WandDuelTeaser from '../components/wandDuel/WandDuelTeaser.vue';
+import { EVENT_NEWS, showEventNews } from '../utils/news/eventNews';
+import { wandDuelClock } from '../utils/wandDuel/useWandDuel';
 import Poll from '../components/common/Poll.vue';
 import MarkdownRenderer from '../components/common/MarkdownRenderer.vue';
 import Roadmap from '../components/common/Roadmap.vue';
@@ -108,6 +115,7 @@ export default defineComponent({
 	name: 'NewsPage',
 	components: {
 		HackedNews,
+		WandDuelTeaser,
 		Poll,
 		Roadmap,
 		TitleHeader,
@@ -135,6 +143,9 @@ export default defineComponent({
 		},
 		currentLanguage(): Language {
 			return this.$i18n.locale as Language;
+		},
+		duelEndAt(): string | null {
+			return wandDuelClock.value.endAt;
 		}
 	},
 	methods: {
@@ -185,13 +196,17 @@ export default defineComponent({
 				hide: index !== 0
 			}));
 		},
-		/** The banner of the event brings the player here. */
-		async openBioshaNews() {
-			const news = this.$route.hash === BIOSHA_NEWS_HASH && this.batch.find(article => article.type === 'biosha_hack');
+		/** The banner of an event brings the player to its news. */
+		async openEventNews() {
+			const type = EVENT_NEWS[this.$route.hash];
+			const news = type && this.batch.find(article => article.type === type);
 			if (!news) return;
 			news.hide = false;
 			await this.$nextTick();
-			showBioshaNews();
+			showEventNews(news.type);
+		},
+		duelIsOut(teaser: NewsPageItem): boolean {
+			return this.batch.some(article => article.type === 'wand_duel_start' && article.id > teaser.id);
 		},
 		toggleCollapse(news: NewsPageItem) {
 			news.hide = !news.hide;
@@ -227,7 +242,7 @@ export default defineComponent({
 						}))
 					: this.mapNewsBatch(newsList);
 				this.page = 1;
-				await this.openBioshaNews();
+				await this.openEventNews();
 			} catch (err) {
 				if (request !== this.newsRequest) return;
 				this.loadFailed = true;
@@ -301,7 +316,12 @@ export default defineComponent({
 	},
 	watch: {
 		'$route.hash'() {
-			this.openBioshaNews();
+			this.openEventNews();
+		},
+		// The duel opens with the page on screen: its news comes out on top of the teaser.
+		duelEndAt(endAt: string | null) {
+			const teaser = this.batch.find(article => article.type === 'wand_duel_teaser');
+			if (endAt && teaser && !this.duelIsOut(teaser)) this.getFirstNews();
 		},
 		currentLanguage: {
 			async handler(newLanguage, oldLanguage) {
@@ -346,6 +366,8 @@ export default defineComponent({
 	background-repeat: repeat-y;
 	cursor: pointer;
 	margin-bottom: 10px;
+	/* Under the bar that stays at the top. */
+	scroll-margin-top: 48px;
 	transition: max-height 0.9s ease-out;
 	.newsLike.disabled,
 	.counter.disabled {
@@ -583,8 +605,6 @@ export default defineComponent({
 }
 // The news Biosha wrote: the frame turns green and the title slips in two colours.
 .bloc.bloc--hacked {
-	/* Under the bar that stays at the top. */
-	scroll-margin-top: 48px;
 	border-color: #2f8f4a;
 	background: linear-gradient(112deg, #0d2415, #08160d 75%, #050d08);
 	.news .newsTitle {

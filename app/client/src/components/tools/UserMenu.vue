@@ -298,7 +298,6 @@ export default defineComponent({
 				const data = await UserService.me({ silent: true });
 				this.uStore.setUser(data);
 				this.dStore.setDinozList(data.dinoz);
-				this.syncMessagingUnreadPolling();
 			} catch {
 				// On garde l'état actuel du store si /me échoue temporairement.
 			} finally {
@@ -315,14 +314,6 @@ export default defineComponent({
 			}
 			this.menuCalled = false;
 			eventBus.emit('message', true);
-		},
-		syncMessagingUnreadPolling() {
-			if (this.uStore.isLogged && this.uStore.canUseMessaging) {
-				this.mStore.startUnreadPolling();
-				return;
-			}
-			this.mStore.stopUnreadPolling();
-			this.mStore.clearUnreadThreads();
 		},
 		onSkipLevelAnimationChange(event: Event): void {
 			const target = event.target as HTMLInputElement | null;
@@ -458,7 +449,8 @@ export default defineComponent({
 				notification.type === 'bastilleDayReward' ||
 				notification.type === 'clanChampionshipReward' ||
 				notification.type === 'clanWarReward' ||
-				notification.type === 'bioshaReward'
+				notification.type === 'bioshaReward' ||
+				notification.type === 'wandDuelReward'
 			) {
 				const rewardsList = this.parseContent(notification.content) || [];
 				const formattedRewards = rewardsList
@@ -503,7 +495,9 @@ export default defineComponent({
 									? 'notifications.clanWarReward'
 									: notification.type === 'bioshaReward'
 										? 'notifications.bioshaReward'
-										: 'notifications.newReward';
+										: notification.type === 'wandDuelReward'
+											? 'notifications.wandDuelReward'
+											: 'notifications.newReward';
 				return this.$t(tKey, { rewards: formattedRewards });
 			}
 			if (notification.type === 'marketOfferWin') {
@@ -604,29 +598,20 @@ export default defineComponent({
 			await this.cleanNotif(notification.id);
 		}
 	},
-	beforeUnmount() {
-		this.mStore.stopUnreadPolling();
-	},
 	mounted() {
 		EventBus.on('userMenu', async e => {
 			this.menuCalled = e;
 		});
 	},
 	watch: {
-		'uStore.id': {
-			immediate: true,
-			handler() {
-				this.syncMessagingUnreadPolling();
-			}
-		},
-		'uStore.rewards': {
-			deep: true,
-			handler() {
-				this.syncMessagingUnreadPolling();
-			}
-		},
 		menuCalled(val) {
 			if (val) {
+				this.fetchNotifications();
+			}
+		},
+		// What arrives while the menu is open shows up in its list too.
+		'nStore.notificationCount'(count: number) {
+			if (this.menuCalled && count !== this.nStore.notifications.length) {
 				this.fetchNotifications();
 			}
 		}

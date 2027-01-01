@@ -5,6 +5,7 @@ import type { DojoFightResume } from '@dinorpg/core/models/dojo/dojoFightResume.
 import type { PublicTournament, TournamentHistory, TournamentState } from '@dinorpg/core/models/dojo/tournament.js';
 import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import type { FighterRecap, FullFightStats } from '@dinorpg/core/models/fight/fightResult.js';
+import type { AxiosRequestConfig } from 'axios';
 
 import { api } from '../utils/http';
 
@@ -13,8 +14,10 @@ export const DojoService = {
 		return api.post('/dojo/create');
 	},
 
-	async getMyDojo(): Promise<{ dojo: Dojo; rank: number; tournament: TournamentState | null }> {
-		return api.get('/dojo/my');
+	async getMyDojo(
+		config?: AxiosRequestConfig
+	): Promise<{ dojo: Dojo; rank: number; tournament: TournamentState | null }> {
+		return api.get('/dojo/my', config);
 	},
 
 	// dojoFight
@@ -79,13 +82,13 @@ export const DojoService = {
 	},
 
 	// Tournament
-	async getTournamentInfo(): Promise<
-		{ id: string; teamRace: number[]; teamSize: number; levelLimit: number } | undefined
-	> {
-		return api.get('/dojo/tournament/info');
+	async getTournamentInfo(
+		config?: AxiosRequestConfig
+	): Promise<{ id: string; teamRace: number[]; teamSize: number; levelLimit: number } | undefined> {
+		return api.get('/dojo/tournament/info', config);
 	},
-	async getTournamentTeam(): Promise<DinozDojoFiche[]> {
-		return api.get('/dojo/tournament/team');
+	async getTournamentTeam(config?: AxiosRequestConfig): Promise<DinozDojoFiche[]> {
+		return api.get('/dojo/tournament/team', config);
 	},
 	async getTournamentFights(id: string, phase: TournamentPhase, pool: number): Promise<PublicTournament[]> {
 		return api.get(`/dojo/tournament/${phase}/${id}/${pool}`);

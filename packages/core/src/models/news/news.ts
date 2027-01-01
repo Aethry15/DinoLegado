@@ -17,6 +17,9 @@ export enum NewsType {
 	MONSTER_HUNT_END = 'monster_hunt_end',
 	BIOSHA_HACK = 'biosha_hack',
 	BIOSHA_END = 'biosha_end',
+	WAND_DUEL_TEASER = 'wand_duel_teaser',
+	WAND_DUEL_START = 'wand_duel_start',
+	WAND_DUEL_END = 'wand_duel_end',
 	STORY = 'story',
 	ANNOUNCE = 'announce'
 }

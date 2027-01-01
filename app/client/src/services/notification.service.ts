@@ -9,7 +9,17 @@ export interface NotificationItem {
 	content?: any;
 }
 
+export interface NotificationCounters {
+	notifications: number;
+	unreadThreads: number;
+}
+
 export const NotificationService = {
+	getCounters(): Promise<NotificationCounters> {
+		return api.get<NotificationCounters>('/notifications/counters', {
+			silent: true
+		});
+	},
 	getNotifications(): Promise<NotificationItem[]> {
 		return api.get<NotificationItem[]>('/notifications/', {
 			silent: true

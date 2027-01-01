@@ -54,6 +54,7 @@ import { assertGenericScenarioWriteAllowed } from '../../Scenario/Service/scenar
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { handleTutorialEventTx, refreshTutorialProgressTx } from '../../Tutorial/Controller/tutorial.controller.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
+import { giveWand } from '../../WandDuel/Service/wandDuelEvent.service.js';
 import { DialogContext, getScenarioProgress } from './dialog.context.js';
 
 type DialogTransaction = Prisma.TransactionClient;
@@ -587,8 +588,13 @@ const BROC_CRASHES = [
 
 async function applyBrocFlight(tx: DialogTransaction, context: DialogContext) {
 	const progress = getScenarioProgress(context, 'nimbao');
-	if (progress !== 20 && progress < 22) {
+	const stage = getScenarioProgress(context, 'nimba2');
+	if ((stage >= 38 && stage <= 50) || (progress !== 20 && progress < 22)) {
 		throw new ExpectedError('dialogNotAvailable');
+	}
+	if (stage >= 51) {
+		await moveDialogDinoz(tx, context, [PlaceEnum.TETE_DE_L_ILE], true);
+		return;
 	}
 	const roll = Math.floor(Math.random() * 6);
 	const crash = BROC_CRASHES[roll];
@@ -776,6 +782,9 @@ async function applyDialogEffect(
 			return;
 		case 'clinicTreatment':
 			await beginClinicTreatment(tx, context.user.id, context.dinoz.id);
+			return;
+		case 'giveWand':
+			await giveWand(tx, context.user.id, context.now);
 			return;
 		case 'heal':
 			await healDinoz(tx, context, effect.amount);

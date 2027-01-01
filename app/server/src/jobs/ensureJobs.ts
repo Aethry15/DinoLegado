@@ -4,6 +4,7 @@ import {
 	GAME_LOG_MAINTENANCE_JOB_KEY
 } from '@dinorpg/core/models/gamelog/constants.js';
 import { MARKET_EXPIRATION_INTERVAL_MS, MARKET_EXPIRATION_JOB_KEY } from '@dinorpg/core/models/market/constants.js';
+import { WAND_DUEL_DURATION_MS } from '@dinorpg/core/models/wandDuel/wandDuel.js';
 
 import { BIOSHA_EVENT_JOB_KEY } from '../Biosha/Service/bioshaEvent.service.js';
 import { CLAN_BATTLE_JOB_KEY } from '../Clan/Service/clanBattle.service.js';
@@ -28,11 +29,13 @@ import {
 	TOURNAMENT_POOLS_R2_JOB_KEY,
 	TOURNAMENT_POOLS_START_JOB_KEY
 } from '../utils/tournamentManager.js';
+import { WAND_DUEL_JOB_KEY } from '../WandDuel/Service/wandDuelEvent.service.js';
 import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 
 export async function ensureJobsExist(
 	clanChampionshipEnabled = false,
 	bioshaStart: Date | null = null,
+	wandDuelStart: Date | null = null,
 	clanWarEnabled = false
 ) {
 	// Bioshas Atack: with a start date, or until the last one is closed and its prizes are given.
@@ -54,6 +57,29 @@ export async function ensureJobsExist(
 	} else {
 		await prisma.jobDefinition.updateMany({
 			where: { key: BIOSHA_EVENT_JOB_KEY, enabled: true },
+			data: { enabled: false }
+		});
+	}
+	// Duel of the wands: until its two days go by, or the last one is closed and its prizes are given.
+	const wandDuelAhead = wandDuelStart && Date.now() < wandDuelStart.getTime() + WAND_DUEL_DURATION_MS;
+	if (wandDuelAhead || (await prisma.wandDuelEvent.count({ where: { rewardedAt: null } }))) {
+		await prisma.jobDefinition.upsert({
+			where: { key: WAND_DUEL_JOB_KEY },
+			create: {
+				key: WAND_DUEL_JOB_KEY,
+				name: 'Duel of the wands: start, news, ending and prizes',
+				type: 'INTERVAL',
+				timezone: 'UTC',
+				intervalMs: 60_000,
+				nextRunAt: new Date(),
+				lockTimeoutS: 120,
+				enabled: true
+			},
+			update: { enabled: true }
+		});
+	} else {
+		await prisma.jobDefinition.updateMany({
+			where: { key: WAND_DUEL_JOB_KEY, enabled: true },
 			data: { enabled: false }
 		});
 	}

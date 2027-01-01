@@ -348,6 +348,12 @@ export interface AuraAntiHealStep {
 	color: string;
 }
 
+/** A green ray of the Korgons changes the fighter it has just hit into Pistache. */
+export interface EnchantStep {
+	action: 'enchant';
+	fighter: StepFighter;
+}
+
 export type FightStep =
 	| TimeLimitStep
 	| CastleStep
@@ -394,4 +400,5 @@ export type FightStep =
 	| AttachStep
 	| LoseCostumeStep
 	| FightTextStep
-	| AuraAntiHealStep;
+	| AuraAntiHealStep
+	| EnchantStep;

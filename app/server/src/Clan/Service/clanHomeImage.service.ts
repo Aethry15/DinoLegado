@@ -24,9 +24,37 @@ export function detectClanImageType(input: Buffer): 'png' | 'jpeg' | 'webp' | 'g
 	return null;
 }
 
+const HOME_IMAGE_BOX = {
+	width: CLAN_HOME_IMAGE_MAX_WIDTH,
+	height: CLAN_HOME_IMAGE_MAX_HEIGHT,
+	fit: 'inside',
+	withoutEnlargement: true
+} as const;
+
+/** Every frame has to be decoded and encoded again, so an animation is limited by all its frames together. */
+const MAX_ANIMATION_FRAMES = 120;
+const MAX_ANIMATION_PIXELS = 20_000_000;
+/** Tried in order until the animation fits in the size limit. */
+const ANIMATION_QUALITIES = [75, 55, 35];
+
+/** The animation as a WebP that keeps its frames, timing and loop, or null when it is too long or too heavy. */
+async function encodeAnimation(input: Buffer, pixels: number, frames: number): Promise<Buffer | null> {
+	if (frames > MAX_ANIMATION_FRAMES || pixels > MAX_ANIMATION_PIXELS) return null;
+	for (const quality of ANIMATION_QUALITIES) {
+		const output = await sharp(input, { animated: true, limitInputPixels: MAX_ANIMATION_PIXELS, failOn: 'error' })
+			.resize(HOME_IMAGE_BOX)
+			.webp({ quality, effort: 3 })
+			.toBuffer();
+		if (output.length <= CLAN_HOME_IMAGE_MAX_BYTES) return output;
+	}
+	return null;
+}
+
 /**
  * Turns an upload into the WebP the clan page shows, or null when it is not a usable png, jpg, webp or gif.
- * Only the first frame of an animation is kept, and the picture is scaled down to fit the page.
+ * An animation stays animated, and the picture is scaled down to fit the page.
+ *
+ * @throws ExpectedError when it is an animation with too many frames or too heavy to keep.
  */
 export async function normalizeClanHomeImage(input: Buffer): Promise<Buffer | null> {
 	if (input.length === 0 || input.length > CLAN_HOME_IMAGE_MAX_BYTES) return null;
@@ -40,18 +68,17 @@ export async function normalizeClanHomeImage(input: Buffer): Promise<Buffer | nu
 		if (metadata.format !== type || !metadata.width || !metadata.height) return null;
 		if (metadata.width * metadata.height > MAX_INPUT_PIXELS) return null;
 
-		const output = await image
-			.rotate()
-			.resize({
-				width: CLAN_HOME_IMAGE_MAX_WIDTH,
-				height: CLAN_HOME_IMAGE_MAX_HEIGHT,
-				fit: 'inside',
-				withoutEnlargement: true
-			})
-			.webp({ quality: 80 })
-			.toBuffer();
+		const frames = metadata.pages ?? 1;
+		if (frames > 1) {
+			const animation = await encodeAnimation(input, metadata.width * metadata.height * frames, frames);
+			if (!animation) throw new ExpectedError('clan.homeImage.animationTooBig');
+			return animation;
+		}
+
+		const output = await image.rotate().resize(HOME_IMAGE_BOX).webp({ quality: 80 }).toBuffer();
 		return output.length <= CLAN_HOME_IMAGE_MAX_BYTES ? output : null;
-	} catch {
+	} catch (err) {
+		if (err instanceof ExpectedError) throw err;
 		return null;
 	}
 }

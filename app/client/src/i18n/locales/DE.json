@@ -620,7 +620,8 @@
 			"paid": "{name} hat die Mine verlassen ({zone}) und bekam: {loot}.",
 			"lost": "{count} Zutaten passten nicht ins Inventar und gingen verloren."
 		},
-		"bioshaReward": "Biosha ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}"
+		"bioshaReward": "Biosha ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}",
+		"wandDuelReward": "Der Schild der Korgon-Rächer ist gefallen! Das ist der Preis für den ganzen Server:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Anmeldung",
@@ -837,6 +838,7 @@
 		"dojo": "DinoLegado [ Dojo ]",
 		"forum": "DinoLegado [ Forum ]",
 		"biosha": "DinoLegado [ Biosha Attack ]",
+		"wandDuel": "DinoLegado [ Das Duell der Zauberstäbe ]",
 		"missions": "Missionen",
 		"mine": "DinoLegado [ Mine ]",
 		"itinerant": "DinoLegado [ Wanderhändler ]"
@@ -1098,7 +1100,7 @@
 			"upload": "Bild hochladen",
 			"change": "Bild ändern",
 			"remove": "Bild entfernen",
-			"info": "PNG, JPG, WEBP oder GIF bis {size} MB. Es erscheint über der Clanbeschreibung.",
+			"info": "PNG, JPG, WEBP oder animiertes GIF bis {size} MB. Es erscheint über der Clanbeschreibung.",
 			"saved": "Clanbild gespeichert!"
 		}
 	},
@@ -1375,6 +1377,14 @@
 		}
 	},
 	"forum": {
+		"translation": {
+			"translate": "Auf Deutsch übersetzen",
+			"original": "Original anzeigen",
+			"loading": "Wird übersetzt…",
+			"error": "Übersetzung fehlgeschlagen. Versuche es erneut.",
+			"automatic": "Automatische Übersetzung",
+			"unchanged": "Dieser Text ist bereits auf Deutsch oder muss nicht übersetzt werden."
+		},
 		"title": "Forum",
 		"backHome": "Forum nach Hause",
 		"backTopics": "Themenliste",
@@ -2031,7 +2041,8 @@
 			},
 			"homeImage": {
 				"invalid": "Dieses Bild kann nicht verwendet werden. Wähle eine PNG-, JPG-, WEBP- oder GIF-Datei.",
-				"tooLarge": "Das Bild ist zu groß (höchstens 1 MB)."
+				"tooLarge": "Das Bild ist zu groß (höchstens 1 MB).",
+				"animationTooBig": "Diese Animation ist zu groß. Versuche es mit weniger Einzelbildern oder einer kleineren Größe."
 			}
 		},
 		"mine": {
@@ -3053,7 +3064,7 @@
 			"26": "Dieser alte Stein wurde von Ihrem Dinoz beim Graben gefunden. Wozu ist es da?",
 			"27": "Eine alte Reliquie der Ashpouk-Zivilisation. Laut dem Professor ist es ein kostbares Totem.",
 			"30": "Dieser Dinoz hat den Ehrwürdigen besiegt.",
-			"32": "Diese Mitgliedskarte ermöglicht dem Dinoz den Zugang zum Lavapit Training Center!",
+			"32": "Diese Mitgliedskarte ermöglicht dem Dinoz den Zugang zum Trainingszentrum der Lavagrube!",
 			"34": "Dieses gründliche Buch ermöglicht es Ihrem Dinoz, seine Fähigkeiten \"Angriff\" und \"Ereignis\" zu deaktivieren, wenn es ihm gefällt (in der Registerkarte Details). Es ist ein wichtiger Leitfaden für die guten Strategen von Dinoland, die sich an die Kampfbedingungen jedes Standorts anpassen möchten!",
 			"35": "Diese Bronzemedaille belohnt die Dinoz dafür, dass sie die 10. Etage des BrutForce-Turniers erreicht haben.",
 			"36": "Diese Silbermedaille belohnt die Dinoz dafür, dass sie die 20. Etage des BrutForce-Turniers erreicht hat.",
@@ -3686,9 +3697,9 @@
 			"bslt": "Die Basalt Slopes befinden sich an den Seiten des Big All-Hot. Dies sind große Weiten aus verworrenen vulkanischen Gesteinen. Dort nimmt ein Weg Gestalt an, der sich bis zum Gipfel hinaufschlängelt. Hinterhalte sind hier einfach und häufig, also seien Sie vorsichtig, sich gut zu verteidigen, wenn Sie diesen Weg gehen.",
 			"forges": "Die Schmieden arbeiten in der Nähe der Spitze des Big All-Hot mit Magma aus dem Vulkan, um ihre Waren zu schaffen. Das Magma fließt langsam an der Seite der Hauptstraßen entlang und versorgt die Schmiede, die Tag und Nacht Metallwaren herstellen, die besten in Dinoland.",
 			"rashpk": "Ashpouk ist eine alte Zivilisation, die sich auf der Spitze des Big All-Hot befindet. Leider hat ein Vulkanausbruch ihre Stadt zerstört, und nur verlassene Ruinen bleiben. Die Einheimischen sind sehr abergläubisch und nähern sich nie den Ruinen und fürchten die Flüche, die dort angeblich existieren.",
-			"fosslv": "Das Lavapit befindet sich auf dem Big All-Hot. Die Aussicht vom Lavapit ist großartig, wie Sie das ganze Dinoville sehen. die Atlanteiden, der Große Wald von Grumhel und sogar die weißen Gipfel von Caushemesh, wenn das Wetter besonders angenehm ist. In der Mitte des Plateaus steht ein Schamanen-Tempel, der jedes Mal wieder aufgebaut werden muss, wenn ein Erdbeben auftritt, das, da es sich auf der Spitze eines Vulkans befindet, regelmäßig auftritt.",
+			"fosslv": "Die Lavagrube befindet sich auf dem Big All-Hot. Die Aussicht von der Lavagrube ist großartig, wie Sie das ganze Dinoville sehen. die Atlanteiden, der Große Wald von Grumhel und sogar die weißen Gipfel von Caushemesh, wenn das Wetter besonders angenehm ist. In der Mitte des Plateaus steht ein Schamanen-Tempel, der jedes Mal wieder aufgebaut werden muss, wenn ein Erdbeben auftritt, das, da es sich auf der Spitze eines Vulkans befindet, regelmäßig auftritt.",
 			"vener": "Die Höhle des Ehrwürdigen ist der gefährlichste Ort im Big All-Hot. In einer versteckten Höhle lebt ein sehr alter Flammenwerferdrache, der nicht nur schlecht gelaunt ist, sondern auch nicht gestört wird. Interessanterweise sagen die Leute, dass er kleine Korgons mag ... gut gegrillt, gewürzt mit einem Hauch von Salz.",
-			"tunel": "In der Nähe des Lavapit steht ein sehr alter Baum. Seine Rinde ist so dicht, dass selbst Lavaströme sie nicht beschädigt haben, die ihm geholfen hat, viele Vulkanausbrüche zu überleben. Kürzlich, Ein Lavastrom hat den Eingang eines Tunnels am Boden des Baumes gelöscht. Dieser Tunnel scheint sich tief in das Big All-Hot einzugraben. Um es zu erkunden, benötigen Sie eine Laterne, die Sie führt.",
+			"tunel": "In der Nähe der Lavagrube steht ein sehr alter Baum. Seine Rinde ist so dicht, dass selbst Lavaströme sie nicht beschädigt haben, die ihm geholfen hat, viele Vulkanausbrüche zu überleben. Kürzlich, Ein Lavastrom hat den Eingang eines Tunnels am Boden des Baumes gelöscht. Dieser Tunnel scheint sich tief in das Big All-Hot einzugraben. Um es zu erkunden, benötigen Sie eine Laterne, die Sie führt.",
 			"gorges": "Die Deep Gorges sind eine schmale Felspassage an der Seite des Big All-Hot. Nach einer Reihe von überfluteten Tälern öffnen sich die Schluchten zu einem riesigen Wald. Sie können den Jumin River sehen, der nach Süden fließt. Ohne Zweifel können Sie jetzt auf den nördlichen Teil des Grumhel-Waldes zugreifen!",
 			"tourbt": "Ein ginormer Turm steht hoch auf der Großen Hitze. Es durchdringt die Wolken und verbirgt den Gipfel vor Ihrer Sicht. Die Reise nach oben wird lang sein, aber die Aussicht ist den Umweg wert.",
 			"senter": "Der Weg, der die Blacksylva-Tür kreuzt, führt direkt in eine immense Steppe aus brennendem Sand, die sich so weit erstreckt, wie das Auge reicht... Einige elektrische Bögen brüllen bedrohlich am Himmel. Der Sand ist das Ergebnis der Lodestone-Reibung, das Gestein, das in dieser Region in großer Menge zu finden ist...",
@@ -4358,7 +4369,7 @@
 			"reincarnation": "Dein Dinoz kann ein neues Leben beginnen! Er kehrt auf Level 1 zurück, mit mehr Punkten in seinen Elementen.",
 			"change_leader": "Ihr Dinoz kann der neue Anführer der Gruppe werden.",
 			"fb_tournament": "Zugang zum BrutForce-Turnier.",
-			"CEF": "Sehr geehrter Kunde, willkommen im Lavapit Training Center!",
+			"CEF": "Sehr geehrter Kunde, willkommen im Trainingszentrum der Lavagrube!",
 			"stop_concen": "Ihr Dinoz kann versuchen, jederzeit aufzuhören, sich zu konzentrieren.",
 			"enter_portal": "Das Portal zur Dunklen Welt ist offen. Ihr Dinoz kann es jetzt betreten.",
 			"castle_attack": "Stürme die gegnerische Burg mit deiner Gruppe. Das kostet weder deine Tagesaktion noch die Lebenspunkte deiner Dinoz.",
@@ -4694,6 +4705,8 @@
 			"timeLimit": "Der Kampf dauert höchstens {time} Zeiteinheiten.",
 			"timeOut": "Der Kampf endet, weil das Zeitlimit erreicht ist.",
 			"arrive": "**{name}** ist eingetroffen!",
+			"revive": "**{fighter}** steht wieder auf!",
+			"talk": "**{fighter}**: „{text}“",
 			"resist": "**{dinoz}** hat widerstanden und den Schaden verringert.",
 			"hit": "**{fighter}** greift mit {elements} an und fügt **{target}** **{damage}** Schaden zu.",
 			"hit-critical": "**{fighter}** landet einen **kritischen Treffer** mit {elements} und fügt **{target}** **{damage}** Schaden zu.",
@@ -4712,6 +4725,8 @@
 			"skillActivate-hit-targets": "**{dinoz}** setzt **{skill}** gegen **{targets}** ein und verursacht jeweils **{damages}** Schaden {elements}.",
 			"skillActivate-heal-targets": "**{dinoz}** setzt **{skill}** bei **{targets}** ein und heilt jeweils **{heals}** LP {elements}.",
 			"skillExpire": "Die Wirkung von **{skill}** bei **{dinoz}** endet.",
+			"activateEnvironment": "**{skill}** breitet sich über das ganze Schlachtfeld aus.",
+			"expireEnvironment": "**{skill}** verschwindet vom Schlachtfeld.",
 			"looseHp": "**{fighter}** verliert **{hp} LP**.",
 			"heal": "**{fighter}** regeneriert **{hp} LP**.",
 			"addStatus": "**{fighter}** erhält den Status **{status}**.",
@@ -4719,11 +4734,21 @@
 			"itemUse": "**{fighter}** benutzt **{item}**.",
 			"hypnotize": "**{fighter}** wurde hypnotisiert und wechselt die Seite.",
 			"endHypnotize": "**{fighter}** ist nicht mehr hypnotisiert und kehrt zu seinem Team zurück.",
+			"setCostume": "**{fighter}** verwandelt sich in **{costume}**.",
+			"cursed": "**{fighter}** wurde verflucht!",
 			"gainEnergy": "**{fighter}** erholt sich und hat jetzt **{energy}** Energie.",
+			"reduceEnergy": "Die Energie von **{fighter}** lässt nach.",
+			"loseSphere": "**{fighter}** verliert für den Rest des Kampfes seine sphärischen Fertigkeiten {element}.",
+			"stealGold": "**{fighter}** stiehlt **{target}** **{gold}** Goldmünzen.",
 			"newTurn": "**{fighter}** ist am Zug.",
 			"statusTurn": "Statusprüfung vor dem Zug von **{fighter}**",
 			"tired": "**{fighter}** ist erschöpft und setzt eine Runde aus.",
-			"loseCostume": "Das Kostüm von **{fighter}** ist zerrissen!"
+			"loseCostume": "Das Kostüm von **{fighter}** ist zerrissen!",
+			"enchant": "Der grüne Strahl hat **{fighter}** in Pistazie verwandelt.",
+			"spell": "**{fighter}** wirkt einen Zauber {elements} und fügt **{target}** **{damage}** Schaden zu.",
+			"spell-critical": "**{fighter}** wirkt einen **kritischen** Zauber {elements} und fügt **{target}** **{damage}** Schaden zu.",
+			"ray": "**{fighter}** schießt einen grünen Strahl und fügt **{target}** **{damage}** Schaden zu.",
+			"ray-critical": "**{fighter}** schießt einen **kritischen** grünen Strahl und fügt **{target}** **{damage}** Schaden zu."
 		},
 		"event": {
 			"christmas_ticket": "Es scheint, dass dieses Monster ein Weihnachtsticket auf ihm hatte. Was für ein Schnäppchen!"
@@ -4790,7 +4815,7 @@
 		}
 	},
 	"trainingCenter": {
-		"title": "Lavapit Ausbildungszentrum",
+		"title": "Trainingszentrum der Lavagrube",
 		"subtitle": "Sehr geehrter Kunde, Willkommen im L.T.C. Unser Zentrum ist vom I.D.R.L (Institut für Dinoz Forschung & Lernen) autorisiert und ermöglicht es Ihnen, die Muskelkraft und Leistung Ihres Dinoz mit Hilfe unseres Combat-on-Measure-Programms zu entwickeln.",
 		"description": "Das Ziel des Spiels ist einfach: Sie zahlen, um ein oder mehrere Monster zu bekämpfen. Sie werden Erfahrung sammeln, aber kein Gold aus dieser Schlacht. Sie können zwischen drei Schwierigkeiten wählen.",
 		"warning": "Vergessen Sie nicht, sich um Ihre Dinoz zu kümmern, bevor Sie ein Programm auswählen! Die C.E.F ist keine tägliche Aktion, aber jede Sitzung ist es wert.",
@@ -4814,7 +4839,7 @@
 			"invalidProgram": "Dieses Programm existiert nicht.",
 			"dinozMustBeNamed": "Ihr Dinoz muss einen Namen haben, bevor Sie miteinander interagieren können.",
 			"unavailable": "Diese Dinoz kann jetzt nicht trainieren.",
-			"wrongPlace": "Ihr Dinoz muss sich in WashGap befinden, um Zugang zum Schulungszentrum zu erhalten.",
+			"wrongPlace": "Ihr Dinoz muss sich in der Lavagrube befinden, um Zugang zum Schulungszentrum zu erhalten.",
 			"levelTooHigh": "Das Schulungszentrum ist für Dinoz Personen reserviert, die noch nicht Level 30 erreicht haben.",
 			"needMemberCard": "Ihre Dinoz müssen eine Mitgliedschaftskarte haben, um auf das Schulungszentrum zugreifen zu können.",
 			"notEnoughGold": "Sie haben nicht genug Gold, um dieses Programm zu wählen."
@@ -6085,7 +6110,7 @@
 		"shamanMou": {
 			"name": "Schamane Mou",
 			"dialog": {
-				"begin": "Hey, junger Meister! Willkommen in der Lavapit... Hauptstadt des Big All-Hot... Zögern Sie nicht, unsere prächtigen Basaltskulpturen zu bewundern. Auch hier gibt es Magmabäder. Entspannen Sie sich, entspannen Sie sich. Wenn Sie hungrig sind, warum probieren Sie nicht unsere lokale Spezialität: Goblin Merguez... Es wird dir einen kleinen Schub geben, probiere es aus... Sie werden sehen.",
+				"begin": "Hey, junger Meister! Willkommen in der Lavagrube... Hauptstadt des Big All-Hot... Zögern Sie nicht, unsere prächtigen Basaltskulpturen zu bewundern. Auch hier gibt es Magmabäder. Entspannen Sie sich, entspannen Sie sich. Wenn Sie hungrig sind, warum probieren Sie nicht unsere lokale Spezialität: Goblin Merguez... Es wird dir einen kleinen Schub geben, probiere es aus... Sie werden sehen.",
 				"charm": "Oh ja, das stimmt. Nimm das, es ist ein Feuerzauber ... es wird deinen Dinoz in den kommenden Schlachten helfen.",
 				"boost": "Bleib hier, ich werde deine Dinoz mit Schamanenmagie verzaubern ... Oyeee, oyeee! ZZZZzzzzzz... ... Es ist fertig, du kannst gehen, dein Dinoz ist jetzt stärker.",
 				"nothing": "Hey, versuche nicht, mich zu betrügen, dein Dinoz hat bereits einen Charme ... Kommen Sie später zurück.",
@@ -6228,7 +6253,7 @@
 				"talk": "Einige..........Brot......bitte!",
 				"no": "Du hörst nicht auf, sondern gehst weiter, es ist gefährlich, mit Fremden zu reden!",
 				"give": ".....yum.....yum...DANKE!!! Ich fühle mich schon viel besser, du bist mein Retter!",
-				"derien": "Warten Sie!!! Ich möchte dich belohnen! Sehen Sie, Ich war nicht immer so. Ich habe an einem speziellen Training in den Lavapit Caves teilgenommen. Es ist sehr hart und sehr teuer, aber es macht dich sehr stark. HIER! Nehmen Sie diese Mitgliedschaftskarte für Ihre Dinoz, ich brauche sie nicht mehr ..."
+				"derien": "Warten Sie!!! Ich möchte dich belohnen! Sehen Sie, Ich war nicht immer so. Ich habe an einem speziellen Training in den Höhlen der Lavagrube teilgenommen. Es ist sehr hart und sehr teuer, aber es macht dich sehr stark. HIER! Nehmen Sie diese Mitgliedschaftskarte für Ihre Dinoz, ich brauche sie nicht mehr ..."
 			},
 			"choice": {
 				"talk": "Sprechen Sie mit dem fremden Mann",
@@ -6510,6 +6535,35 @@
 				"again": "Können Sie alles noch einmal erklären?",
 				"understand": "Ich verstehe",
 				"end": "Das sind tolle Neuigkeiten!"
+			},
+			"wand": {
+				"dialog": {
+					"begin": "Der Elementarmeister verlässt seine Lavagrube fast nie, aber heute sitzt er hier auf einer riesigen Truhe, mit noch schlechterer Laune als sonst...",
+					"talk": "Ah, noch ein Meister! Ausnahmsweise kommt mal einer zur rechten Zeit... Diese verdammten Korgons haben mir schon wieder meinen Zauberstab aus verfluchtem Holz gestohlen. Und diesmal haben sie herausgefunden, wie er funktioniert! Mit seiner Magie haben sie fünf Zauberstäbe erschaffen, einen pro Element. Wenn wir sie nicht rechtzeitig aufhalten, bleibt von Dinoland nichts mehr übrig.",
+					"calm": "Ah, noch ein Meister! Tja, zu spät: Der Schild ist gefallen, die Korgons sind davongelaufen und mein Zauberstab ist wieder zu Hause. Aber meine Truhe ist noch halb voll, und solange die Stäbe nicht erloschen sind, muss sie ja jemand benutzen...",
+					"plan": "Die Leere erschaffen! Vor sehr langer Zeit hatten die Korgons Meister, wie die anderen Dinoz. Sie haben sie vergessen, sind wieder wild geworden, und niemand trainiert sie mehr. Jetzt soll kein Dinoz mehr einen Meister haben, keine Elemente, gar nichts. Und diese Dumm...erchen merken nicht, dass die Leere alles verschlingt: die Wälder, das Meer, die Luft... und sie selbst gleich mit!",
+					"origin": "Aus meiner Werkstatt, woher denn sonst! Einen habe ich gemacht und mir geschworen, nie wieder einen zu machen: Man sieht ja, was passiert, wenn er in falsche Hände gerät. Aber gegen so einen Zauberstab hilft nur ein anderer, und niemand außer mir weiß, wie man sie macht... dachte ich jedenfalls. Diese hier erlöschen von selbst, wenn das Duell vorbei ist, damit niemand Unfug damit treibt.",
+					"take": "Hier wird nicht ausgesucht! Der Zauberstab wählt seinen Meister, nicht umgekehrt. Mach die Augen zu und greif in die Truhe...",
+					"again": "Noch einen? Kommt nicht in Frage! Der Zauberstab hat dich ausgesucht, darüber wird nicht diskutiert. Und hör auf, meine Zeit zu verschwenden!",
+					"doubt": "Diese Korgons können nicht einmal bis fünf zählen und haben fünf Zauberstäbe gemacht! So etwas lernt man nicht von allein: Jemand hat es ihnen beigebracht. Und wenn ich es nicht war, wer dann? Die Korgons haben doch keinen Meister... oder?",
+					"fire": "Feuer! Eines der einfachsten Elemente, das solltest sogar du schaffen... Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"water": "Wasser! Gut, dass du ihn mitnimmst: Es ist kalt und nass! Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"lightning": "Blitz! Am leichtesten zu begreifen. Aber bloß nicht mit nassen Händen... Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"wood": "Holz! Alle unterschätzen es, und dann sieht man ja, was passiert... Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen...",
+					"air": "Luft! Halt ihn gut fest: Er ist so leicht, dass er mir schon zweimal entwischt ist. Alle deine Dinoz tragen ihn, bis das Duell vorbei ist. Und achte auf die Farbe ihrer Masken, die ist nicht nur Zierde! Ach, und Vorsicht vor den grünen Strahlen: Beschwer dich hinterher nicht über das Gesicht, das deine Dinoz dann machen..."
+				},
+				"choice": {
+					"plan": "Was haben sie damit vor?",
+					"origin": "Woher kommen all diese Zauberstäbe?",
+					"take": "Ich will einen Zauberstab",
+					"again": "Bekomme ich noch einen Zauberstab?",
+					"doubt": "Was beschäftigt dich?",
+					"fire": "(Die Spitze leuchtet rot auf.)",
+					"water": "(Die Spitze leuchtet blau auf.)",
+					"lightning": "(Die Spitze leuchtet gelb auf.)",
+					"wood": "(Die Spitze leuchtet grün auf.)",
+					"air": "(Die Spitze leuchtet lila auf.)"
+				}
 			}
 		},
 		"maitrZenit": {
@@ -7523,7 +7577,7 @@
 					"cache": "Zzzzzzz.....zzzzzzz schnarch, grumpf.....zzzzzzz....Grrrrrrr.....WUFF.......",
 					"dodo": "Zzzzzzzzz.....snork....................Schnief.....",
 					"snif": "Zzzzz...... mein süßes Nimbao.... Du fehlst mir so....ZZZZZZzzzzzzz.....Snork.....Zzzzzz....",
-					"nimbao": "ZZZZZ....zzzzzz... Ich liebe deine Höhen... So wie die von Lavaloch. Nirgendwo sonst hat man einen so eindrucksvollen Ausblick...",
+					"nimbao": "ZZZZZ....zzzzzz... Ich liebe deine Höhen... So wie die von der Lavagrube. Nirgendwo sonst hat man einen so eindrucksvollen Ausblick...",
 					"reveil3": "Z....z....zzzzzzz. Großvater... Warum bist du fortgegangen? Seit Grizorg deinen Platz einnahm, hat sich mein Leben komplett auf den Kopf gestellt... Ich muss mich hier verstecken. Dieses Exil ist schon viel zu lange mein Heim. Eines Tages muss sich das ändern... Aber erstmal ein Nickerchen....ZzzzzzzzZZZZzzzz....",
 					"grizorg": "Vorsichtig schleichst du dich vom Ehrwürdigen weg. Irgendwer weiß sicher, was es mit seinen Worten auf sich hat...",
 					"reveil": "Zzzzz....Snork....Knack....Hmmmm? WER WAGT ES, MEINEN SCHLAF ZU STÖREN?",
@@ -7769,7 +7823,10 @@
 					"depart_3": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! ............. Toll Patsch? Du hast sie auch WIRKLICH aufgeladen? ... AAAAAHAHHHHHHHHHHH!!!!!!!!!",
 					"depart_4": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
 					"depart_5": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
-					"noroute": "Wahrscheinlich ist es besser so, wenn du es bleiben lässt. Das Leben ist ein wertvolles Gut. Und der Traum vom Fliegen hat schon vielen den Kopf gekostet..."
+					"noroute": "Wahrscheinlich ist es besser so, wenn du es bleiben lässt. Das Leben ist ein wertvolles Gut. Und der Traum vom Fliegen hat schon vielen den Kopf gekostet...",
+					"repaired": "Meine Werkstatt ist wieder in Betrieb! Ich habe die Brieftaube 5 neu gebaut und kann dich direkt zur Himmelsinsel bringen. Ich habe auch Aufträge für dich.",
+					"voyage3": "Auf nach Nimbao? Die Brieftaube 5 ist repariert. Diesmal kommen wir sicher an.",
+					"safe": "Die Brieftaube 5 hebt ab und landet sanft auf der Insel."
 				},
 				"choice": {
 					"missions": "Auf der Missionsliste nachsehen.",
@@ -7785,7 +7842,9 @@
 					"depart_2": "Auf nach Nimbao!",
 					"depart_3": "Auf nach Nimbao!",
 					"depart_4": "Auf nach Nimbao!",
-					"depart_5": "Auf nach Nimbao!"
+					"depart_5": "Auf nach Nimbao!",
+					"voyage3": "Fliegst du mich mit der Brieftaube 5 nach Nimbao?",
+					"safe": "Auf nach Nimbao!"
 				}
 			},
 			"broc_arrival": {
@@ -8016,7 +8075,7 @@
 					"yes": "Hör zu. Ich hänge hier nicht die ganze Zeit rum. Aber ich lass dich mal kurz schauen... Da, sieh nur die Qualität!\n\nTu nicht so, als wärst du nicht beeindruckt! Und das alles verkauf ich dir für nur 5000 Goldstücke!",
 					"fo": "Wofür hältst du mich denn? Einen Betrüger? Los, geh mir aus den Augen!",
 					"achat": "Vielen Dank, du wirst es nicht bereuen... mwa ha ha ha...",
-					"pardon": "Der Mann ist schon wieder weg. Wie vom Erdboben verschluckt, als wäre er nie hier gewesen. Misstrauisch wirfst du einen weiteren Blick auf deine Neuerwerbung. Auf der Rückseite des Zahns steht \"made in Lavaloch\" geschrieben. Ein originaler, falscher Zahn - du bist auf eine Fälschung hereingefallen!"
+					"pardon": "Der Mann ist schon wieder weg. Wie vom Erdboben verschluckt, als wäre er nie hier gewesen. Misstrauisch wirfst du einen weiteren Blick auf deine Neuerwerbung. Auf der Rückseite des Zahns steht \"made in der Lavagrube\" geschrieben. Ein originaler, falscher Zahn - du bist auf eine Fälschung hereingefallen!"
 				},
 				"choice": {
 					"ecoute": "Langsam näherkommen.",
@@ -8134,7 +8193,7 @@
 				"choice": {
 					"don": "HAAAAAAAAA!",
 					"haa": "HAAAAAAA!",
-					"affaire": "Warst du schon mal in Lavaloch?",
+					"affaire": "Warst du schon mal in der Lavagrube?",
 					"haha": "Haha, natürlich nicht!",
 					"yes": "Haha, aber natürlich!",
 					"ouch": "!!!... Tatsächlich? Wärst du vielleicht so freundlich, einen Blick auf mein Buch zu werfen?",
@@ -8162,7 +8221,7 @@
 			"n2_fuegoFavors": {
 				"dialog": {
 					"begin": "Ich weiß aus sicherer Quelle, dass man nicht einfach so über diese Zutaten stolpert. Ich bin also geneigt, dir zu glauben...\n\nAnderseits hast du sie vielleicht auch nur auf dem Markt gefunden... Heutezutage kann man niemanden mehr trauen.\n\nDarum möchte ich, dass du vorher noch einige Dinge für mich erledigst, ehe ich dieses Buch öffne.",
-					"serv": "Sagen wir mal so, ich brauche noch eine helfende Hand. Oder besser gesagt, einen 'helfenden Spaten'...\n\nBringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von Lavaloch und Eis aus den Tiefen Schluchten...",
+					"serv": "Sagen wir mal so, ich brauche noch eine helfende Hand. Oder besser gesagt, einen 'helfenden Spaten'...\n\nBringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von der Lavagrube und Eis aus den Tiefen Schluchten...",
 					"pelle": "Immer zu wissen, wie man das Beste aus den sich bietenden Gelegenheiten macht.\n\nDas ist das Geheimnis meines Erfolges...",
 					"why": "Was glaubst du? Um damit weitere Fälschungen herzustellen natürlich. Außerdem ziehe ich es vor, solche niederen Aufgaben Anderen zu überlassen...",
 					"parti": "Don Fuego hört dir schon gar nicht mehr zu. Er wartet auf die bestellten Gegenstände..."
@@ -8176,7 +8235,7 @@
 			},
 			"n2_fuegoSand": {
 				"dialog": {
-					"begin": "Bringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von Lavaloch und Eis aus den Tiefen Schluchten...\n\nDu musst sie in genau der Reihenfolge suchen und sie mir alle auf einmal bringen. Ansonsten wird meine Fälschung nicht perfekt werden. In der Zwischenzeit werde ich dein Buch öffnen...",
+					"begin": "Bringe mir etwas Sand vom Predigerhafen, etwas Matsch von den Mutierende Sturzfluten, Lavasalz von der Lavagrube und Eis aus den Tiefen Schluchten...\n\nDu musst sie in genau der Reihenfolge suchen und sie mir alle auf einmal bringen. Ansonsten wird meine Fälschung nicht perfekt werden. In der Zwischenzeit werde ich dein Buch öffnen...",
 					"serv": "Don Fuego hört dir schon gar nicht mehr zu. Er wartet auf die bestellten Gegenstände..."
 				},
 				"choice": {
@@ -8194,7 +8253,7 @@
 			},
 			"n2_fuegoSalt": {
 				"dialog": {
-					"begin": "Bringe mir Lavasalz von Lavaloch.",
+					"begin": "Bringe mir Lavasalz von der Lavagrube.",
 					"serv": "Don Fuego hört dir schon gar nicht mehr zu. Er wartet auf die bestellten Gegenstände..."
 				},
 				"choice": {
@@ -8536,7 +8595,7 @@
 				"dialog": {
 					"mandra": "Irgendwas muss seit unserem letzten Treffen passiert sein. Du siehst noch entschlossener aus als sonst!\n\nIch habe etwas von meinem Meister gehört. Er hat mir von deiner Flucht aus dem Gefängnis und deinem Treffen mit Pistazie erzählt.\n\nEr hat mir noch erzählt, dass er zur Insel zurückkehren wolle, um mit einigen weisen Dorogons zu sprechen.\n\nDu findest ihn auf der anderen Seite von Nimbao, im großen Observatorium...\n\nWenn du bereit bist, solltest du ihn dort besuchen!",
 					"tour": "Mir ist zu Ohren gekommen, dass du kürzlich dein Transportmittel verloren hast.\n\nDie Insel befindet sich im Moment direkt über der großen Dauerhitze. Und sie bewegt sich nicht mehr. Wenn du einen Weg findest, so weit hinauf in die Wolken wie möglich zu klettern, dann wirst du nach Nimbao gelangen können.",
-					"oui": "Ja, ein Turm. Gute Idee, das wäre eine Möglichkeit. Du musst einen Turm am Lavaloch bauen!\n\nEin Turm, so hoch, dass er dich direkt hinauf nach Nimbau führt!\n\nIch wusste, dass du ganz allein eine Lösung finden würdest!",
+					"oui": "Ja, ein Turm. Gute Idee, das wäre eine Möglichkeit. Du musst einen Turm an der Lavagrube bauen!\n\nEin Turm, so hoch, dass er dich direkt hinauf nach Nimbau führt!\n\nIch wusste, dass du ganz allein eine Lösung finden würdest!",
 					"impo": "Frag doch deine Klan-Mitglieder. Ich bin sicher, dass ihr mit vereinten Kräften einen Turm bauen könnt, der bis in die Wolken reicht!\n\nToll Patsch ist ein hervorrangender Architekt! Geh zu ihm. Ich bin sicher, dass er mit Freude euren Turmbau leiten würde!\n\nViel Glück, Dinozmeister!",
 					"go": "Du musst Toll Patsch überzeugen, der Architekt deines Turms nach Nimbao zu werden!"
 				},
@@ -8839,6 +8898,17 @@
 					"begin": "Mandragore hat den Posten des Erzdorogon abgelehnt. Du findest ihn bei sich zu Hause, er erwähnte eine Belohnung.\n\nIch werde bei Meister Pistazie bleiben. Nun, da ihn der Rat der Dorogon zum Erzdorogon ernannt hat, wird er all unsere Weisheit brauchen, um seine Aufgaben erfolgreich zu bewältigen. Ich glaube an ihn, alles wird gut werden!"
 				},
 				"choice": {}
+			},
+			"broc_visit": {
+				"dialog": {
+					"begin": "Hallo! Ich teste gerade eine Erfindung. Wenn du fliegen willst, komm in meiner Werkstatt vorbei.",
+					"beach": "Toll Patsch legt sich am Strand hin und ruht sich aus.",
+					"basalt": "Toll Patsch sammelt die Teile seiner Erfindung ein und beginnt mit der Reparatur.",
+					"port": "Toll Patsch gefällt es am Hafen. Lassen wir ihn lieber in Ruhe."
+				},
+				"choice": {
+					"bye": "Bis bald!"
+				}
 			}
 		},
 		"caush": {
@@ -10111,7 +10181,7 @@
 					"lichen": "Blockiert?",
 					"why": "Wie konnte es so schnell wachsen?",
 					"how": "Sicherlich kann ich etwas tun!",
-					"oue": "Ins Lavapit!"
+					"oue": "In die Lavagrube!"
 				}
 			},
 			"shaman": {
@@ -10322,7 +10392,7 @@
 				"dialog": {
 					"begin": "Was ein toller Fisch, er hat sein Verfallsdatum noch nicht einmal erreicht!",
 					"poiss": "Salzheimon? Hm, das ist ein sehr seltener Fisch...................... Aber es scheint dein Glückstag zu sein. Ich habe zur Zeit einige im Sortiment. Ursprünglich sind sie von den Mutierenden Sturzfluten. Offenbar leben sie im Dunkeln und zeigen sich nur zum essen! Hier, nimm diesen Fisch, aber mach ihn vor dem Essen warm, sonst bekommst du Magenprobleme!",
-					"end": "Du begibst dich wieder auf den Weg. Denk daran was Jove Boze gesagt hat: Du musst den Fisch vor dem Essen erhitzen!\n\nNächster Schritt: Grabe mit einer Schaufel in Fosselave nach Lavasalz und bring den Fisch dann zu Al Zaimeur im Marais Collant."
+					"end": "Du begibst dich wieder auf den Weg. Denk daran was Jove Boze gesagt hat: Du musst den Fisch vor dem Essen erhitzen!\n\nNächster Schritt: Grabe mit einer Schaufel in der Lavagrube nach Lavasalz und bring den Fisch dann zu Al Zaimeur im Marais Collant."
 				},
 				"choice": {
 					"poiss": "Hast du Salzheimon im Sortiment?",
@@ -11426,7 +11496,7 @@
 					"name": "Dinoville Kurier",
 					"text": "Hilfe!! Ich musste ein wichtiges Paket an die Spitze des Vulkans liefern, aber eine Gruppe aggressiver Goblins griff mich an! Sie haben mein Paket gestohlen und ich weiß nicht, was ich tun soll. Ich werde gefeuert, wenn ich das Paket nicht zurückbekomme!",
 					"text2": "Vielen Dank, du hast mir das Leben gerettet! Hey! Ich denke, mein Paket ist da drüben!",
-					"text3": "Ich sah eine Menge Goblins, die nach Norden liefen. Geh und finde sie, dann triff mich wieder im Lavapit, sobald du den Inhalt gefunden hast!",
+					"text3": "Ich sah eine Menge Goblins, die nach Norden liefen. Geh und finde sie, dann triff mich wieder in der Lavagrube, sobald du den Inhalt gefunden hast!",
 					"text4": "Ah, du hast den Inhalt meines Pakets gefunden! Großartig! Ich weiß nicht, wie ich dir danken soll. Ich werde hoch von dir zum sanften Schamanen sprechen!"
 				},
 				"kill": "Kobolde",
@@ -11645,7 +11715,7 @@
 			},
 			"rally4": {
 				"name": "Die Whale Rallye",
-				"begin": "Nehmen Sie teil an der Whales Rally! Gehen Sie nach Lavapit und kehren Sie so schnell wie möglich zurück!",
+				"begin": "Nehmen Sie teil an der Whales Rally! Gehen Sie zur Lavagrube und kehren Sie so schnell wie möglich zurück!",
 				"step": {
 					"name": "Rallye-Checkpoint",
 					"description": "Sie passieren den Rallye-Checkpoint und kehren jetzt so schnell wie möglich zu Herrn Bao Bob zurück!"
@@ -11659,7 +11729,7 @@
 					"name": "Kontrollpunkt der Rundreise",
 					"description": "Herzlichen Glückwunsch zum ersten Checkpoint der Dinoland Tour. Der nächste Checkpoint befindet sich in BrutForce. Viel Glück!",
 					"description2": "Herzlichen Glückwunsch zum Passieren des zweiten Kontrollpunktes der Dinoland Tour. Der nächste Checkpoint ist in den Precipitous Hills. Viel Glück da oben!",
-					"description3": "Herzlichen Glückwunsch zum dritten Checkpoint der Dinoland Tour. Der nächste Checkpoint ist in Lavapit. Viel Glück beim Klettern auf den Big All-Hot!",
+					"description3": "Herzlichen Glückwunsch zum dritten Checkpoint der Dinoland Tour. Der nächste Checkpoint ist in der Lavagrube. Viel Glück beim Klettern auf den Big All-Hot!",
 					"description4": "Herzlichen Glückwunsch zum vierten Checkpoint der Dinoland Tour. Der nächste Kontrollpunkt ist im Korgons' Camp im Grumhel Forest. Vermeiden Sie es, von den Monstern gebremst zu werden!",
 					"description5": "Herzlichen Glückwunsch zum fünften Checkpoint der Dinoland Tour. Der nächste Checkpoint ist in Forest Threshold! Sei vorsichtig! verliere dich nicht auf dem Dunklen Pfad.",
 					"description6": "Herzlichen Glückwunsch zum Passieren des sechsten Checkpoints der Dinoland Tour! Kehren Sie jetzt zu Bao Bob zurück, um die Tour zu gewinnen!"
@@ -12275,7 +12345,7 @@
 				},
 				"suspects2": {
 					"name": "Verdächtige!",
-					"text": "Sie erkennen einen der Verdächtigen in einer Straße in der Nähe des Lavapit!"
+					"text": "Sie erkennen einen der Verdächtigen in einer Straße in der Nähe der Lavagrube!"
 				},
 				"challenge": {
 					"name": "Fordern Sie ihn heraus!"
@@ -12286,7 +12356,7 @@
 				},
 				"madameX": {
 					"name": "Frau X",
-					"text": "El Signor Don Fuego? Das ist ein lustiger Zufall... Er ist einer der berühmtesten Lavapit-Händler, und er hat viele Verbindungen im Hof. Um ihn zu entlarven, müssen wir Beweise finden, die ihn direkt involvieren!"
+					"text": "El Signor Don Fuego? Das ist ein lustiger Zufall... Er ist einer der berühmtesten Händler der Lavagrube, und er hat viele Verbindungen im Hof. Um ihn zu entlarven, müssen wir Beweise finden, die ihn direkt involvieren!"
 				},
 				"hide2": {
 					"name": "Beobachtung",
@@ -12298,11 +12368,11 @@
 				},
 				"merguezSeller": {
 					"name": "Merguez Verkäufer",
-					"text": "Was wollten die Touristen, dass du fragst? Sie wollten nur meinen neuen Brotofen verwenden, den ich verwende, um meine Koboldsandwiches herzustellen ... anscheinend verwenden sie ihn, um Keramik zu erhitzen. Sie gingen ins Lavapit, um es zu ihrem Chef zu bringen."
+					"text": "Was wollten die Touristen, dass du fragst? Sie wollten nur meinen neuen Brotofen verwenden, den ich verwende, um meine Koboldsandwiches herzustellen ... anscheinend verwenden sie ihn, um Keramik zu erhitzen. Sie gingen in die Lavagrube, um es zu ihrem Chef zu bringen."
 				},
 				"suspects4": {
 					"name": "Verdächtige!",
-					"text": "Sie erkennen die drei Verdächtigen in einer Straße in der Nähe des Lavapit!"
+					"text": "Sie erkennen die drei Verdächtigen in einer Straße in der Nähe der Lavagrube!"
 				},
 				"challenge2": {
 					"name": "Fordern Sie sie heraus!",
@@ -12392,7 +12462,7 @@
 				"elmaTalk3": "Ich habe gehört, dass eine geheimnisvolle Gruppe, Den Korgon Avengers, wie sie gerne genannt wurden, ist es gelungen, durch den Tunnel unter dem Ast in das Große All-Hot einzutreten. Geh und sieh, was los ist und halte mich auf dem Laufenden, da ich mich nicht wirklich dorthin wagen möchte ...",
 				"find": {
 					"name": "Finde heraus",
-					"text": "Eine Gruppe von 5 Korgon Avengers wurde aus dem Tunnel kommen gesehen. Es scheint, dass sie nach Lavapit fuhren."
+					"text": "Eine Gruppe von 5 Korgon Avengers wurde aus dem Tunnel kommen gesehen. Es scheint, dass sie zur Lavagrube fuhren."
 				},
 				"elmaTalk4": "Was hat er gesagt? Natürlich weiß ich, dass sie dorthin gegangen sind! Diese verdammten Korgonen haben meinen Wand aus verfluchtem Holz gestohlen. Ich weiß nicht, was sie damit machen wollen, aber wir müssen es so schnell wie möglich zurückbekommen! Er muss sich mit ihnen auseinandersetzen, sie sind in Richtung Süden geflohen!",
 				"fight1": {
@@ -13116,7 +13186,7 @@
 		"amazon": {
 			"npc": {
 				"acropMerchant": "Händler der Akropolis",
-				"fosseMerchant": "Händler aus Fosselave",
+				"fosseMerchant": "Händler aus der Lavagrube",
 				"wineMerchant": "Weinhändler"
 			},
 			"gift1": {
@@ -13731,8 +13801,8 @@
 			"name": "Die Entdeckung des Quetzu",
 			"texts": {
 				"dig_sand": "Dein Dinoz hat eine Handvoll Sand im Hafen ausgegraben. Jetzt fehlt der Ton der Mutantenfälle.",
-				"dig_clay": "Dein Dinoz hat Ton der Mutantenfälle ausgegraben. Jetzt fehlt das Lavasalz aus Fosselave.",
-				"dig_salt": "Dein Dinoz hat Lavasalz aus Fosselave ausgegraben. Es fehlt nur noch das Eis der Tiefen Schluchten.",
+				"dig_clay": "Dein Dinoz hat Ton der Mutantenfälle ausgegraben. Jetzt fehlt das Lavasalz aus der Lavagrube.",
+				"dig_salt": "Dein Dinoz hat Lavasalz aus der Lavagrube ausgegraben. Es fehlt nur noch das Eis der Tiefen Schluchten.",
 				"dig_ice": "Dein Dinoz hat Eis der Tiefen Schluchten ausgegraben. Du hast alles, was Don Fuego verlangt hat!"
 			}
 		},
@@ -14014,7 +14084,8 @@
 		"moveRefused": "Der Server hat die Bewegung abgelehnt.",
 		"scenarioProcessed": "Ereignis vom Server verarbeitet.",
 		"controls": "Originale Dungeon-Steuerung",
-		"irmaRestore": "Mit einem Irma-Trank die Aktionen der Gruppe wiederherstellen",
+		"irmaRestore": "Jeder Dinoz verbraucht zuerst seine übrigen Aktionen. Erst danach wird ein Irma-Trank benötigt.",
+		"irmaFree": "Deine Gruppe kann wieder handeln. Es wurden keine Tränke verbraucht.",
 		"irmaRestoreShort": "Gruppenaktionen wiederherstellen",
 		"irmaPotion": "Irma-Trank",
 		"north": "Norden",
@@ -14254,8 +14325,29 @@
 			"beta": "Unsere Beta, wegen der Pandemie",
 			"reset": "Ich weiß, dass du Dinos auf Stufe 50 hast, aber wir setzen es trotzdem zurück!",
 			"stolen": "ihr habt alle auf einem gestohlenen Projekt gespielt",
-			"reward": "Wenn ihr zu Ethernal zurückkehrt, bekommt ihr von mir eine große Belohnung von tausend Gold und 10 Lolas!"
+			"reward": "Wenn ihr zu Ethernal zurückkehrt, bekommt ihr von mir eine große Belohnung von tausend Gold und 10 Lolas!",
+			"level60": "Stufe 60? Die programmiere ich bis 2050.",
+			"dualSkills": "Dualfähigkeiten? Unnötig. Eine reicht doch.",
+			"level70": "Stufe 70? Ich programmiere doch noch an Stufe 51!",
+			"summons": "Beschwörungen? Die bringen das Spiel aus dem Gleichgewicht!",
+			"lastYear": "Noch ein Update? Wir hatten doch letztes Jahr schon eins!",
+			"shadowWorld": "Die Schattenwelt? Ich programmiere immer noch an Dinoville.",
+			"specialReset": "Spezielle Reinkarnation? Setzen wir doch lieber alle Konten zurück!",
+			"brokenLimit": "Grenzüberwindung? Mein Code ist schon an seinen Grenzen!",
+			"buttonColor": "Das nächste Update wird riesig! Wir ändern die Farbe eines Buttons.",
+			"winks": "Neue Rassen? Ich bin noch nicht mal mit dem Winks fertig!",
+			"feature": "Das ist kein Bug! Diese Spielmechanik gibt’s nur in unserer Version!",
+			"islands": "Nimbao? In meiner Version gibt es keine schwebenden Inseln!",
+			"moreBetas": "Unsere Beta ist fast vorbei! Nur noch drei weitere Betas.",
+			"fiveYears": "Neue Inhalte? Nur Geduld, es sind doch erst fünf Jahre vergangen!",
+			"balanceReset": "Steigt ruhig weiter auf, Meister! Für die Spielbalance setzen wir bald alle Konten zurück.",
+			"saveProgress": "Euren Fortschritt speichern? Wir sind doch noch in der Beta!",
+			"enjoy": "Genießt die Zeit mit euren Dinoz! Der nächste Reset rückt näher.",
+			"announcement": "Ein Termin fürs nächste Update? Bald geben wir den Termin für die Ankündigung bekannt!",
+			"community": "Wir haben der Community zugehört und beschlossen, sie zu ignorieren!",
+			"copyright": "Das Spiel ist aufgegeben? Ich hab doch erst gestern das Copyright aktualisiert!"
 		},
+		"rageOpening": "IHR KÖNNT MICH NICHT BESIEGEN! ICH HABE MEINEN TOD NOCH NICHT PROGRAMMIERT!",
 		"actionSpent": "Dieser Angriff kostet die Aktion deines Dinoz. | Dieser Angriff kostet je eine Aktion deiner {dinoz} Dinoz.",
 		"potionsSpent": "Dieser Angriff kostet 1 Trank von Madame Irma. Du hast {stock}. | Dieser Angriff kostet {potions} Tränke von Madame Irma. Du hast {stock}.",
 		"potionsMissing": "Dein Dinoz hat keine Aktion mehr: Du brauchst 1 Trank von Madame Irma und hast {stock}. | Deine Dinoz haben keine Aktion mehr: Du brauchst {potions} Tränke von Madame Irma und hast {stock}.",
@@ -14269,6 +14361,53 @@
 			"over": "Bioshas Frist ist abgelaufen",
 			"link": "Biosha ansehen"
 		}
+	},
+	"wandDuel": {
+		"title": "Das Duell der Zauberstäbe",
+		"getWand": "Dein Zauberstab wartet in der Universität auf dich",
+		"teaser": {
+			"coming": "Sie kommen …",
+			"here": "Sie sind da!",
+			"days": "Tag | Tage",
+			"picture": "Fünf Augenpaare leuchten nachts zwischen den Blättern"
+		},
+		"timeLeft": "Das Duell endet in",
+		"won": "Der Schild der Korgons ist gefallen. Die Zauberstäbe wirken bis zum Ende des Duells weiter.",
+		"wonOver": "Der Schild der Korgons ist gefallen. Gut gemacht!",
+		"lost": "Die Zeit ist um, und der Schild der Korgons hat gehalten.",
+		"wand": {
+			"fire": "Feuerzauberstab",
+			"water": "Wasserzauberstab",
+			"lightning": "Blitzzauberstab",
+			"wood": "Holzzauberstab",
+			"air": "Luftzauberstab"
+		},
+		"part": {
+			"fire": "Feuerschild",
+			"water": "Wasserschild",
+			"lightning": "Blitzschild",
+			"wood": "Holzschild",
+			"air": "Luftschild"
+		},
+		"mine": "Du bist auf Platz {position} mit {damage} Schwächung.",
+		"ranking": "Wer den Schild am meisten schwächt",
+		"damage": "Schwächung",
+		"fights": "Kämpfe",
+		"duelists": "Spieler, die ihnen begegnet sind: {count}",
+		"empty": "Noch ist niemand den Korgon-Rächern begegnet.",
+		"notStarted": "Im Moment gibt es kein Duell.",
+		"rules": "Die Korgon-Rächer haben es auf alle abgesehen, die einen Zauberstab tragen, lassen die Gruppe aber in Ruhe, wenn einer ihrer Dinoz in einer Mission bestimmte Monster besiegen muss.",
+		"prizes": "Preis für alle, wenn der Schild fällt",
+		"spheres": "Zufällige Elementsphären",
+		"beaten": {
+			"fire": "{count} Korgon mit der roten Maske ist gefallen. | {count} Korgons mit der roten Maske sind gefallen.",
+			"water": "{count} Korgon mit der blauen Maske ist gefallen. | {count} Korgons mit der blauen Maske sind gefallen.",
+			"lightning": "{count} Korgon mit der gelben Maske ist gefallen. | {count} Korgons mit der gelben Maske sind gefallen.",
+			"wood": "{count} Korgon mit der grünen Maske ist gefallen. | {count} Korgons mit der grünen Maske sind gefallen.",
+			"air": "{count} Korgon mit der lila Maske ist gefallen. | {count} Korgons mit der lila Maske sind gefallen."
+		},
+		"none": "Kein Korgon ist gefallen, und der Schild ist unverändert.",
+		"double": "Sie haben das Element deines Zauberstabs: Der Schild wird doppelt geschwächt."
 	},
 	"adminNews": {
 		"previewPollTitle": "Umfrage",

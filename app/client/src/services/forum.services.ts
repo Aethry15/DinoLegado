@@ -29,6 +29,12 @@ export function isForumPostingSuspended(error: unknown): boolean {
 }
 
 export const ForumService = {
+	translateMessage(topicId: number, messageId: number, lang: string, poll = false) {
+		return api.post<
+			{ original: string; content: string } | { pending: true; original?: string; preview?: string },
+			{ lang: string; poll: boolean }
+		>(`/forum/topics/${topicId}/messages/${messageId}/translate`, { lang, poll }, { silent: true });
+	},
 	listTopics(category: ForumCategory, page = 1): Promise<ForumTopicListResponse> {
 		return api.get<ForumTopicListResponse>(`/forum/categories/${category}/topics`, {
 			params: {

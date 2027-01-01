@@ -55,6 +55,7 @@ it.each(cases)(
 			fallbackLocale: false,
 			messages: { [locale]: { dungeon: messages.dungeon } }
 		});
+		expect(global.te('dungeon.irmaFree')).toBe(true);
 		expect(global.t('dungeon.irmaUsedOne', { count: 1 })).toContain('1 ' + one + ' ');
 		expect(global.t('dungeon.irmaUsedMany', { count: 3 })).toContain('3 ' + many + ' ');
 		expect(global.t('dungeon.goldPickup', { amount: 217 })).toContain('217');

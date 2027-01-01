@@ -1,4 +1,5 @@
 import type { BioshaResponse } from '@dinorpg/core/models/biosha/bioshaEvent.js';
+import type { AxiosRequestConfig } from 'axios';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 import { BioshaService } from '../../services/biosha.service';
@@ -12,9 +13,9 @@ export function useBiosha(onError: (error: unknown) => void, dinozId?: () => num
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let request = 0;
 
-	async function refresh() {
+	async function refresh(config?: AxiosRequestConfig) {
 		const current = ++request;
-		const answer = await BioshaService.get(dinozId?.());
+		const answer = await BioshaService.get(dinozId?.(), config);
 		// An older answer never replaces a newer one.
 		if (current === request) state.value = answer;
 	}
@@ -30,7 +31,7 @@ export function useBiosha(onError: (error: unknown) => void, dinozId?: () => num
 		timer = setInterval(() => {
 			if (document.hidden || state.value?.event?.status !== 'active') return;
 			// The next try comes soon: a failure in the background is not worth a warning.
-			refresh().catch(() => undefined);
+			refresh({ silent: true }).catch(() => undefined);
 		}, REFRESH_MS);
 	});
 	onBeforeUnmount(() => {

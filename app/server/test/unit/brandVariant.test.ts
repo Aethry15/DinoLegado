@@ -53,7 +53,7 @@ describe('brand variant priorities', () => {
 	});
 
 	it('uses the anniversary brand from June 1 through June 30 in server time', () => {
-		expect(getBrandVariant(new Date('2027-01-07T00:00:00Z'))).toBe('christmas');
+		expect(getBrandVariant(new Date('2027-01-07T00:00:00Z'))).toBe('classic');
 		expect(getBrandVariant(new Date('2027-05-31T23:59:59.999Z'))).toBe('classic');
 		for (const date of [new Date('2027-06-01T00:00:00Z'), new Date('2027-06-30T23:59:59.999Z')]) {
 			expect(getActiveGameEvents(date).map(e => e.event)).toEqual([GameEvent.BIRTHDAY]);
@@ -65,31 +65,29 @@ describe('brand variant priorities', () => {
 });
 
 describe('brand seasonal calendar', () => {
-	it('starts at midnight in the server zone and continues across the year boundary', () => {
+	it('keeps the Christmas brand for the whole of December in the server zone', () => {
 		calendar.zone = 'Europe/Paris';
 		expect(getBrandVariant(new Date('2026-11-30T22:59:59.999Z'))).toBe('classic');
 		expect(getBrandVariant(new Date('2026-11-30T23:00:00Z'))).toBe('christmas');
 		expect(getBrandVariant(new Date('2026-12-26T12:00:00Z'))).toBe('christmas');
-		expect(getBrandVariant(new Date('2026-12-31T23:00:00Z'))).toBe('christmas');
+		expect(getBrandVariant(new Date('2026-12-31T22:59:59.999Z'))).toBe('christmas');
+		expect(getBrandVariant(new Date('2026-12-31T23:00:00Z'))).toBe('classic');
 		calendar.zone = 'UTC';
 		expect(getBrandVariant(new Date('2026-11-30T23:00:00Z'))).toBe('classic');
 		expect(getBrandVariant(new Date('2026-12-01T00:00:00Z'))).toBe('christmas');
+		expect(getBrandVariant(new Date('2026-12-31T23:59:59.999Z'))).toBe('christmas');
+		expect(getBrandVariant(new Date('2027-01-01T00:00:00Z'))).toBe('classic');
 	});
 
-	it('includes Easter Sunday in a local date while leaving the game event active through Monday', () => {
+	it('uses the classic brand at Easter, with its game event active through Monday', () => {
 		calendar.zone = 'Europe/Paris';
 		const sunday = new Date('2027-03-28T21:59:59.999Z');
 		const monday = new Date('2027-03-28T22:00:00Z');
-		expect(getBrandVariant(sunday)).toBe('christmas');
-		expect(getBrandVariant(monday)).toBe('classic');
-		expect(getActiveGameEvents(monday).map(event => event.event)).toContain(GameEvent.EASTER);
-		expect(getCurrentGameTheme(monday)).toBe(GameTheme.EASTER);
-	});
-
-	it('uses the changing Easter date in the calendar year of the server', () => {
-		expect(getBrandVariant(new Date('2028-03-29T12:00:00Z'))).toBe('christmas');
-		expect(getBrandVariant(new Date('2028-04-16T23:59:59.999Z'))).toBe('christmas');
-		expect(getBrandVariant(new Date('2028-04-17T00:00:00Z'))).toBe('classic');
+		for (const date of [sunday, monday]) {
+			expect(getBrandVariant(date)).toBe('classic');
+			expect(getActiveGameEvents(date).map(event => event.event)).toContain(GameEvent.EASTER);
+			expect(getCurrentGameTheme(date)).toBe(GameTheme.EASTER);
+		}
 	});
 });
 

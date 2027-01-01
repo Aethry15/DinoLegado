@@ -620,7 +620,8 @@
 			"paid": "{name} salió de la mina ({zone}) y cobró: {loot}.",
 			"lost": "{count} ingredientes no cabían en el inventario y se perdieron."
 		},
-		"bioshaReward": "¡Biosha ha caído! Este es el premio para todo el servidor:<br><br>{rewards}"
+		"bioshaReward": "¡Biosha ha caído! Este es el premio para todo el servidor:<br><br>{rewards}",
+		"wandDuelReward": "¡El escudo de los Korgons Vengadores ha caído! Este es el premio para todo el servidor:<br><br>{rewards}"
 	},
 	"homepage": {
 		"connexion": "Conexión",
@@ -839,6 +840,7 @@
 		"missions": "Misiones",
 		"mine": "DinoLegado [ Mina ]",
 		"biosha": "DinoLegado [ Biosha Attack ]",
+		"wandDuel": "DinoLegado [ El duelo de las varitas ]",
 		"itinerant": "DinoLegado [ Mercader ambulante ]"
 	},
 	"adminPage": {
@@ -1098,7 +1100,7 @@
 			"upload": "Subir una imagen",
 			"change": "Cambiar la imagen",
 			"remove": "Quitar la imagen",
-			"info": "PNG, JPG, WEBP o GIF de hasta {size} MB. Se muestra encima de la descripción del clan.",
+			"info": "PNG, JPG, WEBP o GIF animado de hasta {size} MB. Se muestra encima de la descripción del clan.",
 			"saved": "¡Imagen del clan guardada!"
 		}
 	},
@@ -1375,6 +1377,14 @@
 		}
 	},
 	"forum": {
+		"translation": {
+			"translate": "Traducir al español",
+			"original": "Ver original",
+			"loading": "Traduciendo…",
+			"error": "No se pudo traducir. Inténtalo de nuevo.",
+			"automatic": "Traducción automática",
+			"unchanged": "El texto ya está en español o no necesita traducción."
+		},
 		"title": "Foro",
 		"backHome": "Inicio de los foros",
 		"backTopics": "Lista de temas",
@@ -1915,7 +1925,8 @@
 			},
 			"homeImage": {
 				"invalid": "Esta imagen no se puede usar. Elige un archivo PNG, JPG, WEBP o GIF.",
-				"tooLarge": "La imagen es demasiado pesada (máximo 1 MB)."
+				"tooLarge": "La imagen es demasiado pesada (máximo 1 MB).",
+				"animationTooBig": "Esta animación es demasiado grande. Prueba con menos fotogramas o con un tamaño menor."
 			}
 		},
 		"basicError": "Se ha producido un error",
@@ -3686,9 +3697,9 @@
 			"bslt": "Entre el suelo y la cima del Gran Todo Caliente se extienden las Laderas de Basalto. Son grandes extensiones de rocas volcánicas enmarañadas. Un camino serpentea por ellas hasta la cima. Las emboscadas son fáciles y frecuentes, así que tendrás que defenderte bien si tomas este camino.",
 			"forges": "Cerca de la cima del Gran Todo Caliente, las Forjas funcionan gracias al magma fundido extraído directamente del volcán. Fluye despacio por los bordes de las calles principales y abastece a los herreros, que trabajan día y noche fabricando objetos de metal, dicen que los más resistentes de Dinoland.",
 			"rashpk": "Los Ashpouk son una civilización muy antigua que se había instalado en la cima del Gran Todo Caliente. Sin embargo, una erupción volcánica destruyó su ciudad, y solo quedan estas ruinas desiertas. Los humanos de la zona son muy supersticiosos y nunca se acercan, por miedo a la maldición que, según dicen, cayó sobre el lugar.",
-			"fosslv": "La meseta de Fosselave está en lo más alto del Gran Todo Caliente. La vista es magnífica: se ven Dinovilla, las Islas Atlanteínas, el Gran Bosque de Grumhel e incluso, los días despejados, las cumbres de Caushemesh. En el centro de la meseta se alza un Templo Chamán, que hay que reconstruir casi por completo con cada terremoto, muy frecuentes en la cima del volcán.",
+			"fosslv": "La meseta de Fosalava está en lo más alto del Gran Todo Caliente. La vista es magnífica: se ven Dinovilla, las Islas Atlanteínas, el Gran Bosque de Grumhel e incluso, los días despejados, las cumbres de Caushemesh. En el centro de la meseta se alza un Templo Chamán, que hay que reconstruir casi por completo con cada terremoto, muy frecuentes en la cima del volcán.",
 			"vener": "En uno de los lugares más peligrosos del Gran Todo Caliente se encuentra la Guarida del Venerable. Es una caverna oscura donde vive un Dorogon muy viejo que escupe fuego, que además tiene un carácter malísimo y odia que lo molesten. Dicen que le gustan mucho los Korgons pequeños... bien asados y con un poco de sal.",
-			"tunel": "Lejos de Fosselave se alza un árbol muy viejo. Su corteza es tan gruesa que ni siquiera las coladas de lava han podido quemarlo, y seguramente por eso ha sobrevivido a muchas erupciones volcánicas. Hace poco, una colada de lava dejó al descubierto la entrada de un Túnel al pie del árbol. Este Túnel parece adentrarse muy lejos en las profundidades del Gran Todo Caliente. Para explorarlo necesitarías al menos una Linterna que ilumine el camino.",
+			"tunel": "Lejos de Fosalava se alza un árbol muy viejo. Su corteza es tan gruesa que ni siquiera las coladas de lava han podido quemarlo, y seguramente por eso ha sobrevivido a muchas erupciones volcánicas. Hace poco, una colada de lava dejó al descubierto la entrada de un Túnel al pie del árbol. Este Túnel parece adentrarse muy lejos en las profundidades del Gran Todo Caliente. Para explorarlo necesitarías al menos una Linterna que ilumine el camino.",
 			"gorges": "Las Gargantas Profundas son un estrecho pasillo de roca excavado en la ladera del Gran Todo Caliente. Tras una sucesión de valles inundados, las gargantas desembocan en un vasto Bosque. Al sur puedes ver el Río Jumin. Sin duda, ¡por aquí puedes llegar a la parte Norte del Bosque de Grumhel!",
 			"tourbt": "Una torre gigantesca se alza orgullosa sobre el Gran Todo Caliente. Atraviesa las nubes y no te deja ver su cima. El camino hasta arriba será largo, pero la vista merece la pena.",
 			"senter": "El sendero que atraviesa la Puerta de Sylvenoire desemboca directamente en una inmensa estepa de arena ardiente que se extiende hasta donde alcanza la vista... Arcos eléctricos desgarran el cielo con frecuencia entre un rugido amenazador, por culpa del roce de la Magnetita, la roca que abunda en esta región...",
@@ -4358,7 +4369,7 @@
 			"reincarnation": "¡Tu Dino puede empezar una nueva vida! Volverá al nivel 1 con más puntos en sus elementos.",
 			"change_leader": "Tu Dino puede convertirse en el nuevo líder del grupo.",
 			"fb_tournament": "Acceder al Torneo de Fuerzabruta.",
-			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosselave!",
+			"CEF": "¡Querido cliente, bienvenido al Centro de Entrenamiento de Fosalava!",
 			"stop_concen": "Tu Dino puede intentar dejar de concentrarse en cualquier momento.",
 			"enter_portal": "El portal hacia el Mundo oscuro está abierto. Tu Dino ya puede cruzarlo.",
 			"castle_attack": "Asalta el castillo rival con tu grupo. No gasta tu acción del día ni la vida de tus Dinos.",
@@ -4414,7 +4425,7 @@
 			"reincarnation": "Reencarnación",
 			"change_leader": "Convertirse en líder",
 			"fb_tournament": "Tournoi",
-			"CEF": "Centro de Entrenamiento de Fosselave",
+			"CEF": "Centro de Entrenamiento de Fosalava",
 			"stop_concen": "Dejar de concentrarse",
 			"enter_portal": "Entrar en el Portal",
 			"castle_attack": "Atacar el castillo",
@@ -4694,6 +4705,8 @@
 			"timeLimit": "El combate durará como máximo {time} unidades de tiempo.",
 			"timeOut": "El combate terminó porque alcanzó su duración máxima.",
 			"arrive": "¡**{name}** ha llegado!",
+			"revive": "¡**{fighter}** vuelve a levantarse!",
+			"talk": "**{fighter}**: «{text}»",
 			"resist": "**{dinoz}** ha resistido y ha reducido el daño.",
 			"hit": "**{fighter}** ha hecho un asalto {elements} y ha causado **{damage}** de daño a **{target}**.",
 			"hit-critical": "**{fighter}** ha hecho un asalto {elements} **crítico** y ha causado **{damage}** de daño a **{target}**.",
@@ -4712,6 +4725,8 @@
 			"skillActivate-hit-targets": "**{dinoz}** ha usado **{skill}** sobre **{targets}** y les ha causado respectivamente **{damages}**  {elements}.",
 			"skillActivate-heal-targets": "**{dinoz}** ha usado **{skill}** sobre **{targets}** y los ha curado respectivamente **{heals}**  {elements}.",
 			"skillExpire": "**{skill}** de **{dinoz}** ha expirado.",
+			"activateEnvironment": "**{skill}** se extiende por todo el campo de batalla.",
+			"expireEnvironment": "**{skill}** desaparece del campo de batalla.",
 			"looseHp": "**{fighter}** ha perdido **{hp} PV**.",
 			"heal": "**{fighter}** se ha curado **{hp} PV**.",
 			"addStatus": "**{fighter}** ha obtenido el estado **{status}**.",
@@ -4719,11 +4734,21 @@
 			"itemUse": "**{fighter}** ha usado **{item}**.",
 			"hypnotize": "**{fighter}** ha sido hipnotizado y se ha cambiado de bando.",
 			"endHypnotize": "**{fighter}** ya no está hipnotizado y ha vuelto a su bando original.",
+			"setCostume": "**{fighter}** se ha transformado en **{costume}**.",
+			"cursed": "¡**{fighter}** ha sido maldecido!",
 			"gainEnergy": "**{fighter}** recupera energía y ahora tiene **{energy}** de energía.",
+			"reduceEnergy": "La energía de **{fighter}** se debilita.",
+			"loseSphere": "**{fighter}** pierde sus competencias esféricas {element} por el resto del combate.",
+			"stealGold": "**{fighter}** ha robado **{gold}** monedas de oro a **{target}**.",
 			"newTurn": "Es el turno de **{fighter}**.",
 			"statusTurn": "Comprobación de estados antes del turno de **{fighter}**",
 			"tired": "**{fighter}** está cansado y pierde su turno.",
-			"loseCostume": "¡El disfraz de **{fighter}** se ha roto!"
+			"loseCostume": "¡El disfraz de **{fighter}** se ha roto!",
+			"enchant": "El rayo verde ha convertido a **{fighter}** en Pistache.",
+			"spell": "**{fighter}** ha lanzado un hechizo {elements} y ha causado **{damage}** de daño a **{target}**.",
+			"spell-critical": "**{fighter}** ha lanzado un hechizo {elements} **crítico** y ha causado **{damage}** de daño a **{target}**.",
+			"ray": "**{fighter}** ha lanzado un rayo verde y ha causado **{damage}** de daño a **{target}**.",
+			"ray-critical": "**{fighter}** ha lanzado un rayo verde **crítico** y ha causado **{damage}** de daño a **{target}**."
 		},
 		"event": {
 			"christmas_ticket": "Parece que este monstruo llevaba un ticket de Navidad encima. ¡Qué suerte!"
@@ -4790,7 +4815,7 @@
 		}
 	},
 	"trainingCenter": {
-		"title": "Centro de Entrenamiento de Fosselave",
+		"title": "Centro de Entrenamiento de Fosalava",
 		"subtitle": "Querido cliente, bienvenido al C.E.F. Nuestro Centro está autorizado por el I.I.A.D. (Instituto de Investigación y Aprendizaje de Dinos) y te permite desarrollar la fuerza muscular y el rendimiento de tu Dino con la ayuda de nuestro programa de combate a medida. ",
 		"description": "El funcionamiento es sencillo: pagas para combatir contra uno o varios monstruos. Este combate te dará experiencia, pero no oro. Puedes elegir entre tres dificultades.",
 		"warning": "¡No olvides curar a tu Dino antes de elegir un programa! El C.E.F. no gasta la acción diaria, pero cada sesión se paga.",
@@ -4814,7 +4839,7 @@
 			"invalidProgram": "Este programa de entrenamiento no existe.",
 			"dinozMustBeNamed": "Tu Dino debe tener un nombre antes de entrenar.",
 			"unavailable": "Este Dino no puede entrenar por ahora.",
-			"wrongPlace": "Tu Dino debe estar en Fosselave para acceder al Centro de Entrenamiento.",
+			"wrongPlace": "Tu Dino debe estar en Fosalava para acceder al Centro de Entrenamiento.",
 			"levelTooHigh": "El Centro de Entrenamiento es solo para Dinos de nivel inferior a 30.",
 			"needMemberCard": "Tu Dino debe tener una Tarjeta de Socio para acceder al Centro de Entrenamiento.",
 			"notEnoughGold": "No tienes suficiente oro para elegir este programa."
@@ -6085,7 +6110,7 @@
 		"shamanMou": {
 			"name": "Chamán Lacio",
 			"dialog": {
-				"begin": "Buenas, joven av'turero, bienv'nido a Fosselave... la capital del Gran T'caliente... No dudes en admirar nuestras súper esculturas de basalto. También están los baños de magma, allí... Te van a relajar, ya verás, mola muuucho... Si tienes hambre, puedes probar nuestra especialidad: las salchichas de Goblin... Te dejan como nuevo, yujuuu, no te lo imaginas...",
+				"begin": "Buenas, joven av'turero, bienv'nido a Fosalava... la capital del Gran T'caliente... No dudes en admirar nuestras súper esculturas de basalto. También están los baños de magma, allí... Te van a relajar, ya verás, mola muuucho... Si tienes hambre, puedes probar nuestra especialidad: las salchichas de Goblin... Te dejan como nuevo, yujuuu, no te lo imaginas...",
 				"charm": "Ah, sí, es verdad... dicen que tengo que ayudarte... Toma, un Hechizo de Fuego... ayudará a tu dino en sus próximos combates.",
 				"boost": "Quieto, que te voy a encantar con la magia de los Chamanes... ¡Oyééé, oyééé! ZZZZzzzzzz... ... Ya está, puedes irte, ahora eres un tipo duro.",
 				"nothing": "Eh, no intentes engañarme, tu dino ya tiene un hechizo... Vuelve a verme más tarde.",
@@ -6182,7 +6207,7 @@
 					"fight": "¡¡¡GROOOOAAARRH!!! ¡Has GANADO por esta VEZ! ¡PERO nos VOLVEREMOS a ver!",
 					"moi2": "¿HMMMM? Sí, bueno, me acuerdo de tu Dino. ¿Qué más quieres?",
 					"question": "Bueno, come-Korgons, ¿quieres que te ASE algo? ¿O alguna otra cosa? No pidas demasiado, ¡o te CORTARÉ en trocitos crujientes que serán perfectos para mi DESAYUNO!",
-					"force": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosselave, ¡te ayudará a ASAR a tus enemigos!",
+					"force": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosalava, ¡te ayudará a ASAR a tus enemigos!",
 					"fight2": "HMM... Tengo un poco de HAMBRE... ¿¿¿qué te parece si lo dejamos para más tarde???"
 				},
 				"choice": {
@@ -6208,7 +6233,7 @@
 					"begin": "GRRrrrr....Gruf...Buarkkk.....Sigo esperando tu ayuda. Cuento contigo.",
 					"ok": "Te vas, decidido a salvar al venerable.",
 					"ko": "Muy bien, ¡prepárate!",
-					"force2": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosselave, ¡te ayudará a ASAR a tus enemigos!",
+					"force2": "¿¿¿HMMM??? ¿Más FUERTE, dices? BUENO... pues sigue mi consejo: ve a ver al CHAMÁN de Fosalava, ¡te ayudará a ASAR a tus enemigos!",
 					"comb": "Bien hecho, estás listo para ir a desafiar a los Dorogons de Nimbao.",
 					"ko2": "Ya estás listo para ir a desafiar a los Dorogons de Nimbao. ¡Mucho ánimo!"
 				},
@@ -6510,6 +6535,35 @@
 				"again": "Repetir",
 				"understand": "Lo he entendido",
 				"end": "¡Genial!"
+			},
+			"wand": {
+				"dialog": {
+					"begin": "El Maestro Elemental casi nunca sale de Fosalava, pero hoy está aquí, sentado encima de un baúl enorme y de peor humor que de costumbre...",
+					"talk": "¡Ah, otro maestro! Por una vez llega en buen momento... Esos malditos Korgons me han vuelto a robar mi Varita de Madera-Maldita. ¡Y esta vez han descubierto cómo funciona! Con su magia han hecho cinco varitas, una por elemento. Si no los paramos a tiempo, no quedará nada de Dinoland.",
+					"calm": "¡Ah, otro maestro! Pues llega tarde: el escudo ya ha caído, los Korgons han salido corriendo y mi Varita ha vuelto a casa. Pero me queda medio baúl lleno, y mientras no se apaguen, alguien tendrá que usarlas...",
+					"plan": "¡Crear el Vacío! Hace muchísimo tiempo los Korgons tenían maestros, como los demás Dinos. Los olvidaron, volvieron a ser salvajes y ya nadie los entrena. Ahora quieren que ningún Dino tenga maestro, ni elementos, ni nada de nada. Y los muy ton...tos no ven que el Vacío se lo tragará todo: los bosques, el mar, el aire... ¡y a ellos también!",
+					"origin": "¡De mi taller, de dónde van a salir! Hice una, y juré no hacer ninguna más: ya se ve lo que pasa cuando cae en malas manos. Pero a una varita así solo se le gana con otra, y nadie más que yo sabe hacerlas... o eso creía. Estas se apagarán solas cuando acabe el duelo, y así nadie hará tonterías con ellas.",
+					"take": "¡Aquí nadie escoge! Es la varita la que elige a su maestro, y no al revés. Que cierre los ojos y meta la mano en el baúl...",
+					"again": "¿Otra? ¡Ni hablar! La varita lo eligió a él, y esas cosas no se discuten. ¡Y que deje de hacerme perder el tiempo!",
+					"doubt": "¡Que esos Korgons no saben ni contar hasta cinco, y han hecho cinco varitas! Eso no se aprende solo: alguien les enseñó. Y si no fui yo, ¿quién fue? Porque los Korgons no tienen maestro... ¿verdad?",
+					"fire": "¡Fuego! Es de los elementos más sencillos, así que hasta él sabrá usarla... La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"water": "¡Agua! Menos mal que se la lleva: ¡es fría y moja! La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"lightning": "¡Rayo! El más fácil de captar. Pero que no la agarre con las manos mojadas... La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"wood": "¡Madera! Todo el mundo la subestima, y luego pasa lo que pasa... La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos...",
+					"air": "¡Aire! Que la agarre bien: pesa tan poco que ya se me ha escapado dos veces. La llevarán todos sus Dinos hasta que acabe el duelo. ¡Y que se fije en el color de las máscaras, que no es de adorno! Ah, y mucho ojo con los rayos verdes: que no venga luego a quejarse de la cara que se les queda a sus Dinos..."
+				},
+				"choice": {
+					"plan": "¿Qué quieren hacer con ellas?",
+					"origin": "¿De dónde salen todas esas varitas?",
+					"take": "Quiero una varita",
+					"again": "¿Me das otra varita?",
+					"doubt": "¿Qué te preocupa?",
+					"fire": "(La punta se enciende de color rojo.)",
+					"water": "(La punta se enciende de color azul.)",
+					"lightning": "(La punta se enciende de color amarillo.)",
+					"wood": "(La punta se enciende de color verde.)",
+					"air": "(La punta se enciende de color lila.)"
+				}
 			}
 		},
 		"maitrZenit": {
@@ -7749,7 +7803,7 @@
 			},
 			"broc_absent": {
 				"dialog": {
-					"begin": "Hum... Parece que Broc no está en su taller. Debe ester probando alguno de sus locos inventos en algún lugar de Dinoland (¡en el mejor de los casos!). Habrá que volver más tarde."
+					"begin": "Hum... Parece que Broc no está en su taller. Debe estar probando alguno de sus locos inventos en algún lugar de Dinoland (¡en el mejor de los casos!). Habrá que volver más tarde."
 				},
 				"choice": {}
 			},
@@ -7769,7 +7823,10 @@
 					"depart_3": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo, ¡ya estás en el aire! ............. Broc, estás seguro de que el tanque está lleno, ¿verdad?.... ¡¡AAAAAHAHHHHHHHHHHH!!",
 					"depart_4": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! .............",
 					"depart_5": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! .............",
-					"noroute": "Mejor no, la vida vale mucho, lanzarse a volar por los aires no es muy recomendable para mi integridad física..."
+					"noroute": "Mejor no, la vida vale mucho, lanzarse a volar por los aires no es muy recomendable para mi integridad física...",
+					"repaired": "¡Mi taller vuelve a funcionar! He reconstruido el Flying Broky 5. Ahora puedo llevarte directamente a la Isla Celeste. También tengo misiones para ti.",
+					"voyage3": "¿Te llevo a Nimbao? Con el Flying Broky 5 reparado, esta vez llegaremos sin contratiempos.",
+					"safe": "El Flying Broky 5 despega y aterriza suavemente en la isla."
 				},
 				"choice": {
 					"missions": "Consultar la lista de misiones",
@@ -7785,7 +7842,9 @@
 					"depart_2": "¡Nimbao, allá vamos!",
 					"depart_3": "¡Nimbao, allá vamos!",
 					"depart_4": "¡Nimbao, allá vamos!",
-					"depart_5": "¡Nimbao, allá vamos!"
+					"depart_5": "¡Nimbao, allá vamos!",
+					"voyage3": "¿Me llevas a Nimbao en el Flying Broky 5?",
+					"safe": "¡Vamos a Nimbao!"
 				}
 			},
 			"broc_arrival": {
@@ -8839,6 +8898,17 @@
 					"begin": "Mandrágora ha rechazado el puesto de Archidorogón, le encontrarás en su casa, le oí hablar de una recompensa.\n\nMe quedo junto a Pistache, ahora que el consejo de dorogones le ha nombrado Archidorogón, necesitará de nuestra ayuda para cumplir su misión. Confío en él. ¡Todo ira bien!"
 				},
 				"choice": {}
+			},
+			"broc_visit": {
+				"dialog": {
+					"begin": "¡Hola! Estoy probando uno de mis inventos. Si quieres volar, ven a verme al taller.",
+					"beach": "Broc se tumba a descansar en la playa.",
+					"basalt": "Broc recoge las piezas de su invento y se pone a repararlo.",
+					"port": "Broc parece muy a gusto en el puerto. Mejor dejarlo tranquilo."
+				},
+				"choice": {
+					"bye": "¡Hasta luego!"
+				}
 			}
 		},
 		"caush": {
@@ -11426,7 +11496,7 @@
 					"name": "Transportista de Dinovilla",
 					"text": "¡¡Socorro!! Tenía que entregar un paquete importante en lo alto de este volcán, ¡pero me cayó encima un grupo de Goblins rabiosos! Me robaron el paquete y desde entonces no sé qué hacer... ¡Buaaa! Me van a despedir si no encuentro una solución...",
 					"text2": "¡Mil gracias, me has salvado la vida! ¡Eh, creo que ese de allí es mi paquete!",
-					"text3": "Vi a varios de ellos irse hacia el norte... ¡Encuéntralos y búscame en Fosselave cuando hayas encontrado la mercancía!",
+					"text3": "Vi a varios de ellos irse hacia el norte... ¡Encuéntralos y búscame en Fosalava cuando hayas encontrado la mercancía!",
 					"text4": "¡Ah, has encontrado la valiosa mercancía! ¡Genial! No sé cómo agradecértelo... ¡Le hablaré bien de ti al Chamán!"
 				},
 				"kill": "Goblins",
@@ -11645,7 +11715,7 @@
 			},
 			"rally4": {
 				"name": "El Rally de las Ballenas",
-				"begin": "¡Participa en el Rally de las Ballenas! ¡Ve a Fosselave y vuelve aquí lo más rápido posible!",
+				"begin": "¡Participa en el Rally de las Ballenas! ¡Ve a Fosalava y vuelve aquí lo más rápido posible!",
 				"step": {
 					"name": "Etapa del Rally",
 					"description": "Has superado la etapa del Rally: ¡ahora debes volver cuanto antes a casa de Don Bao Bob!"
@@ -11659,7 +11729,7 @@
 					"name": "Etapa de la Vuelta",
 					"description": "Felicidades por superar la primera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fuerzabruta. ¡Mucho ánimo!",
 					"description2": "Felicidades por superar la segunda etapa de la Vuelta a Dinoland. La siguiente etapa está en las Colinas Escarpadas. ¡Ánimo con las subidas!",
-					"description3": "Felicidades por superar la tercera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fosselave. ¡Suerte con la escalada del Gran Todo Caliente!",
+					"description3": "Felicidades por superar la tercera etapa de la Vuelta a Dinoland. La siguiente etapa está en Fosalava. ¡Suerte con la escalada del Gran Todo Caliente!",
 					"description4": "Felicidades por superar la cuarta etapa de la Vuelta a Dinoland. La siguiente etapa está en el Campamento Korgon del Bosque de Grumhel. ¡Que no te frenen esos bichos asquerosos!",
 					"description5": "Felicidades por superar la quinta etapa de la Vuelta a Dinoland. ¡La siguiente etapa está en el Lindero del Bosque! Cuidado no te pierdas por el Camino Oscuro...",
 					"description6": "¡Felicidades por superar la sexta etapa de la Vuelta a Dinoland! La última etapa consiste en llegar hasta Don Bao Bob para ganar esta Vuelta."
@@ -12392,7 +12462,7 @@
 				"elmaTalk3": "Justamente he oído que un grupo misterioso que se hace llamar los Korgons Vengadores ha logrado colarse en el Gran Todo Caliente por el Túnel bajo la Rama. Debería ir a ver qué pasa allí y mantenerme informado, porque no tengo ningunas ganas de ir yo...",
 				"find": {
 					"name": "Informarse",
-					"text": "Se ha visto a un grupo de cinco Korgons Vengadores salir del Túnel. Se dirigieron hacia Fosselave."
+					"text": "Se ha visto a un grupo de cinco Korgons Vengadores salir del Túnel. Se dirigieron hacia Fosalava."
 				},
 				"elmaTalk4": "¿¿Qué dice?? ¡Pues claro que sé que pasaron por aquí! Esos malditos Korgons me han robado mi Varita de Madera-Maldita. No sé qué piensan hacer con ella, ¡pero tengo que recuperarla cuanto antes, cueste lo que cueste! Que se ocupe de ellos: ¡huyeron hacia el Sur!",
 				"fight1": {
@@ -14013,7 +14083,8 @@
 		"moveRefused": "El servidor ha rechazado el movimiento.",
 		"scenarioProcessed": "Evento procesado por el servidor.",
 		"controls": "Controles originales de la mazmorra",
-		"irmaRestore": "Usar una Poción de la Bruja Lola para recuperar las acciones del grupo",
+		"irmaRestore": "Cada Dino usa primero sus acciones disponibles. Si se le agotan, usa una poción de la Bruja Lola.",
+		"irmaFree": "El grupo ha recuperado sus acciones sin gastar pociones.",
 		"irmaRestoreShort": "Recuperar las acciones del grupo",
 		"irmaPotion": "Poción de la Bruja Lola",
 		"north": "Norte",
@@ -14254,8 +14325,29 @@
 			"beta": "Nuestra beta por culpa de la pandemia",
 			"reset": "Sé que tienes dinos al 50 pero igual lo reiniciaremos!",
 			"stolen": "todos ustedes han estado jugando en un proyecto robado",
-			"reward": "Si vuelven a Ethernal los recompensaré con una gran recompensa de mil de oro y 10 lolas!"
+			"reward": "Si vuelven a Ethernal los recompensaré con una gran recompensa de mil de oro y 10 lolas!",
+			"level60": "¿Nivel 60? Ya lo programaré para 2050.",
+			"dualSkills": "¿Competencias dobles? No son necesarias, con una basta.",
+			"level70": "¿Nivel 70? ¡Pero si todavía estoy programando el 51!",
+			"summons": "¿Invocaciones? ¡Eso rompe el equilibrio del juego!",
+			"lastYear": "¿Otra actualización? ¡Pero si ya hicimos una el año pasado!",
+			"shadowWorld": "¿El Mundo Sombra? Todavía estoy programando Dinovilla.",
+			"specialReset": "¿Reencarnación especial? ¡Mejor reiniciamos todas las cuentas!",
+			"brokenLimit": "¿Límite Roto? ¡Lo único que está roto es mi código!",
+			"buttonColor": "¡La próxima actualización será gigantesca! Cambiaremos el color de un botón.",
+			"winks": "¿Nuevas razas? ¡Todavía estoy terminando el Winks!",
+			"feature": "¡No es un bug, es una mecánica exclusiva de nuestra versión!",
+			"islands": "¿Nimbao? ¡En mi versión no hay islas flotantes!",
+			"moreBetas": "¡Nuestra beta está a punto de terminar! Solo faltan otras tres betas.",
+			"fiveYears": "¿Contenido nuevo? ¡Tengan paciencia, apenas llevamos cinco años!",
+			"balanceReset": "¡Sigan subiendo de nivel, maestros! Pronto reiniciaremos todas las cuentas para garantizar el equilibrio del juego.",
+			"saveProgress": "¿Guardar su progreso? ¡Pero si todavía estamos en beta!",
+			"enjoy": "¡Disfruten de sus Dinos mientras puedan! El próximo reinicio está cada vez más cerca.",
+			"announcement": "¿Una fecha para la próxima actualización? ¡Próximamente anunciaremos la fecha del anuncio!",
+			"community": "¡Hemos escuchado a la comunidad y hemos decidido ignorarla!",
+			"copyright": "¿Que el juego está abandonado? ¡Ayer mismo actualicé el copyright!"
 		},
+		"rageOpening": "¡NO PUEDEN DERROTARME! ¡TODAVÍA NO HE PROGRAMADO MI MUERTE!",
 		"actionSpent": "Este ataque gasta la acción de tu Dino. | Este ataque gasta una acción de cada uno de tus {dinoz} Dinos.",
 		"potionsSpent": "Este ataque gasta 1 Poción de la Bruja Lola. Tienes {stock}. | Este ataque gasta {potions} Pociones de la Bruja Lola. Tienes {stock}.",
 		"potionsMissing": "Tu Dino no tiene acciones: necesitas 1 Poción de la Bruja Lola y tienes {stock}. | Tus Dinos no tienen acciones: necesitas {potions} Pociones de la Bruja Lola y tienes {stock}.",
@@ -14269,6 +14361,53 @@
 			"over": "El plazo de Biosha ha terminado",
 			"link": "Ver a Biosha"
 		}
+	},
+	"wandDuel": {
+		"title": "El duelo de las varitas",
+		"getWand": "Tu varita te espera en la Universidad",
+		"teaser": {
+			"coming": "Ya vienen…",
+			"here": "¡Ya están aquí!",
+			"days": "día | días",
+			"picture": "Cinco pares de ojos brillan de noche entre las hojas"
+		},
+		"timeLeft": "El duelo termina en",
+		"won": "El escudo de los Korgons ha caído. Las varitas siguen funcionando hasta que acabe el duelo.",
+		"wonOver": "El escudo de los Korgons cayó. ¡Buen trabajo!",
+		"lost": "Se acabó el tiempo y el escudo de los Korgons resistió.",
+		"wand": {
+			"fire": "Varita de fuego",
+			"water": "Varita de agua",
+			"lightning": "Varita de rayo",
+			"wood": "Varita de madera",
+			"air": "Varita de aire"
+		},
+		"part": {
+			"fire": "Escudo de fuego",
+			"water": "Escudo de agua",
+			"lightning": "Escudo de rayo",
+			"wood": "Escudo de madera",
+			"air": "Escudo de aire"
+		},
+		"mine": "Vas en el puesto {position} con {damage} de desgaste.",
+		"ranking": "Los que más desgastan el escudo",
+		"damage": "Desgaste",
+		"fights": "Combates",
+		"duelists": "Jugadores que se han cruzado con ellos: {count}",
+		"empty": "Nadie se ha cruzado todavía con los Korgons Vengadores.",
+		"notStarted": "No hay ningún duelo en este momento.",
+		"rules": "Los Korgons Vengadores buscan a quien lleva una varita, pero dejan en paz al grupo si uno de sus Dinos tiene una misión de matar ciertos monstruos.",
+		"prizes": "Premio para todos si el escudo cae",
+		"spheres": "Esferas elementales al azar",
+		"beaten": {
+			"fire": "Cayó {count} Korgon de máscara roja. | Cayeron {count} Korgons de máscara roja.",
+			"water": "Cayó {count} Korgon de máscara azul. | Cayeron {count} Korgons de máscara azul.",
+			"lightning": "Cayó {count} Korgon de máscara amarilla. | Cayeron {count} Korgons de máscara amarilla.",
+			"wood": "Cayó {count} Korgon de máscara verde. | Cayeron {count} Korgons de máscara verde.",
+			"air": "Cayó {count} Korgon de máscara lila. | Cayeron {count} Korgons de máscara lila."
+		},
+		"none": "No cayó ningún Korgon y el escudo sigue igual.",
+		"double": "Son del elemento de tu varita: el escudo se desgasta el doble."
 	},
 	"adminNews": {
 		"previewPollTitle": "Encuesta",

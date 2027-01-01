@@ -1,9 +1,11 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+
 import type { NewsType } from '@dinorpg/core/models/news/news.js';
 
 import { bioshaNewsFilter } from '../../Biosha/Service/bioshaNews.service.js';
 import { prisma } from '../../prisma.js';
+import { wandDuelNewsFilter } from '../../WandDuel/Service/wandDuelNews.service.js';
 import type { EditorialLanguage } from '../Schema/officialNews.schema.js';
 import { clanChampionshipNewsFilter } from './clanChampionshipNews.service.js';
 import type { OfficialEventSources } from './officialEventNews.catalog.js';
@@ -46,7 +48,7 @@ export function listOfficialNews(
 	userId?: string
 ) {
 	return prisma.$transaction(
-		async (tx) => {
+		async tx => {
 			const articles = await tx.$queryRaw<Published[]>`
 			SELECT n.id, n.slug, n.type, n."createdAt", COALESCE(o.category, 'event') AS category, t.title, t.content, n."publishedAt",
 				CASE WHEN o."newsId" IS NOT NULL OR ${clanChampionshipNewsFilter} THEN (${officialNewsThumbnail}) END AS thumbnail,
@@ -58,7 +60,7 @@ export function listOfficialNews(
 			${uploadedNewsImageJoin}
 			JOIN news_translations t ON t."newsId" = n.id AND t.lang = ${lang}::"Language"
 			WHERE n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
-			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter})
+			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
 			-- Place the December announcement immediately above update #4 only when both are visible.
 			-- This runs before pagination and leaves publication timestamps unchanged.
 			ORDER BY CASE WHEN n.slug = 'campeonato-de-clanes-2026-12' THEN
@@ -68,7 +70,7 @@ export function listOfficialNews(
 			LIMIT 10 OFFSET ${(page - 1) * 10}`;
 			if (!articles.length) return [];
 			const polls = await tx.poll.findMany({
-				where: { newsId: { in: articles.map((article) => article.id) } },
+				where: { newsId: { in: articles.map(article => article.id) } },
 				select: {
 					id: true,
 					newsId: true,
@@ -87,15 +89,15 @@ export function listOfficialNews(
 			});
 			const byArticle = new Map(
 				polls
-					.filter((poll) => poll.options.length >= 2 && poll.options.every((option) => option.translations.length))
-					.map((poll) => [
+					.filter(poll => poll.options.length >= 2 && poll.options.every(option => option.translations.length))
+					.map(poll => [
 						poll.newsId,
 						{
 							id: poll.id,
 							endAt: poll.endAt,
 							isActive: poll.isActive && poll.endAt > new Date(),
 							myVoteOptionId: poll.votes[0]?.pollOptionId ?? null,
-							options: poll.options.map((option) => ({
+							options: poll.options.map(option => ({
 								id: option.id,
 								label: option.translations[0].label,
 								votes: option._count.votes
@@ -114,14 +116,17 @@ export function listOfficialNews(
 }
 
 export async function getPublicNewsImage(id: number, sources: OfficialEventSources) {
-	const [article] = await prisma.$queryRaw<{ image: Uint8Array | null; slug: string; type: string }[]>`
-		SELECT n.slug, n.type, uploaded.image FROM public.news n LEFT JOIN public."OfficialNews" o ON o."newsId" = n.id
+	const [article] = await prisma.$queryRaw<
+		{ image: Uint8Array | null; version: string | null; slug: string; type: string }[]
+	>`
+		SELECT n.slug, n.type, uploaded.image, encode(uploaded.digest, 'hex') AS version FROM public.news n LEFT JOIN public."OfficialNews" o ON o."newsId" = n.id
 		${uploadedNewsImageJoin}
 		WHERE n.id = ${id} AND n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
 		AND (uploaded.digest IS NOT NULL OR n.type = 'event_christmas')
-		AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter})
+		AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
 	`;
-	if (!article || article.image) return article?.image;
+	if (!article) return undefined;
+	if (article.image) return { image: article.image, version: article.version };
 	const fallback = christmasImage(article.type, article.slug);
 	if (!fallback) return undefined;
 	const image = await readFile(
@@ -129,15 +134,15 @@ export async function getPublicNewsImage(id: number, sources: OfficialEventSourc
 	);
 	if (createHash('sha256').update(image).digest('hex') !== fallback.digest)
 		throw new Error('Invalid Christmas thumbnail');
-	return image;
+	return { image, version: fallback.digest };
 }
 
 export function setOfficialNewsLike(newsId: number, userId: string, liked: boolean, sources: OfficialEventSources) {
-	return prisma.$transaction(async (tx) => {
+	return prisma.$transaction(async tx => {
 		const [article] = await tx.$queryRaw<{ id: number }[]>`
 			SELECT n.id FROM news n LEFT JOIN "OfficialNews" o ON n.id = o."newsId"
 			WHERE n.id = ${newsId} AND n."isPublished" AND n."publishedAt" <= clock_timestamp() AT TIME ZONE 'UTC'
-			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter})
+			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
 			FOR SHARE OF n`;
 		if (!article) return null;
 
@@ -158,7 +163,7 @@ export function voteOfficialNews(
 	lang: EditorialLanguage,
 	sources: OfficialEventSources = []
 ) {
-	return prisma.$transaction(async (tx) => {
+	return prisma.$transaction(async tx => {
 		const [article] = await tx.$queryRaw<{ id: number }[]>`
 			SELECT n.id FROM polls p JOIN news n ON n.id = p."newsId" LEFT JOIN "OfficialNews" o ON o."newsId" = n.id
 			WHERE p.id = ${pollId} AND n."isPublished" AND n."publishedAt" <= clock_timestamp() AT TIME ZONE 'UTC'
@@ -183,9 +188,9 @@ export function voteOfficialNews(
 }
 
 export async function getPublicNewsCover(id: number) {
-	const [row] = await prisma.$queryRaw<{ image: Uint8Array }[]>`
- SELECT c.image FROM public.news n JOIN public.game_news_cover c ON c."newsId" = n.id
+	const [row] = await prisma.$queryRaw<{ image: Uint8Array; revision: number }[]>`
+ SELECT c.image, c.revision FROM public.news n JOIN public.game_news_cover c ON c."newsId" = n.id
  WHERE n.id = ${id} AND n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
  AND ${clanChampionshipNewsFilter}`;
-	return row?.image;
+	return row;
 }

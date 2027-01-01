@@ -18,24 +18,23 @@ import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { BadFightStatus, GoodFightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import type { FightStep, StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
 import { itemNameList } from '@dinorpg/core/models/items/itemNameList.js';
-import { skillList } from '@dinorpg/core/models/skills/skillList.js';
+import { type Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
+import { KORGON_RAY } from '@dinorpg/core/models/wandDuel/wandDuel.js';
 
 import { sessionStore } from '../store/sessionStore';
 import { formatText } from '../utils/formatText';
-import { getSkillEnergy, isRoamingColossus, resolveMonsterName } from './transpileFight';
+import { getSkillEnergy, isRoamingColossus, resolveFightText, resolveMonsterName } from './transpileFight';
+import { wandSpell } from './wandShots';
 
 export type TFunction = (key: string, data?: Record<string, string | number>) => string;
 
 const IGNORE_STEPS = ['moveTo', 'moveBack', 'resist', 'notify', 'anim', 'flip', 'attach'];
 const DISPLAYED_STATUSES = [...GoodFightStatus, ...BadFightStatus];
 
-const getFighterName = (fighter: StepFighter | number, t: TFunction) => {
-	const store = sessionStore().getFightResult;
+const getFighterName = (fighter: StepFighter | number, t: TFunction, fighters: readonly FighterRecap[] = []) => {
 	let name = '';
 	let attacker: boolean;
 	if (typeof fighter === 'number') {
-		if (!store) return name;
-		const fighters = store.fighters as FighterRecap[];
 		const tempo = fighters.find(f => f.id === fighter);
 		if (!tempo) return name;
 		if (tempo.type === FighterType.DINOZ || tempo.type === FighterType.CLONE) {
@@ -64,7 +63,21 @@ const getFighterName = (fighter: StepFighter | number, t: TFunction) => {
 
 const getStatusName = (status: string, t: TFunction) => t(`fight.status.${status}`);
 
-const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
+/** Empty for the inner skills of some monsters, which have no name: the history leaves them out, like the fight. */
+const getSkillName = (skill: Skill, t: TFunction) => {
+	const key = `skill.name.${skillList[skill].name}`;
+	const name = t(key);
+	return name === key ? '' : name;
+};
+
+/** Duel of the wands: what whoever has one casts instead of his assault. */
+const getCast = ({ id }: StepFighter, fighters: readonly FighterRecap[]) => {
+	const fighter = fighters.find(f => f.id === id);
+	if (!fighter?.wand) return null;
+	return { text: wandSpell(fighter, fighter.wand) === KORGON_RAY ? 'ray' : 'spell', elements: `:${fighter.wand}:` };
+};
+
+const getTranslatedString = (fightStep: FightStep, t: TFunction, fighters: readonly FighterRecap[]) => {
 	if (IGNORE_STEPS.includes(fightStep.action)) {
 		return [''];
 	}
@@ -92,7 +105,7 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 		case 'prepare':
 			const actions: string[] = [];
 			fightStep.dinozList.forEach(d => {
-				const fighterName = getFighterName(d.fid, t);
+				const fighterName = getFighterName(d.fid, t, fighters);
 				actions.push(
 					t(`fight.step.arrive`, {
 						name: fighterName
@@ -111,7 +124,7 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 				});
 			});
 			fightStep.monsterList.forEach(m => {
-				const fighterName = getFighterName(m.fid, t);
+				const fighterName = getFighterName(m.fid, t, fighters);
 				actions.push(
 					t(`fight.step.arrive`, {
 						name: fighterName
@@ -145,6 +158,17 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 					})
 				];
 			} else {
+				const cast = fightStep.skill ? null : getCast(fightStep.fighter, fighters);
+				if (cast) {
+					return [
+						t(`fight.step.${cast.text}${fightStep.critical ? '-critical' : ''}`, {
+							fighter: getFighterName(fightStep.fighter, t),
+							damage: fightStep.damage,
+							target: getFighterName(fightStep.target, t),
+							elements: cast.elements
+						})
+					];
+				}
 				if (fightStep.critical) {
 					return [
 						t('fight.step.hit-critical', {
@@ -169,14 +193,14 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 		case 'moveTo':
 			return [
 				t(`fight.step.${fightStep.action}`, {
-					fighter: getFighterName(fightStep.fid, t),
-					target: getFighterName(fightStep.tid, t)
+					fighter: getFighterName(fightStep.fid, t, fighters),
+					target: getFighterName(fightStep.tid, t, fighters)
 				})
 			];
 		case 'moveBack':
 			return [
 				t(`fight.step.${fightStep.action}`, {
-					fighter: getFighterName(fightStep.fid, t)
+					fighter: getFighterName(fightStep.fid, t, fighters)
 				})
 			];
 		case 'attemptHit': {
@@ -208,22 +232,23 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 			];
 		case 'skillAnnounce':
 			// Las habilidades de jefe sin nombre en el original tampoco se anuncian en el historial.
-			if (!t(`skill.name.${skillList[fightStep.skill].name}`)) return [];
+			if (!getSkillName(fightStep.skill, t)) return [];
 			return [
 				t(`fight.step.skillAnnounce`, {
-					dinoz: getFighterName(fightStep.fid, t),
-					skill: t(`skill.name.${skillList[fightStep.skill].name}`),
+					dinoz: getFighterName(fightStep.fid, t, fighters),
+					skill: getSkillName(fightStep.skill, t),
 					energy: getSkillEnergy(fightStep.skill)
 				})
 			];
 		case 'skillActivate':
+			if (!getSkillName(fightStep.skill, t)) return [];
 			if (fightStep.targets.length) {
 				if (skillList[fightStep.skill].visualEffect == SkillVisualEffect.HEAL) {
 					return [
 						t(`fight.step.skillActivate-heal-targets`, {
-							dinoz: getFighterName(fightStep.fid, t),
+							dinoz: getFighterName(fightStep.fid, t, fighters),
 							skill: t(`skill.name.${skillList[fightStep.skill].name}`),
-							targets: fightStep.targets.map(target => getFighterName(target.tid, t)).join(', '),
+							targets: fightStep.targets.map(target => getFighterName(target.tid, t, fighters)).join(', '),
 							heals: fightStep.targets.map(target => target.damages ?? 0).join(', '),
 							elements: skillList[fightStep.skill].element.map(element => `:${ElementNames[element]}:`).join(', ')
 						})
@@ -231,9 +256,9 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 				} else {
 					return [
 						t(`fight.step.skillActivate-hit-targets`, {
-							dinoz: getFighterName(fightStep.fid, t),
+							dinoz: getFighterName(fightStep.fid, t, fighters),
 							skill: t(`skill.name.${skillList[fightStep.skill].name}`),
-							targets: fightStep.targets.map(target => getFighterName(target.tid, t)).join(', '),
+							targets: fightStep.targets.map(target => getFighterName(target.tid, t, fighters)).join(', '),
 							damages: fightStep.targets.map(target => target.damages ?? 0).join(', '),
 							elements: skillList[fightStep.skill].element.map(element => `:${ElementNames[element]}:`).join(', ')
 						})
@@ -242,7 +267,7 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 			}
 			return [
 				t(`fight.step.${fightStep.action}`, {
-					dinoz: getFighterName(fightStep.fid, t),
+					dinoz: getFighterName(fightStep.fid, t, fighters),
 					skill: t(`skill.name.${skillList[fightStep.skill].name}`)
 				})
 			];
@@ -256,7 +281,7 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 		case 'looseHp':
 			return [
 				t(`fight.step.${fightStep.action}`, {
-					fighter: getFighterName(fightStep.fid, t),
+					fighter: getFighterName(fightStep.fid, t, fighters),
 					hp: fightStep.hp
 				})
 			];
@@ -325,19 +350,99 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 					fighter: getFighterName(fightStep.fighter, t)
 				})
 			];
+		case 'enchant':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					fighter: getFighterName(fightStep.fighter, t)
+				})
+			];
 		case 'loseCostume':
 			return [
 				t(`fight.step.${fightStep.action}`, {
-					fighter: getFighterName(fightStep.fid, t)
+					fighter: getFighterName(fightStep.fid, t, fighters)
 				})
 			];
+		case 'arrive': {
+			const name = getFighterName(fightStep.fid, t, fighters);
+			return name ? [t('fight.step.arrive', { name })] : [];
+		}
+		case 'endHypnosis':
+			return [
+				t('fight.step.endHypnotize', {
+					fighter: getFighterName(fightStep.fighter, t)
+				})
+			];
+		case 'revive':
+		case 'reduceEnergy':
+		case 'cursed':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					fighter: getFighterName(fightStep.fighter, t)
+				})
+			];
+		case 'setCostume':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					fighter: getFighterName(fightStep.fighter, t),
+					costume: resolveMonsterName(fightStep.costume, t)
+				})
+			];
+		case 'loseSphere':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					fighter: getFighterName(fightStep.fighter, t),
+					element: `:${ElementNames[fightStep.element]}:`
+				})
+			];
+		case 'stealGold':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					fighter: getFighterName(fightStep.fighter, t),
+					target: getFighterName(fightStep.target, t),
+					gold: fightStep.gold
+				})
+			];
+		case 'activateEnvironment':
+		case 'expireEnvironment':
+			return [
+				t(`fight.step.${fightStep.action}`, {
+					skill: getSkillName(fightStep.environment, t)
+				})
+			];
+		case 'fightText': {
+			const text = resolveFightText(fightStep.text, t);
+			if (fightStep.text.type !== 'talk') return [text];
+			return [
+				t('fight.step.talk', {
+					fighter: getFighterName(fightStep.text.speakerFid, t, fighters),
+					text
+				})
+			];
+		}
+		// Only drawn in the fight.
+		case 'notify':
+		case 'anim':
+		case 'flip':
+		case 'attach':
+		case 'aura':
+		// The server does not send these.
+		case 'removeCostume':
+		case 'disabledItems':
+			return [];
 		default:
-			return [JSON.stringify(fightStep)];
+			// A new kind of step needs its line here to compile. One that this version does not know is left out.
+			fightStep satisfies never;
+			return [];
 	}
 };
 
-const translateFightStep = (fightStep: FightStep, t: TFunction) => {
-	return getTranslatedString(fightStep, t).map(s => formatText(s));
+/** The steps that only carry the id of a fighter take its name from the fighters of that same fight. */
+const translateFightStep = (
+	fightStep: FightStep,
+	t: TFunction,
+	fighters: readonly FighterRecap[] = sessionStore().getFightResult?.fighters ?? []
+) => {
+	return getTranslatedString(fightStep, t, fighters).map(s => formatText(s));
 };
 
 export default translateFightStep;

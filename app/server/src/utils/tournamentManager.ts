@@ -295,7 +295,8 @@ export class TournamentManager {
 
 		const lastFight = await prismaClient.fightArchive.findFirst({
 			where: { tournamentId: tournament.id },
-			orderBy: { tournamentStep: 'desc' }
+			orderBy: { tournamentStep: 'desc' },
+			select: { tournamentStep: true }
 		});
 
 		const nextScheduledMatch = TournamentManager.calculateNextScheduledMatch(

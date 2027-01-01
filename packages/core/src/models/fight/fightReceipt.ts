@@ -119,7 +119,8 @@ const steps = {
 	attach: shape({ fid: isId, fx: isString }),
 	loseCostume: shape({ fid: isId, currentHp: isNumber }),
 	fightText: shape({ text: fightText }),
-	aura: shape({ fid: isId, type: isId, color: isString })
+	aura: shape({ fid: isId, type: isId, color: isString }),
+	enchant: byFighter
 } satisfies Record<FightStep['action'], Check>;
 
 const fightStep: Check = value =>

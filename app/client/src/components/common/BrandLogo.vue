@@ -1,6 +1,13 @@
 <template>
 	<span class="brand-logo" role="img" aria-label="DinoLegado" :data-variant="variant" data-testid="brand-wordmark">
-		<img class="wordmark" :src="brandLogos[variant]" alt="" width="2170" height="725" draggable="false" />
+		<img
+			class="wordmark"
+			:src="large ? homeLogo : brandLogos[variant]"
+			alt=""
+			width="2170"
+			height="725"
+			draggable="false"
+		/>
 		<img class="brand-gem" :src="gem" alt="" width="237" height="275" draggable="false" />
 	</span>
 </template>
@@ -9,9 +16,9 @@
 import type { PublicBrandVariant } from '@dinorpg/core/models/game/publicGameConfig.js';
 
 import gem from '../../assets/brand/gem.webp';
-import { brandLogos } from '../../config/brandAssets';
+import { brandLogos, homeLogo } from '../../config/brandAssets';
 
-withDefaults(defineProps<{ variant?: PublicBrandVariant }>(), { variant: 'classic' });
+withDefaults(defineProps<{ variant?: PublicBrandVariant; large?: boolean }>(), { variant: 'classic' });
 </script>
 
 <style scoped>

@@ -1,6 +1,25 @@
 import { FastifyReply, FastifyRequest } from 'fastify';
 
+import { hasMessagingAccess } from '../../Messaging/Controller/messaging.access.js';
+import { countUnreadThreads } from '../../Messaging/Controller/read.controller.js';
 import { prisma } from '../../prisma.js';
+
+/** The numbers on the badges. Every open tab asks for them each minute, so they are counted, not loaded. */
+export async function getCounters(req: FastifyRequest, reply: FastifyReply) {
+	const userId = req.user.id;
+	const [counters] = await prisma.$queryRaw<[{ notifications: number; unreadThreads: number }]>`
+		SELECT
+			(SELECT count(*)::int FROM notification WHERE "userId" = ${userId}::uuid) AS notifications,
+			(${countUnreadThreads(userId)}) AS "unreadThreads"
+	`;
+
+	// With nothing new, the usual case, it makes no difference whether the player may read it.
+	if (counters.unreadThreads && !(await hasMessagingAccess(userId))) {
+		counters.unreadThreads = 0;
+	}
+
+	return reply.send(counters);
+}
 
 export async function getUserNotifications(req: FastifyRequest, reply: FastifyReply) {
 	try {

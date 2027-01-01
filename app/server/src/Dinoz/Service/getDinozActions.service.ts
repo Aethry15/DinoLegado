@@ -22,20 +22,10 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { actualPlace, getFollowableDinoz } from '@dinorpg/core/utils/dinozUtils.js';
 
 import { Dinoz, DinozConcentrationState, DinozSkills, DinozState, DinozStatus } from '../../../../prisma/index.js';
-import { isBioshaActive } from '../../Biosha/Service/bioshaEvent.service.js';
-import { isInChampionshipBattle } from '../../Clan/Service/clanBattle.service.js';
-import { clanWarDinozActions } from '../../Clan/Service/clanWar.service.js';
 import gameConfig from '../../config/game.config.js';
-import { listAvailableDialogs } from '../../Dialog/Service/dialog.service.js';
-import {
-	assertMtDungeonEntry,
-	getMtDungeonArchive,
-	MtDungeonEntryError,
-	resolveMtDungeonAtLeaderPlace
-} from '../../Dungeon/Service/mtDungeonRuntime.service.js'; // STEP_20P_ORIGINAL_MT_ACTIONS
+import { MtDungeonEntryError } from '../../Dungeon/Service/mtDungeonRuntime.service.js'; // STEP_20P_ORIGINAL_MT_ACTIONS
 import { getSpecificSecret } from '../../jobs/controller/getSpecificSecret.js';
 import { type DinozMissionState, resolveCurrentMission } from '../../Mission/Service/missionCurrent.service.js';
-import { npcMissionChestsAt } from '../../Mission/Service/npcMissionRewards.service.js';
 import { prisma } from '../../prisma.js';
 import { canAccessDemonShop } from '../../Shop/Service/demonShop.service.js';
 import { availableSneak } from '../../Sneak/Service/sneak.service.js';
@@ -47,6 +37,7 @@ import { type CompiledGatherData, getCompiledGather } from '../../utils/gather/g
 import { UserForConditionCheck } from '../../utils/user/userConditionCheck.js';
 import { isCaushUnionScope } from '../Controller/caushUnion.controller.js';
 import { getActiveDinozCount, getUserMaxDinoz } from '../Controller/getActiveDinoz.js';
+import { type DinozActionReads, singleDinozReads } from './dinozActionReads.service.js';
 
 type GatherEntry = CompiledGatherData;
 
@@ -73,6 +64,8 @@ export type AvailableActionsPreloadedContext = {
 	activeDinozCount?: number;
 	followableDinozCandidates?: FollowableDinozCandidate[];
 	itinerantPlaceId?: number;
+	/** Reads shared with the other Dinoz of the account; without them, each one is made for this Dinoz. */
+	reads?: DinozActionReads;
 };
 
 export async function getItinerantPlaceId(): Promise<number> {
@@ -228,43 +221,26 @@ export async function getAvailableActions(
 	// MT status="soin" : immobilisé durant l'heure de traitement.
 	// Le GET fiche/menu termine automatiquement le soin dès que l'échéance est passée.
 	if (dinoz.state === DinozState.clinic) return [];
+	const reads = preloadedContext.reads ?? singleDinozReads(user.id);
 	// MT: all members of a run see only the map action; no ordinary actions.
-	const activeRun = await prisma.mtDungeonRun.findFirst({
-		where: { userId: user.id, leaderDinozId: dinoz.leaderId ?? dinoz.id },
-		select: { leaderDinozId: true }
-	});
-	if (activeRun) return [{ ...actionList[Action.DUNGEON], prop: activeRun.leaderDinozId }];
+	const leaderId = dinoz.leaderId ?? dinoz.id;
+	if (await reads.isInDungeon(leaderId)) return [{ ...actionList[Action.DUNGEON], prop: leaderId }];
 
-	const concentration = await prisma.dinozConcentration.findUnique({
-		where: {
-			dinozId: dinoz.id
-		},
-		select: {
-			session: {
-				select: {
-					state: true,
-					scopeKey: true
-				}
-			}
-		}
-	});
+	const concentration = await reads.concentration(dinoz.id);
 	if (concentration) {
 		// Formación frente a la puerta de Caushemesh (escenario caush, paso 16).
-		if (isCaushUnionScope(concentration.session.scopeKey)) {
-			return concentration.session.state === DinozConcentrationState.OPEN
+		if (isCaushUnionScope(concentration.scopeKey)) {
+			return concentration.state === DinozConcentrationState.OPEN
 				? [actionList[Action.ENTER_DOOR]]
 				: [actionList[Action.STOP_UNION]];
 		}
-		if (concentration.session.state === DinozConcentrationState.OPEN) {
+		if (concentration.state === DinozConcentrationState.OPEN) {
 			return [actionList[Action.ENTER_PORTAL]];
 		}
 		return [actionList[Action.STOP_CONCEN]];
 	}
 
-	const isDefendingControl = await prisma.devourerControl.findFirst({
-		where: { dinozs: { some: { id: dinoz.id } } },
-		include: { dinozs: true }
-	});
+	const isDefendingControl = await reads.defendedControl(dinoz.id);
 	if (isDefendingControl) {
 		const actions: ActionFiche[] = [actionList[Action.DEFENDING_DEVOURER]];
 		if (!dinoz.leaderId && isDefendingControl.userId === user.id) {
@@ -467,14 +443,14 @@ export async function getAvailableActions(
 		availableActions.push(actionList[Action.FB_TOURNAMENT]);
 	}
 	// Bioshas Atack: Biosha waits in Fuerzabruta while he has life and time left.
-	if (dinoz.placeId === PlaceEnum.FORCEBRUT && !dinoz.leaderId && (await isBioshaActive())) {
+	if (dinoz.placeId === PlaceEnum.FORCEBRUT && !dinoz.leaderId && (await reads.isBioshaActive())) {
 		availableActions.push(actionList[Action.BIOSHA]);
 	}
 	// Chest of an NPC mission list the account completed and was not rewarded for yet.
 	if (dinoz.life > 0 && canAccessDemonShop(dinoz, user.rewards)) {
 		availableActions.push(actionList[Action.DEMON_SHOP]);
 	}
-	for (const chest of await npcMissionChestsAt(prisma, user.id, dinoz.placeId)) {
+	for (const chest of await reads.npcMissionChests(dinoz.placeId)) {
 		availableActions.push({ ...actionList[Action.NPC_MISSION_CHEST], prop: chest.group, label: chest.npcNameKey });
 	}
 	// Dig action
@@ -515,7 +491,7 @@ export async function getAvailableActions(
 		);
 	}
 	// Level up action
-	if (canLevelUp(dinoz, gameConfig) && !(await isInChampionshipBattle(dinoz.id))) {
+	if (canLevelUp(dinoz, gameConfig) && !(await reads.isInChampionshipBattle(dinoz.id))) {
 		availableActions.push(actionList[Action.LEVEL_UP]);
 	}
 	// Market action
@@ -527,10 +503,7 @@ export async function getAvailableActions(
 		availableActions.push(actionList[Action.CONGEL]);
 	}
 	// Dialogs
-	const availableDialogs = await listAvailableDialogs({
-		userId: user.id,
-		dinozId: dinoz.id
-	});
+	const availableDialogs = await reads.dialogs(dinoz.id);
 	for (const dialog of availableDialogs) {
 		pushUniqueAction(availableActions, getDialogActionFiche(dialog));
 	}
@@ -577,16 +550,10 @@ export async function getAvailableActions(
 	if (devourerPlaces.includes(dinoz.placeId)) {
 		// Only solo dinoz or group leader can initiate control actions
 		if (!dinoz.leaderId && dinoz.fight) {
-			const control = await prisma.devourerControl.findUnique({ where: { placeId: dinoz.placeId } });
+			const control = await reads.devourerControl(dinoz.placeId);
 			if (control) {
-				if (control.userId !== user.id) {
-					const fullUser = await prisma.user.findUnique({
-						where: { id: user.id },
-						select: { devourerAttacksLeft: true }
-					});
-					if (fullUser && fullUser.devourerAttacksLeft > 0) {
-						pushUniqueAction(availableActions, actionList[Action.TOWER_ATTACK]);
-					}
+				if (control.userId !== user.id && (await reads.devourerAttacksLeft()) > 0) {
+					pushUniqueAction(availableActions, actionList[Action.TOWER_ATTACK]);
 				}
 			} else {
 				pushUniqueAction(availableActions, actionList[Action.TOWER_DEFEND]);
@@ -596,7 +563,7 @@ export async function getAvailableActions(
 
 	// Clan war: the castles standing here
 	if (gameConfig.world.clanWarEnabled) {
-		const castles = await clanWarDinozActions(user.id, dinoz);
+		const castles = await reads.castles(dinoz);
 		if (castles.guarding) pushUniqueAction(availableActions, actionList[Action.STOP_DEFEND_CASTLE]);
 		if (castles.canGuard) pushUniqueAction(availableActions, actionList[Action.CASTLE_DEFEND]);
 		for (const { clanId, name } of castles.targets) {
@@ -631,9 +598,7 @@ export async function getAvailableActions(
 	// The authoritative start endpoint resolves again under the gameplay lock.
 	if (dinoz.leaderId === null && dinoz.life > 0 && dinoz.state === null) {
 		try {
-			const identity = { userId: user.id, leaderDinozId: dinoz.id };
-			const dungeonId = await resolveMtDungeonAtLeaderPlace(getMtDungeonArchive(), identity);
-			await assertMtDungeonEntry(getMtDungeonArchive(), identity, `${dungeonId}_0`);
+			await reads.assertDungeonEntry(dinoz);
 			pushUniqueAction(availableActions, actionList[Action.DUNGEON_ENTER]);
 		} catch (error) {
 			if (!(error instanceof MtDungeonEntryError)) throw error;
