@@ -7531,7 +7531,10 @@
 					"depart_3": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! ............. ??? Broc, vous aviez bien pensé à faire le plein hein ?.... AAAAAHAHHHHHHHHHHH !!!!!!!!!",
 					"depart_4": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! .............",
 					"depart_5": "Vous êtes fin prêt pour le départ, Broc vous fait monter dans la nacelle, en avant pour le grand saut ! Vous fermez les yeux........ Le Flying Broky 5 est en vol, c'est parti !!!!! .............",
-					"noroute": "Il ne vaut peut-être mieux pas, la vie est précieuse, se jeter en l'air est tout de même déconseillé pour la santé..."
+					"noroute": "Il ne vaut peut-être mieux pas, la vie est précieuse, se jeter en l'air est tout de même déconseillé pour la santé...",
+					"repaired": "Mon atelier est réparé ! J’ai reconstruit le Flying Broky 5. Je peux t’emmener directement sur l’île céleste. J’ai aussi des missions pour toi.",
+					"voyage3": "En route pour Nimbao ? Avec le Flying Broky 5 réparé, le voyage sera sans encombre.",
+					"safe": "Le Flying Broky 5 décolle et se pose en douceur sur l’île."
 				},
 				"choice": {
 					"missions": "Consulter la liste des Missions",
@@ -7547,7 +7550,9 @@
 					"depart_2": "Nimbao nous voilà !",
 					"depart_3": "Nimbao nous voilà !",
 					"depart_4": "Nimbao nous voilà !",
-					"depart_5": "Nimbao nous voilà !"
+					"depart_5": "Nimbao nous voilà !",
+					"voyage3": "Tu m’emmènes à Nimbao avec le Flying Broky 5 ?",
+					"safe": "Cap sur Nimbao !"
 				}
 			},
 			"broc_arrival": {
@@ -8601,6 +8606,17 @@
 					"begin": "Mandragore a refusé le poste d'Archidorogon, tu le trouveras chez lui, il me semble qu'il parlait d'une récompense.\n\nJe reste au côté de Maître Pistache, maintenant que le conseil des dorogons a fait de lui l'Archidorogon, il aura besoin de toute notre sagesse pour mener à bien sa mission. J'ai confiance en lui, tout ira bien !"
 				},
 				"choice": {}
+			},
+			"broc_visit": {
+				"dialog": {
+					"begin": "Salut ! Je teste une invention. Si tu veux voler, passe me voir à l’atelier.",
+					"beach": "Broc s’allonge sur la plage pour se reposer.",
+					"basalt": "Broc ramasse les pièces de son invention et se met à la réparer.",
+					"port": "Broc a l’air de se plaire au port. Laissons-le tranquille."
+				},
+				"choice": {
+					"bye": "À bientôt !"
+				}
 			}
 		},
 		"caush": {

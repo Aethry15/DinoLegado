@@ -7531,7 +7531,10 @@
 					"depart_3": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! ............. Toll Patsch? Du hast sie auch WIRKLICH aufgeladen? ... AAAAAHAHHHHHHHHHHH!!!!!!!!!",
 					"depart_4": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
 					"depart_5": "Du bist bereit für die große Reise. Toll Patsch hilft dir, in die Gondel zu steigen. Du rechnest mit einem schnellen Tod! Du schließt deine Augen... Brieftaube 5 hat Startfreigabe. Es kann losgehen!!! .............",
-					"noroute": "Wahrscheinlich ist es besser so, wenn du es bleiben lässt. Das Leben ist ein wertvolles Gut. Und der Traum vom Fliegen hat schon vielen den Kopf gekostet..."
+					"noroute": "Wahrscheinlich ist es besser so, wenn du es bleiben lässt. Das Leben ist ein wertvolles Gut. Und der Traum vom Fliegen hat schon vielen den Kopf gekostet...",
+					"repaired": "Meine Werkstatt ist wieder in Betrieb! Ich habe die Brieftaube 5 neu gebaut und kann dich direkt zur Himmelsinsel bringen. Ich habe auch Aufträge für dich.",
+					"voyage3": "Auf nach Nimbao? Die Brieftaube 5 ist repariert. Diesmal kommen wir sicher an.",
+					"safe": "Die Brieftaube 5 hebt ab und landet sanft auf der Insel."
 				},
 				"choice": {
 					"missions": "Auf der Missionsliste nachsehen.",
@@ -7547,7 +7550,9 @@
 					"depart_2": "Auf nach Nimbao!",
 					"depart_3": "Auf nach Nimbao!",
 					"depart_4": "Auf nach Nimbao!",
-					"depart_5": "Auf nach Nimbao!"
+					"depart_5": "Auf nach Nimbao!",
+					"voyage3": "Fliegst du mich mit der Brieftaube 5 nach Nimbao?",
+					"safe": "Auf nach Nimbao!"
 				}
 			},
 			"broc_arrival": {
@@ -8601,6 +8606,17 @@
 					"begin": "Mandragore hat den Posten des Erzdorogon abgelehnt. Du findest ihn bei sich zu Hause, er erwähnte eine Belohnung.\n\nIch werde bei Meister Pistazie bleiben. Nun, da ihn der Rat der Dorogon zum Erzdorogon ernannt hat, wird er all unsere Weisheit brauchen, um seine Aufgaben erfolgreich zu bewältigen. Ich glaube an ihn, alles wird gut werden!"
 				},
 				"choice": {}
+			},
+			"broc_visit": {
+				"dialog": {
+					"begin": "Hallo! Ich teste gerade eine Erfindung. Wenn du fliegen willst, komm in meiner Werkstatt vorbei.",
+					"beach": "Toll Patsch legt sich am Strand hin und ruht sich aus.",
+					"basalt": "Toll Patsch sammelt die Teile seiner Erfindung ein und beginnt mit der Reparatur.",
+					"port": "Toll Patsch gefällt es am Hafen. Lassen wir ihn lieber in Ruhe."
+				},
+				"choice": {
+					"bye": "Bis bald!"
+				}
 			}
 		},
 		"caush": {

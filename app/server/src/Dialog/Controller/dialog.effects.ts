@@ -588,8 +588,13 @@ const BROC_CRASHES = [
 
 async function applyBrocFlight(tx: DialogTransaction, context: DialogContext) {
 	const progress = getScenarioProgress(context, 'nimbao');
-	if (progress !== 20 && progress < 22) {
+	const stage = getScenarioProgress(context, 'nimba2');
+	if ((stage >= 38 && stage <= 50) || (progress !== 20 && progress < 22)) {
 		throw new ExpectedError('dialogNotAvailable');
+	}
+	if (stage >= 51) {
+		await moveDialogDinoz(tx, context, [PlaceEnum.TETE_DE_L_ILE], true);
+		return;
 	}
 	const roll = Math.floor(Math.random() * 6);
 	const crash = BROC_CRASHES[roll];

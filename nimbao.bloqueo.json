@@ -28,7 +28,7 @@
 		"app/server/test/unit/nimbaoMorgFight.test.ts": "eadaf86f5bc9419461f98a73cb9f7dd86435f31607bbc1822739d349e0b7aae1",
 		"app/server/test/unit/sneakFightAtomicity.test.ts": "42f199a620b9035f7acb7dad48ab32192468e150233c13a4d7c7868593e6a95b",
 		"packages/core/src/models/dialogs/data/nimba2.dialog.ts": "5bbea0f401970bcf4128ba4af43ea12ce1d6110f6d3bfdc269e9698695597300",
-		"packages/core/src/models/dialogs/data/nimbao.dialog.ts": "29bfb0eab8552fc1b956c064a396ab86d85b66f799ad91c3e794fb2ec1d62a04",
+		"packages/core/src/models/dialogs/data/nimbao.dialog.ts": "64551e79693e50da14a405cfc0a351cef4523d5231f48ed21190c386495b9a54",
 		"packages/core/src/models/dialogs/data/venerable.dialog.ts": "cc8395b3fdf33d6f5750230e53be26324d705c8a4310e552a3edc143a16e7e76",
 		"packages/core/src/models/scenarios/data/nimbaoScenario.ts": "d96e8cf7aa5e3320196cab38e5a43cfa4cacc7195d11ddb144196782d4ba69a2",
 		"packages/core/src/models/sneak/levels/level1.ts": "3f89a214feb897d9d27b302190b99ab6524f2d011d0e319de4db3e2d74256611",
@@ -51,22 +51,22 @@
 		"scripts/bloqueo-busquedas.mjs": "e0b68eeba4273d273ab0d799495db8ecc63aa5d4e5156883aac2980e0437d7c1"
 	},
 	"textos": {
-		"ES:npc.nimbao": "09fe5670635d2075d1cdcfce17316a8ea3286947a1eff573df145b2ac721f44f",
+		"ES:npc.nimbao": "5288844ca2dd2d66387a8475115cff8a75e570d7f3eff114d61793c7b7a08fd6",
 		"ES:npc.venerable": "2d8745ba5da6efe39b797de97c1e99c74ecf62b2a4fc3a0ea73a33905196e476",
 		"ES:sneak": "73757b48e95c5c25a6e83c3c4b292570e33ac9ff61ab6b6db298ae8a6ad186fa",
 		"ES:scenarios.nimbao": "7a7ed56e67c174bec075feae1602739ea3c19267fa0da141adeb7ebdfb93aa2b",
 		"ES:scenarios.nimba2": "09729bb2c4448a321db1cc7e712fde17ea6056829da8dceeb3c3594cf8d4d16c",
-		"FR:npc.nimbao": "4b82238a53d6e902e2fd4b83912a87f1966372f62fd568516f34b93882b1cec7",
+		"FR:npc.nimbao": "31092682862c8e38170c3239240b4085cdd9eb3baf18c778eec7d3fcc257ef57",
 		"FR:npc.venerable": "f8c1a1d564f7ddf82df95897e0d75eeb52fc1c5e0bfe4984163635d9debc4647",
 		"FR:sneak": "eb51a44aabef30105cb7e5974e1ace72d57a8c16da1330041c370cdfe2c902fb",
 		"FR:scenarios.nimbao": "029dc55967c641e4cd5c5785c4aafcd07655d0b394c76ffc18314d495605f527",
 		"FR:scenarios.nimba2": "5d27502da314de97e3b6b933c3c1bf687219937b9e5203f7d77a080cebce1570",
-		"EN:npc.nimbao": "877e578016a8a3e65a516c30efe91621a61920ca470b50e35b5f0bbbfb7159fb",
+		"EN:npc.nimbao": "24d95f35a552c633cfc9469cb4336136fa2fa48a355ecd6451b22ff9abb2f0cf",
 		"EN:npc.venerable": "fd2683992aabc66cf287cbc5e42cb18dd87e26782bb18fdfc17ac611e6086535",
 		"EN:sneak": "b46358912b7cfe1369107d9f4c63929ef361dd7de02d2acbae9c96e7390ff81f",
 		"EN:scenarios.nimbao": "184095204760d52acc88b4cf5e2530e904641ac25a3e5e923389cb4d0c20b764",
 		"EN:scenarios.nimba2": "7363468e6c031b43c11719fa5c19e25b956f6649f07cd2cc7c29bd5c8a0d8a32",
-		"DE:npc.nimbao": "d881c460ae47a9fe9ecad4efb7c0f4e007afe8480724a5eb6116fd06c80190f3",
+		"DE:npc.nimbao": "662d1db379562ec6299bc8d7e7b8e2d971bd6f57272381868cdca35b0c139f51",
 		"DE:npc.venerable": "17c6854f87d367ecd5047aa2fb9a53ae369e1ed9aaa573218532167b7a3a5821",
 		"DE:sneak": "8081c808edeebf554c1fa67fa7169d6550c263ed4ea1284c3523fff9186f2c54",
 		"DE:scenarios.nimbao": "d3d8ba9c9621016a7e1a0016760cef6b7e4a381bc17efdd46b055fd0a78eca13",
@@ -96,6 +96,26 @@
 				"modificado: DE:scenarios.nimba2",
 				"modificado: EN:scenarios.nimba2",
 				"modificado: ES:npc.venerable"
+			]
+		},
+		{
+			"fecha": "2027-01-01T18:05:44.205Z",
+			"autor": "Aethry15",
+			"motivo": "Correccionees",
+			"cambios": [
+				"modificado: packages/core/src/models/dialogs/data/nimbao.dialog.ts"
+			]
+		},
+		{
+			"fecha": "2027-01-01T18:28:40.485Z",
+			"autor": "Aethry15",
+			"motivo": "Correccion broc",
+			"cambios": [
+				"modificado: DE:npc.nimbao",
+				"modificado: EN:npc.nimbao",
+				"modificado: ES:npc.nimbao",
+				"modificado: FR:npc.nimbao",
+				"modificado: packages/core/src/models/dialogs/data/nimbao.dialog.ts"
 			]
 		}
 	]

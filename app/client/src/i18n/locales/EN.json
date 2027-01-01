@@ -7531,7 +7531,10 @@
 					"depart_3": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! ............. ??? Klutz, you DID remember to fill her up, right?.... AAAAAHAHHHHHHHHHHH!!!!!!!!!",
 					"depart_4": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
 					"depart_5": "You are finally ready for the off, Klutz gets you settled into the gondola, in the front, no doubt to ensure a quick death! You close your eyes........ Thee Flying Klutzo 5 has lift-off, the game is afoot!!!!! .............",
-					"noroute": "It's probably best not to, life is indeed a precious commodity, and trying to fly is considered by most to be hazardous for your health..."
+					"noroute": "It's probably best not to, life is indeed a precious commodity, and trying to fly is considered by most to be hazardous for your health...",
+					"repaired": "My workshop is back in business! I’ve rebuilt the Flying Klutzo 5. I can take you straight to the Celestial Island. I’ve got missions for you, too.",
+					"voyage3": "Off to Nimbao? Now that the Flying Klutzo 5 is fixed, we’re in for a smooth flight.",
+					"safe": "The Flying Klutzo 5 takes off and lands gently on the island."
 				},
 				"choice": {
 					"missions": "Consult the list of missions",
@@ -7547,7 +7550,9 @@
 					"depart_2": "Nimbao here we come!",
 					"depart_3": "Nimbao here we come!",
 					"depart_4": "Nimbao here we come!",
-					"depart_5": "Nimbao here we come!"
+					"depart_5": "Nimbao here we come!",
+					"voyage3": "Can you fly me to Nimbao in the Flying Klutzo 5?",
+					"safe": "Let’s go to Nimbao!"
 				}
 			},
 			"broc_arrival": {
@@ -8601,6 +8606,17 @@
 					"begin": "Mandragore turned down the Archdorogon position. he's at home if you're looking for him. He said something about a reward...\n\nI'm going to stay here with Master Pistachio, now that the Counsel of Dorogons have made him Archdorogon, he'll need all of our wisdom to accomplish his missions. I have faith in him, everything will be good!"
 				},
 				"choice": {}
+			},
+			"broc_visit": {
+				"dialog": {
+					"begin": "Hi! I’m testing an invention. Come by my workshop if you want a flight.",
+					"beach": "Klutz lies down on the beach for a rest.",
+					"basalt": "Klutz gathers the parts of his invention and starts fixing it.",
+					"port": "Klutz seems happy at the port. Best leave him in peace."
+				},
+				"choice": {
+					"bye": "See you later!"
+				}
 			}
 		},
 		"caush": {

@@ -7511,7 +7511,7 @@
 			},
 			"broc_absent": {
 				"dialog": {
-					"begin": "Hum... Parece que Broc no está en su taller. Debe ester probando alguno de sus locos inventos en algún lugar de Dinoland (¡en el mejor de los casos!). Habrá que volver más tarde."
+					"begin": "Hum... Parece que Broc no está en su taller. Debe estar probando alguno de sus locos inventos en algún lugar de Dinoland (¡en el mejor de los casos!). Habrá que volver más tarde."
 				},
 				"choice": {}
 			},
@@ -7531,7 +7531,10 @@
 					"depart_3": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo, ¡ya estás en el aire! ............. Broc, estás seguro de que el tanque está lleno, ¿verdad?.... ¡¡AAAAAHAHHHHHHHHHHH!!",
 					"depart_4": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! .............",
 					"depart_5": "Al fin estás listo para partir, Broc te hace subir a la nave, ¡es hora de dar el gran salto! ¡Sujétate bien! El Flying Broky 5 coge vuelo... ¡ya estás en el aire! .............",
-					"noroute": "Mejor no, la vida vale mucho, lanzarse a volar por los aires no es muy recomendable para mi integridad física..."
+					"noroute": "Mejor no, la vida vale mucho, lanzarse a volar por los aires no es muy recomendable para mi integridad física...",
+					"repaired": "¡Mi taller vuelve a funcionar! He reconstruido el Flying Broky 5. Ahora puedo llevarte directamente a la Isla Celeste. También tengo misiones para ti.",
+					"voyage3": "¿Te llevo a Nimbao? Con el Flying Broky 5 reparado, esta vez llegaremos sin contratiempos.",
+					"safe": "El Flying Broky 5 despega y aterriza suavemente en la isla."
 				},
 				"choice": {
 					"missions": "Consultar la lista de misiones",
@@ -7547,7 +7550,9 @@
 					"depart_2": "¡Nimbao, allá vamos!",
 					"depart_3": "¡Nimbao, allá vamos!",
 					"depart_4": "¡Nimbao, allá vamos!",
-					"depart_5": "¡Nimbao, allá vamos!"
+					"depart_5": "¡Nimbao, allá vamos!",
+					"voyage3": "¿Me llevas a Nimbao en el Flying Broky 5?",
+					"safe": "¡Vamos a Nimbao!"
 				}
 			},
 			"broc_arrival": {
@@ -8601,6 +8606,17 @@
 					"begin": "Mandrágora ha rechazado el puesto de Archidorogón, le encontrarás en su casa, le oí hablar de una recompensa.\n\nMe quedo junto a Pistache, ahora que el consejo de dorogones le ha nombrado Archidorogón, necesitará de nuestra ayuda para cumplir su misión. Confío en él. ¡Todo ira bien!"
 				},
 				"choice": {}
+			},
+			"broc_visit": {
+				"dialog": {
+					"begin": "¡Hola! Estoy probando uno de mis inventos. Si quieres volar, ven a verme al taller.",
+					"beach": "Broc se tumba a descansar en la playa.",
+					"basalt": "Broc recoge las piezas de su invento y se pone a repararlo.",
+					"port": "Broc parece muy a gusto en el puerto. Mejor dejarlo tranquilo."
+				},
+				"choice": {
+					"bye": "¡Hasta luego!"
+				}
 			}
 		},
 		"caush": {
