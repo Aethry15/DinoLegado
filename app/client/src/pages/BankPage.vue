@@ -65,6 +65,7 @@
 
 <script lang="ts" scoped>
 import type { PredictionBoard } from '@dinorpg/core/models/bank/championshipPrediction.js';
+import type { AxiosRequestConfig } from 'axios';
 import { BankService } from '../services/bank.service';
 import { defineComponent } from 'vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
@@ -116,14 +117,14 @@ export default defineComponent({
 			if (this.eventKey === 'cdc' && !this.showCdc && this.active.dojo) this.eventKey = 'dojo';
 			if (this.eventKey === 'dojo' && !this.active.dojo) this.eventKey = 'cdc';
 		},
-		async checkEvents() {
+		async checkEvents(config?: AxiosRequestConfig) {
 			if (this.checking || document.hidden) return;
 			this.checking = true;
 			try {
 				await Promise.allSettled(
 					events.map(async key => {
 						const revision = this.revision[key];
-						const board = await (key === 'cdc' ? BankService.predictions() : BankService.dojoBets());
+						const board = await (key === 'cdc' ? BankService.predictions(config) : BankService.dojoBets(config));
 						// A claim or a manual refresh may have completed during the check.
 						if (this.revision[key] === revision) this.updateBoard(key, board);
 					})
@@ -131,16 +132,20 @@ export default defineComponent({
 			} finally {
 				this.checking = false;
 			}
+		},
+		/** Nobody asked for this one: the player goes on without the loading screen. */
+		recheckEvents() {
+			void this.checkEvents({ silent: true });
 		}
 	},
 	mounted() {
 		void this.checkEvents();
-		this.timer = window.setInterval(this.checkEvents, 60000);
-		document.addEventListener('visibilitychange', this.checkEvents);
+		this.timer = window.setInterval(this.recheckEvents, 60000);
+		document.addEventListener('visibilitychange', this.recheckEvents);
 	},
 	beforeUnmount() {
 		window.clearInterval(this.timer);
-		document.removeEventListener('visibilitychange', this.checkEvents);
+		document.removeEventListener('visibilitychange', this.recheckEvents);
 	}
 });
 </script>

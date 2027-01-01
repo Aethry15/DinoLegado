@@ -18,6 +18,7 @@ declare module '*.vue' {
 	export default component;
 }
 
+import type { AxiosRequestConfig } from 'axios';
 import type { ComponentCustomProperties } from 'vue';
 import { mixins } from './mixins/mixins';
 
@@ -28,7 +29,7 @@ declare module 'vue' {
 		$t: (key: string, options?: Record<string, unknown>) => string;
 		$globalConfirm: typeof mixins.methods.$confirm;
 		$confirm: typeof mixins.methods.$confirm;
-		$refreshGold(): Promise<void>;
+		$refreshGold(config?: AxiosRequestConfig): Promise<void>;
 		$refreshTreasureTicket(): Promise<void>;
 	}
 }

@@ -222,7 +222,7 @@ export default defineComponent({
 	methods: {
 		async refreshClinic() {
 			try {
-				await this.menu.refreshDinozMenu(undefined, { force: true });
+				await this.menu.refreshDinozMenu({ silent: true }, { force: true });
 			} catch (error) {
 				console.error('[clinic] Cannot refresh surgery status', error);
 			}

@@ -120,7 +120,7 @@
 			</template>
 		</div>
 		<p v-else-if="busy" role="status">{{ $t('common.loading') }}</p>
-		<button type="button" v-if="!rewardsOnly && !war && !busy" class="reload" @click="refresh">
+		<button type="button" v-if="!rewardsOnly && !war && !busy" class="reload" @click="refresh()">
 			{{ $t('cdcPick.refresh') }}
 		</button>
 	</section>
@@ -133,6 +133,7 @@ import {
 	type PredictionBoard,
 	type PredictionMatch
 } from '@dinorpg/core/models/bank/championshipPrediction.js';
+import type { AxiosRequestConfig } from 'axios';
 import { defineComponent } from 'vue';
 import { userStore } from '../../store/userStore';
 import { BankService } from '../../services/bank.service';
@@ -243,8 +244,8 @@ export default defineComponent({
 				this.busy = false;
 			}
 		},
-		refresh() {
-			return this.run(() => (this.dojo ? BankService.dojoBets() : BankService.predictions()));
+		refresh(config?: AxiosRequestConfig) {
+			return this.run(() => (this.dojo ? BankService.dojoBets(config) : BankService.predictions(config)));
 		},
 		submit() {
 			this.now = Math.max(this.now, Date.now() + this.offset);
@@ -275,7 +276,7 @@ export default defineComponent({
 				(this.board.round || this.board.history.some(p => p.status === 'pending'))
 			) {
 				this.nextCheck = Date.now() + 60000;
-				void this.refresh();
+				void this.refresh({ silent: true });
 			}
 		}, 1000);
 	},

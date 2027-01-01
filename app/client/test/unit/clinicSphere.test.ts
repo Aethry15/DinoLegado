@@ -1,8 +1,9 @@
+import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, expect, it, vi } from 'vitest';
 import { reactive } from 'vue';
+
 import MyDinoz from '../../src/components/account/MyDinoz.vue';
-import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
 
 vi.mock('../../src/store/dinozStore.js', () => ({ dinozStore: () => menu }));
 vi.mock('../../src/components/modal/ReportModal.vue', () => ({ default: {} }));
@@ -27,7 +28,14 @@ it('only replaces the operated Dino and waits for the new display from the serve
 	const operated = menu.getDinozList[0]!;
 	operated.clinic.readyAt = new Date(Date.now() + 3600000).toISOString();
 	const profile = {
-		dinoz: menu.getDinozList.map(({ id, display }) => ({ id, display, level: 10, race: { raceId: 1 }, life: 1, maxLife: 1 }))
+		dinoz: menu.getDinozList.map(({ id, display }) => ({
+			id,
+			display,
+			level: 10,
+			race: { raceId: 1 },
+			life: 1,
+			maxLife: 1
+		}))
 	} as unknown as UserProfile;
 	const wrapper = mount(MyDinoz, {
 		props: { profile, isOwner: true },
@@ -48,7 +56,8 @@ it('only replaces the operated Dino and waits for the new display from the serve
 	await vi.advanceTimersByTimeAsync(3599999);
 	expect(menu.refreshDinozMenu).not.toHaveBeenCalled();
 	await vi.advanceTimersByTimeAsync(1);
-	expect(menu.refreshDinozMenu).toHaveBeenCalledTimes(1);
+	// The page asks on its own: without the loading screen.
+	expect(menu.refreshDinozMenu.mock.calls).toEqual([[{ silent: true }, { force: true }]]);
 	expect(wrapper.find('.sphere').exists()).toBe(true);
 	operated.display = 'after';
 	operated.clinic.kind = '';
