@@ -3,6 +3,7 @@ import { FastifyInstance } from 'fastify';
 import {
 	deleteAllNotifications,
 	deleteNotification,
+	getCounters,
 	getUserNotifications
 } from '../Controller/notification.controller.js';
 
@@ -16,6 +17,17 @@ export async function notificationRoutes(app: FastifyInstance) {
 			}
 		},
 		getUserNotifications
+	);
+
+	app.get(
+		'/counters',
+		{
+			preHandler: [app.authenticate],
+			schema: {
+				tags: ['Notifications']
+			}
+		},
+		getCounters
 	);
 
 	app.delete(

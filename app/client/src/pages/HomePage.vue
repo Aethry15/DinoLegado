@@ -8,7 +8,7 @@
 				<!-- Before the logo in the document, so the Pteroz fly behind it. -->
 				<PterozFlock />
 				<div class="homepage-brand">
-					<BrandLogo />
+					<BrandLogo large />
 				</div>
 				<p class="homepage-slogan">{{ $t('brand.slogan') }}</p>
 			</div>
@@ -49,8 +49,14 @@
 		</div>
 		<section v-if="$i18n.locale.toLowerCase().startsWith('es')" class="welcome-guide">
 			<h1>DinoLegado, la aventura de DinoRPG en español</h1>
-			<p>DinoLegado es un juego de rol gratuito e independiente creado por fans de DinoRPG. Elige tu primer Dino, entrena sus elementos y explora Dinoland con otros maestros.</p>
-			<p>Para jugar, crea tu cuenta en la barra superior. En Dinovilla, habla con el Guía Michel para empezar tu primera misión.</p>
+			<p>
+				DinoLegado es un juego de rol gratuito e independiente creado por fans de DinoRPG. Elige tu primer Dino, entrena
+				sus elementos y explora Dinoland con otros maestros.
+			</p>
+			<p>
+				Para jugar, crea tu cuenta en la barra superior. En Dinovilla, habla con el Guía Michel para empezar tu primera
+				misión.
+			</p>
 			<nav aria-label="Guías de DinoLegado">
 				<a href="/primeros-pasos.html">Cómo empezar a jugar</a>
 				<a href="/guia-de-dinos.html">Guía de Dinos</a>
@@ -137,7 +143,6 @@ export default defineComponent({
 		stopFights() {
 			window.clearTimeout(this.nextFight);
 		}
-
 	}
 });
 </script>
@@ -325,9 +330,23 @@ export default defineComponent({
 	color: #60260f;
 	background: #fff3dc;
 	border-block: 1px solid #d49954;
-	h1 { font-size: 16px; margin: 0; }
-	p { line-height: 1.5; }
-	nav { display: flex; flex-wrap: wrap; gap: 12px 22px; justify-content: center; }
-	a { color: #833311; font-weight: bold; text-decoration: underline; }
+	h1 {
+		font-size: 16px;
+		margin: 0;
+	}
+	p {
+		line-height: 1.5;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 22px;
+		justify-content: center;
+	}
+	a {
+		color: #833311;
+		font-weight: bold;
+		text-decoration: underline;
+	}
 }
 </style>
