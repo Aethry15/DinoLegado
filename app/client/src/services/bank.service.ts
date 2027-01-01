@@ -10,7 +10,7 @@ import type {
 	DojoPick,
 	PredictionBoard
 } from '@dinorpg/core/models/bank/championshipPrediction.js';
-import axios from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 
 import { userStore } from '../store/userStore';
 import { newDirectFightOperationId as newOperationId } from '../utils/fightOperation';
@@ -43,8 +43,8 @@ function readPending(key: string): PendingExchange | null {
 }
 
 export const BankService = {
-	dojoBets(): Promise<DojoBoard> {
-		return api.get('/bank/dojo-bets');
+	dojoBets(config?: AxiosRequestConfig): Promise<DojoBoard> {
+		return api.get('/bank/dojo-bets', config);
 	},
 	betDojo(pick: DojoPick): Promise<DojoBoard> {
 		return api.post('/bank/dojo-bets', pick);
@@ -52,8 +52,8 @@ export const BankService = {
 	claimDojo(matchId: number): Promise<DojoBoard> {
 		return api.post('/bank/dojo-bets/claim', { matchId });
 	},
-	predictions(): Promise<PredictionBoard> {
-		return api.get('/bank/predictions');
+	predictions(config?: AxiosRequestConfig): Promise<PredictionBoard> {
+		return api.get('/bank/predictions', config);
 	},
 	predict(pick: ChampionshipPick): Promise<PredictionBoard> {
 		return api.post('/bank/predictions', pick);

@@ -241,7 +241,7 @@ describe('the page of Biosha', () => {
 		await flushPromises();
 		await vi.dynamicImportSettled();
 		await flushPromises();
-		expect(service.get).toHaveBeenCalledWith(7);
+		expect(service.get).toHaveBeenCalledWith(7, undefined);
 		expect(service.attack.mock.calls).toEqual([[7, 0]]);
 		expect(wrapper.find('.fight').exists()).toBe(true);
 		expect(wrapper.find('.biosha-result').text()).not.toContain('379');

@@ -90,6 +90,7 @@ import {
 	type MineZoneKey
 } from '@dinorpg/core/models/mine/mine.js';
 import { skillList } from '@dinorpg/core/models/skills/skillList.js';
+import type { AxiosRequestConfig } from 'axios';
 import { defineComponent } from 'vue';
 
 import DZDisclaimer from '../components/utils/DZDisclaimer.vue';
@@ -169,9 +170,9 @@ export default defineComponent({
 		ingredientName(ingredientId: number): string {
 			return Object.values(ingredientList).find(entry => entry.ingredientId === ingredientId)?.name ?? '';
 		},
-		async load() {
+		async load(config?: AxiosRequestConfig) {
 			try {
-				this.view = await MineService.getMine(this.dinozId);
+				this.view = await MineService.getMine(this.dinozId, config);
 				this.tick(false);
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
@@ -184,12 +185,12 @@ export default defineComponent({
 				return;
 			}
 			this.secondsLeft = Math.max(0, Math.floor((new Date(end).getTime() - Date.now()) / 1000));
-			// Al acabar la jornada, el servidor la cobra en la siguiente lectura.
+			// Al acabar la jornada, el servidor la cobra en la siguiente lectura. Se pide sin la pantalla de carga.
 			if (refresh && this.secondsLeft === 0 && !this.busy) {
 				this.busy = true;
-				void this.load().finally(() => {
+				void this.load({ silent: true }).finally(() => {
 					this.busy = false;
-					void this.$refreshGold?.();
+					void this.$refreshGold?.({ silent: true });
 				});
 			}
 		},

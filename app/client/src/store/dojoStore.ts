@@ -13,6 +13,7 @@
  */
 
 import type { DojoStore } from '@dinorpg/core/models/store/dojoStore.js';
+import type { AxiosRequestConfig } from 'axios';
 import { defineStore } from 'pinia';
 
 import { DojoService } from '../services/dojo.service.js';
@@ -40,8 +41,8 @@ export const dojoStore = defineStore('dojoStore', {
 		// getTournament: (state: DojoStore) => state.tournament
 	},
 	actions: {
-		async update() {
-			const response = await DojoService.getMyDojo();
+		async update(config?: AxiosRequestConfig) {
+			const response = await DojoService.getMyDojo(config);
 			this.dojoId = response.dojo.id;
 			this.activeChallenge = response.dojo.activeChallenge;
 			this.reputation = response.dojo.reputation;
@@ -54,8 +55,8 @@ export const dojoStore = defineStore('dojoStore', {
 			const totalFight = this.DojoChallengeHistory.length;
 			const worth = Math.round((totalVictory / totalFight) * 100);
 			this.worth = isNaN(worth) ? 0 : worth;
-			this.tournamentInfo = await DojoService.getTournamentInfo();
-			this.myTeam = await DojoService.getTournamentTeam();
+			this.tournamentInfo = await DojoService.getTournamentInfo(config);
+			this.myTeam = await DojoService.getTournamentTeam(config);
 		},
 		async updateTeam() {
 			this.myTeam = await DojoService.getTournamentTeam();

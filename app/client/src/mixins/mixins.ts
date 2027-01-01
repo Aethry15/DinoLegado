@@ -1,3 +1,5 @@
+import type { AxiosRequestConfig } from 'axios';
+
 import type { ConfirmOptions } from '../utils/confirmPlugin';
 import { formatDateTime } from '../utils/formatDate';
 import { formatText } from '../utils/formatText';
@@ -25,8 +27,8 @@ export const mixins = {
 			);
 			return Promise.resolve(false);
 		},
-		$refreshGold() {
-			return refreshGold();
+		$refreshGold(config?: AxiosRequestConfig) {
+			return refreshGold(config);
 		},
 		$refreshTreasureTicket() {
 			return refreshTreasureTicket();
