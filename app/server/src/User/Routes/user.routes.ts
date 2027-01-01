@@ -6,7 +6,7 @@ import { getAdmissionStatus, rejectClosedRegistration } from '../Controller/crea
 import { deleteUser } from '../Controller/deleteUser.controller.js';
 import { loginUser } from '../Controller/loginUser.controller.js';
 import { logoutAllUser, logoutUser } from '../Controller/logoutUser.controller.js';
-import { meUser } from '../Controller/meUser.controller.js';
+import { meUser, walletUser } from '../Controller/meUser.controller.js';
 import { resetUser } from '../Controller/resetUser.controller.js';
 import { searchUsersByName } from '../Controller/searchUsersByName.controller.js';
 import { userToolTip } from '../Controller/toolTipInfosUser.controller.js';
@@ -52,6 +52,7 @@ export async function userRoutes(
 		},
 		(req, reply) => meUser(req, reply, Boolean(options.official))
 	);
+	app.get('/me/wallet', { preHandler: [app.authenticate], schema: { tags: ['Users'] } }, walletUser);
 	app.post(
 		'/me/rules/accept',
 		{

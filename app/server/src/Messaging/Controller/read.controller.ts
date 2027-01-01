@@ -1,5 +1,6 @@
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
+import { Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
 import { MESSAGE_PAGE_SIZE } from '../../utils/messaging/constants.js';
 import { ensureThreadParticipant } from '../../utils/messaging/messaging.helper.js';
@@ -76,6 +77,22 @@ export async function getThreads(userId: string) {
 
 	return conversations.map(conversation => mapThreadBasic(conversation, userId));
 }
+
+/** SQL for how many threads of {@link getThreads} have `hasUnread`. It does not check that the player may read them. */
+export const countUnreadThreads = (userId: string) => Prisma.sql`
+	SELECT count(*)::int
+	FROM conversation_participant me
+	CROSS JOIN LATERAL (
+		SELECT m."senderId", m."createdAt"
+		FROM message m
+		WHERE m."conversationId" = me."conversationId" AND m."deletedAt" IS NULL
+		ORDER BY m."createdAt" DESC
+		LIMIT 1
+	) last
+	WHERE me."userId" = ${userId}::uuid AND me."leftAt" IS NULL AND NOT me."isArchived"
+		AND last."senderId" IS DISTINCT FROM me."userId"
+		AND (me."lastReadAt" IS NULL OR me."lastReadAt" < last."createdAt")
+`;
 
 export async function getThread(threadId: string, userId: string) {
 	await assertMessagingAccess(userId);

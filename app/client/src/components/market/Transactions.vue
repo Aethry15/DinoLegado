@@ -130,7 +130,7 @@ import { dinozStore } from '../../store/dinozStore';
 import { userStore } from '../../store/userStore';
 import { errorHandler } from '../../utils/errorHandler';
 import { formatText } from '../../utils/formatText';
-import { refreshGold, refreshTreasureTicket } from '../../utils/refreshGold';
+import { refreshGold } from '../../utils/refreshGold';
 import { formatMarketOffers, formatMarketTime } from '../../utils/market';
 import type { EnhancedMarketOffer } from '@dinorpg/core/models/market/market.js';
 
@@ -208,7 +208,6 @@ export default defineComponent({
 				}
 				await this.fetchOffers();
 				await refreshGold();
-				await refreshTreasureTicket();
 				this.$toast.open({
 					message: formatText(this.$t('toast.market.offerClaimed')),
 					type: 'success'

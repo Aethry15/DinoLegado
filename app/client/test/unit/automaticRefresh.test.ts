@@ -163,13 +163,13 @@ it('the end of a shift in the mine, and the gold it gives', async () => {
 	answer = () => ({ ...view, mining: true, mine: { zone: 'reef', shifts: 0, shiftEndsAt: inSeconds(5) } });
 	const page = await open(MinePage);
 	expect(asked()).toEqual([['/mine/7', SHOWN]]);
-	answer = url => (url === '/users/me' ? { gold: 1234 } : view);
+	answer = url => (url === '/users/me/wallet' ? { gold: 1234, treasureTicket: 56 } : view);
 	await pass(6);
 	expect(asked()).toEqual([
 		['/mine/7', NOT_SHOWN],
-		['/users/me', NOT_SHOWN]
+		['/users/me/wallet', NOT_SHOWN]
 	]);
-	expect(userStore().gold).toBe(1234);
+	expect(userStore()).toMatchObject({ gold: 1234, treasureTicket: 56 });
 	page.unmount();
 });
 

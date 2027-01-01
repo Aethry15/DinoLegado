@@ -10,11 +10,7 @@ export async function getDojoRanking(page: number) {
 				select: {
 					id: true,
 					name: true,
-					dojo: {
-						select: {
-							DojoChallengeHistory: true
-						}
-					}
+					dojo: { select: { id: true } }
 				}
 			}
 		},
@@ -22,11 +18,18 @@ export async function getDojoRanking(page: number) {
 		take: pageSize,
 		skip: (page - 1) * pageSize
 	});
+	// Los duelos se cuentan aparte, solo los de esta página. Pedidos junto con la clasificación, la base de datos
+	// prepara los de todos los jugadores antes de quedarse con 20.
+	const duels = await prisma.dojoChallengeHistory.groupBy({
+		by: ['dojoId', 'victory'],
+		where: { dojoId: { in: rank.flatMap(p => p.user?.dojo?.id ?? []) } },
+		_count: true
+	});
 
 	return rank.map(p => {
-		const history = p.user?.dojo?.DojoChallengeHistory ?? [];
-		const victory = history.filter(h => h.victory).length;
-		const totalMatch = history.length;
+		const own = duels.filter(duel => duel.dojoId === p.user?.dojo?.id);
+		const victory = own.find(duel => duel.victory)?._count ?? 0;
+		const totalMatch = own.reduce((total, duel) => total + duel._count, 0);
 
 		const worthRatio = totalMatch > 0 ? victory / totalMatch : 0;
 

@@ -248,7 +248,7 @@ async function handlePhaseActions(phase: DialogPhaseResponse) {
 		return;
 	}
 	if (phase.actions.elementalMasterSphere) {
-		void nStore.refreshNotifications();
+		void nStore.refreshCounters();
 	}
 	if (phase.actions.missionsGroup) {
 		await router.push({
