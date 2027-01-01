@@ -63,16 +63,17 @@ export default defineComponent({
 			const [animations] = await Promise.all([loadFightModule(loadAnimations, isActive), ensureAnimationFonts()]);
 			if (!animations || !isActive()) return;
 			stage = 'mount';
+			const lang = sceneLanguage(this.$i18n?.locale ?? this.fight.lang);
 			const loadedFight = markRaw(
 				new animations.Fight({
 					...toRaw(this.fight),
-					lang: sceneLanguage(this.$i18n?.locale ?? this.fight.lang),
+					lang,
 					settings: this.settings
 				})
 			);
 			this.loadedFight = loadedFight;
 			drawBinaryVolley(loadedFight, animations as unknown as Drawing);
-			if (this.talkWhileFighting) talkWhileFighting(loadedFight);
+			if (this.talkWhileFighting) talkWhileFighting(loadedFight, lang);
 			(loadedFight as Fight & { onFightEnd?: () => void }).onFightEnd = () => {
 				if (this.loadedFight === loadedFight) this.$emit('animationEnded');
 			};
