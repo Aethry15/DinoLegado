@@ -133,6 +133,67 @@ describe('Candado maldito', () => {
 		expect(chosen.size).toBe(group.length);
 	});
 
+	describe('varios candados a la vez', () => {
+		const LOCKER = Item.CURSE_LOCKER;
+		const group = [monsterList[Monster.DARK_FEROSS], monsterList[Monster.DARK_QUETZU], monsterList[Monster.GOBLIN]];
+
+		/** Who is locked before anybody plays: only the lockers can do it that early. */
+		const lockedAtStart = (steps: FightStep[]) =>
+			steps
+				.slice(
+					0,
+					steps.findIndex(step => step.action === 'newTurn')
+				)
+				.flatMap(step => (step.action === 'addStatus' && step.status === FightStatus.LOCKED ? [step.fighter.id] : []));
+
+		it.each([
+			{ caso: 'dos Dinos con uno cada uno', items: [[LOCKER], [LOCKER], []], rivals: 3, expected: 2 },
+			{ caso: 'tres Dinos con uno cada uno', items: [[LOCKER], [LOCKER], [LOCKER]], rivals: 3, expected: 3 },
+			{ caso: 'un Dino con dos', items: [[LOCKER, LOCKER]], rivals: 3, expected: 2 },
+			{ caso: 'más candados que rivales', items: [[LOCKER, LOCKER], [LOCKER]], rivals: 2, expected: 2 },
+			{ caso: 'dos candados y un solo rival', items: [[LOCKER], [LOCKER]], rivals: 1, expected: 1 }
+		])('$caso: cada uno elige a un rival libre', ({ caso, items, rivals, expected }) => {
+			for (let i = 0; i < 40; i++) {
+				const seed = `candado-varios-${caso}-${i}`;
+				const team = items.map((carried, index) => dino(index + 1, carried));
+				const fights = [
+					calculateFightVsMonsters(team, { id: 'player-1', cooker: false }, place, group.slice(0, rivals), seed),
+					calculateFightBetweenPlayers(
+						CLAN_BATTLE_RULES,
+						team,
+						false,
+						Array.from({ length: rivals }, (_, index) => dino(index + 11)),
+						false,
+						place,
+						undefined,
+						seed
+					)
+				];
+				for (const { steps } of fights) {
+					const locked = lockedAtStart(steps);
+					expect(locked).toHaveLength(expected);
+					expect(new Set(locked).size).toBe(expected);
+					// A locker with nobody left to lock is not shown either.
+					expect(uses(steps)).toBe(expected);
+				}
+			}
+		});
+
+		it('los dos equipos del campeonato reparten los suyos por separado', () => {
+			const { steps } = calculateFightBetweenPlayers(
+				CLAN_BATTLE_RULES,
+				[dino(1, [LOCKER]), dino(2, [LOCKER])],
+				false,
+				[dino(11, [LOCKER]), dino(12, [LOCKER])],
+				false,
+				place,
+				undefined,
+				'candado-dos-equipos'
+			);
+			expect(lockedAtStart(steps).sort((a, b) => a - b)).toEqual([1, 2, 11, 12]);
+		});
+	});
+
 	it('no aparece si nadie lo lleva', () => {
 		const { steps } = against([monsterList[Monster.GOBLIN]], 'candado-sin', []);
 		expect(uses(steps)).toBe(0);
