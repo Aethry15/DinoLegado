@@ -82,7 +82,7 @@
 						type="button"
 						:disabled="busy || loading || !partyActionsLoaded || !!activeMessage"
 						:aria-label="$t('dungeon.irmaRestore')"
-						:title="$t('dungeon.irmaRestoreShort')"
+						:title="$t('dungeon.irmaRestore')"
 						@click="restoreDungeonActions"
 					>
 						<img src="/dungeon/mt/interf_irma.png" :alt="$t('dungeon.irmaPotion')" />
@@ -533,7 +533,8 @@ function restoreDungeonActions(): void {
 		}
 		// Confirmed server action: the MT notice only acknowledges its result.
 		const n = paid.used;
-		irmaMessage.value = t(n === 1 ? 'dungeon.irmaUsedOne' : 'dungeon.irmaUsedMany', { count: n });
+		irmaMessage.value =
+			n === 0 ? t('dungeon.irmaFree') : t(n === 1 ? 'dungeon.irmaUsedOne' : 'dungeon.irmaUsedMany', { count: n });
 	});
 }
 async function move(direction: MoveDirection): Promise<void> {
