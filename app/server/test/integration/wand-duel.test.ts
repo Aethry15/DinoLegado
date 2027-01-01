@@ -508,23 +508,24 @@ describe('the teaser of the duel', () => {
 	const before = (ms: number) => new Date(startAt.getTime() - ms);
 	const published = () => prisma.news.findMany({ select: { slug: true, type: true, publishedAt: true } });
 
-	it('comes out once, a week before, and moving the date does not repeat it', async () => {
+	it('comes out once, on January 4, and moving the date does not repeat it', async () => {
 		const early = before(WAND_DUEL_TEASER_MS + 1);
 		expect(await advanceWandDuel(startAt, null, early)).toEqual({ announced: false, started: false, closed: 0 });
 		expect(await published()).toEqual([]);
-		const week = before(WAND_DUEL_TEASER_MS);
-		expect(await advanceWandDuel(startAt, null, week)).toEqual({ announced: true, started: false, closed: 0 });
+		const onTime = before(WAND_DUEL_TEASER_MS);
+		expect(onTime).toEqual(new Date('2027-01-04T00:00:00-05:00'));
+		expect(await advanceWandDuel(startAt, null, onTime)).toEqual({ announced: true, started: false, closed: 0 });
 		expect(await advanceWandDuel(startAt, null, before(HOUR))).toMatchObject({ announced: false });
 		expect(await advanceWandDuel(before(-72 * HOUR), null, startAt)).toMatchObject({ announced: false });
 		expect(await published()).toEqual([
-			{ slug: expect.stringMatching(/teaser-1$/), type: 'wand_duel_teaser', publishedAt: week }
+			{ slug: expect.stringMatching(/teaser-1$/), type: 'wand_duel_teaser', publishedAt: onTime }
 		]);
 		const translations = await prisma.newsTranslation.findMany();
 		expect(translations.map(({ lang }) => lang).sort()).toEqual(['DE', 'EN', 'ES', 'FR']);
 		expect(await prisma.wandDuelEvent.count()).toBe(0);
 	});
 
-	it('comes out as soon as it can if there is less than a week left, but not without a duel nor once it starts', async () => {
+	it('comes out as soon as it can if it is late, but not without a duel nor once it starts', async () => {
 		await advanceWandDuel(null, null, before(HOUR));
 		expect(await advanceWandDuel(startAt, null, startAt)).toEqual({ announced: false, started: true, closed: 0 });
 		expect((await published()).map(({ type }) => type)).toEqual(['wand_duel_start']);
@@ -550,7 +551,7 @@ describe('the teaser of the duel', () => {
 		expect(await dispatchNewsAlerts([])).toBe(1);
 	});
 
-	it('counts down for everyone, visitors too, from the week before until it opens', async () => {
+	it('counts down for everyone, visitors too, from five days before until it opens', async () => {
 		const player = await newPlayer();
 		const visitor = async () => {
 			const response = await server.inject({ method: 'GET', url: '/api/wand-duel/clock' });
@@ -562,13 +563,13 @@ describe('the teaser of the duel', () => {
 			vi.stubEnv('WAND_DUEL_START_AT', moment);
 			return moment;
 		};
-		for (const hours of [24 * 7 - 1, 1, -1]) {
+		for (const hours of [24 * 5 - 1, 1, -1]) {
 			const expected = { startAt: inHours(hours), endAt: null, wand: null };
 			expect(await visitor()).toEqual(expected);
 			expect(await player.clock()).toEqual(expected);
 		}
 		// Too early, or a duel that was never opened in its two days.
-		for (const hours of [24 * 7 + 1, -49]) {
+		for (const hours of [24 * 5 + 1, -49]) {
 			inHours(hours);
 			expect(await visitor()).toEqual({ startAt: null, endAt: null, wand: null });
 		}

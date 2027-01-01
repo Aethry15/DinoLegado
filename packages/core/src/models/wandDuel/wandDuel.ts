@@ -13,8 +13,8 @@ export const isWand = (name: unknown): name is Wand => WANDS.includes(name as Wa
 /** When it starts, unless the server says otherwise in WAND_DUEL_START_AT: midnight of Saturday, January 9, in Peru. */
 export const WAND_DUEL_START_AT = '2027-01-09T05:00:00Z';
 export const WAND_DUEL_DURATION_MS = 48 * 60 * 60 * 1000;
-/** Its teaser comes out this long before it starts. */
-export const WAND_DUEL_TEASER_MS = 7 * 24 * 60 * 60 * 1000;
+/** Its teaser comes out this long before it starts: on January 4. */
+export const WAND_DUEL_TEASER_MS = 5 * 24 * 60 * 60 * 1000;
 /**
  * Life of each of the five parts of the shield: how many Korgons with its mask have to fall. It goes by how much the
  * server fought during the week before: at that pace, if three out of four fights are of players with a wand, it takes
