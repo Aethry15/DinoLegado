@@ -17,13 +17,13 @@ import type { Prisma } from '../../../../prisma/index.js';
 import {
 	MonislScenarioStateError,
 	patchMonislScenarioStateTx,
-	readMonislScenarioState,
 	transitionMonislScenarioTx,
 	validateMbeginProgressionCoherence
 } from '../../Scenario/Service/monislScenarioState.service.js';
 import { getMonislTimerStatus, startMonislCampaignTimerTx } from '../../Scenario/Service/monislTimer.service.js';
 import { buildDialogContext, type DialogContext } from '../Controller/dialog.context.js';
 import { assertMbeginOfferLinkProof, createMbeginOfferLinkProof } from './mbeginOfferProof.js';
+import { canDinozTalk, readMonislFinalMapId, readMonislProgress } from './monislDialogReads.service.js';
 
 const artifacts = {
 	art1: { ingredientId: Ingredient.VIEIL_ANNEAU_PRECIEUX, advances: true },
@@ -105,30 +105,18 @@ async function readResearch(tx: Prisma.TransactionClient, context: DialogContext
 		context.dinoz.placeId !== context.dialog.place
 	)
 		return null;
-	const dinoz = await tx.dinoz.findFirst({
-		where: { id: context.dinoz.id, userId: context.user.id, state: null, canRename: false, concentration: null },
-		select: { id: true }
-	});
-	if (!dinoz) return null;
+	if (!(await canDinozTalk(tx, context, { named: true }))) return null;
 	try {
-		const snapshot = await readMonislScenarioState(tx, context.user.id);
+		const snapshot = await readMonislProgress(tx, context);
 		if (snapshot.kind !== 'v2') return null;
 		const stage = snapshot.progression;
 		if (context.dialog.id === MONISL_HINDY_CUSCOUZ_DIALOG_ID) {
 			if (stage !== 4 && stage !== 5) return null;
-			const quetzaco = await tx.monislDungeonCompletion.findUnique({
-				where: { userId_dungeonId: { userId: context.user.id, dungeonId: 'mquetz' } },
-				select: { finalMapId: true }
-			});
-			return quetzaco?.finalMapId === 'mquetz_0' ? snapshot : null;
+			return (await readMonislFinalMapId(tx, context, 'mquetz')) === 'mquetz_0' ? snapshot : null;
 		}
 		if (context.dialog.id === MONISL_HINDY_AFTER_CUSCOUZ_DIALOG_ID) {
 			if (stage !== 5) return null;
-			const cuzcus = await tx.monislDungeonCompletion.findUnique({
-				where: { userId_dungeonId: { userId: context.user.id, dungeonId: 'mcuzco' } },
-				select: { finalMapId: true }
-			});
-			return cuzcus?.finalMapId === 'mcuzco_2' ? snapshot : null;
+			return (await readMonislFinalMapId(tx, context, 'mcuzco')) === 'mcuzco_2' ? snapshot : null;
 		}
 		if (
 			context.user.scenarios.get(MBEGIN_SCENARIO_KEY)?.progression !== MBEGIN_STAGE.COMPLETED ||
@@ -138,11 +126,7 @@ async function readResearch(tx: Prisma.TransactionClient, context: DialogContext
 			!validateMbeginProgressionCoherence(MBEGIN_STAGE.COMPLETED, snapshot.state, context.now).valid
 		)
 			return null;
-		const completed = await tx.monislDungeonCompletion.findUnique({
-			where: { userId_dungeonId: { userId: context.user.id, dungeonId: 'mbegin' } },
-			select: { finalMapId: true }
-		});
-		if (completed?.finalMapId !== 'mbegin_0') return null;
+		if ((await readMonislFinalMapId(tx, context, 'mbegin')) !== 'mbegin_0') return null;
 		const hindy = context.dialog.id === MONISL_HINDY_DIALOG_ID;
 		if (hindy ? ![0, 1, 3, 4].includes(stage) : ![1, 2, 3].includes(stage)) return null;
 		return snapshot;

@@ -19,7 +19,12 @@ import { prisma } from '../../prisma.js';
 import { applyMbeginActionTx, canOfferMbeginTx } from '../../Scenario/Service/mbeginProgress.service.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
 import { lockUserGameplayTransaction } from '../../utils/database/userGameplayLock.js';
-import { buildDialogContext, getScenarioProgress, isMorgAftermath } from '../Controller/dialog.context.js';
+import {
+	buildDialogContext,
+	type DialogContext,
+	getScenarioProgress,
+	isMorgAftermath
+} from '../Controller/dialog.context.js';
 import { applyDialogPhaseEffects } from '../Controller/dialog.effects.js';
 import { getDialogById, getDialogs } from '../Controller/dialog.registry.js';
 import {
@@ -245,69 +250,92 @@ export async function listAvailableDialogs(params: {
 	dinozId: number;
 	now?: Date;
 }): Promise<AvailableDialogSummary[]> {
+	if (getDialogs().length === 0) return [];
 	return prisma.$transaction(async tx => {
-		const availableDialogs: AvailableDialogSummary[] = [];
-		const dialogs = getDialogs();
-		if (dialogs.length === 0) {
-			return availableDialogs;
+		const context = await buildDialogContext(tx, { ...params, dialog: dialogListingBase() });
+		return listContextDialogs(context, tx, check => check(tx));
+	});
+}
+
+/** The dialog the context is built with before it is given to each one. */
+export function dialogListingBase(): Pick<RuntimeDialog, 'id' | 'place'> {
+	const [first] = getDialogs();
+	return { id: first.id, place: first.place };
+}
+
+export function hasDialogsAt(placeId: number): boolean {
+	return getDialogs().some(dialog => dialog.place === placeId && dialog.inject.length === 0);
+}
+
+/** Runs, in a transaction, a check that takes the account's gameplay lock. */
+type LockedDialogCheck = (check: (tx: DialogTransaction) => Promise<boolean>) => Promise<boolean>;
+
+/** Besides their condition, some dialogs of Monster Island are checked against the database. */
+function checkDialogInDatabase(
+	dialog: RuntimeDialog,
+	context: DialogContext,
+	db: DialogTransaction,
+	locked: LockedDialogCheck
+) {
+	if (isMonislGuardDialog(dialog.id)) return canUseMonislGuard(db, context);
+	if (isMbeginJourneyDialog(dialog.id)) return locked(tx => canShowMbeginJourney(tx, dialog, context));
+	if (isMonislResearchDialog(dialog.id)) return canShowMonislResearch(db, context);
+	if (isMonislWarDialog(dialog.id)) return canShowMonislWarDialog(db, context);
+	if (isMonislPeaceDialog(dialog.id)) return canShowMonislPeaceDialog(db, context);
+	if (dialog.id === MBEGIN_OFFER_DIALOG_ID) {
+		return locked(tx => canOfferMbeginTx(tx, context.user.id, context.dinoz.id, context.now));
+	}
+	return true;
+}
+
+/** The dialogs open to the Dinoz of this context, where it stands. */
+export async function listContextDialogs(
+	baseContext: DialogContext,
+	db: DialogTransaction,
+	locked: LockedDialogCheck
+): Promise<AvailableDialogSummary[]> {
+	const availableDialogs: AvailableDialogSummary[] = [];
+	for (const dialog of getDialogs()) {
+		if (dialog.inject.length > 0) continue;
+		if (baseContext.dinoz.placeId !== dialog.place) {
+			continue;
 		}
-		const baseContext = await buildDialogContext(tx, {
-			userId: params.userId,
-			dinozId: params.dinozId,
-			dialog: {
-				id: dialogs[0].id,
-				place: dialogs[0].place
-			},
-			now: params.now
-		});
-		for (const dialog of dialogs) {
-			if (dialog.inject.length > 0) continue;
-			if (baseContext.dinoz.placeId !== dialog.place) {
-				continue;
-			}
-			const context = withDialogContext(baseContext, dialog);
-			const isNormallyAvailable =
-				(!dialog.cond || checkDialogCondition(dialog.cond, context)) &&
-				(!isMonislGuardDialog(dialog.id) || (await canUseMonislGuard(tx, context))) &&
-				(!isMbeginJourneyDialog(dialog.id) || (await canShowMbeginJourney(tx, dialog, context))) &&
-				(!isMonislResearchDialog(dialog.id) || (await canShowMonislResearch(tx, context))) &&
-				(!isMonislWarDialog(dialog.id) || (await canShowMonislWarDialog(tx, context))) &&
-				(!isMonislPeaceDialog(dialog.id) || (await canShowMonislPeaceDialog(tx, context))) &&
-				(dialog.id !== MBEGIN_OFFER_DIALOG_ID ||
-					(await canOfferMbeginTx(tx, params.userId, params.dinozId, context.now)));
-			if (isNormallyAvailable) {
-				availableDialogs.push({
-					id: dialog.id,
-					name: dialog.name,
-					place: dialog.place,
-					pnj: dialog.pnj
-				});
-				continue;
-			}
-			/*
-			 * Le cond global peut avoir volontairement été
-			 * invalidé par la victoire du combat.
-			 * Exemple Taurus :
-			 * scenario(intro, 5)
-			 *       ↓ victoire
-			 * scenario(intro, 6)
-			 * Dans ce cas on permet uniquement la reprise
-			 * de la continuation post-combat.
-			 */
-			const resumePhase = findAvailablePostFightResumePhase(dialog, context);
-			if (!resumePhase) {
-				continue;
-			}
+		const context = withDialogContext(baseContext, dialog);
+		const isNormallyAvailable =
+			(!dialog.cond || checkDialogCondition(dialog.cond, context)) &&
+			(await checkDialogInDatabase(dialog, context, db, locked));
+		if (isNormallyAvailable) {
 			availableDialogs.push({
 				id: dialog.id,
 				name: dialog.name,
 				place: dialog.place,
-				pnj: dialog.pnj,
-				resumePhaseId: resumePhase.id
+				pnj: dialog.pnj
 			});
+			continue;
 		}
-		return availableDialogs;
-	});
+		/*
+		 * Le cond global peut avoir volontairement été
+		 * invalidé par la victoire du combat.
+		 * Exemple Taurus :
+		 * scenario(intro, 5)
+		 *       ↓ victoire
+		 * scenario(intro, 6)
+		 * Dans ce cas on permet uniquement la reprise
+		 * de la continuation post-combat.
+		 */
+		const resumePhase = findAvailablePostFightResumePhase(dialog, context);
+		if (!resumePhase) {
+			continue;
+		}
+		availableDialogs.push({
+			id: dialog.id,
+			name: dialog.name,
+			place: dialog.place,
+			pnj: dialog.pnj,
+			resumePhaseId: resumePhase.id
+		});
+	}
+	return availableDialogs;
 }
 
 export async function startDialog(params: OpenDialogParams): Promise<DialogPhaseResponse> {
