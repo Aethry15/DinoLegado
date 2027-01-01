@@ -41,12 +41,20 @@ describe('Colosos de Caushemesh', () => {
 		expect(getCaushColossusByPlace(undefined)).toBeNull();
 	});
 
-	it('los tres tienen ficha, clave de monstruo y las cifras de monsters.xml', () => {
+	it('los tres tienen ficha, clave de monstruo y las cifras de DinoLegado', () => {
+		// DinoLegado los bajó para 3 Dinos de nivel 40 (monsters.xml: nivel 75, 1000 PV); la experiencia no cambia.
+		const expected = {
+			serpe: [55, 750, 500, 50, 50],
+			behemu: [55, 800, 500, 55, 60],
+			arcadu: [55, 800, 500, 55, 60]
+		};
 		for (const colossus of CAUSH_COLOSSI) {
 			const fiche = bossList[colossus.boss];
 			expect(fiche.name).toBe(colossus.key);
 			expect(monsterByKey[colossus.key]).toBe(fiche);
-			expect([fiche.level, fiche.hp, fiche.xp]).toEqual([75, 1000, 500]);
+			expect([fiche.level, fiche.hp, fiche.xp, fiche.bonus_attack, fiche.bonus_defense]).toEqual(
+				expected[colossus.key]
+			);
 		}
 	});
 
