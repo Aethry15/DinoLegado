@@ -1,10 +1,10 @@
+import { createHash } from 'node:crypto';
+
 import { CLAN_CREATE_MIN_POINTS, CLAN_CREATE_MONEY } from '@dinorpg/core/models/clan/constants.js';
 import { ClanHistoryType } from '@dinorpg/core/models/enums/ClanHistoryType.js';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
-import { createHash } from 'node:crypto';
-import { encodeClanBanner } from './encodeClanBanner.js';
 
 import { MoneyType } from '../../../../prisma/index.js';
 import { getEventEdition } from '../../Events/Service/eventTracking.service.js';
@@ -22,6 +22,7 @@ import {
 	updateClanLangsSchema
 } from '../Schema/clan.schema.js';
 import { assertClanDisbandingOpen } from './clanChampionship.service.js';
+import { encodeClanBanner } from './encodeClanBanner.js';
 
 export async function createClan(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
@@ -317,7 +318,6 @@ export async function getClansList(req: FastifyRequest, reply: FastifyReply) {
 			creationDate: true,
 			leaderId: true,
 			langs: true,
-			banner: true,
 			members: {
 				select: { id: true }
 			},
@@ -336,8 +336,7 @@ export async function getClansList(req: FastifyRequest, reply: FastifyReply) {
 			leaderId: c.leaderId,
 			languages: c.langs,
 			members: c.members,
-			leader: c.leader,
-			banner: c.banner ? `data:image/webp;base64,${Buffer.from(c.banner).toString('base64')}` : undefined
+			leader: c.leader
 		}))
 	);
 }
@@ -364,7 +363,6 @@ export async function searchClansByName(req: FastifyRequest, reply: FastifyReply
 			creationDate: true,
 			leaderId: true,
 			langs: true,
-			banner: true,
 			members: {
 				select: { id: true }
 			},
@@ -383,8 +381,7 @@ export async function searchClansByName(req: FastifyRequest, reply: FastifyReply
 			leaderId: c.leaderId,
 			languages: c.langs,
 			members: c.members,
-			leader: c.leader,
-			banner: c.banner ? `data:image/webp;base64,${Buffer.from(c.banner).toString('base64')}` : undefined
+			leader: c.leader
 		}))
 	);
 }
