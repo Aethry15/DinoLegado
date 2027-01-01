@@ -1,3 +1,6 @@
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { GameTheme } from '@dinorpg/core/models/game/gameEvents.js';
 import type { PublicBrandVariant } from '@dinorpg/core/models/game/publicGameConfig.js';
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
@@ -9,7 +12,7 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 import BrandLogo from '../../src/components/common/BrandLogo.vue';
 import AuthMenu from '../../src/components/tools/AuthMenu.vue';
 import { usePublicBrand } from '../../src/composables/usePublicBrand';
-import { brandLogos } from '../../src/config/brandAssets';
+import { brandLogos, homeLogo } from '../../src/config/brandAssets';
 import { DEFAULT_GAME_THEME } from '../../src/config/gameTheme.config';
 import eventBus from '../../src/events';
 import de from '../../src/i18n/locales/DE.json';
@@ -63,6 +66,13 @@ it.each(Object.keys(brandLogos) as PublicBrandVariant[])(
 		expect(logo.get('.brand-gem').attributes()).toMatchObject({ src: gem, alt: '', width: '237', height: '275' });
 	}
 );
+
+it('the logo and the background weigh little: nobody sees the page before downloading them', () => {
+	const weight = (image: string) => statSync(resolve(import.meta.dirname, `../..${image}`)).size;
+	for (const logo of Object.values(brandLogos)) expect(weight(logo), logo).toBeLessThan(150_000);
+	const { sky, header, core, footer } = DEFAULT_GAME_THEME;
+	expect([sky, header, core, footer].reduce((total, image) => total + weight(image), 0)).toBeLessThan(300_000);
+});
 
 async function mountGameHeader() {
 	const BlankPage = { template: '<div />' };
@@ -203,7 +213,13 @@ it('keeps the classic mark and original menu actions and restores the home tab t
 		}
 	});
 	expect(home.get('[data-testid="brand-wordmark"]').attributes('data-variant')).toBe('classic');
-	expect(home.findAll('.welcome-guide a').map(a => a.attributes('href'))).toEqual(['/primeros-pasos.html', '/guia-de-dinos.html', '/clanes.html']);
+	// Here the logo is drawn four times larger than in the game.
+	expect(home.get('.wordmark').attributes('src')).toBe(homeLogo);
+	expect(home.findAll('.welcome-guide a').map(a => a.attributes('href'))).toEqual([
+		'/primeros-pasos.html',
+		'/guia-de-dinos.html',
+		'/clanes.html'
+	]);
 	expect(home.get('.homepage-slogan').text()).toBe('La aventura continúa');
 	expect(home.get('.homepage-banner').attributes()).toMatchObject({ alt: '', width: '1536', height: '1024' });
 	// Signing in lives in the top bar: the home menu only links to public pages.
