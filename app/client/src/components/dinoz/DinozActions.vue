@@ -644,7 +644,6 @@ export default defineComponent({
 						}
 						await this.refreshDinoz();
 						await this.$refreshGold();
-						await this.$refreshTreasureTicket();
 						return;
 					}
 					if (
@@ -659,7 +658,6 @@ export default defineComponent({
 						}
 						await this.refreshDinoz();
 						await this.$refreshGold();
-						await this.$refreshTreasureTicket();
 						eventBus.emit('refreshInventory', true);
 						if (completion.rewardModal) return;
 						if (!completion.completed && !result.pepperStep) {

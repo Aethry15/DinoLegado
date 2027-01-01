@@ -4,11 +4,12 @@ import { expect, it, vi } from 'vitest';
 import Transactions from '../../src/components/market/Transactions.vue';
 
 const market = vi.hoisted(() => ({ getList: vi.fn(), claimOffer: vi.fn(), refreshDinozMenu: vi.fn() }));
+const refreshGold = vi.hoisted(() => vi.fn());
 vi.mock('../../src/services/market.service', () => ({ MarketService: market }));
 vi.mock('../../src/store/dinozStore', () => ({ dinozStore: () => market }));
 vi.mock('../../src/store/userStore', () => ({ userStore: () => ({ id: 'owner' }) }));
 vi.mock('../../src/utils/errorHandler', () => ({ errorHandler: { handle: vi.fn() } }));
-vi.mock('../../src/utils/refreshGold', () => ({ refreshGold: vi.fn(), refreshTreasureTicket: vi.fn() }));
+vi.mock('../../src/utils/refreshGold', () => ({ refreshGold }));
 vi.mock('../../src/utils/formatText', () => ({ formatText: (text: string) => text }));
 vi.mock('../../src/components/market/OfferLine.vue', () => ({ default: { template: '<span />' } }));
 vi.mock('../../src/components/utils/DZUser.vue', () => ({ default: { template: '<span />' } }));
@@ -42,6 +43,7 @@ it.each([
 		await wrapper.get('button').trigger('click');
 		await flushPromises();
 		expect(market.claimOffer).toHaveBeenCalledExactlyOnceWith(73);
+		expect(refreshGold).toHaveBeenCalledOnce();
 		if (dinozId === null) expect(market.refreshDinozMenu).not.toHaveBeenCalled();
 		else expect(market.refreshDinozMenu).toHaveBeenCalledExactlyOnceWith({ silent: true }, { force: true });
 	} finally {

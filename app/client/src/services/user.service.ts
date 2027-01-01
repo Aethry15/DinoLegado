@@ -27,6 +27,9 @@ export const UserService = {
 	me(config?: AxiosRequestConfig): Promise<UserData> {
 		return api.get<UserData>('/users/me', config);
 	},
+	wallet(config?: AxiosRequestConfig): Promise<Pick<UserData, 'gold' | 'treasureTicket'>> {
+		return api.get<Pick<UserData, 'gold' | 'treasureTicket'>>('/users/me/wallet', config);
+	},
 	search(name: string): Promise<EntitySearch[]> {
 		return api.get<EntitySearch[]>(`/users/search/${encodeURIComponent(name)}`);
 	},
