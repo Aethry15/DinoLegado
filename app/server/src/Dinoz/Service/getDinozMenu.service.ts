@@ -6,52 +6,53 @@ import { DinozState } from '../../../../prisma/index.js';
 import { activeChampionshipSlot } from '../../Clan/Service/championshipOccupation.js';
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import { finishReadyClinicOperations, getActiveClinicStatuses } from '../../Clinic/Service/clinicActivity.service.js';
-import { settleMine } from '../../Mine/Service/mineSettlement.js';
+import { findDueMines, settleMine } from '../../Mine/Service/mineSettlement.js';
 import { prisma } from '../../prisma.js';
 import { toDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { rosterDinozWhere } from '../../utils/dinoz/rosterDinozWhere.js';
 import TournamentManager from '../../utils/tournamentManager.js';
 import { getDinozMenuRequest } from '../Controller/getDinozMenu.controller.js';
-import { applyRestIfNeeded } from '../Controller/getRestDinoz.controller.js';
-import { applyUnfreezeIfNeeded } from '../Controller/getUnfreezeDinoz.controller.js';
+import { findRestingDinoz, type RestInfos, settleRest } from '../Controller/getRestDinoz.controller.js';
+import { applyUnfreezeIfNeeded, pendingUnfreezeUpdate } from '../Controller/getUnfreezeDinoz.controller.js';
+import { accountDinozReads } from './dinozActionReads.service.js';
 import { getAvailableActions, getItinerantPlaceId } from './getDinozActions.service.js';
 
 function isActiveDinozState(state: DinozState | null): boolean {
 	return state !== DinozState.frozen && state !== DinozState.sacrificed;
 }
 
-export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
-	const authedId = req.user.id;
-	const dinozIds = await prisma.dinoz.findMany({
-		where: {
-			userId: authedId,
-			...rosterDinozWhere
-		},
-		select: {
-			id: true,
-			state: true
-		}
+/** Applies what time has done to the Dinoz since the last visit: clinic, mine, thaw and rest. */
+async function settleDinozStates(userId: string): Promise<Map<number, RestInfos>> {
+	const roster = await prisma.dinoz.findMany({
+		where: { userId, ...rosterDinozWhere },
+		select: { id: true, state: true, stateTimer: true }
 	});
-	const restInfosByDinozId = await prisma.$transaction(async tx => {
-		const restInfos = new Map<number, { regen: number; next: string; maxed: boolean }>();
-		// Seuls les Dinoz réellement hospitalisés nécessitent une lecture des opérations.
-		const clinicIds = dinozIds.filter(dinoz => dinoz.state === DinozState.clinic).map(dinoz => dinoz.id);
-		await finishReadyClinicOperations(tx, authedId, clinicIds);
-		for (const dinoz of dinozIds) {
-			if (dinoz.state === DinozState.mining) await settleMine(tx, dinoz.id);
-			await applyUnfreezeIfNeeded(tx, dinoz.id);
-			const restInfo = await applyRestIfNeeded(tx, dinoz.id);
-			if (restInfo) {
-				restInfos.set(dinoz.id, {
-					regen: restInfo.regen,
-					next: restInfo.next.toISOString(),
-					maxed: restInfo.maxed
-				});
-			}
+	const idsIn = (state: DinozState) => roster.filter(dinoz => dinoz.state === state).map(dinoz => dinoz.id);
+	const clinicIds = idsIn(DinozState.clinic);
+	const miningIds = idsIn(DinozState.mining);
+	const restingIds = idsIn(DinozState.resting);
+	const thawing = new Set(roster.filter(dinoz => pendingUnfreezeUpdate(dinoz)).map(dinoz => dinoz.id));
+	const restInfos = new Map<number, RestInfos>();
+	// The usual case is that there is nothing to settle, and then no transaction is opened.
+	if (clinicIds.length + miningIds.length + restingIds.length + thawing.size === 0) return restInfos;
+	return prisma.$transaction(async tx => {
+		await finishReadyClinicOperations(tx, userId, clinicIds);
+		const dueMines = await findDueMines(tx, miningIds);
+		const resting = await findRestingDinoz(tx, userId, restingIds);
+		// Written in the order of the roster: lists without an order of their own show the one rows were written in.
+		for (const { id } of roster) {
+			if (dueMines.has(id)) await settleMine(tx, id);
+			if (thawing.has(id)) await applyUnfreezeIfNeeded(tx, id);
+			const dinoz = resting.get(id);
+			if (dinoz) restInfos.set(id, await settleRest(tx, dinoz));
 		}
-
 		return restInfos;
 	});
+}
+
+export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
+	const authedId = req.user.id;
+	const restInfosByDinozId = await settleDinozStates(authedId);
 	const playerData = await getDinozMenuRequest(authedId);
 	if (!playerData) {
 		throw new ExpectedError('userNotFound', {
@@ -93,11 +94,13 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 			})
 		).map(slot => slot.dinozId)
 	);
+	const reads = await accountDinozReads(authedId, playerData.dinoz, occupied);
 	for (const dinoz of playerData.dinoz) {
+		const rest = restInfosByDinozId.get(dinoz.id);
 		const fiche = toDinozFiche(
 			playerData,
 			dinoz.id,
-			restInfosByDinozId.get(dinoz.id) ?? null,
+			rest ? { regen: rest.regen, next: rest.next.toISOString(), maxed: rest.maxed } : null,
 			currentTournament,
 			completedClanActionKeys
 		);
@@ -114,7 +117,8 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 			{
 				activeDinozCount,
 				followableDinozCandidates,
-				itinerantPlaceId
+				itinerantPlaceId,
+				reads
 			}
 		);
 		fiche.clinic = clinicStatuses.get(dinoz.id) ?? null;

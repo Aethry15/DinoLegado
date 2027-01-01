@@ -40,10 +40,19 @@ export async function resolveMtDungeonAtLeaderPlace(
 	const leader = user.dinoz.find(d => d.id === identity.leaderDinozId);
 	if (!leader || leader.userId !== identity.userId || leader.leaderId !== null)
 		throw new MtDungeonEntryError('not-owned-leader');
-	const matches = archive.definitions('fr').filter(def => {
+	return findMtDungeonAtPlace(archive, leader.placeId);
+}
+
+export function mtDungeonsAtPlace(archive: MtDungeonArchive, placeId: number) {
+	return archive.definitions('fr').filter(def => {
 		const place = Object.values(placeListv2).find(p => p.name === def.enter.place);
-		return place?.placeId === leader.placeId;
+		return place?.placeId === placeId;
 	});
+}
+
+/** The only dungeon whose entrance is at this place. */
+export function findMtDungeonAtPlace(archive: MtDungeonArchive, placeId: number): string {
+	const matches = mtDungeonsAtPlace(archive, placeId);
 	if (!matches.length) throw new MtDungeonEntryError('no-dungeon-at-place');
 	if (matches.length !== 1) throw new MtDungeonEntryError('ambiguous-dungeon-at-place');
 	return matches[0]!.id;
@@ -63,11 +72,26 @@ export async function hasUncertainMtDungeonRelease(
 	);
 }
 
+/** What the entrance check reads. The menu passes its own, which the leaders of an account share. */
+export const mtDungeonEntryReads = {
+	group: (identity: MtSessionIdentity) => getDinozFightDataRequest(identity.leaderDinozId, identity.userId),
+	hasUncertainRelease: (userId: string, dungeonId: string) => hasUncertainMtDungeonRelease(prisma, userId, dungeonId),
+	hasCompletedMbegin: (userId: string) => hasCompletedMbeginForSewers(userId),
+	hasCompletedQuetzaco: async (userId: string) => {
+		const quetzaco = await prisma.monislDungeonCompletion.findUnique({
+			where: { userId_dungeonId: { userId, dungeonId: 'mquetz' } },
+			select: { finalMapId: true }
+		});
+		return quetzaco?.finalMapId === 'mquetz_0';
+	}
+};
+
 /** Check exact original entrance condition using Remastered's condition engine. */
 export async function assertMtDungeonEntry(
 	archive: MtDungeonArchive,
 	identity: MtSessionIdentity,
-	mapId: string
+	mapId: string,
+	reads = mtDungeonEntryReads
 ): Promise<void> {
 	const [dungeonId, stageIndex] = mapId.split('_');
 	// Players enter only through the first stage; later stages require trusted server transition.
@@ -76,12 +100,12 @@ export async function assertMtDungeonEntry(
 	const def = archive.definition(dungeonId!);
 	const place = Object.values(placeListv2).find(p => p.name === def.enter.place);
 	if (!place) throw new MtDungeonEntryError('unknown-mt-entry-place');
-	const user = await getDinozFightDataRequest(identity.leaderDinozId, identity.userId);
+	const user = await reads.group(identity);
 	if (!user) throw new MtDungeonEntryError('user-not-found');
 	const leader = user.dinoz.find((d: (typeof user.dinoz)[number]) => d.id === identity.leaderDinozId);
 	if (!leader || leader.leaderId !== null || leader.userId !== identity.userId)
 		throw new MtDungeonEntryError('not-owned-leader');
-	if (await hasUncertainMtDungeonRelease(prisma, identity.userId, def.id))
+	if (await reads.hasUncertainRelease(identity.userId, def.id))
 		throw new MtDungeonEntryError('fight-recovery-required');
 	if (leader.canRename) throw new MtDungeonEntryError('unnamed-dinoz');
 	if (user.dinoz.some((d: (typeof user.dinoz)[number]) => d.placeId !== place.placeId))
@@ -98,7 +122,7 @@ export async function assertMtDungeonEntry(
 	)
 		throw new MtDungeonEntryError('condition-not-met');
 	if (def.id === 'mbegin' && def.condition === 'mission(mbegin)') {
-		if (!(await hasCompletedMbeginForSewers(identity.userId))) {
+		if (!(await reads.hasCompletedMbegin(identity.userId))) {
 			throw new MtDungeonEntryError('condition-not-met');
 		}
 		return;
@@ -110,12 +134,8 @@ export async function assertMtDungeonEntry(
 		});
 		if (!evalCondition(context, condition)) throw new MtDungeonEntryError('condition-not-met');
 	}
-	if (def.id === 'mcuzco') {
-		const quetzaco = await prisma.monislDungeonCompletion.findUnique({
-			where: { userId_dungeonId: { userId: identity.userId, dungeonId: 'mquetz' } },
-			select: { finalMapId: true }
-		});
-		if (quetzaco?.finalMapId !== 'mquetz_0') throw new MtDungeonEntryError('condition-not-met');
+	if (def.id === 'mcuzco' && !(await reads.hasCompletedQuetzaco(identity.userId))) {
+		throw new MtDungeonEntryError('condition-not-met');
 	}
 }
 

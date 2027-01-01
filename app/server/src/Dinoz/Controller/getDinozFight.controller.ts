@@ -1,5 +1,5 @@
-import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import type { Prisma } from '../../../../prisma/index.js';
+import { assertFreeForWorld } from '../../Clan/Service/championshipOccupation.js';
 import { prisma } from '../../prisma.js';
 
 export async function getDinozFightDataRequest(
@@ -8,7 +8,22 @@ export async function getDinozFightDataRequest(
 	db: Pick<Prisma.TransactionClient, 'user' | 'dinoz'> = prisma,
 	readOnly = false
 ) {
-	const user = await db.user.findUnique({
+	const user = await getDinozGroupsFightDataRequest([dinozId], userId, db);
+
+	if (!readOnly && user?.dinoz.length) {
+		await assertFreeForWorld({ id: { in: user.dinoz.map(member => member.id) } }, db);
+	}
+	return user;
+}
+
+/** Fight data of several groups of the account, all in the same list. It checks nothing: it only reads. */
+export function getDinozGroupsFightDataRequest(
+	leaderIds: readonly number[],
+	userId: string,
+	db: Pick<Prisma.TransactionClient, 'user'> = prisma
+) {
+	const ids = [...leaderIds];
+	return db.user.findUnique({
 		where: { id: userId },
 		select: {
 			id: true,
@@ -63,14 +78,9 @@ export async function getDinozFightDataRequest(
 					}
 				},
 				where: {
-					OR: [{ id: dinozId }, { leaderId: dinozId }]
+					OR: [{ id: { in: ids } }, { leaderId: { in: ids } }]
 				}
 			}
 		}
 	});
-
-	if (!readOnly && user?.dinoz.length) {
-		await assertFreeForWorld({ id: { in: user.dinoz.map(member => member.id) } }, db);
-	}
-	return user;
 }

@@ -1,10 +1,10 @@
-import { isDojoActive } from '@dinorpg/core/models/dojo/availability.js';
 import { isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
 import { Condition } from '@dinorpg/core/models/conditions/conditions.js';
 import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/defaultConditionKeyMaps.js';
 import { DinozFiche, DinozFicheLite, DinozPublicFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DinozRestInfos } from '@dinorpg/core/models/dinoz/dinozRest.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { isDojoActive } from '@dinorpg/core/models/dojo/availability.js';
 import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -32,9 +32,9 @@ import {
 	UserRewards
 } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
-import { isPartyWaitingForMission } from '../../Mission/Service/missionMovement.js';
 import { getMissionDefinitionByKey } from '../../Mission/Controller/mission.registry.js';
 import { resolveDisplayedMissionGoal } from '../../Mission/Service/missionCurrent.service.js';
+import { isPartyWaitingForMission } from '../../Mission/Service/missionMovement.js';
 import { buildConditionContext } from '../conditions/buildConditionContext.js';
 import { UserForConditionCheck } from '../user/userConditionCheck.js';
 
@@ -101,13 +101,11 @@ export const toDinozFiche = (
 	currentTournament?: { id: string; levelLimit: number; phase?: TournamentPhase } | null,
 	completedClanActionKeys: string[] = []
 ): DinozFiche => {
-	const userForCondition = structuredClone(user);
 	const dinoz = user.dinoz.find(d => d.id === activeDinoz);
 	if (!dinoz) {
 		throw new ExpectedError('Inexistant dinoz');
 	}
-	userForCondition.dinoz = [dinoz];
-	const conditionContext = buildConditionContext(userForCondition, dinoz.id, defaultConditionKeyMaps, {
+	const conditionContext = buildConditionContext({ ...user, dinoz: [dinoz] }, dinoz.id, defaultConditionKeyMaps, {
 		activeFeatures: gameConfig.world.activeFeatures,
 		completedClanActionKeys
 	});

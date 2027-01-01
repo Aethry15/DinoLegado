@@ -12,6 +12,7 @@ import gameConfig from '../../config/game.config.js';
 import { getUrmaEdition, getUrmaTrackingKey } from '../../Events/Service/easterUrma.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 import { readMonislScenarioState } from '../../Scenario/Service/monislScenarioState.service.js';
+import type { MonislDialogReads } from '../Service/monislDialogReads.service.js';
 
 type DialogTransaction = Prisma.TransactionClient;
 
@@ -65,6 +66,8 @@ export type DialogContext = {
 		completedClanActionKeys: Set<string>;
 	};
 	now: Date;
+	/** Only when the dialogs of a whole account are listed. */
+	monisl?: MonislDialogReads;
 };
 
 type BuildDialogContextParams = {

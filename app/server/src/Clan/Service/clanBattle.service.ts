@@ -604,15 +604,25 @@ export async function assertNotInClanBattle(dinozIds: number[], db: Pick<Tx, 'cl
  */
 export async function isInChampionshipBattle(dinozId: number, db: Pick<Tx, 'clanBattleDinoz'> = prisma) {
 	const engaged = await db.clanBattleDinoz.findFirst({
-		where: {
-			dinozId,
-			state: 'active',
-			battle: { finishedAt: null, endAt: { gt: new Date() }, championshipMatch: { isNot: null } }
-		},
+		where: { dinozId, ...unfinishedChampionshipSlot() },
 		select: { id: true }
 	});
 	return engaged !== null;
 }
+
+/** isInChampionshipBattle for several Dinoz at once: the ones that are in one. */
+export async function dinozInChampionshipBattle(dinozIds: readonly number[]): Promise<Set<number>> {
+	const engaged = await prisma.clanBattleDinoz.findMany({
+		where: { dinozId: { in: [...dinozIds] }, ...unfinishedChampionshipSlot() },
+		select: { dinozId: true }
+	});
+	return new Set(engaged.map(slot => slot.dinozId));
+}
+
+const unfinishedChampionshipSlot = (): Prisma.ClanBattleDinozWhereInput => ({
+	state: 'active',
+	battle: { finishedAt: null, endAt: { gt: new Date() }, championshipMatch: { isNot: null } }
+});
 
 export async function assertCanLevelUpInChampionship(dinozId: number) {
 	if (await isInChampionshipBattle(dinozId)) throw new ExpectedError('clanBattle.noLevelUp');
