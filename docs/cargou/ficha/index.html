@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Cargou · Taller de DinoLegado</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				min-height: 100vh;
+				background: radial-gradient(ellipse at 42% 0, #404f42, transparent 74%), #152e29;
+				color: #ffe9bb;
+				font:
+					16px 'Trebuchet MS',
+					Arial,
+					sans-serif;
+			}
+			main {
+				max-width: 1010px;
+				padding: 30px 22px 36px;
+				margin: auto;
+			}
+			header,
+			.bar,
+			.actions,
+			.selects {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+			header {
+				margin-bottom: 22px;
+			}
+			h1 {
+				color: #ffe3a2;
+				font: bold 44px/1 Georgia;
+				margin: 7px 0 0;
+				letter-spacing: -1px;
+				text-shadow: 0 2px #201b13;
+			}
+			header small {
+				font-size: 12px;
+				letter-spacing: 2px;
+				text-transform: uppercase;
+				font-weight: bold;
+				color: #acd7b2;
+			}
+			button,
+			select,
+			a {
+				font: inherit;
+				cursor: pointer;
+				border: 1px solid #fff4bd40;
+				border-radius: 6px;
+				padding: 9px 14px;
+				background: #102820b5;
+				color: #fff1c7;
+				text-decoration: none;
+			}
+			button[aria-pressed='true'],
+			a:hover,
+			button:hover {
+				color: #412412;
+				background: #ffd98b;
+				border-color: #faebbb;
+			}
+			button:focus-visible,
+			a:focus-visible {
+				outline: 3px solid #a9ffe2;
+			}
+			.panes {
+				display: grid;
+				grid-template-columns: 308px minmax(0, 1fr);
+				align-items: start;
+				gap: 20px;
+			}
+			section {
+				background: #fbdb9c;
+				color: #562e18;
+				border: 2px solid #e9a84d;
+				box-shadow:
+					0 5px 15px #10160745,
+					inset 0 0 0 2px #74371c;
+				border-radius: 10px;
+				overflow: hidden;
+			}
+			.bar {
+				color: #fff4be;
+				font-weight: bold;
+				background: linear-gradient(#b16632, #8e411c);
+				padding: 10px 15px;
+				border-bottom: 2px solid #f6b951;
+				text-shadow: 0 1px 1px #653011;
+				min-height: 52px;
+			}
+			.bar a,
+			.bar button {
+				font-size: 14px;
+				padding: 5px 10px;
+			}
+			.bar button {
+				background: #60280c80;
+			}
+			.bar button[aria-pressed='true'],
+			.bar button:hover {
+				background: #ffda88;
+			}
+			canvas {
+				display: block;
+				height: auto;
+			}
+			#sheet {
+				width: 100%;
+				max-width: 274px;
+				margin: 0 auto;
+			}
+			#arena {
+				width: calc(100% - 28px);
+				margin: 14px auto 0;
+				outline: 1px solid #813711;
+			}
+			.controls {
+				padding: 14px 15px 17px;
+				font-size: 14px;
+				font-weight: bold;
+			}
+			#forms {
+				display: flex;
+				justify-content: center;
+				margin: 0 auto 15px;
+				gap: 5px;
+				font-size: 14px;
+			}
+			#forms button {
+				padding: 8px 15px;
+			}
+			label {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			output {
+				color: #96400e;
+			}
+			input {
+				accent-color: #92421d;
+				width: 100%;
+				margin: 10px 0;
+				cursor: pointer;
+			}
+			.states {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 5px;
+			}
+			.states button {
+				font-size: 13px;
+				font-weight: bold;
+				padding: 8px 0;
+				background: #fff1cb;
+				color: #763a1a;
+				border: 1px solid #c38648;
+			}
+			.states button[aria-pressed='true'] {
+				background: #944019;
+				color: #fff0ba;
+				border-color: #643217;
+			}
+			.selects {
+				gap: 6px;
+			}
+			.selects button {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 14px;
+			}
+			i {
+				display: block;
+				width: 18px;
+				height: 18px;
+				border-radius: 50%;
+				border: 1px solid #fff8;
+				box-shadow: 0 1px 2px #160c0866;
+			}
+			.actions {
+				justify-content: center;
+				gap: 8px;
+				margin: 23px 0 8px;
+				font-size: 14px;
+			}
+			footer {
+				color: #c7d7bf;
+				text-align: center;
+				font-size: 13px;
+				margin-top: 16px;
+			}
+			@media (max-width: 830px) {
+				.panes {
+					grid-template-columns: minmax(0, 1fr);
+					max-width: 636px;
+					margin: auto;
+				}
+				section:first-child {
+					width: min(100%, 310px);
+					margin: auto;
+				}
+				header {
+					justify-content: center;
+					text-align: center;
+					flex-direction: column;
+				}
+				main {
+					padding: 16px 10px;
+				}
+				.selects {
+					justify-content: center;
+					flex-wrap: wrap;
+				}
+				.selects button {
+					padding: 7px 9px;
+				}
+			}
+
+			#forms {
+				display: grid;
+				grid-template-columns: repeat(11, minmax(0, 1fr));
+				gap: 6px;
+				margin: 8px 0 18px;
+			}
+			#forms button {
+				padding: 2px 0 8px;
+				font-size: 14px;
+			}
+			#forms button img {
+				width: 100%;
+				max-width: 92px;
+				display: block;
+				margin: auto;
+			}
+			.palette {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 14px;
+				margin-bottom: 18px;
+			}
+			.picker {
+				background: #142820a3;
+				border: 1px solid #95ab7d55;
+				border-radius: 9px;
+				padding: 10px 14px 14px;
+			}
+			.row {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				font-size: 15px;
+				margin-bottom: 10px;
+			}
+			.row span {
+				font-size: 14px;
+				color: #dfebd8;
+			}
+			.shades {
+				display: flex;
+				gap: 6px;
+				flex-wrap: wrap;
+			}
+			.shades button {
+				padding: 0;
+				width: calc((100% - 66px) / 12);
+				aspect-ratio: 1;
+				border-radius: 50%;
+				border: 1px solid #ffffff55;
+				position: relative;
+			}
+			.shades button[aria-pressed='true'] {
+				outline: 2px solid #ffdb89;
+				outline-offset: 2px;
+			}
+			.shades button[aria-pressed='true']::after {
+				position: absolute;
+				inset: 0;
+				display: grid;
+				place-items: center;
+				content: '✓';
+				font-weight: bold;
+				color: white;
+				text-shadow:
+					0 1px 3px #2d1906,
+					0 0 3px #151410;
+			}
+			footer {
+				line-height: 1.55;
+			}
+			@media (max-width: 890px) {
+				.palette {
+					grid-template-columns: 1fr;
+					gap: 10px;
+				}
+				.shades button {
+					max-width: 36px;
+				}
+				#forms {
+					grid-template-columns: repeat(6, minmax(0, 1fr));
+				}
+				#forms button img {
+					max-width: 65px;
+				}
+			}
+			@media (max-width: 510px) {
+				.shades button {
+					width: calc((100% - 42px) / 8);
+				}
+				#forms {
+					grid-template-columns: repeat(4, minmax(0, 1fr));
+				}
+				#forms button {
+					font-size: 12px;
+				}
+				.row span {
+					font-size: 12px;
+				}
+				#forms {
+					gap: 4px;
+				}
+				.picker {
+					padding: 9px 10px 12px;
+				}
+				.selects button {
+					font-size: 13px;
+				}
+				header {
+					gap: 15px;
+					margin-bottom: 13px;
+				}
+			}
+			summary {
+				cursor: pointer;
+				font-weight: bold;
+				color: #ffd78c;
+			}
+			details {
+				margin: 0 0 15px;
+			}
+			#forms button {
+				font-size: 13px;
+				overflow-wrap: anywhere;
+			}
+			@media (max-width: 540px) {
+				.palette {
+					gap: 8px;
+				}
+				.shades button {
+					width: calc((100% - 42px) / 8);
+				}
+				.row {
+					flex-wrap: wrap;
+					gap: 3px;
+				}
+			}
+			.variant {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				align-items: center;
+				margin-bottom: 14px;
+			}
+			.variant label {
+				font-weight: bold;
+			}
+			.variant select {
+				min-width: 155px;
+				background: #153328;
+			}
+			.variant option {
+				color: #ffe9bb;
+				background: #153328;
+			}
+			.variant button {
+				font-size: 14px;
+			}
+			.variant button:disabled {
+				opacity: 0.55;
+				cursor: default;
+			}
+			.panes {
+				margin-bottom: 20px;
+			}
+			@media (max-width: 535px) {
+				.variant select {
+					min-width: 100px;
+					flex: 1;
+				}
+				.variant label {
+					font-size: 14px;
+				}
+				.variant select,
+				.variant button {
+					font-size: 13px;
+					padding: 8px 5px;
+				}
+				.variant {
+					gap: 7px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div>
+					<small>DinoLegado · Taller de color</small>
+					<h1>Cargou</h1>
+				</div>
+				<div class="selects" id="modes" role="group" aria-label="Paleta de colores">
+					<button>General</button><button>Winks</button><button>Winks especial</button><button>Todos (48)</button>
+				</div>
+			</header>
+			<div class="variant">
+				<label for="variant">Variante</label>
+				<select id="variant"></select>
+				<button id="original">Colores originales</button>
+			</div>
+			<div class="panes">
+				<section>
+					<div class="bar">Ficha <a id="cardSave" download="Cargou-ficha.png">Guardar PNG</a></div>
+					<canvas
+						id="sheet"
+						width="548"
+						height="644"
+						aria-label="Ficha del Cargou con nivel, vida y experiencia"
+					></canvas>
+					<div class="controls">
+						<label for="life">Vida actual <output id="pv"></output></label>
+						<input id="life" type="range" min="0" max="150" value="91" />
+						<div class="states" id="states"><button>Sano</button><button>Rasguños</button><button>Crítico</button></div>
+					</div>
+				</section>
+				<section>
+					<div class="bar">
+						Combate
+						<div id="maps"><button>Dojo</button> <button>Volcán</button></div>
+					</div>
+					<canvas
+						id="arena"
+						width="1220"
+						height="750"
+						aria-label="El Cargou en el centro del equipo izquierdo junto a otros cinco Dinos"
+					></canvas>
+					<div class="controls">
+						<label for="max">PV máximos de los Dinos <output id="scale"></output></label>
+						<input type="range" id="max" min="75" max="250" step="5" value="150" />
+					</div>
+				</section>
+			</div>
+			<details>
+				<summary>Combinaciones de ejemplo</summary>
+				<div id="forms" role="group" aria-label="Combinaciones de ejemplo"></div>
+			</details>
+			<div class="palette">
+				<div class="picker">
+					<div class="row"><b>Concha</b><span id="shellName" aria-live="polite"></span></div>
+					<div class="shades" role="group" aria-label="Color de la concha" id="shell"></div>
+				</div>
+				<div class="picker">
+					<div class="row"><b>Cuerpo pastel</b><span id="bodyName" aria-live="polite"></span></div>
+					<div class="shades" role="group" aria-label="Color del cuerpo" id="body"></div>
+				</div>
+			</div>
+			<div class="actions">
+				<a id="animate" href="../index.html">Animar con estos colores</a>
+				<a id="bodySave" download="Cargou-ficha.svg">Modelo de ficha · SVG</a
+				><a id="spriteSave" download="Cargou-combate.svg">Boceto simple · SVG</a
+				><a id="portraitSave" download="Cargou-retrato.png">Retrato · PNG</a
+				><a id="sceneSave" download="Cargou-dojo.png">Combate · PNG</a>
+			</div>
+			<footer>
+				El retrato lateral usa el dibujo de la ficha. La vida actual cambia las heridas y los PV máximos ajustan el
+				tamaño en combate.<br />48 tonos de concha y 48 de cuerpo · Los filtros conservan las combinaciones de origen
+				con el cuerpo en tonos pastel. El juego sigue sin cambios.
+			</footer>
+		</main>
+		<script src="../assets/recursos.js"></script>
+		<script src="modelo.js"></script>
+		<script src="../cargou.js"></script>
+		<script src="../movimientos.js"></script>
+		<script src="../escena.js"></script>
+		<script src="taller.js"></script>
+	</body>
+</html>

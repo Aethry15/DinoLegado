@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Cargou en combate · DinoLegado</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				min-height: 100vh;
+				background: #2f1a17;
+				color: #fce9bc;
+				font:
+					15px 'Trebuchet MS',
+					Arial,
+					sans-serif;
+			}
+			body {
+				background: radial-gradient(ellipse at 50% -20%, #713926, transparent 65%), #2f1a17;
+			}
+			main {
+				width: min(100%, 982px);
+				margin: 0 auto;
+				padding: 26px 18px;
+			}
+			header,
+			.bar,
+			footer,
+			.choice {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 10px;
+			}
+			h1,
+			h2,
+			p {
+				margin: 0;
+			}
+			h1 {
+				font-size: 30px;
+				letter-spacing: -0.8px;
+			}
+			h2 {
+				font-size: 17px;
+				color: #6a351d;
+			}
+			header {
+				margin-bottom: 20px;
+			}
+			header div {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+			}
+			#stamp {
+				width: 55px;
+				height: 55px;
+				border: 2px solid #eeb545;
+				outline: 2px solid #4f1e12;
+				background: #9a461e;
+			}
+			small {
+				display: block;
+				color: #edbe76;
+				font-weight: bold;
+				letter-spacing: 0.12em;
+				font-size: 11px;
+				text-transform: uppercase;
+			}
+			.stage {
+				display: grid;
+				grid-template-columns: minmax(0, 610px) 1fr;
+				gap: 22px;
+				align-items: start;
+			}
+			.frame {
+				position: relative;
+				box-shadow:
+					0 0 0 2px #e0a54b,
+					0 0 0 5px #713410,
+					0 9px 19px #1709076b;
+				margin: 4px 0 16px;
+			}
+			canvas#map {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+			button,
+			select,
+			a {
+				font: inherit;
+				text-decoration: none;
+				cursor: pointer;
+				border-radius: 5px;
+				font-weight: bold;
+				line-height: 1.2;
+			}
+			button,
+			select {
+				padding: 9px 13px;
+				border: 1px solid #c08749;
+				background: #52261b;
+				color: #ffe8b5;
+			}
+			button:hover,
+			button[aria-pressed='true'],
+			select:hover {
+				background: #903b20;
+				color: #fff1cc;
+				border-color: #ffd36d;
+				box-shadow: inset 0 0 0 1px #985121;
+			}
+			.bar {
+				flex-wrap: wrap;
+			}
+			.seg {
+				display: flex;
+				gap: 5px;
+			}
+			.gold {
+				background: linear-gradient(#d67a32, #9d401d);
+				border: 1px solid #f1b653;
+			}
+			.opts {
+				color: #582811;
+				background: linear-gradient(#fff0cb, #f4d197);
+				padding: 15px 14px 14px;
+				border-radius: 9px;
+				border: 2px solid #c88943;
+				box-shadow: inset 0 0 0 3px #ffe5ac;
+				min-width: 0;
+			}
+			#choose {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 4px;
+				margin-top: 11px;
+			}
+			#choose button {
+				background: #fff0c590;
+				color: #6b3919;
+				display: grid;
+				align-content: center;
+				justify-items: center;
+				gap: 2px;
+				border: 1px solid #d6a464;
+				font-size: 12.5px;
+				padding: 3px 0 5px;
+				min-width: 0;
+			}
+			#choose button[aria-pressed='true'],
+			#choose button:hover {
+				background: #ffdb78;
+				border-color: #914018;
+				box-shadow: inset 0 0 0 1px #b45827;
+			}
+			#choose canvas {
+				max-width: 100%;
+				height: auto;
+			}
+			#choose button:last-child {
+				grid-column: 2/3;
+			}
+			.pv {
+				padding-top: 19px;
+				color: #f1cea1;
+				margin-top: 15px;
+				border-top: 1px solid #9f6148;
+			}
+			input {
+				width: 100%;
+				accent-color: #e2a142;
+				cursor: pointer;
+				margin: 12px 0;
+			}
+			.pv p {
+				font-size: 14px;
+				line-height: 1.45;
+				max-width: 565px;
+			}
+			output {
+				font-size: 20px;
+				color: #fbc458;
+				font-weight: bold;
+			}
+			footer {
+				margin-top: 23px;
+				flex-wrap: wrap;
+				color: #d6ab87;
+				font-size: 13px;
+			}
+			footer button {
+				font-size: 14px;
+			}
+			footer a {
+				color: #f5d39c;
+				text-decoration: underline;
+			}
+			#name {
+				color: #f4c965;
+				font-size: 18px;
+			}
+			:focus-visible {
+				outline: 3px solid #479fc5;
+				outline-offset: 3px;
+			}
+			@media (max-width: 860px) {
+				main {
+					max-width: 644px;
+				}
+				.stage {
+					grid-template-columns: 1fr;
+				}
+				#choose {
+					grid-template-columns: repeat(5, 1fr);
+				}
+				#choose button:last-child {
+					grid-column: auto;
+				}
+			}
+			@media (max-width: 500px) {
+				main {
+					padding: 14px 11px;
+				}
+				body {
+					font-size: 14px;
+				}
+				h1 {
+					font-size: 21px;
+				}
+				#name {
+					display: none;
+				}
+				#stamp {
+					width: 44px;
+					height: 44px;
+				}
+				header {
+					margin-bottom: 12px;
+				}
+				#choose {
+					grid-template-columns: repeat(4, 1fr);
+				}
+				select,
+				button {
+					padding: 9px 10px;
+				}
+				.pv p {
+					font-size: 13px;
+				}
+				.pv {
+					padding-top: 10px;
+				}
+				footer {
+					font-size: 12px;
+				}
+				.opts {
+					padding: 12px 9px;
+				}
+				.seg {
+					gap: 4px;
+				}
+			}
+			.enlaces {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px 20px;
+				margin: 0 0 18px;
+			}
+			.enlaces a {
+				color: #ffe1a1;
+				font-size: 14px;
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+			.enlaces a:hover {
+				color: white;
+			}
+			.colors {
+				display: flex;
+				align-items: end;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 14px;
+			}
+			.colors label {
+				flex: 1;
+				min-width: 124px;
+				color: #ffe1a1;
+			}
+			.colors select {
+				display: block;
+				width: 100%;
+				margin-top: 4px;
+				padding-left: 10px;
+				border-left: 12px solid var(--chip);
+			}
+			.colors button {
+				font-size: 14px;
+			}
+			.colors button:disabled {
+				cursor: default;
+				opacity: 0.7;
+			}
+			@media (max-width: 500px) {
+				.colors select {
+					padding-right: 4px;
+				}
+				.colors button {
+					width: 100%;
+				}
+			}
+			.bar {
+				gap: 7px;
+			}
+			.bar button,
+			.bar select {
+				padding: 9px 9px;
+			}
+			.timeline {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin-top: 12px;
+				color: #ffdb95;
+				font-variant-numeric: tabular-nums;
+			}
+			.timeline input {
+				min-width: 60px;
+				flex: 1;
+			}
+			.timeline output {
+				font-size: 13px;
+				white-space: nowrap;
+			}
+			.timeline select {
+				font-size: 14px;
+				padding: 6px 9px;
+			}
+			#babaalTraining,
+			#decoy {
+				margin-top: 12px;
+				padding: 9px 12px;
+				background: #281615;
+				border-left: 3px solid #cfefff;
+				color: #ffe1a1;
+				line-height: 1.4;
+			}
+			#babaalTraining .choice {
+				flex-wrap: wrap;
+				gap: 5px 12px;
+			}
+			#babaalSkills {
+				margin: 7px 0;
+			}
+			#babaalSkills label {
+				display: flex;
+				align-items: center;
+				gap: 5px;
+				font-size: 14px;
+				padding: 4px 0;
+				cursor: pointer;
+				color: #fff3d5;
+			}
+			#babaalSkills input {
+				width: 16px;
+				height: 16px;
+				margin: 0;
+			}
+			#babaalSkills b {
+				color: #ffcd68;
+			}
+			#babaalState {
+				color: #bce3a7;
+				font-size: 14px;
+			}
+			#babaalState[data-locked] {
+				color: #ffb695;
+			}
+			#summon {
+				border-top: 1px solid #70402e;
+				padding-top: 7px;
+				color: #cfefff;
+				font-size: 14px;
+			}
+			.bar button:disabled,
+			.timeline input:disabled {
+				opacity: 0.55;
+				cursor: default;
+			}
+			#decoy {
+				border-color: #f2b85f;
+			}
+			#decoy .choice {
+				flex-wrap: wrap;
+				margin-bottom: 6px;
+			}
+			#decoy strong {
+				color: #ffcd68;
+			}
+			#decoy select {
+				padding: 5px 8px;
+				margin-left: 6px;
+			}
+			#turn {
+				margin-top: 6px;
+				color: #fff4d8;
+				font-weight: bold;
+			}
+			#woodTree {
+				margin-top: 12px;
+				padding: 12px;
+				background: #fff0cb;
+				border: 2px solid #cf9348;
+				border-radius: 8px;
+				color: #54290e;
+				font-size: 14px;
+				line-height: 1.4;
+			}
+			#woodTree .choice {
+				flex-wrap: wrap;
+			}
+			#woodTree h2 {
+				color: #486023;
+			}
+			#branches {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 6px;
+				margin: 10px 0;
+			}
+			#branches button {
+				padding: 8px 3px;
+				background: #ecd09a;
+				color: #603312;
+				font-size: 14px;
+			}
+			#branches button[aria-pressed='true'] {
+				background: #466326;
+				border-color: #334816;
+				box-shadow: inset 0 0 0 1px #86a857;
+				color: #fff8d2;
+			}
+			#branches small {
+				color: inherit;
+				font-size: 10px;
+				letter-spacing: 0.04em;
+			}
+			#woodTree input {
+				margin: 4px 0 8px;
+				accent-color: #4f7523;
+			}
+			#woodTree output {
+				color: #445e1b;
+				font-size: 15px;
+			}
+			#woodSummary {
+				border-top: 1px solid #c69b59;
+				margin-top: 9px;
+				padding-top: 8px;
+				font-weight: bold;
+			}
+			@media (max-width: 560px) {
+				.bar select {
+					width: 100%;
+					order: 3;
+				}
+				.timeline {
+					gap: 7px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div>
+					<canvas id="stamp" width="108" height="108"></canvas>
+					<section>
+						<small>DinoLegado · Vista previa</small>
+						<h1>Cargou en combate</h1>
+					</section>
+				</div>
+				<strong id="name">Clásico</strong>
+			</header>
+			<nav class="enlaces" aria-label="Ficha y láminas">
+				<a id="toSheet" href="./ficha/index.html">Ficha y colores</a
+				><a href="./combate/Variantes.png">13 variantes pastel</a
+				><a href="./laminas/Cargou-modular.png">Boceto de piezas</a
+				><a href="./combate/Babaal.mp4">Ver a Babaal en MP4</a>
+			</nav>
+			<div class="stage">
+				<section>
+					<div class="frame">
+						<canvas width="610" height="375" id="map" aria-label="Cargou en el centro del equipo izquierdo"></canvas>
+					</div>
+					<div class="bar">
+						<div class="seg"><button class="gold" id="play">Pausar</button><button id="reset">Reiniciar</button></div>
+						<select id="mode" aria-label="Acción">
+							<option value="serie">Secuencia completa</option>
+							<option value="senuelo">Caparazón Señuelo</option>
+							<option value="madera">Rama de Madera</option>
+							<option value="babaal">Invocación · Babaal</option>
+							<option value="duelo">Ataque y defensa</option>
+							<option value="reposo">En guardia</option>
+							<option value="grupo">Tres Cargou</option>
+						</select>
+						<div class="seg">
+							<button id="dojo" aria-pressed="true">Dojo</button
+							><button id="volcan" aria-pressed="false">Volcán</button>
+						</div>
+					</div>
+					<div class="timeline">
+						<input
+							id="seek"
+							type="range"
+							min="0"
+							value="0"
+							step="0.05"
+							max="14.8"
+							aria-label="Posición de la animación"
+						/>
+						<output id="clock" for="seek"></output>
+						<select id="speed" aria-label="Velocidad de reproducción">
+							<option value="0.25">¼ ×</option>
+							<option value="0.5">½ ×</option>
+							<option value="1" selected>1 ×</option>
+							<option value="1.5">1,5 ×</option>
+						</select>
+					</div>
+					<section id="babaalTraining" hidden aria-labelledby="babaalTitle">
+						<div class="choice">
+							<strong id="babaalTitle">Requisitos de Babaal</strong
+							><output id="babaalState" aria-live="polite"></output>
+						</div>
+						<div class="choice" id="babaalSkills" role="group" aria-label="Competencias del Cargou de prueba"></div>
+						<p id="summon" role="status"></p>
+					</section>
+					<section id="decoy" hidden aria-label="Caparazón Señuelo">
+						<div class="choice">
+							<strong>Vacío · Pasiva de raza · 0 energía</strong>
+							<label
+								>Primer rival<select id="first">
+									<option value="3">Sirain</option>
+									<option value="4">Wanwan</option>
+								</select></label
+							>
+						</div>
+						<p>
+							El primer Dino rival que inicia un asalto dirige todos sus asaltos al Cargou mientras este siga en
+							combate. Los demás eligen su objetivo con normalidad.
+						</p>
+						<p id="turn" role="status"></p>
+					</section>
+					<section id="woodTree" hidden aria-labelledby="woodTitle">
+						<div class="choice">
+							<h2 id="woodTitle">Rama de Madera</h2>
+							<strong>Cargou · Árbol normal</strong>
+						</div>
+						<div id="branches" role="group" aria-label="Comparar hasta qué nivel de la rama se ha aprendido">
+							<button data-level="1" aria-pressed="false"><small>Nivel 1</small>Caparazón</button>
+							<button data-level="2" aria-pressed="false"><small>Nivel 2 · P</small>Coraza de Musgo</button>
+							<button data-level="3" aria-pressed="true"><small>Nivel 3 · S</small>Espinas</button>
+						</div>
+						<div class="choice">
+							<label for="wood">Puntos de Madera</label><output for="wood" id="woodValue">21</output>
+						</div>
+						<input id="wood" type="range" min="5" max="40" value="21" />
+						<p><strong>Coraza de Musgo</strong> suma 15 puntos a la defensa de Madera.</p>
+						<p>
+							<strong>Espinas</strong> devuelve al atacante la mitad de la Madera del Cargou, redondeada hacia arriba,
+							por cada golpe cuerpo a cuerpo que cause daño. No consume PV y resiste Estado Primario.
+						</p>
+						<p id="woodSummary" role="status"></p>
+					</section>
+					<div class="colors">
+						<label>Concha<select id="shell"></select></label>
+						<label>Cuerpo pastel<select id="body"></select></label>
+						<button id="restore">Colores de la variante</button>
+					</div>
+					<div class="pv">
+						<div class="choice">
+							<label for="hp">PV máximos de los seis Dinos</label><output id="value" for="hp">150 PV</output>
+						</div>
+						<input type="range" min="100" max="250" step="5" value="150" id="hp" />
+						<p>
+							El Cargou elegido está en el centro del equipo izquierdo. Puedes pausar el combate para comparar su tamaño
+							y su trazo con los del Sirain rojo. Al elegir colores se conservan al cambiar de variante.
+						</p>
+					</div>
+				</section>
+				<aside class="opts">
+					<div class="choice">
+						<h2>Variantes del Cargou</h2>
+						<b>13</b>
+					</div>
+					<div id="choose"></div>
+				</aside>
+			</div>
+			<footer>
+				<button id="save">Guardar escena en PNG</button
+				><span
+					>Simulación local · Referencias de Eternal Twin ·
+					<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"
+						>CC BY-NC-SA 4.0</a
+					></span
+				>
+			</footer>
+		</main>
+		<script src="./assets/recursos.js"></script>
+		<script src="./ficha/modelo.js"></script>
+		<script src="./cargou.js"></script>
+		<script src="./movimientos.js"></script>
+		<script src="./assets/babaal.js"></script>
+		<script src="./babaal.js"></script>
+		<script src="./senuelo.js"></script>
+		<script src="./madera.js"></script>
+		<script src="./escena.js"></script>
+		<script>
+			window.ready = (async () => {
+				const a = await Batalla,
+					$ = i => document.getElementById(i),
+					map = $('map'),
+					state = {
+						id: 0,
+						t: 0,
+						hp: 150,
+						land: 0,
+						mode: 'serie',
+						first: +$('first').value,
+						level: 3,
+						wood: +$('wood').value,
+						training: Babaal.example
+					};
+				const initialMode = new URLSearchParams(location.search).get('modo');
+				if (['senuelo', 'madera', 'babaal'].includes(initialMode)) {
+					$('mode').value = state.mode = initialMode;
+				}
+				let running = !matchMedia('(prefers-reduced-motion: reduce)').matches,
+					last = 0;
+				for (const clip of CargouMotion.clips)
+					$('mode').add(new Option(clip.label, clip.key), $('mode').querySelector('[value=duelo]'));
+				const duration = () => CargouMotion.length(state.mode);
+				// Las casillas solo cambian el entrenamiento del ejemplo de Babaal.
+				const choices = Babaal.requirements.map(({ id, name, source }) => {
+					const label = document.createElement('label');
+					const input = document.createElement('input');
+					input.type = 'checkbox';
+					input.value = id;
+					input.checked = state.training.skills.includes(id);
+					const title = document.createElement('b');
+					title.textContent = name;
+					label.append(input, title, '· ' + source);
+					$('babaalSkills').append(label);
+					return { input, id, name };
+				});
+				function updateTraining() {
+					const skills = choices.filter(c => c.input.checked).map(c => c.id);
+					state.training = Babaal.learn({ race: 'cargou', tree: 'VANILLA', skills });
+					const missing = choices.filter(c => !c.input.checked).map(c => c.name);
+					$('babaalState').toggleAttribute('data-locked', missing.length > 0);
+					$('babaalState').textContent = missing.length ? 'Pendiente · ' + missing.join(', ') : 'Babaal aprendida';
+				}
+				updateTraining();
+				$('babaalSkills').onchange = () => {
+					updateTraining();
+					state.t = 0;
+					play(false);
+					paint();
+				};
+				const paint = () => {
+					const locked = state.mode === 'babaal' && !Babaal.knows(state.training);
+					if (locked) {
+						state.t = 0;
+						play(false);
+					}
+					$('play').disabled = $('reset').disabled = $('seek').disabled = locked;
+					const result = a.scene(map, state);
+					const invocation = state.mode === 'babaal' && result;
+					const turn = state.mode === 'senuelo' && result;
+					$('woodTree').hidden = state.mode !== 'madera';
+					if (state.mode === 'madera') {
+						const prefix = result.cleansed ? 'Tras Estado Primario · ' : '';
+						const message = result.focused
+							? prefix +
+								'Defensa de Madera ' +
+								result.defense +
+								' · Cargou pierde ' +
+								result.damage +
+								' PV' +
+								(result.returned ? ' · Espinas devuelve ' + result.returned + ' de daño.' : '.')
+							: 'El ataque va dirigido a Rokky. Las espinas del Cargou no se activan.';
+						if ($('woodSummary').textContent !== message) $('woodSummary').textContent = message;
+					}
+					$('decoy').hidden = !turn;
+					if (turn) {
+						const rival = a.poses.models[turn.actor].name;
+						const target = turn.focused ? 'Cargou' : 'Rokky';
+						const message = 'Asalto ' + (turn.index + 1) + ' de 3 · ' + rival + ' ataca a ' + target + '.';
+						if ($('turn').textContent !== message) $('turn').textContent = message;
+					}
+					const summon = $('summon');
+					$('babaalTraining').hidden = !invocation;
+					if (invocation) {
+						const count = invocation.steps[0]?.fids.length;
+						const message = invocation.blocked
+							? 'El mismo Cargou debe conocer las tres competencias para invocar a Babaal.'
+							: count
+								? 'Babaal · −' + Babaal.penalty + ' de iniciativa a cada uno de los ' + count + ' rivales.'
+								: 'Babaal reducirá en ' + Babaal.penalty + ' puntos la iniciativa de cada enemigo.';
+						if (summon.textContent !== message) summon.textContent = message;
+					}
+					$('seek').max = duration();
+					$('seek').value = state.t;
+					$('clock').value = state.t.toFixed(2) + ' / ' + duration().toFixed(2) + ' s';
+				};
+				const defaults = Cargou.variants.map(v => ({ ...v }));
+				const portraits = a.portrait.slice();
+				let custom = readColors();
+				let revision = 0;
+				function thumbnail(i) {
+					const canvas = $('choose').children[i].firstElementChild;
+					const g = canvas.getContext('2d');
+					g.clearRect(0, 0, canvas.width, canvas.height);
+					g.imageSmoothingQuality = 'high';
+					a.sprite(g, i, 32, 42, 1.52, { time: 0.36 });
+				}
+				function show() {
+					$('stamp').getContext('2d').drawImage(a.portrait[state.id], 0, 0);
+					paint();
+				}
+				async function applyColors() {
+					const i = state.id,
+						token = ++revision;
+					const v = Cargou.variants[i];
+					const { shell, body } = custom ?? { shell: defaults[i].shell, body: defaults[i].foot };
+					Object.assign(v, { shell, foot: body });
+					for (const [key, index] of Object.entries({ shell, body })) {
+						$(key).value = String(index);
+						$(key).style.setProperty('--chip', palette[key][index].color);
+					}
+					$('toSheet').href = './ficha/index.html?concha=' + shell + '&cuerpo=' + body + '&variante=' + i;
+					$('restore').disabled = !custom;
+					thumbnail(i);
+					const portrait = custom ? await a.makePortrait(i) : portraits[i];
+					if (token !== revision) return;
+					a.portrait[i] = portrait;
+					show();
+				}
+				function change(id) {
+					const prev = state.id;
+					if (prev !== id) {
+						Object.assign(Cargou.variants[prev], defaults[prev]);
+						a.portrait[prev] = portraits[prev];
+						thumbnail(prev);
+					}
+					state.id = id;
+					if (state.t >= duration()) {
+						state.t = 0;
+						if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true);
+					}
+					$('name').textContent = defaults[id].name;
+					Array.from($('choose').children).forEach((b, i) => b.setAttribute('aria-pressed', i === id));
+					return (window.colorsReady = applyColors());
+				}
+				for (const key of ['shell', 'body']) {
+					for (const i of order) {
+						const { name, color } = palette[key][i];
+						const opt = new Option(name, i);
+						opt.title = color;
+						$(key).add(opt);
+					}
+					$(key).onchange = () => {
+						custom = { shell: +$('shell').value, body: +$('body').value };
+						window.colorsReady = applyColors();
+					};
+				}
+				$('restore').onclick = () => {
+					custom = null;
+					window.colorsReady = applyColors();
+				};
+				defaults.forEach(({ name }, i) => {
+					const btn = document.createElement('button');
+					btn.append(a.layer(64, 46), name);
+					btn.onclick = () => change(i);
+					$('choose').append(btn);
+					thumbnail(i);
+				});
+				function play(v) {
+					running = v;
+					$('play').textContent = running ? 'Pausar' : 'Reproducir';
+					last = 0;
+				}
+				$('play').onclick = () => {
+					if (!running && state.t >= duration()) state.t = 0;
+					play(!running);
+					paint();
+				};
+				$('seek').oninput = () => {
+					play(false);
+					state.t = +$('seek').value;
+					paint();
+				};
+				$('reset').onclick = () => {
+					state.t = 0;
+					play(true);
+					paint();
+				};
+				$('hp').oninput = () => {
+					state.hp = +$('hp').value;
+					$('value').value = state.hp + ' PV';
+					paint();
+				};
+				$('mode').onchange = () => {
+					state.mode = $('mode').value;
+					state.first = +$('first').value;
+					state.t = 0;
+					if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true);
+					paint();
+				};
+				$('first').onchange = $('mode').onchange;
+				const branches = document.querySelectorAll('#branches button');
+				for (const button of branches)
+					button.onclick = () => {
+						state.level = +button.dataset.level;
+						for (const choice of branches) choice.setAttribute('aria-pressed', choice === button);
+						paint();
+					};
+				$('wood').oninput = () => {
+					state.wood = +$('wood').value;
+					$('woodValue').value = state.wood;
+					paint();
+				};
+				['dojo', 'volcan'].forEach(
+					(k, i) =>
+						($(k).onclick = () => {
+							state.land = i;
+							$('dojo').setAttribute('aria-pressed', !i);
+							$('volcan').setAttribute('aria-pressed', !!i);
+							paint();
+						})
+				);
+				$('save').onclick = () => {
+					const a = document.createElement('a');
+					a.href = map.toDataURL();
+					a.download = 'Cargou-' + Cargou.variants[state.id].name + '-' + state.hp + 'PV.png';
+					a.click();
+				};
+				function loop(ts) {
+					if (running && ts - last >= 24) {
+						if (last) state.t += Math.min(0.1, (ts - last) / 1000) * Number($('speed').value);
+						if (state.t >= duration()) {
+							if (['serie', 'muerte', 'babaal', 'senuelo', 'madera'].includes(state.mode)) {
+								state.t = duration();
+								play(false);
+							} else state.t %= duration();
+						}
+						last = ts;
+						paint();
+					}
+					requestAnimationFrame(loop);
+				}
+				await Babaal.ready;
+				await change(readVariant());
+				play(running);
+				requestAnimationFrame(loop);
+			})();
+		</script>
+	</body>
+</html>
