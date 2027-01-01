@@ -5,16 +5,33 @@ import { talkWhileFighting } from '../../src/fight/talkWhileFighting';
 /** The same steps as the Talk of the animation: wait for the actors, write, wait for the reader, vanish. */
 class Talk {
 	_casting: unknown[] = ['boss', 'dinoz'];
-	_bubble?: { x: number; y: number; _width: number; children: { x: number }[]; speedUp: () => void };
+	_bubble?: {
+		x: number;
+		y: number;
+		_width: number;
+		children: { x: number }[];
+		_index: number;
+		_message: string;
+		setText: (text: string) => void;
+	};
 	toDelete = false;
 	step = 0;
 	constructor(
 		public _scene: { settings: { autoSkip: number }; setClick: () => void },
 		public endCall: (() => void) | undefined,
+		public message: string,
 		public _fighter: { height: number; getRootContainer: () => { x: number; y: number } }
 	) {}
 	init() {
-		this._bubble = { x: 0, y: 40, _width: 150, children: [{ x: 0 }], speedUp: vi.fn() };
+		this._bubble = {
+			x: 0,
+			y: 40,
+			_width: 150,
+			children: [{ x: 0 }],
+			_index: 0,
+			_message: this.message,
+			setText: vi.fn()
+		};
 		this._scene.setClick();
 	}
 	update(_timer: unknown) {
@@ -35,8 +52,8 @@ function fightWith(position = { x: 290, y: 140 }) {
 	const states: Talk[] = [];
 	const history = {
 		states,
-		talk(): Talk | undefined {
-			return new Talk(scene, () => this.nextAction(), fighter);
+		talk(action = { message: 'Biosha' }): Talk | undefined {
+			return new Talk(scene, () => this.nextAction(), action.message, fighter);
 		},
 		registerState: (state: Talk) => void states.push(state),
 		nextAction: vi.fn()
@@ -75,14 +92,42 @@ describe('words said while the fight goes on', () => {
 		expect(bubble.children[0].x).toBeLessThan(0);
 	});
 
-	it('takes the previous phrase away when a new one is said', () => {
+	it('shows the full line at once and lets only speech wait for the previous bubble', () => {
 		const { fight, history, states } = fightWith();
 		talkWhileFighting(fight);
-		history.talk();
-		history.talk();
-		expect(states.map(state => state.step)).toEqual([2, 0]);
+		for (const message of ['first', 'second', 'third']) history.talk({ message });
+		expect(history.nextAction).toHaveBeenCalledTimes(3);
+		for (const state of states) state.update({});
+		expect(states[0]._scene.settings.autoSkip).toBeGreaterThanOrEqual(4);
+		expect(states[0]._bubble!.setText).toHaveBeenCalledWith('first');
+		expect(states[0]._bubble!._index).toBe(5);
+		expect(states[1]._bubble).toBeUndefined();
+		states[0].endTalk();
+		states[1].update({});
+		expect(states[1]._bubble).toBeUndefined();
+		states[0].toDelete = true;
+		states[1].update({});
+		expect(states[1]._bubble!.setText).toHaveBeenCalledWith('second');
+		states[2].update({});
+		expect(states[2]._bubble).toBeUndefined();
+		states[1].toDelete = true;
+		states[2].update({});
+		expect(states[2]._bubble!.setText).toHaveBeenCalledWith('third');
 	});
-
+	it.each(['es', 'fr', 'de', 'en'] as const)('recovers all Biosha keys in %s', async lang => {
+		const { default: catalog } = await import('../../src/i18n/locales/' + lang.toUpperCase() + '.json');
+		const { fight, history, states } = fightWith();
+		talkWhileFighting(fight, lang);
+		for (const [key, value] of Object.entries(catalog.biosha.taunts)) {
+			history.talk({ message: 'biosha.taunts.' + key });
+			expect(states.at(-1)?.message).toBe(value);
+		}
+		history.talk({ message: 'biosha.rageOpening' });
+		expect(states.at(-1)?.message).toBe(catalog.biosha.rageOpening);
+		history.talk({ message: 'biosha.taunts.unknown' });
+		expect(states).toHaveLength(27);
+		expect(history.nextAction).toHaveBeenCalledTimes(28);
+	});
 	it('leaves alone a fight it does not know', () => {
 		expect(() => talkWhileFighting({})).not.toThrow();
 		expect(() => talkWhileFighting({ _history: {} })).not.toThrow();
