@@ -26,9 +26,10 @@ export function fighterHover(
 	const tip = document.createElement('div');
 	tip.setAttribute('role', 'tooltip');
 	tip.style.cssText =
-		'position:fixed;pointer-events:none;z-index:10000;background:#57230ef5;color:#fff2cc;border:1px solid #ffce68;border-radius:5px;padding:5px 10px;font:bold 13px Verdana;box-shadow:0 2px 6px #30110066;max-width:75vw;overflow-wrap:anywhere';
+		'position:fixed;pointer-events:none;z-index:10000;background:linear-gradient(125deg,rgba(95,43,20,.83),rgba(53,20,9,.72));color:#fff6df;border:1px solid #f4c36b;border-radius:7px;padding:7px 12px;font:bold 12px Verdana,sans-serif;text-shadow:0 1px 2px #321505;box-shadow:inset 0 0 0 2px #511b0866,0 2px 6px #30110055;max-width:75vw;overflow-wrap:anywhere';
 	const title = document.createElement('div');
-	title.style.cssText = 'color:#ffda76;font-weight:bold;margin-bottom:3px';
+	title.style.cssText =
+		'color:#ffe393;font-size:14px;line-height:1.25;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid #ffd58277;';
 	const details = document.createElement('div');
 	details.style.cssText = 'font-weight:normal;white-space:pre-line;line-height:1.45';
 	tip.append(title, details);
@@ -48,7 +49,7 @@ export function fighterHover(
 		if (details.textContent !== text) details.textContent = text;
 		tip.hidden = false;
 		tip.style.left = Math.max(4, Math.min(x + 10, window.innerWidth - tip.offsetWidth - 6)) + 'px';
-		tip.style.top = (y > tip.offsetHeight + 14 ? y - tip.offsetHeight - 12 : y + 12) + 'px';
+		tip.style.top = (y > tip.offsetHeight + 22 ? y - tip.offsetHeight - 20 : y + 12) + 'px';
 	}
 
 	function hide() {
