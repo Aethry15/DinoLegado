@@ -55,6 +55,223 @@
 		"capacity": "Your team has reached its active Dino limit.",
 		"loadFailed": "The shop could not be refreshed. Please try again."
 	},
+	"clanWar": {
+		"teaser": {
+			"coming": "More of them every night…",
+			"here": "The horns are sounding!",
+			"days": "day | days",
+			"picture": "From the wall, the Captain of the Guard watches a valley full of fires"
+		},
+		"tabs": {
+			"battle": "War",
+			"castle": "Improvements and spells",
+			"ranking": "Ranking"
+		},
+		"title": "Clan war",
+		"help": "Each clan raises a castle that makes mana: the clan with the most at the end wins. Bring a rival castle down to take part of theirs; if it still stands when the war ends, you take nothing. Bring the King his offering every day: it gives you Honour and, without it, he helps himself to your mana. In an assault, single-use items are spent, and a Dinoz that falls cannot fight again until that war ends.",
+		"none": "The next war has no date yet.",
+		"phase": {
+			"scheduled": "The war starts in {time}",
+			"truce": "Truce: wars can be declared in {time}",
+			"war": "The war ends in {time}",
+			"finished": "The war is over"
+		},
+		"time": {
+			"days": "{days} d {hours} h",
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min"
+		},
+		"life": "{life} / {max} HP",
+		"level": "Level {level}",
+		"honor": "Honour",
+		"days": "Days towards your prize",
+		"offering": {
+			"title": "Offering to the King",
+			"bring": "Deliver",
+			"gives": "Gives {honor} Honour.",
+			"toll": "Without it, the King will take {percent} % of the mana tonight.",
+			"done": "Delivered. Tomorrow he will ask for something else."
+		},
+		"raise": {
+			"title": "Raise the castle again",
+			"pay": "Pay",
+			"takes": "Takes {hours} hours. Each day without paying costs {honor} Honour."
+		},
+		"haste": {
+			"title": "Speed up the rebuilding",
+			"give": "1 hour less"
+		},
+		"noCastle": "This clan has no castle.",
+		"build": "Raise the castle",
+		"rebuild": "In ruins: rises again in {time}",
+		"protected": "Protected for {time}",
+		"inRuins": "In ruins",
+		"morale": "Morale: {morale} / {max}",
+		"moraleHelp": "Each assault driven back with the wall unharmed raises it by {gain}. At 100, the defenders will carry out a heroic action.",
+		"moraleFull": "The defenders will carry out a heroic action in the next assault!",
+		"heroic": {
+			"farewell": "The attackers left through a black hole and cannot attack for 7 hours.",
+			"airDefence": "The defenders flew throughout the fight, losing 1 HP a turn.",
+			"bloodTaste": "The defenders had twice their life.",
+			"initiative": "One defender acted first and nobody could dodge its assaults.",
+			"poisonedArrows": "The attackers started out poisoned.",
+			"repairs": "A goblin repaired up to 30 HP of the wall.",
+			"immortals": "Nothing could hurt the defenders.",
+			"ghosts": "The defenders were intangible.",
+			"ravagers": "Four smashrooms for each attacker came out to defend.",
+			"braveArmor": "The defenders had more armor."
+		},
+		"works": {
+			"title": "Castle improvements",
+			"note": "They are built one at a time with the treasure's ingredients, and lost if the castle falls.",
+			"start": "Build ({time})",
+			"ready": "Ready in {time}",
+			"armor": {
+				"1": "Wood Plating",
+				"2": "Steel Plating",
+				"3": "Hardened Steel Plating",
+				"effect": "Each strike takes {life} HP less off the wall."
+			},
+			"swamp": {
+				"1": "Waterlogged",
+				"2": "Mud",
+				"3": "Sticky Swamp",
+				"effect": "Those who attack the castle rest {time} longer."
+			},
+			"walls": {
+				"1": "Patching Up",
+				"2": "Strengthening",
+				"3": "Fortification",
+				"effect": "The wall has {life} more HP."
+			},
+			"builder": {
+				"1": "Apprentice Builder",
+				"2": "Experienced Builder",
+				"3": "Master Builder",
+				"effect": "Repairs 1 HP every {hours} h."
+			},
+			"cage": {
+				"1": "Smashroom Cage",
+				"2": "Flamelet Cage",
+				"3": "Korgon Cage",
+				"effect": "A monster helps the defenders."
+			}
+		},
+		"spells": {
+			"title": "Castle spells",
+			"note": "Whoever casts them pays with their own gold. Single-use spells are spent on an assault your castle receives and can be cast once a day; Defensive Reinforcements last 24 hours and the others until the war ends, even if the castle falls. Mercenaries, Absolute Terror, Abomination and Defensive Reinforcements never work together: one of them works in each assault and the others wait.",
+			"cast": "Cast",
+			"active": "Active",
+			"activeFor": "Active for {time}",
+			"ready": "Ready: {count}",
+			"today": "Already cast today",
+			"confirm": "Cast {spell}? You will pay {gold} gold out of your own pocket.",
+			"mercenaries": {
+				"name": "Mercenaries",
+				"effect": "1 more guard comes out to face the next assault."
+			},
+			"drought": {
+				"name": "Thousand-Year Drought",
+				"effect": "In the next fight, the Water of every fighter is set to zero."
+			},
+			"overload": {
+				"name": "High Voltage",
+				"effect": "In the next fight, the Lightning of every fighter is set to zero."
+			},
+			"terror": {
+				"name": "Absolute Terror",
+				"effect": "One attacker flees when the next fight starts, unless it is alone."
+			},
+			"mirror": {
+				"name": "Mirrored Shield",
+				"effect": "The next attacker to use Hypnosis joins your side."
+			},
+			"abomination": {
+				"name": "Abomination",
+				"effect": "Prepares a special welcome for the next attackers! It will fight beside your defenders."
+			},
+			"reinforcements": {
+				"name": "Defensive Reinforcements",
+				"effect": "For 24 hours, 1 more guard comes out to defend in every assault."
+			},
+			"victoryWind": {
+				"name": "Morale Boost",
+				"effect": "Each defence raises Morale twice as much."
+			},
+			"red": {
+				"name": "Red Respray",
+				"effect": "Gives your castle a red tint. It doesn't do much, but it looks good."
+			},
+			"black": {
+				"name": "Black Beauty",
+				"effect": "Gives your castle a dark tint. It doesn't do much, but it looks good."
+			}
+		},
+		"guards": "Defenders ({count})",
+		"move": "Move {name}",
+		"order": {
+			"hint": "Tap the ones you want to move, or sort them by:",
+			"level": "Level",
+			"life": "Health",
+			"undo": "Undo",
+			"search": "Dinoz or master",
+			"chosen": "{count} chosen | {count} chosen",
+			"place": "Place",
+			"move": "Move",
+			"cancel": "Cancel",
+			"out": "Out of action ({count})"
+		},
+		"withdraw": "Withdraw",
+		"defend": "Defend",
+		"defending": "Your Dinoz is defending the castle.",
+		"withdrawn": "Your Dinoz stopped defending the castle.",
+		"bringGuard": "Bring a Dinoz to {place} to defend the castle.",
+		"lateJoin": "You joined the clan after the war had started: you can fight in the next one.",
+		"guardBlocked": {
+			"dead": "No life left",
+			"busy": "Busy"
+		},
+		"wars": "Wars",
+		"outcome": {
+			"won": "Victory",
+			"lost": "Defeat",
+			"held": "The castles held out",
+			"cancelled": "Interrupted"
+		},
+		"refunded": "Interrupted: ingredients returned",
+		"raiders": "Attackers",
+		"hidden": "Castle not found yet",
+		"opens": "First assault in {time}",
+		"damage": "Damage",
+		"mana": "Mana",
+		"atStake": "Mana at stake",
+		"ready": "Ready to attack",
+		"resting": "Resting: {time}",
+		"fallen": "Out until this war ends",
+		"fellAgainst": "Fell against {clan}",
+		"recovers": "Fights again in {time}",
+		"assaultWon": "{name} strikes the wall: {damage} HP, {mana} mana at stake",
+		"assaultLost": "{name} is stopped by the defence",
+		"watch": "Watch",
+		"close": "Close",
+		"declarationCost": "Price of declaring war",
+		"declare": "Declare",
+		"declareConfirm": "Declare war on {clan}? It will last 40 hours, and the assaults will begin in 10 minutes.",
+		"honorCost": "It will cost you {honor} Honour.",
+		"honorPrize": "If you bring their castle down, you will win {honor} Honour.",
+		"blocked": {
+			"phase": "Not yet",
+			"sameClan": "Your clan",
+			"ownCastle": "Your castle is in ruins",
+			"rivalCastle": "In ruins",
+			"alreadyDeclared": "You already declared a war",
+			"tooManyToday": "You already declared 3 wars today",
+			"rivalBusy": "Two clans already attack it",
+			"alreadyAtWar": "At war with you",
+			"rivalProtected": "Protected",
+			"rivalHonor": "Too much Honour"
+		}
+	},
 	"clanBattle": {
 		"occupied": "The Dino is currently in combat.",
 		"pageTitle": "DinoLegado [ Clan Championship ]",
@@ -392,7 +609,10 @@
 		"elementalMasterSphere": "The Elemental Master offers you: {sphere}",
 		"view": "View",
 		"bastilleDayReward": "Happy Bastille Day! Here is your daily gift:<br><br>{rewards}",
+		"clanWarDeclared": "**{clan}** declared war on your clan.",
+		"clanCastleFallen": "**{clan}** destroyed your clan's castle.",
 		"clanChampionshipReward": "The Clan Championship is over! Your clan's prize:<br><br>{rewards}",
+		"clanWarReward": "The Clan war is over! Your clan's prize:<br><br>{rewards}",
 		"npcMissionsCompleted": {
 			"dinoz": "{name} completed all of {npc}'s missions! Reward: {potions} Madam Irma's Potions.",
 			"account": "This is the first time your account completes {npc}'s missions! Extra reward: {potions} Madam Irma's Potions.",
@@ -768,6 +988,7 @@
 					"DISCUSSION_DELETE_MESSAGE": "Can delete messages from discussion thread",
 					"CLAN_EDIT_BANNER": "Can change the Clan banner",
 					"CLAN_EDIT_LANG": "Can change the language of the Clan",
+					"CLAN_WAR": "Can lead the clan war",
 					"CLAN_EDIT_NAME": "Can change the Clan name"
 				},
 				"nickname": "Player's nickname",
@@ -1495,6 +1716,50 @@
 		"resetSavingsWarning": "You will also lose any outstanding bank deposits."
 	},
 	"toast": {
+		"clanWar": {
+			"noSeason": "No clan war has been announced.",
+			"seasonRunning": "The current war is not over yet.",
+			"closed": "The clan war is not open now.",
+			"noCastle": "The clan has no castle.",
+			"alreadyBuilt": "Your clan already has a castle.",
+			"inRuins": "The castle is in ruins.",
+			"rebuilding": "The castle is already being rebuilt.",
+			"notRebuilding": "The castle is not being rebuilt.",
+			"offeringDone": "Today's offering has already been delivered.",
+			"workUnderWay": "An improvement is already being built.",
+			"workComplete": "That improvement is already complete.",
+			"spell": {
+				"active": "That spell is already active.",
+				"today": "That spell has already been cast today."
+			},
+			"notEnoughIngredients": "The clan's treasure is short of ingredients.",
+			"noRight": "You are not allowed to lead your clan's war.",
+			"lateJoin": "You joined the clan after the war had started: you can fight in the next one.",
+			"dinozBusy": "One of the Dinoz is busy or has no life left.",
+			"elsewhere": "The Dinoz must be where the castle stands.",
+			"alreadyGuard": "This Dinoz is already defending the castle.",
+			"notGuard": "This Dinoz is not defending the castle.",
+			"guardCannotTravel": "This Dinoz is defending its clan's castle: withdraw it before travelling.",
+			"guardCannotAttack": "One of the Dinoz is defending your castle: withdraw it before attacking.",
+			"notAtWar": "Your clan is not at war with that clan.",
+			"tooSoon": "The first assault may be made in {minutes} min.",
+			"castleNotHere": "The rival castle is not here.",
+			"fallen": "{name} fell in this war and cannot fight until it ends.",
+			"otherSide": "{name} already fought for the other clan in this war.",
+			"resting": "{name} is resting and may attack in {minutes} min.",
+			"declaration": {
+				"phase": "Not yet.",
+				"sameClan": "Your clan.",
+				"ownCastle": "Your castle is in ruins.",
+				"rivalCastle": "In ruins.",
+				"alreadyDeclared": "You already declared a war.",
+				"tooManyToday": "You already declared 3 wars today.",
+				"rivalBusy": "Two clans already attack it.",
+				"alreadyAtWar": "At war with you.",
+				"rivalProtected": "Protected.",
+				"rivalHonor": "Over 20 more Honour than you."
+			}
+		},
 		"predictionClosed": "This battle is closed. Refresh your predictions.",
 		"predictionAlreadyPicked": "You already made a prediction this round.",
 		"predictionOwnClan": "You cannot pick a battle involving your clan.",
@@ -4060,6 +4325,7 @@
 		"confirm": {
 			"stop_concen": "Your Dinoz may try to stop concentrating at any time.",
 			"enter_portal": "Prepare yourself well; no one knows what dangers await you on the other side!",
+			"castle_attack": "Your group will storm the castle of {clan}. Do you want to continue?",
 			"tower_attack": "Taking control of the Devourer requires fighting its current defenders. Do you want to continue?",
 			"stop_defend_tower": "Your Dinoz will stop defending the Devourer. Someone else could take control of it! Are you sure you want to continue?",
 			"stop_union": "Your Dinoz can leave the group trying to open the gate at any time.",
@@ -4102,6 +4368,9 @@
 			"CEF": "Dear customer, welcome to the Lavapit Training Center!",
 			"stop_concen": "Your Dinoz may try to stop concentrating at any time.",
 			"enter_portal": "The portal to the Dark World is open. Your Dinoz can now enter it.",
+			"castle_attack": "Storm the rival castle with your group. It costs neither your daily action nor your Dinoz' life.",
+			"castle_defend": "Post this Dinoz in your clan's castle. It cannot travel until you withdraw it.",
+			"castle_sdefend": "Withdraw this Dinoz from the castle's defence.",
 			"tower_attack": "Another player already controls the Devourer. You will have to fight to take control of it and harvest its precious seeds.",
 			"tower_defend": "No one currently controls the Devourer. Take this opportunity to seize control!",
 			"stop_defend_tower": "If you relinquish control of the Devourer, you will have to fight again to regain it. Other players are surely waiting for the opportunity to seize it themselves!",
@@ -4154,6 +4423,9 @@
 			"CEF": "Lavapit Training Center",
 			"stop_concen": "Stop concentrating",
 			"enter_portal": "Enter the Portal",
+			"castle_attack": "Attack the castle",
+			"castle_defend": "Defend the castle",
+			"castle_sdefend": "Stop defending the castle",
 			"tower_attack": "Take Control of the Devourer",
 			"tower_defend": "Defend the Devourer",
 			"stop_defend_tower": "Relinquish Control",
@@ -4171,6 +4443,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "Farewell!",
+			"airDefence": "Air defence!",
+			"bloodTaste": "Taste of blood!",
+			"initiative": "Heroic initiative!",
+			"poisonedArrows": "Poisoned arrows!",
+			"repairs": "Emergency repairs!",
+			"immortals": "Immortal soldiers!",
+			"ghosts": "Ghost army!",
+			"ravagers": "Ravagers!",
+			"braveArmor": "Armor of the brave!"
+		},
 		"pageName": "Fight!",
 		"continue": "Continue",
 		"win": "You **win** this fight!",
@@ -4410,6 +4694,8 @@
 		},
 		"step": {
 			"capture": "**{fighter}** was captured and changed sides.",
+			"castle": "The castle wall has {life} / {max} HP.",
+			"attackCastle": "{name} strikes the wall: {damage} HP.",
 			"timeLimit": "The fight will last at maximum {time} units of time.",
 			"timeOut": "The battle ended as it reached its maximum hardness.",
 			"arrive": "**{name}** has arrived !",

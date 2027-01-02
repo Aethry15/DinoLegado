@@ -1,3 +1,4 @@
+import { CLAN_HEROIC_ACTIONS } from '@dinorpg/core/models/clan/clanHeroics.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
@@ -5,9 +6,9 @@ import type { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { FightStatus } from '@dinorpg/core/models/fight/fightStatus.js';
 import { type FightStep, LeaveAnimation, type StepFighter } from '@dinorpg/core/models/fight/fightStep.js';
 import {
-	FighterProperty,
 	AuraFxType,
 	DinoAction,
+	FighterProperty,
 	FinishState,
 	LifeEffect,
 	SkillFxType,
@@ -766,6 +767,22 @@ describe('Yakuzi and Igor fight dialogue', () => {
 				);
 				expect(line.text.text).toBe(text);
 			}
+		}
+	});
+});
+
+describe('heroic actions of a clan castle', () => {
+	it.each(Object.entries({ DE, EN, ES, FR }))('are announced in %s without stopping the fight', (locale, messages) => {
+		const i18n = createI18n({ legacy: false, locale, messages: { [locale]: messages }, fallbackLocale: false });
+		const translate = (key: string) => i18n.global.t(key);
+		for (const heroic of CLAN_HEROIC_ACTIONS) {
+			const text = `fight.heroic.${heroic}`;
+			expect(i18n.global.te(text)).toBe(true);
+			expect(i18n.global.te(`clanWar.heroic.${heroic}`)).toBe(true);
+			const line: FightStep = { action: 'fightText', text: { type: 'announce', text, announcerFid: 11 } };
+			const animation = transpileFight([], [line], translate, false);
+			expect(animation).toContainEqual({ action: DinoAction.ANNOUNCE, fid: 11, message: translate(text) });
+			expect(animation?.some(step => step.action === DinoAction.TEXT)).toBe(false);
 		}
 	});
 });

@@ -52,6 +52,27 @@ export interface TimeLimitStep {
 	time: number;
 }
 
+/** The castle the defenders stand before. Comes once, before the fighters arrive. */
+export interface CastleStep {
+	action: 'castle';
+	life: number;
+	maxLife: number;
+	/** Levels of its plates, swamp and builder, and whether there is a monster's cage: none in older fights. */
+	armor?: number;
+	ground?: number;
+	repair?: number;
+	cage?: boolean;
+	/** 1 when painted red and 2 when painted black. */
+	color?: number;
+}
+
+/** A surviving attacker strikes the wall, once the defence is beaten. */
+export interface AttackCastleStep {
+	action: 'attackCastle';
+	fid: number;
+	damage: number;
+}
+
 // Mark the timeout of the fight. Attach the last time increment to deplete the timeout bar.
 export interface TimeoutStep {
 	action: 'timeOut';
@@ -335,6 +356,8 @@ export interface EnchantStep {
 
 export type FightStep =
 	| TimeLimitStep
+	| CastleStep
+	| AttackCastleStep
 	| TimeoutStep
 	| PrepareStep
 	| ArriveStep

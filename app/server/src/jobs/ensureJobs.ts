@@ -8,6 +8,7 @@ import { WAND_DUEL_DURATION_MS } from '@dinorpg/core/models/wandDuel/wandDuel.js
 
 import { BIOSHA_EVENT_JOB_KEY } from '../Biosha/Service/bioshaEvent.service.js';
 import { CLAN_BATTLE_JOB_KEY } from '../Clan/Service/clanBattle.service.js';
+import { CLAN_WAR_JOB_KEY } from '../Clan/Service/clanWar.service.js';
 import { SPECIAL_REINCARNATION_YEAR_JOB_KEY } from '../Dinoz/Service/specialReincarnationYear.service.js';
 import { getNextMarketOfferExpirationDate } from '../Market/Service/expireMarketOffers.service.js';
 import {
@@ -34,7 +35,8 @@ import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 export async function ensureJobsExist(
 	clanChampionshipEnabled = false,
 	bioshaStart: Date | null = null,
-	wandDuelStart: Date | null = null
+	wandDuelStart: Date | null = null,
+	clanWarEnabled = false
 ) {
 	// Bioshas Atack: with a start date, or until the last one is closed and its prizes are given.
 	if (bioshaStart || (await prisma.bioshaEvent.count({ where: { rewardedAt: null } }))) {
@@ -99,6 +101,27 @@ export async function ensureJobsExist(
 	} else {
 		await prisma.jobDefinition.updateMany({
 			where: { key: CLAN_BATTLE_JOB_KEY, enabled: true },
+			data: { enabled: false }
+		});
+	}
+	if (clanWarEnabled) {
+		await prisma.jobDefinition.upsert({
+			where: { key: CLAN_WAR_JOB_KEY },
+			create: {
+				key: CLAN_WAR_JOB_KEY,
+				name: 'Clan war: castles rebuilt, wars over and seasons',
+				type: 'INTERVAL',
+				timezone: 'UTC',
+				intervalMs: 60_000,
+				nextRunAt: new Date(),
+				lockTimeoutS: 120,
+				enabled: true
+			},
+			update: { enabled: true }
+		});
+	} else {
+		await prisma.jobDefinition.updateMany({
+			where: { key: CLAN_WAR_JOB_KEY, enabled: true },
 			data: { enabled: false }
 		});
 	}

@@ -55,6 +55,223 @@
 		"capacity": "Votre équipe a atteint la limite de Dinos actifs.",
 		"loadFailed": "Impossible d’actualiser la boutique. Réessayez."
 	},
+	"clanWar": {
+		"teaser": {
+			"coming": "Chaque nuit, ils sont plus nombreux…",
+			"here": "Les cors retentissent !",
+			"days": "jour | jours",
+			"picture": "Depuis la muraille, la Capitaine de la Garde surveille une vallée pleine de feux"
+		},
+		"tabs": {
+			"battle": "Guerre",
+			"castle": "Améliorations et sorts",
+			"ranking": "Classement"
+		},
+		"title": "Guerre des clans",
+		"help": "Chaque clan élève un château qui produit du mana : le clan qui finit avec le plus de mana gagne. Fais tomber un château rival pour emporter une partie du sien ; s'il tient encore debout à la fin de la guerre, tu n'emportes rien. Livre chaque jour l'offrande du Roi : elle te donne de l'Honneur et, sans elle, il se paie en mana. Pendant les assauts, les objets à usage unique sont consommés, et un Dinoz qui tombe ne peut plus se battre avant la fin de cette guerre.",
+		"none": "La prochaine guerre n'a pas encore de date.",
+		"phase": {
+			"scheduled": "La guerre commence dans {time}",
+			"truce": "Trêve : on pourra déclarer la guerre dans {time}",
+			"war": "La guerre se termine dans {time}",
+			"finished": "La guerre est terminée"
+		},
+		"time": {
+			"days": "{days} j {hours} h",
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min"
+		},
+		"life": "{life} / {max} PV",
+		"level": "Niveau {level}",
+		"honor": "Honneur",
+		"days": "Jours pour ta récompense",
+		"offering": {
+			"title": "Offrande au Roi",
+			"bring": "Livrer",
+			"gives": "Donne {honor} d'Honneur.",
+			"toll": "Sans elle, le Roi prendra {percent} % du mana cette nuit.",
+			"done": "Livrée. Demain, il demandera autre chose."
+		},
+		"raise": {
+			"title": "Relever le château",
+			"pay": "Payer",
+			"takes": "Il faut {hours} heures. Chaque jour sans payer coûte {honor} d'Honneur."
+		},
+		"haste": {
+			"title": "Accélérer la reconstruction",
+			"give": "1 heure de moins"
+		},
+		"noCastle": "Ce clan n'a pas de château.",
+		"build": "Élever le château",
+		"rebuild": "En ruines : relevé dans {time}",
+		"protected": "Protégé pendant {time}",
+		"inRuins": "En ruines",
+		"morale": "Moral : {morale} / {max}",
+		"moraleHelp": "Chaque assaut repoussé sans dégâts à la muraille l'augmente de {gain}. À 100, les défenseurs accompliront une action héroïque.",
+		"moraleFull": "Les défenseurs accompliront une action héroïque au prochain assaut !",
+		"heroic": {
+			"farewell": "Les attaquants sont partis dans un trou noir et ne peuvent plus attaquer pendant 7 heures.",
+			"airDefence": "Les défenseurs ont volé tout le combat, en perdant 1 PV par tour.",
+			"bloodTaste": "Les défenseurs ont eu le double de vie.",
+			"initiative": "Un défenseur a agi en premier et personne n'a pu esquiver ses assauts.",
+			"poisonedArrows": "Les attaquants ont commencé empoisonnés.",
+			"repairs": "Un gobelin a réparé jusqu'à 30 PV de la muraille.",
+			"immortals": "Rien n'a pu blesser les défenseurs.",
+			"ghosts": "Les défenseurs ont été intangibles.",
+			"ravagers": "Quatre goupignons par attaquant sont sortis défendre.",
+			"braveArmor": "Les défenseurs ont eu plus d'armure."
+		},
+		"works": {
+			"title": "Améliorations du château",
+			"note": "Elles se construisent une par une avec les ingrédients du trésor, et sont perdues si le château tombe.",
+			"start": "Construire ({time})",
+			"ready": "Prête dans {time}",
+			"armor": {
+				"1": "Plaques de Bois",
+				"2": "Plaques de Cuivre",
+				"3": "Plaques d'Acier",
+				"effect": "Chaque coup retire {life} PV de moins à la muraille."
+			},
+			"swamp": {
+				"1": "Flaque d'eau",
+				"2": "Boue",
+				"3": "Marais Collant",
+				"effect": "Ceux qui attaquent le château se reposent {time} de plus."
+			},
+			"walls": {
+				"1": "Fortification",
+				"2": "Renforcement",
+				"3": "Rafistolage",
+				"effect": "La muraille a {life} PV de plus."
+			},
+			"builder": {
+				"1": "Apprenti Réparateur",
+				"2": "Réparateur Novice",
+				"3": "Réparateur Expérimenté",
+				"effect": "Répare 1 PV toutes les {hours} h."
+			},
+			"cage": {
+				"1": "Cage à Goupignon",
+				"2": "Cage à Flammèche",
+				"3": "Cage à Korgon",
+				"effect": "Un monstre aide les défenseurs."
+			}
+		},
+		"spells": {
+			"title": "Sorts du château",
+			"note": "Celui qui les lance les paie avec son or. Ceux à usage unique se consomment lors d'un assaut contre ton château et se lancent une fois par jour ; Défense Renforcée dure 24 heures et les autres jusqu'à la fin de la guerre, même si le château tombe. Troupes Célestes, Peur Bleue, Invocation Horrible et Défense Renforcée n'agissent jamais ensemble : une seule agit à chaque assaut et les autres attendent.",
+			"cast": "Lancer",
+			"active": "Actif",
+			"activeFor": "Actif pendant {time}",
+			"ready": "Prêt : {count}",
+			"today": "Déjà lancé aujourd'hui",
+			"confirm": "Lancer {spell} ? Tu paieras {gold} pièces d'or de ta poche.",
+			"mercenaries": {
+				"name": "Troupes Célestes",
+				"effect": "Au prochain assaut, 1 gardien de plus sort défendre."
+			},
+			"drought": {
+				"name": "Sécheresse Millénaire",
+				"effect": "Au prochain combat, l'Eau de tous les combattants est mise à zéro."
+			},
+			"overload": {
+				"name": "Surtension",
+				"effect": "Au prochain combat, la Foudre de tous les combattants est mise à zéro."
+			},
+			"terror": {
+				"name": "Peur Bleue",
+				"effect": "Un attaquant s'enfuit au début du prochain combat, s'il n'est pas seul."
+			},
+			"mirror": {
+				"name": "Bouclier Miroir",
+				"effect": "Le prochain attaquant qui lance Hypnose rejoint ton camp."
+			},
+			"abomination": {
+				"name": "Invocation Horrible",
+				"effect": "Prépare une bonne surprise pour les prochains attaquants ! Elle combattra aux côtés de tes défenseurs."
+			},
+			"reinforcements": {
+				"name": "Défense Renforcée",
+				"effect": "Pendant 24 heures, 1 gardien de plus sort défendre à chaque assaut."
+			},
+			"victoryWind": {
+				"name": "Vent de victoire",
+				"effect": "Chaque défense augmente deux fois plus le Moral."
+			},
+			"red": {
+				"name": "Coloration Rouge",
+				"effect": "Donne à ton château une teinte rouge. Ça ne sert pas à grand-chose, mais c'est joli."
+			},
+			"black": {
+				"name": "Coloration Noire",
+				"effect": "Donne à ton château une teinte sombre. Ça ne sert pas à grand-chose, mais c'est joli."
+			}
+		},
+		"guards": "Défenseurs ({count})",
+		"move": "Déplacer {name}",
+		"order": {
+			"hint": "Touche ceux que tu veux déplacer, ou trie-les par :",
+			"level": "Niveau",
+			"life": "Vie",
+			"undo": "Annuler",
+			"search": "Dinoz ou maître",
+			"chosen": "{count} choisi | {count} choisis",
+			"place": "Place",
+			"move": "Déplacer",
+			"cancel": "Abandonner",
+			"out": "Hors de combat ({count})"
+		},
+		"withdraw": "Retirer",
+		"defend": "Défendre",
+		"defending": "Ton Dinoz défend le château.",
+		"withdrawn": "Ton Dinoz ne défend plus le château.",
+		"bringGuard": "Amène un Dinoz à {place} pour défendre le château.",
+		"lateJoin": "Tu as rejoint le clan une fois la guerre commencée : tu pourras combattre dans la prochaine.",
+		"guardBlocked": {
+			"dead": "Sans vie",
+			"busy": "Occupé"
+		},
+		"wars": "Guerres",
+		"outcome": {
+			"won": "Victoire",
+			"lost": "Défaite",
+			"held": "Les châteaux ont tenu",
+			"cancelled": "Interrompue"
+		},
+		"refunded": "Interrompue : ingrédients rendus",
+		"raiders": "Attaquants",
+		"hidden": "Château introuvé",
+		"opens": "Premier assaut dans {time}",
+		"damage": "Dégâts",
+		"mana": "Mana",
+		"atStake": "Mana en jeu",
+		"ready": "Prêt à attaquer",
+		"resting": "Se repose : {time}",
+		"fallen": "Hors combat jusqu'à la fin de cette guerre",
+		"fellAgainst": "Tombé contre {clan}",
+		"recovers": "Se bat à nouveau dans {time}",
+		"assaultWon": "{name} frappe la muraille : {damage} PV, {mana} de mana en jeu",
+		"assaultLost": "{name} est arrêté par la défense",
+		"watch": "Voir",
+		"close": "Fermer",
+		"declarationCost": "Prix d'une déclaration de guerre",
+		"declare": "Déclarer",
+		"declareConfirm": "Déclarer la guerre à {clan} ? Elle durera 40 heures et les assauts commenceront dans 10 minutes.",
+		"honorCost": "Elle te coûtera {honor} d'Honneur.",
+		"honorPrize": "Si tu fais tomber son château, tu gagneras {honor} d'Honneur.",
+		"blocked": {
+			"phase": "Pas encore",
+			"sameClan": "Ton clan",
+			"ownCastle": "Ton château est en ruines",
+			"rivalCastle": "En ruines",
+			"alreadyDeclared": "Tu as déjà déclaré une guerre",
+			"tooManyToday": "Tu as déjà déclaré 3 guerres aujourd'hui",
+			"rivalBusy": "Déjà attaqué par deux clans",
+			"alreadyAtWar": "En guerre avec toi",
+			"rivalProtected": "Protégé",
+			"rivalHonor": "Trop d'Honneur"
+		}
+	},
 	"clanBattle": {
 		"occupied": "Le Dino est actuellement en combat.",
 		"pageTitle": "DinoLegado [ Championnat des Clans ]",
@@ -392,7 +609,10 @@
 		"elementalMasterSphere": "Le Maître élémentaire vous offre : {sphere}",
 		"view": "Voir",
 		"bastilleDayReward": "Joyeuse Fête Nationale ! Voici votre cadeau du jour :<br><br>{rewards}",
+		"clanWarDeclared": "**{clan}** a déclaré la guerre à ton clan.",
+		"clanCastleFallen": "**{clan}** a détruit le château de ton clan.",
 		"clanChampionshipReward": "Le Championnat des Clans est terminé ! La récompense de ton clan :<br><br>{rewards}",
+		"clanWarReward": "La Guerre des clans est terminée ! La récompense de ton clan :<br><br>{rewards}",
 		"npcMissionsCompleted": {
 			"dinoz": "{name} a terminé toutes les missions de {npc} ! Récompense : {potions} Potions de Madame Irma.",
 			"account": "C'est la première fois que ton compte termine les missions de {npc} ! Récompense bonus : {potions} Potions de Madame Irma.",
@@ -768,6 +988,7 @@
 					"DISCUSSION_DELETE_MESSAGE": "Peut supprimer des messages du fil de discussion",
 					"CLAN_EDIT_BANNER": "Peut changer la bannière du Clan",
 					"CLAN_EDIT_LANG": "Peut changer la langue du Clan",
+					"CLAN_WAR": "Peut diriger la guerre des clans",
 					"CLAN_EDIT_NAME": "Peut changer le nom du Clan"
 				},
 				"nickname": "Surnom du joueur",
@@ -1495,6 +1716,50 @@
 		"resetSavingsWarning": "Vous perdrez également vos dépôts bancaires en cours."
 	},
 	"toast": {
+		"clanWar": {
+			"noSeason": "Aucune guerre des clans n'est annoncée.",
+			"seasonRunning": "La guerre en cours n'est pas terminée.",
+			"closed": "La guerre des clans n'est pas ouverte en ce moment.",
+			"noCastle": "Le clan n'a pas de château.",
+			"alreadyBuilt": "Ton clan a déjà un château.",
+			"inRuins": "Le château est en ruines.",
+			"rebuilding": "Le château est déjà en reconstruction.",
+			"notRebuilding": "Le château n'est pas en reconstruction.",
+			"offeringDone": "L'offrande du jour est déjà livrée.",
+			"workUnderWay": "Une amélioration est déjà en construction.",
+			"workComplete": "Cette amélioration est déjà complète.",
+			"spell": {
+				"active": "Ce sort est déjà actif.",
+				"today": "Ce sort a déjà été lancé aujourd'hui."
+			},
+			"notEnoughIngredients": "Il manque des ingrédients dans le trésor du clan.",
+			"noRight": "Tu n'as pas le droit de diriger la guerre de ton clan.",
+			"lateJoin": "Tu as rejoint le clan une fois la guerre commencée : tu pourras combattre dans la prochaine.",
+			"dinozBusy": "Un des Dinoz est occupé ou sans vie.",
+			"elsewhere": "Le Dinoz doit être là où se dresse le château.",
+			"alreadyGuard": "Ce Dinoz défend déjà le château.",
+			"notGuard": "Ce Dinoz ne défend pas le château.",
+			"guardCannotTravel": "Ce Dinoz défend le château de son clan : retire-le avant de voyager.",
+			"guardCannotAttack": "Un des Dinoz défend ton château : retire-le avant d'attaquer.",
+			"notAtWar": "Ton clan n'est pas en guerre avec ce clan.",
+			"tooSoon": "Le premier assaut pourra se faire dans {minutes} min.",
+			"castleNotHere": "Le château rival n'est pas ici.",
+			"fallen": "{name} est tombé dans cette guerre et ne peut plus se battre avant qu'elle finisse.",
+			"otherSide": "{name} a déjà combattu pour l'autre clan dans cette guerre.",
+			"resting": "{name} se repose et pourra attaquer dans {minutes} min.",
+			"declaration": {
+				"phase": "Pas encore.",
+				"sameClan": "Ton clan.",
+				"ownCastle": "Ton château est en ruines.",
+				"rivalCastle": "En ruines.",
+				"alreadyDeclared": "Tu as déjà déclaré une guerre.",
+				"tooManyToday": "Tu as déjà déclaré 3 guerres aujourd'hui.",
+				"rivalBusy": "Déjà attaqué par deux clans.",
+				"alreadyAtWar": "En guerre avec toi.",
+				"rivalProtected": "Protégé.",
+				"rivalHonor": "Te dépasse de plus de 20 d'Honneur."
+			}
+		},
 		"predictionClosed": "Ce combat est clos. Actualise tes pronostics.",
 		"predictionAlreadyPicked": "Tu as déjà fait un pronostic pour cette manche.",
 		"predictionOwnClan": "Tu ne peux pas choisir un combat de ton clan.",
@@ -4060,6 +4325,7 @@
 		"confirm": {
 			"stop_concen": "Votre Dinoz peut essayer d'arrêter de se concentrer à tout moment.",
 			"enter_portal": "Préparez-vous bien, personne ne sait quels dangers vous guettent de l'autre côté !",
+			"castle_attack": "Ton groupe va prendre d'assaut le château de {clan}. Veux-tu continuer ?",
 			"tower_attack": "Prendre le contrôle de la Dévoreuse nécessite de combattre ses défenseurs actuels. Voulez-vous continuer ?",
 			"stop_defend_tower": "Vos dinoz vont cesser de défendre la Dévoreuse. Quelqu'un d'autre pourrait en prendre le contrôle ! Etes-vous sûr de vouloir continuer ?",
 			"stop_union": "Votre dinoz peut à tout moment quitter le groupe qui veulent ouvrir les portes.",
@@ -4102,6 +4368,9 @@
 			"CEF": "Cher client, bienvenue au Centre d'Entraînement de Fosselave !",
 			"stop_concen": "Votre Dinoz peut essayer d'arrêter de se concentrer à tout moment.",
 			"enter_portal": "Le portail vers le Monde sombre est ouvert. Votre Dinoz peut désormais le franchir.",
+			"castle_attack": "Prends d'assaut le château rival avec ton groupe. Cela ne coûte ni ton action du jour ni la vie de tes Dinoz.",
+			"castle_defend": "Poste ce Dinoz dans le château de ton clan. Il ne pourra pas voyager tant que tu ne l'auras pas retiré.",
+			"castle_sdefend": "Retire ce Dinoz de la défense du château.",
 			"tower_attack": "Un autre joueur contrôle déjà la Dévoreuse. Vous devrez combattre pour pouvoir en prendre le contrôle et récolter ses précieuses graînes.",
 			"tower_defend": "Personne n'a actuellement le contrôle de la dévoreuse. Profitez-en pour en prendre le contrôle !",
 			"stop_defend_tower": "Si vous relachez votre contrôle sur la Dévoreuse, il vous faudra à nouveau combattre pour le regagner. Et d'autres joueurs attendent sûrement cette occasion pour s'en emparer à leur tour !",
@@ -4154,6 +4423,9 @@
 			"CEF": "Centre d'Entraînement de Fosselave",
 			"stop_concen": "Arrêter de se concentrer",
 			"enter_portal": "Entrer dans le Portail",
+			"castle_attack": "Attaquer le château",
+			"castle_defend": "Défendre le château",
+			"castle_sdefend": "Ne plus défendre le château",
 			"tower_attack": "Contrôler la Dévoreuse",
 			"tower_defend": "Défendre la Dévoreuse",
 			"stop_defend_tower": "Relacher le Contrôle",
@@ -4171,6 +4443,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "Au revoir !",
+			"airDefence": "Défense aérienne !",
+			"bloodTaste": "Goût du sang !",
+			"initiative": "Initiative héroïque !",
+			"poisonedArrows": "Flèches empoisonnées !",
+			"repairs": "Réparations d'urgence !",
+			"immortals": "Soldats immortels !",
+			"ghosts": "Armée fantôme !",
+			"ravagers": "Ravageurs !",
+			"braveArmor": "Armure des braves !"
+		},
 		"pageName": "Combat !",
 		"continue": "Continuer",
 		"win": "Vous **remportez** ce combat !",
@@ -4410,6 +4694,8 @@
 		},
 		"step": {
 			"capture": "**{fighter}** a été capturé et a changé de camp.",
+			"castle": "La muraille du château a {life} / {max} PV.",
+			"attackCastle": "{name} frappe la muraille : {damage} PV.",
 			"timeLimit": "Le combat durera au maximum {time} unité de temps.",
 			"timeOut": "Le combat s'est terminé car il a atteint sa durée maximale.",
 			"arrive": "**{name}** est arrivé !",

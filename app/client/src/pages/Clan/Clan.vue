@@ -73,6 +73,17 @@
 				<img :src="getImgURL('act', 'act_board')" :alt="$t('clanBattle.boardTab')" />
 			</RouterLink>
 			<RouterLink
+				v-if="hasWar"
+				class="tab"
+				:to="{ name: 'ClanWar' }"
+				v-tippy="{
+					content: formatContent($t('clanWar.title')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('act', 'act_castle_war')" :alt="$t('clanWar.title')" />
+			</RouterLink>
+			<RouterLink
 				v-if="isClanMember"
 				class="tab"
 				:to="{ name: 'ClanTreasure' }"
@@ -154,6 +165,11 @@ export default defineComponent({
 			// The battle the crossed swords open: the one being fought, or else the clan's latest.
 			boardBattleId: null as number | null
 		};
+	},
+	computed: {
+		hasWar(): boolean {
+			return gameConfigStore().clanWarEnabled;
+		}
 	},
 	methods: {
 		async getClan(): Promise<void> {

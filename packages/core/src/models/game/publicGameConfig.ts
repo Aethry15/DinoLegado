@@ -15,4 +15,7 @@ export interface PublicGameConfig {
 	activeEvents: ActiveGameEvent[];
 	isEventLockActive: boolean;
 	clanChampionshipEnabled?: boolean;
+	clanWarEnabled?: boolean;
+	/** When the clan war already announced starts, until the news that opens it is out; null while there is none. */
+	clanWarStartAt?: string | null;
 }

@@ -5,6 +5,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { Dinoz, DinozConcentrationState } from '../../../../prisma/index.js';
 import { isBioshaActive } from '../../Biosha/Service/bioshaEvent.service.js';
 import { dinozInChampionshipBattle, isInChampionshipBattle } from '../../Clan/Service/clanBattle.service.js';
+import { clanWarDinozActions } from '../../Clan/Service/clanWar.service.js';
 import { buildDialogAccountContext, buildDialogDinozContext } from '../../Dialog/Controller/dialog.context.js';
 import {
 	type AvailableDialogSummary,
@@ -35,6 +36,8 @@ export interface DinozActionReads {
 	isBioshaActive(): Promise<boolean>;
 	npcMissionChests(placeId: PlaceEnum): Promise<NpcMissionList[]>;
 	isInChampionshipBattle(dinozId: number): Promise<boolean>;
+	/** What a Dinoz can do about the castles of the clan war where it stands. */
+	castles: ReturnType<typeof clanWarDinozActions>;
 	dialogs(dinozId: number): Promise<AvailableDialogSummary[]>;
 	devourerControl(placeId: number): Promise<{ userId: string } | null>;
 	devourerAttacksLeft(): Promise<number>;
@@ -62,6 +65,11 @@ export function singleDinozReads(userId: string): DinozActionReads {
 		isBioshaActive: () => isBioshaActive(),
 		npcMissionChests: placeId => npcMissionChestsAt(prisma, userId, placeId),
 		isInChampionshipBattle: dinozId => isInChampionshipBattle(dinozId),
+		castles: clanWarDinozActions(
+			userId,
+			async dinozId =>
+				(await prisma.clanWarGuard.findUnique({ where: { dinozId }, select: { dinozId: true } })) !== null
+		),
 		dialogs: dinozId => listAvailableDialogs({ userId, dinozId }),
 		devourerControl: placeId => prisma.devourerControl.findUnique({ where: { placeId }, select: { userId: true } }),
 		devourerAttacksLeft: () => readDevourerAttacksLeft(userId),
@@ -100,6 +108,13 @@ export async function accountDinozReads(
 	const controlByDefender = new Map(controls.flatMap(control => control.dinozs.map(({ id }) => [id, control])));
 
 	const engaged = once(() => dinozInChampionshipBattle(dinozIds));
+	const castleGuards = once(async () => {
+		const guards = await prisma.clanWarGuard.findMany({
+			where: { dinozId: { in: dinozIds } },
+			select: { dinozId: true }
+		});
+		return new Set(guards.map(guard => guard.dinozId));
+	});
 	const dialogAccount = once(() => buildDialogAccountContext(prisma, { userId, dialog: dialogListingBase() }));
 	const wandDuel = once(() => readWand(prisma, userId, new Date()));
 	const monislScenario = once(() => readMonislScenarioState(prisma, userId));
@@ -115,6 +130,7 @@ export async function accountDinozReads(
 		isBioshaActive: once(() => isBioshaActive()),
 		npcMissionChests: once((placeId: PlaceEnum) => npcMissionChestsAt(prisma, userId, placeId)),
 		isInChampionshipBattle: async dinozId => (await engaged()).has(dinozId),
+		castles: clanWarDinozActions(userId, async dinozId => (await castleGuards()).has(dinozId)),
 		dialogs: async dinozId => {
 			const dinoz = dinozById.get(dinozId);
 			if (!dinoz) throw new ExpectedError('dinozNotFound', { params: { dinozId } });

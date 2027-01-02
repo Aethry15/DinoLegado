@@ -8,7 +8,9 @@ export const gameConfigStore = defineStore('gameConfig', {
 		theme: GameTheme.DEFAULT,
 		activeEvents: [] as ActiveGameEvent[],
 		isEventLockActive: false,
-		clanChampionshipEnabled: false
+		clanChampionshipEnabled: false,
+		clanWarEnabled: false,
+		clanWarStartAt: null as string | null
 	}),
 	actions: {
 		async load(): Promise<void> {
@@ -18,12 +20,20 @@ export const gameConfigStore = defineStore('gameConfig', {
 				this.activeEvents = config.activeEvents;
 				this.isEventLockActive = config.isEventLockActive;
 				this.clanChampionshipEnabled = config.clanChampionshipEnabled === true;
+				this.clanWarEnabled = config.clanWarEnabled === true;
+				this.clanWarStartAt = config.clanWarStartAt ?? null;
 			} catch {
 				this.theme = GameTheme.DEFAULT;
 				this.activeEvents = [];
 				this.isEventLockActive = false;
 				this.clanChampionshipEnabled = false;
+				this.clanWarEnabled = false;
+				this.clanWarStartAt = null;
 			}
+		},
+		/** For whoever shows the time left until the clan war: it may have been announced, or moved, since the page opened. */
+		async refreshClanWarStart(): Promise<void> {
+			this.clanWarStartAt = (await ConfigService.get()).clanWarStartAt ?? null;
 		}
 	}
 });

@@ -13,6 +13,8 @@
  */
 import { setTimeout as wait } from 'node:timers/promises';
 
+import { CLAN_RAVAGERS_PER_ATTACKER, type ClanHeroicAction } from '@dinorpg/core/models/clan/clanHeroics.js';
+import type { ClanSpell } from '@dinorpg/core/models/clan/clanSpells.js';
 import { DinozItems } from '@dinorpg/core/models/dinoz/dinozItems.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
@@ -463,6 +465,8 @@ export function calculateFightVsMonsters(
  * - stats are enabled
  *
  * The monsters are considered the defending team and in case of draw, the monsters (defenders) are considered as winners.
+ * `castle` is what a clan's castle adds to its defenders: monsters, the heroic action they carry out and
+ * the spells it holds; the result says which ones were used up.
  *
  * @returns FightProcessResult
  **/
@@ -474,7 +478,8 @@ export function calculateFightBetweenPlayers(
 	cookerB: boolean,
 	place: PlaceEnum,
 	timeout?: number,
-	seed?: string
+	seed?: string,
+	castle: { monsters?: MonsterFiche[]; heroic?: ClanHeroicAction | null; spells?: readonly ClanSpell[] } = {}
 ): FightProcessResult {
 	const rng_seed = seed ?? generateString(20);
 	const rng = createXorShift32(hashStringToInt(rng_seed));
@@ -513,7 +518,12 @@ export function calculateFightBetweenPlayers(
 		},
 		{
 			dinozList: preparedTeamB,
-			monsterList: []
+			monsterList: [
+				...(castle.monsters ?? []),
+				...(castle.heroic === 'ravagers'
+					? Array.from({ length: CLAN_RAVAGERS_PER_ATTACKER * teamA.length }, () => monsterList[Monster.GOUPIGNON])
+					: [])
+			]
 		},
 		place,
 		rng,
@@ -529,6 +539,9 @@ export function calculateFightBetweenPlayers(
 
 		// Timeout
 		timeout: timeout ?? 1000,
+
+		heroicDefence: castle.heroic ?? undefined,
+		castleSpells: castle.spells,
 
 		// PvP may never use capture, irrespective of the caller's other options.
 		rules: { ...rules, canUseCapture: false },

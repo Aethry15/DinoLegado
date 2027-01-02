@@ -114,6 +114,8 @@ model Dinoz {
   surgery            DinozSurgery?
   clanBattles        ClanBattleDinoz[]
   demonSacrifice     DemonShopSacrifice?
+  clanWars           ClanWarDinoz[]
+  castleGuard        ClanWarGuard?
   wandDuelPistaches  WandDuelPistache[]
 
   @@index([userId])
@@ -1321,6 +1323,10 @@ model User {
 
   bioshaFinishes BioshaEvent[]
 
+  clanWarTurnouts ClanWarTurnout[]
+
+  clanWarAssaults ClanWarAssault[]
+
   wandDuelWands WandDuelPlayer[]
 
   wandDuelHits WandDuelHit[]
@@ -1851,6 +1857,10 @@ model Clan {
   battlesLeft   ClanBattle[]      @relation("ClanBattleLeft")
   battlesRight  ClanBattle[]      @relation("ClanBattleRight")
   championshipEntries ClanChampionshipEntry[]
+  castles       ClanWarCastle[]
+  warsDeclared  ClanWar[]         @relation("ClanWarAttacker")
+  warsReceived  ClanWar[]         @relation("ClanWarDefender")
+  warTurnouts   ClanWarTurnout[]
 
   users         User[]
 
@@ -2690,6 +2700,12 @@ enum NewsType {
   wand_duel_start
 
   wand_duel_end
+
+  clan_war_teaser
+
+  clan_war_start
+
+  clan_war_end
 
   story
 
@@ -4345,6 +4361,179 @@ model ClanChampionshipPrediction {
 
   @@id([userId, championshipId, round])
   @@index([championshipId, round, slot])
+}
+
+/// An edition of the clan war. Its phases follow from its start.
+model ClanWarSeason {
+  id         Int       @id @default(autoincrement())
+  startAt    DateTime  @unique @db.Timestamptz(3)
+  finishedAt DateTime? @db.Timestamptz(3)
+  // Last day whose guards have been counted among those who took part.
+  settledDay Int?
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  castles  ClanWarCastle[]
+  wars     ClanWar[]
+  turnouts ClanWarTurnout[]
+}
+
+/// A day on which a player took part in a season, whatever they did.
+model ClanWarTurnout {
+  seasonId Int
+  // Days since 1970, in UTC.
+  day      Int
+  userId   String @db.Uuid
+  clanId   Int
+
+  season ClanWarSeason @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clan   Clan          @relation(fields: [clanId], references: [id], onDelete: Cascade)
+
+  @@id([seasonId, day, userId])
+  @@index([seasonId, clanId, day])
+  @@index([userId])
+  @@index([clanId])
+}
+
+/// A clan taking part in a season: its castle and its mana.
+model ClanWarCastle {
+  id             Int       @id @default(autoincrement())
+  seasonId       Int
+  clanId         Int
+  placeId        Int
+  life           Int
+  maxLife        Int
+  castleMana     Float
+  // Until when the mana and the honor are counted.
+  settledAt      DateTime  @db.Timestamptz(3)
+  // From 0 to 200: no clan may declare war on another that has many more than it does.
+  honor          Int       @default(100)
+  // Set while the castle lies in ruins: when it fell and, once paid for, when it will stand again.
+  ruinedAt       DateTime? @db.Timestamptz(3)
+  rebuildAt      DateTime? @db.Timestamptz(3)
+  protectedUntil DateTime? @db.Timestamptz(3)
+  // Last day the clan brought the King's offering, and how many it has missed since, one after another.
+  offeringDay     Int?
+  missedOfferings Int      @default(0)
+  // Finished works, one entry for each level, and the one under way.
+  works          String[]  @default([])
+  work           String?   @db.VarChar(16)
+  workReadyAt    DateTime? @db.Timestamptz(3)
+  // Rises with each assault driven back: at 100 the next one meets a heroic action.
+  morale         Int       @default(0)
+  // Spells in force or waiting, one entry for each cast, and what was cast on the last day.
+  spells         String[]  @default([])
+  spellDay       Int?
+  daySpells      String[]  @default([])
+  // While the reinforcements last.
+  reinforcedUntil DateTime? @db.Timestamptz(3)
+  finalRank      Int?
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+
+  season ClanWarSeason  @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  clan   Clan           @relation(fields: [clanId], references: [id], onDelete: Cascade)
+  guards ClanWarGuard[]
+
+  @@unique([seasonId, clanId])
+  @@index([clanId])
+}
+
+/// A Dinoz defending its clan's castle. The lowest positions come out first.
+model ClanWarGuard {
+  dinozId  Int @id
+  castleId Int
+  position Int
+
+  dinoz  Dinoz         @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+  castle ClanWarCastle @relation(fields: [castleId], references: [id], onDelete: Cascade)
+
+  @@index([castleId, position])
+}
+
+enum ClanWarSide {
+  attacker
+  defender
+}
+
+/// A war one clan declared on another. Each side may assault the other's castle.
+model ClanWar {
+  id             Int       @id @default(autoincrement())
+  seasonId       Int
+  attackerClanId Int
+  defenderClanId Int
+  // Ingredients paid to declare it, given back when the fall of a castle cuts it short.
+  cost           Json      @default("[]")
+  // Honor its clan gave up to declare it, and what it wins if it brings the other's castle down.
+  honorCost      Int       @default(0)
+  honorPrize     Int       @default(0)
+  // Whether each side has found where the other's castle stands.
+  attackerFound  Boolean   @default(false)
+  defenderFound  Boolean   @default(false)
+  startAt        DateTime  @db.Timestamptz(3)
+  endAt          DateTime  @db.Timestamptz(3)
+  finishedAt     DateTime? @db.Timestamptz(3)
+  // attacker, defender, held or cancelled
+  result         String?   @db.VarChar(16)
+  // Mana each side took when a castle fell.
+  attackerLoot   Float     @default(0)
+  defenderLoot   Float     @default(0)
+
+  season       ClanWarSeason    @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  attackerClan Clan             @relation("ClanWarAttacker", fields: [attackerClanId], references: [id], onDelete: Cascade)
+  defenderClan Clan             @relation("ClanWarDefender", fields: [defenderClanId], references: [id], onDelete: Cascade)
+  dinoz        ClanWarDinoz[]
+  assaults     ClanWarAssault[]
+
+  @@index([seasonId, finishedAt])
+  @@index([attackerClanId])
+  @@index([defenderClanId])
+}
+
+/// A Dinoz that has fought in a war, attacking or defending.
+model ClanWarDinoz {
+  warId         Int
+  dinozId       Int
+  userId        String      @db.Uuid
+  side          ClanWarSide
+  // Set by each assault it makes: when it may make the next one.
+  restsUntil    DateTime?   @db.Timestamptz(3)
+  fallen        Boolean     @default(false)
+  // Set when it was only sent away: when it may fight again.
+  recoversAt    DateTime?   @db.Timestamptz(3)
+  attacks       Int         @default(0)
+  defences      Int         @default(0)
+
+  war   ClanWar @relation(fields: [warId], references: [id], onDelete: Cascade)
+  dinoz Dinoz   @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+
+  @@id([warId, dinozId])
+  @@index([dinozId])
+}
+
+model ClanWarAssault {
+  id        Int         @id @default(autoincrement())
+  warId     Int
+  // The side attacking the other's castle.
+  side      ClanWarSide
+  archiveId String      @unique @db.Uuid
+  won       Boolean
+  // The Dinoz that led it, and its player.
+  leader    String
+  userId    String?     @db.Uuid
+  attackers Int
+  defenders Int
+  // Life points taken off the castle and mana brought out of it: nobody takes it until the castle falls.
+  damage    Int
+  mana      Float
+  // Heroic action of the defenders.
+  heroic    String?     @db.VarChar(16)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  war  ClanWar @relation(fields: [warId], references: [id], onDelete: Cascade)
+  user User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([warId, id])
+  @@index([userId])
 }
 
 model InitialGoldAdjustment {

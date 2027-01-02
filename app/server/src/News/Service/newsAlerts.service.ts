@@ -1,4 +1,5 @@
 import { bioshaNewsFilter } from '../../Biosha/Service/bioshaNews.service.js';
+import { clanWarNewsFilter } from '../../Clan/Service/clanWarNews.service.js';
 import { prisma } from '../../prisma.js';
 import { wandDuelNewsFilter } from '../../WandDuel/Service/wandDuelNews.service.js';
 import { clanChampionshipNewsFilter } from './clanChampionshipNews.service.js';
@@ -13,7 +14,7 @@ export function dispatchNewsAlerts(sources: OfficialEventSources) {
 			INSERT INTO public.news_alert_delivery (campaign)
 			SELECT 'news:' || n.id FROM news n LEFT JOIN "OfficialNews" o ON n.id = o."newsId"
 			WHERE n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
-			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
+			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter} OR ${clanWarNewsFilter})
 			AND EXISTS (SELECT 1 FROM news_translations t WHERE t."newsId" = n.id)
 			AND NOT EXISTS (SELECT 1 FROM public.news_alert_delivery d WHERE d.campaign = 'news:' || n.id)
 			ORDER BY n.id

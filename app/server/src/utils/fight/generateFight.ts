@@ -12,6 +12,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import { clanEggFightPerks, isClanEggRank } from '@dinorpg/core/models/clan/clanEgg.js';
+import type { ClanSpell } from '@dinorpg/core/models/clan/clanSpells.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
@@ -37,6 +38,7 @@ import {
 
 import { stageKabukiTotemOpening } from '../../Scenario/Controller/kabukiTotemOpening.js';
 import { SeededRandom } from '../prng.js';
+import { startCastleSpells } from './castleSpells.js';
 import { DinozToGetFighter, FightConfiguration, FightRules } from './fight.mapper.js';
 import {
 	addStatus,
@@ -54,6 +56,7 @@ import {
 	updateStat
 } from './fightMethods.js';
 import { initializeMonster } from './getFighters.js';
+import { startHeroicDefence } from './heroicDefence.js';
 import {
 	finishIgorKabukiCoralFight,
 	releaseIgorKabukiCompanions,
@@ -114,6 +117,9 @@ export type DetailedFight = {
 	grotoxDefeated?: true;
 	monislOutpostGuardIds?: ReadonlySet<number>;
 	monislOutpostExpelled?: true;
+	/** Clan war: spells the castle holds, and those this fight has used up. */
+	castleSpells?: readonly ClanSpell[];
+	spentSpells?: ClanSpell[];
 };
 
 const orderFighters = (fightData: DetailedFight) => {
@@ -144,6 +150,10 @@ const clanPerksUsed = (dinoz: DetailedFighter) =>
 		? { clanPerksUsed: { revive: dinoz.clanPerks.revived, shield: dinoz.clanPerks.shielded } }
 		: {};
 
+/** Life points of its own a Dinoz lost: those a heroic action lent it go first. */
+const lifeLost = ({ startingHp, hp, bonusLife = 0 }: DetailedFighter) =>
+	Math.max(0, startingHp - bonusLife - Math.max(hp, 0));
+
 const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: SeededRandom): FightProcessResult => {
 	const seedForDiagnostics = config.privateFightSeed ? {} : { seed: config.seed };
 	let timeout = config.timeout;
@@ -169,6 +179,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		...(config.scriptedEncounter === 'nimbao_morg_ambush' ? { morgAmbush: true } : {}),
 		...(config.scriptedEncounter === 'monisl_grotox' ? { grotoxPalaceEncounter: true } : {}),
 		monislOutpostGuardIds: config.monislOutpostGuardIds,
+		castleSpells: config.castleSpells,
 		steps: [] as FightStep[],
 		timeout: timeout,
 		overtimeDamage: OVERTIME_INITIAL_DAMAGE,
@@ -355,6 +366,9 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		releaseIgorKabukiCompanions(fightData, reservedIgorCompanions, updateStat);
 	}
 
+	startCastleSpells(fightData);
+	if (config.heroicDefence) startHeroicDefence(fightData, config.heroicDefence);
+
 	// Order a first time fighters by initiative (random if equal)
 	orderFighters(fightData);
 
@@ -362,7 +376,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 	const minTime = fightData.fighters[0].time;
 	fightData.fighters.map(fighter => {
 		fighter.time -= minTime;
-		if (fighter.time < 0) {
+		if (fighter.time < 0 && !fighter.escaped) {
 			console.error('`Fighter time cannot be negative at init: ${time}`.', {
 				fightData: fightData,
 				time: fighter.time
@@ -644,7 +658,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		.map(dinoz => ({
 			userId: dinoz.userId,
 			dinozId: dinoz.id,
-			hpLost: dinoz.startingHp - Math.max(dinoz.hp, 0),
+			hpLost: lifeLost(dinoz),
 			itemsUsed: dinoz.itemsUsed,
 			goldLost: fightData.fighters
 				.filter(fighter => !fighter.attacker && fighter.goldStolen?.[dinoz.id])
@@ -658,7 +672,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		.map(dinoz => ({
 			userId: dinoz.userId,
 			dinozId: dinoz.id,
-			hpLost: dinoz.startingHp - Math.max(dinoz.hp, 0),
+			hpLost: lifeLost(dinoz),
 			itemsUsed: dinoz.itemsUsed,
 			goldLost: 0,
 			statusGained: dinoz.permanentStatusGained,
@@ -682,6 +696,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 		seed: config.seed,
 		...(fightData.grotoxDefeated ? { grotoxDefeated: true } : {}),
 		...(fightData.monislOutpostExpelled ? { monislOutpostExpelled: true } : {}),
+		...(fightData.spentSpells ? { spentSpells: fightData.spentSpells } : {}),
 		...(biosha ? { bioshaHpLeft: Math.max(0, biosha.hp) } : {}),
 		outcome: fightOutcome,
 		attackers: attackersResults,

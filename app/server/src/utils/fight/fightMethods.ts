@@ -70,6 +70,7 @@ import {
 } from '@dinorpg/core/utils/fightConstants.js';
 
 import { SeededRandom } from '../prng.js';
+import { spendCastleSpell } from './castleSpells.js';
 import { DetailedFight } from './generateFight.js';
 import {
 	applyResilienceToDamage,
@@ -1140,7 +1141,9 @@ const clanShockwave = (
 	mainTarget: DetailedFighter,
 	damage: number
 ) => {
-	const targets = getOpponents(fightData, attacker).filter(opponent => opponent.id !== mainTarget.id);
+	const targets = getOpponents(fightData, attacker).filter(
+		opponent => opponent.id !== mainTarget.id && !opponent.invincible
+	);
 	if (!targets.length) return;
 	fightData.steps.push({ action: 'aura', fid: attacker.id, type: AuraFxType.Line, color: '0xFF7A1A' });
 
@@ -2575,7 +2578,12 @@ export const activateSkill = (fightData: DetailedFight, skill: SkillDetails): bo
 				opponent.items.some(item => item.itemId === Item.CUZCUSSIAN_MASK)
 			);
 
-			if (opponent.hypnotized) {
+			if (fighter.attacker && !opponentWithMask && spendCastleSpell(fightData, 'mirror', opponent)) {
+				// Castle spell: the attacker that hypnotizes goes over to its target's side, until the end of the fight
+				fightData.steps.push({ ...activate_step, fid: opponent.id, targets: [{ tid: fighter.id }] });
+				fighter.attacker = !fighter.attacker;
+				fighter.hypnotized = fighter.hypnotized ? undefined : FIGHT_INFINITE;
+			} else if (opponent.hypnotized) {
 				// Cancel hypnose if target is already hypnotized
 				// Add step for fx
 				(activate_step as SkillActivateStep).targets.push({ tid: opponent.id });
@@ -3982,6 +3990,7 @@ const loseHp = (
 	fx: LifeEffect,
 	by?: DetailedFighter
 ) => {
+	if (fighter.invincible) return 0;
 	if (fighter.damageTaken) damage *= fighter.damageTaken;
 	let hp_lost = damage;
 	const initial_hp = fighter.hp;
@@ -4051,7 +4060,7 @@ export const modifyInitiative = (fighter: DetailedFighter, amount: number) => {
 	fighter.time += finalAmount;
 };
 
-const poison = (
+export const poison = (
 	fightData: DetailedFight,
 	fighter: DetailedFighter,
 	poisoner: DetailedFighter,
@@ -4478,6 +4487,7 @@ const attackTarget = (
 				? Math.round(target.maxHp * 0.05)
 				: 0;
 		if (febrezHeal > 0) damage = 0;
+		if (target.invincible) damage = 0;
 
 		if (target.damageTaken) damage *= target.damageTaken;
 
@@ -5227,6 +5237,13 @@ export const checkDeaths = (fightData: DetailedFight) => {
 					heal(fightData, fighter, 1, undefined, LifeEffect.Heal);
 					continue;
 				}
+				// Heroic action: whatever took its last life point, an immortal soldier stands.
+				if (fighter.invincible) {
+					const restored = 1 - fighter.hp;
+					fighter.hp = 1;
+					fightData.steps.push({ action: 'heal', fighter: stepFighter(fighter), hp: restored, fx: LifeEffect.Heal });
+					continue;
+				}
 				let canceledDeath = false;
 
 				// 1. SURVIE (Survival)
@@ -5444,6 +5461,11 @@ const endTurnChecks = (fightData: DetailedFight, attacker: DetailedFighter) => {
 
 	// Add the new time to the attacker
 	attacker.time += time;
+
+	// Heroic action: a defender that flies until the end pays for it each turn
+	if (attacker.tiredByFlight && attacker.hp > 0 && !attacker.escaped) {
+		loseHp(fightData, attacker, 1, LifeEffect.Normal);
+	}
 
 	// Clan Championship: count the turns played, for the guard of rank B
 	if (attacker.clanPerks) attacker.clanPerks.turnsPlayed++;

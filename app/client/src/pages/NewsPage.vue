@@ -66,6 +66,12 @@
 			:content="news.content"
 			:over="duelIsOut(news)"
 		/>
+		<ClanWarTeaser
+			v-else-if="news.type === 'clan_war_teaser' && news.content"
+			:content="news.content"
+			:over="batch.some(other => other.type === 'clan_war_start' && other.id > news.id)"
+			@opened="getFirstNews()"
+		/>
 		<div class="markdown" v-else-if="news.content">
 			<MarkdownRenderer :source="translateNewsContent(news.content)" game-icons />
 		</div>
@@ -92,6 +98,7 @@ import type { PublicNewsListItem } from '@dinorpg/core/models/news/news.js';
 import type { NewsPageItem } from '@dinorpg/core/models/news/news.js';
 
 import HackedNews from '../components/biosha/HackedNews.vue';
+import ClanWarTeaser from '../components/clan/ClanWarTeaser.vue';
 import WandDuelTeaser from '../components/wandDuel/WandDuelTeaser.vue';
 import { EVENT_NEWS, showEventNews } from '../utils/news/eventNews';
 import { wandDuelClock } from '../utils/wandDuel/useWandDuel';
@@ -115,6 +122,7 @@ export default defineComponent({
 	name: 'NewsPage',
 	components: {
 		HackedNews,
+		ClanWarTeaser,
 		WandDuelTeaser,
 		Poll,
 		Roadmap,

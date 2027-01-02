@@ -942,7 +942,7 @@ const handleSkills = (random: SeededRandom, team: Team | null, fighter: Detailed
 // ^                |
 // |                v
 // Air    <-    Lightning
-const applyGlobalDefenseBonus = (fighter: DetailedFighter, element: ElementType, bonus: number) => {
+export const applyGlobalDefenseBonus = (fighter: DetailedFighter, element: ElementType, bonus: number) => {
 	const elementWheel: ElementType[] = [
 		ElementType.FIRE,
 		ElementType.WOOD,

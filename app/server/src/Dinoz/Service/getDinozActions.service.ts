@@ -561,6 +561,16 @@ export async function getAvailableActions(
 		}
 	}
 
+	// Clan war: the castles standing here
+	if (gameConfig.world.clanWarEnabled) {
+		const castles = await reads.castles(dinoz);
+		if (castles.guarding) pushUniqueAction(availableActions, actionList[Action.STOP_DEFEND_CASTLE]);
+		if (castles.canGuard) pushUniqueAction(availableActions, actionList[Action.CASTLE_DEFEND]);
+		for (const { clanId, name } of castles.targets) {
+			availableActions.push({ ...actionList[Action.CASTLE_ATTACK], prop: clanId, label: name });
+		}
+	}
+
 	const currentPlaceDef = placeListv2[dinoz.placeId as PlaceEnum];
 	if (currentPlaceDef?.map === MapZone.DINOLAND) {
 		const isDojoUnlocked = checkCondition(

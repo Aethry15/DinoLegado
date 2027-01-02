@@ -55,6 +55,223 @@
 		"capacity": "Dein Team hat die Höchstzahl aktiver Dinos erreicht.",
 		"loadFailed": "Der Laden konnte nicht aktualisiert werden. Versuche es erneut."
 	},
+	"clanWar": {
+		"teaser": {
+			"coming": "Jede Nacht werden es mehr …",
+			"here": "Die Hörner erklingen!",
+			"days": "Tag | Tage",
+			"picture": "Der Hauptmann der Garde blickt von der Mauer auf ein Tal voller Feuer"
+		},
+		"tabs": {
+			"battle": "Krieg",
+			"castle": "Ausbau und Zauber",
+			"ranking": "Rangliste"
+		},
+		"title": "Clankrieg",
+		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt: Der Clan mit dem meisten Mana am Ende gewinnt. Bring eine gegnerische Burg zum Einsturz, um einen Teil ihres Manas zu erbeuten; steht sie am Ende des Krieges noch, bekommst du nichts. Liefere jeden Tag die Opfergabe für den König ab: Sie bringt dir Ehre, und ohne sie bedient er sich an deinem Mana. Bei Angriffen werden Einmalgegenstände verbraucht, und ein gefallener Dinoz kann erst nach dem Ende dieses Krieges wieder kämpfen.",
+		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
+		"phase": {
+			"scheduled": "Der Krieg beginnt in {time}",
+			"truce": "Waffenruhe: Kriegserklärungen in {time} möglich",
+			"war": "Der Krieg endet in {time}",
+			"finished": "Der Krieg ist vorbei"
+		},
+		"time": {
+			"days": "{days} T {hours} Std.",
+			"hours": "{hours} Std. {minutes} Min.",
+			"minutes": "{minutes} Min."
+		},
+		"life": "{life} / {max} LP",
+		"level": "Stufe {level}",
+		"honor": "Ehre",
+		"days": "Tage für deinen Preis",
+		"offering": {
+			"title": "Opfergabe für den König",
+			"bring": "Abliefern",
+			"gives": "Bringt {honor} Ehre.",
+			"toll": "Ohne sie nimmt sich der König heute Nacht {percent} % des Manas.",
+			"done": "Abgeliefert. Morgen verlangt er etwas anderes."
+		},
+		"raise": {
+			"title": "Burg wieder aufbauen",
+			"pay": "Bezahlen",
+			"takes": "Dauert {hours} Stunden. Jeder Tag ohne Zahlung kostet {honor} Ehre."
+		},
+		"haste": {
+			"title": "Wiederaufbau beschleunigen",
+			"give": "1 Stunde weniger"
+		},
+		"noCastle": "Dieser Clan hat keine Burg.",
+		"build": "Burg errichten",
+		"rebuild": "In Trümmern: steht wieder in {time}",
+		"protected": "Geschützt für {time}",
+		"inRuins": "In Trümmern",
+		"morale": "Moral: {morale} / {max}",
+		"moraleHelp": "Jeder abgewehrte Angriff ohne Schaden an der Mauer erhöht sie um {gain}. Bei 100 vollbringen die Verteidiger eine Heldentat.",
+		"moraleFull": "Die Verteidiger vollbringen beim nächsten Angriff eine Heldentat!",
+		"heroic": {
+			"farewell": "Die Angreifer verschwanden in einem Schwarzen Loch und können 7 Stunden lang nicht angreifen.",
+			"airDefence": "Die Verteidiger flogen den ganzen Kampf über und verloren 1 LP pro Zug.",
+			"bloodTaste": "Die Verteidiger hatten doppelt so viel Leben.",
+			"initiative": "Ein Verteidiger handelte zuerst, und niemand konnte seinen Angriffen ausweichen.",
+			"poisonedArrows": "Die Angreifer waren von Anfang an vergiftet.",
+			"repairs": "Ein Goblin reparierte bis zu 30 LP der Mauer.",
+			"immortals": "Nichts konnte die Verteidiger verletzen.",
+			"ghosts": "Die Verteidiger waren unantastbar.",
+			"ravagers": "Vier Gupignons pro Angreifer kamen zur Verteidigung heraus.",
+			"braveArmor": "Die Verteidiger hatten mehr Rüstung."
+		},
+		"works": {
+			"title": "Ausbau der Burg",
+			"note": "Es wird immer nur ein Ausbau mit den Zutaten des Schatzes errichtet; fällt die Burg, sind alle verloren.",
+			"start": "Bauen ({time})",
+			"ready": "Fertig in {time}",
+			"armor": {
+				"1": "Holzplatten",
+				"2": "Kupferplatten",
+				"3": "Stahlplatten",
+				"effect": "Jeder Schlag nimmt der Mauer {life} LP weniger."
+			},
+			"swamp": {
+				"1": "Wasserpfütze",
+				"2": "Schlamm",
+				"3": "Klebriger Sumpf",
+				"effect": "Wer die Burg angreift, ruht {time} länger."
+			},
+			"walls": {
+				"1": "Befestigungsanlage",
+				"2": "Verstärkung",
+				"3": "Flickwerk",
+				"effect": "Die Mauer hat {life} LP mehr."
+			},
+			"builder": {
+				"1": "Lehrling",
+				"2": "Geselle",
+				"3": "Meister",
+				"effect": "Repariert alle {hours} Std. 1 LP."
+			},
+			"cage": {
+				"1": "Gupignonkäfig",
+				"2": "Flammenkäfig",
+				"3": "Korgonenkäfig",
+				"effect": "Ein Monster hilft den Verteidigern."
+			}
+		},
+		"spells": {
+			"title": "Zauber der Burg",
+			"note": "Wer sie wirkt, zahlt mit eigenem Gold. Einmalige Zauber verbrauchen sich bei einem Angriff auf deine Burg und lassen sich einmal am Tag wirken; Verstärkte Verteidigung hält 24 Stunden, die anderen bis zum Ende des Krieges, auch wenn die Burg fällt. Himmlische Truppen, Blanke Angst, Grausige Beschwörung und Verstärkte Verteidigung wirken nie zusammen: Bei jedem Angriff wirkt einer davon, die anderen warten.",
+			"cast": "Wirken",
+			"active": "Aktiv",
+			"activeFor": "Noch {time} aktiv",
+			"ready": "Bereit: {count}",
+			"today": "Heute schon gewirkt",
+			"confirm": "{spell} wirken? Du zahlst {gold} Gold aus eigener Tasche.",
+			"mercenaries": {
+				"name": "Himmlische Truppen",
+				"effect": "Beim nächsten Angriff verteidigt 1 Wächter mehr."
+			},
+			"drought": {
+				"name": "Tausendjährige Dürre",
+				"effect": "Im nächsten Kampf fällt das Wasser aller Kämpfer auf null."
+			},
+			"overload": {
+				"name": "Überspannung",
+				"effect": "Im nächsten Kampf fällt der Blitz aller Kämpfer auf null."
+			},
+			"terror": {
+				"name": "Blanke Angst",
+				"effect": "Ein Angreifer flieht zu Beginn des nächsten Kampfes, wenn er nicht allein ist."
+			},
+			"mirror": {
+				"name": "Spiegelschild",
+				"effect": "Der nächste Angreifer, der Hypnose einsetzt, wechselt auf deine Seite."
+			},
+			"abomination": {
+				"name": "Grausige Beschwörung",
+				"effect": "Bereitet den nächsten Angreifern einen besonderen Empfang! Sie kämpft an der Seite deiner Verteidiger."
+			},
+			"reinforcements": {
+				"name": "Verstärkte Verteidigung",
+				"effect": "24 Stunden lang verteidigt bei jedem Angriff 1 Wächter mehr."
+			},
+			"victoryWind": {
+				"name": "Wind des Sieges",
+				"effect": "Jede Verteidigung erhöht die Moral doppelt so stark."
+			},
+			"red": {
+				"name": "Roter Anstrich",
+				"effect": "Färbt deine Burg rot. Das bringt nichts, sieht aber gut aus."
+			},
+			"black": {
+				"name": "Schwarzer Anstrich",
+				"effect": "Färbt deine Burg dunkel. Das bringt nichts, sieht aber gut aus."
+			}
+		},
+		"guards": "Verteidiger ({count})",
+		"move": "{name} verschieben",
+		"order": {
+			"hint": "Tippe auf die, die du verschieben willst, oder sortiere nach:",
+			"level": "Stufe",
+			"life": "Leben",
+			"undo": "Rückgängig",
+			"search": "Dinoz oder Meister",
+			"chosen": "{count} gewählt | {count} gewählt",
+			"place": "Platz",
+			"move": "Verschieben",
+			"cancel": "Abbrechen",
+			"out": "Außer Gefecht ({count})"
+		},
+		"withdraw": "Abziehen",
+		"defend": "Verteidigen",
+		"defending": "Dein Dinoz verteidigt die Burg.",
+		"withdrawn": "Dein Dinoz verteidigt die Burg nicht mehr.",
+		"bringGuard": "Bring einen Dinoz nach {place}, um die Burg zu verteidigen.",
+		"lateJoin": "Du bist dem Clan erst nach Kriegsbeginn beigetreten: Beim nächsten Mal kannst du kämpfen.",
+		"guardBlocked": {
+			"dead": "Keine Lebenspunkte",
+			"busy": "Beschäftigt"
+		},
+		"wars": "Kriege",
+		"outcome": {
+			"won": "Sieg",
+			"lost": "Niederlage",
+			"held": "Die Burgen hielten stand",
+			"cancelled": "Abgebrochen"
+		},
+		"refunded": "Abgebrochen: Zutaten zurückerstattet",
+		"raiders": "Angreifer",
+		"hidden": "Burg noch nicht gefunden",
+		"opens": "Erster Angriff in {time}",
+		"damage": "Schaden",
+		"mana": "Mana",
+		"atStake": "Umkämpftes Mana",
+		"ready": "Bereit zum Angriff",
+		"resting": "Ruht noch {time}",
+		"fallen": "Bis zum Ende dieses Krieges ausgeschieden",
+		"fellAgainst": "Gefallen gegen {clan}",
+		"recovers": "Kämpft wieder in {time}",
+		"assaultWon": "{name} trifft die Mauer: {damage} LP, {mana} Mana umkämpft",
+		"assaultLost": "{name} scheitert an der Verteidigung",
+		"watch": "Ansehen",
+		"close": "Schließen",
+		"declarationCost": "Preis einer Kriegserklärung",
+		"declare": "Erklären",
+		"declareConfirm": "{clan} den Krieg erklären? Er dauert 40 Stunden, und die Angriffe beginnen in 10 Minuten.",
+		"honorCost": "Das kostet dich {honor} Ehre.",
+		"honorPrize": "Bringst du seine Burg zum Einsturz, gewinnst du {honor} Ehre.",
+		"blocked": {
+			"phase": "Noch nicht",
+			"sameClan": "Dein Clan",
+			"ownCastle": "Deine Burg liegt in Trümmern",
+			"rivalCastle": "In Trümmern",
+			"alreadyDeclared": "Du hast schon einen Krieg erklärt",
+			"tooManyToday": "Du hast heute schon 3 Kriege erklärt",
+			"rivalBusy": "Schon von zwei Clans angegriffen",
+			"alreadyAtWar": "Im Krieg mit dir",
+			"rivalProtected": "Geschützt",
+			"rivalHonor": "Zu viel Ehre"
+		}
+	},
 	"clanBattle": {
 		"occupied": "Der Dino befindet sich gerade im Kampf.",
 		"pageTitle": "DinoLegado [ Clan-Meisterschaft ]",
@@ -392,7 +609,10 @@
 		"elementalMasterSphere": "Der Elementarmeister schenkt dir: {sphere}",
 		"view": "Ansehen",
 		"bastilleDayReward": "Frohen Nationalfeiertag! Hier ist dein tägliches Geschenk:<br><br>{rewards}",
+		"clanWarDeclared": "**{clan}** hat deinem Clan den Krieg erklärt.",
+		"clanCastleFallen": "**{clan}** hat die Burg deines Clans zerstört.",
 		"clanChampionshipReward": "Die Clan-Meisterschaft ist vorbei! Der Preis deines Clans:<br><br>{rewards}",
+		"clanWarReward": "Der Clankrieg ist vorbei! Der Preis deines Clans:<br><br>{rewards}",
 		"npcMissionsCompleted": {
 			"dinoz": "{name} hat alle Missionen von {npc} abgeschlossen! Belohnung: {potions} Tränke (Potion de Madame Irma).",
 			"account": "Dein Konto hat die Missionen von {npc} zum ersten Mal abgeschlossen! Zusatzbelohnung: {potions} Tränke (Potion de Madame Irma).",
@@ -768,6 +988,7 @@
 					"DISCUSSION_DELETE_MESSAGE": "Kann Nachrichten aus dem Diskussions-Thread löschen",
 					"CLAN_EDIT_BANNER": "Kann das Klan-Banner ändern",
 					"CLAN_EDIT_LANG": "Kann die Sprache des Klans ändern",
+					"CLAN_WAR": "Kann den Clankrieg führen",
 					"CLAN_EDIT_NAME": "Kann den Clannamen ändern"
 				},
 				"nickname": "Spitzname des Spielers",
@@ -1495,6 +1716,50 @@
 		"resetSavingsWarning": "Du verlierst auch deine noch nicht ausgezahlten Bankeinlagen."
 	},
 	"toast": {
+		"clanWar": {
+			"noSeason": "Es ist kein Clankrieg angekündigt.",
+			"seasonRunning": "Der aktuelle Krieg ist noch nicht vorbei.",
+			"closed": "Der Clankrieg ist gerade nicht geöffnet.",
+			"noCastle": "Der Clan hat keine Burg.",
+			"alreadyBuilt": "Dein Clan hat bereits eine Burg.",
+			"inRuins": "Die Burg liegt in Trümmern.",
+			"rebuilding": "Die Burg wird bereits wieder aufgebaut.",
+			"notRebuilding": "Die Burg wird gerade nicht wieder aufgebaut.",
+			"offeringDone": "Die heutige Opfergabe ist schon abgeliefert.",
+			"workUnderWay": "Es wird bereits ein Ausbau errichtet.",
+			"workComplete": "Dieser Ausbau ist bereits vollständig.",
+			"spell": {
+				"active": "Dieser Zauber ist bereits aktiv.",
+				"today": "Dieser Zauber wurde heute schon gewirkt."
+			},
+			"notEnoughIngredients": "Dem Clanschatz fehlen Zutaten.",
+			"noRight": "Du darfst den Krieg deines Clans nicht führen.",
+			"lateJoin": "Du bist dem Clan erst nach Kriegsbeginn beigetreten: Beim nächsten Mal kannst du kämpfen.",
+			"dinozBusy": "Ein Dinoz ist beschäftigt oder hat keine Lebenspunkte.",
+			"elsewhere": "Der Dinoz muss dort sein, wo die Burg steht.",
+			"alreadyGuard": "Dieser Dinoz verteidigt die Burg bereits.",
+			"notGuard": "Dieser Dinoz verteidigt die Burg nicht.",
+			"guardCannotTravel": "Dieser Dinoz verteidigt die Burg seines Clans: Zieh ihn ab, bevor er reist.",
+			"guardCannotAttack": "Ein Dinoz verteidigt deine Burg: Zieh ihn ab, bevor du angreifst.",
+			"notAtWar": "Dein Clan ist mit diesem Clan nicht im Krieg.",
+			"tooSoon": "Der erste Angriff ist in {minutes} Min. möglich.",
+			"castleNotHere": "Die gegnerische Burg steht nicht hier.",
+			"fallen": "{name} ist in diesem Krieg gefallen und kann bis zu seinem Ende nicht kämpfen.",
+			"otherSide": "{name} hat in diesem Krieg schon für den anderen Clan gekämpft.",
+			"resting": "{name} ruht sich aus und kann in {minutes} Min. angreifen.",
+			"declaration": {
+				"phase": "Noch nicht.",
+				"sameClan": "Dein Clan.",
+				"ownCastle": "Deine Burg liegt in Trümmern.",
+				"rivalCastle": "In Trümmern.",
+				"alreadyDeclared": "Du hast schon einen Krieg erklärt.",
+				"tooManyToday": "Du hast heute schon 3 Kriege erklärt.",
+				"rivalBusy": "Schon von zwei Clans angegriffen.",
+				"alreadyAtWar": "Im Krieg mit dir.",
+				"rivalProtected": "Geschützt.",
+				"rivalHonor": "Über 20 Ehre mehr als du."
+			}
+		},
 		"predictionClosed": "Die Tippfrist ist vorbei. Aktualisiere deine Tipps.",
 		"predictionAlreadyPicked": "Du hast für diese Runde bereits einen Tipp abgegeben.",
 		"predictionOwnClan": "Du kannst nicht auf Kämpfe deines eigenen Clans tippen.",
@@ -4060,6 +4325,7 @@
 		"confirm": {
 			"stop_concen": "Ihr Dinoz kann versuchen, jederzeit aufzuhören, sich zu konzentrieren.",
 			"enter_portal": "Bereite dich gut vor; niemand weiß, welche Gefahren dich auf der anderen Seite erwarten!",
+			"castle_attack": "Deine Gruppe stürmt die Burg von {clan}. Möchtest du fortfahren?",
 			"tower_attack": "Um die Verschlingerin zu erobern, musst du gegen ihre Verteidiger kämpfen. Möchtest du fortfahren?",
 			"stop_defend_tower": "Deine Dinoz werden die Verschlingerin nicht mehr verteidigen. Jemand anderes könnte die Kontrolle übernehmen! Möchtest du fortfahren?",
 			"stop_union": "Dein Dinoz kann die Gruppe, die das Tor öffnen will, jederzeit verlassen.",
@@ -4102,6 +4368,9 @@
 			"CEF": "Sehr geehrter Kunde, willkommen im Trainingszentrum der Lavagrube!",
 			"stop_concen": "Ihr Dinoz kann versuchen, jederzeit aufzuhören, sich zu konzentrieren.",
 			"enter_portal": "Das Portal zur Dunklen Welt ist offen. Ihr Dinoz kann es jetzt betreten.",
+			"castle_attack": "Stürme die gegnerische Burg mit deiner Gruppe. Das kostet weder deine Tagesaktion noch die Lebenspunkte deiner Dinoz.",
+			"castle_defend": "Stelle diesen Dinoz in die Burg deines Clans. Er kann erst wieder reisen, wenn du ihn abziehst.",
+			"castle_sdefend": "Zieh diesen Dinoz aus der Verteidigung der Burg ab.",
 			"tower_attack": "Die Verschlingerin wird bereits von einem anderen Spieler kontrolliert. Kämpfe um die Kontrolle und ihre wertvollen Samen.",
 			"tower_defend": "Zurzeit kontrolliert niemand die Verschlingerin. Nutze die Gelegenheit und übernimm die Kontrolle!",
 			"stop_defend_tower": "Wenn du die Kontrolle über die Verschlingerin aufgibst, musst du sie erneut erkämpfen. Andere Spieler warten vielleicht schon auf diese Gelegenheit!",
@@ -4154,6 +4423,9 @@
 			"CEF": "Trainingszentrum der Lavagrube",
 			"stop_concen": "Konzentration beenden",
 			"enter_portal": "Portal betreten",
+			"castle_attack": "Burg angreifen",
+			"castle_defend": "Burg verteidigen",
+			"castle_sdefend": "Verteidigung der Burg beenden",
 			"tower_attack": "Verschlingerin erobern",
 			"tower_defend": "Verschlingerin verteidigen",
 			"stop_defend_tower": "Kontrolle aufgeben",
@@ -4171,6 +4443,18 @@
 		}
 	},
 	"fight": {
+		"heroic": {
+			"farewell": "Auf Wiedersehen!",
+			"airDefence": "Luftverteidigung!",
+			"bloodTaste": "Blutdurst!",
+			"initiative": "Heldenhafte Initiative!",
+			"poisonedArrows": "Vergiftete Pfeile!",
+			"repairs": "Notreparaturen!",
+			"immortals": "Unsterbliche Soldaten!",
+			"ghosts": "Geisterarmee!",
+			"ravagers": "Verwüster!",
+			"braveArmor": "Rüstung der Tapferen!"
+		},
 		"pageName": "Kampf!",
 		"continue": "Weiter",
 		"win": "Du hast diesen Kampf **gewonnen**!",
@@ -4410,6 +4694,8 @@
 		},
 		"step": {
 			"capture": "**{fighter}** wurde gefangen und hat die Seite gewechselt.",
+			"castle": "Die Burgmauer hat {life} / {max} LP.",
+			"attackCastle": "{name} trifft die Mauer: {damage} LP.",
 			"timeLimit": "Der Kampf dauert höchstens {time} Zeiteinheiten.",
 			"timeOut": "Der Kampf endet, weil das Zeitlimit erreicht ist.",
 			"arrive": "**{name}** ist eingetroffen!",

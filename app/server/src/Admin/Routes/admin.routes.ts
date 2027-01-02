@@ -1,6 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import z from 'zod';
 
+import { createClanBattleSchema } from '../../Clan/Schema/clanBattle.schema.js';
+import { createClanWarSeasonSchema } from '../../Clan/Schema/clanWar.schema.js';
+import { createClanBattle } from '../../Clan/Service/clanBattle.service.js';
+import { createClanWarSeason } from '../../Clan/Service/clanWar.service.js';
+import gameConfig from '../../config/game.config.js';
 import {
 	inspectMtDungeonFightRecovery,
 	MtDungeonFightRecoveryError,
@@ -37,9 +42,6 @@ import {
 	updateAdminSecretBodySchema,
 	updateMaintenanceBodySchema
 } from '../Schema/admin.schema.js';
-import { createClanBattleSchema } from '../../Clan/Schema/clanBattle.schema.js';
-import { createClanBattle } from '../../Clan/Service/clanBattle.service.js';
-import gameConfig from '../../config/game.config.js';
 import {
 	clearAdminClanPageHandler,
 	deleteAdminClanHandler,
@@ -407,6 +409,13 @@ export async function adminRoutes(app: FastifyInstance) {
 			'/clan-battle',
 			{ preHandler: [app.authenticate, app.admin], schema: { tags: ['Admin'], body: createClanBattleSchema } },
 			createClanBattle
+		);
+	}
+	if (gameConfig.world.clanWarEnabled) {
+		app.post(
+			'/clan-war/season',
+			{ preHandler: [app.authenticate, app.admin], schema: { tags: ['Admin'], body: createClanWarSeasonSchema } },
+			createClanWarSeason
 		);
 	}
 	app.get(
