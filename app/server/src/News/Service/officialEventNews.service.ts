@@ -4,6 +4,7 @@ import { Prisma } from '../../../../prisma/client.js';
 import { prisma } from '../../prisma.js';
 import { editorialLanguage } from '../Schema/officialNews.schema.js';
 import { eventAnnouncements, officialEventNamespace, type EventAnnouncement, type OfficialEventSources } from './officialEventNews.catalog.js';
+import { interdojoClosing } from './interdojoClosing.js';
 
 const occurrencePattern = (source: OfficialEventSources[number]) =>
 	source === 'dojo-tournament' || source === 'monster-hunt'
@@ -44,9 +45,10 @@ export async function publishOfficialEventNews(
 			VALUES (${`${officialEventNamespace}${kind}-${key}`}, ${announcement.type}::"NewsType", TRUE, ${publishedAt}, CURRENT_TIMESTAMP AT TIME ZONE 'UTC')
 			ON CONFLICT (slug) DO NOTHING RETURNING id`;
 		if (!article) return false;
+		const closing = kind === 'dojo-end' ? await interdojoClosing(tx, key) : undefined;
 		await tx.newsTranslation.createMany({
 			data: editorialLanguage.options.map(lang => {
-				const [title, content] = announcement.copy[lang];
+				const [title, content] = closing?.(lang) ?? announcement.copy[lang];
 				return { newsId: article.id, lang, title, content };
 			})
 		});
