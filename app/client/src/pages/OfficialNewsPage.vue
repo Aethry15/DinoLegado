@@ -111,7 +111,7 @@
 							<span>{{ item.text }}</span>
 						</li>
 					</ul>
-					<p v-else-if="block.kind === 'topic'" class="official-news__body">
+					<p v-else-if="block.kind === 'topic' || block.kind === 'replay'" class="official-news__body">
 						<a :href="block.path" style="color: inherit; text-decoration: underline; overflow-wrap: anywhere">
 							{{ block.text }}
 						</a>
@@ -247,6 +247,10 @@ const championshipIcons = ['ch1x3a', 'ch1x1a', 'ch1x1b', 'ch1x2b'];
 function newsBlocks(article: OfficialNewsItem) {
 	return parseOfficialNewsContent(article.content).map(block => {
 		if (block.kind === 'paragraph') {
+			if (article.type === 'tid_end') {
+				const replay = /^\[([^\]\r\n]{1,90})\]\((\/dojo\/share\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})\)$/u.exec(block.text);
+				if (replay) return { kind: 'replay' as const, path: replay[2], text: replay[1] };
+			}
 			const path = forumTopicPath(block.text);
 			if (path) return { kind: 'topic' as const, path, text: block.text };
 		}
