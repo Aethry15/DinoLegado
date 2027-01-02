@@ -173,6 +173,8 @@ import { useRoute } from 'vue-router';
 
 import bioshaEnd from '../assets/news/biosha_end.webp';
 import bioshaHack from '../assets/news/biosha_hack.webp';
+import interdojoEnd from '../assets/news/interdojo-end.webp';
+import interdojoStart from '../assets/news/interdojo-start.webp';
 import wandDuelEnd from '../assets/news/wand_duel_end.webp';
 import wandDuelStart from '../assets/news/wand_duel_start.webp';
 import wandDuelTeaser from '../assets/news/wand_duel_teaser.webp';
@@ -211,6 +213,8 @@ const reactionMessages = {
 const eventPictures: Record<string, string | undefined> = {
 	biosha_hack: bioshaHack,
 	biosha_end: bioshaEnd,
+	tid_start: interdojoStart,
+	tid_end: interdojoEnd,
 	wand_duel_teaser: wandDuelTeaser,
 	wand_duel_start: wandDuelStart,
 	wand_duel_end: wandDuelEnd
