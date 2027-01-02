@@ -117,7 +117,7 @@
 							<span>{{ item.text }}</span>
 						</li>
 					</ul>
-					<p v-else-if="block.kind === 'topic'" class="official-news__body">
+					<p v-else-if="block.kind === 'topic' || block.kind === 'replay'" class="official-news__body">
 						<a :href="block.path" style="color: inherit; text-decoration: underline; overflow-wrap: anywhere">
 							{{ block.text }}
 						</a>
@@ -182,6 +182,8 @@ import bioshaHack from '../assets/news/biosha_hack.webp';
 import clanWarEnd from '../assets/news/clan_war_end.webp';
 import clanWarStart from '../assets/news/clan_war_start.webp';
 import clanWarTeaser from '../assets/news/clan_war_teaser.webp';
+import interdojoEnd from '../assets/news/interdojo-end.webp';
+import interdojoStart from '../assets/news/interdojo-start.webp';
 import wandDuelEnd from '../assets/news/wand_duel_end.webp';
 import wandDuelStart from '../assets/news/wand_duel_start.webp';
 import wandDuelTeaser from '../assets/news/wand_duel_teaser.webp';
@@ -221,6 +223,8 @@ const reactionMessages = {
 const eventPictures: Record<string, string | undefined> = {
 	biosha_hack: bioshaHack,
 	biosha_end: bioshaEnd,
+	tid_start: interdojoStart,
+	tid_end: interdojoEnd,
 	wand_duel_teaser: wandDuelTeaser,
 	wand_duel_start: wandDuelStart,
 	wand_duel_end: wandDuelEnd,
@@ -256,6 +260,10 @@ const championshipIcons = ['ch1x3a', 'ch1x1a', 'ch1x1b', 'ch1x2b'];
 function newsBlocks(article: OfficialNewsItem) {
 	return parseOfficialNewsContent(article.content).map(block => {
 		if (block.kind === 'paragraph') {
+			if (article.type === 'tid_end') {
+				const replay = /^\[([^\]\r\n]{1,90})\]\((\/dojo\/share\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})\)$/u.exec(block.text);
+				if (replay) return { kind: 'replay' as const, path: replay[2], text: replay[1] };
+			}
 			const path = forumTopicPath(block.text);
 			if (path) return { kind: 'topic' as const, path, text: block.text };
 		}
