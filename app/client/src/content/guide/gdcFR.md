@@ -74,7 +74,7 @@ Amène un Dinoz là où se trouve ton château et utilise l'action **Défendre l
 
 ![Défenseurs d'un château](asset://guide/clan_guards_FR)
 
-- ![](asset://icons/info_button) Il sort autant de défenseurs que d'attaquants, et au moins 3 s'il y en a assez. Ils sortent dans l'ordre de la liste : place les meilleurs devant. Pour en déplacer un, fais-le glisser, ou appuie sur **⇅** puis sur sa nouvelle place.
+- ![](asset://icons/info_button) Il sort autant de défenseurs que d'attaquants, et au moins 3 s'il y en a assez. Ils sortent dans l'ordre de la liste : place les meilleurs devant. Pour les déplacer, touches-en un ou plusieurs et choisis leur nouvelle place ; tu peux aussi les faire glisser, ou les trier par niveau ou par vie.
 - ![](asset://icons/info_button) Les objets à usage unique des défenseurs sont consommés eux aussi.
 - ![](asset://icons/info_button) Le Dinoz qui tombe en défendant ne revient pas non plus avant la fin de cette guerre. La liste montre ceux qui sont tombés : pense à en amener d'autres.
 - ![](asset://icons/info_button) Sans défenseurs, les attaquants frappent directement la muraille.

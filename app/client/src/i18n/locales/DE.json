@@ -57,10 +57,10 @@
 	},
 	"clanWar": {
 		"teaser": {
-			"coming": "Die Hämmer schlagen weiter …",
+			"coming": "Jede Nacht werden es mehr …",
 			"here": "Die Hörner erklingen!",
 			"days": "Tag | Tage",
-			"picture": "Dinoville schläft, während Arbeiter nachts mit Hammerschlägen einen Turm errichten"
+			"picture": "Der Hauptmann der Garde blickt von der Mauer auf ein Tal voller Feuer"
 		},
 		"tabs": {
 			"battle": "Krieg",
@@ -209,8 +209,18 @@
 		},
 		"guards": "Verteidiger ({count})",
 		"move": "{name} verschieben",
-		"moveHere": "{name} hierher setzen",
-		"moveHint": "Tippe auf den Platz, an den {name} soll.",
+		"order": {
+			"hint": "Tippe auf die, die du verschieben willst, oder sortiere nach:",
+			"level": "Stufe",
+			"life": "Leben",
+			"undo": "Rückgängig",
+			"search": "Dinoz oder Meister",
+			"chosen": "{count} gewählt | {count} gewählt",
+			"place": "Platz",
+			"move": "Verschieben",
+			"cancel": "Abbrechen",
+			"out": "Außer Gefecht ({count})"
+		},
 		"withdraw": "Abziehen",
 		"defend": "Verteidigen",
 		"defending": "Dein Dinoz verteidigt die Burg.",

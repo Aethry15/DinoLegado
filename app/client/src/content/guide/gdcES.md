@@ -74,7 +74,7 @@ Lleva un Dino al lugar de tu castillo y usa la acción **Defender el castillo**.
 
 ![Defensores de un castillo](asset://guide/clan_guards_ES)
 
-- ![](asset://icons/info_button) Salen tantos defensores como atacantes, y como mínimo 3, si los hay. Salen en el orden de la lista: pon delante a los mejores. Para mover a uno, arrástralo, o pulsa **⇅** y luego su nuevo puesto.
+- ![](asset://icons/info_button) Salen tantos defensores como atacantes, y como mínimo 3, si los hay. Salen en el orden de la lista: pon delante a los mejores. Para moverlos, toca uno o varios y elige su nuevo puesto; también puedes arrastrarlos, u ordenarlos por nivel o por vida.
 - ![](asset://icons/info_button) Los objetos de un solo uso de los defensores también se gastan.
 - ![](asset://icons/info_button) El Dino que muere defendiendo tampoco vuelve hasta que acabe esa guerra. En la lista verás quiénes cayeron: acuérdate de traer a otros.
 - ![](asset://icons/info_button) Sin defensores, los atacantes golpean la muralla directamente.

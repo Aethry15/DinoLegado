@@ -10,6 +10,7 @@ import {
 } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
+import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import type { FightStep } from '@dinorpg/core/models/fight/fightStep.js';
 import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
@@ -880,6 +881,54 @@ describe('assaults', () => {
 			const left = await prisma.dinozItems.findMany({ where: { dinozId: id } });
 			expect(left.map(row => row.itemId).sort()).toEqual(carried.slice(1).sort());
 		}
+	});
+
+	it('takes from each bag only the consumables that were used, among every object of the game', async () => {
+		const { own, rival } = await warOf();
+		const { placeId } = await castleOf(rival.id);
+		const equipment = Object.values(itemList).filter(item => item.canBeEquipped);
+		const sides: number[][] = [];
+		for (const userId of [own.leader, rival.leader]) {
+			const ids: number[] = [];
+			for (let i = 0; i < 6; i++) ids.push((await createTestDinoz({ userId, placeId, ...strong })).id);
+			sides.push(ids);
+		}
+		const [[leader, ...followers], guards] = sides;
+		await prisma.dinoz.updateMany({ where: { id: { in: followers } }, data: { leaderId: leader } });
+		for (const dinozId of guards) await call(addCastleGuard, rival.leader, { dinozId });
+		const bags = sides.flatMap(ids => equipment.map(({ itemId }, i) => ({ dinozId: ids[i % 6], itemId })));
+		await prisma.dinozItems.createMany({ data: bags });
+
+		const { fightArchiveId } = await call<{ fightArchiveId: string }>(attackClanCastle, own.leader, {
+			dinozId: leader,
+			clanId: rival.id
+		});
+		const { steps } = await prisma.fightArchive.findUniqueOrThrow({ where: { id: fightArchiveId } });
+		const used = (JSON.parse(steps) as FightStep[]).flatMap(step => {
+			if (step.action === 'itemUse') return { dinozId: step.fighter.id, itemId: step.itemId };
+			if (step.action !== 'loseCostume') return [];
+			const worn = [Item.VEGETOX_COSTUME, Item.GOBLIN_COSTUME].find(item =>
+				bags.some(({ dinozId, itemId }) => dinozId === step.fid && itemId === item)
+			);
+			return worn === undefined ? [] : { dinozId: step.fid, itemId: worn };
+		});
+		const wasUsed = (bag: (typeof bags)[number]) =>
+			used.some(({ dinozId, itemId }) => dinozId === bag.dinozId && itemId === bag.itemId);
+		const isConsumable = (item: Item) => itemList[item].itemType === ItemType.CLASSIC;
+
+		for (const ids of sides)
+			expect(
+				used.filter(({ dinozId, itemId }) => ids.includes(dinozId) && isConsumable(itemId)).length
+			).toBeGreaterThan(5);
+		const row = ({ dinozId, itemId }: (typeof bags)[number]) => `${dinozId} ${Item[itemId]}`;
+		const left = await prisma.dinozItems.findMany({ select: { dinozId: true, itemId: true } });
+		expect(left.map(({ dinozId, itemId }) => row({ dinozId: dinozId!, itemId })).sort()).toEqual(
+			bags
+				.filter(bag => !wasUsed(bag) || !isConsumable(bag.itemId))
+				// The scale is never lost: it stays, without its charge.
+				.map(bag => row(bag.itemId === Item.SCALE && wasUsed(bag) ? { ...bag, itemId: Item.SCALE_DISCHARGED } : bag))
+				.sort()
+		);
 	});
 
 	it('may be led by a guard once withdrawn, unless it has fallen', async () => {

@@ -2,8 +2,7 @@
 	<div class="teaser">
 		<div class="teaser__picture">
 			<img :src="night" :alt="t('clanWar.teaser.picture')" width="1036" height="518" />
-			<span v-for="place in flames" :key="place" class="teaser__flame" :style="place" aria-hidden="true"></span>
-			<span v-for="place in workers" :key="place" class="teaser__worker" :style="place" aria-hidden="true"></span>
+			<span class="teaser__flame" aria-hidden="true"></span>
 		</div>
 		<div v-if="waiting" class="teaser__wait">
 			<strong class="teaser__coming">{{ t(left ? 'clanWar.teaser.coming' : 'clanWar.teaser.here') }}</strong>
@@ -31,19 +30,6 @@ import night from '../../assets/clanWar/teaser.webp';
 import { clockParts } from '../../utils/biosha/useBioshaClock';
 import { useClanWarStart } from '../../utils/clanWar/useClanWarStart';
 import { parseOfficialNewsContent } from '../../utils/officialNewsContent';
-
-/** Where each torch burns. */
-const flames = [
-	'top: 45.56%; left: 57.53%; width: 3.86%',
-	'top: 35.14%; left: 90.93%; width: 3.09%; animation-delay: -0.2s',
-	'top: 42.18%; left: 27.7%; width: 2.12%; animation-delay: -0.35s'
-];
-/** The same worker in three places: each one hammers at its own pace. */
-const workers = [
-	'top: 19.23%; left: 71.22%; width: 17.4%',
-	'top: 46.25%; left: 59.26%; width: 17.4%; animation-duration: 2.7s; animation-delay: -1.1s; transform: scaleX(-1)',
-	'top: 44.52%; left: 23.28%; width: 8.48%; animation-duration: 1.9s; animation-delay: -0.6s'
-];
 
 const props = defineProps<{ content: string; over?: boolean }>();
 /** The war has just opened with the teaser on screen: its own news is out. */
@@ -93,22 +79,15 @@ const merlons = computed(() => {
 		height: auto;
 	}
 }
-.teaser__flame,
-.teaser__worker {
-	position: absolute;
-	background: 0 0 / 400% 100%;
-}
+// The fire of the torch on the wall: its 8 pictures, side by side.
 .teaser__flame {
-	aspect-ratio: 5 / 7;
-	background-image: url('../../assets/clanWar/teaser_flame.webp');
-	animation: teaser-flame 0.5s steps(4, jump-none) infinite;
-}
-// The 27 pictures of a hammer blow, side by side.
-.teaser__worker {
-	aspect-ratio: 9 / 8;
-	background-image: url('../../assets/clanWar/teaser_worker.webp');
-	background-size: 2700% 100%;
-	animation: teaser-hammer 2.2s steps(27, jump-none) infinite;
+	position: absolute;
+	top: 44.79%;
+	left: 44.4%;
+	width: 8.69%;
+	aspect-ratio: 3 / 4;
+	background: url('../../assets/clanWar/teaser_flame.webp') 0 0 / 800% 100%;
+	animation: teaser-flame 0.8s steps(8, jump-none) infinite;
 }
 .teaser__wait {
 	display: grid;
@@ -207,21 +186,9 @@ const merlons = computed(() => {
 		background-position: 100% 0;
 	}
 }
-// A blow, and a rest as long as it.
-@keyframes teaser-hammer {
-	50%,
-	100% {
-		background-position: 100% 0;
-	}
-}
 @media (prefers-reduced-motion: reduce) {
-	.teaser__flame,
-	.teaser__worker {
+	.teaser__flame {
 		animation: none;
-	}
-	// With the hammer up.
-	.teaser__worker {
-		background-position: calc(100% * 15 / 26) 0;
 	}
 }
 </style>

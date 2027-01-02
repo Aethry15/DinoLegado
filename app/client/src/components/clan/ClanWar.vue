@@ -135,59 +135,15 @@
 			<section v-if="member && war.castle && !war.castle.inRuins && playing && shows('battle')">
 				<h3>{{ $t('clanWar.guards', { count: member.guards.length }) }}</h3>
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
-				<p v-if="picked && !dragging" class="note">{{ $t('clanWar.moveHint', { name: picked.name }) }}</p>
-				<ol v-if="member.guards.length" class="guards">
-					<li
-						v-for="(guard, index) in member.guards"
-						:key="guard.dinozId"
-						:class="{
-							fallen: guard.fallenAgainst.length,
-							picked: picked?.dinozId === guard.dinozId,
-							target: picked && picked.dinozId !== guard.dinozId
-						}"
-						:draggable="member.canManage"
-						@dragstart="drag($event, guard)"
-						@dragover.prevent
-						@drop.prevent="place(index)"
-						@dragend="picked = null"
-						@click="place(index)"
-					>
-						<div class="top">
-							<b class="order">{{ index + 1 }}</b>
-							<DinozMini class="portrait" :display="guard.display" :width="50" :height="85" still />
-							<div class="tools">
-								<button
-									v-if="member.canManage && member.guards.length > 1"
-									class="up"
-									type="button"
-									:aria-label="moveText(guard)"
-									v-tippy="{ content: moveText(guard), theme: 'small' }"
-									@click.stop="picked ? place(index) : pick(guard)"
-								>
-									{{ picked && picked.dinozId !== guard.dinozId ? '✓' : '⇅' }}
-								</button>
-								<button
-									v-if="guard.mine"
-									class="up"
-									type="button"
-									:aria-label="$t('clanWar.withdraw')"
-									v-tippy="{ content: $t('clanWar.withdraw'), theme: 'small' }"
-									@click.stop="withdraw(guard.dinozId)"
-								>
-									✕
-								</button>
-							</div>
-						</div>
-						<strong>{{ guard.name }}</strong>
-						<span>{{ $t('clanWar.level', { level: guard.level }) }}</span>
-						<div class="life" role="img" :aria-label="lifeText(guard.life, guard.maxLife)">
-							<i :style="{ width: `${(100 * guard.life) / guard.maxLife}%` }" />
-							<span>{{ lifeText(guard.life, guard.maxLife) }}</span>
-						</div>
-						<span :title="guard.userName">{{ guard.userName }}</span>
-						<em v-for="clan in guard.fallenAgainst" :key="clan">{{ $t('clanWar.fellAgainst', { clan }) }}</em>
-					</li>
-				</ol>
+				<ClanWarGuards
+					v-if="member.guards.length"
+					:guards="member.guards"
+					:able="able"
+					:canManage="member.canManage"
+					:placeId="war.castle.placeId"
+					@order="reorder"
+					@withdraw="withdraw"
+				/>
 				<ul v-if="here.length" class="candidates">
 					<li v-for="dinoz in here" :key="dinoz.dinozId">
 						<DinozMini class="portrait" :display="dinoz.display" :width="55" :height="60" still />
@@ -457,6 +413,7 @@ import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import ClanBattleCountdown from './ClanBattleCountdown.vue';
 import ClanBattleFight from './ClanBattleFight.vue';
 import ClanCastleScene from './ClanCastleScene.vue';
+import ClanWarGuards from './ClanWarGuards.vue';
 import ClanWarPrice from './ClanWarPrice.vue';
 
 const REFRESH_MS = 60_000;
@@ -470,11 +427,18 @@ const OWN_BLOCKS: readonly (ClanWarDeclarationBlock | null | undefined)[] = [
 ];
 
 type WarTab = 'battle' | 'castle' | 'ranking';
-type Guard = NonNullable<ClanWarView['member']>['guards'][number];
 
 export default defineComponent({
 	name: 'ClanWar',
-	components: { ClanBattleCountdown, ClanBattleFight, ClanCastleScene, ClanWarPrice, DinozMini, DZDisclaimer },
+	components: {
+		ClanBattleCountdown,
+		ClanBattleFight,
+		ClanCastleScene,
+		ClanWarGuards,
+		ClanWarPrice,
+		DinozMini,
+		DZDisclaimer
+	},
 	data() {
 		return {
 			clanStore: clanStore(),
@@ -484,9 +448,6 @@ export default defineComponent({
 			loaded: false,
 			busy: false,
 			chosenTab: 'battle' as WarTab,
-			/** The guard being moved, by dragging it or by choosing it and then its place. */
-			picked: null as Guard | null,
-			dragging: false,
 			/** Changes of the guards still being saved, one after another. */
 			saving: 0,
 			queue: Promise.resolve() as Promise<unknown>,
@@ -535,11 +496,14 @@ export default defineComponent({
 		workLevels() {
 			return Object.fromEntries(this.member?.works.map(({ work, level }) => [work, level]) ?? []);
 		},
-		/** Those that would come out against a full group: the first of the list still able to fight. */
-		standing() {
+		/** Guards who can fight now: those fallen in one of two wars still can in the other. */
+		able() {
 			const wars = this.war?.wars.filter(row => row.outcome === 'running').length ?? 0;
-			const able = this.member?.guards.filter(guard => guard.life > 0 && (!wars || guard.fallenAgainst.length < wars));
-			return able?.slice(0, FULL_GROUP) ?? [];
+			return this.member?.guards.filter(guard => guard.life > 0 && (!wars || guard.fallenAgainst.length < wars)) ?? [];
+		},
+		/** Those that would come out against a full group. */
+		standing() {
+			return this.able.slice(0, FULL_GROUP);
 		},
 		/** Only one work at a time. */
 		building(): boolean {
@@ -558,7 +522,6 @@ export default defineComponent({
 			// What is on the screen is newer until the last change is saved.
 			if (this.saving) return;
 			this.war = war;
-			this.picked = this.member?.guards.find(guard => guard.dinozId === this.picked?.dinozId) ?? null;
 			this.loaded = true;
 			if (war) this.clockOffset = new Date(war.serverTime).getTime() - Date.now();
 		},
@@ -595,36 +558,14 @@ export default defineComponent({
 		},
 		withdraw(dinozId: number) {
 			const { guards } = this.member!;
-			this.picked = null;
 			guards.splice(
 				guards.findIndex(guard => guard.dinozId === dinozId),
 				1
 			);
 			return this.save(() => ClanWarService.removeGuard(dinozId));
 		},
-		moveText({ dinozId, name }: Guard): string {
-			return this.picked && this.picked.dinozId !== dinozId
-				? this.$t('clanWar.moveHere', { name: this.picked.name })
-				: this.$t('clanWar.move', { name });
-		},
-		pick(guard: Guard) {
-			this.dragging = false;
-			this.picked = guard;
-		},
-		drag(event: DragEvent, guard: Guard) {
-			event.dataTransfer?.setData('text/plain', guard.name);
-			this.dragging = true;
-			this.picked = guard;
-		},
-		/** Puts the chosen guard in a place of the list; in its own, it just stays. */
-		place(index: number) {
-			if (!this.picked) return;
-			const { guards } = this.member!;
-			const from = guards.findIndex(guard => guard.dinozId === this.picked!.dinozId);
-			this.picked = null;
-			if (from < 0 || from === index) return;
-			guards.splice(index, 0, ...guards.splice(from, 1));
-			const order = guards.map(guard => guard.dinozId);
+		reorder(order: number[]) {
+			this.member!.guards.sort((a, b) => order.indexOf(a.dinozId) - order.indexOf(b.dinozId));
 			return this.save(() => ClanWarService.orderGuards(order));
 		},
 		async declare(clanId: number, name: string, { cost, prize }: ClanWarHonor) {
@@ -1015,7 +956,6 @@ h4 {
 		color: #c22a12;
 	}
 }
-.guards,
 .candidates {
 	display: grid;
 	gap: 4px;
@@ -1050,83 +990,6 @@ h4 {
 	em {
 		font-size: 12px;
 	}
-	.tools {
-		display: flex;
-		flex: none;
-		align-items: center;
-		gap: 4px;
-	}
-}
-.candidates li {
-	border-style: dashed;
-	background: transparent;
-}
-.guards {
-	grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-	li {
-		display: block;
-		padding: 3px 5px 4px;
-		text-align: center;
-		line-height: 1.2;
-	}
-	.top {
-		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-		align-items: start;
-	}
-	.order {
-		text-align: left;
-	}
-	// As in the championship: the tall Dinoz need the high frame, whose lower part is empty.
-	.portrait {
-		margin-bottom: -32px;
-		pointer-events: none;
-	}
-	.tools {
-		flex-direction: column;
-		align-items: flex-end;
-	}
-	li[draggable='true'] {
-		cursor: grab;
-	}
-	.picked {
-		border-color: #a5512d;
-		background: #f2c27e;
-	}
-	.target {
-		border-style: dashed;
-		border-color: #a5512d;
-		cursor: pointer;
-	}
-	.fallen {
-		.portrait {
-			opacity: 0.45;
-		}
-		em {
-			display: block;
-			color: #a5170a;
-			line-height: 1.1;
-		}
-	}
-	.up {
-		width: 22px;
-		height: 20px;
-		padding: 0;
-		font-size: 10px;
-		line-height: 1;
-	}
-	.life {
-		height: 14px;
-		margin: 2px 0;
-		span {
-			font-size: 10px;
-			line-height: 13px;
-		}
-	}
-}
-.order {
-	width: 18px;
-	text-align: center;
 }
 .portrait {
 	flex: none;

@@ -24,6 +24,8 @@ vi.mock('../../src/components/utils/DZDisclaimer.vue', () => ({ default: { templ
 const at = '2027-02-05T20:00:00.000Z';
 let guards: number[];
 let fallen: Record<number, string[]>;
+/** Level and life. */
+let stats: Record<number, [number, number]>;
 const confirm = vi.fn();
 const view = (castle = {}, member = {}) => ({
 	serverTime: at,
@@ -58,9 +60,10 @@ const view = (castle = {}, member = {}) => ({
 		guards: guards.map(id => ({
 			dinozId: id,
 			name: `D${id}`,
-			level: 1,
-			life: 1,
-			maxLife: 1,
+			level: stats[id]?.[0] ?? 1,
+			life: stats[id]?.[1] ?? 1,
+			maxLife: 100,
+			userName: `Maestro ${id}`,
 			mine: true,
 			display: '0',
 			fallenAgainst: fallen[id] ?? []
@@ -90,11 +93,14 @@ const open = async () => {
 };
 type Page = Awaited<ReturnType<typeof open>>;
 const shown = (page: Page) => page.findAll('.guards strong').map(name => name.text());
+const card = (page: Page, name: string) =>
+	page.findAll('.guards li').find(guard => guard.find('strong').text() === name)!;
 
 beforeEach(() => {
 	vi.resetAllMocks();
 	guards = [1, 2, 3, 4];
 	fallen = {};
+	stats = {};
 	service.getWar.mockImplementation(async () => ({ war: view() }));
 	service.orderGuards.mockImplementation(async (order: number[]) => void (guards = order));
 	service.removeGuard.mockImplementation(async (id: number) => void (guards = guards.filter(guard => guard !== id)));
@@ -116,8 +122,8 @@ it('puts the first six guards still able to fight in front of the castle, in the
 	const standing = () => page.findAll('.stage .guard').map(guard => guard.attributes('title'));
 	// The second has fallen in both wars; the first can still defend against one of the clans.
 	expect(standing()).toEqual(['D1', 'D3', 'D4', 'D5', 'D6', 'D7']);
-	await page.findAll('.guards li')[7].trigger('dragstart');
-	await page.findAll('.guards li')[0].trigger('drop');
+	await card(page, 'D8').trigger('dragstart');
+	await card(page, 'D1').trigger('drop');
 	expect(standing()).toEqual(['D8', 'D1', 'D3', 'D4', 'D5', 'D6']);
 });
 
@@ -195,22 +201,82 @@ it('declares war only on the clans it may, saying first what it does to the hono
 	expect(page.find('.ranking .declare').exists()).toBe(false);
 });
 
-it('moves a guard to any place, by choosing it and then its place or by dragging it', async () => {
+const moveTo = async (page: Page, place: number) => {
+	await page.find('.moving input').setValue(place);
+	await page.find('.moving').trigger('submit');
+};
+
+it('moves together the guards chosen, in the order they were chosen', async () => {
 	const page = await open();
-	await page.findAll('.guards li')[3].find('.up').trigger('click');
-	await page.findAll('.guards li')[0].trigger('click');
-	expect(shown(page)).toEqual(['D4', 'D1', 'D2', 'D3']);
-	await page.findAll('.guards li')[0].trigger('dragstart');
-	await page.findAll('.guards li')[2].trigger('drop');
-	expect(shown(page)).toEqual(['D1', 'D2', 'D4', 'D3']);
+	await card(page, 'D4').trigger('click');
+	await card(page, 'D2').trigger('click');
+	expect(page.findAll('.guards .picked strong').map(name => name.text())).toEqual(['D2', 'D4']);
+	await moveTo(page, 1);
+	expect(shown(page)).toEqual(['D4', 'D2', 'D1', 'D3']);
+	expect(page.find('.moving').exists()).toBe(false);
+	await card(page, 'D4').trigger('click');
+	await moveTo(page, 9);
+	expect(shown(page)).toEqual(['D2', 'D1', 'D3', 'D4']);
 	await flushPromises();
-	expect(service.orderGuards.mock.calls).toEqual([[[4, 1, 2, 3]], [[1, 2, 4, 3]]]);
-	expect(shown(page)).toEqual(['D1', 'D2', 'D4', 'D3']);
+	expect(service.orderGuards.mock.calls).toEqual([[[4, 2, 1, 3]], [[2, 1, 3, 4]]]);
+	expect(shown(page)).toEqual(['D2', 'D1', 'D3', 'D4']);
+});
+
+it('moves a guard by dragging it, down past the one it is dropped on or up before it', async () => {
+	const page = await open();
+	await card(page, 'D1').trigger('dragstart');
+	await card(page, 'D3').trigger('drop');
+	expect(shown(page)).toEqual(['D2', 'D3', 'D1', 'D4']);
+	await card(page, 'D4').trigger('dragstart');
+	await card(page, 'D3').trigger('drop');
+	expect(shown(page)).toEqual(['D2', 'D4', 'D3', 'D1']);
+	await flushPromises();
+	expect(service.orderGuards.mock.calls).toEqual([[[2, 3, 1, 4]], [[2, 4, 3, 1]]]);
+});
+
+it('sorts the guards by level or by life, and takes the change back', async () => {
+	stats = { 1: [50, 10], 2: [70, 5], 3: [50, 90], 4: [60, 90] };
+	const page = await open();
+	const [level, life] = page.findAll('.tools button');
+	await level.trigger('click');
+	expect(shown(page)).toEqual(['D2', 'D4', 'D3', 'D1']);
+	await life.trigger('click');
+	expect(shown(page)).toEqual(['D4', 'D3', 'D1', 'D2']);
+	await page.find('.undo').trigger('click');
+	expect(shown(page)).toEqual(['D2', 'D4', 'D3', 'D1']);
+	expect(page.find('.undo').exists()).toBe(false);
+	await flushPromises();
+	expect(service.orderGuards.mock.calls.at(-1)).toEqual([[2, 4, 3, 1]]);
+});
+
+it('keeps the place of those who cannot fight for when they can', async () => {
+	stats = { 2: [1, 0] };
+	const page = await open();
+	expect(page.findAll('.guards.out strong').map(name => name.text())).toEqual(['D2']);
+	expect(page.findAll('.guards.able .order').map(order => order.text())).toEqual(['1', '2', '3']);
+	await card(page, 'D2').trigger('click');
+	expect(page.find('.moving').exists()).toBe(false);
+	await card(page, 'D4').trigger('click');
+	await moveTo(page, 1);
+	await flushPromises();
+	expect(service.orderGuards).toHaveBeenCalledWith([4, 2, 1, 3]);
+});
+
+it('lets only who manages the clan move the guards, and anyone look for one among many', async () => {
+	guards = Array.from({ length: 13 }, (_, index) => index + 1);
+	service.getWar.mockImplementation(async () => ({ war: view({}, { canManage: false }) }));
+	const page = await open();
+	expect(page.find('.tools button').exists()).toBe(false);
+	await card(page, 'D1').trigger('click');
+	expect(page.find('.moving').exists()).toBe(false);
+	await page.find('.tools input').setValue('MAESTRO 12');
+	expect(shown(page)).toEqual(['D12']);
+	expect(page.find('.guards .order').text()).toBe('12');
 });
 
 it('withdraws several guards in a row without waiting for the server', async () => {
 	const page = await open();
-	const leave = () => page.findAll('.guards li')[0].findAll('.up')[1].trigger('click');
+	const leave = () => page.find('.guards .withdraw').trigger('click');
 	await leave();
 	await leave();
 	expect(shown(page)).toEqual(['D3', 'D4']);
@@ -222,7 +288,7 @@ it('withdraws several guards in a row without waiting for the server', async () 
 it('brings back a guard that could not be withdrawn', async () => {
 	service.removeGuard.mockRejectedValue(new Error('no'));
 	const page = await open();
-	await page.findAll('.guards li')[0].findAll('.up')[1].trigger('click');
+	await page.find('.guards .withdraw').trigger('click');
 	await flushPromises();
 	expect(shown(page)).toEqual(['D1', 'D2', 'D3', 'D4']);
 });

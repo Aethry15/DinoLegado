@@ -57,10 +57,10 @@
 	},
 	"clanWar": {
 		"teaser": {
-			"coming": "Los martillos no paran…",
+			"coming": "Cada noche son más…",
 			"here": "¡Suenan los cuernos!",
 			"days": "día | días",
-			"picture": "Dinovilla duerme mientras, de noche, unos obreros levantan una torre a martillazos"
+			"picture": "La Capitana de la Guardia vigila desde la muralla un valle lleno de hogueras"
 		},
 		"tabs": {
 			"battle": "Guerra",
@@ -209,8 +209,18 @@
 		},
 		"guards": "Defensores ({count})",
 		"move": "Mover a {name}",
-		"moveHere": "Poner aquí a {name}",
-		"moveHint": "Toca el lugar donde quieres poner a {name}.",
+		"order": {
+			"hint": "Toca los que quieras mover, o ponlos por:",
+			"level": "Nivel",
+			"life": "Vida",
+			"undo": "Deshacer",
+			"search": "Dino o maestro",
+			"chosen": "{count} elegido | {count} elegidos",
+			"place": "Puesto",
+			"move": "Mover",
+			"cancel": "Cancelar",
+			"out": "Fuera de combate ({count})"
+		},
 		"withdraw": "Retirar",
 		"defend": "Defender",
 		"defending": "Tu Dino defiende el castillo.",

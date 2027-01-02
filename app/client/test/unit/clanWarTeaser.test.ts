@@ -85,7 +85,7 @@ describe('the banner before the war', () => {
 		const wrapper = await open(at(5 * DAY + 1000));
 		expect(wrapper.find('a').exists()).toBe(false);
 		await seconds(1);
-		expect(wrapper.text()).toContain('Los martillos no paran…');
+		expect(wrapper.text()).toContain('Cada noche son más…');
 		expect(wrapper.text()).not.toMatch(/guerra|castillo|man[aá]/i);
 		expect(timer(wrapper).text()).toBe('5 días 00:00:00');
 		expect(wrapper.find('img').attributes('src')).toBe('/clanWar/teaser_banner.webp');
@@ -97,9 +97,9 @@ describe('the banner before the war', () => {
 	});
 
 	it.each([
-		['EN', "The hammers won't stop…", '1 day 01:00:00'],
-		['FR', "Les marteaux ne s'arrêtent plus…", '1 jour 01:00:00'],
-		['DE', 'Die Hämmer schlagen weiter …', '1 Tag 01:00:00']
+		['EN', 'More of them every night…', '1 day 01:00:00'],
+		['FR', 'Chaque nuit, ils sont plus nombreux…', '1 jour 01:00:00'],
+		['DE', 'Jede Nacht werden es mehr …', '1 Tag 01:00:00']
 	] as const)('counts in %s', async (locale, coming, left) => {
 		const wrapper = await open(at(DAY + HOUR), locale);
 		expect(wrapper.find('strong').text()).toBe(coming);
@@ -141,8 +141,8 @@ describe('the news of the teaser', () => {
 	it('has the picture, the time left and the notice of the King apart', async () => {
 		const wrapper = await open(at(13 * DAY + 5 * HOUR + 4 * 60_000 + 3000));
 		expect(wrapper.find('.teaser__picture img').attributes('alt')).toBe(ES.clanWar.teaser.picture);
-		expect(wrapper.findAll('.teaser__worker')).toHaveLength(3);
-		expect(wrapper.find('.teaser__coming').text()).toBe('Los martillos no paran…');
+		expect(wrapper.find('.teaser__picture .teaser__flame').exists()).toBe(true);
+		expect(wrapper.find('.teaser__coming').text()).toBe('Cada noche son más…');
 		expect(clock(wrapper)).toEqual(['13 días', '05 h', '04 min', '03 s']);
 		expect(wrapper.find('blockquote').text()).toBe('«Id llenando el tesoro.»');
 		expect(wrapper.findAll('.teaser__text').map(text => text.text())).toEqual([

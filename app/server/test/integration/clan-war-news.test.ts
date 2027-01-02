@@ -234,7 +234,7 @@ describe('on the page', () => {
 		vi.useRealTimers();
 		expect(old < start).toBe(true);
 		expect(await listOfficialNews(1, 'ES', [])).toMatchObject([
-			{ type: 'clan_war_teaser', category: 'event', title: 'Martillazos en la noche', thumbnail: null }
+			{ type: 'clan_war_teaser', category: 'event', title: 'Hogueras en las colinas', thumbnail: null }
 		]);
 		expect(await dispatchNewsAlerts([])).toBe(1);
 		await advanceClanWar();

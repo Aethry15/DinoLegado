@@ -57,10 +57,10 @@
 	},
 	"clanWar": {
 		"teaser": {
-			"coming": "Les marteaux ne s'arrêtent plus…",
+			"coming": "Chaque nuit, ils sont plus nombreux…",
 			"here": "Les cors retentissent !",
 			"days": "jour | jours",
-			"picture": "Dinoville dort pendant que, dans la nuit, des ouvriers élèvent une tour à coups de marteau"
+			"picture": "Depuis la muraille, la Capitaine de la Garde surveille une vallée pleine de feux"
 		},
 		"tabs": {
 			"battle": "Guerre",
@@ -209,8 +209,18 @@
 		},
 		"guards": "Défenseurs ({count})",
 		"move": "Déplacer {name}",
-		"moveHere": "Mettre {name} ici",
-		"moveHint": "Touche la place où tu veux mettre {name}.",
+		"order": {
+			"hint": "Touche ceux que tu veux déplacer, ou trie-les par :",
+			"level": "Niveau",
+			"life": "Vie",
+			"undo": "Annuler",
+			"search": "Dinoz ou maître",
+			"chosen": "{count} choisi | {count} choisis",
+			"place": "Place",
+			"move": "Déplacer",
+			"cancel": "Abandonner",
+			"out": "Hors de combat ({count})"
+		},
 		"withdraw": "Retirer",
 		"defend": "Défendre",
 		"defending": "Ton Dinoz défend le château.",

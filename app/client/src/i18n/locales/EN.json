@@ -57,10 +57,10 @@
 	},
 	"clanWar": {
 		"teaser": {
-			"coming": "The hammers won't stop…",
+			"coming": "More of them every night…",
 			"here": "The horns are sounding!",
 			"days": "day | days",
-			"picture": "Dinotown sleeps while, in the night, some workers hammer a new tower into place"
+			"picture": "From the wall, the Captain of the Guard watches a valley full of fires"
 		},
 		"tabs": {
 			"battle": "War",
@@ -209,8 +209,18 @@
 		},
 		"guards": "Defenders ({count})",
 		"move": "Move {name}",
-		"moveHere": "Put {name} here",
-		"moveHint": "Tap the place where you want {name}.",
+		"order": {
+			"hint": "Tap the ones you want to move, or sort them by:",
+			"level": "Level",
+			"life": "Health",
+			"undo": "Undo",
+			"search": "Dinoz or master",
+			"chosen": "{count} chosen | {count} chosen",
+			"place": "Place",
+			"move": "Move",
+			"cancel": "Cancel",
+			"out": "Out of action ({count})"
+		},
 		"withdraw": "Withdraw",
 		"defend": "Defend",
 		"defending": "Your Dinoz is defending the castle.",
