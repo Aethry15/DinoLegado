@@ -27,6 +27,16 @@
 					<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path>
 				</svg>
 			</button>
+			<a
+				v-if="uStore.isLogged"
+				class="brutoBadge"
+				href="https://elbruto-iscp.com/"
+				target="_blank"
+				rel="noopener noreferrer"
+				title="El Bruto"
+			>
+				<img src="./el-bruto.png" width="32" height="32" alt="El Bruto" />
+			</a>
 		</div>
 		<div class="boxRoot">
 			<span class="time">{{ time }}</span>
@@ -232,6 +242,21 @@ export default defineComponent({
 	-moz-box-pack: justify;
 	justify-content: space-between;
 	gap: 8px;
+}
+.brutoBadge {
+	display: block;
+	flex: none;
+	border-radius: 50%;
+
+	&:focus-visible,
+	&:hover {
+		outline: 2px solid #ffe7b0;
+	}
+
+	img {
+		display: block;
+		border-radius: inherit;
+	}
 }
 .connectLink {
 	display: inline-flex;
