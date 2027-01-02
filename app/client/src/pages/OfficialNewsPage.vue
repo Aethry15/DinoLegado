@@ -103,6 +103,12 @@
 					:content="article.content"
 					:over="duelIsOut(article)"
 				/>
+				<ClanWarTeaser
+					v-else-if="article.type === 'clan_war_teaser'"
+					:content="article.content"
+					:over="articles.some(other => other.type === 'clan_war_start' && other.id > article.id)"
+					@opened="load(1)"
+				/>
 				<template v-for="(block, index) in structuredContent.get(article.id)" v-else :key="index">
 					<h3 v-if="block.kind === 'heading'" class="official-news__subheading">{{ block.text }}</h3>
 					<ul v-else-if="block.kind === 'list'" class="official-news__content-list">
@@ -173,11 +179,15 @@ import { useRoute } from 'vue-router';
 
 import bioshaEnd from '../assets/news/biosha_end.webp';
 import bioshaHack from '../assets/news/biosha_hack.webp';
+import clanWarEnd from '../assets/news/clan_war_end.webp';
+import clanWarStart from '../assets/news/clan_war_start.webp';
+import clanWarTeaser from '../assets/news/clan_war_teaser.webp';
 import wandDuelEnd from '../assets/news/wand_duel_end.webp';
 import wandDuelStart from '../assets/news/wand_duel_start.webp';
 import wandDuelTeaser from '../assets/news/wand_duel_teaser.webp';
 import founderGem from '../assets/epicRewards/collec_founder_gem.webp';
 import HackedNews from '../components/biosha/HackedNews.vue';
+import ClanWarTeaser from '../components/clan/ClanWarTeaser.vue';
 import FirstChampionshipIcon from '../components/clan/FirstChampionshipIcon.vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import GameNewsEditor from '../components/news/GameNewsEditor.vue';
@@ -213,7 +223,10 @@ const eventPictures: Record<string, string | undefined> = {
 	biosha_end: bioshaEnd,
 	wand_duel_teaser: wandDuelTeaser,
 	wand_duel_start: wandDuelStart,
-	wand_duel_end: wandDuelEnd
+	wand_duel_end: wandDuelEnd,
+	clan_war_teaser: clanWarTeaser,
+	clan_war_start: clanWarStart,
+	clan_war_end: clanWarEnd
 };
 
 const { t, locale } = useI18n();

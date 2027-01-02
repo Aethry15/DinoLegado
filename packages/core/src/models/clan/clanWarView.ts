@@ -1,8 +1,7 @@
 import type { ClanCastleWork } from './clanCastleWorks.js';
 import type { ClanHeroicAction } from './clanHeroics.js';
 import type { ClanSpell, ClanSpellBlock } from './clanSpells.js';
-import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarPhase } from './clanWar.js';
-import type { ClanWarAllianceBlock } from './clanWarTurnout.js';
+import type { ClanWarCost, ClanWarDeclarationBlock, ClanWarHonor, ClanWarPhase } from './clanWar.js';
 
 /** The war tab of a clan's page, as sent by the server. Dates are ISO strings. */
 export interface ClanWarView {
@@ -11,7 +10,6 @@ export interface ClanWarView {
 	/** Every clan with a castle, the one with the most mana first. */
 	ranking: ClanWarRankingRow[];
 	castle: ClanCastleView | null;
-	allies: { clanId: number; name: string }[];
 	/** The running wars first, then the latest ones. */
 	wars: ClanWarSummary[];
 	/** Only for the clan's own members. */
@@ -21,7 +19,6 @@ export interface ClanWarView {
 export interface ClanWarSeasonView {
 	startAt: string;
 	truceEndAt: string;
-	finalAt: string;
 	endAt: string;
 	phase: ClanWarPhase;
 }
@@ -31,11 +28,10 @@ export interface ClanWarRankingRow {
 	clanId: number;
 	name: string;
 	mana: number;
+	honor: number;
 	standing: boolean;
-	/** For those who may declare a war: what it costs, and why not when it is not possible. */
-	declaration?: { cost: ClanWarCost; blocked: ClanWarDeclarationBlock | null };
-	/** For those who may choose the allies, during the truce: why not when it is not possible. */
-	alliance?: ClanWarAllianceBlock | 'asked' | 'open';
+	/** For those who may declare a war: what it does to the honor, and why not when it is not possible. */
+	declaration?: { honor: ClanWarHonor; blocked: ClanWarDeclarationBlock | null };
 }
 
 export interface ClanCastleView {
@@ -43,8 +39,10 @@ export interface ClanCastleView {
 	maxLife: number;
 	/** 1 when painted red and 2 when painted black. */
 	color: number;
-	castleMana: number;
-	savedMana: number;
+	mana: number;
+	honor: number;
+	/** It lies in ruins until the clan pays for it again and, from then on, until it is rebuilt. */
+	inRuins: boolean;
 	rebuildAt: string | null;
 	protectedUntil: string | null;
 	/** Where it stands: only for the clan's own members. */
@@ -53,6 +51,7 @@ export interface ClanCastleView {
 
 export interface ClanWarSideSummary {
 	damage: number;
+	/** What its assaults have brought out so far or, once the war is over, what it took. */
 	mana: number;
 	/** Dinoz it has attacked with. */
 	dinoz: number;
@@ -79,6 +78,8 @@ export interface ClanWarSummary {
 	rivalName: string;
 	/** Whether this clan declared the war. */
 	declared: boolean;
+	/** When the first assault may be made, while it has to wait. */
+	opensAt: string | null;
 	endAt: string;
 	outcome: 'running' | 'won' | 'lost' | 'held' | 'cancelled';
 	own: ClanWarSideSummary;
@@ -93,32 +94,14 @@ export interface ClanWarSummary {
 	};
 }
 
-/** Members who take part in a day, and what the clan makes with them. */
-export interface ClanWarTurnoutView {
-	players: number;
-	/** How many it takes to make it all. */
-	members: number;
-	mana: number;
-	maxMana: number;
-	/** Whether the viewer has taken part today, and on how many days so far. */
-	played: boolean;
-	days: number;
-	prizeDays: number;
-}
-
-export interface ClanWarAllyView {
-	clanId: number;
-	name: string;
-	life: number;
-	maxLife: number;
-	/** Where the castle stands, or null while it lies in ruins. */
-	placeId: number | null;
-	/** What the shared cauldron gives each clan tonight, so far. */
-	cauldron: number;
-	maxCauldron: number;
-	/** Life points this clan has given back to its wall today. */
-	repaired: number;
-	maxRepaired: number;
+/** The King's offering of the day. */
+export interface ClanWarOfferingView {
+	cost: ClanWarCost;
+	/** What it adds to the honor, up to its limit. */
+	honor: number;
+	done: boolean;
+	/** Share of the mana the King will take tonight if nobody brings it. Zero while he lets it pass. */
+	toll: number;
 }
 
 export interface ClanCastleWorkView {
@@ -156,12 +139,16 @@ export interface ClanWarMemberView {
 	/** Joined before the wars began: the only ones who may fight. */
 	takesPart: boolean;
 	canManage: boolean;
+	/** What raising the castle costs, the first time and each time it falls. */
 	castleCost: ClanWarCost;
-	turnout: ClanWarTurnoutView;
-	allies: ClanWarAllyView[];
-	/** Clans waiting for an answer to become allies. */
-	allianceRequests: { clanId: number; name: string }[];
-	recipe: { cost: ClanWarCost; mana: number; done: boolean };
+	/** What an hour less of rebuilding costs. */
+	hasteCost: ClanWarCost;
+	/** What declaring a war costs, whoever the rival is. */
+	declarationCost: ClanWarCost;
+	offering: ClanWarOfferingView;
+	/** Days the viewer has taken part in, and how many the prize asks for. */
+	days: number;
+	prizeDays: number;
 	/** Morale of the castle's defenders, out of 100. */
 	morale: number;
 	/** What each defence adds to it. */

@@ -1,28 +1,27 @@
 # Guerre des clans
 
-Chaque clan élève un château qui produit du **mana**. Prends d'assaut les châteaux rivaux pour emporter le leur et défends le tien : le clan qui finit avec le plus de mana gagne.
+Les réserves de **mana** du Roi sont vides. Chaque clan élève un château qui en produit, défend le sien et fait tomber ceux des autres : le clan qui a le plus de mana à la fin de la guerre gagne.
 
 Tout se dirige depuis l'onglet **Guerre des clans** de la page de ton clan.
 
 ## Calendrier
 
-La guerre dure **28 jours**. Elle commence le 1er février, le 1er juillet et le 1er novembre à 20 h (heure du jeu) et comporte trois parties :
+La guerre dure **28 jours**. Elle commence le 1er février, le 1er juillet et le 1er novembre à 20 h (heure du jeu) et comporte deux parties :
 
 - ![](asset://icons/info_button) **Trêve**, les 2 premiers jours. On élève les châteaux et on place les défenseurs. Personne ne peut déclarer la guerre.
-- ![](asset://icons/info_button) **Guerre.** Les clans se déclarent la guerre et prennent les châteaux d'assaut.
-- ![](asset://icons/info_button) **Assaut final**, les 3 derniers jours. Le Roi ne garde plus de mana : tout ce qui reste dans les châteaux peut être volé.
+- ![](asset://icons/info_button) **Guerre**, les 26 jours suivants. Les clans se déclarent la guerre et prennent les châteaux d'assaut.
 
 Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau. Seuls participent les membres entrés dans le clan avant la fin de la trêve ; ceux qui arrivent après combattront dans la prochaine guerre.
 
 ## Qui dirige la guerre
 
-Le chef, les officiers et les membres ayant le droit **Peut diriger la guerre des clans** élèvent le château, l'améliorent, lancent des sorts, déclarent la guerre et rangent les défenseurs. Les autres membres peuvent donner des ingrédients, défendre et attaquer.
+Le chef, les officiers et les membres ayant le droit **Peut diriger la guerre des clans** élèvent le château, l'améliorent, livrent l'offrande du Roi, lancent des sorts, déclarent la guerre et rangent les défenseurs. Les autres membres peuvent donner des ingrédients, défendre et attaquer.
 
 ## Le trésor du clan
 
-Le château, ses améliorations et les déclarations de guerre se paient avec les ingrédients du trésor. Pour le remplir, utilise le bouton **Donner au clan** de la page des Ingrédients.
+Le château, ses améliorations, l'offrande du Roi et les déclarations de guerre se paient avec les ingrédients du trésor. Pour le remplir, utilise le bouton **Donner au clan** de la page des Ingrédients.
 
-Le château, la recette du jour et les déclarations coûtent plus cher quand le clan a plus de membres actifs. Est actif un membre qui s'est connecté au cours des 7 derniers jours.
+Le château, l'offrande et les déclarations coûtent plus cher quand le clan a plus de membres actifs. Est actif un membre qui s'est connecté au cours des 7 derniers jours.
 
 ## Le château
 
@@ -30,40 +29,32 @@ Le château apparaît dans un lieu au hasard autour de Dinoville. Sa muraille a 
 
 ![Château d'un clan](asset://guide/clan_castle_FR)
 
-Le mana s'obtient ainsi :
+Tant qu'il est debout, il produit **1 de mana toutes les 2 minutes**. L'autre façon d'en obtenir, c'est de faire tomber les châteaux des autres.
 
-- ![](asset://icons/info_button) **Le château** produit 4 de mana par heure tant qu'il est debout.
-- ![](asset://icons/info_button) **La recette du jour** transforme trois ingrédients en 60 de mana, une fois par jour. Elle change à minuit.
-- ![](asset://icons/info_button) **L'activité** de tes membres donne jusqu'à 150 de mana chaque minuit.
-- ![](asset://icons/info_button) **Le chaudron** que tu partages avec chaque allié donne jusqu'à 25 de mana en plus chaque minuit.
-- ![](asset://icons/info_button) **Les assauts** volent du mana au château rival.
-- ![](asset://icons/info_button) **Tenir bon** dans une guerre qu'on t'a déclarée donne 40 de mana, si ton château a subi au moins 3 assauts.
+## L'offrande au Roi
 
-Chaque minuit, le Roi met de côté 5 % du mana du château. Ce mana compte pour le classement et personne ne peut le voler.
+Chaque jour, le Roi demande trois ingrédients, les mêmes à tous les clans. Ils changent à minuit.
 
-## Activité
+- ![](asset://icons/info_button) Les livrer donne **10 d'Honneur** à ton clan.
+- ![](asset://icons/info_button) S'il ne les reçoit pas un jour, il prend à minuit 1 % du mana de ton château. Si cela se répète le lendemain, 2 %, et ainsi de suite jusqu'à 5 %. Dès que tu les livres, le compte repart de zéro.
+- ![](asset://icons/info_button) Pendant la trêve, ou si le château est en ruines, il ne prend rien.
 
-Chaque minuit, ton clan gagne jusqu'à **150 de mana** selon le nombre de membres actifs qui ont participé ce jour-là : si la moitié participe, il gagne la moitié. Peu importe leur force.
+## L'Honneur
 
-Participer, c'est attaquer, qu'on gagne ou qu'on perde, réparer le château d'un allié, ou se connecter en ayant un Dinoz en défense. Un clan de moins de 5 membres actifs compte comme s'il en avait 5.
+Chaque clan commence avec **100 d'Honneur** et peut atteindre 200. On ne peut pas déclarer la guerre à un clan qui te dépasse de plus de 20 : plus tu as d'Honneur, plus tu as de rivaux à choisir et moins de clans peuvent s'en prendre à toi.
 
-## Alliés
-
-Pendant la trêve, ton clan peut s'allier avec **2 clans** au maximum. Appuie sur **Proposer une alliance** dans le **Classement** : l'alliance commence quand l'autre clan l'accepte et dure toute la guerre.
-
-- ![](asset://icons/info_button) **Château.** Ton clan sait toujours où se trouve le château d'un allié.
-- ![](asset://icons/info_button) **Réparer.** Emmène un Dinoz de n'importe quel niveau au château d'un allié et utilise l'action **Réparer le château allié** : sa muraille récupère 3 :pv:. Chaque membre peut le faire une fois par jour, et chaque clan répare jusqu'à 30 :pv: par jour dans le même château.
-- ![](asset://icons/info_button) **Chaudron.** Chaque minuit, les deux clans gagnent jusqu'à 25 de mana chacun, selon l'activité des deux.
-
-Être alliés n'empêche pas de se déclarer la guerre ni de s'attaquer.
+- ![](asset://icons/info_button) Déclarer la guerre à un clan placé plus bas que toi dans le classement coûte 1 d'Honneur par place d'écart, jusqu'à 10.
+- ![](asset://icons/info_button) Si tu la déclares à un clan placé plus haut et que tu fais tomber son château, tu gagnes 1 par place, jusqu'à 10.
+- ![](asset://icons/info_button) La déclarer de nouveau au même clan, moins de 4 jours après la fin de la précédente, coûte 10 de plus.
+- ![](asset://icons/info_button) La déclarer à un clan qu'un autre attaque déjà coûte 5 de plus.
 
 ## Déclarer la guerre
 
-Choisis un rival dans le **Classement** et appuie sur **Déclarer**. Le prix augmente avec le mana de son château. Chaque guerre dure **48 heures**, et les deux clans peuvent s'attaquer.
+Choisis un rival dans la partie **Classement** et appuie sur **Déclarer**. Le prix augmente avec le mana de ton propre château. Les assauts commencent **10 minutes** plus tard, la guerre dure **40 heures** et les deux clans peuvent s'attaquer.
 
-- ![](asset://icons/info_button) Un clan peut déclarer une guerre et en recevoir une autre en même temps, pas plus.
-- ![](asset://icons/info_button) On ne peut pas déclarer la guerre à un clan qui a moins de la moitié de ton mana.
-- ![](asset://icons/info_button) Ni à un château en ruines ou protégé.
+- ![](asset://icons/info_button) Un clan peut déclarer une guerre et en recevoir deux en même temps, pas plus.
+- ![](asset://icons/info_button) Tu peux déclarer 3 guerres par jour au maximum.
+- ![](asset://icons/info_button) On ne peut pas déclarer la guerre à un château en ruines ou protégé.
 
 ## Attaquer
 
@@ -73,11 +64,9 @@ Il faut d'abord trouver le château rival. Voyage avec tes Dinoz autour de Dinov
 
 - ![](asset://icons/info_button) Chaque Dinoz se repose **10 minutes** après chaque assaut. Le nombre d'assauts n'est pas limité.
 - ![](asset://icons/info_button) Attaquer ne coûte ni l'action du jour ni la vie de tes Dinoz. Les objets à usage unique, eux, sont consommés.
-- ![](asset://icons/info_button) Si ton groupe bat les défenseurs, chaque Dinoz encore debout retire **6** :pv: à la muraille. Avec un Bélier, il frappe deux fois.
+- ![](asset://icons/info_button) Si ton groupe bat les défenseurs, chaque Dinoz encore debout retire **10** :pv: à la muraille. Avec un Bélier, il frappe deux fois.
 - ![](asset://icons/info_button) En cas d'égalité ou si le temps du combat s'écoule, la muraille ne subit aucun dégât.
 - ![](asset://icons/info_button) Le Dinoz qui tombe en attaquant ne peut plus se battre avant la fin de cette guerre.
-
-Plus tu abîmes la muraille, plus tu voles de mana. L'abattre rapporte davantage, tout comme attaquer un clan qui a plus de mana que le tien ; un clan qui en a moins rapporte moins. Abattre de nouveau le château du même clan rapporte la moitié ; la troisième fois, le quart ; ensuite, rien.
 
 ## Défendre
 
@@ -90,11 +79,26 @@ Amène un Dinoz là où se trouve ton château et utilise l'action **Défendre l
 - ![](asset://icons/info_button) Le Dinoz qui tombe en défendant ne revient pas non plus avant la fin de cette guerre. La liste montre ceux qui sont tombés : pense à en amener d'autres.
 - ![](asset://icons/info_button) Sans défenseurs, les attaquants frappent directement la muraille.
 
+## Le butin
+
+Tout se joue quand la muraille tombe.
+
+- ![](asset://icons/info_button) Chaque coup fait sortir du **mana en jeu** : briser toute la muraille vaut 5 % du mana du château. S'il tombe, chaque clan qui l'a pris d'assaut garde ce qu'il a fait sortir.
+- ![](asset://icons/info_button) En tombant, le château perd en plus 5 % de son mana, partagés entre ces clans selon les dégâts de chacun.
+- ![](asset://icons/info_button) S'il est encore debout à la fin de la guerre, personne n'emporte rien.
+
 ## Si le château tombe
 
-Celui qui l'abat gagne la guerre. Le château perd ses améliorations et son Moral, et ses défenseurs sont libérés. Il se relève tout seul au bout de **10 heures**, ailleurs, et reste protégé **24 heures** : pense à y ramener des défenseurs.
+Tous les clans qui l'ont endommagé gagnent la guerre. Le château perd ses améliorations et son Moral, et ses défenseurs sont libérés.
 
-Si un troisième clan abat l'un des châteaux, ta guerre est interrompue et le clan qui l'avait déclarée récupère ses ingrédients.
+Il ne se relève pas tout seul : le clan doit le payer de nouveau, au même prix que la première fois. Il faut **10 heures** après le paiement ; il apparaît ailleurs et reste protégé **24 heures** : pense à y ramener des défenseurs.
+
+- ![](asset://icons/info_button) En ruines, il ne produit pas de mana.
+- ![](asset://icons/info_button) Pour chaque jour entier passé sans payer, le clan perd **10 d'Honneur**.
+
+Tu es pressé ? Avec des Feuilles de Pelinae et des Touffes de fourrure du trésor, les gobelins travaillent plus vite : chaque livraison fait gagner **1 heure**, et tu peux en faire plusieurs à la suite.
+
+Les guerres de ce clan contre ceux qui ne l'avaient pas encore endommagé sont interrompues : celui qui les a déclarées récupère ses ingrédients et son Honneur.
 
 Quand un clan a terminé toutes ses guerres, sa muraille encore debout récupère la moitié de la vie perdue.
 
@@ -146,7 +150,7 @@ Troupes Célestes, Peur Bleue, Invocation Horrible et Défense Renforcée **n'ag
 
 ## Récompenses
 
-À la fin de la guerre, chaque membre qui a participé au moins **7 jours** reçoit la récompense de son clan :
+À la fin de la guerre, chaque membre qui a participé au moins **7 jours** reçoit la récompense de son clan . Un jour compte si tu attaques, que tu gagnes ou que tu perdes, ou si tu te connectes en ayant un Dinoz en défense.
 
 - ![](asset://icons/info_button) **1er :** 650 000 :gold:, 3 Napodinos d'or et 325 Bons du Trésor.
 - ![](asset://icons/info_button) **Du 2e au 5e :** 550 000 :gold:, 2 Napodinos d'or et 275 Bons du Trésor.

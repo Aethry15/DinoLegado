@@ -437,9 +437,7 @@ export default defineComponent({
 				const content = this.parseContent(notification.content);
 				return this.$t('notifications.newClanJoinRequest', { name: content?.playerName || '' });
 			}
-			if (
-				['clanWarDeclared', 'clanCastleFallen', 'clanAllianceAsked', 'clanAllianceMade'].includes(notification.type)
-			) {
+			if (['clanWarDeclared', 'clanCastleFallen'].includes(notification.type)) {
 				const content = this.parseContent(notification.content);
 				return this.$t(`notifications.${notification.type}`, { clan: content?.clan || '' });
 			}

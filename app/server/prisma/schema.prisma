@@ -1325,6 +1325,8 @@ model User {
 
   clanWarTurnouts ClanWarTurnout[]
 
+  clanWarAssaults ClanWarAssault[]
+
   wandDuelWands WandDuelPlayer[]
 
   wandDuelHits WandDuelHit[]
@@ -1858,8 +1860,6 @@ model Clan {
   castles       ClanWarCastle[]
   warsDeclared  ClanWar[]         @relation("ClanWarAttacker")
   warsReceived  ClanWar[]         @relation("ClanWarDefender")
-  alliesAsked   ClanWarAlliance[] @relation("ClanWarAsking")
-  alliesAsking  ClanWarAlliance[] @relation("ClanWarAsked")
   warTurnouts   ClanWarTurnout[]
 
   users         User[]
@@ -2700,6 +2700,12 @@ enum NewsType {
   wand_duel_start
 
   wand_duel_end
+
+  clan_war_teaser
+
+  clan_war_start
+
+  clan_war_end
 
   story
 
@@ -4362,43 +4368,22 @@ model ClanWarSeason {
   id         Int       @id @default(autoincrement())
   startAt    DateTime  @unique @db.Timestamptz(3)
   finishedAt DateTime? @db.Timestamptz(3)
-  // Last day whose turnout became mana.
+  // Last day whose guards have been counted among those who took part.
   settledDay Int?
   createdAt  DateTime  @default(now()) @db.Timestamptz(3)
 
-  castles   ClanWarCastle[]
-  wars      ClanWar[]
-  alliances ClanWarAlliance[]
-  turnouts  ClanWarTurnout[]
-}
-
-/// Two clans that help each other for a whole season. Asked by one, it stands once the other agrees.
-model ClanWarAlliance {
-  id           Int       @id @default(autoincrement())
-  seasonId     Int
-  askingClanId Int
-  askedClanId  Int
-  acceptedAt   DateTime? @db.Timestamptz(3)
-  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
-
-  season     ClanWarSeason @relation(fields: [seasonId], references: [id], onDelete: Cascade)
-  askingClan Clan          @relation("ClanWarAsking", fields: [askingClanId], references: [id], onDelete: Cascade)
-  askedClan  Clan          @relation("ClanWarAsked", fields: [askedClanId], references: [id], onDelete: Cascade)
-
-  @@unique([seasonId, askingClanId, askedClanId])
-  @@index([askingClanId])
-  @@index([askedClanId])
+  castles  ClanWarCastle[]
+  wars     ClanWar[]
+  turnouts ClanWarTurnout[]
 }
 
 /// A day on which a player took part in a season, whatever they did.
 model ClanWarTurnout {
-  seasonId       Int
+  seasonId Int
   // Days since 1970, in UTC.
-  day            Int
-  userId         String @db.Uuid
-  clanId         Int
-  // The ally whose wall the player mended that day.
-  repairedClanId Int?
+  day      Int
+  userId   String @db.Uuid
+  clanId   Int
 
   season ClanWarSeason @relation(fields: [seasonId], references: [id], onDelete: Cascade)
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -4419,15 +4404,17 @@ model ClanWarCastle {
   life           Int
   maxLife        Int
   castleMana     Float
-  // Put away by the King: it counts for the ranking and nobody can steal it.
-  savedMana      Float     @default(0)
-  // Until when both amounts are counted.
+  // Until when the mana and the honor are counted.
   settledAt      DateTime  @db.Timestamptz(3)
-  // Set while the castle lies in ruins: when it will stand again.
+  // From 0 to 200: no clan may declare war on another that has many more than it does.
+  honor          Int       @default(100)
+  // Set while the castle lies in ruins: when it fell and, once paid for, when it will stand again.
+  ruinedAt       DateTime? @db.Timestamptz(3)
   rebuildAt      DateTime? @db.Timestamptz(3)
   protectedUntil DateTime? @db.Timestamptz(3)
-  // Last day the clan turned the recipe's ingredients into mana.
-  recipeDay      Int?
+  // Last day the clan brought the King's offering, and how many it has missed since, one after another.
+  offeringDay     Int?
+  missedOfferings Int      @default(0)
   // Finished works, one entry for each level, and the one under way.
   works          String[]  @default([])
   work           String?   @db.VarChar(16)
@@ -4474,8 +4461,11 @@ model ClanWar {
   seasonId       Int
   attackerClanId Int
   defenderClanId Int
-  // Ingredients paid to declare it, given back when a third clan cuts it short.
+  // Ingredients paid to declare it, given back when the fall of a castle cuts it short.
   cost           Json      @default("[]")
+  // Honor its clan gave up to declare it, and what it wins if it brings the other's castle down.
+  honorCost      Int       @default(0)
+  honorPrize     Int       @default(0)
   // Whether each side has found where the other's castle stands.
   attackerFound  Boolean   @default(false)
   defenderFound  Boolean   @default(false)
@@ -4484,6 +4474,9 @@ model ClanWar {
   finishedAt     DateTime? @db.Timestamptz(3)
   // attacker, defender, held or cancelled
   result         String?   @db.VarChar(16)
+  // Mana each side took when a castle fell.
+  attackerLoot   Float     @default(0)
+  defenderLoot   Float     @default(0)
 
   season       ClanWarSeason    @relation(fields: [seasonId], references: [id], onDelete: Cascade)
   attackerClan Clan             @relation("ClanWarAttacker", fields: [attackerClanId], references: [id], onDelete: Cascade)
@@ -4524,19 +4517,23 @@ model ClanWarAssault {
   side      ClanWarSide
   archiveId String      @unique @db.Uuid
   won       Boolean
+  // The Dinoz that led it, and its player.
   leader    String
+  userId    String?     @db.Uuid
   attackers Int
   defenders Int
-  // Life points taken off the castle and mana won with them.
+  // Life points taken off the castle and mana brought out of it: nobody takes it until the castle falls.
   damage    Int
   mana      Float
   // Heroic action of the defenders.
   heroic    String?     @db.VarChar(16)
   createdAt DateTime    @default(now()) @db.Timestamptz(3)
 
-  war ClanWar @relation(fields: [warId], references: [id], onDelete: Cascade)
+  war  ClanWar @relation(fields: [warId], references: [id], onDelete: Cascade)
+  user User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([warId, id])
+  @@index([userId])
 }
 
 model InitialGoldAdjustment {

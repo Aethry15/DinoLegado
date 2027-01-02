@@ -259,10 +259,7 @@
 							$t('action.clanAction.count', { progress: action.clanAction.progress, total: action.clanAction.total })
 						}}</small>
 					</p>
-					<p
-						v-else-if="action.name === Action.CASTLE_ATTACK || action.name === Action.CASTLE_REPAIR"
-						class="clan-action-label"
-					>
+					<p v-else-if="action.name === Action.CASTLE_ATTACK" class="clan-action-label">
 						{{ getActionLabel(action) }}
 						<small>{{ action.label }}</small>
 					</p>
@@ -1150,15 +1147,6 @@ export default defineComponent({
 							params: { id: String(userStore().clanId) },
 							query: { fight: fightArchiveId }
 						});
-					} catch (e) {
-						errorHandler.handle(e, this.$toast);
-					}
-					break;
-				case Action.CASTLE_REPAIR:
-					try {
-						const { life } = await ClanWarService.repairAlly(this.dinozId, Number(action.prop));
-						this.$toast.success(this.$t('clanWar.allies.mended', { life }).toString());
-						await this.refreshDinoz();
 					} catch (e) {
 						errorHandler.handle(e, this.$toast);
 					}

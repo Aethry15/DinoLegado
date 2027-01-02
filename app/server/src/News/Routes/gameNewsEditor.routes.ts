@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { Prisma } from '../../../../prisma/index.js';
 import { bioshaNewsFilter } from '../../Biosha/Service/bioshaNews.service.js';
+import { clanWarNewsFilter } from '../../Clan/Service/clanWarNews.service.js';
 import { prisma } from '../../prisma.js';
 import { wandDuelNewsFilter } from '../../WandDuel/Service/wandDuelNews.service.js';
 import { editorialCommand, type EditorialLanguage, editorialLanguage } from '../Schema/officialNews.schema.js';
@@ -40,7 +41,7 @@ export async function gameNewsEditorRoutes(app: FastifyInstance, { sources }: { 
 	const secured = { preHandler: app.authenticate };
 	const visible = Prisma.sql`(o."newsId" IS NOT NULL OR (
 		n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
-		AND (${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
+		AND (${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter} OR ${clanWarNewsFilter})
 	))`;
 	app.addHook('onRequest', async (_req, reply) => {
 		reply.header('Cache-Control', 'private, no-store');

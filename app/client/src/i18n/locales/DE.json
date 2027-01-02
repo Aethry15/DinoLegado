@@ -56,19 +56,24 @@
 		"loadFailed": "Der Laden konnte nicht aktualisiert werden. Versuche es erneut."
 	},
 	"clanWar": {
+		"teaser": {
+			"coming": "Die Hämmer schlagen weiter …",
+			"here": "Die Hörner erklingen!",
+			"days": "Tag | Tage",
+			"picture": "Dinoville schläft, während Arbeiter nachts mit Hammerschlägen einen Turm errichten"
+		},
 		"tabs": {
 			"battle": "Krieg",
 			"castle": "Ausbau und Zauber",
-			"clan": "Aktivität und Verbündete"
+			"ranking": "Rangliste"
 		},
 		"title": "Clankrieg",
-		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt. Stürme die Burgen der Gegner, um ihres zu erbeuten: Der Clan mit dem meisten Mana am Ende gewinnt. Beliebig viele Dinoz jeder Stufe dürfen mit ihrer ganzen Ausrüstung kämpfen: Einmalgegenstände werden verbraucht. Greifst du mit einer Gruppe von 4, 5 oder 6 an, verteidigen ebenso viele; ein gefallener Dinoz kann erst nach dem Ende dieses Krieges wieder kämpfen. Sind ihre Kriege vorbei, erhält eine stehende Mauer die Hälfte des verlorenen Lebens zurück. Wehre Angriffe ab, ohne dass die Mauer berührt wird, um die Moral zu erhöhen: Bei 100 trifft der nächste auf eine Heldentat.",
+		"help": "Jeder Clan errichtet eine Burg, die Mana erzeugt: Der Clan mit dem meisten Mana am Ende gewinnt. Bring eine gegnerische Burg zum Einsturz, um einen Teil ihres Manas zu erbeuten; steht sie am Ende des Krieges noch, bekommst du nichts. Liefere jeden Tag die Opfergabe für den König ab: Sie bringt dir Ehre, und ohne sie bedient er sich an deinem Mana. Bei Angriffen werden Einmalgegenstände verbraucht, und ein gefallener Dinoz kann erst nach dem Ende dieses Krieges wieder kämpfen.",
 		"none": "Für den nächsten Krieg gibt es noch kein Datum.",
 		"phase": {
 			"scheduled": "Der Krieg beginnt in {time}",
 			"truce": "Waffenruhe: Kriegserklärungen in {time} möglich",
-			"war": "Der letzte Ansturm beginnt in {time}",
-			"final": "Letzter Ansturm: endet in {time}",
+			"war": "Der Krieg endet in {time}",
 			"finished": "Der Krieg ist vorbei"
 		},
 		"time": {
@@ -78,38 +83,23 @@
 		},
 		"life": "{life} / {max} LP",
 		"level": "Stufe {level}",
-		"castleMana": "Mana der Burg",
-		"savedMana": "Vom König verwahrt",
-		"recipe": "Rezept des Tages",
-		"recipeDone": "Erledigt. Morgen gibt es ein neues.",
-		"convert": "Umwandeln (+{mana})",
-		"turnout": {
-			"title": "Aktivität heute",
-			"players": "{players} / {members} Mitglieder",
-			"mana": "{mana} / {max} Mana heute Nacht",
-			"days": "Deine Tage für den Preis: {days} / {needed}",
-			"note": "Es zählt, wer angreift, verteidigt oder die Burg eines Verbündeten repariert."
+		"honor": "Ehre",
+		"days": "Tage für deinen Preis",
+		"offering": {
+			"title": "Opfergabe für den König",
+			"bring": "Abliefern",
+			"gives": "Bringt {honor} Ehre.",
+			"toll": "Ohne sie nimmt sich der König heute Nacht {percent} % des Manas.",
+			"done": "Abgeliefert. Morgen verlangt er etwas anderes."
 		},
-		"allies": {
-			"title": "Verbündete",
-			"ask": "Bündnis anbieten",
-			"asked": "Angeboten",
-			"cancel": "Zurückziehen",
-			"request": "{clan} möchte sich mit dir verbünden.",
-			"accept": "Annehmen",
-			"reject": "Ablehnen",
-			"confirm": "Mit {clan} verbünden? Das Bündnis gilt für den ganzen Krieg.",
-			"choose": "Wähle in der Rangliste bis zu {max} Verbündete, bevor die Waffenruhe endet.",
-			"cauldron": "Kessel: {mana} / {max} Mana heute Nacht",
-			"repaired": "Heute repariert: {life} / {max} LP",
-			"mended": "Dein Dinoz repariert die Mauer: +{life} LP.",
-			"blocked": {
-				"phase": "Noch nicht",
-				"sameClan": "Dein Clan",
-				"allied": "Verbündet",
-				"full": "Du hast schon 2 Verbündete",
-				"rivalFull": "Hat schon 2 Verbündete"
-			}
+		"raise": {
+			"title": "Burg wieder aufbauen",
+			"pay": "Bezahlen",
+			"takes": "Dauert {hours} Stunden. Jeder Tag ohne Zahlung kostet {honor} Ehre."
+		},
+		"haste": {
+			"title": "Wiederaufbau beschleunigen",
+			"give": "1 Stunde weniger"
 		},
 		"noCastle": "Dieser Clan hat keine Burg.",
 		"build": "Burg errichten",
@@ -241,30 +231,35 @@
 		"refunded": "Abgebrochen: Zutaten zurückerstattet",
 		"raiders": "Angreifer",
 		"hidden": "Burg noch nicht gefunden",
+		"opens": "Erster Angriff in {time}",
 		"damage": "Schaden",
 		"mana": "Mana",
+		"atStake": "Umkämpftes Mana",
 		"ready": "Bereit zum Angriff",
 		"resting": "Ruht noch {time}",
 		"fallen": "Bis zum Ende dieses Krieges ausgeschieden",
 		"fellAgainst": "Gefallen gegen {clan}",
 		"recovers": "Kämpft wieder in {time}",
-		"assaultWon": "{name} trifft die Mauer: {damage} LP, {mana} Mana",
+		"assaultWon": "{name} trifft die Mauer: {damage} LP, {mana} Mana umkämpft",
 		"assaultLost": "{name} scheitert an der Verteidigung",
 		"watch": "Ansehen",
 		"close": "Schließen",
-		"ranking": "Rangliste",
+		"declarationCost": "Preis einer Kriegserklärung",
 		"declare": "Erklären",
-		"declareConfirm": "{clan} den Krieg erklären? Er dauert 48 Stunden.",
+		"declareConfirm": "{clan} den Krieg erklären? Er dauert 40 Stunden, und die Angriffe beginnen in 10 Minuten.",
+		"honorCost": "Das kostet dich {honor} Ehre.",
+		"honorPrize": "Bringst du seine Burg zum Einsturz, gewinnst du {honor} Ehre.",
 		"blocked": {
 			"phase": "Noch nicht",
 			"sameClan": "Dein Clan",
 			"ownCastle": "Deine Burg liegt in Trümmern",
 			"rivalCastle": "In Trümmern",
 			"alreadyDeclared": "Du hast schon einen Krieg erklärt",
-			"rivalBusy": "Wird schon angegriffen",
+			"tooManyToday": "Du hast heute schon 3 Kriege erklärt",
+			"rivalBusy": "Schon von zwei Clans angegriffen",
 			"alreadyAtWar": "Im Krieg mit dir",
 			"rivalProtected": "Geschützt",
-			"rivalTooSmall": "Weit unter deinem Mana"
+			"rivalHonor": "Zu viel Ehre"
 		}
 	},
 	"clanBattle": {
@@ -606,8 +601,6 @@
 		"bastilleDayReward": "Frohen Nationalfeiertag! Hier ist dein tägliches Geschenk:<br><br>{rewards}",
 		"clanWarDeclared": "**{clan}** hat deinem Clan den Krieg erklärt.",
 		"clanCastleFallen": "**{clan}** hat die Burg deines Clans zerstört.",
-		"clanAllianceAsked": "**{clan}** möchte sich mit deinem Clan verbünden.",
-		"clanAllianceMade": "Dein Clan und **{clan}** sind jetzt Verbündete.",
 		"clanChampionshipReward": "Die Clan-Meisterschaft ist vorbei! Der Preis deines Clans:<br><br>{rewards}",
 		"clanWarReward": "Der Clankrieg ist vorbei! Der Preis deines Clans:<br><br>{rewards}",
 		"npcMissionsCompleted": {
@@ -1720,7 +1713,9 @@
 			"noCastle": "Der Clan hat keine Burg.",
 			"alreadyBuilt": "Dein Clan hat bereits eine Burg.",
 			"inRuins": "Die Burg liegt in Trümmern.",
-			"recipeDone": "Das heutige Rezept ist schon erledigt.",
+			"rebuilding": "Die Burg wird bereits wieder aufgebaut.",
+			"notRebuilding": "Die Burg wird gerade nicht wieder aufgebaut.",
+			"offeringDone": "Die heutige Opfergabe ist schon abgeliefert.",
 			"workUnderWay": "Es wird bereits ein Ausbau errichtet.",
 			"workComplete": "Dieser Ausbau ist bereits vollständig.",
 			"spell": {
@@ -1737,17 +1732,7 @@
 			"guardCannotTravel": "Dieser Dinoz verteidigt die Burg seines Clans: Zieh ihn ab, bevor er reist.",
 			"guardCannotAttack": "Ein Dinoz verteidigt deine Burg: Zieh ihn ab, bevor du angreifst.",
 			"notAtWar": "Dein Clan ist mit diesem Clan nicht im Krieg.",
-			"notAllied": "Dieser Clan ist nicht dein Verbündeter.",
-			"wallWhole": "Die Mauer ist unbeschädigt.",
-			"repairDone": "Du hast heute schon eine Mauer repariert.",
-			"repairsFull": "Dein Clan hat an dieser Burg heute schon alles repariert, was möglich war.",
-			"alliance": {
-				"phase": "Bündnisse werden während der Waffenruhe geschlossen.",
-				"sameClan": "Das ist dein eigener Clan.",
-				"allied": "Ihr seid schon verbündet.",
-				"full": "Dein Clan hat schon 2 Verbündete.",
-				"rivalFull": "Dieser Clan hat schon 2 Verbündete."
-			},
+			"tooSoon": "Der erste Angriff ist in {minutes} Min. möglich.",
 			"castleNotHere": "Die gegnerische Burg steht nicht hier.",
 			"fallen": "{name} ist in diesem Krieg gefallen und kann bis zu seinem Ende nicht kämpfen.",
 			"otherSide": "{name} hat in diesem Krieg schon für den anderen Clan gekämpft.",
@@ -1758,10 +1743,11 @@
 				"ownCastle": "Deine Burg liegt in Trümmern.",
 				"rivalCastle": "In Trümmern.",
 				"alreadyDeclared": "Du hast schon einen Krieg erklärt.",
-				"rivalBusy": "Wird schon angegriffen.",
+				"tooManyToday": "Du hast heute schon 3 Kriege erklärt.",
+				"rivalBusy": "Schon von zwei Clans angegriffen.",
 				"alreadyAtWar": "Im Krieg mit dir.",
 				"rivalProtected": "Geschützt.",
-				"rivalTooSmall": "Weit unter deinem Mana."
+				"rivalHonor": "Über 20 Ehre mehr als du."
 			}
 		},
 		"predictionClosed": "Die Tippfrist ist vorbei. Aktualisiere deine Tipps.",
@@ -4375,7 +4361,6 @@
 			"castle_attack": "Stürme die gegnerische Burg mit deiner Gruppe. Das kostet weder deine Tagesaktion noch die Lebenspunkte deiner Dinoz.",
 			"castle_defend": "Stelle diesen Dinoz in die Burg deines Clans. Er kann erst wieder reisen, wenn du ihn abziehst.",
 			"castle_sdefend": "Zieh diesen Dinoz aus der Verteidigung der Burg ab.",
-			"castle_repair": "Repariere die Mauer deines Verbündeten: 3 LP, einmal am Tag und mit jedem Dinoz.",
 			"tower_attack": "Die Verschlingerin wird bereits von einem anderen Spieler kontrolliert. Kämpfe um die Kontrolle und ihre wertvollen Samen.",
 			"tower_defend": "Zurzeit kontrolliert niemand die Verschlingerin. Nutze die Gelegenheit und übernimm die Kontrolle!",
 			"stop_defend_tower": "Wenn du die Kontrolle über die Verschlingerin aufgibst, musst du sie erneut erkämpfen. Andere Spieler warten vielleicht schon auf diese Gelegenheit!",
@@ -4431,7 +4416,6 @@
 			"castle_attack": "Burg angreifen",
 			"castle_defend": "Burg verteidigen",
 			"castle_sdefend": "Verteidigung der Burg beenden",
-			"castle_repair": "Verbündete Burg reparieren",
 			"tower_attack": "Verschlingerin erobern",
 			"tower_defend": "Verschlingerin verteidigen",
 			"stop_defend_tower": "Kontrolle aufgeben",

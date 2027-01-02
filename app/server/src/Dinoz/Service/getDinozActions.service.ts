@@ -569,9 +569,6 @@ export async function getAvailableActions(
 		for (const { clanId, name } of castles.targets) {
 			availableActions.push({ ...actionList[Action.CASTLE_ATTACK], prop: clanId, label: name });
 		}
-		for (const { clanId, name } of castles.repairs) {
-			availableActions.push({ ...actionList[Action.CASTLE_REPAIR], prop: clanId, label: name });
-		}
 	}
 
 	const currentPlaceDef = placeListv2[dinoz.placeId as PlaceEnum];

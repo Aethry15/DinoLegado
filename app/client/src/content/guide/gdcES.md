@@ -1,28 +1,27 @@
 # Guerra de clanes
 
-Cada clan levanta un castillo que produce **maná**. Asalta los castillos rivales para llevarte el suyo y defiende el tuyo: gana el clan que termina con más maná.
+Las reservas de **maná** del Rey están vacías. Cada clan levanta un castillo que lo produce, defiende el suyo y derriba los de los demás: gana el clan que termina la guerra con más maná.
 
 Todo se dirige desde la pestaña **Guerra de clanes** de la página de tu clan.
 
 ## Calendario
 
-La guerra dura **28 días**. Empieza el día 1 de febrero, de julio y de noviembre, a las 20:00 (hora del juego), y tiene tres partes:
+La guerra dura **28 días**. Empieza el día 1 de febrero, de julio y de noviembre, a las 20:00 (hora del juego), y tiene dos partes:
 
 - ![](asset://icons/info_button) **Tregua**, los 2 primeros días. Se levantan los castillos y se colocan los defensores. Nadie puede declarar la guerra.
-- ![](asset://icons/info_button) **Guerra.** Los clanes se declaran la guerra y asaltan los castillos.
-- ![](asset://icons/info_button) **Asalto final**, los 3 últimos días. El Rey deja de guardar maná: todo el que quede en los castillos se puede robar.
+- ![](asset://icons/info_button) **Guerra**, los 26 siguientes. Los clanes se declaran la guerra y asaltan los castillos.
 
 Pueden luchar todos los Dinos que quieras, de cualquier nivel. Solo participan los miembros que entraron en el clan antes de que terminara la tregua; quien llegue después luchará en la próxima.
 
 ## Quién dirige la guerra
 
-El líder, los oficiales y los miembros con el derecho **Puede dirigir la guerra de clanes** levantan el castillo, lo mejoran, lanzan hechizos, declaran la guerra y ordenan a los defensores. Los demás miembros pueden donar ingredientes, defender y atacar.
+El líder, los oficiales y los miembros con el derecho **Puede dirigir la guerra de clanes** levantan el castillo, lo mejoran, entregan la ofrenda del Rey, lanzan hechizos, declaran la guerra y ordenan a los defensores. Los demás miembros pueden donar ingredientes, defender y atacar.
 
 ## El tesoro del clan
 
-El castillo, sus mejoras y las declaraciones de guerra se pagan con los ingredientes del tesoro. Para llenarlo, usa el botón **Donar al clan** de la página de Ingredientes.
+El castillo, sus mejoras, la ofrenda del Rey y las declaraciones de guerra se pagan con los ingredientes del tesoro. Para llenarlo, usa el botón **Donar al clan** de la página de Ingredientes.
 
-El castillo, la receta del día y las declaraciones cuestan más cuantos más miembros activos tenga el clan. Cuenta como activo quien se conectó en los últimos 7 días.
+El castillo, la ofrenda y las declaraciones cuestan más cuantos más miembros activos tenga el clan. Cuenta como activo quien se conectó en los últimos 7 días.
 
 ## El castillo
 
@@ -30,40 +29,32 @@ El castillo aparece en un lugar al azar de los alrededores de Dinovilla. Su mura
 
 ![Castillo de un clan](asset://guide/clan_castle_ES)
 
-El maná se consigue así:
+Mientras está en pie, produce **1 de maná cada 2 minutos**. La otra forma de conseguirlo es derribar los castillos de los demás.
 
-- ![](asset://icons/info_button) **El castillo** produce 4 de maná por hora mientras está en pie.
-- ![](asset://icons/info_button) **La receta del día** convierte tres ingredientes en 60 de maná, una vez al día. Cambia a medianoche.
-- ![](asset://icons/info_button) **La actividad** de tus miembros da hasta 150 de maná cada medianoche.
-- ![](asset://icons/info_button) **El caldero** que compartes con cada aliado da hasta 25 de maná más cada medianoche.
-- ![](asset://icons/info_button) **Los asaltos** roban maná del castillo rival.
-- ![](asset://icons/info_button) **Resistir** una guerra que te declararon da 40 de maná, si tu castillo recibió al menos 3 asaltos.
+## La ofrenda al Rey
 
-Cada medianoche el Rey guarda el 5 % del maná del castillo. Ese maná cuenta para la clasificación y nadie puede robarlo.
+Cada día el Rey pide tres ingredientes, los mismos a todos los clanes. Cambian a medianoche.
 
-## Actividad
+- ![](asset://icons/info_button) Entregarlos da **10 de Honor** a tu clan.
+- ![](asset://icons/info_button) Si un día no los recibe, a medianoche se lleva el 1 % del maná de tu castillo. Si al día siguiente tampoco, el 2 %, y así hasta el 5 %. En cuanto los entregas, la cuenta empieza de nuevo.
+- ![](asset://icons/info_button) Durante la tregua, o con el castillo en ruinas, no se lleva nada.
 
-Cada medianoche tu clan gana hasta **150 de maná** según los miembros activos que participaron ese día: si participa la mitad, gana la mitad. No importa lo fuertes que sean.
+## El Honor
 
-Participa quien ataca, gane o pierda; quien repara el castillo de un aliado, y quien se conecta teniendo un Dino en la defensa. Un clan con menos de 5 miembros activos cuenta como si tuviera 5.
+Cada clan empieza con **100 de Honor** y puede llegar a 200. No se puede declarar la guerra a un clan que te supere por más de 20: cuanto más Honor tengas, más rivales podrás elegir y menos clanes podrán ir a por ti.
 
-## Aliados
-
-Durante la tregua, tu clan puede aliarse con **2 clanes** como máximo. Pulsa **Pedir alianza** en la **Clasificación**: la alianza empieza cuando el otro clan la acepta y dura toda la guerra.
-
-- ![](asset://icons/info_button) **Castillo.** Tu clan siempre sabe dónde está el castillo de un aliado.
-- ![](asset://icons/info_button) **Reparar.** Lleva un Dino de cualquier nivel al castillo de un aliado y usa la acción **Reparar el castillo aliado**: su muralla recupera 3 :pv:. Cada miembro puede hacerlo una vez al día, y cada clan repara hasta 30 :pv: al día en el mismo castillo.
-- ![](asset://icons/info_button) **Caldero.** Cada medianoche, los dos clanes ganan hasta 25 de maná cada uno, según la actividad de ambos.
-
-Ser aliados no impide declararse la guerra ni atacarse.
+- ![](asset://icons/info_button) Declarar la guerra a un clan que está por debajo en la clasificación cuesta 1 de Honor por cada puesto de diferencia, hasta 10.
+- ![](asset://icons/info_button) Si se la declaras a uno que está por encima y derribas su castillo, ganas 1 por cada puesto, hasta 10.
+- ![](asset://icons/info_button) Declararla otra vez al mismo clan, antes de que pasen 4 días desde que terminó la anterior, cuesta 10 más.
+- ![](asset://icons/info_button) Declararla a un clan que otro ya está atacando cuesta 5 más.
 
 ## Declarar la guerra
 
-Elige un rival en la **Clasificación** y pulsa **Declarar**. El precio sube con el maná que tenga su castillo. Cada guerra dura **48 horas**, y los dos clanes pueden atacarse.
+Elige un rival en el apartado **Clasificación** y pulsa **Declarar**. El precio sube con el maná de tu propio castillo. Los asaltos empiezan **10 minutos** después, la guerra dura **40 horas** y los dos clanes pueden atacarse.
 
-- ![](asset://icons/info_button) Un clan puede declarar una guerra y recibir otra a la vez, no más.
-- ![](asset://icons/info_button) No se puede declarar a un clan que tenga menos de la mitad de tu maná.
-- ![](asset://icons/info_button) Tampoco a un castillo en ruinas o protegido.
+- ![](asset://icons/info_button) Un clan puede declarar una guerra y recibir dos a la vez, no más.
+- ![](asset://icons/info_button) Puedes declarar 3 guerras al día como máximo.
+- ![](asset://icons/info_button) No se puede declarar a un castillo en ruinas o protegido.
 
 ## Atacar
 
@@ -73,11 +64,9 @@ Primero hay que encontrar el castillo rival. Viaja con tus Dinos por los alreded
 
 - ![](asset://icons/info_button) Cada Dino descansa **10 minutos** después de cada asalto. No hay límite de asaltos.
 - ![](asset://icons/info_button) Atacar no gasta la acción del día ni la vida de tus Dinos. Los objetos de un solo uso sí se gastan.
-- ![](asset://icons/info_button) Si tu grupo vence a los defensores, cada Dino que siga en pie quita **6** :pv: a la muralla. Con un Ariete golpea dos veces.
+- ![](asset://icons/info_button) Si tu grupo vence a los defensores, cada Dino que siga en pie quita **10** :pv: a la muralla. Con un Ariete golpea dos veces.
 - ![](asset://icons/info_button) Si hay empate o se acaba el tiempo del combate, la muralla no sufre daños.
 - ![](asset://icons/info_button) El Dino que muere atacando no puede volver a luchar hasta que acabe esa guerra.
-
-Cuanto más daño hagas a la muralla, más maná robas. Derribarla entera da más, y atacar a un clan con más maná que el tuyo también; a uno con menos, da menos. Derribar otra vez el castillo del mismo clan da la mitad; la tercera vez, la cuarta parte; después, nada.
 
 ## Defender
 
@@ -90,11 +79,26 @@ Lleva un Dino al lugar de tu castillo y usa la acción **Defender el castillo**.
 - ![](asset://icons/info_button) El Dino que muere defendiendo tampoco vuelve hasta que acabe esa guerra. En la lista verás quiénes cayeron: acuérdate de traer a otros.
 - ![](asset://icons/info_button) Sin defensores, los atacantes golpean la muralla directamente.
 
+## El botín
+
+Todo se decide cuando cae la muralla.
+
+- ![](asset://icons/info_button) Cada golpe saca **maná en juego**: romper la muralla entera vale el 5 % del maná que tenga el castillo. Si cae, cada clan que la asaltó se queda con el que sacó.
+- ![](asset://icons/info_button) Al caer, el castillo pierde además el 5 % de su maná, que se reparten esos clanes según el daño que hizo cada uno.
+- ![](asset://icons/info_button) Si sigue en pie cuando termina la guerra, nadie se lleva nada.
+
 ## Si el castillo cae
 
-Quien lo derriba gana la guerra. El castillo pierde sus mejoras y su Moral, y sus defensores quedan libres. Se levanta solo a las **10 horas**, en otro lugar, y queda protegido **24 horas**: acuérdate de volver a llevar defensores.
+Ganan la guerra todos los clanes que le hicieron daño. El castillo pierde sus mejoras y su Moral, y sus defensores quedan libres.
 
-Si un tercer clan derriba uno de los castillos, tu guerra se interrumpe y el clan que la declaró recupera sus ingredientes.
+No se levanta solo: el clan tiene que volver a pagarlo, y cuesta lo mismo que la primera vez. Tarda **10 horas** desde que se paga, aparece en otro lugar y queda protegido **24 horas**: acuérdate de volver a llevar defensores.
+
+- ![](asset://icons/info_button) En ruinas no produce maná.
+- ![](asset://icons/info_button) Por cada día entero que pase sin pagarse, el clan pierde **10 de Honor**.
+
+¿Tienes prisa? Con Hojas de Pelinae y Mechones de pelaje del tesoro, los goblins trabajan más rápido: cada entrega ahorra **1 hora**, y puedes hacer varias seguidas.
+
+Las guerras de ese clan con quienes todavía no le habían hecho daño se interrumpen: quien las declaró recupera sus ingredientes y su Honor.
 
 Cuando un clan termina todas sus guerras, su muralla en pie recupera la mitad de la vida perdida.
 
@@ -146,7 +150,7 @@ Tropas Celestes, Miedo Azul, Invocación Horrible y Defensa Reforzada **no actú
 
 ## Premios
 
-Al terminar la guerra, cada miembro que haya participado al menos **7 días** recibe el premio de su clan:
+Al terminar la guerra, cada miembro que haya participado al menos **7 días** recibe el premio de su clan. Un día cuenta si atacas, ganes o pierdas, o si te conectas teniendo un Dino en la defensa.
 
 - ![](asset://icons/info_button) **1.º:** 650 000 :gold:, 3 Napodinos de oro y 325 Bonos del Tesoro.
 - ![](asset://icons/info_button) **Del 2.º al 5.º:** 550 000 :gold:, 2 Napodinos de oro y 275 Bonos del Tesoro.

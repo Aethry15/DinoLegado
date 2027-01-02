@@ -15,8 +15,6 @@ export enum NotificationType {
 	CLAN_CHAMPIONSHIP_REWARD = 'clanChampionshipReward',
 	CLAN_WAR_DECLARED = 'clanWarDeclared',
 	CLAN_CASTLE_FALLEN = 'clanCastleFallen',
-	CLAN_ALLIANCE_ASKED = 'clanAllianceAsked',
-	CLAN_ALLIANCE_MADE = 'clanAllianceMade',
 	CLAN_WAR_REWARD = 'clanWarReward',
 	NPC_MISSIONS_COMPLETED = 'npcMissionsCompleted',
 	/** Jornadas de la mina cobradas: oro e ingredientes. */

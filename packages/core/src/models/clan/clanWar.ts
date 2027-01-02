@@ -3,11 +3,11 @@ import { Ingredient, ingredientList } from '../ingredients/ingredientList.js';
 import { CLAN_CASTLE_WALLS_LIFE, clanCastleRepairs } from './clanCastleWorks.js';
 
 /**
- * The clan war: one single event. Clans besiege each other's castles, and what they win is mana.
- * The clan holding the most mana when the season ends wins it.
+ * The clan war: one single event. Clans besiege each other's castles, and the one holding the most mana
+ * when the season ends wins it.
  *
- * Every number of the event lives here. The castle, the sieges and the revenge come from DinoRPG's clan
- * wars; the mana, the loot and the limits between clans come from its mana wars.
+ * Every number of the event lives here. The mana, the King's offering, the honor, the 40 hours and the loot
+ * come from DinoRPG's mana wars; the works, the spells and the morale of a castle, from its clan wars.
  */
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -18,8 +18,6 @@ const DAY = 24 * HOUR;
 export const CLAN_WAR_SEASON_DAYS = 28;
 /** Castles are built and manned during the truce; nobody can declare a war yet. */
 export const CLAN_WAR_TRUCE_DAYS = 2;
-/** The last days: the King no longer puts mana away, so all that is left in the castles is at stake. */
-export const CLAN_WAR_FINAL_DAYS = 3;
 /** A season is announced this long before it starts; until then, the last one's ranking stays up. */
 export const CLAN_WAR_ANNOUNCE_MS = 14 * DAY;
 /**
@@ -29,12 +27,11 @@ export const CLAN_WAR_ANNOUNCE_MS = 14 * DAY;
 const SEASON_MONTHS: readonly number[] = [1, 6, 10];
 const SEASON_START_HOUR = 20;
 
-export type ClanWarPhase = 'scheduled' | 'truce' | 'war' | 'final' | 'finished';
+export type ClanWarPhase = 'scheduled' | 'truce' | 'war' | 'finished';
 
 export interface ClanWarSeasonDates {
 	startAt: Date;
 	truceEndAt: Date;
-	finalAt: Date;
 	endAt: Date;
 }
 
@@ -43,7 +40,6 @@ export function clanWarSeasonDates(startAt: Date): ClanWarSeasonDates {
 	return {
 		startAt,
 		truceEndAt: new Date(start + CLAN_WAR_TRUCE_DAYS * DAY),
-		finalAt: new Date(start + (CLAN_WAR_SEASON_DAYS - CLAN_WAR_FINAL_DAYS) * DAY),
 		endAt: new Date(start + CLAN_WAR_SEASON_DAYS * DAY)
 	};
 }
@@ -60,7 +56,6 @@ export function currentOrNextClanWarSeason(now: Date): ClanWarSeasonDates {
 
 export function clanWarPhase(season: ClanWarSeasonDates, now: Date): ClanWarPhase {
 	if (now >= season.endAt) return 'finished';
-	if (now >= season.finalAt) return 'final';
 	if (now >= season.truceEndAt) return 'war';
 	return now >= season.startAt ? 'truce' : 'scheduled';
 }
@@ -76,8 +71,13 @@ export const BARE_CLAN_CASTLE = {
 	workReadyAt: null,
 	morale: 0
 };
-/** A fallen castle rises again on its own, somewhere else, and is then left in peace for a while. */
+/**
+ * A fallen castle lies in ruins until its clan pays for it again. It then takes this long to stand, somewhere else,
+ * and is left in peace for a while.
+ */
 export const CLAN_CASTLE_REBUILD_MS = 10 * HOUR;
+/** Each gift of ingredients to the goblins who rebuild it saves this much. */
+export const CLAN_CASTLE_HASTE_MS = HOUR;
 export const CLAN_CASTLE_PROTECTION_MS = 24 * HOUR;
 /** Castles only stand around Dinotown, so nobody has to comb the whole world to find one. */
 export const CLAN_CASTLE_PLACES: readonly PlaceEnum[] = [
@@ -100,29 +100,85 @@ export function pickClanCastlePlace(random: () => number, previous?: number): Pl
 // --- Mana -------------------------------------------------------------------------------------------
 
 export const CLAN_WAR_START_MANA = 100;
-/** The same for every clan, whatever its size and whatever it already holds. */
-export const CLAN_CASTLE_MANA_PER_HOUR = 4;
-/** What converting the day's ingredients gives. */
-export const CLAN_WAR_RECIPE_MANA = 60;
-/** Share of the castle's mana the King puts away each night: it still counts, and nobody can steal it. */
-export const CLAN_WAR_KING_SHARE = 0.05;
+/** One every two minutes while the castle stands: the same for every clan, whatever its size. */
+export const CLAN_CASTLE_MANA_PER_HOUR = 30;
 
 /** Mana a standing castle makes between two moments. */
 export function clanCastleManaMade(from: Date, to: Date): number {
 	return (Math.max(0, to.getTime() - from.getTime()) / HOUR) * CLAN_CASTLE_MANA_PER_HOUR;
 }
 
+/** The day something belongs to, as days since 1970: it changes at midnight. */
+export const clanWarDay = (now: Date) => Math.floor(now.getTime() / DAY);
+
+// --- Honor -------------------------------------------------------------------------------------------
+
+export const CLAN_WAR_START_HONOR = 100;
+export const CLAN_WAR_MAX_HONOR = 200;
+/**
+ * No clan may declare war on another with more honor than this above its own. The mana wars allowed no difference:
+ * with a few dozen clans instead of hundreds, a day without an offering would leave one with nobody to fight.
+ */
+export const CLAN_WAR_HONOR_MARGIN = 20;
+/** What the day's offering to the King is worth. */
+export const CLAN_WAR_OFFERING_HONOR = 10;
+/** Lost with each whole day a castle lies in ruins before its clan pays for it. */
+export const CLAN_RUINS_HONOR = 10;
+/** Declaring war on the same clan again within this time is looked down on. */
+export const CLAN_WAR_GRUDGE_MS = 4 * DAY;
+const GRUDGE_HONOR = 10;
+/** Going for a clan above or below is worth a point for each place between both, up to this many. */
+const RANK_HONOR_MAX = 10;
+/** Honor spent besides joining the siege of a castle that another clan already attacks. */
+const CROWD_HONOR = 5;
+const TOLL_MAX = 0.05;
+
+/** Share of its mana the King takes at midnight from a clan that brought no offering: 1 % more each day in a row. */
+export const clanWarToll = (missedDays: number) => Math.min(TOLL_MAX, missedDays / 100);
+
+export const clanWarHonorAfter = (honor: number, change: number) =>
+	Math.max(0, Math.min(CLAN_WAR_MAX_HONOR, honor + change));
+
+export interface ClanWarHonor {
+	/** Lost on declaring, for going for a clan below or for the same one again. */
+	cost: number;
+	/** Won with the war, for going for a clan above. */
+	prize: number;
+}
+
+/** What declaring war on a clan does to the honor of the one that declares it, by their places in the ranking. */
+export function clanWarHonor(
+	ownRank: number,
+	rivalRank: number,
+	{ again, besieged }: { again: boolean; besieged: boolean }
+): ClanWarHonor {
+	const places = Math.min(RANK_HONOR_MAX, Math.abs(rivalRank - ownRank));
+	return {
+		cost: (rivalRank > ownRank ? places : 0) + (again ? GRUDGE_HONOR : 0) + (besieged ? CROWD_HONOR : 0),
+		prize: rivalRank < ownRank ? places : 0
+	};
+}
+
+// --- The castle as time goes by ----------------------------------------------------------------------
+
 const nextMidnight = (from: number) => (Math.floor(from / DAY) + 1) * DAY;
+/** Whether the King comes for his offering that midnight: only while clans may declare war. */
+const isTollNight = (midnight: number, { truceEndAt, endAt }: ClanWarSeasonDates) =>
+	midnight > truceEndAt.getTime() && midnight < endAt.getTime();
 
 export interface ClanCastleState {
 	placeId: number;
 	life: number;
 	maxLife: number;
 	castleMana: number;
-	savedMana: number;
-	/** Until when the mana above is counted. */
+	honor: number;
+	/** Until when the mana and the honor above are counted. */
 	settledAt: Date;
-	/** Set while the castle lies in ruins: when it will stand again. */
+	/** Last day the clan brought the King's offering, and how many it has missed since, one after another. */
+	offeringDay: number | null;
+	missedOfferings: number;
+	/** Set while the castle lies in ruins: when it fell and, once paid for, when it will stand again. */
+	ruinedAt: Date | null;
 	rebuildAt: Date | null;
 	protectedUntil: Date | null;
 	/** Finished works, and the one under way with the moment it will be ready. */
@@ -134,10 +190,17 @@ export interface ClanCastleState {
 	reinforcedUntil: Date | null;
 }
 
+/** The next moment a castle in ruins costs its clan some honor: each whole day since it fell, until it is paid for. */
+function nextShame({ ruinedAt, rebuildAt }: ClanCastleState, time: number): number {
+	if (!ruinedAt || rebuildAt) return Infinity;
+	const fell = ruinedAt.getTime();
+	return fell + (Math.floor((time - fell) / DAY) + 1) * DAY;
+}
+
 /**
- * What a castle has become at `now`: the mana it made while standing, what the King put away each
- * midnight before the final assault, its works and repairs, its rebuilding, somewhere else, once its time
- * has come, and the end of its reinforcements.
+ * What a castle has become at `now`: the mana it made while standing, what the King took each midnight of the war
+ * for the offerings that never came, its works and repairs, the honor its ruins cost, its rebuilding, somewhere
+ * else, once its time has come, and the end of its reinforcements.
  */
 export function settleClanCastle<T extends ClanCastleState>(
 	castle: T,
@@ -145,25 +208,28 @@ export function settleClanCastle<T extends ClanCastleState>(
 	now: Date,
 	random: () => number
 ): T {
-	const end = Math.min(now.getTime(), season.endAt.getTime());
 	let state = castle;
 	let time = castle.settledAt.getTime();
-	while (time < end) {
+	const end = Math.max(time, Math.min(now.getTime(), season.endAt.getTime()));
+	const isDue = ({ rebuildAt, workReadyAt }: T) =>
+		[rebuildAt, workReadyAt].some(date => date && date.getTime() <= time);
+	while (time < end || isDue(state)) {
 		const midnight = nextMidnight(time);
 		const rebuilt = state.rebuildAt ? Math.max(time, state.rebuildAt.getTime()) : Infinity;
 		const ready = state.workReadyAt ? Math.max(time, state.workReadyAt.getTime()) : Infinity;
-		const next = Math.min(end, midnight, rebuilt, ready);
-		let { castleMana, savedMana, life } = state;
-		if (!state.rebuildAt) {
+		const shame = nextShame(state, time);
+		const next = Math.min(end, midnight, rebuilt, ready, shame);
+		let { castleMana, missedOfferings, life } = state;
+		const honor = next === shame ? clanWarHonorAfter(state.honor, -CLAN_RUINS_HONOR) : state.honor;
+		if (!state.ruinedAt) {
 			castleMana += clanCastleManaMade(new Date(time), new Date(next));
 			life = Math.min(state.maxLife, life + clanCastleRepairs(state.works, time, next));
+			if (next === midnight && isTollNight(midnight, season)) {
+				missedOfferings = state.offeringDay === clanWarDay(new Date(time)) ? 0 : missedOfferings + 1;
+				castleMana *= 1 - clanWarToll(missedOfferings);
+			}
 		}
-		if (next === midnight && midnight < season.finalAt.getTime()) {
-			const collected = castleMana * CLAN_WAR_KING_SHARE;
-			castleMana -= collected;
-			savedMana += collected;
-		}
-		state = { ...state, castleMana, savedMana, life, settledAt: new Date(next) };
+		state = { ...state, castleMana, honor, missedOfferings, life, settledAt: new Date(next) };
 		if (next === ready && state.work) {
 			const added = state.work === 'walls' ? CLAN_CASTLE_WALLS_LIFE : 0;
 			state = {
@@ -178,6 +244,7 @@ export function settleClanCastle<T extends ClanCastleState>(
 		if (next === rebuilt) {
 			state = {
 				...state,
+				ruinedAt: null,
 				rebuildAt: null,
 				life: state.maxLife,
 				placeId: pickClanCastlePlace(random, state.placeId),
@@ -196,29 +263,35 @@ export function settleClanCastle<T extends ClanCastleState>(
 	return state;
 }
 
+/** Share of its mana the King will take from a castle tonight unless his offering comes first. */
+export function clanWarTollTonight(
+	castle: Pick<ClanCastleState, 'ruinedAt' | 'offeringDay' | 'missedOfferings'>,
+	season: ClanWarSeasonDates,
+	now: Date
+): number {
+	const waits = !castle.ruinedAt && castle.offeringDay !== clanWarDay(now);
+	return waits && isTollNight(nextMidnight(now.getTime()), season) ? clanWarToll(castle.missedOfferings + 1) : 0;
+}
+
 /** Share of the lost life a wall gets back once its clan's last war is over: the next one is not won in a blow. */
 export const CLAN_CASTLE_REPAIR_SHARE = 0.5;
 
 /** Life of a castle after its repairs. Ruins are not repaired: they rise again whole. */
-export const repairedClanCastleLife = ({ life, maxLife, rebuildAt }: ClanCastleState) =>
-	rebuildAt ? life : life + Math.ceil((maxLife - life) * CLAN_CASTLE_REPAIR_SHARE);
-
-export const clanWarTotalMana = (clan: { castleMana: number; savedMana: number }) => clan.castleMana + clan.savedMana;
+export const repairedClanCastleLife = ({ life, maxLife, ruinedAt }: ClanCastleState) =>
+	ruinedAt ? life : life + Math.ceil((maxLife - life) * CLAN_CASTLE_REPAIR_SHARE);
 
 // --- War --------------------------------------------------------------------------------------------
 
-export const CLAN_WAR_DURATION_MS = 48 * HOUR;
-/** A clan cannot go for one holding less than this share of its own mana. */
-export const CLAN_WAR_MIN_RIVAL_SHARE = 0.5;
-/** Mana earned for keeping the castle up, once enough assaults show that it really was besieged. */
-export const CLAN_WAR_HOLD_MANA = 40;
-export const CLAN_WAR_HOLD_MIN_ASSAULTS = 3;
+export const CLAN_WAR_DURATION_MS = 40 * HOUR;
+/** From the declaration to the first assault, whichever side makes it. */
+export const CLAN_WAR_NOTICE_MS = 10 * MINUTE;
+export const CLAN_WAR_DECLARATIONS_A_DAY = 3;
 
 export type ClanWarSide = 'attacker' | 'defender';
 export const otherClanWarSide = (side: ClanWarSide): ClanWarSide => (side === 'attacker' ? 'defender' : 'attacker');
 
 /**
- * How a war ended: one of the two castles fell, the 48 hours went by with both standing, or it was
+ * How a war ended: one of the two castles fell, the 40 hours went by with both standing, or it was
  * called off because a third clan brought one of the castles down.
  */
 export type ClanWarResult = ClanWarSide | 'held' | 'cancelled';
@@ -247,43 +320,33 @@ export const isClanWarDinozOut = (dinoz: { fallen: boolean; recoversAt: Date | n
 	dinoz.fallen && !(dinoz.recoversAt && dinoz.recoversAt <= now);
 
 /** Life points a Dinoz takes off the wall, whatever its level. A battering ram lets it strike twice. */
-export const CLAN_WAR_WALL_DAMAGE = 6;
+export const CLAN_WAR_WALL_DAMAGE = 10;
 
 // --- Loot -----------------------------------------------------------------------------------------
 
-/** Share of the castle's mana that its whole wall is worth, and the bonus for bringing it down. */
-export const CLAN_WAR_WALL_LOOT = 0.125;
-export const CLAN_WAR_FALL_LOOT = 0.05;
-/** What each new victory over the same clan is still worth: beating a friendly clan again does not pay. */
-const REPEAT_VALUE: readonly number[] = [1, 0.5, 0.25];
+/** Share of a castle's mana that breaking its whole wall brings out. The castle does not lose it. */
+const BRICKS_LOOT = 0.05;
+/** Share of its own mana that a castle loses when it falls. */
+const FALL_LOOT = 0.05;
 
-export const clanWarRepeatValue = (earlierVictories: number) => REPEAT_VALUE[earlierVictories] ?? 0;
+/** Mana an assault brings out of the bricks it breaks. It only reaches the attackers if the castle falls. */
+export const clanWarBricksMana = (castle: { castleMana: number; maxLife: number }, damage: number) =>
+	castle.castleMana * BRICKS_LOOT * (damage / castle.maxLife);
 
-/** Beating a clan above one's own pays up to half more; one below, down to half. */
-export function clanWarRankValue(ownMana: number, rivalMana: number): number {
-	return Math.max(0.5, Math.min(1.5, (500 + rivalMana) / (500 + ownMana)));
-}
-
-export interface ClanWarLoot {
-	/** Mana the besieged castle loses. */
-	lost: number;
-	/** Mana the besieging clan receives. */
-	won: number;
-}
-
-/** Mana changing hands after an assault that took `damage` life points off a castle. */
-export function clanWarLoot(assault: {
-	castleMana: number;
+export interface ClanWarRaid {
+	/** Life points a clan has taken off the castle, and the mana its assaults brought out. */
 	damage: number;
-	maxLife: number;
-	fell: boolean;
-	ownMana: number;
-	rivalMana: number;
-	earlierVictories: number;
-}): ClanWarLoot {
-	const share = CLAN_WAR_WALL_LOOT * (assault.damage / assault.maxLife) + (assault.fell ? CLAN_WAR_FALL_LOOT : 0);
-	const lost = assault.castleMana * share * clanWarRepeatValue(assault.earlierVictories);
-	return { lost, won: lost * clanWarRankValue(assault.ownMana, assault.rivalMana) };
+	mana: number;
+}
+
+/**
+ * What is taken from a fallen castle: each clan that besieged it gets the mana its own assaults brought out, and its
+ * part of what the castle loses, by the damage it did.
+ */
+export function clanWarLoot(castleMana: number, raids: readonly ClanWarRaid[]): { lost: number; won: number[] } {
+	const lost = castleMana * FALL_LOOT;
+	const damage = raids.reduce((sum, raid) => sum + raid.damage, 0);
+	return { lost, won: raids.map(raid => raid.mana + (lost * raid.damage) / damage) };
 }
 
 // --- Costs ----------------------------------------------------------------------------------------
@@ -302,14 +365,17 @@ const CASTLE_MATERIALS: ClanWarCost = [
 	{ ingredientId: Ingredient.ENERGIE_FOUDRE, quantity: 7 },
 	{ ingredientId: Ingredient.ENERGIE_AIR, quantity: 5 }
 ];
+/** What the goblins who rebuild one ask for: the leaves and the fur alone. */
+const HASTE_MATERIALS = CASTLE_MATERIALS.slice(0, 2);
 /** Costs are set for a clan of this many active players and follow its size: everyone gives the same. */
 const COST_PLAYERS = 10;
 const COST_PLAYERS_MAX = 30;
 
 export const CLAN_CASTLE_BUILD_GOLD = 8_000;
-/** Gold for each point of mana in the castle a clan goes for. */
-const DECLARATION_GOLD_PER_MANA = 25;
+/** Gold for each point of mana of the clan that declares: the richer it is, the more its wars cost. */
+const DECLARATION_GOLD_PER_MANA = 2.5;
 const DECLARATION_GOLD_MIN = 5_000;
+const DECLARATION_GOLD_MAX = 30_000;
 
 export const clanWarCostValue = (cost: ClanWarCost) =>
 	cost.reduce((sum, { ingredientId, quantity }) => sum + ingredientList[ingredientId].price * quantity, 0);
@@ -327,14 +393,17 @@ function costWorth(mix: ClanWarCost, gold: number, activePlayers: number): ClanW
 export const clanCastleCost = (activePlayers: number) =>
 	costWorth(CASTLE_MATERIALS, CLAN_CASTLE_BUILD_GOLD, activePlayers);
 
-/** Declaring a war costs according to what it can bring. */
-export function clanWarDeclarationCost(rivalCastleMana: number, activePlayers: number): ClanWarCost {
-	const gold = Math.max(DECLARATION_GOLD_MIN, rivalCastleMana * DECLARATION_GOLD_PER_MANA);
+/** An hour less to wait for a fallen castle: ten of them are worth a new one. */
+export const clanCastleHasteCost = (activePlayers: number) =>
+	costWorth(HASTE_MATERIALS, (CLAN_CASTLE_BUILD_GOLD * CLAN_CASTLE_HASTE_MS) / CLAN_CASTLE_REBUILD_MS, activePlayers);
+
+export function clanWarDeclarationCost(ownMana: number, activePlayers: number): ClanWarCost {
+	const gold = Math.max(DECLARATION_GOLD_MIN, Math.min(DECLARATION_GOLD_MAX, ownMana * DECLARATION_GOLD_PER_MANA));
 	return costWorth(CASTLE_MATERIALS, gold, activePlayers);
 }
 
-/** Ingredients the daily recipe draws from: those found by fishing, picking, hunting and digging any day. */
-const RECIPE_INGREDIENTS: readonly Ingredient[] = [
+/** Ingredients the King asks for: those found by fishing, picking, hunting and digging any day. */
+const OFFERING_INGREDIENTS: readonly Ingredient[] = [
 	Ingredient.MEROU_LUJIDANE,
 	Ingredient.POISSON_VENGEUR,
 	Ingredient.TOUFFE_DE_FOURRURE,
@@ -351,38 +420,39 @@ const RECIPE_INGREDIENTS: readonly Ingredient[] = [
 	Ingredient.RACINE_DE_FIGONICIA,
 	Ingredient.SADIQUAE_MORDICUS
 ];
-const RECIPE_SIZE = 3;
-const RECIPE_GOLD_PER_MANA = 100;
-const RECIPE_GOLD = CLAN_WAR_RECIPE_MANA * RECIPE_GOLD_PER_MANA;
+const OFFERING_SIZE = 3;
+const OFFERING_GOLD = 6_000;
 
-/** The day a recipe belongs to, as days since 1970: it changes at midnight. */
-export const clanWarDay = (now: Date) => Math.floor(now.getTime() / DAY);
-
-/** The recipe of a day: the same three ingredients for every clan, each worth a third of its price. */
-export function clanWarRecipe(day: number, activePlayers: number): ClanWarCost {
-	const left = [...RECIPE_INGREDIENTS];
+/** The King's offering of a day: the same three ingredients for every clan, each worth a third of its price. */
+export function clanWarOffering(day: number, activePlayers: number): ClanWarCost {
+	const left = [...OFFERING_INGREDIENTS];
 	let seed = day;
-	const chosen = Array.from({ length: RECIPE_SIZE }, () => {
+	const chosen = Array.from({ length: OFFERING_SIZE }, () => {
 		seed = (Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x297a2d39) >>> 0;
 		return left.splice(((seed >>> 8) ^ seed) % left.length, 1)[0];
 	});
 	return chosen.flatMap(ingredientId =>
-		costWorth([{ ingredientId, quantity: 1 }], RECIPE_GOLD / RECIPE_SIZE, activePlayers)
+		costWorth([{ ingredientId, quantity: 1 }], OFFERING_GOLD / OFFERING_SIZE, activePlayers)
 	);
 }
 
 // --- Declaring ------------------------------------------------------------------------------------
 
+/**
+ * How many clans may have declared war on the same one at once. The mana wars set no limit: here two are enough for
+ * nobody to be left without a rival, and keep several clans from feeding on the same one.
+ */
+export const CLAN_WAR_BESIEGERS = 2;
+
 export interface ClanWarContender {
 	clanId: number;
-	castleMana: number;
-	savedMana: number;
+	honor: number;
 	/** The castle is up: built, and not in ruins. */
 	standing: boolean;
 	protectedUntil: Date | null;
-	/** It already has a war of each kind running. */
+	/** Whether a war it declared is running, and how many that others declared on it. */
 	declared: boolean;
-	received: boolean;
+	besiegers: number;
 }
 
 export type ClanWarDeclarationBlock =
@@ -391,25 +461,26 @@ export type ClanWarDeclarationBlock =
 	| 'ownCastle'
 	| 'rivalCastle'
 	| 'alreadyDeclared'
+	| 'tooManyToday'
 	| 'rivalBusy'
 	| 'alreadyAtWar'
 	| 'rivalProtected'
-	| 'rivalTooSmall';
+	| 'rivalHonor';
 
 /** Why a clan cannot declare war on another now, or null when it can. */
 export function clanWarDeclarationBlock(
 	own: ClanWarContender,
 	rival: ClanWarContender,
-	context: { phase: ClanWarPhase; now: Date; atWarTogether: boolean }
+	context: { phase: ClanWarPhase; now: Date; atWarTogether: boolean; declaredToday: number }
 ): ClanWarDeclarationBlock | null {
-	if (context.phase !== 'war' && context.phase !== 'final') return 'phase';
+	if (context.phase !== 'war') return 'phase';
 	if (own.clanId === rival.clanId) return 'sameClan';
 	if (!own.standing) return 'ownCastle';
 	if (!rival.standing) return 'rivalCastle';
 	if (own.declared) return 'alreadyDeclared';
+	if (context.declaredToday >= CLAN_WAR_DECLARATIONS_A_DAY) return 'tooManyToday';
 	if (context.atWarTogether) return 'alreadyAtWar';
-	if (rival.received) return 'rivalBusy';
+	if (rival.besiegers >= CLAN_WAR_BESIEGERS) return 'rivalBusy';
 	if (rival.protectedUntil && context.now < rival.protectedUntil) return 'rivalProtected';
-	if (clanWarTotalMana(rival) < clanWarTotalMana(own) * CLAN_WAR_MIN_RIVAL_SHARE) return 'rivalTooSmall';
-	return null;
+	return rival.honor > own.honor + CLAN_WAR_HONOR_MARGIN ? 'rivalHonor' : null;
 }

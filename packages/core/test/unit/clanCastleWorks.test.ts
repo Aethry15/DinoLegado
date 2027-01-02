@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	CLAN_CASTLE_WORKS,
+	clanCastleArmor,
 	clanCastleRepairs,
 	clanCastleSwampDelay,
 	clanCastleWorkLevel,
@@ -25,8 +26,11 @@ const castle = (changes: Partial<ClanCastleState> = {}): ClanCastleState => ({
 	placeId: 1,
 	life: 300,
 	castleMana: 100,
-	savedMana: 0,
+	honor: 100,
 	settledAt: at(1),
+	offeringDay: null,
+	missedOfferings: 0,
+	ruinedAt: null,
 	rebuildAt: null,
 	protectedUntil: null,
 	spells: [],
@@ -72,8 +76,9 @@ describe('works of the castle', () => {
 		expect(minutes).toEqual([10, 15, 20, 30]);
 	});
 
-	it('never make the wall untouchable', () => {
-		expect(CLAN_WAR_WALL_DAMAGE).toBeGreaterThan(3);
+	it('blunt each strike by 10, 20 and 30 %, as in DinoRPG', () => {
+		const shares = [1, 2, 3].map(level => clanCastleArmor(level) / CLAN_WAR_WALL_DAMAGE);
+		expect(shares).toEqual([0.1, 0.2, 0.3]);
 	});
 
 	it('are finished in their time and no sooner', () => {
@@ -95,7 +100,7 @@ describe('works of the castle', () => {
 		const works = Array.from({ length: level }, () => 'builder');
 		expect(settle(castle({ life: 100, works }), 49).life).toBe(100 + repaired);
 		expect(settle(castle({ life: 299, works }), 49).life).toBe(300);
-		expect(settle(castle({ life: 0, works, rebuildAt: at(100) }), 49).life).toBe(0);
+		expect(settle(castle({ life: 0, works, ruinedAt: at(1), rebuildAt: at(100) }), 49).life).toBe(0);
 	});
 
 	it('repair the same however often the castle is brought up to date', () => {

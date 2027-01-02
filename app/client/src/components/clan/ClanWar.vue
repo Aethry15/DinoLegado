@@ -10,13 +10,13 @@
 				<span v-else>{{ $t('clanWar.phase.finished') }}</span>
 			</p>
 
-			<section v-if="war.castle" class="castle" :class="{ ruins: war.castle.rebuildAt }">
+			<section v-if="war.castle" class="castle" :class="{ bare: !war.castle.placeId }">
 				<div class="keep">
 					<div class="life" role="img" :aria-label="lifeText(war.castle.life, war.castle.maxLife)">
 						<i :style="{ width: `${(100 * war.castle.life) / war.castle.maxLife}%` }" />
 						<span>{{ lifeText(war.castle.life, war.castle.maxLife) }}</span>
 					</div>
-					<template v-if="member && playing && !war.castle.rebuildAt">
+					<template v-if="member && playing && !war.castle.inRuins">
 						<div class="life morale" role="img" :aria-label="moraleText">
 							<i :style="{ width: `${(100 * member.morale) / moraleMax}%` }" />
 							<span>{{ moraleText }}</span>
@@ -26,9 +26,10 @@
 						}}</small>
 					</template>
 					<p v-if="war.castle.placeId" class="place">{{ placeName(war.castle.placeId) }}</p>
-					<p v-if="war.castle.rebuildAt" class="alert">
+					<p v-if="playing && war.castle.rebuildAt" class="alert">
 						<ClanBattleCountdown :until="war.castle.rebuildAt" :clockOffset="clockOffset" :format="rebuildText" />
 					</p>
+					<p v-else-if="war.castle.inRuins" class="alert">{{ $t('clanWar.inRuins') }}</p>
 					<p v-else-if="war.castle.protectedUntil">
 						<ClanBattleCountdown
 							:until="war.castle.protectedUntil"
@@ -38,30 +39,67 @@
 					</p>
 					<dl class="mana">
 						<div>
-							<dt>{{ $t('clanWar.castleMana') }}</dt>
-							<dd>{{ $n(war.castle.castleMana) }}</dd>
+							<dt>{{ $t('clanWar.mana') }}</dt>
+							<dd>{{ $n(war.castle.mana) }}</dd>
 						</div>
 						<div>
-							<dt>{{ $t('clanWar.savedMana') }}</dt>
-							<dd>{{ $n(war.castle.savedMana) }}</dd>
+							<dt>{{ $t('clanWar.honor') }}</dt>
+							<dd>{{ war.castle.honor }}</dd>
+						</div>
+						<div v-if="member?.takesPart" :class="{ done: member.days >= member.prizeDays }">
+							<dt>{{ $t('clanWar.days') }}</dt>
+							<dd>{{ Math.min(member.days, member.prizeDays) }} / {{ member.prizeDays }}</dd>
 						</div>
 					</dl>
 				</div>
 				<ClanCastleScene :castle="war.castle" :levels="workLevels" :defenders="standing" />
-				<div v-if="member && playing" class="recipe">
-					<h4>{{ $t('clanWar.recipe') }}</h4>
-					<p v-if="member.recipe.done">{{ $t('clanWar.recipeDone') }}</p>
+				<div v-if="member && playing && war.castle.rebuildAt" class="gift">
+					<h4>{{ $t('clanWar.haste.title') }}</h4>
+					<ClanWarPrice :cost="member.hasteCost" :treasure="member.treasure" />
+					<button
+						v-if="member.canManage"
+						class="button button--normal"
+						type="button"
+						:disabled="busy || !canPay(member.hasteCost)"
+						@click="run(() => service.hasten())"
+					>
+						{{ $t('clanWar.haste.give') }}
+					</button>
+				</div>
+				<div v-else-if="member && playing && war.castle.inRuins" class="gift">
+					<h4>{{ $t('clanWar.raise.title') }}</h4>
+					<ClanWarPrice :cost="member.castleCost" :treasure="member.treasure" />
+					<button
+						v-if="member.canManage"
+						class="button button--normal"
+						type="button"
+						:disabled="busy || !canPay(member.castleCost)"
+						@click="run(() => service.build())"
+					>
+						{{ $t('clanWar.raise.pay') }}
+					</button>
+					<p>{{ $t('clanWar.raise.takes', { hours: rebuildHours, honor: ruinsHonor }) }}</p>
+				</div>
+				<div v-else-if="member && playing" class="gift">
+					<h4>{{ $t('clanWar.offering.title') }}</h4>
+					<p v-if="member.offering.done">{{ $t('clanWar.offering.done') }}</p>
 					<template v-else>
-						<ClanWarPrice :cost="member.recipe.cost" :treasure="member.treasure" />
+						<ClanWarPrice :cost="member.offering.cost" :treasure="member.treasure" />
 						<button
 							v-if="member.canManage"
 							class="button button--normal"
 							type="button"
-							:disabled="busy || !!war.castle.rebuildAt || !canPay(member.recipe.cost)"
-							@click="run(() => service.convertRecipe())"
+							:disabled="busy || !canPay(member.offering.cost)"
+							@click="run(() => service.bringOffering())"
 						>
-							{{ $t('clanWar.convert', { mana: member.recipe.mana }) }}
+							{{ $t('clanWar.offering.bring') }}
 						</button>
+						<p>
+							{{ $t('clanWar.offering.gives', { honor: member.offering.honor }) }}
+							<span v-if="member.offering.toll" class="alert">
+								{{ $t('clanWar.offering.toll', { percent: Math.round(100 * member.offering.toll) }) }}
+							</span>
+						</p>
 					</template>
 				</div>
 			</section>
@@ -91,11 +129,10 @@
 					@click="chosenTab = name"
 				>
 					{{ $t(`clanWar.tabs.${name}`) }}
-					<b v-if="name === 'clan' && member?.allianceRequests.length">({{ member.allianceRequests.length }})</b>
 				</button>
 			</nav>
 
-			<section v-if="member && war.castle && !war.castle.rebuildAt && playing && shows('battle')">
+			<section v-if="member && war.castle && !war.castle.inRuins && playing && shows('battle')">
 				<h3>{{ $t('clanWar.guards', { count: member.guards.length }) }}</h3>
 				<p v-if="!member.takesPart" class="alert">{{ $t('clanWar.lateJoin') }}</p>
 				<p v-if="picked && !dragging" class="note">{{ $t('clanWar.moveHint', { name: picked.name }) }}</p>
@@ -175,55 +212,7 @@
 				</p>
 			</section>
 
-			<section v-if="member && war.castle && playing && shows('clan')" class="turnout">
-				<h3>{{ $t('clanWar.turnout.title') }}</h3>
-				<div class="life" role="img" :aria-label="turnoutText">
-					<i :style="{ width: `${(100 * Math.min(turnout.players, turnout.members)) / turnout.members}%` }" />
-					<span>{{ turnoutText }}</span>
-				</div>
-				<p>{{ $t('clanWar.turnout.mana', { mana: turnout.mana, max: turnout.maxMana }) }}</p>
-				<p v-if="member.takesPart" :class="{ done: turnout.days >= turnout.prizeDays }">
-					{{ $t('clanWar.turnout.days', { days: turnout.days, needed: turnout.prizeDays }) }}
-				</p>
-				<p class="note">{{ $t('clanWar.turnout.note') }}</p>
-			</section>
-
-			<section v-if="shows('clan') && war.castle && (war.allies.length || member?.allianceRequests.length || choosing)">
-				<h3>{{ $t('clanWar.allies.title') }}</h3>
-				<ul class="works allies">
-					<li v-for="request in member?.allianceRequests ?? []" :key="`request-${request.clanId}`" class="request">
-						<p>{{ $t('clanWar.allies.request', { clan: request.name }) }}</p>
-						<div class="answer">
-							<button class="small" type="button" :disabled="busy" @click="ally(request.clanId, request.name)">
-								{{ $t('clanWar.allies.accept') }}
-							</button>
-							<button class="small" type="button" :disabled="busy" @click="run(() => service.dropAlly(request.clanId))">
-								{{ $t('clanWar.allies.reject') }}
-							</button>
-						</div>
-					</li>
-					<template v-if="member">
-						<li v-for="row in member.allies" :key="row.clanId">
-							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
-							<div class="life" role="img" :aria-label="lifeText(row.life, row.maxLife)">
-								<i :style="{ width: `${(100 * row.life) / row.maxLife}%` }" />
-								<span>{{ lifeText(row.life, row.maxLife) }}</span>
-							</div>
-							<p>{{ row.placeId ? placeName(row.placeId) : $t('clanWar.inRuins') }}</p>
-							<p>{{ $t('clanWar.allies.cauldron', { mana: row.cauldron, max: row.maxCauldron }) }}</p>
-							<p>{{ $t('clanWar.allies.repaired', { life: row.repaired, max: row.maxRepaired }) }}</p>
-						</li>
-					</template>
-					<template v-else>
-						<li v-for="row in war.allies" :key="row.clanId">
-							<RouterLink :to="{ name: 'ClanWar', params: { id: row.clanId } }">{{ row.name }}</RouterLink>
-						</li>
-					</template>
-				</ul>
-				<p v-if="choosing" class="note">{{ $t('clanWar.allies.choose', { max: maxAllies }) }}</p>
-			</section>
-
-			<section v-if="member && war.castle && !war.castle.rebuildAt && playing && shows('castle')">
+			<section v-if="member && war.castle && !war.castle.inRuins && playing && shows('castle')">
 				<h3>{{ $t('clanWar.works.title') }}</h3>
 				<ul class="works">
 					<li v-for="row in member.works" :key="row.work">
@@ -262,7 +251,7 @@
 				<p class="note">{{ $t('clanWar.works.note') }}</p>
 			</section>
 
-			<section v-if="member && war.castle && !war.castle.rebuildAt && playing && shows('castle')">
+			<section v-if="member && war.castle && !war.castle.inRuins && playing && shows('castle')">
 				<h3>{{ $t('clanWar.spells.title') }}</h3>
 				<ul class="works spells">
 					<li v-for="row in member.spells" :key="row.spell" :class="{ held: row.held }">
@@ -320,13 +309,16 @@
 							<template v-if="row.siege.placeId">{{ placeName(row.siege.placeId) }}</template>
 							<template v-else>{{ $t('clanWar.hidden') }}</template>
 						</p>
+						<p v-if="row.opensAt" class="alert">
+							<ClanBattleCountdown :until="row.opensAt" :clockOffset="clockOffset" :format="opensText" />
+						</p>
 					</template>
 					<table class="tally">
 						<thead>
 							<tr>
 								<th />
 								<th>{{ $t('clanWar.damage') }}</th>
-								<th>{{ $t('clanWar.mana') }}</th>
+								<th>{{ $t(row.outcome === 'running' ? 'clanWar.atStake' : 'clanWar.mana') }}</th>
 								<th>{{ $t('clanWar.raiders') }}</th>
 							</tr>
 						</thead>
@@ -381,10 +373,23 @@
 				</article>
 			</section>
 
-			<section v-if="war.ranking.length && shows('battle')">
-				<h3>{{ $t('clanWar.ranking') }}</h3>
+			<section v-if="war.ranking.length && shows('ranking')">
+				<h3 v-if="!tabs.length">{{ $t('clanWar.tabs.ranking') }}</h3>
+				<p v-if="ownBlock" class="note">{{ $t(`clanWar.blocked.${ownBlock}`) }}</p>
+				<p v-else-if="member && declaring" class="price">
+					<strong>{{ $t('clanWar.declarationCost') }}</strong>
+					<ClanWarPrice :cost="member.declarationCost" :treasure="member.treasure" />
+				</p>
 				<div class="scroll">
 					<table class="ranking">
+						<thead>
+							<tr>
+								<th colspan="2" />
+								<th class="points">{{ $t('clanWar.mana') }}</th>
+								<th class="points">{{ $t('clanWar.honor') }}</th>
+								<th v-if="declaring && !ownBlock" />
+							</tr>
+						</thead>
 						<tbody>
 							<tr v-for="row in war.ranking" :key="row.clanId" :class="{ mine: row.clanId === clanId }">
 								<td class="rank">{{ row.rank }}</td>
@@ -393,46 +398,21 @@
 									<small v-if="!row.standing">{{ $t('clanWar.inRuins') }}</small>
 								</td>
 								<td class="points">{{ $n(row.mana) }}</td>
-								<td v-if="member?.canManage && fighting" class="declare">
+								<td class="points">{{ row.honor }}</td>
+								<td v-if="declaring && !ownBlock" class="declare">
 									<template v-if="row.declaration && member">
 										<em v-if="row.declaration.blocked">{{ $t(`clanWar.blocked.${row.declaration.blocked}`) }}</em>
-										<template v-else>
-											<ClanWarPrice :cost="row.declaration.cost" :treasure="member.treasure" />
-											<button
-												class="small"
-												type="button"
-												:disabled="busy || !canPay(row.declaration.cost)"
-												@click="declare(row.clanId, row.name)"
-											>
-												{{ $t('clanWar.declare') }}
-											</button>
-										</template>
-									</template>
-								</td>
-								<td v-if="row.alliance" class="declare">
-									<button
-										v-if="row.alliance === 'open'"
-										class="small"
-										type="button"
-										:disabled="busy"
-										@click="ally(row.clanId, row.name)"
-									>
-										{{ $t('clanWar.allies.ask') }}
-									</button>
-									<template v-else-if="row.alliance === 'asked'">
-										<em>{{ $t('clanWar.allies.asked') }}</em>
 										<button
+											v-else
 											class="small"
 											type="button"
-											:disabled="busy"
-											@click="run(() => service.dropAlly(row.clanId))"
+											:disabled="busy || !canPay(member.declarationCost)"
+											@click="declare(row.clanId, row.name, row.declaration.honor)"
 										>
-											{{ $t('clanWar.allies.cancel') }}
+											{{ $t('clanWar.declare') }}
 										</button>
 									</template>
-									<em v-else>{{ $t(`clanWar.allies.blocked.${row.alliance}`) }}</em>
 								</td>
-								<td v-else-if="choosing" />
 							</tr>
 						</tbody>
 					</table>
@@ -459,8 +439,13 @@ import {
 	clanCastleSwampDelay
 } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import { CLAN_MORALE_MAX } from '@dinorpg/core/models/clan/clanHeroics.js';
-import { CLAN_WAR_MAX_ALLIES } from '@dinorpg/core/models/clan/clanWarTurnout.js';
-import type { ClanWarCost } from '@dinorpg/core/models/clan/clanWar.js';
+import {
+	CLAN_CASTLE_REBUILD_MS,
+	CLAN_RUINS_HONOR,
+	type ClanWarCost,
+	type ClanWarDeclarationBlock,
+	type ClanWarHonor
+} from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanSpellView, ClanWarSummary, ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ClanWarService } from '../../services/clanWar.service';
@@ -477,8 +462,14 @@ import ClanWarPrice from './ClanWarPrice.vue';
 const REFRESH_MS = 60_000;
 /** The most Dinoz that attack together, so the most that defend. */
 const FULL_GROUP = 6;
+/** What keeps a clan from declaring war on anyone, so it is said once and not for each rival. */
+const OWN_BLOCKS: readonly (ClanWarDeclarationBlock | null | undefined)[] = [
+	'ownCastle',
+	'alreadyDeclared',
+	'tooManyToday'
+];
 
-type WarTab = 'battle' | 'castle' | 'clan';
+type WarTab = 'battle' | 'castle' | 'ranking';
 type Guard = NonNullable<ClanWarView['member']>['guards'][number];
 
 export default defineComponent({
@@ -501,8 +492,7 @@ export default defineComponent({
 			queue: Promise.resolve() as Promise<unknown>,
 			clockOffset: 0,
 			watching: null as string | null,
-			timer: 0,
-			maxAllies: CLAN_WAR_MAX_ALLIES
+			timer: 0
 		};
 	},
 	computed: {
@@ -514,35 +504,31 @@ export default defineComponent({
 		},
 		/** Castles are up and running: from the truce to the end. */
 		playing(): boolean {
-			return !!this.war && ['truce', 'war', 'final'].includes(this.war.season.phase);
+			return !!this.war && ['truce', 'war'].includes(this.war.season.phase);
 		},
-		fighting(): boolean {
-			return !!this.war && ['war', 'final'].includes(this.war.season.phase);
+		/** Whoever leads the clan's war may declare others. */
+		declaring(): boolean {
+			return this.war?.season.phase === 'war' && !!this.war.castle && !!this.member?.canManage;
+		},
+		ownBlock() {
+			return this.war?.ranking.map(row => row.declaration?.blocked).find(blocked => OWN_BLOCKS.includes(blocked));
 		},
 		/** Only members have all the sections; visitors see theirs together. */
 		tabs(): WarTab[] {
 			if (!this.member || !this.war?.castle || !this.playing) return [];
-			return this.war.castle.rebuildAt ? ['battle', 'clan'] : ['battle', 'castle', 'clan'];
+			return this.war.castle.inRuins ? ['battle', 'ranking'] : ['battle', 'castle', 'ranking'];
 		},
 		tab(): WarTab {
 			return this.tabs.includes(this.chosenTab) ? this.chosenTab : 'battle';
 		},
 		phaseEnd(): string | null {
 			if (!this.war) return null;
-			const { phase, startAt, truceEndAt, finalAt, endAt } = this.war.season;
-			return { scheduled: startAt, truce: truceEndAt, war: finalAt, final: endAt, finished: null }[phase];
-		},
-		turnout() {
-			return this.member!.turnout;
-		},
-		turnoutText(): string {
-			return this.$t('clanWar.turnout.players', { players: this.turnout.players, members: this.turnout.members });
-		},
-		/** During the truce, whoever leads the war chooses the allies. */
-		choosing(): boolean {
-			return this.war?.ranking.some(row => row.alliance) ?? false;
+			const { phase, startAt, truceEndAt, endAt } = this.war.season;
+			return { scheduled: startAt, truce: truceEndAt, war: endAt, finished: null }[phase];
 		},
 		moraleMax: () => CLAN_MORALE_MAX,
+		rebuildHours: () => CLAN_CASTLE_REBUILD_MS / 3_600_000,
+		ruinsHonor: () => CLAN_RUINS_HONOR,
 		moraleText(): string {
 			return this.$t('clanWar.morale', { morale: this.member?.morale ?? 0, max: CLAN_MORALE_MAX });
 		},
@@ -641,26 +627,20 @@ export default defineComponent({
 			const order = guards.map(guard => guard.dinozId);
 			return this.save(() => ClanWarService.orderGuards(order));
 		},
-		async declare(clanId: number, name: string) {
+		async declare(clanId: number, name: string, { cost, prize }: ClanWarHonor) {
+			const message = [
+				this.$t('clanWar.declareConfirm', { clan: name }),
+				cost ? this.$t('clanWar.honorCost', { honor: cost }) : '',
+				prize ? this.$t('clanWar.honorPrize', { honor: prize }) : ''
+			];
 			const accepted = await this.$confirm({
-				message: this.$t('clanWar.declareConfirm', { clan: name }),
+				message: message.filter(Boolean).join(' '),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
 				icon: 'pi pi-exclamation-triangle'
 			}).catch(() => false);
 			if (accepted) await this.run(() => ClanWarService.declare(clanId));
-		},
-		/** An alliance lasts for the whole war, so it is asked first. */
-		async ally(clanId: number, name: string) {
-			const accepted = await this.$confirm({
-				message: this.$t('clanWar.allies.confirm', { clan: name }),
-				header: this.$t('popup.attention'),
-				acceptLabel: this.$t('popup.accept'),
-				rejectLabel: this.$t('popup.reject'),
-				icon: 'pi pi-exclamation-triangle'
-			}).catch(() => false);
-			if (accepted) await this.run(() => ClanWarService.askAlly(clanId));
 		},
 		/** The gold is the player's own, so it is asked first. */
 		async castSpell({ spell, gold }: ClanSpellView) {
@@ -722,6 +702,9 @@ export default defineComponent({
 		},
 		rebuildText(ms: number): string {
 			return this.$t('clanWar.rebuild', { time: this.clock(ms) });
+		},
+		opensText(ms: number): string {
+			return this.$t('clanWar.opens', { time: this.clock(ms) });
 		},
 		protectedText(ms: number): string {
 			return this.$t('clanWar.protected', { time: this.clock(ms) });
@@ -855,19 +838,22 @@ h4 {
 	border: 1px solid #c97d49;
 	border-radius: 6px;
 	background: linear-gradient(105deg, #fbe5c0 40%, #dcc48a);
-	@media (max-width: 539px) {
-		grid-template-columns: 1fr;
-		justify-items: center;
+	// Without the landscape the wall is narrow and fits beside the figures.
+	&:not(.bare) {
+		@media (max-width: 539px) {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			.keep {
+				order: 1;
+				width: 100%;
+				box-sizing: border-box;
+			}
+		}
 	}
 }
 .keep {
 	min-width: 0;
 	padding: 12px;
-	@media (max-width: 539px) {
-		order: 1;
-		width: 100%;
-		box-sizing: border-box;
-	}
 }
 .place {
 	font-size: 15px;
@@ -919,8 +905,11 @@ h4 {
 		font-size: 24px;
 		font-weight: bold;
 	}
+	.done dd {
+		color: #2f7d1a;
+	}
 }
-.recipe {
+.gift {
 	display: flex;
 	flex-wrap: wrap;
 	grid-column: 1 / -1;
@@ -936,6 +925,9 @@ h4 {
 	h4,
 	p {
 		margin: 0;
+	}
+	.button {
+		flex: none;
 	}
 }
 .build .button {
@@ -991,32 +983,6 @@ h4 {
 	}
 	.ready {
 		font-weight: bold;
-	}
-}
-.turnout {
-	.done {
-		color: #2f7d1a;
-		font-weight: bold;
-	}
-	.note {
-		text-align: left;
-	}
-}
-.allies {
-	a {
-		color: #7b3a1c;
-		font-size: 14px;
-		font-weight: bold;
-	}
-	.life {
-		width: 100%;
-	}
-	.request {
-		border-color: #a5512d;
-	}
-	.answer {
-		display: flex;
-		gap: 6px;
 	}
 }
 .spells {
@@ -1278,6 +1244,12 @@ h4 {
 		min-width: 160px;
 	}
 }
+.price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+}
 .scroll {
 	overflow-x: auto;
 }
@@ -1292,13 +1264,17 @@ h4 {
 		border-bottom: 1px solid #c98d52;
 		background: #f6d6a4;
 	}
+	thead th {
+		padding: 0 8px 2px;
+		font-size: 12px;
+	}
 	.rank {
 		width: 28px;
 		font-weight: bold;
 		text-align: center;
 	}
 	.points {
-		width: 80px;
+		width: 64px;
 		font-weight: bold;
 		text-align: right;
 		white-space: nowrap;
@@ -1314,7 +1290,6 @@ h4 {
 	.declare {
 		text-align: right;
 		.small {
-			margin-left: 8px;
 			white-space: nowrap;
 		}
 		em {

@@ -20,6 +20,9 @@ export enum NewsType {
 	WAND_DUEL_TEASER = 'wand_duel_teaser',
 	WAND_DUEL_START = 'wand_duel_start',
 	WAND_DUEL_END = 'wand_duel_end',
+	CLAN_WAR_TEASER = 'clan_war_teaser',
+	CLAN_WAR_START = 'clan_war_start',
+	CLAN_WAR_END = 'clan_war_end',
 	STORY = 'story',
 	ANNOUNCE = 'announce'
 }

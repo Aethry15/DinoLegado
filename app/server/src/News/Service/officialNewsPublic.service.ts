@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import type { NewsType } from '@dinorpg/core/models/news/news.js';
 
 import { bioshaNewsFilter } from '../../Biosha/Service/bioshaNews.service.js';
+import { clanWarNewsFilter } from '../../Clan/Service/clanWarNews.service.js';
 import { prisma } from '../../prisma.js';
 import { wandDuelNewsFilter } from '../../WandDuel/Service/wandDuelNews.service.js';
 import type { EditorialLanguage } from '../Schema/officialNews.schema.js';
@@ -60,7 +61,7 @@ export function listOfficialNews(
 			${uploadedNewsImageJoin}
 			JOIN news_translations t ON t."newsId" = n.id AND t.lang = ${lang}::"Language"
 			WHERE n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
-			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
+			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter} OR ${clanWarNewsFilter})
 			-- Place the December announcement immediately above update #4 only when both are visible.
 			-- This runs before pagination and leaves publication timestamps unchanged.
 			ORDER BY CASE WHEN n.slug = 'campeonato-de-clanes-2026-12' THEN
@@ -123,7 +124,7 @@ export async function getPublicNewsImage(id: number, sources: OfficialEventSourc
 		${uploadedNewsImageJoin}
 		WHERE n.id = ${id} AND n."isPublished" AND n."publishedAt" <= CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
 		AND (uploaded.digest IS NOT NULL OR n.type = 'event_christmas')
-		AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
+		AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter} OR ${clanWarNewsFilter})
 	`;
 	if (!article) return undefined;
 	if (article.image) return { image: article.image, version: article.version };
@@ -142,7 +143,7 @@ export function setOfficialNewsLike(newsId: number, userId: string, liked: boole
 		const [article] = await tx.$queryRaw<{ id: number }[]>`
 			SELECT n.id FROM news n LEFT JOIN "OfficialNews" o ON n.id = o."newsId"
 			WHERE n.id = ${newsId} AND n."isPublished" AND n."publishedAt" <= clock_timestamp() AT TIME ZONE 'UTC'
-			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter})
+			AND (o."newsId" IS NOT NULL OR ${officialEventNewsFilter(sources)} OR ${clanChampionshipNewsFilter} OR ${bioshaNewsFilter} OR ${wandDuelNewsFilter} OR ${clanWarNewsFilter})
 			FOR SHARE OF n`;
 		if (!article) return null;
 

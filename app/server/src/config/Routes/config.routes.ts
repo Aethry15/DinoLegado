@@ -1,6 +1,7 @@
 import type { PublicBrandConfig, PublicGameConfig } from '@dinorpg/core/models/game/publicGameConfig.js';
 import type { FastifyInstance } from 'fastify';
 
+import { nextClanWarStart } from '../../Clan/Service/clanWar.service.js';
 import {
 	getActiveGameEvents,
 	getCurrentGameTheme,
@@ -16,6 +17,7 @@ export async function configRoutes(app: FastifyInstance) {
 	});
 
 	app.get('/config', async (): Promise<PublicGameConfig> => {
+		const clanWarEnabled = gameConfig.world.clanWarEnabled === true;
 		return {
 			appearance: {
 				theme: getCurrentGameTheme()
@@ -23,7 +25,8 @@ export async function configRoutes(app: FastifyInstance) {
 			activeEvents: getActiveGameEvents(),
 			isEventLockActive: isEventEndingInDays(10),
 			clanChampionshipEnabled: gameConfig.world.clanChampionshipEnabled === true,
-			clanWarEnabled: gameConfig.world.clanWarEnabled === true
+			clanWarEnabled,
+			clanWarStartAt: clanWarEnabled ? await nextClanWarStart() : null
 		};
 	});
 }

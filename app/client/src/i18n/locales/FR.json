@@ -56,19 +56,24 @@
 		"loadFailed": "Impossible d’actualiser la boutique. Réessayez."
 	},
 	"clanWar": {
+		"teaser": {
+			"coming": "Les marteaux ne s'arrêtent plus…",
+			"here": "Les cors retentissent !",
+			"days": "jour | jours",
+			"picture": "Dinoville dort pendant que, dans la nuit, des ouvriers élèvent une tour à coups de marteau"
+		},
 		"tabs": {
 			"battle": "Guerre",
 			"castle": "Améliorations et sorts",
-			"clan": "Activité et alliés"
+			"ranking": "Classement"
 		},
 		"title": "Guerre des clans",
-		"help": "Chaque clan élève un château qui produit du mana. Prends d'assaut les châteaux rivaux pour emporter le leur : le clan qui finit avec le plus de mana gagne. Tous les Dinoz peuvent combattre, sans limite de nombre ni de niveau et avec tout leur équipement : les objets à usage unique sont consommés. Si tu attaques avec un groupe de 4, 5 ou 6, autant sortent défendre ; un Dinoz qui tombe ne peut plus se battre avant la fin de cette guerre. À la fin de ses guerres, une muraille encore debout récupère la moitié de la vie perdue. Repousse des assauts sans que la muraille soit touchée pour augmenter le Moral : à 100, le suivant se heurte à une action héroïque.",
+		"help": "Chaque clan élève un château qui produit du mana : le clan qui finit avec le plus de mana gagne. Fais tomber un château rival pour emporter une partie du sien ; s'il tient encore debout à la fin de la guerre, tu n'emportes rien. Livre chaque jour l'offrande du Roi : elle te donne de l'Honneur et, sans elle, il se paie en mana. Pendant les assauts, les objets à usage unique sont consommés, et un Dinoz qui tombe ne peut plus se battre avant la fin de cette guerre.",
 		"none": "La prochaine guerre n'a pas encore de date.",
 		"phase": {
 			"scheduled": "La guerre commence dans {time}",
 			"truce": "Trêve : on pourra déclarer la guerre dans {time}",
-			"war": "L'assaut final commence dans {time}",
-			"final": "Assaut final : fin dans {time}",
+			"war": "La guerre se termine dans {time}",
 			"finished": "La guerre est terminée"
 		},
 		"time": {
@@ -78,38 +83,23 @@
 		},
 		"life": "{life} / {max} PV",
 		"level": "Niveau {level}",
-		"castleMana": "Mana du château",
-		"savedMana": "Gardé par le Roi",
-		"recipe": "Recette du jour",
-		"recipeDone": "Faite. Il y en aura une autre demain.",
-		"convert": "Convertir (+{mana})",
-		"turnout": {
-			"title": "Activité du jour",
-			"players": "{players} / {members} membres",
-			"mana": "{mana} / {max} de mana cette nuit",
-			"days": "Tes jours pour la récompense : {days} / {needed}",
-			"note": "Attaquer, défendre ou réparer le château d'un allié compte."
+		"honor": "Honneur",
+		"days": "Jours pour ta récompense",
+		"offering": {
+			"title": "Offrande au Roi",
+			"bring": "Livrer",
+			"gives": "Donne {honor} d'Honneur.",
+			"toll": "Sans elle, le Roi prendra {percent} % du mana cette nuit.",
+			"done": "Livrée. Demain, il demandera autre chose."
 		},
-		"allies": {
-			"title": "Alliés",
-			"ask": "Proposer une alliance",
-			"asked": "Proposée",
-			"cancel": "Annuler",
-			"request": "{clan} veut s'allier avec toi.",
-			"accept": "Accepter",
-			"reject": "Refuser",
-			"confirm": "T'allier avec {clan} ? L'alliance dure toute la guerre.",
-			"choose": "Choisis jusqu'à {max} alliés dans le classement avant la fin de la trêve.",
-			"cauldron": "Chaudron : {mana} / {max} de mana cette nuit",
-			"repaired": "Réparé aujourd'hui : {life} / {max} PV",
-			"mended": "Ton Dinoz répare la muraille : +{life} PV.",
-			"blocked": {
-				"phase": "Pas encore",
-				"sameClan": "Ton clan",
-				"allied": "Allié",
-				"full": "Tu as déjà 2 alliés",
-				"rivalFull": "A déjà 2 alliés"
-			}
+		"raise": {
+			"title": "Relever le château",
+			"pay": "Payer",
+			"takes": "Il faut {hours} heures. Chaque jour sans payer coûte {honor} d'Honneur."
+		},
+		"haste": {
+			"title": "Accélérer la reconstruction",
+			"give": "1 heure de moins"
 		},
 		"noCastle": "Ce clan n'a pas de château.",
 		"build": "Élever le château",
@@ -241,30 +231,35 @@
 		"refunded": "Interrompue : ingrédients rendus",
 		"raiders": "Attaquants",
 		"hidden": "Château introuvé",
+		"opens": "Premier assaut dans {time}",
 		"damage": "Dégâts",
 		"mana": "Mana",
+		"atStake": "Mana en jeu",
 		"ready": "Prêt à attaquer",
 		"resting": "Se repose : {time}",
 		"fallen": "Hors combat jusqu'à la fin de cette guerre",
 		"fellAgainst": "Tombé contre {clan}",
 		"recovers": "Se bat à nouveau dans {time}",
-		"assaultWon": "{name} frappe la muraille : {damage} PV, {mana} de mana",
+		"assaultWon": "{name} frappe la muraille : {damage} PV, {mana} de mana en jeu",
 		"assaultLost": "{name} est arrêté par la défense",
 		"watch": "Voir",
 		"close": "Fermer",
-		"ranking": "Classement",
+		"declarationCost": "Prix d'une déclaration de guerre",
 		"declare": "Déclarer",
-		"declareConfirm": "Déclarer la guerre à {clan} ? Elle durera 48 heures.",
+		"declareConfirm": "Déclarer la guerre à {clan} ? Elle durera 40 heures et les assauts commenceront dans 10 minutes.",
+		"honorCost": "Elle te coûtera {honor} d'Honneur.",
+		"honorPrize": "Si tu fais tomber son château, tu gagneras {honor} d'Honneur.",
 		"blocked": {
 			"phase": "Pas encore",
 			"sameClan": "Ton clan",
 			"ownCastle": "Ton château est en ruines",
 			"rivalCastle": "En ruines",
 			"alreadyDeclared": "Tu as déjà déclaré une guerre",
-			"rivalBusy": "Déjà attaqué",
+			"tooManyToday": "Tu as déjà déclaré 3 guerres aujourd'hui",
+			"rivalBusy": "Déjà attaqué par deux clans",
 			"alreadyAtWar": "En guerre avec toi",
 			"rivalProtected": "Protégé",
-			"rivalTooSmall": "Bien en dessous de ton mana"
+			"rivalHonor": "Trop d'Honneur"
 		}
 	},
 	"clanBattle": {
@@ -606,8 +601,6 @@
 		"bastilleDayReward": "Joyeuse Fête Nationale ! Voici votre cadeau du jour :<br><br>{rewards}",
 		"clanWarDeclared": "**{clan}** a déclaré la guerre à ton clan.",
 		"clanCastleFallen": "**{clan}** a détruit le château de ton clan.",
-		"clanAllianceAsked": "**{clan}** veut s'allier avec ton clan.",
-		"clanAllianceMade": "Ton clan et **{clan}** sont alliés.",
 		"clanChampionshipReward": "Le Championnat des Clans est terminé ! La récompense de ton clan :<br><br>{rewards}",
 		"clanWarReward": "La Guerre des clans est terminée ! La récompense de ton clan :<br><br>{rewards}",
 		"npcMissionsCompleted": {
@@ -1720,7 +1713,9 @@
 			"noCastle": "Le clan n'a pas de château.",
 			"alreadyBuilt": "Ton clan a déjà un château.",
 			"inRuins": "Le château est en ruines.",
-			"recipeDone": "La recette du jour est déjà faite.",
+			"rebuilding": "Le château est déjà en reconstruction.",
+			"notRebuilding": "Le château n'est pas en reconstruction.",
+			"offeringDone": "L'offrande du jour est déjà livrée.",
 			"workUnderWay": "Une amélioration est déjà en construction.",
 			"workComplete": "Cette amélioration est déjà complète.",
 			"spell": {
@@ -1737,17 +1732,7 @@
 			"guardCannotTravel": "Ce Dinoz défend le château de son clan : retire-le avant de voyager.",
 			"guardCannotAttack": "Un des Dinoz défend ton château : retire-le avant d'attaquer.",
 			"notAtWar": "Ton clan n'est pas en guerre avec ce clan.",
-			"notAllied": "Ce clan n'est pas ton allié.",
-			"wallWhole": "La muraille est intacte.",
-			"repairDone": "Tu as déjà réparé une muraille aujourd'hui.",
-			"repairsFull": "Ton clan a déjà réparé aujourd'hui tout ce qu'il pouvait dans ce château.",
-			"alliance": {
-				"phase": "Les alliances se font pendant la trêve.",
-				"sameClan": "C'est ton clan.",
-				"allied": "Vous êtes déjà alliés.",
-				"full": "Ton clan a déjà 2 alliés.",
-				"rivalFull": "Ce clan a déjà 2 alliés."
-			},
+			"tooSoon": "Le premier assaut pourra se faire dans {minutes} min.",
 			"castleNotHere": "Le château rival n'est pas ici.",
 			"fallen": "{name} est tombé dans cette guerre et ne peut plus se battre avant qu'elle finisse.",
 			"otherSide": "{name} a déjà combattu pour l'autre clan dans cette guerre.",
@@ -1758,10 +1743,11 @@
 				"ownCastle": "Ton château est en ruines.",
 				"rivalCastle": "En ruines.",
 				"alreadyDeclared": "Tu as déjà déclaré une guerre.",
-				"rivalBusy": "Déjà attaqué.",
+				"tooManyToday": "Tu as déjà déclaré 3 guerres aujourd'hui.",
+				"rivalBusy": "Déjà attaqué par deux clans.",
 				"alreadyAtWar": "En guerre avec toi.",
 				"rivalProtected": "Protégé.",
-				"rivalTooSmall": "Bien en dessous de ton mana."
+				"rivalHonor": "Te dépasse de plus de 20 d'Honneur."
 			}
 		},
 		"predictionClosed": "Ce combat est clos. Actualise tes pronostics.",
@@ -4375,7 +4361,6 @@
 			"castle_attack": "Prends d'assaut le château rival avec ton groupe. Cela ne coûte ni ton action du jour ni la vie de tes Dinoz.",
 			"castle_defend": "Poste ce Dinoz dans le château de ton clan. Il ne pourra pas voyager tant que tu ne l'auras pas retiré.",
 			"castle_sdefend": "Retire ce Dinoz de la défense du château.",
-			"castle_repair": "Répare la muraille de ton allié : 3 PV, une fois par jour et avec n'importe quel Dinoz.",
 			"tower_attack": "Un autre joueur contrôle déjà la Dévoreuse. Vous devrez combattre pour pouvoir en prendre le contrôle et récolter ses précieuses graînes.",
 			"tower_defend": "Personne n'a actuellement le contrôle de la dévoreuse. Profitez-en pour en prendre le contrôle !",
 			"stop_defend_tower": "Si vous relachez votre contrôle sur la Dévoreuse, il vous faudra à nouveau combattre pour le regagner. Et d'autres joueurs attendent sûrement cette occasion pour s'en emparer à leur tour !",
@@ -4431,7 +4416,6 @@
 			"castle_attack": "Attaquer le château",
 			"castle_defend": "Défendre le château",
 			"castle_sdefend": "Ne plus défendre le château",
-			"castle_repair": "Réparer le château allié",
 			"tower_attack": "Contrôler la Dévoreuse",
 			"tower_defend": "Défendre la Dévoreuse",
 			"stop_defend_tower": "Relacher le Contrôle",

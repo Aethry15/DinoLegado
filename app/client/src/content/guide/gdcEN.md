@@ -1,28 +1,27 @@
 # Clan war
 
-Each clan raises a castle that makes **mana**. Storm the rival castles to take theirs and defend your own: the clan with the most mana at the end wins.
+The King's **mana** reserves are empty. Each clan raises a castle that makes it, defends its own and brings the others down: the clan with the most mana when the war ends wins.
 
 Everything is run from the **Clan war** tab of your clan's page.
 
 ## Calendar
 
-The war lasts **28 days**. It starts on the 1st of February, July and November at 20:00 (game time) and has three parts:
+The war lasts **28 days**. It starts on the 1st of February, July and November at 20:00 (game time) and has two parts:
 
 - ![](asset://icons/info_button) **Truce**, the first 2 days. Castles are raised and defenders take their posts. Nobody can declare war.
-- ![](asset://icons/info_button) **War.** Clans declare war on each other and storm the castles.
-- ![](asset://icons/info_button) **Final assault**, the last 3 days. The King stops putting mana away: all that is left in the castles can be stolen.
+- ![](asset://icons/info_button) **War**, the following 26. Clans declare war on each other and storm the castles.
 
 Any number of Dinoz of any level may fight. Only members who joined the clan before the end of the truce take part; those who come later will fight in the next war.
 
 ## Who leads the war
 
-The leader, the officers and the members with the right **Can lead the clan war** raise the castle, improve it, cast spells, declare war and put the defenders in order. All other members can donate ingredients, defend and attack.
+The leader, the officers and the members with the right **Can lead the clan war** raise the castle, improve it, bring the King his offering, cast spells, declare war and put the defenders in order. All other members can donate ingredients, defend and attack.
 
 ## The clan's treasure
 
-The castle, its improvements and declarations of war are paid for with the treasure's ingredients. To fill it, use the **Donate to the clan** button on the Ingredients page.
+The castle, its improvements, the King's offering and declarations of war are paid for with the treasure's ingredients. To fill it, use the **Donate to the clan** button on the Ingredients page.
 
-The castle, the recipe of the day and declarations cost more the more active members the clan has. A member counts as active if they logged in during the last 7 days.
+The castle, the offering and declarations cost more the more active members the clan has. A member counts as active if they logged in during the last 7 days.
 
 ## The castle
 
@@ -30,40 +29,32 @@ The castle appears at a random place around Dinotown. Its wall has **300 HP** an
 
 ![A clan's castle](asset://guide/clan_castle_EN)
 
-Mana comes from:
+While it stands, it makes **1 mana every 2 minutes**. The other way to get some is to bring down everyone else's castles.
 
-- ![](asset://icons/info_button) **The castle**, which makes 4 mana an hour while it stands.
-- ![](asset://icons/info_button) **The recipe of the day**, which turns three ingredients into 60 mana, once a day. It changes at midnight.
-- ![](asset://icons/info_button) **The activity** of your members, which gives up to 150 mana every midnight.
-- ![](asset://icons/info_button) **The cauldron** you share with each ally, which gives up to 25 more mana every midnight.
-- ![](asset://icons/info_button) **Assaults**, which steal mana from the rival castle.
-- ![](asset://icons/info_button) **Holding out** in a war declared on you, which gives 40 mana if your castle was attacked at least 3 times.
+## The offering to the King
 
-Every midnight the King puts away 5% of the castle's mana. That mana counts for the ranking and nobody can steal it.
+Every day the King asks for three ingredients, the same ones from every clan. They change at midnight.
 
-## Activity
+- ![](asset://icons/info_button) Delivering them gives your clan **10 Honour**.
+- ![](asset://icons/info_button) If he goes without them one day, at midnight he takes 1% of your castle's mana. If it happens again the next day, 2%, and so on up to 5%. As soon as you deliver them, the count starts again.
+- ![](asset://icons/info_button) During the truce, or while the castle is in ruins, he takes nothing.
 
-Every midnight your clan gets up to **150 mana**, depending on how many of its active members took part that day: if half of them do, it gets half. How strong they are does not matter.
+## Honour
 
-Taking part means attacking, win or lose; repairing an ally's castle; or logging in while one of your Dinoz is defending. A clan with fewer than 5 active members counts as having 5.
+Each clan starts with **100 Honour** and can reach 200. You cannot declare war on a clan with over 20 more than yours: the more Honour you have, the more rivals you can choose from and the fewer clans can come after you.
 
-## Allies
-
-During the truce, your clan may become allies with **2 clans** at most. Press **Ask for an alliance** in the **Ranking**: the alliance begins when the other clan accepts and lasts for the whole war.
-
-- ![](asset://icons/info_button) **Castle.** Your clan always knows where an ally's castle is.
-- ![](asset://icons/info_button) **Repairs.** Take a Dinoz of any level to an ally's castle and use the action **Repair the ally's castle**: its wall gets back 3 :pv:. Each member may do it once a day, and each clan repairs up to 30 :pv: a day at the same castle.
-- ![](asset://icons/info_button) **Cauldron.** Every midnight, both clans get up to 25 mana each, depending on the activity of the two.
-
-Allies may still declare war on each other and attack each other.
+- ![](asset://icons/info_button) Declaring war on a clan below you in the ranking costs 1 Honour for each place between you, up to 10.
+- ![](asset://icons/info_button) Declare it on one above you and bring its castle down, and you win 1 for each place, up to 10.
+- ![](asset://icons/info_button) Declaring it on the same clan again, less than 4 days after the last one ended, costs 10 more.
+- ![](asset://icons/info_button) Declaring it on a clan that another one is already attacking costs 5 more.
 
 ## Declaring war
 
-Pick a rival in the **Ranking** and press **Declare**. The price rises with the mana in their castle. Each war lasts **48 hours**, and both clans may attack each other.
+Pick a rival in the **Ranking** section and press **Declare**. The price rises with the mana in your own castle. The assaults begin **10 minutes** later, the war lasts **40 hours** and both clans may attack each other.
 
-- ![](asset://icons/info_button) A clan can declare one war and receive another at the same time, no more.
-- ![](asset://icons/info_button) You cannot declare war on a clan with less than half your mana.
-- ![](asset://icons/info_button) Nor on a castle that is in ruins or protected.
+- ![](asset://icons/info_button) A clan can declare one war and receive two at the same time, no more.
+- ![](asset://icons/info_button) You can declare 3 wars a day at most.
+- ![](asset://icons/info_button) You cannot declare war on a castle that is in ruins or protected.
 
 ## Attacking
 
@@ -73,11 +64,9 @@ First you have to find the rival castle. Travel around Dinotown with your Dinoz:
 
 - ![](asset://icons/info_button) Each Dinoz rests for **10 minutes** after every assault. There is no limit of assaults.
 - ![](asset://icons/info_button) Attacking costs neither the daily action nor your Dinoz' life. Single-use items are spent.
-- ![](asset://icons/info_button) If your group beats the defenders, each Dinoz still standing takes **6** :pv: off the wall. With a Battering Ram it strikes twice.
+- ![](asset://icons/info_button) If your group beats the defenders, each Dinoz still standing takes **10** :pv: off the wall. With a Battering Ram it strikes twice.
 - ![](asset://icons/info_button) If the fight is a draw or runs out of time, the wall takes no damage.
 - ![](asset://icons/info_button) A Dinoz that falls while attacking cannot fight again until that war ends.
-
-The more damage you do to the wall, the more mana you steal. Bringing it down gives more, and so does attacking a clan with more mana than yours; one with less gives less. Bringing down the same clan's castle again gives half; the third time, a quarter; after that, nothing.
 
 ## Defending
 
@@ -90,11 +79,26 @@ Take a Dinoz to your castle's place and use the **Defend the castle** action. It
 - ![](asset://icons/info_button) A Dinoz that falls while defending does not come back until that war ends either. The list shows which ones have fallen: remember to bring others.
 - ![](asset://icons/info_button) With no defenders, the attackers strike the wall directly.
 
+## The loot
+
+Everything is settled when the wall comes down.
+
+- ![](asset://icons/info_button) Each strike brings out **mana at stake**: breaking the whole wall is worth 5% of the mana in the castle. If it falls, each clan that attacked it keeps what it brought out.
+- ![](asset://icons/info_button) When it falls, the castle also loses 5% of its mana, shared out among those clans by the damage each one did.
+- ![](asset://icons/info_button) If it still stands when the war ends, nobody takes anything.
+
 ## If the castle falls
 
-Whoever brings it down wins the war. The castle loses its improvements and its Morale, and its defenders are free again. It rises again on its own after **10 hours**, somewhere else, and is protected for **24 hours**: remember to bring defenders back.
+Every clan that damaged it wins the war. The castle loses its improvements and its Morale, and its defenders are free again.
 
-If a third clan brings one of the castles down, your war is interrupted and the clan that declared it gets its ingredients back.
+It does not rise on its own: the clan has to pay for it again, as much as the first time. It takes **10 hours** from the payment, appears somewhere else and is protected for **24 hours**: remember to bring defenders back.
+
+- ![](asset://icons/info_button) In ruins it makes no mana.
+- ![](asset://icons/info_button) For each whole day it goes unpaid, the clan loses **10 Honour**.
+
+In a hurry? Give the goblins Pelinae Leaves and Fur Tufts from the treasure and they work faster: each delivery saves **1 hour**, and you can make several in a row.
+
+That clan's wars with those that had not damaged it yet are interrupted: whoever declared them gets its ingredients and its Honour back.
 
 Once all of a clan's wars are over, its wall, if still standing, gets back half the life it lost.
 
@@ -146,7 +150,7 @@ Mercenaries, Absolute Terror, Abomination and Defensive Reinforcements **never w
 
 ## Prizes
 
-When the war ends, each member who took part on at least **7 days** gets their clan's prize:
+When the war ends, each member who took part on at least **7 days** gets their clan's prize. A day counts if you attack, win or lose, or if you log in while one of your Dinoz is defending.
 
 - ![](asset://icons/info_button) **1st:** 650,000 :gold:, 3 Gold Napodinos and 325 Treasure Coupons.
 - ![](asset://icons/info_button) **2nd to 5th:** 550,000 :gold:, 2 Gold Napodinos and 275 Treasure Coupons.

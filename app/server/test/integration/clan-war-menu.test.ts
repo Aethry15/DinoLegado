@@ -20,8 +20,8 @@ const HOUR = 3_600_000;
 const inHours = (hours: number) => new Date(Date.now() + hours * HOUR);
 const HOME = PlaceEnum.PORT_DE_PRECHE;
 const RIVAL = PlaceEnum.FORCEBRUT;
-const ALLY = PlaceEnum.PLACE_DU_MARCHE;
-const ACTIONS = ['castle_defend', 'castle_sdefend', 'castle_attack', 'castle_repair'];
+const JUST_DECLARED = PlaceEnum.PLACE_DU_MARCHE;
+const ACTIONS = ['castle_defend', 'castle_sdefend', 'castle_attack'];
 
 const { clanWarEnabled } = gameConfig.world;
 let server: FastifyInstance;
@@ -46,13 +46,13 @@ async function get<T>(cookie: string, url: string): Promise<T> {
 	return response.json<T>();
 }
 
-async function createClan(name: string, seasonId: number, placeId: PlaceEnum, life = 300) {
+async function createClan(name: string, seasonId: number, placeId: PlaceEnum) {
 	const { id: leaderId } = await createTestUser({ withTutorial: false });
 	const clan = await prisma.clan.create({ data: { name, leaderId, langs: [] } });
 	await prisma.user.update({ where: { id: leaderId }, data: { clanId: clan.id } });
 	await prisma.clanMember.create({ data: { clanId: clan.id, userId: leaderId, dateJoin: inHours(-900) } });
 	const castle = await prisma.clanWarCastle.create({
-		data: { seasonId, clanId: clan.id, placeId, life, maxLife: 300, castleMana: 100, settledAt: new Date() }
+		data: { seasonId, clanId: clan.id, placeId, life: 300, maxLife: 300, castleMana: 100, settledAt: new Date() }
 	});
 	return { id: clan.id, leaderId, castleId: castle.id };
 }
@@ -62,18 +62,25 @@ it('offers the castles to each Dinoz of the account as its page does, reading th
 	const season = await prisma.clanWarSeason.create({ data: { startAt: inHours(-60) } });
 	const own = await createClan('Alpha', season.id, HOME);
 	const rival = await createClan('Bravo', season.id, RIVAL);
-	const ally = await createClan('Charlie', season.id, ALLY, 120);
+	const next = await createClan('Charlie', season.id, JUST_DECLARED);
 	await createClan('Delta', season.id, PlaceEnum.FOSSELAVE);
-	await prisma.clanWarAlliance.create({
-		data: { seasonId: season.id, askingClanId: own.id, askedClanId: ally.id, acceptedAt: new Date() }
-	});
 	const war = await prisma.clanWar.create({
 		data: {
 			seasonId: season.id,
 			attackerClanId: rival.id,
 			defenderClanId: own.id,
 			startAt: inHours(-1),
-			endAt: inHours(47)
+			endAt: inHours(39)
+		}
+	});
+	// Nobody may attack yet in this one: it was declared only 5 minutes ago.
+	await prisma.clanWar.create({
+		data: {
+			seasonId: season.id,
+			attackerClanId: own.id,
+			defenderClanId: next.id,
+			startAt: inHours(-5 / 60),
+			endAt: inHours(39)
 		}
 	});
 	const add = async (name: string, placeId: PlaceEnum, leaderId: number | null = null, life = 100) => {
@@ -87,7 +94,7 @@ it('offers the castles to each Dinoz of the account as its page does, reading th
 		await add('At home', HOME);
 		const raider = await add('Raider', RIVAL);
 		await add('Its companion', RIVAL, raider);
-		await add('With the ally', ALLY);
+		await add('Waiting to attack', JUST_DECLARED);
 		await add('Before another castle', PlaceEnum.FOSSELAVE);
 		await add('Lifeless', RIVAL, null, 0);
 		await add('Far away', PlaceEnum.DINOVILLE);
@@ -103,7 +110,7 @@ it('offers the castles to each Dinoz of the account as its page does, reading th
 		'At home': [['castle_defend', undefined, undefined]],
 		Raider: [['castle_attack', rival.id, 'Bravo']],
 		'Its companion': [],
-		'With the ally': [['castle_repair', ally.id, 'Charlie']],
+		'Waiting to attack': [],
 		'Before another castle': [],
 		Lifeless: [],
 		'Far away': []

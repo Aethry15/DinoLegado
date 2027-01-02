@@ -1,10 +1,11 @@
 import { nextClanCastleWork } from '@dinorpg/core/models/clan/clanCastleWorks.js';
 import {
-	CLAN_WAR_HOLD_MANA,
-	CLAN_WAR_RECIPE_MANA,
 	CLAN_WAR_START_MANA,
 	clanCastleCost,
+	clanCastleHasteCost,
+	clanWarDay,
 	clanWarDeclarationCost,
+	clanWarOffering,
 	clanWarSeasonDates
 } from '@dinorpg/core/models/clan/clanWar.js';
 import type { ClanWarView } from '@dinorpg/core/models/clan/clanWarView.js';
@@ -22,16 +23,18 @@ import {
 	advanceClanWar,
 	assertNotGuardingCastle,
 	attackClanCastle,
+	bringClanWarOffering,
 	buildClanCastle,
 	castClanSpell,
-	convertClanWarRecipe,
 	createClanWarSeason,
 	declareClanWar,
 	getClanWar,
+	hastenClanCastle,
 	orderCastleGuards,
 	removeCastleGuard,
 	startClanCastleWork
 } from '../../src/Clan/Service/clanWar.service.js';
+import { OTHER_TRANSACTION_SLOTS } from '../../src/config/database.js';
 import { type DinozActionReads, singleDinozReads } from '../../src/Dinoz/Service/dinozActionReads.service.js';
 import { prisma } from '../../src/prisma.js';
 import { cleanDatabase } from '../helpers/database.js';
@@ -76,16 +79,17 @@ const castlesOf = (userId: string, dinoz: Parameters<DinozActionReads['castles']
 const castleOf = (clanId: number) => prisma.clanWarCastle.findFirstOrThrow({ where: { clanId } });
 const strong = { level: 20, life: 5_000, maxLife: 5_000, nbrUpFire: 40, nbrUpAir: 40 };
 
-/** Two clans with their castles, at war since the end of the truce. */
+/** Two clans with their castles, at war since just after the truce: both may attack already. */
 async function warOf(players = 1, rivalPlayers = players) {
 	at(1);
 	await prisma.clanWarSeason.create({ data: { startAt: START } });
 	const own = await createClan('Alpha', players);
 	const rival = await createClan('Bravo', rivalPlayers);
 	for (const clan of [own, rival]) await call(buildClanCastle, clan.leader);
-	at(49);
+	at(48.5);
 	await prisma.user.updateMany({ data: { lastLogin: new Date() } });
 	await call(declareClanWar, own.leader, { clanId: rival.id });
+	at(49);
 	return { own, rival, war: await prisma.clanWar.findFirstOrThrow() };
 }
 
@@ -103,7 +107,7 @@ describe('castle', () => {
 		await expect(call(buildClanCastle, clan.leader)).rejects.toThrow('clanWar.closed');
 		at(1);
 		const war = await call(buildClanCastle, clan.leader);
-		expect(war.castle).toMatchObject({ life: 300, castleMana: CLAN_WAR_START_MANA, savedMana: 0 });
+		expect(war.castle).toMatchObject({ life: 300, mana: CLAN_WAR_START_MANA, honor: 100 });
 		for (const { ingredientId, quantity } of clanCastleCost(1)) {
 			expect(war.member?.treasure[ingredientId]).toBe(30 - quantity);
 		}
@@ -130,17 +134,120 @@ describe('castle', () => {
 		expect((await call(buildClanCastle, clan.users[1])).castle).not.toBeNull();
 	});
 
-	it('turns the recipe into mana once a day', async () => {
+	/** A castle in ruins since the clans may fight, and what its clan keeps in the treasure. */
+	async function ruinsOf(members = 2) {
 		at(1);
 		await prisma.clanWarSeason.create({ data: { startAt: START } });
-		const clan = await createClan('Alpha');
+		const clan = await createClan('Alpha', members);
 		await call(buildClanCastle, clan.leader);
-		const war = await call(convertClanWarRecipe, clan.leader);
-		expect(war.castle?.castleMana).toBe(CLAN_WAR_START_MANA + CLAN_WAR_RECIPE_MANA);
-		expect(war.member?.recipe.done).toBe(true);
-		await expect(call(convertClanWarRecipe, clan.leader)).rejects.toThrow('clanWar.recipeDone');
+		at(49);
+		const { placeId } = await castleOf(clan.id);
+		await prisma.clanWarCastle.updateMany({ data: { life: 0, ruinedAt: new Date(), settledAt: new Date() } });
+		const { castle, member } = await view(clan.leader, clan.id);
+		expect(castle).toMatchObject({ life: 0, inRuins: true, rebuildAt: null, placeId: null });
+		return { clan, placeId, mana: castle!.mana, treasure: member!.treasure };
+	}
+
+	it('stays in ruins until the clan pays for it again, and stands elsewhere 10 hours later', async () => {
+		const { clan, placeId, mana, treasure } = await ruinsOf();
+		await expect(call(hastenClanCastle, clan.leader)).rejects.toThrow('clanWar.notRebuilding');
+		await expect(call(startClanCastleWork, clan.leader, { work: 'walls' })).rejects.toThrow('clanWar.inRuins');
+		// Nobody pays for two days: it makes no mana, and each day costs 10 honor.
+		at(49 + 47);
+		await advanceClanWar();
+		expect((await view(clan.leader, clan.id)).castle).toMatchObject({ life: 0, mana, honor: 90, inRuins: true });
+		at(49 + 48);
+		await expect(call(buildClanCastle, clan.users[1])).rejects.toThrow('clanWar.noRight');
+		const paid = await call(buildClanCastle, clan.leader);
+		const rebuildAt = new Date(START.getTime() + (49 + 58) * HOUR).toISOString();
+		expect(paid.castle).toMatchObject({ life: 0, mana, honor: 80, inRuins: true, rebuildAt });
+		for (const { ingredientId, quantity } of clanCastleCost(2)) {
+			expect(paid.member?.treasure[ingredientId]).toBe(treasure[ingredientId] - quantity);
+		}
+		await expect(call(buildClanCastle, clan.leader)).rejects.toThrow('clanWar.rebuilding');
+
+		at(49 + 58);
+		await advanceClanWar();
+		const { castle } = await view(clan.leader, clan.id);
+		expect(castle).toMatchObject({ life: 300, mana, honor: 80, inRuins: false, rebuildAt: null });
+		expect(castle?.placeId).not.toBe(placeId);
+		await expect(call(buildClanCastle, clan.leader)).rejects.toThrow('clanWar.alreadyBuilt');
+	});
+
+	it('cannot be rebuilt without the ingredients', async () => {
+		const { clan } = await ruinsOf();
+		await prisma.clanIngredient.updateMany({ data: { quantity: 0 } });
+		await expect(call(buildClanCastle, clan.leader)).rejects.toThrow('clanWar.notEnoughIngredients');
+		expect(await castleOf(clan.id)).toMatchObject({ rebuildAt: null });
+	});
+
+	it('rises sooner with each gift of ingredients once it is paid for', async () => {
+		const { clan, placeId } = await ruinsOf();
+		await call(buildClanCastle, clan.leader);
+		await expect(call(hastenClanCastle, clan.users[1])).rejects.toThrow('clanWar.noRight');
+		at(49.5);
+		const before = (await view(clan.leader, clan.id)).member!.treasure;
+		let war!: ClanWarView;
+		for (let gift = 1; gift <= 9; gift++) war = await call(hastenClanCastle, clan.leader);
+		expect(war.castle).toMatchObject({ life: 0, rebuildAt: new Date(START.getTime() + 50 * HOUR).toISOString() });
+		for (const { ingredientId, quantity } of clanCastleHasteCost(2)) {
+			expect(war.member?.treasure[ingredientId]).toBe(before[ingredientId] - 9 * quantity);
+		}
+		// Less than an hour was left: it stands again at once, elsewhere and protected.
+		war = await call(hastenClanCastle, clan.leader);
+		expect(war.castle).toMatchObject({
+			life: 300,
+			inRuins: false,
+			rebuildAt: null,
+			protectedUntil: new Date(START.getTime() + 73.5 * HOUR).toISOString()
+		});
+		expect(war.castle?.placeId).not.toBe(placeId);
+		await expect(call(hastenClanCastle, clan.leader)).rejects.toThrow('clanWar.notRebuilding');
+	});
+});
+
+describe('offering to the King', () => {
+	it('is worth 10 honor, once a day, and is paid from the treasure', async () => {
+		at(1);
+		await prisma.clanWarSeason.create({ data: { startAt: START } });
+		const clan = await createClan('Alpha', 2);
+		await call(buildClanCastle, clan.leader);
+		await expect(call(bringClanWarOffering, clan.users[1])).rejects.toThrow('clanWar.noRight');
+		const before = (await view(clan.leader, clan.id)).member!;
+		// He asks for nothing during the truce, but takes what he is given.
+		expect(before.offering).toMatchObject({ honor: 10, done: false, toll: 0 });
+		const war = await call(bringClanWarOffering, clan.leader);
+		expect(war.castle).toMatchObject({ mana: CLAN_WAR_START_MANA, honor: 110 });
+		expect(war.member?.offering.done).toBe(true);
+		for (const { ingredientId, quantity } of clanWarOffering(clanWarDay(new Date()), 2)) {
+			expect(war.member?.treasure[ingredientId]).toBe(before.treasure[ingredientId] - quantity);
+		}
+		await expect(call(bringClanWarOffering, clan.leader)).rejects.toThrow('clanWar.offeringDone');
 		at(4);
-		expect((await call(convertClanWarRecipe, clan.leader)).member?.recipe.done).toBe(true);
+		expect((await call(bringClanWarOffering, clan.leader)).castle?.honor).toBe(120);
+
+		await prisma.clanWarCastle.updateMany({ data: { ruinedAt: new Date(START.getTime() + 29 * HOUR), honor: 200 } });
+		at(30);
+		await expect(call(bringClanWarOffering, clan.leader)).rejects.toThrow('clanWar.inRuins');
+		await prisma.clanWarCastle.updateMany({ data: { ruinedAt: null } });
+		expect((await call(bringClanWarOffering, clan.leader)).castle?.honor).toBe(200);
+	});
+
+	it('costs mana the nights it does not come, and more each night', async () => {
+		const { own } = await warOf();
+		const seen = async () => {
+			const { castle, member } = await view(own.leader, own.id);
+			return [castle!.mana, member!.offering.toll];
+		};
+		at(50);
+		await prisma.clanWarCastle.updateMany({ data: { castleMana: 1_000, settledAt: new Date() } });
+		expect(await seen()).toEqual([1_000, 0.01]);
+		at(52.5);
+		expect(await seen()).toEqual([Math.floor(1_060 * 0.99 + 15), 0.02]);
+		await call(bringClanWarOffering, own.leader);
+		expect((await seen())[1]).toBe(0);
+		at(76.5);
+		expect(await seen()).toEqual([Math.floor(1_060 * 0.99 + 24 * 30 + 15), 0.01]);
 	});
 });
 
@@ -188,7 +295,7 @@ describe('works of the castle', () => {
 		const works = ['armor', 'armor', 'swamp', 'swamp', 'swamp', 'walls', 'builder', 'cage'];
 		await prisma.clanWarCastle.updateMany({
 			where: { clanId: rival.id },
-			data: { works, maxLife: 350, life: 9, work: 'builder', workReadyAt: new Date(START.getTime() + 500 * HOUR) }
+			data: { works, maxLife: 350, life: 17, work: 'builder', workReadyAt: new Date(START.getTime() + 500 * HOUR) }
 		});
 		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
 		const attack = () =>
@@ -198,12 +305,12 @@ describe('works of the castle', () => {
 		const archive = await prisma.fightArchive.findUniqueOrThrow({ where: { id: fightArchiveId } });
 		const steps = JSON.parse(archive.steps) as FightStep[];
 		expect(steps.find(step => step.action === 'castle')).toMatchObject({ armor: 2, ground: 3, repair: 1, cage: true });
-		expect(steps.at(-1)).toEqual({ action: 'attackCastle', fid: raider.id, damage: 4 });
+		expect(steps.at(-1)).toEqual({ action: 'attackCastle', fid: raider.id, damage: 8 });
 		const [monster] = (JSON.parse(archive.fighters) as { attacker: boolean; display: string }[]).filter(
 			fighter => !fighter.attacker
 		);
 		expect(monster.display).toBe('goupi');
-		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ defenders: 0, damage: 4 });
+		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ defenders: 0, damage: 8 });
 		// The swamp makes it rest for 30 minutes instead of 10.
 		expect((await view(own.leader, own.id)).member?.fighters).toMatchObject([
 			{ restsUntil: new Date(START.getTime() + 49.5 * HOUR).toISOString() }
@@ -218,9 +325,10 @@ describe('works of the castle', () => {
 		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 3 } });
 		await attack();
 		expect(await castleOf(rival.id)).toMatchObject({ life: 0, maxLife: 300, works: [], work: null, workReadyAt: null });
+		await call(buildClanCastle, rival.leader);
 		at(72);
 		await advanceClanWar();
-		expect(await castleOf(rival.id)).toMatchObject({ life: 300, rebuildAt: null });
+		expect(await castleOf(rival.id)).toMatchObject({ life: 300, ruinedAt: null, rebuildAt: null });
 	});
 });
 
@@ -270,8 +378,8 @@ describe('morale', () => {
 		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
 		vi.spyOn(Math, 'random').mockReturnValue(0.55);
 		await attack(raider.id).finally(() => vi.mocked(Math.random).mockRestore());
-		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: 'repairs', damage: 6 });
-		expect(await castleOf(rival.id)).toMatchObject({ life: 124, morale: 0 });
+		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: 'repairs', damage: 10 });
+		expect(await castleOf(rival.id)).toMatchObject({ life: 120, morale: 0 });
 
 		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 5, morale: 75 } });
 		await prisma.clanWarDinoz.updateMany({ data: { restsUntil: null } });
@@ -284,7 +392,7 @@ describe('morale', () => {
 		await prisma.clanWarGuard.deleteMany();
 		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
 		await attack(raider.id);
-		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: null, damage: 6 });
+		expect(await prisma.clanWarAssault.findFirst()).toMatchObject({ heroic: null, damage: 10 });
 		expect((await castleOf(rival.id)).morale).toBe(100);
 	});
 });
@@ -463,15 +571,113 @@ describe('declaring', () => {
 		expect(seenByRival.wars[0].siege).toBeUndefined();
 	});
 
-	it('is refused twice, during the truce and against a much weaker clan', async () => {
+	it('is refused twice, during the truce and on a clan with much more honor', async () => {
 		const { own, rival } = await warOf();
 		await expect(call(declareClanWar, own.leader, { clanId: rival.id })).rejects.toThrow('alreadyDeclared');
 		await expect(call(declareClanWar, rival.leader, { clanId: own.id })).rejects.toThrow('alreadyAtWar');
 		await prisma.clanWar.deleteMany();
-		await prisma.clanWarCastle.updateMany({ where: { clanId: own.id }, data: { castleMana: 5_000 } });
-		await expect(call(declareClanWar, own.leader, { clanId: rival.id })).rejects.toThrow('rivalTooSmall');
+		const { honor } = await castleOf(own.id);
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { honor: honor + 21 } });
+		await expect(call(declareClanWar, own.leader, { clanId: rival.id })).rejects.toThrow('rivalHonor');
 		at(47);
 		await expect(call(declareClanWar, rival.leader, { clanId: own.id })).rejects.toThrow('phase');
+	});
+
+	it('is paid for by the mana of the clan that declares, and lasts 40 hours', async () => {
+		const { own, rival, war } = await warOf();
+		expect(war.endAt.getTime() - war.startAt.getTime()).toBe(40 * HOUR);
+		await prisma.clanWar.deleteMany();
+		await prisma.clanWarCastle.updateMany({ where: { clanId: own.id }, data: { castleMana: 8_000 } });
+		const { castleMana } = await castleOf(own.id);
+		const seen = await view(own.leader, own.id);
+		const cost = seen.member!.declarationCost;
+		expect(cost).toEqual(clanWarDeclarationCost(castleMana + 15, 1));
+		const after = await call(declareClanWar, own.leader, { clanId: rival.id });
+		for (const { ingredientId, quantity } of cost) {
+			expect(after.member?.treasure[ingredientId]).toBe(seen.member!.treasure[ingredientId] - quantity);
+		}
+	});
+
+	it('is allowed three times a day, besides those a third clan cut short', async () => {
+		const { own, rival, war } = await warOf();
+		const end = (ids: number[], result: string) =>
+			prisma.clanWar.updateMany({ where: { id: { in: ids } }, data: { finishedAt: new Date(), result } });
+		await end([war.id], 'held');
+		const third = await createClan('Charlie');
+		await call(buildClanCastle, third.leader);
+		const declare = (clanId: number) => call(declareClanWar, own.leader, { clanId });
+		const last = async () => (await prisma.clanWar.findFirstOrThrow({ orderBy: { id: 'desc' } })).id;
+		await declare(third.id);
+		const cut = await last();
+		await end([cut], 'cancelled');
+		await declare(third.id);
+		await end([await last()], 'held');
+		await declare(rival.id);
+		await end([await last()], 'held');
+		await expect(declare(third.id)).rejects.toThrow('tooManyToday');
+		// Midnight.
+		at(52);
+		await declare(third.id);
+	});
+});
+
+describe('honor', () => {
+	/** Three clans with a castle, each with 1,000 mana less than the one before. */
+	async function ranked() {
+		at(1);
+		await prisma.clanWarSeason.create({ data: { startAt: START } });
+		const clans = [await createClan('Alpha'), await createClan('Bravo'), await createClan('Charlie')];
+		for (const clan of clans) await call(buildClanCastle, clan.leader);
+		at(49);
+		await prisma.user.updateMany({ data: { lastLogin: new Date() } });
+		for (const [index, { id }] of clans.entries()) {
+			await prisma.clanWarCastle.updateMany({
+				where: { clanId: id },
+				data: { castleMana: 3_000 - 1_000 * index, settledAt: new Date() }
+			});
+		}
+		const honorOf = async ({ id }: { id: number }) => (await castleOf(id)).honor;
+		const priceOf = async (own: (typeof clans)[number], rival: (typeof clans)[number]) =>
+			(await view(own.leader, own.id)).ranking.find(row => row.clanId === rival.id)?.declaration?.honor;
+		return { clans, honorOf, priceOf };
+	}
+
+	it('is spent going for a clan below and won beating one above', async () => {
+		const { clans, honorOf, priceOf } = await ranked();
+		const [first, second, last] = clans;
+		expect(await priceOf(first, last)).toEqual({ cost: 2, prize: 0 });
+		expect(await priceOf(last, first)).toEqual({ cost: 0, prize: 2 });
+		await call(declareClanWar, first.leader, { clanId: second.id });
+		expect(await honorOf(first)).toBe(99);
+		await call(declareClanWar, last.leader, { clanId: first.id });
+		expect(await honorOf(last)).toBe(100);
+
+		at(49.5);
+		const { placeId } = await castleOf(first.id);
+		await prisma.clanWarCastle.updateMany({ where: { clanId: first.id }, data: { life: 6 } });
+		const raider = await createTestDinoz({ userId: last.leader, placeId, ...strong });
+		await call(attackClanCastle, last.leader, { dinozId: raider.id, clanId: first.id });
+		expect(await honorOf(last)).toBe(102);
+		// Its own war was cut short with the fall: what it cost comes back.
+		expect(await honorOf(first)).toBe(100);
+		expect(await honorOf(second)).toBe(100);
+	});
+
+	it('is also spent going for the same clan again within four days', async () => {
+		const { clans, honorOf, priceOf } = await ranked();
+		const [first, second] = clans;
+		await call(declareClanWar, second.leader, { clanId: first.id });
+		at(49 + 40);
+		await advanceClanWar();
+		expect(await priceOf(second, first)).toEqual({ cost: 10, prize: 1 });
+		// The other clan has not declared anything on it.
+		expect(await priceOf(first, second)).toEqual({ cost: 1, prize: 0 });
+		await call(declareClanWar, second.leader, { clanId: first.id });
+		expect(await honorOf(second)).toBe(90);
+		at(49 + 80);
+		await advanceClanWar();
+		at(49 + 80 + 96);
+		expect(await priceOf(second, first)).toEqual({ cost: 0, prize: 1 });
 	});
 });
 
@@ -485,7 +691,35 @@ describe('assaults', () => {
 		expect((await view(rival.leader, rival.id)).wars[0].siege?.placeId).toBeNull();
 	});
 
-	it('takes life off the wall and mana from the rival, without costing the Dinoz anything', async () => {
+	it('waits for 10 minutes after the declaration, whichever clan makes it', async () => {
+		const { own, rival } = await warOf();
+		await prisma.clanWar.updateMany({ data: { startAt: new Date() } });
+		const raiders = [];
+		for (const [clan, other] of [
+			[own, rival],
+			[rival, own]
+		]) {
+			const { placeId } = await castleOf(other.id);
+			const raider = await createTestDinoz({ userId: clan.leader, placeId, ...strong });
+			raiders.push({ clan, other, raider });
+		}
+		at(49.15);
+		const opensAt = new Date(START.getTime() + 49 * HOUR + 10 * 60_000).toISOString();
+		for (const { clan, other, raider } of raiders) {
+			expect((await view(clan.leader, clan.id)).wars[0].opensAt).toBe(opensAt);
+			expect((await castlesOf(clan.leader, raider)).targets).toEqual([]);
+			const attack = call(attackClanCastle, clan.leader, { dinozId: raider.id, clanId: other.id });
+			await expect(attack).rejects.toThrow('clanWar.tooSoon');
+		}
+		at(49 + 10 / 60);
+		for (const { clan, other, raider } of raiders) {
+			expect((await view(clan.leader, clan.id)).wars[0].opensAt).toBeNull();
+			expect((await castlesOf(clan.leader, raider)).targets).toMatchObject([{ clanId: other.id }]);
+			await call(attackClanCastle, clan.leader, { dinozId: raider.id, clanId: other.id });
+		}
+	});
+
+	it('takes life off the wall and brings mana out of it, without costing the Dinoz anything', async () => {
 		const { own, rival } = await warOf();
 		const { placeId } = await castleOf(rival.id);
 		const leader = await createTestDinoz({ userId: own.leader, placeId, ...strong });
@@ -496,7 +730,11 @@ describe('assaults', () => {
 		});
 		const guard = await createTestDinoz({ userId: rival.leader, placeId, life: 20, maxLife: 100 });
 		await call(addCastleGuard, rival.leader, { dinozId: guard.id });
-		const before = [await castleOf(own.id), await castleOf(rival.id)];
+		const manaNow = async () => [
+			(await view(own.leader, own.id)).castle!.mana,
+			(await view(rival.leader, rival.id)).castle!.mana
+		];
+		const before = await manaNow();
 
 		const { fightArchiveId } = await call<{ fightArchiveId: string }>(attackClanCastle, own.leader, {
 			dinozId: leader.id,
@@ -505,12 +743,14 @@ describe('assaults', () => {
 
 		// Three strikes: the battering ram's bearer counts twice.
 		const castle = await castleOf(rival.id);
-		expect(castle.life).toBe(300 - 3 * 6);
+		expect(castle.life).toBe(300 - 3 * 10);
 		const assault = await prisma.clanWarAssault.findFirstOrThrow();
-		expect(assault).toMatchObject({ won: true, damage: 18, attackers: 2, defenders: 1, archiveId: fightArchiveId });
-		expect(assault.mana).toBeGreaterThan(0);
-		expect((await castleOf(own.id)).castleMana).toBeGreaterThan(before[0].castleMana);
-		expect(castle.castleMana).toBeLessThan(before[1].castleMana + 4 * 48);
+		expect(assault).toMatchObject({ won: true, damage: 30, attackers: 2, defenders: 1, archiveId: fightArchiveId });
+		expect(assault).toMatchObject({ leader: leader.name, userId: own.leader });
+		expect(assault.mana).toBeCloseTo((castle.castleMana * 0.05 * 30) / 300);
+		// It is only at stake: nobody wins or loses it while the castle stands.
+		expect(await manaNow()).toEqual(before);
+		expect((await view(own.leader, own.id)).wars[0].own).toMatchObject({ damage: 30, mana: Math.floor(assault.mana) });
 
 		const after = await prisma.dinoz.findMany({ orderBy: { id: 'asc' }, where: { id: { gte: leader.id } } });
 		expect(after.map(dinoz => dinoz.life)).toEqual([5_000, 5_000, 20]);
@@ -533,9 +773,9 @@ describe('assaults', () => {
 			steps.findIndex(step => step.action === 'prepare')
 		);
 		expect(steps.slice(-3)).toEqual([
-			{ action: 'attackCastle', fid: leader.id, damage: 6 },
-			{ action: 'attackCastle', fid: leader.id, damage: 6 },
-			{ action: 'attackCastle', fid: follower.id, damage: 6 }
+			{ action: 'attackCastle', fid: leader.id, damage: 10 },
+			{ action: 'attackCastle', fid: leader.id, damage: 10 },
+			{ action: 'attackCastle', fid: follower.id, damage: 10 }
 		]);
 
 		// It has to rest before the next one.
@@ -547,7 +787,7 @@ describe('assaults', () => {
 		// The guard fell in the first assault: it does not come back, not even at the end of the war.
 		const last = () => prisma.clanWarAssault.findFirst({ orderBy: { id: 'desc' } });
 		expect(await last()).toMatchObject({ defenders: 0 });
-		at(96);
+		at(88);
 		const lost = (await view(rival.leader, rival.id)).member!;
 		expect(lost.fighters).toMatchObject([{ fallen: true, recoversAt: null }]);
 		expect(lost.guards).toMatchObject([{ dinozId: guard.id, fallenAgainst: ['Alpha'] }]);
@@ -561,6 +801,7 @@ describe('assaults', () => {
 		await call(buildClanCastle, third.leader);
 		await prisma.user.updateMany({ data: { lastLogin: new Date() } });
 		await call(declareClanWar, third.leader, { clanId: own.id });
+		await prisma.clanWar.updateMany({ data: { startAt: new Date(Date.now() - HOUR) } });
 		const raider = await createTestDinoz({
 			userId: own.leader,
 			placeId: (await castleOf(rival.id)).placeId,
@@ -600,9 +841,9 @@ describe('assaults', () => {
 		}
 		const assaults = await prisma.clanWarAssault.findMany({ orderBy: { id: 'asc' } });
 		expect(assaults.map(row => [row.attackers, row.defenders, row.won, row.damage])).toEqual([
-			[6, 6, true, 36],
-			[6, 6, true, 36],
-			[6, 6, true, 36]
+			[6, 6, true, 60],
+			[6, 6, true, 60],
+			[6, 6, true, 60]
 		]);
 		// They come out in the order of the clan; those that have fallen give way to the next ones.
 		const defended = await prisma.clanWarDinoz.findMany({ where: { side: 'defender' }, orderBy: { dinozId: 'asc' } });
@@ -653,7 +894,7 @@ describe('assaults', () => {
 		await prisma.dinoz.update({ where: { id: guard.id }, data: { placeId: away } });
 		await expect(attack()).rejects.toThrow('clanWar.guardCannotAttack');
 		await call(removeCastleGuard, own.leader, { dinozId: guard.id });
-		at(96);
+		at(88);
 		await expect(attack()).rejects.toThrow('clanWar.fallen');
 		const spare = await createTestDinoz({ userId: own.leader, placeId: home });
 		await call(addCastleGuard, own.leader, { dinozId: spare.id });
@@ -691,45 +932,129 @@ describe('assaults', () => {
 		expect((await view(rival.leader, rival.id)).wars.map(row => row.outcome).sort()).toEqual(['cancelled', 'lost']);
 		expect(await prisma.clanWarGuard.count()).toBe(0);
 		const ruins = await castleOf(rival.id);
-		expect(ruins.life).toBe(0);
-		// 6 of its 300 life points and the final blow.
-		expect(ruins.castleMana).toBeCloseTo(1_000 * (1 - 0.125 * (6 / 300) - 0.05));
+		expect(ruins).toMatchObject({ life: 0, ruinedAt: new Date(), rebuildAt: null });
+		// It loses 5 % of its mana; the winner gets it, besides what came out of the 6 life points left.
+		expect(ruins.castleMana).toBeCloseTo(950);
+		expect((await castleOf(own.id)).castleMana).toBeCloseTo(1_000 + 50 + (1_000 * 0.05 * 6) / 300);
+		expect((await castleOf(third.id)).castleMana).toBeCloseTo(1_000);
 		expect(await prisma.notification.count({ where: { type: NotificationType.CLAN_CASTLE_FALLEN } })).toBe(1);
 
+		// It does not rise by itself, and nobody can declare war on it while in ruins.
 		at(49 + 11);
+		await expect(call(declareClanWar, own.leader, { clanId: rival.id })).rejects.toThrow('rivalCastle');
+		await call(buildClanCastle, rival.leader);
+		at(49 + 22);
 		const rebuilt = await view(rival.leader, rival.id);
-		expect(rebuilt.castle).toMatchObject({ life: 300, rebuildAt: null });
+		expect(rebuilt.castle).toMatchObject({ life: 300, inRuins: false, rebuildAt: null });
 		expect(rebuilt.castle?.placeId).not.toBe(placeId);
 		expect(rebuilt.castle?.protectedUntil).not.toBeNull();
 		await expect(call(declareClanWar, own.leader, { clanId: rival.id })).rejects.toThrow('rivalProtected');
 	});
 });
 
-describe('as time goes by', () => {
-	it.each([
-		[2, 0],
-		[3, CLAN_WAR_HOLD_MANA]
-	])('a castle that held out %i assaults earns %i mana', async (assaults, reward) => {
-		const { rival, war } = await warOf();
-		await prisma.clanWarAssault.createMany({
-			data: Array.from({ length: assaults }, () => ({
-				warId: war.id,
-				side: 'attacker' as const,
-				archiveId: crypto.randomUUID(),
-				won: false,
-				leader: 'x',
-				attackers: 1,
-				defenders: 1,
-				damage: 0,
-				mana: 0
-			}))
+describe('a castle that falls', () => {
+	it('is shared among all those that besieged it, by the damage they did', async () => {
+		const { own, rival } = await warOf();
+		const third = await createClan('Charlie');
+		await call(buildClanCastle, third.leader);
+		await call(declareClanWar, rival.leader, { clanId: third.id });
+		at(50);
+		await prisma.clanWarCastle.updateMany({ data: { castleMana: 3_000, settledAt: new Date() } });
+		const { placeId } = await castleOf(rival.id);
+		const attack = async (clan: { leader: string }, dinozId?: number) => {
+			const id = dinozId ?? (await createTestDinoz({ userId: clan.leader, placeId, ...strong })).id;
+			await call(attackClanCastle, clan.leader, { dinozId: id, clanId: rival.id });
+		};
+		await attack(third);
+		for (let i = 0; i < 2; i++) await attack(own);
+		expect((await castleOf(third.id)).castleMana).toBe(3_000);
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 10 } });
+		await attack(own);
+
+		// Each blow of 10 brings 5 out of the wall, and the castle loses 150: a quarter for the third clan.
+		const won = { own: 3 * 5 + 150 * 0.75, third: 5 + 150 * 0.25 };
+		expect((await castleOf(own.id)).castleMana).toBeCloseTo(3_000 + won.own);
+		expect((await castleOf(third.id)).castleMana).toBeCloseTo(3_000 + won.third);
+		expect((await castleOf(rival.id)).castleMana).toBeCloseTo(2_850);
+		expect((await view(own.leader, own.id)).wars[0]).toMatchObject({
+			outcome: 'won',
+			own: { damage: 30, mana: Math.floor(won.own) },
+			rival: { mana: 0 }
 		});
-		at(49 + 48);
-		const before = (await view(rival.leader, rival.id)).castle!;
+		expect((await view(third.leader, third.id)).wars[0]).toMatchObject({
+			outcome: 'won',
+			own: { damage: 10, mana: Math.floor(won.third) }
+		});
+	});
+
+	it('may be besieged by two clans at once, and both win the war if both did it some harm', async () => {
+		const { own, rival } = await warOf();
+		const [third, fourth] = [await createClan('Charlie'), await createClan('Delta')];
+		for (const clan of [third, fourth]) await call(buildClanCastle, clan.leader);
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { castleMana: 9_000 } });
+		const honorOf = async ({ id }: { id: number }) => (await castleOf(id)).honor;
+		const offer = async ({ leader, id }: { leader: string; id: number }) =>
+			(await view(leader, id)).ranking.find(row => row.clanId === rival.id)?.declaration;
+
+		const places = (await view(third.leader, third.id)).ranking.findIndex(row => row.clanId === third.id);
+		expect(await offer(third)).toEqual({ honor: { cost: 5, prize: places }, blocked: null });
+		await call(declareClanWar, third.leader, { clanId: rival.id });
+		expect(await honorOf(third)).toBe(95);
+		expect((await offer(fourth))?.blocked).toBe('rivalBusy');
+		await expect(call(declareClanWar, fourth.leader, { clanId: rival.id })).rejects.toThrow('rivalBusy');
+
+		at(50);
+		const { placeId } = await castleOf(rival.id);
+		const attack = async (clan: { leader: string }) => {
+			const { id } = await createTestDinoz({ userId: clan.leader, placeId, ...strong });
+			await call(attackClanCastle, clan.leader, { dinozId: id, clanId: rival.id });
+		};
+		const stock = () => prisma.clanIngredient.findMany({ where: { clanId: third.id }, orderBy: { id: 'asc' } });
+		const paid = await stock();
+		await attack(third);
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 10 } });
+		await attack(own);
+		for (const clan of [own, third]) {
+			expect((await view(clan.leader, clan.id)).wars[0]).toMatchObject({ outcome: 'won', own: { damage: 10 } });
+		}
+		expect((await view(rival.leader, rival.id)).wars.map(row => row.outcome)).toEqual(['lost', 'lost']);
+		// It took its share, so the war it paid for is not given back; going for a clan above is worth its honor.
+		expect(await stock()).toEqual(paid);
+		expect(await honorOf(third)).toBe(95 + places);
+	});
+
+	it('gives a second besieger everything back when it had not touched the wall yet', async () => {
+		const { own, rival } = await warOf();
+		const third = await createClan('Charlie');
+		await call(buildClanCastle, third.leader);
+		const stock = () => prisma.clanIngredient.findMany({ where: { clanId: third.id }, orderBy: { id: 'asc' } });
+		const before = await stock();
+		await call(declareClanWar, third.leader, { clanId: rival.id });
+		expect(await stock()).not.toEqual(before);
+		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { life: 10 } });
+		const { placeId } = await castleOf(rival.id);
+		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
+		await call(attackClanCastle, own.leader, { dinozId: raider.id, clanId: rival.id });
+		expect((await view(third.leader, third.id)).wars[0]).toMatchObject({ outcome: 'cancelled', own: { mana: 0 } });
+		expect(await stock()).toEqual(before);
+		expect((await castleOf(third.id)).honor).toBe(100);
+	});
+});
+
+describe('as time goes by', () => {
+	it('a war that ends with both castles standing takes nothing from anybody', async () => {
+		const { own, rival } = await warOf();
+		const { placeId } = await castleOf(rival.id);
+		await prisma.clanWarCastle.updateMany({ data: { castleMana: 9_000, settledAt: new Date() } });
+		const raider = await createTestDinoz({ userId: own.leader, placeId, ...strong });
+		await call(attackClanCastle, own.leader, { dinozId: raider.id, clanId: rival.id });
+		expect((await view(own.leader, own.id)).wars[0].own.mana).toBe(15);
+		at(48.5 + 40);
 		await advanceClanWar();
-		const after = (await view(rival.leader, rival.id)).castle!;
-		expect(after.castleMana + after.savedMana - before.castleMana - before.savedMana).toBe(reward);
 		expect((await prisma.clanWar.findFirstOrThrow()).result).toBe('held');
+		const [war] = (await view(own.leader, own.id)).wars;
+		expect(war).toMatchObject({ outcome: 'held', own: { damage: 10, mana: 0 } });
+		expect((await castleOf(own.id)).castleMana).toBeCloseTo((await castleOf(rival.id)).castleMana);
 	});
 
 	it('repairs half of the walls once their last war is over, and not before', async () => {
@@ -745,10 +1070,10 @@ describe('as time goes by', () => {
 			(await castleOf(rival.id)).life,
 			(await castleOf(third.id)).life
 		];
-		at(49 + 48);
+		at(48.5 + 40);
 		await advanceClanWar();
 		expect(await lives()).toEqual([200, 100, 100]);
-		at(60 + 48);
+		at(60 + 40);
 		await advanceClanWar();
 		await advanceClanWar();
 		expect(await lives()).toEqual([200, 200, 200]);
@@ -758,6 +1083,10 @@ describe('as time goes by', () => {
 		const { own, rival } = await warOf();
 		await prisma.clanWarCastle.updateMany({ where: { clanId: rival.id }, data: { castleMana: 3_000 } });
 		at(28 * 24 + 5);
+		// It is over for everyone, but only the clock closes it: a player's action would have to pay all the prizes.
+		await expect(call(bringClanWarOffering, own.leader)).rejects.toThrow('clanWar.closed');
+		await expect(call(declareClanWar, own.leader, { clanId: rival.id })).rejects.toThrow('clanWar.declaration');
+		expect((await prisma.clanWarSeason.findFirstOrThrow()).finishedAt).toBeNull();
 		await advanceClanWar();
 		expect((await prisma.clanWarSeason.findFirstOrThrow()).finishedAt).toEqual(season.endAt);
 		const final = await view(own.leader, own.id);
@@ -775,4 +1104,36 @@ describe('as time goes by', () => {
 		expect(next.startAt.toISOString()).toBe('2027-07-01T20:00:00.000Z');
 		expect((await view(own.leader, own.id)).castle).toBeNull();
 	});
+});
+
+it('keeps its own queue: the rest of the game goes on while many wait to change the war', async () => {
+	at(1);
+	await prisma.clanWarSeason.create({ data: { startAt: START } });
+	const clan = await createClan('Alpha');
+	await call(buildClanCastle, clan.leader);
+	const { placeId } = await castleOf(clan.id);
+	const guards = [];
+	for (let i = 0; i < OTHER_TRANSACTION_SLOTS + 2; i++) {
+		guards.push(await createTestDinoz({ userId: clan.leader, placeId, ...strong }));
+	}
+
+	let release!: () => void;
+	const held = new Promise<void>(resolve => (release = resolve));
+	const change = prisma.$transaction(
+		async tx => {
+			await tx.$queryRaw`SELECT "id" FROM "ClanWarSeason" FOR UPDATE`;
+			await held;
+		},
+		{ timeout: 20_000 }
+	);
+	const waiting = guards.map(guard => call(addCastleGuard, clan.leader, { dinozId: guard.id }));
+	try {
+		expect(await prisma.$transaction(tx => tx.user.count())).toBe(1);
+		expect(await prisma.clanWarGuard.count()).toBe(0);
+	} finally {
+		release();
+	}
+	await change;
+	await Promise.all(waiting);
+	expect(await prisma.clanWarGuard.count()).toBe(guards.length);
 });

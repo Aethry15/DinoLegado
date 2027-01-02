@@ -3,7 +3,15 @@ import { beforeEach, expect, it, vi } from 'vitest';
 
 import ClanWar from '../../src/components/clan/ClanWar.vue';
 
-const service = vi.hoisted(() => ({ getWar: vi.fn(), orderGuards: vi.fn(), removeGuard: vi.fn() }));
+const service = vi.hoisted(() => ({
+	getWar: vi.fn(),
+	build: vi.fn(),
+	orderGuards: vi.fn(),
+	removeGuard: vi.fn(),
+	bringOffering: vi.fn(),
+	hasten: vi.fn(),
+	declare: vi.fn()
+}));
 vi.mock('../../src/services/clanWar.service', () => ({ ClanWarService: service }));
 vi.mock('../../src/utils/errorHandler', () => ({ errorHandler: { handle: vi.fn() } }));
 vi.mock('../../src/store/userStore', () => ({ userStore: () => ({ gold: 0 }) }));
@@ -16,20 +24,32 @@ vi.mock('../../src/components/utils/DZDisclaimer.vue', () => ({ default: { templ
 const at = '2027-02-05T20:00:00.000Z';
 let guards: number[];
 let fallen: Record<number, string[]>;
-const view = (castle = {}) => ({
+const confirm = vi.fn();
+const view = (castle = {}, member = {}) => ({
 	serverTime: at,
-	season: { phase: 'war', startAt: at, truceEndAt: at, finalAt: at, endAt: at },
-	castle: { life: 300, maxLife: 300, castleMana: 0, savedMana: 0, placeId: null, rebuildAt: null, color: 0, ...castle },
-	allies: [],
+	season: { phase: 'war', startAt: at, truceEndAt: at, endAt: at },
+	castle: {
+		life: 300,
+		maxLife: 300,
+		mana: 0,
+		honor: 100,
+		placeId: null,
+		inRuins: false,
+		rebuildAt: null,
+		color: 0,
+		...castle
+	},
 	wars: [],
 	ranking: [],
 	member: {
 		takesPart: true,
 		canManage: true,
-		turnout: { players: 0, members: 5, mana: 0, maxMana: 150, days: 0, prizeDays: 7 },
-		allies: [],
-		allianceRequests: [{ clanId: 9, name: 'Zeta' }],
-		recipe: { cost: [], mana: 60, done: true },
+		castleCost: [],
+		hasteCost: [],
+		declarationCost: [],
+		offering: { cost: [], honor: 10, done: true, toll: 0 },
+		days: 0,
+		prizeDays: 7,
 		morale: 0,
 		moraleGain: 25,
 		works: [],
@@ -46,7 +66,8 @@ const view = (castle = {}) => ({
 			fallenAgainst: fallen[id] ?? []
 		})),
 		candidates: [],
-		fighters: []
+		fighters: [],
+		...member
 	}
 });
 const open = async () => {
@@ -54,12 +75,13 @@ const open = async () => {
 		global: {
 			mocks: {
 				getImgURL: () => '',
+				$confirm: confirm,
 				$t: (key: string) => key,
 				$n: String,
 				$i18n: { locale: 'es' },
 				$route: { params: { id: 1 }, query: {} }
 			},
-			stubs: { RouterLink: true, ClanBattleCountdown: true },
+			stubs: { RouterLink: { template: '<a><slot /></a>' }, ClanBattleCountdown: true },
 			directives: { tippy: {} }
 		}
 	});
@@ -78,12 +100,10 @@ beforeEach(() => {
 	service.removeGuard.mockImplementation(async (id: number) => void (guards = guards.filter(guard => guard !== id)));
 });
 
-it('shows the guards first and leaves the works, the spells and the allies for their own tabs', async () => {
+it('shows the guards first and leaves the works and the spells for their own tab', async () => {
 	const page = await open();
 	expect(page.findAll('h3').map(title => title.text())).toEqual(['clanWar.guards']);
-	const [, castle, clan] = page.findAll('.tabs button');
-	expect(clan.text()).toContain('(1)');
-	await castle.trigger('click');
+	await page.findAll('.tabs button')[1].trigger('click');
 	expect(page.findAll('h3').map(title => title.text())).toEqual(['clanWar.works.title', 'clanWar.spells.title']);
 });
 
@@ -101,9 +121,78 @@ it('puts the first six guards still able to fight in front of the castle, in the
 	expect(standing()).toEqual(['D8', 'D1', 'D3', 'D4', 'D5', 'D6']);
 });
 
-it('has no tab for the works while the castle is in ruins', async () => {
-	service.getWar.mockResolvedValue({ war: view({ rebuildAt: at }) });
-	expect((await open()).findAll('.tabs button')).toHaveLength(2);
+it('asks for the offering of the day and warns of what the King takes without it', async () => {
+	const offering = { cost: [], honor: 10, done: false, toll: 0.02 };
+	service.getWar.mockResolvedValue({ war: view({}, { offering }) });
+	service.bringOffering.mockResolvedValue(view());
+	const page = await open();
+	expect(page.find('.gift').text()).toContain('clanWar.offering.toll');
+	await page.find('.gift button').trigger('click');
+	await flushPromises();
+	expect(service.bringOffering).toHaveBeenCalledOnce();
+	expect(page.find('.gift').text()).toContain('clanWar.offering.done');
+	expect(page.find('.gift button').exists()).toBe(false);
+});
+
+it('asks to pay for a castle in ruins, then offers an hour less, and has no tab for its works', async () => {
+	service.getWar.mockResolvedValue({ war: view({ inRuins: true }) });
+	service.build.mockResolvedValue(view({ inRuins: true, rebuildAt: at }));
+	service.hasten.mockResolvedValue(view());
+	const page = await open();
+	expect(page.find('.tabs').text()).toBe('clanWar.tabs.battleclanWar.tabs.ranking');
+	expect(page.find('.keep .alert').text()).toBe('clanWar.inRuins');
+	expect(page.find('.gift').text()).toContain('clanWar.raise.takes');
+	await page.find('.gift button').trigger('click');
+	await flushPromises();
+	expect(service.build).toHaveBeenCalledOnce();
+	expect(page.find('.gift').text()).toContain('clanWar.haste.title');
+	await page.find('.gift button').trigger('click');
+	await flushPromises();
+	expect(service.hasten).toHaveBeenCalledOnce();
+	expect(page.find('.gift').text()).toContain('clanWar.offering.done');
+});
+
+it('declares war only on the clans it may, saying first what it does to the honor', async () => {
+	const row = (rank: number, name: string, declaration?: object) => ({
+		rank,
+		clanId: rank,
+		name,
+		mana: 1_000,
+		honor: 90 + rank,
+		standing: true,
+		declaration
+	});
+	const ranking = [
+		row(1, 'Alfa'),
+		row(2, 'Beta', { honor: { cost: 1, prize: 0 }, blocked: null }),
+		row(3, 'Gama', { honor: { cost: 2, prize: 0 }, blocked: 'rivalHonor' })
+	];
+	service.getWar.mockResolvedValue({ war: { ...view(), ranking } });
+	service.declare.mockResolvedValue({ ...view(), ranking });
+	const page = await open();
+	await page.findAll('.tabs button')[2].trigger('click');
+	const [own, beta, gama] = page.findAll('.ranking tbody tr');
+	expect(own.find('button').exists()).toBe(false);
+	expect(gama.find('button').exists()).toBe(false);
+	expect(gama.text()).toContain('clanWar.blocked.rivalHonor');
+	confirm.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+	await beta.find('button').trigger('click');
+	await flushPromises();
+	expect(service.declare).not.toHaveBeenCalled();
+	expect(confirm.mock.calls[0][0].message).toBe('clanWar.declareConfirm clanWar.honorCost');
+	service.declare.mockResolvedValue({
+		...view(),
+		ranking: ranking.map(({ declaration, ...rest }) => ({
+			...rest,
+			declaration: declaration && { ...declaration, blocked: 'alreadyDeclared' }
+		}))
+	});
+	await beta.find('button').trigger('click');
+	await flushPromises();
+	expect(service.declare).toHaveBeenCalledWith(2);
+	// What keeps it from any other war is said once.
+	expect(page.text().split('clanWar.blocked.alreadyDeclared')).toHaveLength(2);
+	expect(page.find('.ranking .declare').exists()).toBe(false);
 });
 
 it('moves a guard to any place, by choosing it and then its place or by dragging it', async () => {
